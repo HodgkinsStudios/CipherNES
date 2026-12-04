@@ -22,7 +22,8 @@
   <a href="#accuracy">Accuracy</a> &nbsp;·&nbsp;
   <a href="#compatibility">Compatibility</a> &nbsp;·&nbsp;
   <a href="#getting-started">Getting started</a> &nbsp;·&nbsp;
-  <a href="#documentation">Documentation</a>
+  <a href="#documentation">Documentation</a> &nbsp;·&nbsp;
+  <a href="#acknowledgements">Acknowledgements</a>
 </p>
 
 ---
@@ -168,6 +169,20 @@ The frontend manages display, sound devices, input and user-facing tools. Hardwa
 | [Architecture](docs/ARCHITECTURE.md) | Hardware modules, mapper implementation and limitations |
 | [Compatibility](docs/COMPATIBILITY.md) | Complete SHA-256-indexed startup results |
 | [Changelog](docs/CHANGELOG.md) | Version history and release notes |
+
+## Acknowledgements
+
+**A huge thank you** to the developers and community behind these invaluable third-party projects and resources. Their work helped make CipherNES what it is today.
+
+| Project | Contribution |
+| :--- | :--- |
+| [AccuracyCoin](https://github.com/100thCoin/AccuracyCoin) & [TriCNES](https://github.com/100thCoin/TriCNES) — Chris “100th_Coin” Siebert | Independent hardware-accuracy testing and reference behavior for challenging PPU, APU and DMA timing. |
+| [AprNes](https://github.com/erspicu/AprNes) — erspicu | Additional behavioral reference for difficult DMC and DMA edge cases. |
+| [NESdev](https://www.nesdev.org/wiki/Nesdev_Wiki) — NESdev community | Extensive hardware documentation covering the NES CPU, PPU, cartridge mappers, Famicom Disk System and more. |
+
+Special thanks also go to the authors of independent NES test ROMs and the wider NES emulation and preservation community for sharing their knowledge and research.
+
+For full attribution and licensing information, see [Third-Party Notices](THIRD_PARTY_NOTICES.md).
 
 ## License
 
