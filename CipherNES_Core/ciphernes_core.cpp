@@ -10,16 +10,11 @@
 #include <cstdio>
 #include "platform_compat.h"
 
-#if defined(__linux__)
 #include <fcntl.h>
 #include <sys/syscall.h>
 #include <unistd.h>
 #ifndef MFD_CLOEXEC
 #define MFD_CLOEXEC 0x0001U
-#endif
-#elif defined(__APPLE__)
-#include <fcntl.h>
-#include <unistd.h>
 #endif
 
 #include "bus.h"
@@ -41,11 +36,25 @@ struct CIPHERNES_Handle {
     uint64_t toastUntilUtcMs = 0;
     std::vector<uint8_t> saveScratch;
     uint64_t frameCounter = 0;
+    int powerOnRamProfile = CIPHERNES_RAM_POWER_FAMICOM_PATTERN;
+
+    void initializePowerOnRam() {
+        if (powerOnRamProfile == CIPHERNES_RAM_POWER_ZERO) {
+            bus.ram.fill(0);
+            return;
+        }
+        // Repeat one observed Famicom SRAM cold-start pattern. Actual chips
+        // vary; deterministic approximation, never selected by ROM identity.
+        // 00 FF 00 FF 00 FF 00 FF FF 00 FF 00 FF 00 FF 00
+        for (size_t i = 0; i < bus.ram.size(); ++i)
+            bus.ram[i] = ((i ^ (i >> 3)) & 1u) ? 0xFFu : 0x00u;
+    }
 
     CIPHERNES_Handle() {
         cpu.connect(&bus);
         bus.cpu = &cpu;
         bus.apu.setSampleRate(audioSampleRate);
+        initializePowerOnRam();
         bus.reset(true);
     }
 };
@@ -70,13 +79,7 @@ CIPHERNES_API int ciphernes_get_api_version() {
 
 CIPHERNES_API const char* ciphernes_get_core_version_string() {
     // Keep stable for UI display and debugging.
-    #if defined(_WIN32)
-    return "CipherNES Core 1.0.2 (Windows, NTSC)";
-#elif defined(__APPLE__)
-    return "CipherNES Core 1.0.2 (macOS, NTSC)";
-#else
-    return "CipherNES Core 1.0.2 (Ubuntu, NTSC)";
-#endif
+    return "CipherNES Core 1.1 (Ubuntu, NTSC)";
 }
 
 static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_ptr<Cartridge>& c) {
@@ -85,6 +88,7 @@ static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_pt
     h->cart = c;
     h->bus.insertCartridge(h->cart);
     h->romLoaded = true;
+    h->initializePowerOnRam();
     h->bus.reset(true);
     return 1;
 }
@@ -106,51 +110,6 @@ CIPHERNES_API int ciphernes_load_rom_image(CIPHERNES_Handle* h, const uint8_t* i
     if (!h || !image_data || image_bytes < 16u) return 0;
     const std::string identity = (virtual_path && *virtual_path) ? std::string(virtual_path) : std::string("InMemoryROM.nes");
 
-#if defined(_WIN32)
-    char tempDirectory[MAX_PATH + 1] = {};
-    const DWORD tempLength = GetTempPathA(MAX_PATH, tempDirectory);
-    if (tempLength == 0 || tempLength > MAX_PATH) return 0;
-
-    char tempPath[MAX_PATH + 1] = {};
-    if (!GetTempFileNameA(tempDirectory, "PNS", 0, tempPath)) return 0;
-
-    {
-        std::ofstream out(tempPath, std::ios::binary | std::ios::trunc);
-        if (!out) {
-            DeleteFileA(tempPath);
-            return 0;
-        }
-        out.write(reinterpret_cast<const char*>(image_data), static_cast<std::streamsize>(image_bytes));
-        if (!out.good()) {
-            out.close();
-            DeleteFileA(tempPath);
-            return 0;
-        }
-    }
-
-    ciphernes_flush_replaced_cartridge(h);
-    std::shared_ptr<Cartridge> c = std::make_shared<Cartridge>(std::string(tempPath), identity);
-    DeleteFileA(tempPath);
-    return ciphernes_install_cartridge(h, c);
-#elif defined(__APPLE__)
-    char tempPath[] = "/tmp/ciphernes-inmemory-XXXXXX";
-    int fd = ::mkstemp(tempPath);
-    if (fd < 0) return 0;
-
-    uint32_t written = 0;
-    while (written < image_bytes) {
-        const ssize_t n = ::write(fd, image_data + written, static_cast<size_t>(image_bytes - written));
-        if (n < 0) { if (errno == EINTR) continue; ::close(fd); ::unlink(tempPath); return 0; }
-        if (n == 0) { ::close(fd); ::unlink(tempPath); return 0; }
-        written += static_cast<uint32_t>(n);
-    }
-    if (::close(fd) != 0) { ::unlink(tempPath); return 0; }
-
-    ciphernes_flush_replaced_cartridge(h);
-    std::shared_ptr<Cartridge> c = std::make_shared<Cartridge>(std::string(tempPath), identity);
-    ::unlink(tempPath);
-    return ciphernes_install_cartridge(h, c);
-#else
 #if defined(SYS_memfd_create)
     int fd = static_cast<int>(::syscall(SYS_memfd_create, "CipherNES_InMemory_ROM", MFD_CLOEXEC));
 #else
@@ -171,7 +130,6 @@ CIPHERNES_API int ciphernes_load_rom_image(CIPHERNES_Handle* h, const uint8_t* i
     std::shared_ptr<Cartridge> c = std::make_shared<Cartridge>(std::string(fdPath), identity);
     ::close(fd);
     return ciphernes_install_cartridge(h, c);
-#endif
 }
 
 CIPHERNES_API void ciphernes_unload_rom(CIPHERNES_Handle* h) {
@@ -196,9 +154,26 @@ CIPHERNES_API void ciphernes_reset_hard(CIPHERNES_Handle* h) {
     if (!h) return;
     // Preserve battery saves before resetting.
     if (h->cart) h->cart->flushSave();
-    // Approximate power cycle: clear RAM and reset all devices.
-    h->bus.ram.fill(0);
+    // Approximate power cycle: initialize CPU SRAM and reset all devices.
+    h->initializePowerOnRam();
     h->bus.reset(true);
+}
+
+CIPHERNES_API int ciphernes_set_power_on_ram_profile(CIPHERNES_Handle* h, int profile) {
+    if (!h || (profile != CIPHERNES_RAM_POWER_ZERO && profile != CIPHERNES_RAM_POWER_FAMICOM_PATTERN)) return 0;
+    h->powerOnRamProfile = profile;
+    return 1;
+}
+
+CIPHERNES_API int ciphernes_set_family_keyboard_connected(CIPHERNES_Handle* h, int connected) {
+    if (!h || (connected != 0 && connected != 1)) return 0;
+    h->bus.familyKeyboard.attach(connected != 0);
+    return 1;
+}
+CIPHERNES_API int ciphernes_set_family_keyboard_row(CIPHERNES_Handle* h, int row, uint8_t pressed) {
+    if (!h || row < 0 || row >= 9 || !h->bus.familyKeyboard.connected) return 0;
+    h->bus.familyKeyboard.keys[size_t(row)] = pressed;
+    return 1;
 }
 
 CIPHERNES_API int ciphernes_is_fds(CIPHERNES_Handle* h) {
@@ -345,8 +320,8 @@ CIPHERNES_API int ciphernes_load_state(CIPHERNES_Handle* h, const uint8_t* state
     if (!ciphernes_state::read_u32(p,end,magic)) return 0;
     if (!ciphernes_state::read_u32(p,end,ver)) return 0;
     if (magic != 0x53545047u) return 0;
-    // Backward compatible with v11 states (which omitted two timing latches).
-    if (ver != 11u && ver != CIPHERNES_STATE_VERSION) return 0;
+    // Accept earlier formats; v13 records MMC1 consecutive-write latch flags.
+    if (ver != 11u && ver != 12u && ver != 13u && ver != 14u && ver != 15u && ver != CIPHERNES_STATE_VERSION) return 0;
 
     bool turbo=false;
     uint64_t toastUntil=0;

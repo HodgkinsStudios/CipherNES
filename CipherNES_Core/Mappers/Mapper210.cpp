@@ -4,10 +4,10 @@
 #include <algorithm>
 #include <cstring>
 
-Mapper210::Mapper210(uint16_t p, uint16_t c, uint8_t submapper, bool batteryOrPrgRam)
+Mapper210::Mapper210(uint16_t p, uint16_t c, uint8_t submapper, bool batteryOrPrgRam, uint32_t bytes)
     : Mapper(p, c), variant(submapper == 1u ? Namco175 :
                            submapper == 2u ? Namco340 :
-                           batteryOrPrgRam ? Namco175 : Namco340) {
+                           batteryOrPrgRam ? Namco175 : Namco340), ramBytes(bytes) {
     reset();
 }
 
@@ -29,8 +29,8 @@ void Mapper210::reset() {
 
 bool Mapper210::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (addr >= 0x6000u && addr <= 0x7FFFu) {
-        if (variant != Namco175) return false;
-        mappedAddr = PRG_RAM_FLAG | uint32_t(addr & 0x1FFFu);
+        if (variant != Namco175 || !ramBytes) return false;
+        mappedAddr = PRG_RAM_FLAG | uint32_t((addr - 0x6000u) % ramBytes);
         return true;
     }
     if (addr < 0x8000u) return false;
@@ -46,8 +46,8 @@ bool Mapper210::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 bool Mapper210::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
     mappedAddr = 0;
     if (addr >= 0x6000u && addr <= 0x7FFFu) {
-        if (variant != Namco175) return false;
-        if (writeProtect & 0x01u) mappedAddr = PRG_RAM_FLAG | uint32_t(addr & 0x1FFFu);
+        if (variant != Namco175 || !ramBytes) return false;
+        if (writeProtect & 0x01u) mappedAddr = PRG_RAM_FLAG | uint32_t((addr - 0x6000u) % ramBytes);
         return true; // disabled writes are electrically ignored
     }
     if (addr < 0x8000u) return false;

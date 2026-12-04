@@ -5,7 +5,7 @@
 #include <vector>
 #include "Mapper.h"
 
-// J.Y. Company ASIC used by iNES mappers 90 and 211. This implements the
+// J.Y. Company ASIC used by iNES mappers 90, 209 and 211. This implements the
 // ASIC's PRG/CHR modes,
 // advanced nametable mapping, multiplier/register RAM and four IRQ sources.
 class MapperJY final : public Mapper {
@@ -21,6 +21,7 @@ public:
     bool ppuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
     bool ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) override;
     bool nametableRead(uint16_t addr, uint8_t& data) override;
+    void afterPpuRead(uint16_t addr, uint8_t data) override;
     bool nametableWrite(uint16_t addr, uint8_t data) override;
 
     uint8_t mirroringOverride() const override { return mirrorMode; }
@@ -51,7 +52,11 @@ private:
     uint8_t chrMode = 0;
     bool chrBlockMode = false;
     uint8_t chrBlock = 0;
-    bool mirrorChr = false;
+    bool mirrorChr = false; // MMC4-style CHR latch enable
+    uint8_t chrLatch[2]{};
+    uint8_t prgOuter = 0;
+    uint8_t accumulator = 0;
+    bool extendedMirroring = false;
 
     uint8_t mirroringReg = 0;
     bool advancedNtControl = false;
@@ -79,6 +84,8 @@ private:
     uint8_t regRam = 0;
 
     bool advancedNametables() const;
+    bool romNametable(uint8_t slot) const;
+    uint8_t ciramPage(uint8_t slot) const;
     uint8_t invertPrg(uint8_t value) const;
     uint16_t getChrReg(uint8_t index) const;
     void updatePrg();

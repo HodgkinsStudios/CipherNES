@@ -108,7 +108,7 @@ bool Mapper016::cpuMapWrite(uint16_t addr,uint32_t& mapped,uint8_t data) {
 
 bool Mapper016::ppuMapRead(uint16_t addr,uint32_t& mapped) {
     if(addr>0x1FFF)return false;
-    if(board==153 || board==157) {mapped=addr;return true;}
+    if(board==153 || board==157 || chrBanks==0) {mapped=addr;return true;}
     const uint16_t count=chrBanks ? uint16_t(chrBanks)*8u : 8u;
     const uint8_t slot=uint8_t((addr>>10)&7u);
     mapped=uint32_t(uint16_t(chrBank[slot])%count)*0x400u+(addr&0x3FFu);
@@ -117,7 +117,7 @@ bool Mapper016::ppuMapRead(uint16_t addr,uint32_t& mapped) {
 
 bool Mapper016::ppuMapWrite(uint16_t addr,uint32_t& mapped,uint8_t) {
     if(addr>0x1FFF || chrBanks!=0)return false;
-    if(board==153 || board==157) {mapped=addr;return true;}
+    if(board==153 || board==157 || chrBanks==0) {mapped=addr;return true;}
     const uint8_t slot=uint8_t((addr>>10)&7u);
     mapped=uint32_t(chrBank[slot]%8u)*0x400u+(addr&0x3FFu);
     return true;

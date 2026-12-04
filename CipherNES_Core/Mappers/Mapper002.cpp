@@ -12,7 +12,8 @@ void Mapper002::reset() {
 bool Mapper002::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     // PRG-RAM at $6000-$7FFF is common on UxROM boards
     if (addr >= 0x6000 && addr <= 0x7FFF) {
-        mappedAddr = Mapper::PRG_RAM_FLAG | uint32_t(addr & 0x1FFF);
+        if (!ramBytes) return false;
+        mappedAddr = Mapper::PRG_RAM_FLAG | (uint32_t(addr & 0x1FFF) % ramBytes);
         return true;
     }
 
@@ -33,14 +34,17 @@ bool Mapper002::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 bool Mapper002::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
     // PRG-RAM
     if (addr >= 0x6000 && addr <= 0x7FFF) {
-        mappedAddr = Mapper::PRG_RAM_FLAG | uint32_t(addr & 0x1FFF);
+        if (!ramBytes) return false;
+        mappedAddr = Mapper::PRG_RAM_FLAG | (uint32_t(addr & 0x1FFF) % ramBytes);
         (void)data;
         return true;
     }
 
     if (addr >= 0x8000) {
         // Bank select is lower bits; mask to available banks
-        prgBankSelect = data & 0x0F;
+        // Oversize UxROM with 512 KiB PRG wires D4 to ROM A18.
+        // Keep the original four-bit latch for smaller legacy boards.
+        prgBankSelect = data & (prgBanks == 32 ? 0x1F : 0x0F);
         if (prgBanks) prgBankSelect %= prgBanks;
         mappedAddr = 0; // no direct memory write
         return true;

@@ -23,7 +23,7 @@ uint32_t MapperAdditionalBoards::capabilities() const {
     uint32_t caps = 0;
     switch (mapperNumber) {
         case 8: case 13: case 42: case 43: case 50: case 51:
-        case 58: case 61: case 62: case 93: case 96: case 117:
+        case 58: case 59: case 61: case 62: case 93: case 96: case 117:
             caps |= MAPPER_CAP_MIRRORING;
             break;
         default: break;
@@ -34,6 +34,7 @@ uint32_t MapperAdditionalBoards::capabilities() const {
             break;
         default: break;
     }
+    if (mapperNumber == 59) caps |= MAPPER_CAP_CPU_DIRECT | MAPPER_CAP_CPU_PARTIAL_BUS;
     if (mapperNumber == 117 || mapperNumber == 96) caps |= MAPPER_CAP_PPU_ADDRESS_BUS;
     if (mapperNumber == 96) caps |= MAPPER_CAP_BUS_CONFLICT;
     return caps;
@@ -115,6 +116,9 @@ void MapperAdditionalBoards::reset(bool hardReset) {
         case 51:
             bank = 0; mode = 1; setChr8(0); update51();
             break;
+        case 59:
+            setPrg32(0); setChr8(0); mirrorMode = 1;
+            break;
         case 58:
         case 61:
         case 62:
@@ -147,13 +151,11 @@ void MapperAdditionalBoards::reset(bool hardReset) {
             prg8[0]=8; prg8[1]=9; prg8[2]=10; prg8[3]=11; setChr8(0); bank=0;
             break;
         case 133:
+        case 149:
             setPrg32(0); setChr8(0);
             break;
         case 162:
             regs[0]=3; regs[1]=0; regs[2]=0; regs[3]=7; setChr8(0); update162();
-            break;
-        case 164:
-            bank=0x0F; setPrg32(bank); setChr8(0);
             break;
         case 166:
             setChr8(0); update166();
@@ -269,6 +271,17 @@ void MapperAdditionalBoards::writeRegister(uint16_t addr, uint8_t data) {
             const uint16_t p=uint16_t(addr&7u);if(addr&0x40u){setPrg16(0,p);setPrg16(1,p);}else{setPrg16(0,uint16_t(p&6u));setPrg16(1,uint16_t((p&6u)+1u));}
             setChr8(uint16_t((addr>>3)&7u));mirrorMode=(addr&0x80u)?0u:1u;break;
         }
+        case 59: {
+            // T3H53/D1038: address latch, A9 locks until reset.
+            if (regs[0] & 2u) break;
+            regs[0] = uint8_t((addr >> 8) & 3u);
+            const uint16_t p = (addr >> 4) & 7u;
+            if (addr & 0x80u) { setPrg16(0,p); setPrg16(1,p); }
+            else { setPrg16(0,p & 6u); setPrg16(1,(p & 6u)+1u); }
+            setChr8(addr & 7u);
+            mirrorMode = (addr & 8u) ? 0u : 1u;
+            break;
+        }
         case 61: {
             const uint16_t p=uint16_t(((addr&0x0Fu)<<1)|((addr>>5)&1u));if(addr&0x10u){setPrg16(0,p);setPrg16(1,p);}else{setPrg16(0,uint16_t(p&0xFEu));setPrg16(1,uint16_t((p&0xFEu)+1u));}
             mirrorMode=(addr&0x80u)?0u:1u;break;
@@ -300,14 +313,26 @@ void MapperAdditionalBoards::writeRegister(uint16_t addr, uint8_t data) {
             break;
         case 133:
             if((addr&0x6100u)==0x4100u){setPrg32(uint16_t((data>>2)&1u));setChr8(uint16_t(data&3u));}break;
+        case 149:
+            // SA-0036: CPU D7 is wired to CHR A13, PRG is fixed.
+            setChr8(uint16_t(data >> 7)); break;
         case 162:
             if(addr>=0x5000u&&addr<=0x53FFu){regs[(addr>>8)&3u]=data;update162();}break;
-        case 164:
-            switch(addr&0x7300u){case 0x5000u:bank=uint8_t((bank&0xF0u)|(data&0x0Fu));setPrg32(bank);break;case 0x5100u:bank=uint8_t((bank&0x0Fu)|((data&0x0Fu)<<4));setPrg32(bank);break;default:break;}break;
         case 166:
             switch(addr&0xE000u){case 0x8000u:regs[0]=data&0x10u;break;case 0xA000u:regs[1]=data&0x1Cu;break;case 0xC000u:regs[2]=data&0x1Fu;break;case 0xE000u:regs[3]=data&0x1Fu;break;}update166();break;
         default: break;
     }
+}
+
+bool MapperAdditionalBoards::cpuPeekDirect(uint16_t addr, uint8_t& data) const {
+    if (mapperNumber != 59 || addr < 0x8000u || !(regs[0] & 1u)) return false;
+    // Only D0-D1 are driven by the menu jumper; default setting zero.
+    data &= 0xFCu;
+    return true;
+}
+
+bool MapperAdditionalBoards::cpuReadDirect(uint16_t addr, uint8_t& data) {
+    return cpuPeekDirect(addr, data);
 }
 
 bool MapperAdditionalBoards::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
@@ -331,14 +356,14 @@ bool MapperAdditionalBoards::cpuMapWrite(uint16_t addr,uint32_t& mappedAddr,uint
     bool handled=false;
     switch(mapperNumber){
         case 8: handled=(addr>=0x42FEu&&addr<=0x4517u)||addr>=0x8000u;break;
-        case 13:case 42:case 58:case 61:case 62:case 93:case 94:case 96:case 107:case 117:case 166:handled=addr>=0x8000u;break;
+        case 13:case 42:case 58:case 59:case 61:case 62:case 93:case 94:case 96:case 107:case 117:case 149:case 166:handled=addr>=0x8000u;break;
         case 43:handled=(addr>=0x4020u);break;
         case 46:case 51:handled=addr>=0x6000u;break;
         case 50:handled=addr>=0x4020u&&addr<=0x5FFFu;break;
         case 60:handled=false;break;
         case 120:handled=addr==0x41FFu;break;
         case 133:handled=addr>=0x4100u;break;
-        case 162:case 164:handled=addr>=0x5000u&&addr<=0x5FFFu;break;
+        case 162:handled=addr>=0x5000u&&addr<=0x5FFFu;break;
         default:handled=addr>=0x8000u;break;
     }
     if (!handled) {

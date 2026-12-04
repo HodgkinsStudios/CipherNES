@@ -3,7 +3,7 @@
 
 class Mapper073 final : public Mapper {
 public:
-    Mapper073(uint16_t prgBanks16k, uint16_t chrBanks8k) : Mapper(prgBanks16k, chrBanks8k) { reset(); }
+    Mapper073(uint16_t prgBanks16k, uint16_t chrBanks8k, uint32_t ramBytes) : Mapper(prgBanks16k, chrBanks8k), ramBytes(ramBytes) { reset(); }
     uint32_t capabilities() const override { return MAPPER_CAP_IRQ; }
     void reset() override;
     bool cpuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
@@ -17,6 +17,7 @@ public:
     void saveState(std::vector<uint8_t>& out) const override;
     bool loadState(const uint8_t*& p, const uint8_t* end) override;
 private:
+    const uint32_t ramBytes;
     uint16_t reloadValue = 0;
     uint16_t counter = 0;
     uint16_t prgPage = 0;

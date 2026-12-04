@@ -1,8 +1,8 @@
 #include "../state_io.h"
 #include "Mapper033.h"
 
-Mapper033::Mapper033(uint8_t prgBanks16k, uint8_t chrBanks8k)
-    : Mapper(prgBanks16k, chrBanks8k) {
+Mapper033::Mapper033(uint8_t prgBanks16k, uint8_t chrBanks8k, bool irqBoard)
+    : Mapper(prgBanks16k, chrBanks8k), tc0690(irqBoard) {
     prgBanks8k = uint32_t(prgBanks16k) * 2u;
 }
 
@@ -16,6 +16,8 @@ void Mapper033::reset() {
     chr1k[2] = 2;
     chr1k[3] = 3;
     mirrorMode = 0xFF;
+    irqLatch = irqCounter = a12Low = irqDelay = 0;
+    irqReload = irqEnabled = irqActive = lastA12 = false;
 }
 
 bool Mapper033::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
@@ -42,13 +44,24 @@ bool Mapper033::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 
 bool Mapper033::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
     (void)mappedAddr;
+    if (tc0690 && addr >= 0xC000) {
+        switch (addr & 0xE003) {
+            case 0xC000: irqLatch = data ^ 0xFFu; break;
+            case 0xC001: irqReload = true; break;
+            case 0xC002: irqEnabled = true; break;
+            case 0xC003: irqEnabled = false; irqClear(); break;
+            case 0xE000: mirrorMode = (data & 0x40) ? 0 : 1; break;
+            default: break;
+        }
+        return true;
+    }
     if (addr >= 0x8000 && addr <= 0xBFFF) {
         const uint16_t r = addr & 0xA003;
         switch (r) {
             case 0x8000: {
                 // .MPP PPPP: M=mirroring, P=PRG reg0
                 const bool m = (data & 0x40) != 0;
-                mirrorMode = m ? 0 : 1; // 0=H, 1=V
+                if (!tc0690) mirrorMode = m ? 0 : 1; // 0=H, 1=V
                 prgReg0 = data & 0x3F;
             } break;
             case 0x8001:
@@ -110,6 +123,28 @@ bool Mapper033::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t /*data*
     return false;
 }
 
+// TC0690 uses a filtered A12 counter and delayed IRQ assertion. The
+// 22-cycle delay follows the documented implementation reference; physical
+// silicon timing remains to be independently verified.
+void Mapper033::ppuAddressBus(uint16_t addr) {
+    if (!tc0690) return;
+    const bool a12 = (addr & 0x1000u) != 0;
+    if (!a12) { if (a12Low != 255) ++a12Low; }
+    else {
+        if (!lastA12 && a12Low >= 8) {
+            if (irqCounter == 0 || irqReload) irqCounter = irqLatch;
+            else --irqCounter;
+            irqReload = false;
+            if (irqCounter == 0 && irqEnabled && !irqActive && !irqDelay) irqDelay = 22;
+        }
+        a12Low = 0;
+    }
+    lastA12 = a12;
+}
+void Mapper033::cpuClock() {
+    if (irqDelay && --irqDelay == 0 && irqEnabled) irqActive = true;
+}
+
 // Exact mutable registers and IRQ state; constant ROM geometry is not serialized.
 void Mapper033::saveState(std::vector<uint8_t>& out) const {
     using namespace ciphernes_state;
@@ -119,6 +154,10 @@ void Mapper033::saveState(std::vector<uint8_t>& out) const {
     write_u16(out, chr2k0);
     write_u16(out, chr2k1);
     for (auto value : chr1k) write_u8(out, value);
+    if (tc0690) {
+        write_u8(out, irqLatch); write_u8(out, irqCounter); write_u8(out, a12Low); write_u8(out, irqDelay);
+        write_bool(out, irqReload); write_bool(out, irqEnabled); write_bool(out, irqActive); write_bool(out, lastA12);
+    }
 }
 bool Mapper033::loadState(const uint8_t*& p, const uint8_t* end) {
     using namespace ciphernes_state;
@@ -128,5 +167,7 @@ bool Mapper033::loadState(const uint8_t*& p, const uint8_t* end) {
     if (!read_u16(p, end, chr2k0)) return false;
     if (!read_u16(p, end, chr2k1)) return false;
     for (auto& value : chr1k) if (!read_u8(p, end, value)) return false;
+    if (tc0690 && !(read_u8(p,end,irqLatch) && read_u8(p,end,irqCounter) && read_u8(p,end,a12Low) && read_u8(p,end,irqDelay)
+        && read_bool(p,end,irqReload) && read_bool(p,end,irqEnabled) && read_bool(p,end,irqActive) && read_bool(p,end,lastA12))) return false;
     return true;
 }

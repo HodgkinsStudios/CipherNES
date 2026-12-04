@@ -12,7 +12,8 @@ void Mapper003::reset() {
 bool Mapper003::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     // Optional PRG-RAM at $6000-$7FFF
     if (addr >= 0x6000 && addr <= 0x7FFF) {
-        mappedAddr = Mapper::PRG_RAM_FLAG | uint32_t(addr & 0x1FFF);
+        if (!ramBytes) return false;
+        mappedAddr = Mapper::PRG_RAM_FLAG | (uint32_t(addr & 0x1FFF) % ramBytes);
         return true;
     }
 
@@ -26,7 +27,8 @@ bool Mapper003::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 bool Mapper003::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
     // Optional PRG-RAM at $6000-$7FFF
     if (addr >= 0x6000 && addr <= 0x7FFF) {
-        mappedAddr = Mapper::PRG_RAM_FLAG | uint32_t(addr & 0x1FFF);
+        if (!ramBytes) return false;
+        mappedAddr = Mapper::PRG_RAM_FLAG | (uint32_t(addr & 0x1FFF) % ramBytes);
         (void)data;
         return true;
     }

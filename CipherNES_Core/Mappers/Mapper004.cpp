@@ -19,7 +19,9 @@ static_assert(CIPHERNES_MMC3_IRQ_DELAY_DOTS >= 0 && CIPHERNES_MMC3_IRQ_DELAY_DOT
 // -----------------------------------------------------------------------------
 // Mapper004 (MMC3)
 // -----------------------------------------------------------------------------
-Mapper004::Mapper004(uint8_t prgBanks, uint8_t chrBanks) : Mapper(prgBanks, chrBanks) {
+Mapper004::Mapper004(uint8_t prgBanks, uint8_t chrBanks, uint32_t ramBytes,
+                     bool mmc6, bool fixedMirroring)
+    : Mapper(prgBanks, chrBanks), ramBytes(ramBytes), mmc6(mmc6), fixedMirroring(fixedMirroring) {
     reset();
 }
 
@@ -33,6 +35,7 @@ void Mapper004::reset() {
     // Standard mapper-4 boards expose PRG-RAM at power-on; $A001 can then
     // disable or write-protect it. Blargg's status channel relies on this.
     prgRamEnabled = true;
+    mmc6Protect = 0;
     prgRamWriteProtected = false;
 
     irqLatch = 0;
@@ -107,10 +110,25 @@ void Mapper004::updateBanks() {
     }
 }
 
+// MMC6 drives zero on a disabled half only when the other half is readable.
+// With neither half readable (or master enable off), the bus is undriven.
+bool Mapper004::cpuReadDirect(uint16_t addr, uint8_t& data) {
+    if (!mmc6 || addr < 0x7000 || addr > 0x7FFF || !(bankSelect & 0x20)) return false;
+    const uint8_t readBit = (addr & 0x0200) ? 0x80 : 0x20;
+    if ((mmc6Protect & 0xA0) && !(mmc6Protect & readBit)) { data = 0; return true; }
+    return false;
+}
+
 bool Mapper004::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (addr >= 0x6000 && addr <= 0x7FFF) {
-        if (prgRamEnabled) {
-            mappedAddr = Mapper::PRG_RAM_FLAG | uint32_t(addr & 0x1FFF);
+        if (mmc6) {
+            const uint8_t readBit = (addr & 0x0200) ? 0x80 : 0x20;
+            if (addr < 0x7000 || !(bankSelect & 0x20) || !(mmc6Protect & readBit)) return false;
+            mappedAddr = Mapper::PRG_RAM_FLAG | uint32_t(addr & 0x03FF);
+            return true;
+        }
+        if (ramBytes && prgRamEnabled) {
+            mappedAddr = Mapper::PRG_RAM_FLAG | (uint32_t(addr & 0x1FFF) % ramBytes);
             return true;
         }
         return false;
@@ -138,8 +156,17 @@ bool Mapper004::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 bool Mapper004::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
     // PRG-RAM
     if (addr >= 0x6000 && addr <= 0x7FFF) {
+        mappedAddr = 0;
+        if (mmc6) {
+            if (addr < 0x7000) return false;
+            const uint8_t both = (addr & 0x0200) ? 0xC0 : 0x30;
+            if ((bankSelect & 0x20) && (mmc6Protect & both) == both)
+                mappedAddr = Mapper::PRG_RAM_FLAG | uint32_t(addr & 0x03FF);
+            return true;
+        }
+        if (!ramBytes) return false;
         if (prgRamEnabled && !prgRamWriteProtected) {
-            mappedAddr = Mapper::PRG_RAM_FLAG | uint32_t(addr & 0x1FFF);
+            mappedAddr = Mapper::PRG_RAM_FLAG | (uint32_t(addr & 0x1FFF) % ramBytes);
             return true;
         }
         return true; // handled (ignored)
@@ -149,6 +176,7 @@ bool Mapper004::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
         if ((addr & 0x0001) == 0) {
             // Bank select
             bankSelect = data;
+            if (mmc6 && !(data & 0x20)) mmc6Protect = 0;
             prgMode = (data >> 6) & 0x01;
             chrMode = (data >> 7) & 0x01;
             updateBanks();
@@ -166,11 +194,15 @@ bool Mapper004::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
         if ((addr & 0x0001) == 0) {
             // Mirroring: MMC3 bit0 => 0=vertical, 1=horizontal
             // Cartridge::mirroringOverride() expects 0=HORIZONTAL, 1=VERTICAL.
-            mirrorMode = (data & 0x01) ? 0 : 1;
+            if (!fixedMirroring) mirrorMode = (data & 0x01) ? 0 : 1;
         } else {
             // PRG-RAM protect
-            prgRamEnabled = (data & 0x80) != 0;
-            prgRamWriteProtected = (data & 0x40) != 0;
+            if (mmc6) {
+                if (bankSelect & 0x20) mmc6Protect = data & 0xF0;
+            } else {
+                prgRamEnabled = (data & 0x80) != 0;
+                prgRamWriteProtected = (data & 0x40) != 0;
+            }
         }
         mappedAddr = 0;
         return true;
@@ -261,8 +293,14 @@ void Mapper004::saveState(std::vector<uint8_t>& out) const {
     write_u8(out, prgMode);
     write_u8(out, chrMode);
     write_u8(out, mirrorMode);
-    write_bool(out, prgRamEnabled);
-    write_bool(out, prgRamWriteProtected);
+    if (mmc6) {
+        // Same two serialized bytes as the ordinary MMC3 protection fields.
+        write_u8(out, mmc6Protect);
+        write_u8(out, 0);
+    } else {
+        write_bool(out, prgRamEnabled);
+        write_bool(out, prgRamWriteProtected);
+    }
 
     write_u8(out, irqLatch);
     write_u8(out, irqCounter);
@@ -284,8 +322,14 @@ bool Mapper004::loadState(const uint8_t*& p, const uint8_t* end) {
     if (!read_u8(p,end,prgMode)) return false;
     if (!read_u8(p,end,chrMode)) return false;
     if (!read_u8(p,end,mirrorMode)) return false;
-    if (!read_bool(p,end,prgRamEnabled)) return false;
-    if (!read_bool(p,end,prgRamWriteProtected)) return false;
+    if (mmc6) {
+        uint8_t ignored = 0;
+        if (!read_u8(p,end,mmc6Protect) || !read_u8(p,end,ignored)) return false;
+        mmc6Protect &= (bankSelect & 0x20) ? 0xF0 : 0;
+    } else {
+        if (!read_bool(p,end,prgRamEnabled)) return false;
+        if (!read_bool(p,end,prgRamWriteProtected)) return false;
+    }
 
     if (!read_u8(p,end,irqLatch)) return false;
     if (!read_u8(p,end,irqCounter)) return false;

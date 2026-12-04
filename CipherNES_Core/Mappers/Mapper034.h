@@ -3,11 +3,13 @@
 #include <cstdint>
 #include "Mapper.h"
 
-// Mapper 34 (BNROM/NINA-001 family). This implements the common BNROM
-// behavior used by 32KB PRG bank switching test ROMs.
+// Mapper 34 combines two unrelated discrete-logic cartridge boards.
 class Mapper034 final : public Mapper {
 public:
-    Mapper034(uint8_t prgBanks, uint8_t chrBanks) : Mapper(prgBanks, chrBanks) { reset(); }
+    Mapper034(uint16_t prgBanks, uint16_t chrBanks, uint8_t submapper = 0)
+        : Mapper(prgBanks, chrBanks), nina(submapper == 1 || (submapper == 0 && chrBanks > 1)) { reset(); }
+
+    uint32_t capabilities() const override { return nina ? 0u : MAPPER_CAP_BUS_CONFLICT; }
 
     void reset() override;
 
@@ -21,6 +23,7 @@ public:
     bool loadState(const uint8_t*& p, const uint8_t* end) override;
 
 private:
+    const bool nina;
     uint8_t prgBankSelect = 0;
     uint8_t chrBank0 = 0;
     uint8_t chrBank1 = 1;

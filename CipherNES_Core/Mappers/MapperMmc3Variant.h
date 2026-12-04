@@ -46,6 +46,7 @@ private:
     bool prgRamEnabled = true;
     bool prgRamWriteProtected = false;
     uint8_t variantMirror = 0xFF;
+    uint8_t mapper208Prg = 0x11; // normalized 32 KiB PRG bank/mirroring latch
     uint8_t resetCounter = 0; // mapper 128 Reset-TxROM outer bank
     std::array<uint8_t, 0x800> ntRam{};
 

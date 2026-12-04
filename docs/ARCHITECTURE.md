@@ -3,15 +3,13 @@
 ## Boundaries
 
 ```text
-Linux (SDL2)  ─┐
-Windows (Win32/SDL2) ───► CipherNES_Core (native C++) ───► frame/audio/state
-macOS (Cocoa/SDL2) ─┘          │
-                               └─ CPU · PPU · APU · bus · DMA · cartridge · FDS
+Linux (SDL2) ───► CipherNES_Core (native C++) ───► frame/audio/state
+                      └─ CPU · PPU · APU · bus · DMA · cartridge · FDS
 ```
 
-`CipherNES_Core/ciphernes_core.h` declares the C-compatible public interface; `ciphernes_get_api_version()` should match the header's `CIPHERNES_API_VERSION` (currently **11**). The ABI exposes create/destroy, cartridge and disk loading, frame and clock stepping with controller bytes, framebuffer/PCM access, audio settings, resets and state serialization. The core is compiled into each platform's executable. A dynamic shared-library distribution is not implied by this structure.
+`CipherNES_Core/ciphernes_core.h` declares the C-compatible public interface; `ciphernes_get_api_version()` should match the header's `CIPHERNES_API_VERSION` (currently **12**). The ABI exposes create/destroy, cartridge and disk loading, frame and clock stepping with controller bytes, framebuffer/PCM access, audio settings, resets and state serialization. The core is compiled into the Linux executable. A dynamic shared-library distribution is not implied by this structure.
 
-Frontends own SDL2 display/audio devices, frame pacing, file dialogs, user controllers, configuration, screenshots, rewind/fast-forward, TAS management, capture and save-file UI. They must not duplicate hardware timing rules.
+The frontend owns SDL2 display/audio devices, frame pacing, file dialogs, user controllers, configuration, screenshots, rewind/fast-forward, TAS management, capture and save-file UI. It must not duplicate hardware timing rules.
 
 ## Hardware components
 
@@ -25,15 +23,25 @@ The core uses an NTSC-oriented master-clock model, not host frame duration, for 
 
 ## Mapper system
 
-Mapper implementations live in `CipherNES_Core/Mappers/`, registered by the cartridge factory in `CipherNES_Core/cartridge.cpp`. **156 mapper/disk IDs are registered** in synthetic smoke checks; this is not equivalent to 156 fully accurate boards.
+Mapper implementations live in `CipherNES_Core/Mappers/`, registered by the cartridge factory in `CipherNES_Core/cartridge.cpp`. Registration of a mapper ID does not imply complete accuracy for all board variants.
 
 Examples include NROM (0), MMC1/SxROM (1), UxROM (2), CNROM (3), MMC3/MMC6 (4), MMC5 (5), AxROM (7), MMC2 (9), MMC4 (10), VRC6 (24/26), and additional clone/multicart hardware. Supported board paths can model PRG/CHR bank maps, PRG RAM, mirroring, IRQ counters, expansion audio, scanline/fetch-visible behavior and per-mapper persistent state.
 
 **MMC3 hardware variants:** IRQ behavior differs across early/late chip revisions. Select the correct emulator revision profile when running silicon-specific tests; a mismatch of test and profile is not automatically an emulator bug.
 
+### MMC5 implementation and accuracy boundaries
+
+- Legacy DiskDude! headers are normalized and documented MMC5 board geometry is selected using the legacy PRG+CHR CRC database; explicit NES 2.0 metadata takes precedence. Battery persistence preserves the configured physical RAM layout.
+- Raster IRQ logic detects repeated nametable reads and observes M2 inactivity and relevant CPU bus transactions. Pending and enable are independent. Extended attributes, ExRAM modes 0/1 PPU writes, CHR-bank selection and vertical split substitution are modeled; split timing still relies partly on PPU fetch position.
+- Expansion pulse envelope/length clocks use an M2/7424 divider inferred from die analysis. The length reload table, PCM and multiplier have focused synthetic coverage. Audio phase and amplitude are not calibrated against physical hardware.
+- Selective soft reset preserves documented latches and pending state where appropriate. Debug peeks do not acknowledge IRQs, snoop vectors or update PCM. MMC5A timer counts M2 rises (including DMA), asserts its own level IRQ, and supports non-destructive peek. Tagged timer state supports reading the previous timer-less state layout.
+- Outstanding hardware questions include startup IRQ phase, split mid-frame writes and independent counters, unusual nametable/CHR and CPU/PPU collisions, partial-bus electrical behavior, revision selection, GPIO/peripheral strobes, abnormal A0/M2 detection, electrical reset/power-on behavior and expansion audio calibration. Default MMC5A revision selection is an assumption, not independently verified for every board.
+
+Run `bash tests/build_mmc5_tests.sh` for the ROM-free synthetic and integration suite in the development source tree. It covers WRAM, raster/registers, CPU/PPU integration, precision, reset/peek/open bus and timer behavior. These checks do not establish hardware-cycle perfection.
+
 ### Known accuracy boundaries
 
-Fine scanline rendering, sprite evaluation/overflow, composite-video presentation, rare mapper revisions and certain analog/audio behaviors remain under investigation. There are also original ROM fixtures with contradictory or outdated hardware expectations. See [testing](TESTING.md) for the current categorized regression results.
+Fine scanline rendering, sprite evaluation/overflow, composite-video presentation, rare mapper revisions and certain analog/audio behaviors remain under investigation. There are also original ROM fixtures with contradictory or outdated hardware expectations. 
 
 ## Portable timeline
 

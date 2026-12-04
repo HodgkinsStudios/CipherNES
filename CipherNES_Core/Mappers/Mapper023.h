@@ -7,11 +7,14 @@
 // accepts the non-overlapping address aliases used by both known variants.
 class Mapper023 final : public Mapper {
 public:
-    Mapper023(uint16_t prgBanks16k, uint16_t chrBanks8k, uint16_t mapperNumber = 23, uint8_t submapperNumber = 0);
+    Mapper023(uint16_t prgBanks16k, uint16_t chrBanks8k, uint16_t mapperNumber = 23, uint8_t submapperNumber = 0, uint32_t ramBytes = 8192u, bool exactBoard = false);
 
     uint32_t capabilities() const override {
-        return MAPPER_CAP_MIRRORING | (vrc2Only ? 0u : MAPPER_CAP_IRQ);
+        return MAPPER_CAP_MIRRORING | (vrc2Only ? 0u : MAPPER_CAP_IRQ) |
+               (hasLatch ? MAPPER_CAP_CPU_DIRECT | MAPPER_CAP_CPU_PARTIAL_BUS : 0u);
     }
+    bool cpuReadDirect(uint16_t addr, uint8_t& data) override;
+    uint32_t saveStateVersion() const override { return exactBoard ? 2u : 1u; }
     bool cpuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
     bool cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) override;
     bool ppuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
@@ -30,6 +33,12 @@ private:
     const uint16_t mapperNumber;
     const uint8_t submapperNumber;
     const bool vrc2Only;
+    const uint32_t ramBytes;
+    const bool exactBoard;
+    const bool hasLatch;
+    bool ramEnabled = false;
+    uint8_t latch = 0;
+    bool mapRam(uint16_t addr, uint32_t& mappedAddr) const;
 
     uint8_t mirrorMode = 0xFF;
     uint32_t prgBanks8k = 0;

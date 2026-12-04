@@ -7,6 +7,10 @@ void Mapper032::reset() {
 }
 
 bool Mapper032::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
+    if (addr >= 0x6000 && addr < 0x8000 && ramBytes) {
+        mappedAddr = PRG_RAM_FLAG | ((addr - 0x6000u) % ramBytes);
+        return true;
+    }
     if (addr < 0x8000) return false;
     const uint16_t count = prg8kCount() ? prg8kCount() : 1;
     const uint16_t fixedSecondLast = count >= 2 ? uint16_t(count - 2) : 0;
@@ -21,6 +25,10 @@ bool Mapper032::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 }
 
 bool Mapper032::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
+    if (addr >= 0x6000 && addr < 0x8000 && ramBytes) {
+        mappedAddr = PRG_RAM_FLAG | ((addr - 0x6000u) % ramBytes);
+        return true;
+    }
     if (addr < 0x8000) return false;
     if ((addr & 0xF000) == 0x8000) {
         // Irem G-101 decodes only A15..A12: all $8000-$8FFF

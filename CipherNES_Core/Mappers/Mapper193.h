@@ -11,6 +11,8 @@ public:
         reset();
     }
 
+    uint32_t capabilities() const override { return MAPPER_CAP_MIRRORING; }
+    uint8_t mirroringOverride() const override { return mirrorMode; }
     void reset() override;
     bool cpuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
     bool cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) override;
@@ -22,5 +24,6 @@ public:
 
 private:
     uint8_t prg = 0;
+    uint8_t mirrorMode = 0;
     uint16_t chr2k[4]{};
 };

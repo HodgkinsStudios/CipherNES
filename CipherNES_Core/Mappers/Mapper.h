@@ -27,7 +27,9 @@ enum MapperCapability : uint32_t {
     // Post-process a byte after normal PRG-ROM/PRG-RAM mapping. Used by
     // protection hardware such as mapper 254 without putting RAM ownership
     // inside the mapper object.
-    MAPPER_CAP_CPU_READ_FILTER    = 1u << 14
+    MAPPER_CAP_CPU_READ_FILTER    = 1u << 14,
+    // Direct CPU reads may drive only selected data lines.
+    MAPPER_CAP_CPU_PARTIAL_BUS = 1u << 15
 };
 
 // Base class for mappers. Responsible for translating CPU/PPU addresses
@@ -40,6 +42,9 @@ public:
     // Mixed CHR-ROM/CHR-RAM boards use bit 30 to select the cartridge's
     // dedicated CHR-RAM array; low 30 bits are the byte index.
     static constexpr uint32_t CHR_RAM_FLAG = 0x40000000u;
+    // Pattern read is decoded but no device drives the external PPU data bus.
+    static constexpr uint32_t CHR_OPEN_BUS = 0xFFFFFFFFu;
+    static constexpr uint32_t CHR_OPEN_BUS_D0_PULLUP = 0xFFFFFFFEu;
 
     Mapper(uint16_t prgBanks, uint16_t chrBanks) : prgBanks(prgBanks), chrBanks(chrBanks) {}
     virtual ~Mapper() = default;
@@ -58,6 +63,7 @@ public:
     // handled the read/write without mapping to PRG/PRG-RAM. Existing mappers
     // keep the default false behavior unless the mapper owns direct CPU registers.
     virtual bool cpuReadDirect(uint16_t /*addr*/, uint8_t& /*data*/) { return false; }
+    virtual bool cpuPeekDirect(uint16_t /*addr*/, uint8_t& /*data*/) const { return false; }
     virtual bool cpuWriteDirect(uint16_t /*addr*/, uint8_t /*data*/) { return false; }
     virtual void cpuFilterRead(uint16_t /*addr*/, uint8_t& /*data*/) {}
 

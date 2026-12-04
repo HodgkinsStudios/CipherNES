@@ -2,7 +2,7 @@
 
 CipherNES is distributed under the MIT License in `LICENSE`.
 
-CipherNES was developed and validated using public NES hardware documentation plus independent test and reference projects. The public source repository deliberately includes no `TEST_ROMS/` directory, independent test-ROM binaries, test runners or diagnostic development tools; those remain external to release sources. Their individual licenses and redistribution rights have not been confirmed, and they are **not** covered by the CipherNES MIT license. Do not make the ROM-inclusive tree public until permissions have been reviewed.
+CipherNES was developed and validated using public NES hardware documentation plus independent test and reference projects. The public source repository deliberately includes no `TEST_ROMS/` directory, independent test-ROM binaries, external test runners or external diagnostic development tools; those remain outside release sources. The included ROM-free regression programs are project source, not bundled third-party ROMs. Their individual licenses and redistribution rights have not been confirmed, and they are **not** covered by the CipherNES MIT license. Do not make the ROM-inclusive tree public until permissions have been reviewed.
 
 ## AccuracyCoin / TriCNES
 
@@ -33,3 +33,7 @@ All ROM binaries, authorship and any licenses remain with their respective
 authors. Possession of third-party test images is not an authorization to
 redistribute them publicly. The normal ROM-free source and release ZIPs do
 not bundle test ROMs or an FDS BIOS.
+
+Legacy Bandai and (CP009 onward) Namco physical-board metadata: factual ROM payload CRC / PCB configuration records from the user-supplied nesrecomp-master/common/nes_known_dumps.inc, sourced there from Mesen2 MesenNesDB revision b9fa69ddc6d0. No emulator code imported.
+
+CP017 adds Taito TC0690 factual board identity CRC records from the same supplied NES 2.0 catalog; the independently catalogued 40C0AD47 geometry correction is documented at https://forums.nesdev.org/viewtopic.php?p=173262. Mapper implementation written in CipherNES; no external emulator code copied.

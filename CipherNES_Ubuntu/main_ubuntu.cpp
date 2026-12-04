@@ -52,17 +52,10 @@ const int MENU_BAR_H = 38;
 const int STATUS_BAR_H = 30;
 const int MENU_ITEM_H = 32;
 
-#if defined(__APPLE__)
-const char* PLATFORM_DISPLAY_NAME = "macOS";
-const char* PLATFORM_WINDOW_TITLE = "CipherNES - macOS";
-const char* PLATFORM_SPLASH_TITLE = "CIPHERNES FOR MACOS";
-const char* PLATFORM_SDL_MAPPING_TAG = "Mac OS X";
-#else
 const char* PLATFORM_DISPLAY_NAME = "Ubuntu";
 const char* PLATFORM_WINDOW_TITLE = "CipherNES - Ubuntu";
 const char* PLATFORM_SPLASH_TITLE = "CIPHERNES FOR UBUNTU";
 const char* PLATFORM_SDL_MAPPING_TAG = "Linux";
-#endif
 
 enum CommandId {
     CMD_NONE = 0, CMD_LOAD_ROM = 100, CMD_SOFT_RESET = 101, CMD_HARD_RESET = 102, CMD_QUIT = 103,
@@ -267,19 +260,7 @@ struct SDLApi {
     }
 
     bool load() {
-#if defined(__APPLE__)
-        const char* overridePath = std::getenv("CIPHERNES_SDL2_LIBRARY");
-        if (overridePath && *overridePath) library = dlopen(overridePath, RTLD_NOW | RTLD_LOCAL);
-        const char* names[] = {
-            "@executable_path/../Frameworks/libSDL2-2.0.0.dylib",
-            "@executable_path/../Frameworks/libSDL2.dylib",
-            "libSDL2-2.0.0.dylib", "libSDL2.dylib",
-            "/opt/homebrew/opt/sdl2/lib/libSDL2-2.0.0.dylib",
-            "/usr/local/opt/sdl2/lib/libSDL2-2.0.0.dylib"
-        };
-#else
         const char* names[] = { "libSDL2-2.0.so.0", "libSDL2.so" };
-#endif
         for (size_t i = 0; i < sizeof(names) / sizeof(names[0]) && !library; ++i)
             library = dlopen(names[i], RTLD_NOW | RTLD_LOCAL);
         if (!library) return false;
@@ -392,7 +373,7 @@ std::string safeTemporaryRomName(const std::string& entryName) {
         const unsigned char c = static_cast<unsigned char>(name[i]);
         safe += (std::isalnum(c) || c == '.' || c == '_' || c == '-') ? char(c) : '_';
     }
-    if (safe.empty() || !(hasExtension(safe, ".nes") || hasExtension(safe, ".fds") || hasExtension(safe, ".qd")))
+    if (safe.empty() || !(hasExtension(safe, ".nes") || hasExtension(safe, ".unf") || hasExtension(safe, ".unif") || hasExtension(safe, ".fds") || hasExtension(safe, ".qd")))
         safe = "archive_rom.nes";
     return safe;
 }
@@ -845,8 +826,7 @@ void drawTextBox(SDLApi& sdl, SDL_Renderer* renderer, const SDL_Rect& rect, cons
 }
 
 // Display the native desktop file/folder chooser. No embedded file browser.
-// Linux uses the desktop's file chooser (zenity or KDE kdialog), macOS uses
-// the standard AppleScript-backed Cocoa open panel. Commands are fixed strings.
+// Linux uses the desktop file chooser (zenity or KDE kdialog). Commands are fixed strings.
 std::string readDialogCommand(const char* command) {
     FILE* pipe = popen(command, "r");
     if (!pipe) return std::string();
@@ -859,12 +839,6 @@ std::string readDialogCommand(const char* command) {
     return result;
 }
 std::string nativeSelectPath(int kind, SDL_Window*) {
-#if defined(__APPLE__)
-    if (kind == 4) return readDialogCommand("osascript -e 'POSIX path of (choose folder with prompt \"Choose AVI output folder\")' 2>/dev/null");
-    return readDialogCommand(kind == 5 ?
-        "osascript -e 'POSIX path of (choose file with prompt \"Open CipherNES TAS recording\")' 2>/dev/null" :
-        "osascript -e 'POSIX path of (choose file with prompt \"Open NES ROM\")' 2>/dev/null");
-#else
     const bool useZenity = std::system("command -v zenity >/dev/null 2>&1") == 0;
     if (kind == 4)
         return readDialogCommand(useZenity ?
@@ -875,9 +849,8 @@ std::string nativeSelectPath(int kind, SDL_Window*) {
             "zenity --file-selection --title='Open CipherNES TAS recording' --file-filter='CipherNES recordings | *.ci' 2>/dev/null" :
             "kdialog --getopenfilename . '*.ci' 2>/dev/null");
     return readDialogCommand(useZenity ?
-        "zenity --file-selection --title='Open NES ROM' --file-filter='NES ROMs | *.nes *.fds *.qd *.zip' 2>/dev/null" :
-        "kdialog --getopenfilename . '*.nes *.fds *.qd *.zip' 2>/dev/null");
-#endif
+        "zenity --file-selection --title='Open NES ROM' --file-filter='NES ROMs | *.nes *.unf *.unif *.fds *.qd *.zip' 2>/dev/null" :
+        "kdialog --getopenfilename . '*.nes *.unf *.unif *.fds *.qd *.zip' 2>/dev/null");
 }
 
 class App {
@@ -1120,11 +1093,7 @@ void App::toast(const std::string& message, Uint32 milliseconds) {
 
 bool App::initialize() {
     if (!sdl.load()) {
-#if defined(__APPLE__)
-        std::cerr << "CipherNES could not load the bundled SDL2 runtime.\n";
-#else
         std::cerr << "CipherNES needs the Ubuntu SDL2 runtime (package libsdl2-2.0-0).\n";
-#endif
         return false;
     }
     if (sdl.Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER | SDL_INIT_EVENTS | SDL_INIT_TIMER) != 0) {
@@ -1135,9 +1104,7 @@ bool App::initialize() {
     performanceSecondsPerTick = performanceFrequency ? 1.0 / double(performanceFrequency) : 0.0;
     sdl.SetHint("SDL_RENDER_SCALE_QUALITY", "nearest");
     sdl.SetHint("SDL_RENDER_BATCHING", "1");
-#if !defined(__APPLE__)
     sdl.SetHint("SDL_VIDEO_X11_NET_WM_BYPASS_COMPOSITOR", "1");
-#endif
     sdl.SetHint("SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS", "0");
     window = sdl.CreateWindow(PLATFORM_WINDOW_TITLE, SDL_WINDOWPOS_CENTERED_MASK, SDL_WINDOWPOS_CENTERED_MASK,
         1280, 820, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI);
@@ -2183,13 +2150,11 @@ bool App::encodeGameGenie(std::string& code) const {
 void App::openBrowser(int kind) {
     // Release SDL UI menus before displaying the operating system's dialog.
     activeMenu = activeSubmenu = -1;
-#if defined(__linux__)
     if (std::system("command -v zenity >/dev/null 2>&1") != 0 &&
         std::system("command -v kdialog >/dev/null 2>&1") != 0) {
         toast("INSTALL ZENITY OR KDIALOG FOR NATIVE FILE SELECTION", 3500);
         return;
     }
-#endif
     const std::string path = nativeSelectPath(kind, window);
     if (path.empty()) return;
     if (kind == 0) loadRom(path);
@@ -2513,7 +2478,7 @@ void App::handleEvents() {
             }
         }
         else if (event.type == SDL_DROPFILE) {
-            if (event.drop.file) { std::string path = event.drop.file; if (hasExtension(path, ".nes") || hasExtension(path, ".fds") || hasExtension(path, ".qd") || hasExtension(path, ".zip")) loadRom(path); else if (hasExtension(path, ".ci") && romLoaded && tasMode == TAS_IDLE) startTasPlayback(path); sdl.Free(event.drop.file); }
+            if (event.drop.file) { std::string path = event.drop.file; if (hasExtension(path, ".nes") || hasExtension(path, ".unf") || hasExtension(path, ".unif") || hasExtension(path, ".fds") || hasExtension(path, ".qd") || hasExtension(path, ".zip")) loadRom(path); else if (hasExtension(path, ".ci") && romLoaded && tasMode == TAS_IDLE) startTasPlayback(path); sdl.Free(event.drop.file); }
         } else if (event.type == SDL_CONTROLLERDEVICEADDED || event.type == SDL_CONTROLLERDEVICEREMOVED ||
                    event.type == SDL_CONTROLLERDEVICEREMAPPED || event.type == SDL_JOYDEVICEADDED || event.type == SDL_JOYDEVICEREMOVED) {
             refreshControllers = true;
@@ -2669,8 +2634,8 @@ void App::drawInfoScreen(int outW, int outH) {
     drawText(sdl, renderer, textX, panel.y + 66, "CIPHERNES", textScale, 220, 188, 255);
     drawText(sdl, renderer, textX, panel.y + 128, "HODGKINSSTUDIOS", 2, 237, 240, 252);
     drawText(sdl, renderer, textX, panel.y + 179, "NES / FAMICOM EMULATOR", 2, 190, 213, 229);
-    drawText(sdl, renderer, textX, panel.y + 220, "VERSION 1.0.2", 2, 255, 204, 120);
-    drawText(sdl, renderer, textX, panel.y + 259, "LINUX / WINDOWS / MACOS", 2, 174, 194, 214);
+    drawText(sdl, renderer, textX, panel.y + 220, "VERSION 1.1", 2, 255, 204, 120);
+    drawText(sdl, renderer, textX, panel.y + 259, "LINUX", 2, 174, 194, 214);
     drawText(sdl, renderer, textX, panel.y + 295, "ESC OR CLICK TO RETURN", 2, 128, 159, 185);
 }
 
@@ -3072,9 +3037,7 @@ int App::runControllerSelfTest() {
     closeControllers();
     detachVirtual(virtualIndex);
     // This command-line self-test exits immediately, so there is no reason to
-    // rescan physical HID devices after detaching the virtual controller. On
-    // headless macOS CI runners that extra rescan can block in the host HID
-    // stack even though all controller assertions have already completed.
+    // rescan physical HID devices after detaching the virtual controller.
     if (!ok) {
         std::cerr << "Controller self-test FAILED.\n";
         return 5;
@@ -3172,12 +3135,6 @@ bool enterRuntimeDirectory() {
         std::cerr << "Could not create CipherNES user-data folders: " << ciphernes_runtime_directory() << "\n";
         return false;
     }
-#if defined(__APPLE__)
-    if (!ciphernes_prepare_embedded_macos_runtime()) {
-        std::cerr << "Could not initialise the bundled macOS SDL2 runtime.\n";
-        return false;
-    }
-#endif
     const std::string directory = ciphernes_runtime_directory();
     if (chdir(directory.c_str()) != 0) {
         std::cerr << "Could not enter CipherNES user-data directory: " << directory << "\n";
@@ -3188,20 +3145,16 @@ bool enterRuntimeDirectory() {
 
 void printUsage() {
     std::cout << "CipherNES " << PLATFORM_DISPLAY_NAME << "\n"
-              << "Usage: CipherNES [game.nes|disk.fds|disk.qd|archive.zip]\n"
-              << "       CipherNES --validate [game.nes|disk.fds|disk.qd|archive.zip] [frames] [--mmc3-irq=nec|sharp]\n"
+              << "Usage: CipherNES [game.nes|game.unf|disk.fds|disk.qd|archive.zip]\n"
+              << "       CipherNES --validate [game.nes|game.unf|disk.fds|disk.qd|archive.zip] [frames] [--mmc3-irq=nec|sharp]\n"
               << "       CipherNES --capture-image game.nes screenshot.png [frames]  (headless)\n"
-              << "       CipherNES --benchmark [game.nes|disk.fds|disk.qd|archive.zip] [frames] [--mmc3-irq=nec|sharp]\n"
+              << "       CipherNES --benchmark [game.nes|game.unf|disk.fds|disk.qd|archive.zip] [frames] [--mmc3-irq=nec|sharp]\n"
               << "       CipherNES --barcode UPC_OR_EAN_DIGITS game.nes [frames] [scan-frame]  (headless)\n"
               << "       CipherNES --controller-test\n"
               << "       CipherNES --tas-branch-test owned-rom.nes\n"
-              << "       CipherNES --ui-preview output.png [game.nes|disk.fds|disk.qd|archive.zip]\n"
+              << "       CipherNES --ui-preview output.png [game.nes|game.unf|disk.fds|disk.qd|archive.zip]\n"
               << "       CipherNES --sdl-runtime-test\n";
-#if defined(__APPLE__)
-    std::cout << "SDL2 is embedded in this executable. Validation and benchmarks are headless.\n";
-#else
     std::cout << "The GUI needs libsdl2-2.0-0. Validation and benchmarks are headless.\n";
-#endif
 }
 
 } // namespace
@@ -3216,9 +3169,8 @@ int main(int argc, char** argv) {
     if (!enterRuntimeDirectory()) return 1;
     if (command == "--help" || command == "-h") { printUsage(); return 0; }
     if (command == "--sdl-runtime-test") {
-        // Probe all SDL2 symbols and embedded shared-library dependencies without
-        // initializing macOS HID, Cocoa windows or the graphics backend. This is
-        // safe for headless CI; a real desktop launch must still be tested.
+        // Probe SDL2 symbols without initializing the graphics or input backend.
+        // A real desktop launch must still be tested.
         SDLApi api;
         if (!api.load()) {
             std::cerr << "CipherNES: SDL2 runtime loading or symbol verification failed.\n";
@@ -3263,16 +3215,6 @@ int main(int argc, char** argv) {
     if (command == "--controller-test") {
         setenv("SDL_VIDEODRIVER", "dummy", 0);
         setenv("SDL_AUDIODRIVER", "dummy", 0);
-#if defined(__APPLE__)
-        // Hosted macOS machines can block while SDL2 probes host HID devices.
-        // The self-test supplies its own virtual joystick, so disable HIDAPI
-        // only for this diagnostic mode. Normal CipherNES launches keep the
-        // standard macOS SDL controller stack fully enabled.
-        setenv("SDL_JOYSTICK_HIDAPI", "0", 0);
-        setenv("SDL_JOYSTICK_MFI", "0", 0);
-        setenv("SDL_JOYSTICK_IOKIT", "0", 0);
-        setenv("CIPHERNES_SKIP_INITIAL_CONTROLLER_SCAN", "1", 1);
-#endif
         App app; if (!app.initialize()) return 1; return app.runControllerSelfTest();
     }
     if(command=="--ui-preview"){

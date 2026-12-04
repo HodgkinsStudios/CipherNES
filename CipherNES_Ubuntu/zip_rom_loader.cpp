@@ -48,7 +48,7 @@ bool hasSuffix(const std::string& value, const char* suffix) {
 }
 
 bool isSupportedRomName(const std::string& name) {
-    return hasSuffix(name, ".nes") || hasSuffix(name, ".fds") || hasSuffix(name, ".qd");
+    return hasSuffix(name, ".nes") || hasSuffix(name, ".unf") || hasSuffix(name, ".unif") || hasSuffix(name, ".fds") || hasSuffix(name, ".qd");
 }
 
 bool isInesImage(const std::vector<unsigned char>& data) {
@@ -69,6 +69,7 @@ bool isQdImage(const std::vector<unsigned char>& data) {
 
 bool isSupportedRomImage(const std::string& name, const std::vector<unsigned char>& data) {
     if (hasSuffix(name, ".nes")) return isInesImage(data);
+    if (hasSuffix(name, ".unf") || hasSuffix(name, ".unif")) return data.size() >= 32 && data[0]=='U' && data[1]=='N' && data[2]=='I' && data[3]=='F';
     if (hasSuffix(name, ".fds")) return isFdsImage(data);
     if (hasSuffix(name, ".qd")) return isQdImage(data);
     return false;
@@ -144,22 +145,12 @@ public:
     ~ZlibApi() { if (library) dlclose(library); }
 
     bool load(std::string& errorText) {
-#if defined(__APPLE__)
-        const char* names[] = { "/usr/lib/libz.1.dylib", "libz.1.dylib", "libz.dylib" };
-        for (size_t i = 0; i < sizeof(names) / sizeof(names[0]) && !library; ++i)
-            library = dlopen(names[i], RTLD_NOW | RTLD_LOCAL);
-        if (!library) {
-            errorText = "This compressed ZIP needs the macOS zlib runtime.";
-            return false;
-        }
-#else
         library = dlopen("libz.so.1", RTLD_NOW | RTLD_LOCAL);
         if (!library) library = dlopen("libz.so", RTLD_NOW | RTLD_LOCAL);
         if (!library) {
             errorText = "This compressed ZIP needs the zlib runtime (libz.so.1).";
             return false;
         }
-#endif
         version = reinterpret_cast<const char* (*)()>(dlsym(library, "zlibVersion"));
         inflateInit2_ = reinterpret_cast<int (*)(ZStream*, int, const char*, int)>(dlsym(library, "inflateInit2_"));
         inflate = reinterpret_cast<int (*)(ZStream*, int)>(dlsym(library, "inflate"));
@@ -289,7 +280,7 @@ bool parseEntries(const std::vector<unsigned char>& archive, std::vector<Entry>&
         pos = next;
     }
     if (entries.empty()) {
-        errorText = "The ZIP archive does not contain a supported .nes, .fds, or .qd image.";
+        errorText = "The ZIP archive does not contain a supported .nes, .unf, .unif, .fds, or .qd image.";
         return false;
     }
     return true;

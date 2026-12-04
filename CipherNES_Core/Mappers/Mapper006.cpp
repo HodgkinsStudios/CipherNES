@@ -1,32 +1,36 @@
 #include "Mapper006.h"
+#include "FfeLatch.h"
 
 #include "../state_io.h"
 
 Mapper006::Mapper006(uint16_t prgBanks,
                      uint16_t chrBanks,
-                     uint16_t mapperNumber)
-    : Mapper(prgBanks, chrBanks), mapperNumber(mapperNumber) {
+                     uint16_t mapperNumber, uint8_t initialMode)
+    : Mapper(prgBanks, chrBanks), mapperNumber(mapperNumber), initialMode(mapperNumber == 8 ? 4u : initialMode) {
     reset();
 }
 
 void Mapper006::reset() {
-    prg16[0] = 0;
-    if (mapperNumber == 8) {
-        // F3xxx powers up with the first 32 KiB visible. The upper half is not
-        // affected by its normal bank register.
-        prg16[1] = prgBanks > 1 ? 1u : 0u;
-    } else {
-        prg16[1] = prgBanks ? uint16_t(prgBanks - 1u) : 0u;
-    }
-    chr8 = 0;
+    fdsByteIrq.reset();
+    latchMode = initialMode;
+    latchValue = 0;
+    prgWriteProtected = true;
+    applyLatch();
     irqCounter = 0;
     mirrorMode = 0xFF;
     irqEnabled = false;
     irqActive = false;
-    ffeAltMode = true;
+}
+
+void Mapper006::applyLatch() {
+    const auto banks = ffeLatchBanks(latchMode, latchValue);
+    prg16[0] = banks.lo;
+    prg16[1] = banks.hi;
+    chr8 = banks.chr;
 }
 
 bool Mapper006::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
+    if (addr >= 0x6000 && addr < 0x8000) { mappedAddr = PRG_RAM_FLAG | (addr - 0x6000u); return true; }
     if (addr < 0x8000) return false;
     const uint16_t count = prgBanks ? prgBanks : 1u;
     const uint8_t slot = uint8_t((addr - 0x8000) >> 14);
@@ -38,16 +42,18 @@ bool Mapper006::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 bool Mapper006::cpuMapWrite(uint16_t addr,
                             uint32_t& mappedAddr,
                             uint8_t data) {
+    if (fdsByteIrq.write(addr,data)) { mappedAddr = 0; return true; }
     switch (addr) {
-        case 0x42FE:
-            ffeAltMode = (data & 0x80u) == 0;
-            mirrorMode = (data & 0x10u) ? 4u : 3u;
+        case 0x42FC: case 0x42FD: case 0x42FE: case 0x42FF: {
+            const uint8_t mirror = uint8_t(((addr & 1u) << 1) | ((data >> 4) & 1u));
+            const uint8_t modes[] = {3, 4, 1, 0};
+            mirrorMode = modes[mirror];
+            latchMode = data >> 5;
+            prgWriteProtected = (addr & 2u) != 0;
+            applyLatch();
             mappedAddr = 0;
             return true;
-        case 0x42FF:
-            mirrorMode = (data & 0x10u) ? 0u : 1u;
-            mappedAddr = 0;
-            return true;
+        }
         case 0x4501:
             irqEnabled = false;
             irqActive = false;
@@ -69,18 +75,12 @@ bool Mapper006::cpuMapWrite(uint16_t addr,
             break;
     }
 
+    if (addr >= 0x6000 && addr < 0x8000) { mappedAddr = PRG_RAM_FLAG | (addr - 0x6000u); return true; }
     if (addr < 0x8000) return false;
 
-    if (mapperNumber == 8) {
-        prg16[0] = uint16_t((data & 0xF8u) >> 3);
-        chr8 = uint16_t(data & 0x07u);
-    } else {
-        uint8_t chrValue = data;
-        if (chrBanks == 0 || ffeAltMode) {
-            prg16[0] = uint16_t((data & 0xFCu) >> 2);
-            chrValue = uint8_t(data & 0x03u);
-        }
-        chr8 = chrValue;
+    if (prgWriteProtected) {
+        latchValue = data;
+        applyLatch();
     }
 
     mappedAddr = 0;
@@ -97,15 +97,15 @@ bool Mapper006::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 bool Mapper006::ppuMapWrite(uint16_t addr,
                             uint32_t& mappedAddr,
                             uint8_t /*data*/) {
-    return chrBanks == 0 && ppuMapRead(addr, mappedAddr);
+    return latchMode < 4u && ppuMapRead(addr, mappedAddr);
 }
 
 void Mapper006::cpuClock() {
+    fdsByteIrq.clock();
     if (!irqEnabled) return;
     ++irqCounter;
     if (irqCounter == 0) {
         irqActive = true;
-        irqEnabled = false;
     }
 }
 
@@ -118,10 +118,17 @@ void Mapper006::saveState(std::vector<uint8_t>& out) const {
     write_u8(out, mirrorMode);
     write_bool(out, irqEnabled);
     write_bool(out, irqActive);
-    write_bool(out, ffeAltMode);
+    write_u8(out, latchMode);
+    write_u8(out, latchValue);
+    write_bool(out, prgWriteProtected);
+    fdsByteIrq.save(out);
 }
 
 bool Mapper006::loadState(const uint8_t*& p, const uint8_t* end) {
+    return loadStateV15(p,end) && fdsByteIrq.load(p,end);
+}
+bool Mapper006::loadStateV15(const uint8_t*& p, const uint8_t* end) {
+    fdsByteIrq.reset();
     using namespace ciphernes_state;
     return read_u16(p, end, prg16[0])
         && read_u16(p, end, prg16[1])
@@ -130,5 +137,22 @@ bool Mapper006::loadState(const uint8_t*& p, const uint8_t* end) {
         && read_u8(p, end, mirrorMode)
         && read_bool(p, end, irqEnabled)
         && read_bool(p, end, irqActive)
-        && read_bool(p, end, ffeAltMode);
+        && read_u8(p, end, latchMode) && latchMode < 8u
+        && read_u8(p, end, latchValue)
+        && read_bool(p, end, prgWriteProtected);
+}
+
+bool Mapper006::loadLegacyState(const uint8_t*& p, const uint8_t* end) {
+    fdsByteIrq.reset();
+    using namespace ciphernes_state;
+    bool oldMode = false;
+    if (!read_u16(p,end,prg16[0]) || !read_u16(p,end,prg16[1]) ||
+        !read_u16(p,end,chr8) || !read_u16(p,end,irqCounter) ||
+        !read_u8(p,end,mirrorMode) || !read_bool(p,end,irqEnabled) ||
+        !read_bool(p,end,irqActive) || !read_bool(p,end,oldMode)) return false;
+    latchMode = initialMode;
+    latchValue = latchMode == 4 ? uint8_t((prg16[0] / 2u) << 4 | (chr8 & 3u)) :
+        uint8_t((prg16[0] << 2) | (chr8 & 3u));
+    prgWriteProtected = true;
+    return true;
 }

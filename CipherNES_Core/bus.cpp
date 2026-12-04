@@ -43,6 +43,7 @@ void Bus::clearPatches() {
 
 void Bus::insertCartridge(const std::shared_ptr<Cartridge>& cart) {
     cartridge = cart;
+    familyKeyboard.attach(cart && cart->defaultsToFamilyKeyboard());
     cartridgeUsesCpuClock = cart && cart->usesCpuClock();
     cartridgeUsesPpuClock = cart && cart->usesPpuClock();
     cartridgeCanAssertIrq = cart && cart->canAssertIrq();
@@ -59,6 +60,7 @@ void Bus::reset(bool hardReset) {
     ppuCtrlNmiDelay = 0;
     ppuCtrlNmiWritesThisCpuClock = 0;
 
+    familyKeyboard.reset();
     controllerStrobe = false;
     controllerState[0] = 0x00;
     controllerState[1] = 0x00;
@@ -101,6 +103,20 @@ void Bus::reset(bool hardReset) {
     // reset vector ($FFFC/$FFFD) is fetched from the cartridge.
     if (cpu) {
         cpu->reset(hardReset);
+        // The copier BIOS jumps to the trainer at hard boot, not the game vector.
+        if (hardReset && cartridge && cartridge->trainerBootAddress()) {
+            if (cartridge->mapperId() == 17u) {
+                cpu->PC = cartridge->trainerBootAddress();
+            } else if (cartridge->mapperId() == 6u || cartridge->mapperId() == 8u) {
+                // Magic Card firmware calls trainer+3, then jumps to the reset
+                // vector. In the supported fixed-upper-bank play mode the
+                // vector is invariant, so initialize the equivalent RTS stack.
+                const uint16_t ret = uint16_t(cpu->PC - 1u);
+                ram[0x100u | cpu->SP--] = uint8_t(ret >> 8);
+                ram[0x100u | cpu->SP--] = uint8_t(ret);
+                cpu->PC = uint16_t(cartridge->trainerBootAddress() + 3u);
+            }
+        }
         cpuCyclesRemaining = 0;
     }
 }
@@ -137,7 +153,8 @@ uint8_t Bus::dmaFetch(uint16_t addr, uint16_t haltedAddress) {
         } else if (internalAddr == 0x4016 || internalAddr == 0x4017) {
             const uint8_t index = uint8_t(internalAddr & 1);
             const uint8_t controllerValue = uint8_t((value & 0xE0)
-                | ((controllerStrobe ? controller[index] : controllerState[index]) & 0x80 ? 1 : 0));
+                | ((controllerStrobe ? controller[index] : controllerState[index]) & 0x80 ? 1 : 0)
+                | (index == 1 ? familyKeyboard.read() : 0));
 
             // The controller CLK line stays low for a continuous run of reads
             // from the same port.  Every DMA-side read therefore postpones the
@@ -390,7 +407,7 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
     };
 
     // Cartridge address space (Mapper decides if it handles this address)
-    if (cartridge && cartridge->cpuRead(addr, data)) {
+    if (cartridge && cartridge->cpuRead(addr, data, readOnly, cpuOpenBus)) {
         // Apply patches on PRG-ROM space reads
         if (hasPatches && addr >= 0x8000) {
             const uint16_t idx = (uint16_t)(addr - 0x8000);
@@ -419,6 +436,7 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
         const uint16_t ppuRegister = addr & 0x2007;
         data = ppu.cpuRead(ppuRegister, readOnly);
         if (!readOnly) {
+            if (addr == 0x2002 && cartridge) cartridge->observeInternalCpuRead(addr, data);
             cpuOpenBus = data;
             // Reads at PPU dots 2-4 are the documented vblank/NMI suppression
             // window. Dot 4 can cancel an edge already sampled for the CPU's
@@ -465,12 +483,12 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
 
         if (controllerStrobe) {
             // Continuously reflect current A button (bit 7 in our MSB-first packing)
-            data = uint8_t((cpuOpenBus & 0xE0) | ((controller[idx] & 0x80) ? 1 : 0));
+            data = uint8_t((cpuOpenBus & 0xE0) | ((controller[idx] & 0x80) ? 1 : 0) | (idx == 1 ? familyKeyboard.read() : 0));
             if (!readOnly) cpuOpenBus = data;
             return finishRead(data, true, idx);
         }
 
-        data = uint8_t((cpuOpenBus & 0xE0) | ((controllerState[idx] & 0x80) ? 1 : 0));
+        data = uint8_t((cpuOpenBus & 0xE0) | ((controllerState[idx] & 0x80) ? 1 : 0) | (idx == 1 ? familyKeyboard.read() : 0));
         if (!readOnly) {
             controllerShiftDelay[idx] = 2;
         }
@@ -493,6 +511,7 @@ void Bus::cpuWrite(uint16_t addr, uint8_t data) {
     cpuOpenBus = data;
     cpuInternalBus = data;
     lastControllerRead = false;
+    if (addr == 0x4016) familyKeyboard.write(data);
     // Cartridge address space
     if (cartridge && cartridge->cpuWrite(addr, data)) {
         // Vs. System mapper 99 observes the $4016 write for CHR banking.
@@ -653,6 +672,10 @@ void Bus::saveState(std::vector<uint8_t>& out) const {
     // State v12 appends two frame-boundary timing latches after v11 payload.
     write_bool(out, cpuBusGetCycle);
     write_bool(out, ppu.pendingOddFrameSkip());
+    write_bool(out, familyKeyboard.connected);
+    write_u8(out, familyKeyboard.row);
+    write_u8(out, familyKeyboard.output);
+    write_bytes(out, familyKeyboard.keys.data(), familyKeyboard.keys.size());
 }
 
 bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion) {
@@ -708,7 +731,7 @@ bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion
     bool hasCart=false; if(!read_bool(p,end,hasCart)) return false;
     if (hasCart) {
         if (!cartridge) return false;
-        if (!cartridge->loadState(p,end)) return false;
+        if (!cartridge->loadState(p,end,stateVersion)) return false;
     }
 
     uint32_t patchCount=0; if(!read_u32(p,end,patchCount)) return false;
@@ -741,6 +764,15 @@ bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion
         // Legacy format omitted both timing latches.
         cpuBusGetCycle = true;
         ppu.restorePendingOddFrameSkip(false);
+    }
+
+    if (stateVersion >= 14u) {
+        if (!read_bool(p,end,familyKeyboard.connected) || !read_u8(p,end,familyKeyboard.row) ||
+            !read_u8(p,end,familyKeyboard.output) ||
+            !read_bytes(p,end,familyKeyboard.keys.data(),familyKeyboard.keys.size()) ||
+            familyKeyboard.row >= 10u || familyKeyboard.output > 7u) return false;
+    } else {
+        familyKeyboard.attach(cartridge && cartridge->defaultsToFamilyKeyboard());
     }
 
     return true;

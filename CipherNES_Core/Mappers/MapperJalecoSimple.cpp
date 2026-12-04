@@ -11,7 +11,10 @@ MapperJalecoSimple::MapperJalecoSimple(uint16_t prgBanks,
 
 void MapperJalecoSimple::reset() {
     prg16[0] = 0;
-    prg16[1] = prgBanks ? uint16_t(prgBanks - 1) : 0;
+    // The 86/140 discrete latch selects a complete 32 KiB bank.
+    // Model a zero latch at power-on; never map a split 16 KiB bank.
+    prg16[1] = mapperNumber == 140 || mapperNumber == 86 ?
+        uint16_t(prgBanks > 1 ? 1 : 0) : (prgBanks ? uint16_t(prgBanks - 1) : 0);
     chr8 = 0;
     prgFlag = false;
     chrFlag = false;

@@ -89,7 +89,7 @@ wait
     "$FRONTEND_DIR/main_ubuntu.cpp" "$FRONTEND_DIR/zip_rom_loader.cpp" \
     "${CORE_OBJECTS[@]}" "${LINK_FLAGS[@]}" -ldl -pthread -o "$BIN_DIR/CipherNES"
 
-cp "$ROOT/README.md" "$ROOT/LICENSE" "$ROOT/THIRD_PARTY_NOTICES.md" "$ROOT/VERSION" "$BIN_DIR/"
+cp "$ROOT/LICENSE" "$ROOT/THIRD_PARTY_NOTICES.md" "$ROOT/VERSION" "$BIN_DIR/"
 
 (
     cd "$BIN_DIR"

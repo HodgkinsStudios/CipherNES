@@ -1,6 +1,6 @@
 # User guide
 
-CipherNES provides desktop frontends for Linux, Windows, and macOS. The exact menu appearance can differ by host platform; the emulation core is shared.
+CipherNES v1.1 provides a native SDL2 desktop frontend for Linux.
 
 ## Core controls
 
@@ -14,7 +14,7 @@ CipherNES provides desktop frontends for Linux, Windows, and macOS. The exact me
 | Save/load state | Save slot commands in desktop frontend |
 | TAS recording | TAS menu (when enabled) |
 
-Controller bindings support keyboard and gamepad buttons, axes, hats and triggers. Hot-plugging and switches between input devices are frontend responsibilities. Check the target-platform UI before relying on a specific shortcut or dialog.
+Controller bindings support keyboard and gamepad buttons, axes, hats and triggers. Hot-plugging and switches between input devices are frontend responsibilities. Check the Linux UI before relying on a specific shortcut or dialog.
 
 ## Emulator features
 
@@ -28,7 +28,7 @@ Controller bindings support keyboard and gamepad buttons, axes, hats and trigger
 
 ## Supported files and legal data
 
-The core handles supported NES iNES/NES 2.0 and FDS images; the desktop frontends additionally search supported `.zip` containers for loadable images. Other disc, audio and unrecognized image formats may not load. FDS play requires an **8192-byte** `disksys.rom` obtained legally by the user and installed under the per-user `bios/` folder listed in the [build guide](BUILDING.md).
+The core handles supported NES iNES/NES 2.0, supported UNIF and FDS images; the Linux frontend additionally search supported `.zip` containers for loadable images. Other disc, audio and unrecognized image formats may not load. FDS play requires an **8192-byte** `disksys.rom` obtained legally by the user and installed under the per-user `bios/` folder listed in the [build guide](BUILDING.md).
 
 No commercial game ROMs, external test binaries or BIOS images are distributed with the project.
 
@@ -38,4 +38,4 @@ All user-writable files are kept in the platform's per-user data root, not the e
 
 ## About CipherNES
 
-Open **Help → About** to see the CipherNES logo, studio name, version and supported desktop platforms. The artwork is embedded in the native Linux, Windows and macOS frontends, so it also works when running without the source tree.
+Open **Help → About** to see the CipherNES logo, studio name, version and supported platform. The artwork is embedded in the native Linux frontend, so it also works when running without the source tree.

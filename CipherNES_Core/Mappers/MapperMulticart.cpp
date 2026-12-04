@@ -13,15 +13,16 @@ static const uint8_t kChr244[8][8] = {
 };
 }
 
-MapperMulticart::MapperMulticart(uint16_t prgBanks, uint16_t chrBanks, uint16_t mapper)
-    : Mapper(prgBanks, chrBanks), mapperNumber(mapper) {
+MapperMulticart::MapperMulticart(uint16_t prgBanks, uint16_t chrBanks, uint16_t mapper, uint32_t ramBytes)
+    : Mapper(prgBanks, chrBanks), mapperNumber(mapper), workRamBytes(ramBytes) {
     reset(true);
 }
 
 uint32_t MapperMulticart::capabilities() const {
     switch (mapperNumber) {
-        case 225: case 226: case 227: case 228: case 229:
-        case 230: case 231: case 233: case 255:
+        case 225: return MAPPER_CAP_MIRRORING | MAPPER_CAP_CPU_DIRECT | MAPPER_CAP_CPU_PARTIAL_BUS;
+        case 226: case 227: case 228: case 229:
+        case 230: case 231: case 233: case 235: case 255:
             return MAPPER_CAP_MIRRORING;
         default:
             return 0;
@@ -36,14 +37,18 @@ void MapperMulticart::set32k(uint16_t page32k) {
 void MapperMulticart::reset() { reset(true); }
 
 void MapperMulticart::reset(bool hardReset) {
-    regs[0] = regs[1] = 0;
+    // The optional 74LS670 register file has no console-reset input.
+    // Use deterministic zero on hard power-up, preserve on soft reset.
+    if (mapperNumber != 225u || hardReset) regs[0] = regs[1] = 0;
     prgPage[0] = 0;
     prgPage[1] = 1;
     chrPage = 0;
     mirrorMode = 0xFF;
     suppressInitialReset = false;
 
-    if (mapperNumber == 230u) {
+    if (mapperNumber == 235u || (mapperNumber == 227u && chrBanks == 0)) {
+        writeLatch(0x8000u, 0);
+    } else if (mapperNumber == 230u) {
         if (hardReset || !resetSeen) {
             resetToggle = true;
             resetSeen = true;
@@ -93,6 +98,20 @@ void MapperMulticart::writeLatch(uint16_t addr, uint8_t data) {
             update226Style(mapperNumber == 233u);
             break;
         case 227: {
+            if (chrBanks == 0) {
+                const uint16_t page = uint16_t(((addr >> 2) & 0x1Fu) | ((addr & 0x100u) >> 3));
+                const bool nrom = (addr & 0x80u) != 0;
+                const bool wide = (addr & 1u) != 0;
+                const bool fixedLast = (addr & 0x200u) != 0;
+                regs[0] = uint8_t(addr);
+                regs[1] = uint8_t(addr >> 8);
+                prgPage[0] = wide ? uint16_t(page & ~1u) : page;
+                if (nrom) prgPage[1] = wide ? uint16_t(prgPage[0] + 1u) : page;
+                else if (workRamBytes) prgPage[1] = prgPage[0];
+                else prgPage[1] = fixedLast ? uint16_t(page | 7u) : uint16_t(page & ~7u);
+                mirrorMode = (addr & 2u) ? 0u : 1u;
+                break;
+            }
             const uint16_t page = uint16_t(((addr >> 2) & 0x1Fu) | ((addr & 0x100u) >> 3));
             const bool s = (addr & 1u) != 0;
             const bool l = (addr & 0x200u) != 0;
@@ -143,6 +162,23 @@ void MapperMulticart::writeLatch(uint16_t addr, uint8_t data) {
             mirrorMode = (addr & 0x80u) ? 0u : 1u;
             break;
         }
+        case 235: {
+            // A8/A9 select one of four 1 MiB sockets. Preserve the established
+            // 2 MiB board population (0/2), while a full 4 MiB image exposes
+            // the full two-bit socket address in the documented legacy dump
+            // order 0,2,1,3 (A9 is the lower ROM-image index bit).
+            const uint16_t socket = uint16_t((addr >> 8) & 3u);
+            const bool fullImage = prgBanks == 256u;
+            const uint16_t physical = fullImage ? uint16_t(((socket & 1u) << 1) | (socket >> 1)) : uint16_t(socket >> 1);
+            const uint16_t page32 = uint16_t((addr & 0x1Fu) | (physical << 5));
+            if ((!fullImage && (socket & 1u)) || uint32_t(page32)*2u >= prgBanks)
+                prgPage[0] = prgPage[1] = 0xFFFFu;
+            else if (addr & 0x0800u)
+                prgPage[0] = prgPage[1] = uint16_t(page32 * 2u + ((addr >> 12) & 1u));
+            else set32k(page32);
+            mirrorMode = (addr & 0x0400u) ? 3u : ((addr & 0x2000u) ? 1u : 0u);
+            break;
+        }
         case 240:
             set32k(uint16_t((data >> 4) & 0x0Fu));
             chrPage = uint16_t(data & 0x0Fu);
@@ -167,15 +203,44 @@ void MapperMulticart::writeLatch(uint16_t addr, uint8_t data) {
     }
 }
 
+// ET-4310/K-1010 boards with the 74LS670 populate four four-bit registers.
+// The two otherwise unused saved register bytes pack these four nibbles.
+// Higher CPU data lines float; mirrors decode A0-A1 within $5800-$5FFF.
+bool MapperMulticart::cpuReadDirect(uint16_t addr, uint8_t& data) {
+    if (mapperNumber != 225u || addr < 0x5800u || addr >= 0x6000u) return false;
+    const unsigned shift = (addr & 1u) * 4u;
+    data = uint8_t((data & 0xF0u) | ((regs[(addr >> 1) & 1u] >> shift) & 0x0Fu));
+    return true;
+}
+bool MapperMulticart::cpuWriteDirect(uint16_t addr, uint8_t data) {
+    if (mapperNumber != 225u || addr < 0x5800u || addr >= 0x6000u) return false;
+    const unsigned shift = (addr & 1u) * 4u;
+    uint8_t& packed = regs[(addr >> 1) & 1u];
+    packed = uint8_t((packed & ~(0x0Fu << shift)) | ((data & 0x0Fu) << shift));
+    return true;
+}
+
 bool MapperMulticart::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
+    if ((mapperNumber == 241u || (mapperNumber == 227u && chrBanks == 0)) && workRamBytes && addr >= 0x6000u && addr < 0x8000u) {
+        mappedAddr = PRG_RAM_FLAG | ((addr - 0x6000u) % workRamBytes);
+        return true;
+    }
     if (addr < 0x8000u) return false;
     const uint16_t count = prgBanks ? prgBanks : 1u;
     const uint8_t slot = uint8_t((addr - 0x8000u) >> 14);
+    if (mapperNumber == 235u && prgPage[slot] >= count) return false;
     mappedAddr = uint32_t(prgPage[slot] % count) * 0x4000u + uint32_t(addr & 0x3FFFu);
+    // The menu-count solder pads replace ROM A0-A3 when the m latch is set.
+    // Default pad population is zero; the cartridge header does not encode it.
+    if (mapperNumber == 227u && chrBanks == 0 && !workRamBytes && (regs[1] & 4u)) mappedAddr &= ~0xFu;
     return true;
 }
 
 bool MapperMulticart::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
+    if ((mapperNumber == 241u || (mapperNumber == 227u && chrBanks == 0)) && workRamBytes && addr >= 0x6000u && addr < 0x8000u) {
+        mappedAddr = PRG_RAM_FLAG | ((addr - 0x6000u) % workRamBytes);
+        return true;
+    }
     bool handled = false;
     if (mapperNumber == 240u) handled = addr >= 0x4020u && addr <= 0x5FFFu;
     else handled = addr >= 0x8000u;
@@ -193,6 +258,7 @@ bool MapperMulticart::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 }
 bool MapperMulticart::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t /*data*/) {
     if (chrBanks != 0 || addr > 0x1FFFu) return false;
+    if (mapperNumber == 227u && !workRamBytes && (regs[0] & 0x80u)) return false;
     mappedAddr = addr;
     return true;
 }

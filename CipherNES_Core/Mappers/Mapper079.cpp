@@ -29,7 +29,7 @@ bool Mapper079::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
     (void)mappedAddr;
     // Control register is at $4100-$5FFF with bit8 set: 010x xxx1 xxxx xxxx
     if (addr >= 0x4100 && addr <= 0x5FFF && (addr & 0x0100) == 0x0100) {
-        prg32kBank = (data >> 4) & 0x01;
+        prg32kBank = (data >> 3) & 0x01;
         chr8kBank = data & 0x07;
         return true;
     }

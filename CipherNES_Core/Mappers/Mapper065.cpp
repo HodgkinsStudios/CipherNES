@@ -57,11 +57,11 @@ bool Mapper065::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 bool Mapper065::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
     mappedAddr = 0;
 
-    if (addr == 0x8000) {
+    if ((addr & 0xFFF8u) == 0x8000u) {
         prgReg0 = data;
         return true;
     }
-    if (addr == 0xA000) {
+    if ((addr & 0xFFF8u) == 0xA000u) {
         prgReg1 = data;
         return true;
     }

@@ -1,17 +1,7 @@
 #pragma once
 #include <cstdint>
 
-#if defined(_WIN32)
-  #if defined(CIPHERNES_STATIC)
-    #define CIPHERNES_API extern "C"
-  #elif defined(CIPHERNES_CORE_BUILD)
-    #define CIPHERNES_API extern "C" __declspec(dllexport)
-  #else
-    #define CIPHERNES_API extern "C" __declspec(dllimport)
-  #endif
-#else
   #define CIPHERNES_API extern "C" __attribute__((visibility("default")))
-#endif
 
 // Opaque handle to the emulator core
 typedef struct CIPHERNES_Handle CIPHERNES_Handle;
@@ -19,8 +9,8 @@ typedef struct CIPHERNES_Handle CIPHERNES_Handle;
 // API versioning
 // Increment CIPHERNES_API_VERSION whenever you change any exported function signature
 // or exported struct layout.
-#define CIPHERNES_API_VERSION 11
-#define CIPHERNES_STATE_VERSION 12
+#define CIPHERNES_API_VERSION 12
+#define CIPHERNES_STATE_VERSION 16
 
 // Buttons bitmask (per controller port)
 enum CIPHERNES_Button : uint8_t {
@@ -53,6 +43,21 @@ CIPHERNES_API void ciphernes_unload_rom(CIPHERNES_Handle* h);
 // Soft reset = like pressing reset button; Hard reset = power-cycle-ish
 CIPHERNES_API void ciphernes_reset_soft(CIPHERNES_Handle* h);
 CIPHERNES_API void ciphernes_reset_hard(CIPHERNES_Handle* h);
+
+// CPU SRAM contents are undefined at physical power-on. Select a deterministic
+// profile for the next cartridge install or hard reset. Soft reset preserves RAM.
+// The default is the measured Famicom-style approximation, not a ROM-specific fix.
+enum CIPHERNES_RamPowerProfile : int {
+    CIPHERNES_RAM_POWER_ZERO = 0,
+    CIPHERNES_RAM_POWER_FAMICOM_PATTERN = 1
+};
+CIPHERNES_API int ciphernes_set_power_on_ram_profile(CIPHERNES_Handle* h, int profile);
+
+
+// Expansion keyboard: select after ROM load. Rows 0-8, bits 0-3 column 0,
+// bits 4-7 column 1. Set a bit to press that matrix position.
+CIPHERNES_API int ciphernes_set_family_keyboard_connected(CIPHERNES_Handle* h, int connected);
+CIPHERNES_API int ciphernes_set_family_keyboard_row(CIPHERNES_Handle* h, int row, uint8_t pressed);
 
 // Famicom Disk System controls. Side indices are zero-based: disk 1 side A=0,
 // disk 1 side B=1, disk 2 side A=2, etc. current_side returns -1 if ejected.

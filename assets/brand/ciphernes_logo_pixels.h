@@ -1,5 +1,5 @@
 // CipherNES artwork: indexed-color rendition of assets/brand/ciphernes.png.
-// Generated from the project logo; used by Linux, macOS and Windows About screens.
+// Generated from the project logo; used by the Linux About screen.
 #pragma once
 #include <stdint.h>
 namespace ciphernes_brand {

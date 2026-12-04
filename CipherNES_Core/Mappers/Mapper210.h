@@ -12,7 +12,7 @@
 class Mapper210 final : public Mapper {
 public:
     Mapper210(uint16_t prgBanks16k, uint16_t chrBanks8k,
-              uint8_t submapper, bool batteryOrPrgRam);
+              uint8_t submapper, bool batteryOrPrgRam, uint32_t ramBytes = 8192u);
 
     uint32_t capabilities() const override { return MAPPER_CAP_MIRRORING; }
     void reset() override;
@@ -27,6 +27,7 @@ public:
 private:
     enum Variant : uint8_t { Namco175 = 1, Namco340 = 2 };
     Variant variant;
+    uint32_t ramBytes;
     uint16_t prg8[3]{};
     uint16_t chr1[8]{};
     uint8_t writeProtect = 0;

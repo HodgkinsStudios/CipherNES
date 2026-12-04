@@ -7,19 +7,22 @@
 class Mapper004 final : public Mapper {
 public:
     uint32_t capabilities() const override {
-        return MAPPER_CAP_MIRRORING | MAPPER_CAP_IRQ | MAPPER_CAP_PPU_ADDRESS_BUS;
+        return MAPPER_CAP_MIRRORING | MAPPER_CAP_IRQ | MAPPER_CAP_PPU_ADDRESS_BUS |
+            (mmc6 ? MAPPER_CAP_CPU_DIRECT : 0u);
     }
-    Mapper004(uint8_t prgBanks, uint8_t chrBanks);
+    Mapper004(uint8_t prgBanks, uint8_t chrBanks, uint32_t ramBytes = 8192,
+              bool mmc6 = false, bool fixedMirroring = false);
 
     void reset() override;
 
     bool cpuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
+    bool cpuReadDirect(uint16_t addr, uint8_t& data) override;
     bool cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) override;
 
     bool ppuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
     bool ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) override;
 
-    uint8_t mirroringOverride() const override { return mirrorMode; }
+    uint8_t mirroringOverride() const override { return fixedMirroring ? 0xFF : mirrorMode; }
 
     bool irqState() const override { return irqActive; }
     void irqClear() override {
@@ -47,6 +50,10 @@ private:
     uint8_t mirrorMode = 0xFF;
 
     // PRG-RAM
+    const uint32_t ramBytes;
+    const bool mmc6;
+    const bool fixedMirroring;
+    uint8_t mmc6Protect = 0;
     bool prgRamEnabled = false;
     bool prgRamWriteProtected = false;
 

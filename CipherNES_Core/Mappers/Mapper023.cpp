@@ -7,14 +7,17 @@ static bool isVrc2Submapper(uint16_t mapper, uint8_t submapper) {
 }
 }
 
-Mapper023::Mapper023(uint16_t prgBanks16k, uint16_t chrBanks8k, uint16_t mapper, uint8_t submapper)
+Mapper023::Mapper023(uint16_t prgBanks16k, uint16_t chrBanks8k, uint16_t mapper, uint8_t submapper, uint32_t ram, bool exact)
     : Mapper(prgBanks16k, chrBanks8k), mapperNumber(mapper), submapperNumber(submapper),
-      vrc2Only(isVrc2Submapper(mapper, submapper)) {
+      vrc2Only(isVrc2Submapper(mapper, submapper)), ramBytes(ram), exactBoard(exact),
+      hasLatch(exact && mapper == 23u && submapper == 3u && ram == 0u) {
     prgBanks8k = uint32_t(prgBanks16k) * 2u;
     reset();
 }
 
 void Mapper023::reset() {
+    ramEnabled = !exactBoard || vrc2Only;
+    latch = 0;
     prg0 = 0;
     prg1 = 1;
     swapMode = false;
@@ -78,11 +81,22 @@ void Mapper023::writeChrHigh(int idx, uint8_t v) {
     chr[idx] = uint16_t((chr[idx] & 0x00Fu) | (uint16_t(v & mask) << 4));
 }
 
+bool Mapper023::cpuReadDirect(uint16_t addr, uint8_t& data) {
+    if (!hasLatch || addr < 0x6000u || addr >= 0x7000u) return false;
+    data = uint8_t((data & 0xFEu) | latch);
+    return true;
+}
+
+bool Mapper023::mapRam(uint16_t addr, uint32_t& mappedAddr) const {
+    if (addr < 0x6000u || addr >= 0x8000u || !ramBytes || !ramEnabled) return false;
+    if (!exactBoard && vrc2Only) return false;
+    if (exactBoard && ramBytes == 2048u && addr >= 0x7000u) return false;
+    mappedAddr = PRG_RAM_FLAG | (uint32_t(addr - 0x6000u) % ramBytes);
+    return true;
+}
+
 bool Mapper023::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
-    if (addr >= 0x6000u && addr <= 0x7FFFu && !vrc2Only) {
-        mappedAddr = PRG_RAM_FLAG | uint32_t(addr & 0x1FFFu);
-        return true;
-    }
+    if (mapRam(addr, mappedAddr)) return true;
     if (addr < 0x8000u) return false;
 
     const uint32_t offset = addr & 0x1FFFu;
@@ -102,18 +116,24 @@ bool Mapper023::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 }
 
 bool Mapper023::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
-    if (addr >= 0x6000u && addr <= 0x7FFFu && !vrc2Only) {
-        mappedAddr = PRG_RAM_FLAG | uint32_t(addr & 0x1FFFu);
-        return true;
-    }
+    if (mapRam(addr, mappedAddr)) return true;
+    if (hasLatch && addr >= 0x6000u && addr < 0x7000u) { latch = data & 1u; mappedAddr = 0; return true; }
     if (addr < 0x8000u) return false;
 
     const uint16_t r = uint16_t(translateAddress(addr) & 0xF003u);
     switch (r) {
         case 0x8000: case 0x8001: case 0x8002: case 0x8003: prg0 = uint8_t(data & 0x1Fu); break;
         case 0xA000: case 0xA001: case 0xA002: case 0xA003: prg1 = uint8_t(data & 0x1Fu); break;
-        case 0x9000: case 0x9001: setMirroring(data); break;
-        case 0x9002: case 0x9003: if (!vrc2Only) swapMode = (data & 0x02u) != 0; break;
+        case 0x9000: setMirroring(data); break;
+        case 0x9001: if (vrc2Only || !exactBoard) setMirroring(data); break;
+        case 0x9002:
+        case 0x9003:
+            if (vrc2Only) setMirroring(data);
+            else if (r == 0x9002u || !exactBoard) {
+                swapMode = (data & 0x02u) != 0;
+                if (exactBoard) ramEnabled = (data & 1u) != 0;
+            }
+            break;
 
         case 0xB000: writeChrLow(0, data); break; case 0xB001: writeChrHigh(0, data); break;
         case 0xB002: writeChrLow(1, data); break; case 0xB003: writeChrHigh(1, data); break;
@@ -180,6 +200,7 @@ void Mapper023::saveState(std::vector<uint8_t>& out) const {
     for (uint16_t v : chr) write_u16(out, v);
     write_bool(out, irqEnable); write_bool(out, irqEnableAfterAck); write_bool(out, irqModeCycle);
     write_u8(out, irqLatch); write_u8(out, irqCounter); write_pod(out, prescaler); write_bool(out, irqActive);
+    if (exactBoard) { write_bool(out, ramEnabled); write_u8(out, latch); }
 }
 
 bool Mapper023::loadState(const uint8_t*& p, const uint8_t* end) {
@@ -187,5 +208,6 @@ bool Mapper023::loadState(const uint8_t*& p, const uint8_t* end) {
     if (!read_u8(p, end, mirrorMode) || !read_u8(p, end, prg0) || !read_u8(p, end, prg1) || !read_bool(p, end, swapMode)) return false;
     for (uint16_t& v : chr) if (!read_u16(p, end, v)) return false;
     return read_bool(p, end, irqEnable) && read_bool(p, end, irqEnableAfterAck) && read_bool(p, end, irqModeCycle) &&
-           read_u8(p, end, irqLatch) && read_u8(p, end, irqCounter) && read_pod(p, end, prescaler) && read_bool(p, end, irqActive);
+           read_u8(p, end, irqLatch) && read_u8(p, end, irqCounter) && read_pod(p, end, prescaler) && read_bool(p, end, irqActive) &&
+           (!exactBoard || (read_bool(p, end, ramEnabled) && read_u8(p, end, latch)));
 }

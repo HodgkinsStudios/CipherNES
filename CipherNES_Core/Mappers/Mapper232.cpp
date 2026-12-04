@@ -1,14 +1,13 @@
 #include "Mapper232.h"
 #include "../state_io.h"
 
-void Mapper232::reset() { outerBank = 0; innerBank = 0; }
+void Mapper232::reset() { outerBank = 3; innerBank = 0; }
 
 bool Mapper232::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (addr < 0x8000) return false;
     const uint8_t banks16k = prgBanks ? prgBanks : 1;
-    const uint8_t base = uint8_t((outerBank << 1) % banks16k);
-    uint8_t bank = base;
-    if (addr >= 0xC000) bank = uint8_t((base | innerBank) % banks16k);
+    const uint8_t base = uint8_t(outerBank << 2);
+    const uint8_t bank = uint8_t((base | (addr >= 0xC000 ? 3u : innerBank)) % banks16k);
     mappedAddr = uint32_t(bank) * 0x4000u + uint32_t(addr & 0x3FFF);
     return true;
 }
@@ -16,6 +15,7 @@ bool Mapper232::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 bool Mapper232::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
     if (addr >= 0x8000 && addr <= 0xBFFF) {
         outerBank = (data >> 3) & 0x03;
+        if (submapper == 1) outerBank = uint8_t(((outerBank & 1u) << 1) | (outerBank >> 1));
         mappedAddr = 0;
         return true;
     }

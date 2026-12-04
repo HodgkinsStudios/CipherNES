@@ -10,7 +10,7 @@ Mapper007::Mapper007(uint8_t prgBanks, uint8_t chrBanks, uint8_t submapper)
 
 void Mapper007::reset() {
     prgBank32k = 0;
-    mirrorMode = 0xFF; // let header mirroring apply until first write
+    mirrorMode = 3; // Deterministic power-on latch zero; always one-screen.
 }
 
 bool Mapper007::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {

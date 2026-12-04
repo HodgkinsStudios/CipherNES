@@ -7,6 +7,7 @@
 
 #include "ppu2C02.h"
 #include "apu2A03.h"
+#include "FamilyBasicKeyboard.h"
 
 class Cartridge;
 struct CPU6502;
@@ -98,6 +99,8 @@ struct Bus {
     void reset(bool hardReset = true);
     void rebuildPatchLookup();
     void clearPatches();
+
+    FamilyBasicKeyboard familyKeyboard;
 
     // Save-state support
     void saveState(std::vector<uint8_t>& out) const;

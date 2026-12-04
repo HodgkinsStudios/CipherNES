@@ -1,0 +1,63 @@
+#pragma once
+#include <cstdint>
+// Physical PCB metadata, generated from supplied nesrecomp known-dump table,
+// itself derived from MesenNesDB.txt (Mesen2 b9fa69ddc6d0).
+// No execution overrides: only mapper/submapper and EEPROM capacity.
+struct LegacyBandaiBoard { uint32_t crc; uint16_t mapper; uint8_t sub; uint16_t eeprom; };
+static inline const LegacyBandaiBoard* legacyBandaiBoard(uint32_t crc) {
+    static const LegacyBandaiBoard boards[] = {
+        {0x03E78D60u, 16, 4, 0},
+        {0x136CA449u, 16, 5, 256},
+        {0x2C4421B2u, 16, 4, 0},
+        {0x33B899C9u, 16, 4, 0},
+        {0x52EEE276u, 16, 4, 0},
+        {0x5A5B9332u, 16, 5, 256},
+        {0x6E68E31Au, 16, 4, 0},
+        {0x7B5206AFu, 16, 4, 0},
+        {0x8341A385u, 16, 4, 0},
+        {0x84344FF5u, 16, 4, 0},
+        {0x92D192CBu, 16, 4, 0},
+        {0x99240573u, 16, 5, 256},
+        {0x9C04C8D5u, 16, 4, 0},
+        {0x9D6766E5u, 16, 5, 256},
+        {0xA262A81Fu, 16, 5, 256},
+        {0xA851CAE9u, 16, 4, 0},
+        {0xA9541452u, 16, 5, 256},
+        {0xB049A8C4u, 16, 5, 256},
+        {0xB3E39555u, 16, 5, 0},
+        {0xB51335F7u, 16, 5, 256},
+        {0xBFC7A2E9u, 16, 4, 0},
+        {0xC2840372u, 16, 5, 256},
+        {0xD19E3506u, 16, 4, 0},
+        {0xD343C66Au, 16, 4, 0},
+        {0xD75D5589u, 16, 4, 0},
+        {0xDB05106Eu, 16, 5, 0},
+        {0xDC52BF0Cu, 16, 5, 256},
+        {0xFE52D435u, 16, 5, 256},
+        {0x0CF42E69u, 159, 0, 128},
+        {0x183859D2u, 159, 0, 128},
+        {0x2194BB29u, 159, 0, 128},
+        {0x276AC722u, 159, 0, 128},
+        {0x27B9CBABu, 159, 0, 128},
+        {0x70A26AF3u, 159, 0, 128},
+        {0x836FDC60u, 159, 0, 128},
+        {0xAD23BB7Cu, 159, 0, 128},
+        {0xB7F28915u, 159, 0, 128},
+        {0xDCB972CEu, 159, 0, 128},
+        {0xDD942A96u, 159, 0, 128},
+        {0xE170404Cu, 159, 0, 128},
+        {0xF6E67BB4u, 159, 0, 128},
+        {0xFE6C086Fu, 159, 0, 128},
+        {0x0BE0A328u, 157, 0, 0},
+        {0x0C661EA1u, 157, 0, 0},
+        {0x19E81461u, 157, 0, 0},
+        {0x5B457641u, 157, 0, 0},
+        {0x65F2AA05u, 157, 0, 0},
+        {0x894EFDBCu, 157, 0, 0},
+        {0x983D8175u, 157, 0, 128},
+        {0xBE06853Fu, 157, 0, 0},
+        {0xF51A7F46u, 157, 0, 0},
+    };
+    for (const auto& board : boards) if (board.crc == crc) return &board;
+    return nullptr;
+}

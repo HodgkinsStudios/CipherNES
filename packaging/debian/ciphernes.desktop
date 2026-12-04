@@ -1,9 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=CipherNES
-Comment=NES/Famicom emulator
-Exec=ciphernes %f
-Icon=ciphernes
-Terminal=false
-Categories=Game;Emulator;
-StartupNotify=true

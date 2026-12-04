@@ -6,7 +6,8 @@
 // iNES mapper 15: K-1029/K-1030P multicart ASIC.
 class Mapper015 final : public Mapper {
 public:
-    Mapper015(uint16_t prgBanks, uint16_t chrBanks) : Mapper(prgBanks, chrBanks) { reset(); }
+    Mapper015(uint16_t prgBanks, uint16_t chrBanks, bool conversion = false, uint32_t ramBytes = 0)
+        : Mapper(prgBanks, chrBanks), conversionProfile(conversion), workRamBytes(ramBytes) { reset(); }
     uint32_t capabilities() const override { return MAPPER_CAP_MIRRORING; }
     void reset() override;
     bool cpuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
@@ -18,6 +19,8 @@ public:
     bool loadState(const uint8_t*& p, const uint8_t* end) override;
 
 private:
+    const bool conversionProfile;
+    const uint32_t workRamBytes;
     uint8_t latch = 0;
     uint8_t mode = 0;
     uint8_t mirrorMode = 1;

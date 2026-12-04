@@ -10,8 +10,8 @@
 // public MMC5 validation ROMs shipped with CipherNES: all PRG/CHR banking modes,
 // independent sprite/background CHR sets, ExRAM/extended attributes, per-
 // quadrant nametable and fill mapping, scanline status/IRQ, and multiplication.
-// PCM DAC/IRQ and basic pulse expansion audio are implemented; vertical split
-// raster handling remains a separate accuracy item.
+// PCM DAC/IRQ and pulse expansion audio are implemented; raster and analog
+// timing are still subject to hardware validation.
 class Mapper005 final : public Mapper {
 public:
     uint32_t capabilities() const override {
@@ -25,12 +25,13 @@ public:
     }
 
     Mapper005(uint8_t prgBanks, uint8_t chrBanks, uint32_t prgRamSizeBytes = 8192u,
-              uint32_t prgNvRamBytes = 0u);
+              uint32_t prgNvRamBytes = 0u, bool mmc5a = true);
 
     void reset() override;
     void reset(bool hardReset) override;
 
     bool cpuReadDirect(uint16_t addr, uint8_t& data) override;
+    bool cpuPeekDirect(uint16_t addr, uint8_t& data) const override;
     bool cpuWriteDirect(uint16_t addr, uint8_t data) override;
     void beforeCpuRead(uint16_t addr) override;
     void beforeCpuWrite(uint16_t addr, uint8_t data) override;
@@ -45,15 +46,13 @@ public:
     bool attributeRead(uint16_t addr, uint8_t& data) override;
     bool attributeWrite(uint16_t addr, uint8_t data) override;
 
-    bool usesPpuClock() const override { return true; }
-    void ppuClock(int16_t scanline, int16_t cycle, uint64_t masterClock) override;
     bool usesCpuClock() const override { return true; }
     void cpuClock() override;
     void beforePpuFetch(uint16_t addr, uint8_t kind, int16_t scanline,
                         int16_t cycle, uint64_t masterClock) override;
 
-    bool irqState() const override { return (irqPending && irqEnabled) || (pcmIrqTrip && pcmIrqEnabled); }
-    void irqClear() override { irqPending = false; } // PCM IRQ acknowledged at $5010
+    bool irqState() const override { return (irqPending && irqEnabled) || (pcmIrqTrip && pcmIrqEnabled) || (revisionA && timerIrqPending); }
+    void irqClear() override {} // Level IRQ: mapper acknowledgement/reset only.
 
     bool usesExpansionAudio() const override { return true; }
     float audioSample() override;
@@ -63,7 +62,7 @@ public:
     void restorePersistentRam(const uint8_t* src, size_t size) override;
     bool persistentRamDirty() const override { return exRamDirty; }
     void clearPersistentRamDirty() override { exRamDirty = false; }
-    uint32_t saveStateVersion() const override { return 2u; }
+    uint32_t saveStateVersion() const override { return 3u; }
 
     void saveState(std::vector<uint8_t>& out) const override;
     bool loadState(const uint8_t*& p, const uint8_t* end) override;
@@ -160,6 +159,14 @@ private:
     uint8_t ppuIdleCounter = 0;
     uint16_t lastPpuReadAddr = 0;
     uint8_t ntReadCounter = 0;
+
+    // MMC5A-only M2 timer. Legacy images do not identify the ASIC revision;
+    // the existing MMC5A default remains authoritative until board metadata
+    // can distinguish the chips. Letterless mode is available to tests.
+    const bool revisionA;
+    uint16_t hardwareTimer = 0;
+    bool timerRunning = false;
+    bool timerIrqPending = false;
 
     // Hardware multiplier.
     uint8_t multiplierA = 0;

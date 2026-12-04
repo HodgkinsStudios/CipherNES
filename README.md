@@ -6,51 +6,44 @@
 
 <p align="center">
   <strong>A native NES / Famicom emulator focused on hardware accuracy.</strong><br />
-  One emulation core. Desktop frontends for Linux, Windows and macOS. No game-specific workarounds.
+  One emulation core. Linux desktop frontend. Hardware-oriented implementation.
 </p>
 
 <p align="center">
-  <img alt="Version 1.0.2" src="https://img.shields.io/badge/version-1.0.2-2563eb" />
+  <img alt="Version 1.1" src="https://img.shields.io/badge/version-1.1-2563eb" />
   <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-22c55e" />
   <img alt="Primary timing NTSC" src="https://img.shields.io/badge/timing-NTSC-64748b" />
-  <img alt="Platforms Linux Windows macOS" src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-0f172a" />
+  <img alt="Platform Linux" src="https://img.shields.io/badge/platform-Linux-0f172a" />
 </p>
 
 <p align="center">
   <a href="#features">Features</a> ·
   <a href="#getting-started">Getting started</a> ·
   <a href="#accuracy-and-validation">Accuracy</a> ·
+  <a href="#compatibility">Compatibility</a> ·
   <a href="#documentation">Documentation</a> ·
   <a href="#license">License</a>
 </p>
 
 ---
 
-## AccuracyCoin — 147 / 147 passed
+## v1.1 — Linux-only release
 
-<p align="center">
-  <img src="assets/screenshots/accuracycoin-147-of-147.png" width="512" alt="CipherNES rendering AccuracyCoin final screen: TESTS PASSED: 147 / 147" />
-</p>
-
-<p align="center"><sub>Actual CipherNES Ubuntu capture, 147 / 147 displayed PASS. Original NES framebuffer enlarged with nearest-neighbor scaling; test output was not altered.</sub></p>
-
-CipherNES passed **147 out of 147 AccuracyCoin tests** in the most recently verified full Ubuntu run. The broader NES test-ROM corpus has **197 PASS, 7 FAIL and 70 UNVERIFIED** NTSC entries out of 274; passing entries include explicitly scoped functional demonstrations, and unverified entries are not treated as passes. These measurements are **not** claims of perfect NES compatibility or independently verified performance on every platform.
-
-**[Read the complete accuracy methodology, test results and limitations](docs/TESTING.md).**
+CipherNES returns to a Linux-only source distribution, with a cleaned native build and a complete fresh startup compatibility register. The CPU, PPU, APU and mapper implementations used for the sweep are preserved. See [release notes](docs/CHANGELOG.md).
 
 ## Features
 
 | Area | Included functionality |
 | --- | --- |
 | **Emulation** | NTSC-targeted CPU, PPU, APU, DMA, interrupts and cartridge-board behavior |
-| **Games** | iNES / NES 2.0 images, supported ZIP containers and battery-backed saves |
+| **Games** | iNES / NES 2.0, supported UNIF and ZIP containers, battery-backed saves |
 | **Disk support** | Famicom Disk System with a separately supplied BIOS (firmware not included) |
 | **Controls** | Keyboard and gamepad, hot-plugging and remappable inputs |
 | **Video** | Windowed, aspect-correct fullscreen and stretched fullscreen |
 | **Convenience** | Save/load states, rewind, fast-forward and Game Genie |
 | **Advanced** | Input recording (TAS), screenshots, capture utilities and reusable native core API |
 
-Mapper registration is not equivalent to verified compatibility with every board variation. See the [architecture](docs/ARCHITECTURE.md) and [testing guide](docs/TESTING.md) for coverage details.
+Mapper registration is not equivalent to verified compatibility with every board variation. See the [architecture](docs/ARCHITECTURE.md) and [compatibility register](docs/COMPATIBILITY.md) for coverage details.
 
 ## Getting started
 
@@ -63,17 +56,7 @@ sudo apt install -y build-essential libsdl2-2.0-0 zlib1g zenity
 ./build/ubuntu/bin/CipherNES
 ```
 
-Load a legally obtained `.nes` file or supported `.zip` archive through **File → Open**. The `run_ciphernes.sh` launcher is also available after building. `kdialog` can be used instead of `zenity` on appropriate desktops.
-
-### Windows and macOS
-
-| Platform | Build entry point | Additional information |
-| --- | --- | --- |
-| **Windows** | `build_windows.bat` or `build_windows.ps1` | Requires compatible MinGW-w64 / SDL2 build tools |
-| **macOS** | `./build_macos.sh` | Requires Apple command-line tools and SDL2 |
-| **Ubuntu/Linux** | `./build_ubuntu.sh` | Build verified on Ubuntu |
-
-See [building and packaging](docs/BUILDING.md). GitHub Actions builds Linux, Windows, macOS Intel and Apple Silicon release candidates. Check the final v1.0.2 CI results, and perform real-device GUI, audio and controller checks before publication.
+Load a legally obtained ROM through **File → Open**. The `run_ciphernes.sh` launcher is also available after building. `kdialog` can replace `zenity` on appropriate desktops. For Code::Blocks, open `CipherNES_Ubuntu.cbp` and select Release. See [building](docs/BUILDING.md).
 
 ### Default controls
 
@@ -84,35 +67,39 @@ See [building and packaging](docs/BUILDING.md). GitHub Actions builds Linux, Win
 | Fast-forward (hold) | `T` |
 | Configure controllers | **Configure → Controller Input** |
 
-Input mapping, save data and other features are described in the [user guide](docs/USER_GUIDE.md).
-
 ## Accuracy and validation
 
-| Recorded validation | Result | What it establishes |
-| --- | --- | --- |
-| **AccuracyCoin** | **147 / 147 PASS** | Graded result confirmed from the final on-screen score |
-| **NTSC test-ROM verdicts** | **197 PASS / 7 FAIL / 70 UNVERIFIED** | 274 independently tracked entries; mixed test types, including functional demonstrations |
-| **NTSC 600-frame smoke baseline** | **274 / 274** | Execution and state restoration only, **not 274 hardware-test passes** |
-| **Mapper synthetic audit** | **156 mapper IDs / 7,156 assertions** | Registration and focused synthetic checks, not exhaustive board validation |
+The previous published v1.0.2 README recorded 147/147 AccuracyCoin passes and 197 PASS, 7 FAIL and 70 UNVERIFIED NTSC test-ROM verdicts. These are historical results, **not fresh v1.1 accuracy-suite runs**. The v1.1 source is derived from the CP056 core used in the completed CP067 startup sweep. PAL timing, specialist controllers, analog composite video and some PPU/mapper cases remain incompletely verified.
 
-The result counts are **recorded development/validation baselines**, not a claim that the entire external corpus was rerun when this README was prepared. PAL timing, specialist controllers, analog composite video and some PPU/mapper cases remain incompletely verified.
+## Compatibility
 
-Detailed descriptions of the seven failures, unverified tests, reproducibility procedures and third-party test credits are maintained in **[Accuracy and testing](docs/TESTING.md)**.
+The fresh sweep accounted for all **10,783 original ROM candidates**, including variants, hacks, diagnostics, questionable dumps and nonstandard headers. Five non-ROM extras are excluded from the compatibility denominator.
+
+| Startup status | ROMs |
+| --- | ---: |
+| **PASS** | **8,276** |
+| GRAPHICS_FAIL | 282 |
+| LOAD_FAIL | 276 |
+| INCONCLUSIVE | 1,949 |
+| BOOT_FAIL / CRASH / TIMEOUT | 0 |
+| **Total** | **10,783** |
+
+**76.75% confirmed startup compatibility** in the recorded sweep. PASS means a verified title screen, menu or equivalent startup milestone, not complete gameplay. Inconclusive entries are not passes; dump-quality flags are not proof of emulator defects.
+
+**[Complete compatibility chart — every tested filename, SHA-256 and status](docs/COMPATIBILITY.md).** Use `sha256sum your-rom.nes` to match the exact original bytes. The complete table is large; if the repository preview truncates it, open the raw Markdown file or download the source archive. Results remain those of the CP056/CP067 baseline; the release cleanup does not constitute a new full sweep.
 
 ## Documentation
 
 | Guide | Contents |
 | --- | --- |
 | [User guide](docs/USER_GUIDE.md) | Controls, file loading, saves and runtime behavior |
-| [Building](docs/BUILDING.md) | Supported toolchains, platform builds and packaging |
-| [Architecture](docs/ARCHITECTURE.md) | Shared core, hardware modules and mapper scope |
-| [Accuracy and testing](docs/TESTING.md) | Test suites, measured results, limitations and credits |
-| [Release preparation](docs/RELEASING.md) | QA checklist and release packaging |
-| [Development](docs/DEVELOPMENT.md) | Regression tools and source-checkpoint workflow |
-| [Release notes](RELEASE_NOTES_1.0.2.md) | What's included in v1.0.2 |
+| [Building](docs/BUILDING.md) | Linux toolchain and source build |
+| [Architecture](docs/ARCHITECTURE.md) | Core, hardware modules and mapper scope |
+| [Compatibility](docs/COMPATIBILITY.md) | Complete ROM table, methodology, status and quality summary |
+| [Release notes](docs/CHANGELOG.md) | What's included in v1.1 |
 
 ## License
 
-CipherNES source code is distributed under the [MIT License](LICENSE). Copyright © 2026 HodgkinsStudios. See [third-party notices](THIRD_PARTY_NOTICES.md). No commercial game ROMs, third-party test-ROM binaries, test tools, FDS firmware, save files or compiled releases are included in the source repository.
+CipherNES source code is distributed under the [MIT License](LICENSE). Copyright © 2026 HodgkinsStudios. See [third-party notices](THIRD_PARTY_NOTICES.md). No commercial game ROMs, third-party test-ROM binaries, FDS firmware, save files or compiled releases are included in this source distribution.
 
 *Nintendo, NES and Famicom are trademarks of their respective owners. CipherNES is an independent project and is not affiliated with or endorsed by Nintendo.*

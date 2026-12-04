@@ -11,6 +11,9 @@ MapperMmc3Variant::MapperMmc3Variant(uint16_t p, uint16_t c, uint16_t m)
             chrRamLastPage = 0x09;
             chrRamPageCount = 2;
             break;
+        case 192:
+            chrRamFirstPage = 8; chrRamLastPage = 11; chrRamPageCount = 4;
+            break;
         case 119:
             chrRamFirstPage = 0x40;
             chrRamLastPage = 0x7F;
@@ -35,7 +38,8 @@ MapperMmc3Variant::MapperMmc3Variant(uint16_t p, uint16_t c, uint16_t m)
 
 uint32_t MapperMmc3Variant::capabilities() const {
     uint32_t c = MAPPER_CAP_IRQ | MAPPER_CAP_PPU_ADDRESS_BUS;
-    if (mapperNumber == 115 || mapperNumber == 187) c |= MAPPER_CAP_CPU_DIRECT;
+    if (mapperNumber == 115 || mapperNumber == 121 || mapperNumber == 187 || mapperNumber == 208) c |= MAPPER_CAP_CPU_DIRECT;
+    if (mapperNumber == 115) c |= MAPPER_CAP_CPU_PARTIAL_BUS;
     if (mapperNumber == 254) c |= MAPPER_CAP_CPU_READ_FILTER;
     if (mapperNumber == 118) c |= MAPPER_CAP_NAMETABLE;
     else c |= MAPPER_CAP_MIRRORING;
@@ -53,13 +57,24 @@ void MapperMmc3Variant::reset(bool hardReset) {
     if (mapperNumber == 12 || mapperNumber == 114) core.setMmc3AlternateIrqRevision(true);
     bankSelect = prgMode = chrMode = 0;
     std::memset(bankRegs, 0, sizeof(bankRegs));
+    const uint8_t retained37 = exRegs[0];
     std::memset(exRegs, 0, sizeof(exRegs));
+    if (mapperNumber == 37 && !hardReset) exRegs[0] = retained37;
     exIndex = 0;
     std::memset(ntPages, 0, sizeof(ntPages));
     ntRam.fill(0);
     variantMirror = 0xFF;
     prgRamEnabled = true;
     prgRamWriteProtected = false;
+
+    // Super24 legacy multi-chip board powers on in menu EPROM/CHR-RAM mode.
+    if (mapperNumber == 176) {
+        exRegs[0] = 0x24; exRegs[1] = 0x9F;
+        const uint8_t initial[8] = {0,2,4,5,6,7,0,1};
+        std::memcpy(bankRegs, initial, sizeof(initial));
+    }
+    if (mapperNumber == 208) { mapper208Prg = 0x11; variantMirror = 1; }
+    if (mapperNumber == 215) exRegs[1] = 0x0F; // documented outer-bank reset value
 
     if (mapperNumber == 199) {
         exRegs[0] = 0xFE;
@@ -81,8 +96,8 @@ void MapperMmc3Variant::reset(bool hardReset) {
 
 uint16_t MapperMmc3Variant::innerPrg(uint8_t slot) const {
     const uint16_t count = std::max<uint16_t>(1, uint16_t(prgBanks * 2u));
-    const uint16_t last = uint16_t(count - 1u);
-    const uint16_t second = count > 1 ? uint16_t(count - 2u) : 0u;
+    const uint16_t last = mapperNumber == 176 ? 0x3Fu : uint16_t(count - 1u);
+    const uint16_t second = mapperNumber == 176 ? 0x3Eu : (count > 1 ? uint16_t(count - 2u) : 0u);
     if (!prgMode) {
         if (slot == 0) return bankRegs[6];
         if (slot == 1) return bankRegs[7];
@@ -128,6 +143,13 @@ uint32_t MapperMmc3Variant::transformPrgPage(uint32_t page, uint8_t slot) const 
         case 45:
             page = (page & (0x3Fu ^ (exRegs[3] & 0x3Fu))) | exRegs[1];
             break;
+        case 37: {
+            const uint8_t outer = exRegs[0] & 7u;
+            // Q drives A17 and gates the MMC3 A16; BB=3 forces A16.
+            const uint32_t a16 = (outer & 3u) == 3u ? 8u : ((outer & 4u) ? (page & 8u) : 0u);
+            page = (page & 7u) | a16 | ((outer & 4u) << 2);
+            break;
+        }
         case 47:
             page = (page & 0x0Fu) | ((exRegs[0] & 1u) << 4);
             break;
@@ -151,16 +173,24 @@ uint32_t MapperMmc3Variant::transformPrgPage(uint32_t page, uint8_t slot) const 
                 page = base + (slot & 1u);
             }
             break;
-        case 115:
+        case 115: {
+            // Kǎshèng SFC-02B/-03/-004: D6 directly drives PRG A18 in
+            // both modes; MMC3 drives the inner 256 KiB window in mode 0.
+            const uint32_t outer = uint32_t(exRegs[0] & 0x40u) >> 1;
             if (exRegs[0] & 0x80u) {
-                if (exRegs[0] & 0x20u) {
-                    const uint32_t base = uint32_t((exRegs[0] & 0x0Fu) >> 1) << 2;
-                    page = base + slot;
-                } else {
-                    const uint32_t base = uint32_t(exRegs[0] & 0x0Fu) << 1;
-                    page = base + (slot & 1u);
-                }
+                if (exRegs[0] & 0x20u)
+                    page = (uint32_t(exRegs[0] & 0x0Eu) << 1) + slot;
+                else
+                    page = (uint32_t(exRegs[0] & 0x0Fu) << 1) + (slot & 1u);
             }
+            page = (page & 0x1Fu) | outer;
+            break;
+        }
+        case 121:
+            // A9711/A9713: three independent protected PRG slots, each
+            // selected by a bit-reversed six-bit latch. A9713 adds A18.
+            if (slot && (exRegs[3] & (1u << (slot - 1u)))) page = ntPages[slot - 1u];
+            page = (page & 0x1Fu) | ((prgBanks == 32u && (exRegs[2] & 0x80u)) ? 0x20u : 0u);
             break;
         case 123:
             if (exRegs[0] & 0x40u) {
@@ -189,6 +219,16 @@ uint32_t MapperMmc3Variant::transformPrgPage(uint32_t page, uint8_t slot) const 
                     page = (exPage << 1) + (slot & 1u);
                 }
             }
+            break;
+        case 176: {
+            // Legacy Super24 board: outer register drives chip and base address;
+            // the mode latch masks the MMC3 outputs before they reach the ROM.
+            static const uint8_t innerMask[8] = {63,31,15,1,3,0,0,0};
+            page = (page & innerMask[exRegs[0] & 7u]) | (uint32_t(exRegs[1]) << 1);
+            break;
+        }
+        case 208:
+            page = uint32_t(((mapper208Prg & 1u) | ((mapper208Prg >> 3) & 2u)) * 4u + slot);
             break;
         case 189:
             page = uint32_t(((exRegs[0] | (exRegs[0] >> 4)) & 0x07u) * 4u + slot);
@@ -220,6 +260,17 @@ uint32_t MapperMmc3Variant::transformPrgPage(uint32_t page, uint8_t slot) const 
                 else page = 0x3Fu;
             }
             page |= outer;
+            break;
+        }
+        case 215: {
+            // Sugar Softec UNL-8237: NROM override and outer address lines.
+            if (exRegs[0] & 0x80u) {
+                unsigned bank16 = exRegs[0] & 0x0Fu;
+                if (exRegs[0] & 0x20u) bank16 = (bank16 & ~1u) | (slot >> 1);
+                page = bank16 * 2u + (slot & 1u);
+            }
+            page = (page & 0x1Fu) | (uint32_t(exRegs[1] & 3u) << 5);
+            if (exRegs[0] & 0x40u) page = (page & ~0x10u) | (exRegs[1] & 0x10u);
             break;
         }
         case 245: {
@@ -268,6 +319,9 @@ uint32_t MapperMmc3Variant::transformChrPage(uint32_t page, uint8_t slot) const 
                 page = (page & mask) | exRegs[0] | (uint32_t(exRegs[2] & 0xF0u) << 4);
             }
             break;
+        case 37:
+            page = (page & 0x7Fu) | ((exRegs[0] & 4u) << 5);
+            break;
         case 47:
             page = (page & 0x7Fu) | ((exRegs[0] & 1u) << 7);
             break;
@@ -285,6 +339,10 @@ uint32_t MapperMmc3Variant::transformChrPage(uint32_t page, uint8_t slot) const 
             break;
         case 115:
             page |= uint32_t(exRegs[1] & 1u) << 8;
+            break;
+        case 121:
+            // A9711 wires CHR A18 directly to PPU A12, independent of inversion.
+            page = (page & 0xFFu) | (prgBanks == 32u ? ((exRegs[2] & 0x80u) ? 0x100u : 0u) : ((slot & 4u) ? 0x100u : 0u));
             break;
         case 187:
             if ((chrMode && slot >= 4u) || (!chrMode && slot < 4u)) page |= 0x100u;
@@ -304,10 +362,14 @@ uint32_t MapperMmc3Variant::transformChrPage(uint32_t page, uint8_t slot) const 
             if (block == 1u || block == 3u) page |= 0x80u;
             break;
         }
+        case 215:
+            page = (page & 0xFFu) | (uint32_t(exRegs[1] & 0x0Cu) << 6);
+            if (exRegs[0] & 0x40u) page = (page & ~0x80u) | (uint32_t(exRegs[1] & 0x20u) << 2);
+            break;
         case 245:
-            if (chrBanks == 0) {
-                page = uint32_t((chrMode ? (slot < 4u ? 4u : 0u) : (slot < 4u ? 0u : 4u)) + (page & 3u));
-            }
+            // Waixing F003: CHR-RAM address pins are connected directly to
+            // the PPU. The MMC3 CHR outputs select PRG A19, not CHR pages.
+            if (chrBanks == 0) page = slot;
             break;
         case 249:
             if (exRegs[0] & 2u) {
@@ -373,8 +435,19 @@ void MapperMmc3Variant::observeMmc3Write(uint16_t a, uint8_t d) {
 }
 
 bool MapperMmc3Variant::cpuReadDirect(uint16_t a, uint8_t& d) {
-    if (mapperNumber == 115 && a >= 0x5000u && a <= 0x5FFFu) {
-        d = exRegs[2];
+    if (mapperNumber == 208 && a >= 0x5800u && a <= 0x5FFFu) {
+        d = exRegs[a & 3u];
+        return true;
+    }
+    if (mapperNumber == 115 && (a & 0xE003u) == 0x6002u) {
+        // Three solder-pad bits; no pad population metadata, default 000.
+        d &= 0xF8u;
+        return true;
+    }
+    if (mapperNumber == 121 && a >= 0x5000u && a <= 0x5FFFu) {
+        static const uint8_t protection[4] = {0x83, 0x83, 0x42, 0x00};
+        static const uint8_t alternate[4] = {0x00, 0x02, 0x02, 0x03};
+        d = ((a & 0x100u) ? alternate : protection)[exRegs[1] & 3u];
         return true;
     }
     if (mapperNumber == 187 && a >= 0x5000u && a <= 0x5FFFu) {
@@ -392,10 +465,11 @@ void MapperMmc3Variant::cpuFilterRead(uint16_t a, uint8_t& d) {
 }
 
 bool MapperMmc3Variant::cpuMapRead(uint16_t a, uint32_t& m) {
-    if (a < 0x8000u) return core.cpuMapRead(a, m);
+    if (a < 0x8000u) return (mapperNumber == 176 || mapperNumber == 37 || mapperNumber == 115) ? false : core.cpuMapRead(a, m);
     const uint8_t slot = uint8_t((a - 0x8000u) >> 13);
     uint32_t page = transformPrgPage(innerPrg(slot), slot);
     const uint32_t count = std::max<uint32_t>(1, uint32_t(prgBanks) * 2u);
+    if (mapperNumber == 176 && page >= count) return false; // unpopulated ROM chip
     m = (page % count) * 0x2000u + (a & 0x1FFFu);
     return true;
 }
@@ -405,6 +479,43 @@ bool MapperMmc3Variant::cpuMapWrite(uint16_t a, uint32_t& m, uint8_t d) {
         if (target >= 0x8000u) observeMmc3Write(target, value);
         return core.cpuMapWrite(target, m, value);
     };
+
+    if (mapperNumber == 176) {
+        if (a >= 0x5FF0u && a <= 0x5FF2u) {
+            exRegs[a - 0x5FF0u] = d; m = 0; return true;
+        }
+        if (a >= 0x8000u) return writeCore(a, d);
+        return false;
+    }
+    if (mapperNumber == 215) {
+        // Register index/address permutations documented for the 8237 ASIC.
+        // Address entries are the ordinal of $8000,$8001,...,$E001.
+        static const uint8_t address[8][8] = {
+            {0,1,2,3,4,5,6,7}, {3,2,0,4,1,5,6,7},
+            {0,1,2,3,4,5,6,7}, {5,0,1,2,3,7,6,4},
+            {3,1,0,4,2,5,6,7}, {0,1,2,3,4,5,6,7},
+            {0,1,2,3,4,5,6,7}, {0,1,2,3,4,5,6,7}
+        };
+        static const uint8_t index[8][8] = {
+            {0,1,2,3,4,5,6,7}, {0,2,6,1,7,3,4,5},
+            {0,5,4,1,7,2,6,3}, {0,6,3,7,5,2,4,1},
+            {0,2,5,3,6,1,7,4}, {0,1,2,3,4,5,6,7},
+            {0,1,2,3,4,5,6,7}, {0,1,2,3,4,5,6,7}
+        };
+        switch (a & 0xF007u) {
+            case 0x5000: exRegs[0] = d; m = 0; return true;
+            case 0x5001: exRegs[1] = d; m = 0; return true;
+            case 0x5007: exRegs[2] = d & 7u; m = 0; return true;
+            default: break;
+        }
+        if (a >= 0x8000u) {
+            const unsigned mode = exRegs[2] & 7u;
+            const unsigned reg = address[mode][((a >> 12) & 6u) | (a & 1u)];
+            const uint16_t target = uint16_t(0x8000u | ((reg & 6u) << 12) | (reg & 1u));
+            if (!reg) d = uint8_t((d & 0xC0u) | index[mode][d & 7u]);
+            return writeCore(target, d);
+        }
+    }
 
     static const uint8_t security[8] = { 0, 3, 1, 5, 6, 7, 2, 4 };
 
@@ -429,12 +540,48 @@ bool MapperMmc3Variant::cpuMapWrite(uint16_t a, uint32_t& m, uint8_t d) {
         }
     }
 
-    if (mapperNumber == 115 && a >= 0x4100u && a < 0x8000u) {
-        if (a == 0x5080u) exRegs[2] = d;
-        else if (a & 1u) exRegs[1] = uint8_t(d & 1u);
-        else exRegs[0] = d;
+    if (mapperNumber == 115 && a < 0x8000u) {
+        const uint16_t decoded = a & 0xE003u;
+        if (decoded == 0x6000u) exRegs[0] = d;
+        else if (decoded == 0x6001u) exRegs[1] = uint8_t(d & 1u);
+        else return false;
         m = 0;
         return true;
+    }
+
+    if (mapperNumber == 121) {
+        if (a >= 0x5000u && a <= 0x5FFFu) {
+            exRegs[1] = d & 3u;
+            if (prgBanks == 32u && (a & 0xF180u) == 0x5180u) exRegs[2] = d & 0x80u;
+            m = 0; return true;
+        }
+        const auto selectSlot = [&](unsigned slot) {
+            ntPages[slot - 1u] = exRegs[0];
+            exRegs[3] |= uint8_t(1u << (slot - 1u));
+        };
+        switch (a & 0xE003u) {
+            case 0x8001u: {
+                uint8_t reversed = 0;
+                for (unsigned bit = 0; bit < 6; ++bit) reversed |= ((d >> bit) & 1u) << (5u - bit);
+                exRegs[0] = reversed;
+                if (exIndex == 0x26u) selectSlot(3);
+                if (exIndex == 0x28u) selectSlot(2);
+                if (exIndex == 0x2Au) selectSlot(1);
+                return writeCore(a, d);
+            }
+            case 0x8003u:
+                exIndex = d & 0x3Fu;
+                switch (exIndex) {
+                    case 0x26: case 0x20: case 0x29: case 0x2B: case 0x3C: case 0x3F: selectSlot(3); break;
+                    case 0x28: selectSlot(2); break;
+                    case 0x2A: selectSlot(1); break;
+                    case 0x2C: if (exRegs[0]) selectSlot(3); break;
+                    case 0x2F: break;
+                    default: exRegs[3] = 0; break;
+                }
+                return writeCore(uint16_t(a & ~2u), d);
+            default: break;
+        }
     }
 
     if (mapperNumber == 123) {
@@ -508,6 +655,42 @@ bool MapperMmc3Variant::cpuMapWrite(uint16_t a, uint32_t& m, uint8_t d) {
         }
         return writeCore(target, d);
     }
+    if (mapperNumber == 208) {
+        // Discrete protection chip measured by krzysiobal (NESdev, 2022).
+        // PRG bit order follows the established iNES dump convention.
+        if (a >= 0x4800u && a <= 0x4FFFu) {
+            mapper208Prg = d;
+            variantMirror = (d & 0x20u) ? 0 : 1;
+            m = 0; return true;
+        }
+        if (a >= 0x5000u && a <= 0x57FFu) {
+            exIndex = d; m = 0; return true;
+        }
+        if (a >= 0x5800u && a <= 0x5FFFu) {
+            const bool i0 = exIndex & 1u, i1 = exIndex & 2u,
+                       i2 = exIndex & 4u, i3 = exIndex & 8u,
+                       i4 = exIndex & 16u, i5 = exIndex & 32u,
+                       i6 = exIndex & 64u, i7 = exIndex & 128u;
+            const bool x0 = (i7 && !i3) || (!i7 && !i6);
+            const bool x3 = (i4 && !i3) || (!i6 && !i4);
+            const bool x4 = (!i6 && !i0) || (!i3 && i0);
+            const bool x6 = (!i6 && !i1) || (!i3 && i1);
+            const bool common = (!i6 && !i5) || (i6 && i5);
+            const bool select = (!i3 && !i2) || (i3 && i2);
+            const bool a0 = (!i7 && common) || (i7 && select);
+            const bool a3 = (common && !i4) || (i4 && select);
+            const bool a4 = (common && !i0) || (i0 && select);
+            const bool a6 = (common && !i1) || (i1 && select);
+            const uint8_t mask = 0xA6u | (a0 ? 1u : 0u) | (a3 ? 8u : 0u)
+                | (a4 ? 16u : 0u) | (a6 ? 64u : 0u);
+            const uint8_t xorBits = (x0 ? 1u : 0u) | (x3 ? 8u : 0u)
+                | (x4 ? 16u : 0u) | (x6 ? 64u : 0u);
+            exRegs[a & 3u] = uint8_t((d & mask) ^ xorBits);
+            m = 0; return true;
+        }
+        // The separate latch drives CIRAM; MMC3 mirroring writes cannot.
+        if ((a & 0xE001u) == 0xA000u) { m = 0; return true; }
+    }
     if (mapperNumber == 189 && a >= 0x4120u && a <= 0x7FFFu) {
         exRegs[0] = d;
         m = 0;
@@ -545,13 +728,16 @@ bool MapperMmc3Variant::cpuMapWrite(uint16_t a, uint32_t& m, uint8_t d) {
         m = 0;
         return true;
     }
-    if ((mapperNumber == 47 || mapperNumber == 49 || mapperNumber == 52)
+    if ((mapperNumber == 37 || mapperNumber == 47 || mapperNumber == 49 || mapperNumber == 52)
         && a >= 0x6000u && a <= 0x7FFFu) {
         uint32_t ramMap = 0;
         const bool writable = core.cpuMapWrite(a, ramMap, d)
             && (ramMap & Mapper::PRG_RAM_FLAG) != 0;
         if (writable) {
-            if (mapperNumber == 47) {
+            if (mapperNumber == 37) {
+                exRegs[0] = uint8_t(d & 7u);
+                m = 0;
+            } else if (mapperNumber == 47) {
                 exRegs[0] = uint8_t(d & 1u);
                 m = 0;
             } else if (mapperNumber == 49) {
@@ -580,6 +766,17 @@ bool MapperMmc3Variant::cpuMapWrite(uint16_t a, uint32_t& m, uint8_t d) {
 
 bool MapperMmc3Variant::ppuMapRead(uint16_t a, uint32_t& m) {
     if (a > 0x1FFFu) return false;
+    if (mapperNumber == 176) {
+        const uint32_t page = innerChr(uint8_t(a >> 10));
+        if (exRegs[0] & 0x20u) {
+            m = Mapper::CHR_RAM_FLAG | ((page & 7u) << 10) | (a & 0x3FFu);
+        } else {
+            const uint32_t selected = page | (uint32_t(exRegs[2]) << 3);
+            if (selected >= uint32_t(chrBanks) * 8u) return false;
+            m = (selected << 10) | (a & 0x3FFu);
+        }
+        return true;
+    }
     if (mapperNumber == 165) {
         const uint8_t half = uint8_t(a >> 12);
         const bool latch = (exRegs[0] & (1u << half)) != 0;
@@ -600,6 +797,11 @@ bool MapperMmc3Variant::ppuMapRead(uint16_t a, uint32_t& m) {
 
 bool MapperMmc3Variant::ppuMapWrite(uint16_t a, uint32_t& m, uint8_t) {
     if (a > 0x1FFFu) return false;
+    if (mapperNumber == 176) {
+        if (!(exRegs[0] & 0x20u)) return false;
+        m = Mapper::CHR_RAM_FLAG | ((innerChr(uint8_t(a >> 10)) & 7u) << 10) | (a & 0x3FFu);
+        return true;
+    }
     if (mapperNumber == 165) {
         const uint8_t half = uint8_t(a >> 12);
         const bool latch = (exRegs[0] & (1u << half)) != 0;
@@ -656,7 +858,7 @@ bool MapperMmc3Variant::nametableWrite(uint16_t a, uint8_t d) {
 
 uint8_t MapperMmc3Variant::mirroringOverride() const {
     if (mapperNumber == 118) return 0xFF;
-    if (mapperNumber == 199) return variantMirror;
+    if (mapperNumber == 199 || mapperNumber == 208) return variantMirror;
     return core.mirroringOverride();
 }
 
@@ -677,6 +879,7 @@ void MapperMmc3Variant::saveState(std::vector<uint8_t>& o) const {
     write_bool(o, prgRamWriteProtected);
     write_bytes(o, ntRam.data(), ntRam.size());
     if (mapperNumber == 128u) write_u8(o, resetCounter);
+    if (mapperNumber == 208u) write_u8(o, mapper208Prg);
 }
 
 bool MapperMmc3Variant::loadState(const uint8_t*& p, const uint8_t* e) {
@@ -697,5 +900,6 @@ bool MapperMmc3Variant::loadState(const uint8_t*& p, const uint8_t* e) {
         || !read_bool(p, e, prgRamEnabled)
         || !read_bool(p, e, prgRamWriteProtected)
         || !read_bytes(p, e, ntRam.data(), ntRam.size())) return false;
+    if (mapperNumber == 208u) return read_u8(p, e, mapper208Prg);
     return mapperNumber != 128u || read_u8(p, e, resetCounter);
 }

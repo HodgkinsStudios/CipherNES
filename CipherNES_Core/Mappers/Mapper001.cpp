@@ -8,9 +8,11 @@
 void Mapper001::reset() {
     shiftReg = 0x10;
     shiftCount = 0;
+    previousWriteCycle = thisWriteCycle = false;
 
-    // Power-on: control = 0x0C (PRG mode 3) with upper bits often set; we keep 0x1C to match header default.
-    control = 0x1C;
+    // Deterministic cold-start model: fixed last PRG bank, contiguous 8 KiB CHR.
+    // Actual ASIC latch power-on contents are not guaranteed.
+    control = 0x0C;
     chrBank0 = 0;
     chrBank1 = 0;
     prgBank = 0;
@@ -51,38 +53,49 @@ void Mapper001::commitRegister(uint16_t addr, uint8_t value) {
     } else if (addr >= 0xE000) {
         prgBank = value & 0x1F;
         // PRG RAM disable is bit 4: 0=enabled, 1=disabled
-        prgRamEnabled = (prgBank & 0x10) == 0;
+        prgRamEnabled = mmc1a || (prgBank & 0x10) == 0;
     }
 }
 
 
 bool Mapper001::prgRamAccessible() const {
-    if (!prgRamEnabled) return false;
+    if (ramBytes == 0 || (!mmc1a && !prgRamEnabled)) return false;
+    // SNROM routes CHR A16 to the SRAM chip's additional enable input.
+    return !snrom() || (activeChrRegister() & 0x10u) == 0;
+}
 
-    // SNROM-family MMC1 boards reuse the selected CHR bank's high output as
-    // PRG-RAM /CE.  With CHR RAM and 128 KiB PRG, the mmc1_a12 test changes
-    // register 2 bit 4 so sprite-pattern fetches ($1xxx) disable WRAM while
-    // background-pattern fetches ($0xxx) leave it enabled.  The CPU can then
-    // observe the live PPU A12 state through reads at $6000-$7FFF.
-    if (chrBanks == 0 && prgBanks == 8 && (control & 0x10u)) {
-        const uint8_t activeChrRegister = currentPpuA12 ? chrBank1 : chrBank0;
-        return (activeChrRegister & 0x10u) == 0;
+uint32_t Mapper001::prgRamAddress(uint16_t addr) const {
+    const uint8_t reg = activeChrRegister();
+    uint32_t bank = 0;
+    if (ramBytes >= 32768u) bank = (reg >> 2) & 3u; // SXROM: C,D -> A13,A14.
+    else if (ramBytes == 16384u) {
+        // SOROM uses CHR A15; SZROM (CHR-ROM >=16 KiB) uses A16.
+        bank = (reg >> (chrBanks >= 2 ? 4 : 3)) & 1u;
+        // The cartridge save backend persists a leading NVRAM segment.
+        // Physical chip 1 is battery-backed, so store it first when mixed.
+        if (nvramBytes == 8192u) bank ^= 1u;
     }
+    return (bank * 8192u + (addr & 0x1FFFu)) % ramBytes;
+}
 
-    return true;
+uint16_t Mapper001::fixedBankA17(uint16_t bank) const {
+    // MMC1A register bit 4 bypasses only the fixed-bank logic for PRG A17.
+    if (mmc1a && (prgBank & 0x10u)) return uint16_t((bank & ~8u) | (prgBank & 8u));
+    return bank;
 }
 
 bool Mapper001::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     // PRG-RAM
     if (addr >= 0x6000 && addr <= 0x7FFF) {
         if (prgRamAccessible()) {
-            mappedAddr = Mapper::PRG_RAM_FLAG | uint32_t(addr & 0x1FFF);
+            mappedAddr = Mapper::PRG_RAM_FLAG | prgRamAddress(addr);
             return true;
         }
         return false;
     }
 
     if (addr < 0x8000) return false;
+    if (fixedPrg) { mappedAddr = addr & 0x7FFFu; return true; }
 
     const uint8_t prgMode = (control >> 2) & 0x03;
     const uint8_t prgBankSel = prgBank & 0x0F;
@@ -109,7 +122,7 @@ bool Mapper001::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (prgMode == 2) {
         // Fix first 16KB at $8000, switch 16KB at $C000
         if (addr >= 0x8000 && addr <= 0xBFFF) {
-            mappedAddr = uint32_t(outerPrgBase % std::max<uint16_t>(1u, prgBanks)) * 0x4000u + (addr & 0x3FFFu);
+            mappedAddr = uint32_t(fixedBankA17(outerPrgBase) % std::max<uint16_t>(1u, prgBanks)) * 0x4000u + (addr & 0x3FFFu);
             return true;
         }
         // $C000-$FFFF
@@ -127,17 +140,21 @@ bool Mapper001::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     }
     // $C000-$FFFF fixed to last bank
     const uint16_t last = uint16_t(outerPrgBase | (prgBanks > 16 ? 15u : (prgBanks ? prgBanks - 1u : 0u)));
-    mappedAddr = uint32_t(last % std::max<uint16_t>(1u, prgBanks)) * 0x4000u + (addr & 0x3FFFu);
+    mappedAddr = uint32_t(fixedBankA17(last) % std::max<uint16_t>(1u, prgBanks)) * 0x4000u + (addr & 0x3FFFu);
     return true;
 }
 
 bool Mapper001::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
+    // M2 latches the actual CPU R/W line, including writes outside the serial port.
+    const bool inhibitSerial = previousWriteCycle || thisWriteCycle;
+    thisWriteCycle = true;
     // PRG-RAM
     if (addr >= 0x6000 && addr <= 0x7FFF) {
         if (prgRamAccessible()) {
-            mappedAddr = Mapper::PRG_RAM_FLAG | uint32_t(addr & 0x1FFF);
+            mappedAddr = Mapper::PRG_RAM_FLAG | prgRamAddress(addr);
             return true;
         }
+        mappedAddr = 0;
         return true; // handled (ignored)
     }
 
@@ -152,6 +169,9 @@ bool Mapper001::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
         mappedAddr = 0;
         return true;
     }
+
+    // D7 reset above remains effective even on consecutive write cycles.
+    if (inhibitSerial) { mappedAddr = 0; return true; }
 
     // Serial load, LSB first
     uint8_t bit = data & 0x01;
@@ -211,7 +231,9 @@ bool Mapper001::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t /*data*
 void Mapper001::saveState(std::vector<uint8_t>& out) const {
     using namespace ciphernes_state;
     write_u8(out, shiftReg);
-    write_u8(out, shiftCount);
+    // The counter needs only three bits. Preserve the serialized length;
+    // older states have both previously unused flag bits clear.
+    write_u8(out, uint8_t(shiftCount | (previousWriteCycle ? 0x40 : 0) | (thisWriteCycle ? 0x80 : 0)));
     write_u8(out, control);
     write_u8(out, chrBank0);
     write_u8(out, chrBank1);
@@ -224,7 +246,12 @@ void Mapper001::saveState(std::vector<uint8_t>& out) const {
 bool Mapper001::loadState(const uint8_t*& p, const uint8_t* end) {
     using namespace ciphernes_state;
     if (!read_u8(p,end,shiftReg)) return false;
-    if (!read_u8(p,end,shiftCount)) return false;
+    uint8_t serialState = 0;
+    if (!read_u8(p,end,serialState)) return false;
+    shiftCount = serialState & 7u;
+    if (shiftCount > 4u || (serialState & 0x38u)) return false;
+    previousWriteCycle = (serialState & 0x40u) != 0;
+    thisWriteCycle = (serialState & 0x80u) != 0;
     if (!read_u8(p,end,control)) return false;
     if (!read_u8(p,end,chrBank0)) return false;
     if (!read_u8(p,end,chrBank1)) return false;

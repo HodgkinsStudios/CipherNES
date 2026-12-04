@@ -8,11 +8,19 @@ class Mapper001 final : public Mapper {
 public:
     uint32_t capabilities() const override {
         return MAPPER_CAP_MIRRORING
-            | ((chrBanks == 0 && (prgBanks == 8 || prgBanks > 16)) ? MAPPER_CAP_PPU_ADDRESS_BUS : 0u);
+            | ((snrom() || ramBytes > 8192u || (chrBanks == 0 && prgBanks > 16)) ? MAPPER_CAP_PPU_ADDRESS_BUS : 0u);
     }
-    Mapper001(uint8_t prgBanks, uint8_t chrBanks) : Mapper(prgBanks, chrBanks) { reset(); }
+    Mapper001(uint16_t prgBanks, uint16_t chrBanks, uint8_t submapper = 0,
+              bool mmc1a = false, uint32_t ramBytes = 8192u, uint32_t nvramBytes = 0)
+        : Mapper(prgBanks, chrBanks), fixedPrg(submapper == 5 && prgBanks == 2),
+          mmc1a(mmc1a || submapper == 3), ramBytes(ramBytes), nvramBytes(nvramBytes) { reset(); }
 
     void reset() override;
+    bool usesCpuClock() const override { return true; }
+    void cpuClockEx(uint64_t, uint16_t, bool, bool) override {
+        previousWriteCycle = thisWriteCycle;
+        thisWriteCycle = false;
+    }
 
     bool cpuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
     bool cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) override;
@@ -27,12 +35,19 @@ public:
     bool loadState(const uint8_t*& p, const uint8_t* end) override;
 
 private:
+    const bool fixedPrg, mmc1a;
+    const uint32_t ramBytes, nvramBytes;
+    bool snrom() const { return chrBanks == 0 && prgBanks <= 16 && ramBytes == 8192u; }
+    uint8_t activeChrRegister() const { return (control & 0x10u) && currentPpuA12 ? chrBank1 : chrBank0; }
+    uint32_t prgRamAddress(uint16_t addr) const;
+    uint16_t fixedBankA17(uint16_t bank) const;
     // MMC1 serial load register
     uint8_t shiftReg = 0x10; // 0b10000 indicates empty (per common implementations)
     uint8_t shiftCount = 0;
+    bool previousWriteCycle = false, thisWriteCycle = false;
 
     // Internal registers
-    uint8_t control = 0x1C;   // default: PRG mode 3, CHR mode 0, mirroring 0
+    uint8_t control = 0x0C;   // default: PRG mode 3, CHR mode 0, mirroring 0
     uint8_t chrBank0 = 0;
     uint8_t chrBank1 = 0;
     uint8_t prgBank = 0;

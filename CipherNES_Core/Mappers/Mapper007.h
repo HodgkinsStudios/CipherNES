@@ -28,5 +28,5 @@ public:
 private:
     const uint8_t submapper;
     uint8_t prgBank32k = 0;
-    uint8_t mirrorMode = 0xFF; // 3=1scA, 4=1scB (Cartridge::Mirror)
+    uint8_t mirrorMode = 3; // 3=1scA, 4=1scB (Cartridge::Mirror)
 };

@@ -9,10 +9,12 @@
 // preserving each mapper's exact latch equations.
 class MapperMulticart final : public Mapper {
 public:
-    MapperMulticart(uint16_t prgBanks, uint16_t chrBanks, uint16_t mapperNumber);
+    MapperMulticart(uint16_t prgBanks, uint16_t chrBanks, uint16_t mapperNumber, uint32_t workRamBytes = 0);
     uint32_t capabilities() const override;
     void reset() override;
     void reset(bool hardReset) override;
+    bool cpuReadDirect(uint16_t addr, uint8_t& data) override;
+    bool cpuWriteDirect(uint16_t addr, uint8_t data) override;
     bool cpuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
     bool cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) override;
     bool ppuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
@@ -23,6 +25,7 @@ public:
 
 private:
     const uint16_t mapperNumber;
+    const uint32_t workRamBytes;
     uint16_t prgPage[2]{}; // 16 KiB pages
     uint16_t chrPage = 0;  // 8 KiB page
     uint8_t regs[2]{};

@@ -25,6 +25,7 @@ public:
     uint16_t mapperId() const { return mapper; }
     uint16_t prgBanks() const { return prgBankCount; }
     uint16_t chrBanks() const { return chrBankCount; }
+    bool defaultsToFamilyKeyboard() const { return familyKeyboardDefault; }
 
     Mirror mirroring() const;
 
@@ -53,7 +54,8 @@ public:
     bool setMmc3AlternateIrqRevision(bool alternate);
 
     // CPU bus access
-    bool cpuRead(uint16_t addr, uint8_t& data);
+    bool cpuRead(uint16_t addr, uint8_t& data, bool readOnly = false, uint8_t openBus = 0);
+    void observeInternalCpuRead(uint16_t addr, uint8_t data);
     bool cpuWrite(uint16_t addr, uint8_t data);
 
     // PPU bus access (pattern tables / CHR)
@@ -64,11 +66,12 @@ public:
 
     // Save-state support
     void saveState(std::vector<uint8_t>& out) const;
-    bool loadState(const uint8_t*& p, const uint8_t* end);
+    bool loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion = 16u);
 
     // Reset/persistence hooks used by the core/frontend.
     // Mapper capability flags are cached for hot paths.
     void resetMapper(bool hardReset);
+    uint16_t trainerBootAddress() const { return trainerAddress; }
     void flushSave();
     bool queueDatachBarcode(const std::string& digits);
 
@@ -97,6 +100,7 @@ public:
 
 private:
     bool valid = false;
+    bool familyKeyboardDefault = false;
 
     uint16_t mapper = 0;
     uint16_t prgBankCount = 0;
@@ -106,6 +110,9 @@ private:
 
     std::vector<uint8_t> prgMemory;
     std::vector<uint8_t> chrMemory;
+    std::vector<uint8_t> ffeInitialChr;
+    bool ffeLegacyPrgPreload = false;
+    void restoreFfePrgDram();
     std::vector<uint8_t> chrRam;
     std::vector<uint8_t> prgRam;
 
@@ -131,4 +138,6 @@ private:
     bool mapperUsesPpuAddressBus = false;
     bool mapperControlsMirroring = false;
     bool mapperHandlesExternalNametables = false;
+    std::vector<uint8_t> trainer;
+    uint16_t trainerAddress = 0;
 };

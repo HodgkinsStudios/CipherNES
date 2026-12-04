@@ -15,8 +15,8 @@ constexpr uint8_t FETCH_SPRITE_LO  = 5;
 constexpr uint8_t FETCH_SPRITE_HI  = 6;
 }
 
-Mapper005::Mapper005(uint8_t prgBanks, uint8_t chrBanks, uint32_t ramBytes, uint32_t nvBytes)
-    : Mapper(prgBanks, chrBanks), prgRamSizeBytes(ramBytes), prgNvRamSizeBytes(nvBytes) {
+Mapper005::Mapper005(uint8_t prgBanks, uint8_t chrBanks, uint32_t ramBytes, uint32_t nvBytes, bool mmc5a)
+    : Mapper(prgBanks, chrBanks), prgRamSizeBytes(ramBytes), prgNvRamSizeBytes(nvBytes), revisionA(mmc5a) {
     reset();
 }
 
@@ -28,9 +28,9 @@ bool Mapper005::prgRamWriteEnabled() const {
 void Mapper005::reset() {
     prgMode = 3;
     chrMode = 3;
-    prgProtect1 = 0;
-    prgProtect2 = 0;
-    exRamMode = 0;
+    prgProtect1 = 1;
+    prgProtect2 = 2;
+    exRamMode = 3;
     nametableMap = 0;
     fillTile = 0;
     fillColor = 0;
@@ -69,6 +69,8 @@ void Mapper005::reset() {
     audioFrameCounter = 0;
     audioHalfCycle = false;
 
+    hardwareTimer = 0;
+    timerRunning = timerIrqPending = false;
     multiplierA = 0;
     multiplierB = 0;
 
@@ -76,10 +78,29 @@ void Mapper005::reset() {
 }
 
 void Mapper005::reset(bool hardReset) {
-    (void)hardReset;
-    // Resetting the console's CPU does not replace the cartridge's internal
-    // SRAM. The cartridge constructor zeros fresh storage, and .SAV restore
-    // initializes battery-backed storage independently of emulator resets.
+    if (!hardReset) {
+        // MMC5 detects a pause in M2, not the console RESET wire. Only
+        // registers with documented reset detection are reset. Preserve
+        // internal SRAM, CIRAM, banking latches, multiplier, IRQ pending
+        // and the held PCM DAC. The PPU becomes idle on console reset;
+        // its normal inactivity detector will end the previous frame.
+        prgMode = 3;
+        prgProtect1 = 1;
+        prgProtect2 = 2;
+        exRamMode = 3;
+        prgReg[4] = 0xFF;
+        chrUpper = 0;
+        splitControl = splitScroll = 0;
+        splitActive = false;
+        irqEnabled = false;
+        pcmReadMode = pcmIrqEnabled = false;
+        if (timerRunning) hardwareTimer = 0;
+        timerRunning = timerIrqPending = false;
+        updatePrg();
+        return;
+    }
+    // Deterministic cold initialization; retain restored cartridge SRAM.
+
     uint8_t preservedExRam[sizeof(exRam)];
     std::memcpy(preservedExRam, exRam, sizeof(exRam));
     const bool dirty = exRamDirty;
@@ -241,6 +262,9 @@ void Mapper005::resetScanlineDetector() {
     lastPpuReadAddr = 0xFFFFu;
     ntReadCounter = 0;
     activeChrSource = CHR_SOURCE_LAST;
+    scanlineCounter = 0;
+    irqPending = false;
+    splitActive = false;
 }
 
 void Mapper005::writePcmDac(uint8_t value) {
@@ -254,6 +278,8 @@ void Mapper005::writePcmDac(uint8_t value) {
 }
 
 void Mapper005::afterCpuRead(uint16_t addr, uint8_t data) {
+    // Exact PPUSTATUS reads with VBlank asserted reset the raster detector.
+    if (addr == 0x2002u && (data & 0x80u)) resetScanlineDetector();
     // In read mode the PCM DAC snoops the ROM data bus for $8000-$BFFF.
     // When RAM is banked into that window, ROM /OE is inactive.
     if (pcmReadMode && addr >= 0x8000 && addr <= 0xBFFF &&
@@ -315,8 +341,11 @@ void Mapper005::beforeCpuWrite(uint16_t addr, uint8_t data) {
     if (addr == 0x2000u) {
         ppuCtrl = data;
     } else if (addr == 0x2001u) {
+        const bool wasEnabled = ppuSubstitutionsEnabled();
         ppuMask = data;
-        if (!ppuSubstitutionsEnabled()) resetScanlineDetector();
+        if (!wasEnabled && ppuSubstitutionsEnabled()) resetScanlineDetector();
+        // Disabling substitutions is immediate; frame detection ends on idle.
+        if (!ppuSubstitutionsEnabled()) splitActive = false;
     } else if (addr == 0x4014u) {
         // OAM DMA writes reset the scanline counter detector on MMC5 hardware.
         resetScanlineDetector();
@@ -324,6 +353,14 @@ void Mapper005::beforeCpuWrite(uint16_t addr, uint8_t data) {
 }
 
 bool Mapper005::cpuReadDirect(uint16_t addr, uint8_t& data) {
+    if (!cpuPeekDirect(addr, data)) return false;
+    if (addr == 0x5010) pcmIrqTrip = false;
+    if (addr == 0x5204) irqPending = false;
+    if (addr == 0x5209) timerIrqPending = false;
+    return true;
+}
+
+bool Mapper005::cpuPeekDirect(uint16_t addr, uint8_t& data) const {
     if (addr >= 0x5C00 && addr <= 0x5FFF) {
         // Modes 0/1 are write-only from the CPU side and therefore leave the
         // CPU data bus open. Modes 2/3 expose the stored byte for reading.
@@ -334,8 +371,7 @@ bool Mapper005::cpuReadDirect(uint16_t addr, uint8_t& data) {
 
     switch (addr) {
         case 0x5010:
-            data = uint8_t((pcmIrqTrip && pcmIrqEnabled ? 0x80u : 0) | 0x01u); // MMC5A revision flag
-            pcmIrqTrip = false;
+            data = uint8_t((pcmIrqTrip && pcmIrqEnabled ? 0x80u : 0) | (revisionA ? 0x01u : 0u)); // ASIC revision flag
             return true;
         case 0x5015:
             data = uint8_t((pulses[0].length ? 1u : 0u) |
@@ -343,7 +379,6 @@ bool Mapper005::cpuReadDirect(uint16_t addr, uint8_t& data) {
             return true;
         case 0x5204:
             data = uint8_t((irqPending ? 0x80u : 0u) | (inFrame ? 0x40u : 0u));
-            irqPending = false;
             return true;
         case 0x5205: {
             const uint16_t product = uint16_t(multiplierA) * uint16_t(multiplierB);
@@ -355,6 +390,10 @@ bool Mapper005::cpuReadDirect(uint16_t addr, uint8_t& data) {
             data = uint8_t(product >> 8);
             return true;
         }
+        case 0x5209:
+            if (!revisionA) return false;
+            data = timerIrqPending ? 0x80u : 0u;
+            return true;
         default:
             return false;
     }
@@ -383,7 +422,7 @@ bool Mapper005::cpuWriteDirect(uint16_t addr, uint8_t data) {
         Pulse& p = pulses[(addr >> 2) & 1u];
         static const uint8_t lengthTable[32] = {
             10,254,20,2,40,4,80,6,160,8,60,10,14,12,26,14,
-            12,16,24,18,48,20,96,22,192,24,72,26,16,28,32,30
+            12,16,24,18,48,20,96,22,192,24,72,26,0,28,32,30
         };
         if (reg == 0) p.control = data;
         if (reg == 2) p.period = uint16_t((p.period & 0x0700u) | data);
@@ -413,12 +452,18 @@ bool Mapper005::cpuWriteDirect(uint16_t addr, uint8_t data) {
         case 0x5101: chrMode = data & 3u; return true;
         case 0x5102: prgProtect1 = data; return true;
         case 0x5103: prgProtect2 = data; return true;
-        case 0x5104: exRamMode = data & 3u; return true;
+        case 0x5104:
+            exRamMode = data & 3u;
+            if (exRamMode >= 2) splitActive = false;
+            return true;
         case 0x5105: nametableMap = data; return true;
         case 0x5106: fillTile = data; return true;
         case 0x5107: fillColor = data & 3u; return true;
         case 0x5130: chrUpper = data & 3u; return true;
-        case 0x5200: splitControl = data; return true;
+        case 0x5200:
+            splitControl = data;
+            if (!(data & 0x80u)) splitActive = false;
+            return true;
         case 0x5201: splitScroll = data; return true;
         case 0x5202: splitBank = data; return true;
         case 0x5203:
@@ -432,6 +477,16 @@ bool Mapper005::cpuWriteDirect(uint16_t addr, uint8_t data) {
             return true;
         case 0x5206:
             multiplierB = data;
+            return true;
+        case 0x5209:
+            if (!revisionA) return false;
+            hardwareTimer = uint16_t((hardwareTimer & 0xFF00u) | data);
+            timerRunning = hardwareTimer != 0;
+            return true;
+        case 0x520A:
+            if (!revisionA) return false;
+            hardwareTimer = uint16_t((hardwareTimer & 0x00FFu) | (uint16_t(data) << 8));
+            if (!hardwareTimer) timerRunning = false;
             return true;
         default:
             break;
@@ -530,7 +585,7 @@ bool Mapper005::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 
 bool Mapper005::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t /*data*/) {
     if (addr > 0x1FFF || chrBanks != 0) return false;
-    const uint16_t bank = chrBankForAddress(addr, activeChrSource);
+    const uint16_t bank = chrBankForAddress(addr, CHR_SOURCE_LAST);
     mappedAddr = uint32_t(bank) * 0x0400u + uint32_t(addr & 0x03FFu);
     return true;
 }
@@ -567,7 +622,7 @@ bool Mapper005::nametableWrite(uint16_t addr, uint8_t data) {
         case 0: ciram[0][offset] = data; break;
         case 1: ciram[1][offset] = data; break;
         case 2:
-            if (exRamMode == 0) { exRam[offset] = data; exRamDirty = true; }
+            if (exRamMode <= 1) { exRam[offset] = data; exRamDirty = true; }
             break;
         default:
             break; // fill mode is read-only
@@ -600,42 +655,32 @@ bool Mapper005::attributeWrite(uint16_t addr, uint8_t data) {
 }
 
 void Mapper005::detectScanlineStart(uint16_t addr) {
-    // MMC5 does not use the emulator's nominal PPU scanline number.  It watches
-    // the actual PPU read stream.  Three consecutive reads of the same
-    // nametable address arm the detector; the following read (normally the
-    // attribute fetch) is the scanline boundary.  Keeping this bus-derived is
-    // important for forced blanking and deliberately unusual test sequences.
-    if (ntReadCounter >= 2) {
-        if (!inFrame && !needInFrame) {
-            needInFrame = true;
+    // Three identical $2xxx reads arm the following read. Consume the
+    // boundary once, even if the address stays unchanged for more reads.
+    const bool match = addr >= 0x2000u && addr <= 0x2FFFu && addr == lastPpuReadAddr;
+    if (ntReadCounter == 2) {
+        if (!inFrame) {
+            inFrame = true;
             scanlineCounter = 0;
-        } else {
-            ++scanlineCounter;
-            if (irqTarget != 0 && scanlineCounter == irqTarget) irqPending = true;
+            irqPending = false;
+        } else if (++scanlineCounter == 240u) {
+            resetScanlineDetector();
+        } else if (irqTarget != 0 && scanlineCounter == irqTarget) {
+            irqPending = true;
         }
-    } else if (addr >= 0x2000u && addr <= 0x2FFFu) {
-        if (lastPpuReadAddr == addr) ++ntReadCounter;
+        ntReadCounter = match ? 3 : 0;
+    } else if (!match) {
+        ntReadCounter = 0;
+    } else if (ntReadCounter < 2) {
+        ++ntReadCounter;
     }
-
-    if (lastPpuReadAddr != addr) ntReadCounter = 0;
 }
 
-void Mapper005::beforePpuFetch(uint16_t addr, uint8_t kind, int16_t /*scanline*/,
+void Mapper005::beforePpuFetch(uint16_t addr, uint8_t kind, int16_t scanline,
                                int16_t cycle, uint64_t /*masterClock*/) {
-    const bool isNametableByte = addr >= 0x2000u && addr <= 0x2FFFu
-                              && (addr & 0x03FFu) < 0x03C0u;
-
-    // The first ordinary nametable fetch after the detector is armed changes
-    // status bit 6 to "in frame".  This ordering matches the MMC5 bus state:
-    // the attribute read detects the boundary, then the next tile fetch enters
-    // the active frame.
-    if (isNametableByte && needInFrame) {
-        needInFrame = false;
-        inFrame = true;
-    }
-
     detectScanlineStart(addr);
-    ppuIdleCounter = 3;
+    // First M2 edge observes the read; three idle edges expire it.
+    ppuIdleCounter = 4;
     lastPpuReadAddr = addr;
 
     // Visible and prefetch background tiles each have a distinct MMC5
@@ -643,26 +688,33 @@ void Mapper005::beforePpuFetch(uint16_t addr, uint8_t kind, int16_t /*scanline*/
     // subsequent attribute and pattern fetches use the same tile latch.
     if (kind == FETCH_NAMETABLE &&
         ((cycle >= 1 && cycle <= 256) || (cycle >= 321 && cycle <= 336))) {
-        const uint8_t column = uint8_t(cycle <= 256 ? (cycle - 1) / 8 : (cycle - 321) / 8);
+        const uint8_t column = uint8_t(cycle <= 256 ? ((cycle - 1) / 8 + 2) & 31 : (cycle - 321) / 8);
         const bool right = (splitControl & 0x40u) != 0;
         const uint8_t threshold = splitControl & 31u;
         splitActive = (splitControl & 0x80u) != 0 && exRamMode <= 1 &&
                       ppuSubstitutionsEnabled() && (right ? column >= threshold : column < threshold);
         if (splitActive) {
-            const uint8_t row = uint8_t((uint16_t(splitScroll) +
-                uint16_t(scanlineCounter) + (cycle >= 321 ? 1u : 0u)) % 240u);
+            // At dot 2 the attribute read has not yet recognized the new
+            // scanline; the two prefetches are for the following line.
+            const unsigned rasterRow = !inFrame || scanline == 261 || scanline == -1
+                ? 0u : unsigned(scanlineCounter) + ((cycle >= 321 || cycle <= 2) ? 1u : 0u);
+            // The 240..255 starting range traverses the attribute bytes before
+            // wrapping at 256; normal rows wrap at 240 and skip them.
+            const unsigned total = unsigned(splitScroll) + rasterRow;
+            const unsigned wrap = splitScroll >= 240u ? 256u : 240u;
+            const uint8_t row = uint8_t(total < wrap ? total : (total - wrap) % 240u);
             splitFineRow = uint8_t(row >> 3);
             splitFineColumn = column;
             splitTileOffset = uint16_t((uint16_t(splitFineRow) * 32u + column) & 0x3FFu);
         }
-    } else if (kind == FETCH_SPRITE_LO || kind == FETCH_SPRITE_HI || kind == FETCH_UNKNOWN) {
+    } else if (kind == FETCH_NAMETABLE || kind == FETCH_SPRITE_LO || kind == FETCH_SPRITE_HI || kind == FETCH_UNKNOWN) {
         splitActive = false;
     }
 
     if (kind == FETCH_NAMETABLE) {
-        // Background NT fetches occur in 1-256 and 321-340. Sprite dummy NT
+        // Background NT fetches occur in 1-256 and 321-336. Sprite and end-of-line dummy NT
         // reads at 257-320 must not replace the extended-attribute tile latch.
-        if ((cycle >= 1 && cycle <= 256) || cycle >= 321) {
+        if ((cycle >= 1 && cycle <= 256) || (cycle >= 321 && cycle <= 336)) {
             const uint16_t offset = uint16_t((addr - 0x2000u) & 0x03FFu);
             if (offset < 0x03C0u) {
                 lastBgNametableOffset = offset;
@@ -680,21 +732,23 @@ void Mapper005::beforePpuFetch(uint16_t addr, uint8_t kind, int16_t /*scanline*/
 }
 
 void Mapper005::cpuClock() {
-    // MMC5 pulse timers count M2/2; envelope/length clocks approximate the
-    // NTSC 4-step frame sequence. Expansion-audio exact-phase certification
-    // remains an open hardware test item.
+    // Independent MMC5A timer decrements on each M2 rise, including DMA.
+    if (revisionA && timerRunning && --hardwareTimer == 0) {
+        timerRunning = false;
+        timerIrqPending = true;
+    }
+    // MMC5 pulse timers count M2/2. The independent envelope AND length
+    // divider is M2/7424 (die-derived; exact phase awaits bench validation).
     audioHalfCycle = !audioHalfCycle;
     if (audioHalfCycle) for (auto& p : pulses) {
         if (p.timer == 0) { p.timer = p.period; p.step = uint8_t((p.step + 1u) & 7u); }
         else --p.timer;
     }
-    ++audioFrameCounter;
-    if (audioFrameCounter == 7457u || audioFrameCounter == 14913u ||
-        audioFrameCounter == 22371u || audioFrameCounter == 29829u) {
+    if (++audioFrameCounter >= 7424u) {
+        audioFrameCounter = 0;
         clockPulseQuarter();
-        if (audioFrameCounter == 14913u || audioFrameCounter == 29829u) clockPulseHalf();
+        clockPulseHalf();
     }
-    if (audioFrameCounter >= 29830u) audioFrameCounter = 0;
     if (ppuIdleCounter != 0 && --ppuIdleCounter == 0) {
         // Three M2 rises without PPU /RD end the frame and invalidate the
         // repeated-nametable-address detector.
@@ -703,15 +757,7 @@ void Mapper005::cpuClock() {
         lastPpuReadAddr = 0xFFFFu;
         ntReadCounter = 0;
         activeChrSource = CHR_SOURCE_LAST;
-    }
-}
-
-void Mapper005::ppuClock(int16_t scanline, int16_t cycle, uint64_t /*masterClock*/) {
-    // Safety reset at pre-render; the normal hardware path is the three-CPU-
-    // cycle idle detector above.
-    if (scanline == 261 && cycle <= 1) {
-        resetScanlineDetector();
-        scanlineCounter = 0;
+        splitActive = false;
     }
 }
 
@@ -770,6 +816,11 @@ void Mapper005::saveState(std::vector<uint8_t>& out) const {
     write_u8(out, splitBank); write_bool(out, splitActive);
     write_u16(out, splitTileOffset); write_u8(out, splitFineColumn);
     write_u8(out, splitFineRow);
+    static const uint8_t timerTag[4] = {'M','5','T','1'};
+    write_bytes(out, timerTag, sizeof(timerTag));
+    write_u16(out, hardwareTimer);
+    write_bool(out, timerRunning);
+    write_bool(out, timerIrqPending);
 }
 
 bool Mapper005::loadState(const uint8_t*& p, const uint8_t* end) {
@@ -831,6 +882,8 @@ bool Mapper005::loadState(const uint8_t*& p, const uint8_t* end) {
             if (!read_bool(p,end,pulse.enabled)) return false;
         }
         if (!read_u32(p,end,audioFrameCounter)) return false;
+        // Old states used a 29830-cycle divider; preserve approximate phase.
+        audioFrameCounter %= 7424u;
         if (!read_bool(p,end,audioHalfCycle)) return false;
         if (!read_u8(p,end,splitControl)) return false;
         if (!read_u8(p,end,splitScroll)) return false;
@@ -839,6 +892,18 @@ bool Mapper005::loadState(const uint8_t*& p, const uint8_t* end) {
         if (!read_u16(p,end,splitTileOffset)) return false;
         if (!read_u8(p,end,splitFineColumn)) return false;
         if (!read_u8(p,end,splitFineRow)) return false;
+    }
+    // Older states have no timer tail. Initialize absent state rather than
+    // leaking a previously loaded timer into a Pass 3 state.
+    hardwareTimer = 0;
+    timerRunning = timerIrqPending = false;
+    static const uint8_t timerTag[4] = {'M','5','T','1'};
+    if (size_t(end-p) >= sizeof(timerTag) && std::memcmp(p,timerTag,sizeof(timerTag)) == 0) {
+        p += sizeof(timerTag);
+        if (!read_u16(p,end,hardwareTimer) || !read_bool(p,end,timerRunning) ||
+            !read_bool(p,end,timerIrqPending)) return false;
+        if (timerRunning && !hardwareTimer) return false;
+        if (!revisionA) { hardwareTimer = 0; timerRunning = timerIrqPending = false; }
     }
     // Mapping slots and $6000 window are derived from registers. Recalculate
     // them for both CP016 and legacy CP015 save-state layouts; the serialized

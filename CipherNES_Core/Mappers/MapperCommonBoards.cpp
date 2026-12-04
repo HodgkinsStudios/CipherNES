@@ -11,13 +11,14 @@ uint32_t MapperCommonBoards::capabilities() const {
     uint32_t caps = 0;
     switch (mapperNumber) {
         case 41: case 57: case 89: case 112: case 200: case 202:
-        case 204: case 242: case 243:
+        case 138: case 139: case 141: case 150: case 204: case 242: case 243:
             caps |= MAPPER_CAP_MIRRORING;
             break;
         default: break;
     }
     if (mapperNumber == 41) caps |= MAPPER_CAP_BUS_CONFLICT;
-    if (mapperNumber == 243) caps |= MAPPER_CAP_CPU_DIRECT | MAPPER_CAP_NAMETABLE;
+    if (mapperNumber == 138 || mapperNumber == 139 || mapperNumber == 141 || mapperNumber == 243 || mapperNumber == 150) caps |= MAPPER_CAP_CPU_DIRECT | MAPPER_CAP_NAMETABLE;
+    if (mapperNumber == 243 || mapperNumber == 150) caps |= MAPPER_CAP_CPU_PARTIAL_BUS;
     return caps;
 }
 
@@ -84,7 +85,7 @@ void MapperCommonBoards::reset() {
             } else setPrg32(0);
             mirrorMode = 1;
             break;
-        case 243:
+        case 138: case 139: case 141: case 150: case 243:
             update243();
             break;
         case 246:
@@ -109,9 +110,24 @@ void MapperCommonBoards::update112() {
 }
 
 void MapperCommonBoards::update243() {
+    if (mapperNumber == 138 || mapperNumber == 139 || mapperNumber == 141) {
+        // SA8259 B/A/C wiring: register outputs shifted by 0/1/2 address lines.
+        const unsigned shift = mapperNumber == 141 ? 1u : mapperNumber == 139 ? 2u : 0u;
+        const bool simple = (regs[7] & 1u) != 0;
+        setPrg32(regs[5] & 7u);
+        for (unsigned slot = 0; slot < 4; ++slot) {
+            unsigned bank = (regs[simple ? 0 : slot] & 7u) | ((regs[4] & 7u) << 3);
+            bank = (bank << shift) | (slot & ((1u << shift)-1u));
+            chr1[slot*2] = chrBanks ? uint16_t(bank*2) : uint16_t(slot*2);
+            chr1[slot*2+1] = chr1[slot*2]+1;
+        }
+        mirrorMode = simple ? 1 : ((regs[7] >> 1) & 3u)==0 ? 1 : ((regs[7] >> 1) & 3u)==1 ? 0 : ((regs[7] >> 1) & 3u)==3 ? 3 : 0xFF;
+        return;
+    }
     const uint16_t prg32 = uint16_t(regs[5] & 0x03u);
-    const uint16_t chr8 = uint16_t((regs[2] & 1u) | ((regs[4] & 1u) << 1)
-                                | ((regs[6] & 0x03u) << 2));
+    const uint16_t chr8 = mapperNumber == 150
+        ? uint16_t(((regs[4] & 1u) << 2) | (regs[6] & 3u))
+        : uint16_t((regs[2] & 1u) | ((regs[4] & 1u) << 1) | ((regs[6] & 3u) << 2));
     setPrg32(prg32);
     setChr8(chr8);
     switch ((regs[7] >> 1) & 3u) {
@@ -123,16 +139,17 @@ void MapperCommonBoards::update243() {
 }
 
 bool MapperCommonBoards::cpuReadDirect(uint16_t addr, uint8_t& data) {
-    if (mapperNumber != 243) return false;
+    if ((mapperNumber != 243 && mapperNumber != 150)) return false;
     if ((addr & 0xC101u) == 0x4101u) {
-        data = regs[currentReg & 7u];
+        // ASIC drives only D0-D2; remaining bits retain CPU open bus.
+        data = uint8_t((data & 0xF8u) | (regs[currentReg & 7u] & 7u));
         return true;
     }
     return false;
 }
 
 bool MapperCommonBoards::cpuWriteDirect(uint16_t addr, uint8_t data) {
-    if (mapperNumber != 243) return false;
+    if (mapperNumber != 243 && mapperNumber != 150 && mapperNumber != 138 && mapperNumber != 139 && mapperNumber != 141) return false;
     switch (addr & 0xC101u) {
         case 0x4100u: currentReg = uint8_t(data & 7u); return true;
         case 0x4101u:
@@ -269,6 +286,13 @@ void MapperCommonBoards::writeRegister(uint16_t addr, uint8_t data) {
 }
 
 bool MapperCommonBoards::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
+    if (mapperNumber == 55) {
+        if (addr >= 0x8000u) mappedAddr = addr - 0x8000u;
+        else if (addr >= 0x7000u) mappedAddr = PRG_RAM_FLAG | (addr & 0x07FFu);
+        else if (addr >= 0x6000u) mappedAddr = 0x8000u + (addr & 0x07FFu);
+        else return false;
+        return true;
+    }
     // Fong Shen Bang's 2 KiB RAM is only decoded at $6800-$6FFF.
     // The $6000 register window and $7000-$7FFF do not expose SRAM.
     if (mapperNumber == 242 && waixing242 && addr >= 0x6000u && addr <= 0x7FFFu) {
@@ -299,6 +323,11 @@ bool MapperCommonBoards::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 }
 
 bool MapperCommonBoards::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
+    if (mapperNumber == 55) {
+        if (addr < 0x7000u || addr >= 0x8000u) return false;
+        mappedAddr = PRG_RAM_FLAG | (addr & 0x07FFu);
+        return true;
+    }
     if (mapperNumber == 41) {
         if (!((addr >= 0x6000u && addr <= 0x67FFu) || addr >= 0x8000u)) return false;
     } else if (mapperNumber == 242 && waixing242 && addr >= 0x6000u && addr < 0x8000u) {
@@ -310,7 +339,7 @@ bool MapperCommonBoards::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_
             mappedAddr = PRG_RAM_FLAG | uint32_t(addr & 0x07FFu); return true;
         }
         return false;
-    } else if (mapperNumber == 243) {
+    } else if (mapperNumber == 243 || mapperNumber == 150 || mapperNumber == 138 || mapperNumber == 139 || mapperNumber == 141) {
         return false; // handled by cpuWriteDirect
     } else if (addr < 0x8000u) {
         return false;
@@ -334,11 +363,14 @@ bool MapperCommonBoards::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_
 }
 
 bool MapperCommonBoards::nametableRead(uint16_t addr, uint8_t& data) {
-    if (mapperNumber != 243) return false;
+    if (mapperNumber != 243 && mapperNumber != 150 && mapperNumber != 138 && mapperNumber != 139 && mapperNumber != 141) return false;
     const uint16_t folded = uint16_t((addr - 0x2000u) & 0x0FFFu);
     const uint8_t table = uint8_t(folded >> 10);
     uint8_t page = 0;
-    switch ((regs[7] >> 1) & 3u) {
+    if (mapperNumber == 138 || mapperNumber == 139 || mapperNumber == 141) {
+        const unsigned mode = (regs[7] & 1u) ? 0u : ((regs[7] >> 1) & 3u);
+        page = mode == 0 ? (table & 1u) : mode == 1 ? (table >> 1) : mode == 2 ? (table != 0) : 0;
+    } else switch ((regs[7] >> 1) & 3u) {
         case 0: page = table == 3u ? 1u : 0u; break;
         case 1: page = uint8_t((table >> 1) & 1u); break;
         case 2: page = uint8_t(table & 1u); break;
@@ -348,11 +380,14 @@ bool MapperCommonBoards::nametableRead(uint16_t addr, uint8_t& data) {
     return true;
 }
 bool MapperCommonBoards::nametableWrite(uint16_t addr, uint8_t data) {
-    if (mapperNumber != 243) return false;
+    if (mapperNumber != 243 && mapperNumber != 150 && mapperNumber != 138 && mapperNumber != 139 && mapperNumber != 141) return false;
     const uint16_t folded = uint16_t((addr - 0x2000u) & 0x0FFFu);
     const uint8_t table = uint8_t(folded >> 10);
     uint8_t page = 0;
-    switch ((regs[7] >> 1) & 3u) {
+    if (mapperNumber == 138 || mapperNumber == 139 || mapperNumber == 141) {
+        const unsigned mode = (regs[7] & 1u) ? 0u : ((regs[7] >> 1) & 3u);
+        page = mode == 0 ? (table & 1u) : mode == 1 ? (table >> 1) : mode == 2 ? (table != 0) : 0;
+    } else switch ((regs[7] >> 1) & 3u) {
         case 0: page = table == 3u ? 1u : 0u; break;
         case 1: page = uint8_t((table >> 1) & 1u); break;
         case 2: page = uint8_t(table & 1u); break;
