@@ -10,7 +10,7 @@ OBJ_DIR="$OUT_DIR/obj"
 CXX="${CXX:-g++}"
 
 COMMON_FLAGS=(
-    -std=gnu++11 -O3 -DNDEBUG -fomit-frame-pointer -fPIC
+    -std=gnu++17 -O3 -DNDEBUG -fomit-frame-pointer -fPIC
     -flto=4 -fno-semantic-interposition -fno-plt
     -ffunction-sections -fdata-sections
     -Wall -Wextra -Wno-unused-parameter -Wno-unused-function
@@ -82,7 +82,7 @@ done
 wait
 
 # Link the emulator core directly into the executable.  No separate core .so.
-"$CXX" -std=gnu++11 -O3 -DNDEBUG -fomit-frame-pointer -fno-semantic-interposition -fno-plt \
+"$CXX" -std=gnu++17 -O3 -DNDEBUG -fomit-frame-pointer -fno-semantic-interposition -fno-plt \
     -ffunction-sections -fdata-sections -Wall -Wextra -Wno-unused-parameter -Wno-unused-function \
     -Wno-misleading-indentation -Wno-missing-field-initializers \
     -I"$CORE_DIR" -I"$FRONTEND_DIR" \

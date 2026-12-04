@@ -8,6 +8,7 @@
 #include "ppu2C02.h"
 #include "apu2A03.h"
 #include "FamilyBasicKeyboard.h"
+#include "Zapper.h"
 
 class Cartridge;
 struct CPU6502;
@@ -101,6 +102,12 @@ struct Bus {
     void clearPatches();
 
     FamilyBasicKeyboard familyKeyboard;
+    std::array<Zapper, 2> zappers{};
+    uint8_t controllerPins(unsigned port) const {
+        if (zappers[port].connected) return zappers[port].read(systemClockCounter);
+        return uint8_t(((controllerStrobe ? controller[port] : controllerState[port]) & 0x80 ? 1 : 0)
+            | (port == 1 ? familyKeyboard.read() : 0));
+    }
 
     // Save-state support
     void saveState(std::vector<uint8_t>& out) const;

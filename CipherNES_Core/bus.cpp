@@ -61,6 +61,7 @@ void Bus::reset(bool hardReset) {
     ppuCtrlNmiWritesThisCpuClock = 0;
 
     familyKeyboard.reset();
+    for (auto& gun : zappers) { gun.lightUntil = 0; gun.trigger = false; }
     controllerStrobe = false;
     controllerState[0] = 0x00;
     controllerState[1] = 0x00;
@@ -153,8 +154,7 @@ uint8_t Bus::dmaFetch(uint16_t addr, uint16_t haltedAddress) {
         } else if (internalAddr == 0x4016 || internalAddr == 0x4017) {
             const uint8_t index = uint8_t(internalAddr & 1);
             const uint8_t controllerValue = uint8_t((value & 0xE0)
-                | ((controllerStrobe ? controller[index] : controllerState[index]) & 0x80 ? 1 : 0)
-                | (index == 1 ? familyKeyboard.read() : 0));
+                | controllerPins(index));
 
             // The controller CLK line stays low for a continuous run of reads
             // from the same port.  Every DMA-side read therefore postpones the
@@ -237,7 +237,14 @@ void Bus::clockDmaCycle(uint16_t haltedAddress) {
 
 void Bus::clock() {
     // PPU always ticks
-    ppu.clock();
+    if (zappers[0].connected || zappers[1].connected) {
+        const int x = ppu.currentCycle() - 1, y = ppu.currentScanline();
+        ppu.clock();
+        if (x >= 0 && x < 256 && y >= 0 && y < 240) {
+            const uint32_t pixel = ppu.getFrame()[y*256+x];
+            for (auto& gun : zappers) gun.observe(x, y, pixel, systemClockCounter);
+        }
+    } else ppu.clock();
     if (cartridgeUsesPpuClock) {
         cartridge->ppuClock(ppu.currentScanline(), ppu.currentCycle(), systemClockCounter);
     }
@@ -483,12 +490,12 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
 
         if (controllerStrobe) {
             // Continuously reflect current A button (bit 7 in our MSB-first packing)
-            data = uint8_t((cpuOpenBus & 0xE0) | ((controller[idx] & 0x80) ? 1 : 0) | (idx == 1 ? familyKeyboard.read() : 0));
+            data = uint8_t((cpuOpenBus & 0xE0) | controllerPins(idx));
             if (!readOnly) cpuOpenBus = data;
             return finishRead(data, true, idx);
         }
 
-        data = uint8_t((cpuOpenBus & 0xE0) | ((controllerState[idx] & 0x80) ? 1 : 0) | (idx == 1 ? familyKeyboard.read() : 0));
+        data = uint8_t((cpuOpenBus & 0xE0) | controllerPins(idx));
         if (!readOnly) {
             controllerShiftDelay[idx] = 2;
         }
@@ -676,6 +683,11 @@ void Bus::saveState(std::vector<uint8_t>& out) const {
     write_u8(out, familyKeyboard.row);
     write_u8(out, familyKeyboard.output);
     write_bytes(out, familyKeyboard.keys.data(), familyKeyboard.keys.size());
+    for (const auto& gun : zappers) {
+        write_bool(out, gun.connected); write_bool(out, gun.trigger);
+        write_u32(out, uint32_t(gun.x+1)); write_u32(out, uint32_t(gun.y+1));
+        write_u64(out, gun.lightUntil);
+    }
 }
 
 bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion) {
@@ -774,6 +786,16 @@ bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion
     } else {
         familyKeyboard.attach(cartridge && cartridge->defaultsToFamilyKeyboard());
     }
+
+    if (stateVersion >= 17u) {
+        for (auto& gun : zappers) {
+            uint32_t x=0, y=0;
+            if (!read_bool(p,end,gun.connected) || !read_bool(p,end,gun.trigger) ||
+                !read_u32(p,end,x) || !read_u32(p,end,y) || !read_u64(p,end,gun.lightUntil) ||
+                x > 256 || y > 240 || ((x == 0) != (y == 0))) return false;
+            gun.x = int(x)-1; gun.y = int(y)-1;
+        }
+    } else for (auto& gun : zappers) gun = Zapper();
 
     return true;
 }

@@ -11,7 +11,7 @@
         <Option type="1" />
         <Option compiler="gcc" />
         <Compiler>
-          <Add option="-std=gnu++11" />
+          <Add option="-std=gnu++17" />
           <Add option="-O3" />
           <Add option="-DNDEBUG" />
           <Add option="-Wall" />
@@ -25,6 +25,7 @@
       </Target>
     </Build>
     <Unit filename="CipherNES_Ubuntu/main_ubuntu.cpp" />
+    <Unit filename="CipherNES_Ubuntu/NativeChooser.hpp" />
     <Unit filename="CipherNES_Ubuntu/zip_rom_loader.cpp" />
     <Unit filename="CipherNES_Core/apu2A03.cpp" />
     <Unit filename="CipherNES_Core/bus.cpp" />
@@ -103,5 +104,7 @@
     <Unit filename="CipherNES_Core/Mappers/MapperMulticart.cpp" />
     <Unit filename="CipherNES_Core/Mappers/MapperNamco108.cpp" />
     <Unit filename="CipherNES_Core/Mappers/Mapper252.cpp" />
+    <Unit filename="CipherNES_Core/Zapper.h" />
+    <Unit filename="CipherNES_Ubuntu/zapper_viewport.h" />
   </Project>
 </CodeBlocks_project_file>

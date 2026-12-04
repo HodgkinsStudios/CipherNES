@@ -79,7 +79,7 @@ CIPHERNES_API int ciphernes_get_api_version() {
 
 CIPHERNES_API const char* ciphernes_get_core_version_string() {
     // Keep stable for UI display and debugging.
-    return "CipherNES Core 1.1 (Ubuntu, NTSC)";
+    return "CipherNES Core 1.1.1 (Ubuntu, NTSC)";
 }
 
 static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_ptr<Cartridge>& c) {
@@ -162,6 +162,17 @@ CIPHERNES_API void ciphernes_reset_hard(CIPHERNES_Handle* h) {
 CIPHERNES_API int ciphernes_set_power_on_ram_profile(CIPHERNES_Handle* h, int profile) {
     if (!h || (profile != CIPHERNES_RAM_POWER_ZERO && profile != CIPHERNES_RAM_POWER_FAMICOM_PATTERN)) return 0;
     h->powerOnRamProfile = profile;
+    return 1;
+}
+
+CIPHERNES_API int ciphernes_set_zapper_connected(CIPHERNES_Handle* h, int port, int connected) {
+    if (!h || port < 0 || port > 1 || (connected != 0 && connected != 1)) return 0;
+    h->bus.zappers[port].attach(connected != 0);
+    return 1;
+}
+CIPHERNES_API int ciphernes_set_zapper_input(CIPHERNES_Handle* h, int port, int x, int y, int trigger) {
+    if (!h || port < 0 || port > 1 || (trigger != 0 && trigger != 1) || !h->bus.zappers[port].connected) return 0;
+    h->bus.zappers[port].input(x,y,trigger != 0);
     return 1;
 }
 
@@ -321,7 +332,7 @@ CIPHERNES_API int ciphernes_load_state(CIPHERNES_Handle* h, const uint8_t* state
     if (!ciphernes_state::read_u32(p,end,ver)) return 0;
     if (magic != 0x53545047u) return 0;
     // Accept earlier formats; v13 records MMC1 consecutive-write latch flags.
-    if (ver != 11u && ver != 12u && ver != 13u && ver != 14u && ver != 15u && ver != CIPHERNES_STATE_VERSION) return 0;
+    if (ver != 11u && ver != 12u && ver != 13u && ver != 14u && ver != 15u && ver != 16u && ver != CIPHERNES_STATE_VERSION) return 0;
 
     bool turbo=false;
     uint64_t toastUntil=0;

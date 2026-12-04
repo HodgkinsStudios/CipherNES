@@ -1,3 +1,5 @@
+#include "NativeChooser.hpp"
+#include "zapper_viewport.h"
 #include "sdl2_minimal.h"
 #include "../assets/brand/ciphernes_logo_pixels.h"
 #include "zip_rom_loader.h"
@@ -59,11 +61,11 @@ const char* PLATFORM_SDL_MAPPING_TAG = "Linux";
 
 enum CommandId {
     CMD_NONE = 0, CMD_LOAD_ROM = 100, CMD_SOFT_RESET = 101, CMD_HARD_RESET = 102, CMD_QUIT = 103,
-    CMD_FDS_EJECT = 104, CMD_FDS_NEXT_SIDE = 105,
-    CMD_FULLSCREEN = 200, CMD_FULLSCREEN_STRETCHED = 201, CMD_INFO = 300,
-    CMD_PORT1_CONTROLLER = 400, CMD_PORT2_CONTROLLER = 401, CMD_CONFIG_CONTROLLER_INPUT = 402,
+    CMD_PAUSE = 106, CMD_FDS_BIOS = 107, CMD_DEFAULT_AVI = 703, CMD_PORT1_NONE = 422, CMD_PORT2_NONE = 423, CMD_FDS_EJECT = 104, CMD_FDS_NEXT_SIDE = 105,
+    CMD_WINDOWED = 199, CMD_FULLSCREEN = 200, CMD_FULLSCREEN_STRETCHED = 201, CMD_INFO = 300,
+    CMD_PORT1_CONTROLLER = 400, CMD_PORT2_CONTROLLER = 401, CMD_CONFIG_CONTROLLER_INPUT = 402, CMD_PORT1_ZAPPER = 420, CMD_PORT2_ZAPPER = 421,
     CMD_MUTE = 403, CMD_SAVE_STATE = 404, CMD_LOAD_STATE = 405,
-    CMD_STATE_SLOT_1 = 410, CMD_STATE_SLOT_2 = 411, CMD_STATE_SLOT_3 = 412, CMD_STATE_SLOT_4 = 413,
+    CMD_STATE_SLOT_1 = 410, CMD_STATE_SLOT_2 = 411, CMD_STATE_SLOT_3 = 412, CMD_STATE_SLOT_4 = 413, CMD_STATE_SLOT_5 = 414,
     CMD_APU_PULSE1 = 430, CMD_APU_PULSE2 = 431, CMD_APU_TRIANGLE = 432, CMD_APU_NOISE = 433, CMD_APU_DMC = 434,
     CMD_SPEED_100 = 500, CMD_SPEED_50 = 501, CMD_SPEED_25 = 502,
     CMD_CONFIG_CHEATS = 600, CMD_GAME_GENIE = 601, CMD_ENABLE_CHEATS = 602,
@@ -145,12 +147,13 @@ struct HostController {
 
 std::vector<MenuItemDef> submenuItems(int submenu) {
     if (submenu == 1) return { MenuItemDef(CMD_SOFT_RESET, "Soft Reset"), MenuItemDef(CMD_HARD_RESET, "Hard Reset") };
-    if (submenu == 2) return { MenuItemDef(CMD_PORT1_CONTROLLER, "Controller") };
-    if (submenu == 3) return { MenuItemDef(CMD_PORT2_CONTROLLER, "Controller") };
-    if (submenu == 4) return { MenuItemDef(CMD_SPEED_100, "100%"), MenuItemDef(CMD_SPEED_50, "50%"), MenuItemDef(CMD_SPEED_25, "25%") };
+    if (submenu == 2) return { MenuItemDef(CMD_PORT1_CONTROLLER, "Controller"), MenuItemDef(CMD_PORT1_ZAPPER, "Zapper"), MenuItemDef(CMD_PORT1_NONE, "Unplugged") };
+    if (submenu == 3) return { MenuItemDef(CMD_PORT2_CONTROLLER, "Controller"), MenuItemDef(CMD_PORT2_ZAPPER, "Zapper"), MenuItemDef(CMD_PORT2_NONE, "Unplugged") };
+    if (submenu == 4) return { MenuItemDef(CMD_WINDOWED, "Windowed"), MenuItemDef(CMD_FULLSCREEN, "Fullscreen"), MenuItemDef(CMD_FULLSCREEN_STRETCHED, "Fullscreen (Stretched)") };
+    if (submenu == 8) return { MenuItemDef(CMD_SPEED_100, "100%"), MenuItemDef(CMD_SPEED_50, "50%"), MenuItemDef(CMD_SPEED_25, "25%") };
     if (submenu == 5) return { MenuItemDef(CMD_APU_PULSE1, "Pulse 1"), MenuItemDef(CMD_APU_PULSE2, "Pulse 2"),
         MenuItemDef(CMD_APU_TRIANGLE, "Triangle"), MenuItemDef(CMD_APU_NOISE, "Noise"), MenuItemDef(CMD_APU_DMC, "DMC") };
-    if (submenu == 6) return { MenuItemDef(CMD_STATE_SLOT_1, "1"), MenuItemDef(CMD_STATE_SLOT_2, "2"), MenuItemDef(CMD_STATE_SLOT_3, "3"), MenuItemDef(CMD_STATE_SLOT_4, "4") };
+    if (submenu == 6) return { MenuItemDef(CMD_STATE_SLOT_1, "1"), MenuItemDef(CMD_STATE_SLOT_2, "2"), MenuItemDef(CMD_STATE_SLOT_3, "3"), MenuItemDef(CMD_STATE_SLOT_4, "4"), MenuItemDef(CMD_STATE_SLOT_5, "5") };
     if (submenu == 7) return { MenuItemDef(CMD_FDS_EJECT, "Eject Disk"), MenuItemDef(CMD_FDS_NEXT_SIDE, "Insert Next Side") };
     return std::vector<MenuItemDef>();
 }
@@ -171,6 +174,7 @@ struct SDLApi {
     int (*SetWindowFullscreen)(SDL_Window*, Uint32);
     Uint32 (*GetWindowID)(SDL_Window*);
     void (*GetWindowSize)(SDL_Window*, int*, int*);
+    Uint32 (*GetMouseState)(int*,int*);
     SDL_Renderer* (*CreateRenderer)(SDL_Window*, int, Uint32);
     void (*DestroyRenderer)(SDL_Renderer*);
     SDL_Texture* (*CreateTexture)(SDL_Renderer*, Uint32, int, int, int);
@@ -230,7 +234,7 @@ struct SDLApi {
         CreateWindow = NULL; DestroyWindow = NULL; SetWindowTitle = NULL;
         SetWindowIcon = NULL; CreateRGBSurfaceFrom = NULL; FreeSurface = NULL;
         SetWindowMinimumSize = NULL; SetWindowFullscreen = NULL;
-        GetWindowID = NULL; GetWindowSize = NULL;
+        GetWindowID = NULL; GetWindowSize = NULL; GetMouseState = NULL;
         CreateRenderer = NULL; DestroyRenderer = NULL; CreateTexture = NULL;
         DestroyTexture = NULL; UpdateTexture = NULL; SetRenderDrawColor = NULL;
         SetRenderDrawBlendMode = NULL; RenderClear = NULL; RenderCopy = NULL;
@@ -271,7 +275,7 @@ struct SDLApi {
         CreateRGBSurfaceFrom = reinterpret_cast<void* (*)(void*, int, int, int, int, Uint32, Uint32, Uint32, Uint32)>(dlsym(library, "SDL_CreateRGBSurfaceFrom"));
         FreeSurface = reinterpret_cast<void (*)(void*)>(dlsym(library, "SDL_FreeSurface"));
         LOAD_SDL(SetWindowMinimumSize); LOAD_SDL(SetWindowFullscreen);
-        LOAD_SDL(GetWindowID); LOAD_SDL(GetWindowSize);
+        LOAD_SDL(GetWindowID); LOAD_SDL(GetWindowSize); LOAD_SDL(GetMouseState);
         LOAD_SDL(CreateRenderer); LOAD_SDL(DestroyRenderer); LOAD_SDL(CreateTexture);
         LOAD_SDL(DestroyTexture); LOAD_SDL(UpdateTexture); LOAD_SDL(SetRenderDrawColor);
         LOAD_SDL(SetRenderDrawBlendMode); LOAD_SDL(RenderClear); LOAD_SDL(RenderCopy);
@@ -806,6 +810,11 @@ void drawCpuText(uint32_t* pixels, int x, int y, const std::string& text, int sc
     for(size_t i=0;i<text.size();++i){const uint8_t* rows=glyph(text[i]);for(int row=0;row<7;++row)for(int col=0;col<5;++col)if(rows[row]&(1u<<(4-col)))for(int yy=0;yy<scale;++yy)for(int xx=0;xx<scale;++xx){int px=cursor+col*scale+xx,py=y+row*scale+yy;if(px>=0&&px<NES_W&&py>=0&&py<NES_H)pixels[py*NES_W+px]=color;}cursor+=6*scale;}
 }
 
+void drawCenteredText(SDLApi& sdl, SDL_Renderer* renderer, int centerX, int y, const std::string& text, int scale,
+                      Uint8 red, Uint8 green, Uint8 blue, Uint8 alpha = 255) {
+    drawText(sdl, renderer, centerX - textWidth(text, scale) / 2, y, text, scale, red, green, blue, alpha);
+}
+
 void drawPanel(SDLApi& sdl, SDL_Renderer* renderer, const SDL_Rect& rect, Uint8 r = 12, Uint8 g = 20, Uint8 b = 32) {
     sdl.SetRenderDrawColor(renderer, r, g, b, 255); sdl.RenderFillRect(renderer, &rect);
     sdl.SetRenderDrawColor(renderer, 78, 139, 196, 255); sdl.RenderDrawRect(renderer, &rect);
@@ -814,8 +823,23 @@ void drawPanel(SDLApi& sdl, SDL_Renderer* renderer, const SDL_Rect& rect, Uint8 
 void drawButton(SDLApi& sdl, SDL_Renderer* renderer, const SDL_Rect& rect, const std::string& label, bool hot = false) {
     sdl.SetRenderDrawColor(renderer, hot ? 45 : 28, hot ? 102 : 58, hot ? 150 : 86, 255); sdl.RenderFillRect(renderer, &rect);
     sdl.SetRenderDrawColor(renderer, hot ? 170 : 96, hot ? 220 : 158, 255, 255); sdl.RenderDrawRect(renderer, &rect);
-    int scale = rect.w >= textWidth(label, 2) + 16 ? 2 : 1;
-    drawText(sdl, renderer, rect.x + std::max(6, (rect.w - textWidth(label, scale)) / 2), rect.y + (rect.h - 7 * scale) / 2, label, scale, 238, 244, 250);
+    int scale = rect.w >= textWidth(label, 2) + 16 && rect.h>=16 ? 2 : 1;
+    std::string clipped=label.substr(0,size_t(std::max(0,(rect.w-12)/(6*scale))));
+    drawText(sdl, renderer, rect.x + std::max(6, (rect.w - textWidth(clipped, scale)) / 2), rect.y + (rect.h - 7 * scale) / 2, clipped, scale, 238, 244, 250);
+}
+
+void drawChoiceChip(SDLApi& sdl, SDL_Renderer* renderer, const SDL_Rect& rect, const std::string& label, bool selected, bool hot) {
+    sdl.SetRenderDrawColor(renderer, selected ? 68 : (hot ? 38 : 19), selected ? 112 : (hot ? 75 : 40), selected ? 157 : (hot ? 108 : 63), 255);
+    sdl.RenderFillRect(renderer, &rect);
+    sdl.SetRenderDrawColor(renderer, selected ? 255 : 118, selected ? 216 : 170, selected ? 110 : 220, 255);
+    sdl.RenderDrawRect(renderer, &rect);
+    drawCenteredText(sdl, renderer, rect.x + rect.w / 2, rect.y + (rect.h - 14) / 2, label, 2,
+        selected ? 255 : 212, selected ? 236 : 228, selected ? 172 : 240);
+}
+
+void drawSectionTitle(SDLApi& sdl, SDL_Renderer* renderer, int x, int y, const std::string& title, const std::string& subtitle) {
+    drawText(sdl, renderer, x, y, title, 3, 102, 196, 255);
+    drawText(sdl, renderer, x, y + 32, subtitle, 2, 184, 210, 232);
 }
 
 void drawTextBox(SDLApi& sdl, SDL_Renderer* renderer, const SDL_Rect& rect, const std::string& label, const std::string& value, bool active) {
@@ -844,6 +868,8 @@ std::string nativeSelectPath(int kind, SDL_Window*) {
         return readDialogCommand(useZenity ?
             "zenity --file-selection --directory --title='Choose AVI output folder' 2>/dev/null" :
             "kdialog --getexistingdirectory 2>/dev/null");
+    if (kind == 6)
+        return readDialogCommand(useZenity ? "zenity --file-selection --title='Import FDS BIOS' 2>/dev/null" : "kdialog --getopenfilename . 2>/dev/null");
     if (kind == 5)
         return readDialogCommand(useZenity ?
             "zenity --file-selection --title='Open CipherNES TAS recording' --file-filter='CipherNES recordings | *.ci' 2>/dev/null" :
@@ -876,10 +902,17 @@ private:
     bool cheatsEnabled, unpacedRunWasActive;
     bool portConnected[2], recordWithToast, recordWithTimer, customAviOutput;
     bool tasResetBeforeInputRecording;
+    bool portZapper[2] = {false,false};
+    bool zapperHeld = false, zapperClick = false, zapperInside = false;
+    bool hasZapper() const { return portZapper[0] || portZapper[1]; }
+    void selectPortDevice(int port, bool zapper);
+    void updateZappers();
+    NesViewport gameViewport(int w,int h) const;
+    void mouseToOutput(int& x,int& y) const;
     int speedPercent, stateSlot;
     int tasMode, tasCountdownDigit;
     int mouseX, mouseY, activeMenu, activeSubmenu, screenMode;
-    int capturePort, captureIndex, selectedCheat, cheatScroll, cheatEditMode, activeTextField;
+    bool capturePad=false; int capturePort, captureIndex, selectedCheat, cheatScroll, cheatEditMode, activeTextField;
     uint8_t apuMask;
     std::string romPath, romBase, toastText, currentVideoPath, customAviDirectory;
     std::string tasTitleMessage, tasPlaybackPath;
@@ -1121,7 +1154,7 @@ bool App::initialize() {
         if (icon) { sdl.SetWindowIcon(window, icon); sdl.FreeSurface(icon); }
     }
 
-    sdl.SetWindowMinimumSize(window, 800, 600);
+    sdl.SetWindowMinimumSize(window, 900, 650);
     // The frontend has its own monotonic 60 Hz presentation clock. Blocking on
     // SDL's vsync in RenderPresent causes the emulation thread to miss its 3-4x
     // deadlines (and causes stalls when releasing the fast-forward button).
@@ -1317,7 +1350,7 @@ bool App::padBindingDown(int port, const PadBinding& binding) const {
 }
 
 void App::setCapturedPadBinding(const PadBinding& binding, SDL_JoystickID instanceId) {
-    if (capturePort < 0 || captureIndex < 0) return;
+    if (capturePort < 0 || captureIndex < 0 || !capturePad || screenMode != SCREEN_CONTROLLER) return;
     assignCaptureController(capturePort, instanceId);
     if (captureIndex < 8) controllerPadBindings[capturePort][captureIndex] = binding;
     else specialPadBindings[capturePort][captureIndex - 8] = binding;
@@ -1349,15 +1382,22 @@ bool App::loadInputBindings() {
     std::vector<unsigned char> bytes = readBinary("CipherNES.cfg");
     if (bytes.empty()) return saveInputBindings();
     std::string xml(bytes.begin(), bytes.end());
+    customAviDirectory=xmlTag(xml,"AviDirectory");
+    for(const auto& entity:std::vector<std::pair<std::string,std::string>>{{"&lt;","<"},{"&gt;",">"},{"&quot;","\""},{"&apos;","'"},{"&amp;","&"}}){size_t at=0;while((at=customAviDirectory.find(entity.first,at))!=std::string::npos){customAviDirectory.replace(at,entity.first.size(),entity.second);at+=entity.second.size();}} customAviOutput=!customAviDirectory.empty();
+    const int storedSlot=std::atoi(xmlTag(xml,"StateSlot").c_str()); if(storedSlot>=1&&storedSlot<=5)stateSlot=storedSlot;
+    recordWithToast=xmlTag(xml,"RecordToast")=="1"; recordWithTimer=xmlTag(xml,"RecordTimer")=="1";
     const char* controllerTags[8] = { "Up", "Down", "Left", "Right", "A", "B", "Start", "Select" };
     const char* specialTags[SPECIAL_ACTION_COUNT] = { "SaveState", "LoadState", "ChangeSlot", "Screenshot", "StartRecord", "StopRecord", "Rewind", "FastForward" };
     for (int port = 0; port < 2; ++port) {
         std::string section = xmlTag(xml, port == 0 ? "Port1" : "Port2");
+        const std::string kind = xmlTag(section, "Peripheral");
+        portZapper[port] = kind == "ZAPPER";
+        portConnected[port] = kind != "NONE";
         std::string device = xmlTag(section, "Device");
         if (!device.empty()) portDeviceChoice[port] = device;
         for (int i = 0; i < 8; ++i) {
             std::string token = xmlTag(section, controllerTags[i]); SDL_Scancode key = parseScancode(token);
-            if (key != SDL_SCANCODE_UNKNOWN) controllerKeys[port][i] = key;
+            if (!token.empty()) controllerKeys[port][i] = key;
             token=xmlTag(section,std::string(controllerTags[i])+"Pad");if(!token.empty()){
                 controllerPadBindings[port][i]=parsePadBinding(token);
                 const int oldDpad[4]={SDL_CONTROLLER_BUTTON_DPAD_UP,SDL_CONTROLLER_BUTTON_DPAD_DOWN,SDL_CONTROLLER_BUTTON_DPAD_LEFT,SDL_CONTROLLER_BUTTON_DPAD_RIGHT};
@@ -1367,7 +1407,7 @@ bool App::loadInputBindings() {
         }
         for (int i = 0; i < SPECIAL_ACTION_COUNT; ++i) {
             std::string token = xmlTag(section, specialTags[i]); SDL_Scancode key = parseScancode(token);
-            if (key != SDL_SCANCODE_UNKNOWN) specialKeys[port][i] = key;
+            if (!token.empty()) specialKeys[port][i] = key;
             token=xmlTag(section,std::string(specialTags[i])+"Pad");if(!token.empty())specialPadBindings[port][i]=parsePadBinding(token);
         }
     }
@@ -1387,6 +1427,7 @@ bool App::saveInputBindings() {
     std::ostringstream xml; xml << "<CipherNES>\r\n";
     for (int port = 0; port < 2; ++port) {
         xml << "\t<Port" << port + 1 << ">\r\n\t  <Controller>\r\n";
+        xml << "\t\t<Peripheral>" << (portZapper[port] ? "ZAPPER" : portConnected[port] ? "CONTROLLER" : "NONE") << "</Peripheral>\r\n";
         xml << "\t\t<Device>" << xmlEscape(portDeviceChoice[port]) << "</Device>\r\n";
         for (int i = 0; i < 8; ++i) xml << "\t\t<" << controllerTags[i] << ">" << scancodeName(controllerKeys[port][i]) << "</" << controllerTags[i] << ">\r\n";
         for (int i = 0; i < SPECIAL_ACTION_COUNT; ++i) xml << "\t\t<" << specialTags[i] << ">" << scancodeName(specialKeys[port][i]) << "</" << specialTags[i] << ">\r\n";
@@ -1394,27 +1435,21 @@ bool App::saveInputBindings() {
         for (int i = 0; i < SPECIAL_ACTION_COUNT; ++i) xml << "\t\t<" << specialTags[i] << "Pad>" << padBindingToken(specialPadBindings[port][i]) << "</" << specialTags[i] << "Pad>\r\n";
         xml << "\t  </Controller>\r\n\t</Port" << port + 1 << ">\r\n";
     }
-    xml << "</CipherNES>\r\n"; return writeTextFile("CipherNES.cfg", xml.str());
+    xml << "<AviDirectory>" << xmlEscape(customAviOutput?customAviDirectory:std::string()) << "</AviDirectory>\n<RecordToast>" << recordWithToast << "</RecordToast>\n<RecordTimer>" << recordWithTimer << "</RecordTimer>\n<StateSlot>" << stateSlot << "</StateSlot>\n</CipherNES>\r\n"; return writeTextFile("CipherNES.cfg", xml.str());
 }
 
 void App::buildMenus() {
     menus.clear(); MenuRootDef root;
-    root.text = "File"; root.items = { MenuItemDef(CMD_LOAD_ROM, "Load Rom"), MenuItemDef(0, "Reset", 1),
-        MenuItemDef(0, "FDS Disk", 7), MenuItemDef(CMD_QUIT, "Quit") }; menus.push_back(root);
-    root.text = "Input"; root.items = { MenuItemDef(0, "Port 1", 2), MenuItemDef(0, "Port 2", 3) }; menus.push_back(root);
-    root.text = "Configure"; root.items = { MenuItemDef(CMD_CONFIG_CONTROLLER_INPUT, "Controller Input"), MenuItemDef(CMD_RECORD_WITH_TOAST, "Record With Toast"),
-        MenuItemDef(CMD_RECORD_WITH_TIMER, "Record With Timer"), MenuItemDef(CMD_CUSTOM_AVI, "Custom AVI Output Location"), MenuItemDef(0, "Emulator Speed", 4) }; menus.push_back(root);
-    root.text = "System"; root.items = { MenuItemDef(CMD_FULLSCREEN, "Full Screen"), MenuItemDef(CMD_FULLSCREEN_STRETCHED, "Full Screen(Stretched)"),
-        MenuItemDef(CMD_MUTE, "Mute"), MenuItemDef(0, "APU", 5), MenuItemDef(CMD_SAVE_STATE, "Save State"), MenuItemDef(CMD_LOAD_STATE, "Load State"),
-        MenuItemDef(0, "Save State Slot", 6), MenuItemDef(CMD_SCREENSHOT, "Screenshot"), MenuItemDef(CMD_RECORD, "Record"), MenuItemDef(CMD_STOP_RECORDING, "Stop Recording") }; menus.push_back(root);
-    root.text = "TAS"; root.items = { MenuItemDef(CMD_TAS_RECORD_INPUTS, "Record Inputs"),
-        MenuItemDef(CMD_TAS_STOP_RECORDING_INPUTS, "Stop Recording Inputs"),
-        MenuItemDef(CMD_TAS_VIEW_RECORDED_INPUTS, "View Recorded Inputs"),
-        MenuItemDef(CMD_TAS_STOP_VIEWING_INPUTS, "Stop Viewing Inputs"),
-        MenuItemDef(CMD_TAS_RESET_BEFORE_INPUT_RECORDING, "Reset Before Input Recording") }; menus.push_back(root);
-    root.text = "Cheats"; root.items = { MenuItemDef(CMD_CONFIG_CHEATS, "Configure Game Geine Codes"), MenuItemDef(CMD_GAME_GENIE, "Game Genie Encoder/Decoder"),
-        MenuItemDef(0, "", 0, true), MenuItemDef(CMD_ENABLE_CHEATS, "Enable Cheats(Game Geine)") }; menus.push_back(root);
-    root.text = "Help"; root.items = { MenuItemDef(CMD_INFO, "About") }; menus.push_back(root);
+    auto add=[&](const char* title,std::initializer_list<MenuItemDef> items){root.text=title;root.items=items;menus.push_back(root);};
+    add("File",{{CMD_LOAD_ROM,"Load ROM"},{0,"Reset",1},{0,"FDS Disk",7},{CMD_FDS_BIOS,"Import FDS BIOS"},{CMD_QUIT,"Quit"}});
+    add("Input",{{0,"Port 1",2},{0,"Port 2",3}});
+    add("Configure",{{CMD_CONFIG_CONTROLLER_INPUT,"Controller Input"},{CMD_FULLSCREEN,"Full Screen"},{CMD_FULLSCREEN_STRETCHED,"Full Screen (Stretched)"},{CMD_WINDOWED,"Windowed"},{0,"Emulator Speed",8}});
+    add("System",{{CMD_PAUSE,"Pause Emulation"},{CMD_SAVE_STATE,"Save State"},{CMD_LOAD_STATE,"Load State"},{0,"Save State Slot",6}});
+    add("Record",{{CMD_RECORD,"Record"},{CMD_SCREENSHOT,"Screenshot"},{CMD_STOP_RECORDING,"Stop Recording"},{CMD_RECORD_WITH_TOAST,"Record With Toast"},{CMD_RECORD_WITH_TIMER,"Record With Timer"},{CMD_CUSTOM_AVI,"Configure Output Location"},{CMD_DEFAULT_AVI,"Set Default Output Location"}});
+    add("Audio",{{CMD_MUTE,"Mute"},{0,"APU Channels",5}});
+    add("TAS",{{CMD_TAS_RECORD_INPUTS,"Record Inputs"},{CMD_TAS_STOP_RECORDING_INPUTS,"Stop Recording Inputs"},{CMD_TAS_VIEW_RECORDED_INPUTS,"View Recorded Inputs"},{CMD_TAS_STOP_VIEWING_INPUTS,"Stop Viewing Inputs"},{CMD_TAS_RESET_BEFORE_INPUT_RECORDING,"Reset Before Input Recording"}});
+    add("Cheats",{{CMD_CONFIG_CHEATS,"Configure Game Genie Codes"},{CMD_GAME_GENIE,"Game Genie Encoder/Decoder"},{CMD_ENABLE_CHEATS,"Enable Cheats"}});
+    add("Help",{{CMD_INFO,"About"}});
     updateTasMenuState();
 }
 
@@ -1448,7 +1483,7 @@ void App::updateTitle() {
 }
 
 void App::updateTasMenuState() {
-    const bool idleWithRom = romLoaded && tasMode == TAS_IDLE;
+    const bool idleWithRom = romLoaded && tasMode == TAS_IDLE && !hasZapper();
     for (size_t r = 0; r < menus.size(); ++r) {
         for (size_t i = 0; i < menus[r].items.size(); ++i) {
             MenuItemDef& item = menus[r].items[i];
@@ -1508,6 +1543,7 @@ void App::updateTasTimers() {
 }
 
 void App::startTasRecording() {
+    if (hasZapper()) { toast("TAS REQUIRES STANDARD CONTROLLERS"); return; }
     if (!romLoaded || tasMode != TAS_IDLE) return;
     clearRewindHistory();
     tasFrames.clear();
@@ -1611,6 +1647,7 @@ void App::stopTasRecording() {
 }
 
 void App::startTasPlayback(const std::string& path) {
+    if (hasZapper()) { toast("TAS REQUIRES STANDARD CONTROLLERS"); return; }
     if (!romLoaded || tasMode != TAS_IDLE) return;
     clearRewindHistory();
     std::vector<TasInputFrame> frames;
@@ -1733,7 +1770,7 @@ void App::unloadRom() {
 }
 
 uint8_t App::readPad(int port) const {
-    if (!portConnected[port] || screenMode != SCREEN_GAME || activeMenu >= 0) return 0;
+    if (portZapper[port] || !portConnected[port] || screenMode != SCREEN_GAME || activeMenu >= 0) return 0;
     int keyCount = keyboardStateCount;
     const Uint8* keys = keyboardState;
     if (!keys) keys = sdl.GetKeyboardState(&keyCount);
@@ -1763,7 +1800,7 @@ void App::pollSpecialBindings() {
         bool down = down0 || down1;
         bool wasDown = specialWasDown[0][i] || specialWasDown[1][i];
         if (down && !wasDown) {
-            if (i == 0) saveState(); else if (i == 1) loadState(); else if (i == 2) { stateSlot = stateSlot % 4 + 1; toast("STATE SLOT " + std::to_string(stateSlot)); }
+            if (i == 0) saveState(); else if (i == 1) loadState(); else if (i == 2) { stateSlot = stateSlot % 5 + 1; saveInputBindings(); toast("STATE SLOT " + std::to_string(stateSlot)); }
             else if (i == 3) takeScreenshot(); else if (i == 4) toggleRecording(); else if (i == 5) stopRecording();
         }
         specialWasDown[0][i] = down0;
@@ -1895,7 +1932,41 @@ void App::queueAudioForSpeed(const std::vector<int16_t>& input, double multiplie
     }
 }
 
+NesViewport App::gameViewport(int w,int h) const {
+    return nesViewport(w,h,fullscreen ? 0 : MENU_BAR_H,fullscreen ? 0 : STATUS_BAR_H,stretched);
+}
+void App::mouseToOutput(int& x,int& y) const {
+    int ww=0,wh=0,ow=0,oh=0;
+    sdl.GetWindowSize(window,&ww,&wh); sdl.GetRendererOutputSize(renderer,&ow,&oh);
+    if(ww>0 && wh>0) { x=int(double(x)*ow/ww); y=int(double(y)*oh/wh); }
+}
+void App::selectPortDevice(int port,bool zapper) {
+    if (tasMode != TAS_IDLE) { toast("STOP TAS BEFORE CHANGING INPUT"); return; }
+    const bool changed = portZapper[port] != zapper || !portConnected[port];
+    if (zapper) { portConnected[port]=true; portZapper[port]=true; }
+    else { portConnected[port]=true; portZapper[port]=false; }
+    zapperHeld=zapperClick=false;
+    ciphernes_set_zapper_connected(core,port,portZapper[port]);
+    if (changed) clearRewindHistory();
+    saveInputBindings(); updateTasMenuState();
+    toast("PORT " + std::to_string(port+1) + (portZapper[port] ? " ZAPPER" : portConnected[port] ? " CONTROLLER" : " UNPLUGGED"));
+}
+void App::updateZappers() {
+    int x=-1,y=-1;
+    if (hasZapper() && zapperInside && screenMode==SCREEN_GAME && activeMenu<0) {
+        int w=0,h=0,mx=0,my=0; sdl.GetRendererOutputSize(renderer,&w,&h);
+        sdl.GetMouseState(&mx,&my); mouseToOutput(mx,my);
+        nesAim(gameViewport(w,h),mx,my,x,y);
+        if (my < MENU_BAR_H && (!fullscreen || menuSlide>0)) x=y=-1;
+    }
+    for (int port=0;port<2;++port) {
+        ciphernes_set_zapper_connected(core,port,portZapper[port]);
+        if (portZapper[port]) ciphernes_set_zapper_input(core,port,x,y,zapperHeld || zapperClick);
+    }
+    zapperClick=false;
+}
 void App::runOneFrame(bool unpaced) {
+    updateZappers();
     uint8_t p1 = readPad(0), p2 = readPad(1);
 
     const bool playingTasFrame = tasMode == TAS_PLAYBACK && tasPlaybackPosition < tasFrames.size();
@@ -2150,27 +2221,38 @@ bool App::encodeGameGenie(std::string& code) const {
 void App::openBrowser(int kind) {
     // Release SDL UI menus before displaying the operating system's dialog.
     activeMenu = activeSubmenu = -1;
-    if (std::system("command -v zenity >/dev/null 2>&1") != 0 &&
-        std::system("command -v kdialog >/dev/null 2>&1") != 0) {
-        toast("INSTALL ZENITY OR KDIALOG FOR NATIVE FILE SELECTION", 3500);
-        return;
-    }
-    const std::string path = nativeSelectPath(kind, window);
+    resetAudioQueue(false);
+    nesui::NativeChooser chooser;
+    auto choice=chooser.choose(kind==4?"Choose AVI output folder":kind==5?"Open CipherNES TAS recording":kind==6?"Import FDS BIOS":"Open NES ROM",kind==4?std::filesystem::absolute("Videos"):std::filesystem::path(),kind==4,kind==5?std::vector<const char*>{"*.ci"}:kind==6?std::vector<const char*>{"*.rom","*.bin","*.ROM","*.BIN"}:std::vector<const char*>{"*.nes","*.NES","*.unf","*.unif","*.fds","*.qd","*.zip","*.ZIP"});
+    std::string path;
+    if(choice.result==nesui::NativeChoice::Selected) path=choice.path.string();
+    else if(choice.result==nesui::NativeChoice::Unavailable){if(std::system("command -v zenity >/dev/null 2>&1")==0||std::system("command -v kdialog >/dev/null 2>&1")==0)path=nativeSelectPath(kind,window);else toast("INSTALL LIBGTK-3-0 OR ZENITY",3500);}
+    nextFrameAt=nowSeconds(); resetAudioQueue(!paused);
     if (path.empty()) return;
-    if (kind == 0) loadRom(path);
-    else if (kind == 4) { customAviDirectory = path; customAviOutput = true; toast("AVI FOLDER SET"); }
+    if (kind == 6) {
+        auto bytes=readBinary(path);
+        if(bytes.size()!=8192){toast("FDS BIOS MUST BE 8192 BYTES");return;}
+        if(!writeBinary("bios/disksys.rom.tmp",bytes)||std::rename("bios/disksys.rom.tmp","bios/disksys.rom")!=0){std::remove("bios/disksys.rom.tmp");toast("BIOS IMPORT FAILED");return;}
+        toast("FDS BIOS IMPORTED - LOAD OR REOPEN DISK");
+    } else if (kind == 0) loadRom(path);
+    else if (kind == 4) { customAviDirectory = path; customAviOutput = true; saveInputBindings(); toast("AVI FOLDER SET"); }
     else if (kind == 5) startTasPlayback(path);
 }
 
 bool App::menuChecked(int command) const {
+    if (command == CMD_PAUSE) return paused;
+    if (command == CMD_DEFAULT_AVI) return !customAviOutput;
+    if (command == CMD_PORT1_NONE || command == CMD_PORT2_NONE) return !portConnected[command-CMD_PORT1_NONE];
+    if (command == CMD_WINDOWED) return !fullscreen;
     if (command == CMD_FULLSCREEN) return fullscreen && !stretched;
     if (command == CMD_FULLSCREEN_STRETCHED) return fullscreen && stretched;
-    if (command == CMD_PORT1_CONTROLLER) return portConnected[0]; if (command == CMD_PORT2_CONTROLLER) return portConnected[1];
+    if (command == CMD_PORT1_CONTROLLER) return portConnected[0] && !portZapper[0]; if (command == CMD_PORT2_CONTROLLER) return portConnected[1] && !portZapper[1];
+    if (command == CMD_PORT1_ZAPPER) return portZapper[0]; if (command == CMD_PORT2_ZAPPER) return portZapper[1];
     if (command == CMD_RECORD_WITH_TOAST) return recordWithToast; if (command == CMD_RECORD_WITH_TIMER) return recordWithTimer;
-    if (command == CMD_CUSTOM_AVI) return customAviOutput; if (command == CMD_MUTE) return muted;
+     if (command == CMD_MUTE) return muted;
     if (command >= CMD_APU_PULSE1 && command <= CMD_APU_DMC) return (apuMask & (1u << (command - CMD_APU_PULSE1))) != 0;
     if (command == CMD_SPEED_100) return speedPercent == 100; if (command == CMD_SPEED_50) return speedPercent == 50; if (command == CMD_SPEED_25) return speedPercent == 25;
-    if (command >= CMD_STATE_SLOT_1 && command <= CMD_STATE_SLOT_4) return stateSlot == command - CMD_STATE_SLOT_1 + 1;
+    if (command >= CMD_STATE_SLOT_1 && command <= CMD_STATE_SLOT_5) return stateSlot == command - CMD_STATE_SLOT_1 + 1;
     if (command == CMD_ENABLE_CHEATS) return cheatsEnabled;
     if (command == CMD_TAS_RESET_BEFORE_INPUT_RECORDING) return tasResetBeforeInputRecording;
     return false;
@@ -2181,9 +2263,12 @@ bool App::itemChecked(const MenuItemDef& item) const {
 }
 
 void App::dispatchCommand(int command) {
+    activeTextField=0; cheatEditMode=0;
+    if(screenMode==SCREEN_CONTROLLER){resetInputBindings();loadInputBindings();screenMode=SCREEN_GAME;capturePort=captureIndex=-1;}
     activeMenu = activeSubmenu = -1;
     switch (command) {
         case CMD_LOAD_ROM: openBrowser(0); break;
+        case CMD_FDS_BIOS: openBrowser(6); break;
         case CMD_SOFT_RESET: if (romLoaded) { ciphernes_reset_soft(core); clearRewindHistory(); resetAudioQueue(!paused); toast("SOFT RESET"); } break;
         case CMD_HARD_RESET: if (romLoaded) { ciphernes_reset_hard(core); clearRewindHistory(); resetAudioQueue(!paused); toast("HARD RESET"); } break;
         case CMD_FDS_EJECT:
@@ -2198,21 +2283,27 @@ void App::dispatchCommand(int command) {
             } else toast("FDS SIDE INSERT FAILED");
             break;
         case CMD_QUIT: running = false; break;
-        case CMD_PORT1_CONTROLLER: portConnected[0] = !portConnected[0]; toast(portConnected[0] ? "PORT 1 PLUGGED" : "PORT 1 UNPLUGGED"); break;
-        case CMD_PORT2_CONTROLLER: portConnected[1] = !portConnected[1]; toast(portConnected[1] ? "PORT 2 PLUGGED" : "PORT 2 UNPLUGGED"); break;
+        case CMD_PORT1_NONE: case CMD_PORT2_NONE: { if(tasMode!=TAS_IDLE){toast("STOP TAS FIRST");break;} int p=command-CMD_PORT1_NONE; portConnected[p]=portZapper[p]=false; zapperHeld=zapperClick=false; ciphernes_set_zapper_connected(core,p,0); clearRewindHistory(); saveInputBindings(); updateTasMenuState(); break; }
+        case CMD_PORT1_CONTROLLER: selectPortDevice(0,false); break;
+        case CMD_PORT1_ZAPPER: selectPortDevice(0,true); break;
+        case CMD_PORT2_CONTROLLER: selectPortDevice(1,false); break;
+        case CMD_PORT2_ZAPPER: selectPortDevice(1,true); break;
+        case CMD_PAUSE: if(tasMode!=TAS_COUNTDOWN){paused=!paused; resetAudioQueue(!paused); nextFrameAt=nowSeconds(); updateTitle();} break;
         case CMD_CONFIG_CONTROLLER_INPUT: screenMode = SCREEN_CONTROLLER; capturePort = captureIndex = -1; break;
-        case CMD_RECORD_WITH_TOAST: recordWithToast = !recordWithToast; break;
-        case CMD_RECORD_WITH_TIMER: recordWithTimer = !recordWithTimer; break;
-        case CMD_CUSTOM_AVI: if (customAviOutput) { customAviOutput = false; toast("DEFAULT AVI FOLDER"); } else openBrowser(4); break;
+        case CMD_RECORD_WITH_TOAST: recordWithToast = !recordWithToast; saveInputBindings(); break;
+        case CMD_RECORD_WITH_TIMER: recordWithTimer = !recordWithTimer; saveInputBindings(); break;
+        case CMD_CUSTOM_AVI: openBrowser(4); break;
+        case CMD_DEFAULT_AVI: customAviDirectory.clear(); customAviOutput=false; saveInputBindings(); toast("DEFAULT AVI FOLDER"); break;
         case CMD_SPEED_100: speedPercent = 100; updateTitle(); break; case CMD_SPEED_50: speedPercent = 50; updateTitle(); break; case CMD_SPEED_25: speedPercent = 25; updateTitle(); break;
-        case CMD_FULLSCREEN: setFullscreenMode(!(fullscreen && !stretched), false); break;
-        case CMD_FULLSCREEN_STRETCHED: setFullscreenMode(!(fullscreen && stretched), true); break;
+        case CMD_WINDOWED: setFullscreenMode(false, false); break;
+        case CMD_FULLSCREEN: setFullscreenMode(true, false); break;
+        case CMD_FULLSCREEN_STRETCHED: setFullscreenMode(true, true); break;
         case CMD_MUTE: muted = !muted; ciphernes_set_audio_enabled(core, muted ? 0 : 1); resetAudioQueue(!muted && !paused); break;
         case CMD_APU_PULSE1: case CMD_APU_PULSE2: case CMD_APU_TRIANGLE: case CMD_APU_NOISE: case CMD_APU_DMC:
             apuMask ^= uint8_t(1u << (command - CMD_APU_PULSE1)); ciphernes_set_apu_channel_mask(core, apuMask); break;
         case CMD_SAVE_STATE: saveState(); break; case CMD_LOAD_STATE: loadState(); break;
-        case CMD_STATE_SLOT_1: case CMD_STATE_SLOT_2: case CMD_STATE_SLOT_3: case CMD_STATE_SLOT_4:
-            stateSlot = command - CMD_STATE_SLOT_1 + 1; toast("STATE SLOT " + std::to_string(stateSlot)); break;
+        case CMD_STATE_SLOT_1: case CMD_STATE_SLOT_2: case CMD_STATE_SLOT_3: case CMD_STATE_SLOT_4: case CMD_STATE_SLOT_5:
+            stateSlot = command - CMD_STATE_SLOT_1 + 1; saveInputBindings(); toast("STATE SLOT " + std::to_string(stateSlot)); break;
         case CMD_SCREENSHOT: takeScreenshot(); break; case CMD_RECORD: if (!avi.isOpen()) toggleRecording(); break; case CMD_STOP_RECORDING: stopRecording(); break;
         case CMD_TAS_RECORD_INPUTS: startTasRecording(); break;
         case CMD_TAS_STOP_RECORDING_INPUTS: stopTasRecording(); break;
@@ -2228,24 +2319,19 @@ void App::dispatchCommand(int command) {
     }
 }
 
-bool App::pointerOverMenu(int x, int y) const {
-    if (y >= 0 && y < MENU_BAR_H) return true;
-    if (activeMenu < 0 || activeMenu >= int(menus.size())) return false;
-    int rootX = 0;
-    for (int i = 0; i < activeMenu; ++i) rootX += textWidth(menus[i].text, 2) + 30;
-    int width = 260;
-    for (size_t i = 0; i < menus[activeMenu].items.size(); ++i)
-        width = std::max(width, textWidth(menus[activeMenu].items[i].text, 2) + 64);
-    SDL_Rect drop = {rootX, MENU_BAR_H, width, int(menus[activeMenu].items.size()) * MENU_ITEM_H};
-    if (pointInRect(x, y, drop)) return true;
-    if (activeSubmenu >= 0 && activeSubmenu < int(menus[activeMenu].items.size())) {
-        const MenuItemDef& parent = menus[activeMenu].items[activeSubmenu];
-        const std::vector<MenuItemDef> sub = submenuItemsFor(parent.submenu);
-        SDL_Rect subRect = {rootX + width, MENU_BAR_H + activeSubmenu * MENU_ITEM_H,
-                            230, int(sub.size()) * MENU_ITEM_H};
-        if (pointInRect(x, y, subRect)) return true;
-    }
-    return false;
+static int menuRootWidth(const MenuRootDef& m){return textWidth(m.text,2)+28;}
+static int menuRootX(const std::vector<MenuRootDef>& menus,int i){int x=8;for(int j=0;j<i;++j)x+=menuRootWidth(menus[j]);return x;}
+static SDL_Rect menuDrop(const std::vector<MenuRootDef>& menus,int i,int w){int ww=374;for(const auto& item:menus[i].items)ww=std::max(ww,textWidth(item.text,2)+64);ww=std::min(w,ww);return {std::max(0,std::min(menuRootX(menus,i),w-ww)),MENU_BAR_H,ww,int(menus[i].items.size())*MENU_ITEM_H};}
+static SDL_Rect menuSub(SDL_Rect drop,int row,const std::vector<MenuItemDef>& items,int w,int h){int sw=245;for(const auto& item:items)sw=std::max(sw,textWidth(item.text,2)+64);sw=std::min(w,sw);int sx=drop.x+drop.w;if(sx+sw>w)sx=std::max(0,drop.x-sw);return {sx,std::max(MENU_BAR_H,std::min(drop.y+row*MENU_ITEM_H,h-int(items.size())*MENU_ITEM_H)),sw,int(items.size())*MENU_ITEM_H};}
+static int inputRowH(int h){return std::max(17,std::min(29,(h-STATUS_BAR_H-235)/(8+SPECIAL_ACTION_COUNT)));}
+static SDL_Rect inputCell(int w,int h,int p,int i,bool pad){int cw=(w-60)/2,x=20+p*(cw+20),kx=x+cw*42/100,kw=cw*24/100,px=kx+kw+5;return {pad?px:kx,183+i*inputRowH(h),pad?x+cw-10-px:kw,inputRowH(h)-2};}
+static SDL_Rect inputBottom(int w,int h,int i){int bw=(w-70)/4;return {20+i*(bw+10),h-STATUS_BAR_H-50,bw,34};}
+bool App::pointerOverMenu(int x,int y) const {
+    if(y>=0&&y<MENU_BAR_H)return true;
+    if(activeMenu<0)return false;
+    int w=0,h=0;sdl.GetRendererOutputSize(renderer,&w,&h);
+    auto d=menuDrop(menus,activeMenu,w);if(pointInRect(x,y,d))return true;
+    return activeSubmenu>=0&&pointInRect(x,y,menuSub(d,activeSubmenu,submenuItemsFor(menus[activeMenu].items[activeSubmenu].submenu),w,h));
 }
 
 void App::setFullscreenMode(bool enable, bool useStretch) {
@@ -2285,61 +2371,14 @@ void App::setFullscreenMode(bool enable, bool useStretch) {
     frameTextureDirty = true;
 }
 
-void App::handleMouseMotion(int x, int y) {
-    mouseX = x; mouseY = y;
-    if (fullscreen && pointerOverMenu(x, y)) {
-        lastMenuHover = sdl.GetTicks();
-        menuHoverActivated = true;
-    }
-    if (activeMenu < 0) return;
-    int rootX = 0; for (int i = 0; i < activeMenu; ++i) rootX += textWidth(menus[i].text, 2) + 30;
-    int width = 260; for (size_t i = 0; i < menus[activeMenu].items.size(); ++i) width = std::max(width, textWidth(menus[activeMenu].items[i].text, 2) + 64);
-    if (x >= rootX && x < rootX + width && y >= MENU_BAR_H) {
-        int row = (y - MENU_BAR_H) / MENU_ITEM_H;
-        if (row >= 0 && row < int(menus[activeMenu].items.size()) && menus[activeMenu].items[row].submenu) activeSubmenu = row;
-    }
-}
+void App::handleMouseMotion(int x,int y){mouseX=x;mouseY=y;if(fullscreen&&pointerOverMenu(x,y)){lastMenuHover=sdl.GetTicks();menuHoverActivated=true;}if(activeMenu<0)return;int w=0,h=0;sdl.GetRendererOutputSize(renderer,&w,&h);auto d=menuDrop(menus,activeMenu,w);if(activeSubmenu>=0&&pointInRect(x,y,menuSub(d,activeSubmenu,submenuItemsFor(menus[activeMenu].items[activeSubmenu].submenu),w,h)))return;if(pointInRect(x,y,d)){int row=(y-d.y)/MENU_ITEM_H;activeSubmenu=menus[activeMenu].items[row].submenu?row:-1;}}
 
 void App::handleMouseDown(int x, int y) {
-    mouseX = x; mouseY = y;
-    if (fullscreen && y < MENU_BAR_H) {
-        menuHoverActivated = true;
-        lastMenuHover = sdl.GetTicks();
-    }
-    if (y < MENU_BAR_H && (!fullscreen || menuHoverActivated)) {
-        int at = 0;
-        for (size_t i = 0; i < menus.size(); ++i) { int width = textWidth(menus[i].text, 2) + 30; if (x >= at && x < at + width) { if (!menus[i].enabled) { activeMenu = activeSubmenu = -1; return; } activeMenu = activeMenu == int(i) ? -1 : int(i); activeSubmenu = -1; return; } at += width; }
-        activeMenu = activeSubmenu = -1; return;
-    }
-    if (activeMenu >= 0) {
-        int rootX = 0; for (int i = 0; i < activeMenu; ++i) rootX += textWidth(menus[i].text, 2) + 30;
-        int width = 260; for (size_t i = 0; i < menus[activeMenu].items.size(); ++i) width = std::max(width, textWidth(menus[activeMenu].items[i].text, 2) + 64);
-        if (activeSubmenu >= 0) {
-            const MenuItemDef& parent = menus[activeMenu].items[activeSubmenu]; std::vector<MenuItemDef> sub = submenuItemsFor(parent.submenu);
-            SDL_Rect subRect = { rootX + width, MENU_BAR_H + activeSubmenu * MENU_ITEM_H, 230, int(sub.size()) * MENU_ITEM_H };
-            if (pointInRect(x, y, subRect)) { int row = (y - subRect.y) / MENU_ITEM_H; if (sub[row].enabled) dispatchCommand(sub[row].command); return; }
-        }
-        SDL_Rect drop = { rootX, MENU_BAR_H, width, int(menus[activeMenu].items.size()) * MENU_ITEM_H };
-        if (pointInRect(x, y, drop)) {
-            int row = (y - MENU_BAR_H) / MENU_ITEM_H; const MenuItemDef& item = menus[activeMenu].items[row];
-            if (item.separator || !item.enabled) return; if (item.submenu) { activeSubmenu = row; return; } dispatchCommand(item.command); return;
-        }
-        activeMenu = activeSubmenu = -1;
-    }
-    int outW = 0, outH = 0; sdl.GetRendererOutputSize(renderer, &outW, &outH);
-    if (screenMode == SCREEN_CONTROLLER) {
-        int colW = (outW - 60) / 2; int port = x < outW / 2 ? 0 : 1; int colX = 20 + port * (colW + 20);
-        if (x >= colX + 8 && x < colX + colW - 8 && y >= 143 && y < 166) { cycleControllerForPort(port); return; }
-        if (x >= colX && x < colX + colW && y >= 174 && y < 174 + (8 + SPECIAL_ACTION_COUNT) * 20) { capturePort = port; captureIndex = (y - 174) / 20; toast("PRESS A KEY, BUTTON, HAT, TRIGGER, OR MOVE AN AXIS", 4000); return; }
-        int by = outH - STATUS_BAR_H - 50; int bw = std::max(105, (outW - 100) / 4);
-        if (y >= by && y < by + 34) {
-            int b = std::min(3, std::max(0, (x - 20) / (bw + 15)));
-            if (b == 0) { resetInputBindings(); toast("DEFAULTS RESTORED"); }
-            else if (b == 1 && capturePort >= 0) { if (captureIndex < 8) {controllerKeys[capturePort][captureIndex] = SDL_SCANCODE_UNKNOWN;controllerPadBindings[capturePort][captureIndex]=PadBinding();} else {specialKeys[capturePort][captureIndex - 8] = SDL_SCANCODE_UNKNOWN;specialPadBindings[capturePort][captureIndex-8]=PadBinding();} toast("BINDING UNASSIGNED"); }
-            else if (b == 2) toast(saveInputBindings() ? "CONTROLLER CONFIG SAVED" : "CONFIG SAVE FAILED");
-            else if (b == 3) { saveInputBindings(); screenMode = SCREEN_GAME; capturePort = captureIndex = -1; }
-        }
-        return;
+    mouseX=x;mouseY=y;int outW=0,outH=0;sdl.GetRendererOutputSize(renderer,&outW,&outH);
+    if(y<MENU_BAR_H){menuHoverActivated=true;lastMenuHover=sdl.GetTicks();for(size_t i=0;i<menus.size();++i){int rx=menuRootX(menus,i);if(x>=rx&&x<rx+menuRootWidth(menus[i])){activeMenu=activeMenu==int(i)?-1:int(i);activeSubmenu=-1;return;}}activeMenu=activeSubmenu=-1;return;}
+    if(activeMenu>=0){auto d=menuDrop(menus,activeMenu,outW);if(activeSubmenu>=0){auto items=submenuItemsFor(menus[activeMenu].items[activeSubmenu].submenu);auto r=menuSub(d,activeSubmenu,items,outW,outH);if(pointInRect(x,y,r)){auto item=items[(y-r.y)/MENU_ITEM_H];if(item.enabled)dispatchCommand(item.command);return;}}if(pointInRect(x,y,d)){int row=(y-d.y)/MENU_ITEM_H;auto item=menus[activeMenu].items[row];if(item.enabled&&!item.separator){if(item.submenu)activeSubmenu=row;else dispatchCommand(item.command);}return;}activeMenu=activeSubmenu=-1;return;}
+    if(screenMode==SCREEN_CONTROLLER){int cw=(outW-60)/2;for(int p=0;p<2;++p){int xx=20+p*(cw+20);if(pointInRect(x,y,{xx+10,147,cw-20,26})){cycleControllerForPort(p);return;}for(int i=0;i<8+SPECIAL_ACTION_COUNT;++i)for(int k=0;k<2;++k)if(pointInRect(x,y,inputCell(outW,outH,p,i,k!=0))){capturePort=p;captureIndex=i;capturePad=k!=0;return;}}
+        for(int i=0;i<4;++i)if(pointInRect(x,y,inputBottom(outW,outH,i))){if(i==0){resetInputBindings();capturePort=captureIndex=-1;}else if(i==1&&capturePort>=0){if(capturePad){if(captureIndex<8)controllerPadBindings[capturePort][captureIndex]=PadBinding();else specialPadBindings[capturePort][captureIndex-8]=PadBinding();}else{if(captureIndex<8)controllerKeys[capturePort][captureIndex]=SDL_SCANCODE_UNKNOWN;else specialKeys[capturePort][captureIndex-8]=SDL_SCANCODE_UNKNOWN;}capturePort=captureIndex=-1;}else if(i==2){toast(saveInputBindings()?"BINDINGS SAVED":"SAVE FAILED");}else if(i==3){resetInputBindings();loadInputBindings();screenMode=SCREEN_GAME;capturePort=captureIndex=-1;}return;}return;
     }
     if (screenMode == SCREEN_CHEATS) {
         if (cheatEditMode) {
@@ -2356,33 +2395,33 @@ void App::handleMouseDown(int x, int y) {
             }
             return;
         }
-        int row = (y - 130) / 34; int visible = std::max(1, (outH - 250) / 34);
-        if (row >= 0 && row < visible && cheatScroll + row < int(cheats.size())) { selectedCheat = cheatScroll + row; if (x < 95) { cheats[selectedCheat].enabled = !cheats[selectedCheat].enabled; saveCheats(); applyCheats(); } return; }
-        int by = outH - STATUS_BAR_H - 54; int bw = std::max(94, (outW - 80) / 6); if (y >= by && y < by + 38) {
-            int b = std::min(5, std::max(0, (x - 15) / (bw + 8)));
+        int row = y>=123?(y-123)/34:-1; int visible = std::max(1, (outH - 250) / 34);
+        if (x>=22&&x<outW-22&&row >= 0 && row < visible && cheatScroll + row < int(cheats.size())) { selectedCheat = cheatScroll + row; if (x < 95) { cheats[selectedCheat].enabled = !cheats[selectedCheat].enabled; saveCheats(); applyCheats(); } return; }
+        int by = outH - STATUS_BAR_H - 54; int bw = std::max(94, (outW - 80) / 6); if (y >= by && y < by + 38 && x>=15 && (x-15)/(bw+8)<6 && (x-15)%(bw+8)<bw) {
+            int b = (x - 15) / (bw + 8);
             if (b == 0) { cheatEditMode = 1; editCheatName.clear(); editCheatCode.clear(); activeTextField = 1; }
             else if (b == 1 && selectedCheat >= 0) { cheats.erase(cheats.begin() + selectedCheat); selectedCheat = cheats.empty() ? -1 : std::min(selectedCheat, int(cheats.size()) - 1); saveCheats(); applyCheats(); }
             else if (b == 2 && selectedCheat >= 0) { cheatEditMode = 2; editCheatName = cheats[selectedCheat].name; editCheatCode = cheats[selectedCheat].code; activeTextField = 1; }
             else if (b == 3) { if (selectedCheat >= 0) ggCode = cheats[selectedCheat].code; screenMode = SCREEN_GAME_GENIE; activeTextField = 3; }
             else if (b == 4) { if(romLoaded){ciphernes_reset_hard(core); clearRewindHistory(); }screenMode=SCREEN_GAME;toast("HARD RESET"); }
-            else screenMode = SCREEN_GAME;
+            else {screenMode = SCREEN_GAME; activeTextField=0;}
         }
         return;
     }
     if (screenMode == SCREEN_GAME_GENIE) {
         SDL_Rect fields[4] = { { 60, 150, outW - 120, 38 }, { 60, 240, outW - 120, 38 }, { 60, 320, outW - 120, 38 }, { 60, 400, outW - 120, 38 } };
         for (int i = 0; i < 4; ++i) if (pointInRect(x, y, fields[i])) { activeTextField = i + 3; return; }
-        int by = outH - STATUS_BAR_H - 58; int bw = std::max(110, (outW - 70) / 5); if (y >= by && y < by + 40) {
-            int b = std::min(4, std::max(0, (x - 15) / (bw + 8)));
+        int by = outH - STATUS_BAR_H - 58; int bw = std::max(110, (outW - 70) / 5); if (y >= by && y < by + 40 && x>=15 && (x-15)/(bw+8)<5 && (x-15)%(bw+8)<bw) {
+            int b = (x - 15) / (bw + 8);
             if (b == 0) { uint16_t a; uint8_t v, c; bool hc; if (decodeGameGenie(ggCode, a, v, hc, c)) { char t[16]; std::snprintf(t, sizeof(t), "%04X", a); ggAddress=t; std::snprintf(t,sizeof(t),"%02X",v);ggValue=t; if(hc){std::snprintf(t,sizeof(t),"%02X",c);ggCompare=t;}else ggCompare="";ggStatus="CODE DECODED";} else ggStatus="INVALID CODE"; }
             else if (b == 1) { std::string code; if (encodeGameGenie(code)) { ggCode=code; ggStatus="CODE ENCODED"; } else ggStatus="INVALID ADDRESS OR VALUE"; }
             else if (b == 2) { ggCode.clear();ggAddress.clear();ggValue.clear();ggCompare.clear();ggStatus.clear(); }
             else if (b == 3) { if (!romLoaded) toast("LOAD A ROM FIRST"); else { loadCheats(); GameGenieCheat c; c.name="Game Genie Code";c.code=ggCode;c.enabled=true;cheats.push_back(c);saveCheats();applyCheats();toast("ADDED TO CHEATS"); } }
-            else screenMode = SCREEN_GAME;
+            else {screenMode = SCREEN_GAME; activeTextField=0;}
         }
         return;
     }
-    if (screenMode == SCREEN_INFO) { screenMode = SCREEN_GAME; }
+    if (screenMode == SCREEN_INFO && pointInRect(x,y,{20,outH-STATUS_BAR_H-50,outW-40,34})) { screenMode = SCREEN_GAME; }
 }
 
 void App::editActiveText(const SDL_KeyboardEvent& event) {
@@ -2417,17 +2456,18 @@ void App::handleKey(const SDL_KeyboardEvent& event) {
     if (event.repeat) return;
     if (capturePort >= 0 && captureIndex >= 0) {
         if (key == SDL_SCANCODE_ESCAPE) { capturePort = captureIndex = -1; toast("ESC RESERVED FOR DISPLAY MODES"); return; }
+        if(capturePad)return;
         if (captureIndex < 8) controllerKeys[capturePort][captureIndex] = key; else specialKeys[capturePort][captureIndex - 8] = key;
         toast("BOUND TO " + scancodeName(key)); capturePort = captureIndex = -1; return;
     }
     if (activeTextField) { editActiveText(event); return; }
     if (activeMenu >= 0) { if (key == SDL_SCANCODE_ESCAPE) activeMenu = activeSubmenu = -1; return; }
-    if (screenMode != SCREEN_GAME) { if (key == SDL_SCANCODE_ESCAPE) screenMode = SCREEN_GAME; return; }
+    if (screenMode != SCREEN_GAME) { if (key == SDL_SCANCODE_ESCAPE) {if(screenMode==SCREEN_CONTROLLER){resetInputBindings();loadInputBindings();}screenMode = SCREEN_GAME;} return; }
     if (ctrl && key == SDL_SCANCODE_O) { openBrowser(0); return; }
     if (ctrl && key == SDL_SCANCODE_C) { toggleCheats(); return; }
     if (key == SDL_SCANCODE_F2) { if (romLoaded) { bool hard = (event.keysym.mod & (KMOD_LSHIFT | KMOD_RSHIFT)) != 0; if (hard) ciphernes_reset_hard(core); else ciphernes_reset_soft(core); clearRewindHistory(); resetAudioQueue(!paused); toast("RESET"); } return; }
     if (key == SDL_SCANCODE_F5) { saveState(); return; }
-    if (key == SDL_SCANCODE_F6) { stateSlot = stateSlot % 4 + 1; toast("STATE SLOT " + std::to_string(stateSlot)); return; }
+    if (key == SDL_SCANCODE_F6) { stateSlot = stateSlot % 5 + 1; saveInputBindings(); toast("STATE SLOT " + std::to_string(stateSlot)); return; }
     if (key == SDL_SCANCODE_F8) { loadState(); return; }
     if (key == SDL_SCANCODE_F9) { takeScreenshot(); return; }
     // Escape cycles: windowed -> fullscreen (aspect correct) -> fullscreen
@@ -2439,7 +2479,8 @@ void App::handleKey(const SDL_KeyboardEvent& event) {
         return;
     }
     if (key == SDL_SCANCODE_F11) { setFullscreenMode(!fullscreen, stretched); return; }
-    if (key == SDL_SCANCODE_F12) { stretched = !stretched; toast(stretched ? "STRETCHED VIDEO" : "ASPECT CORRECT VIDEO"); return; }
+    if (key == SDL_SCANCODE_F10) { if(!avi.isOpen())toggleRecording(); return; }
+    if (key == SDL_SCANCODE_F12) { stopRecording(); return; }
     if (key == SDL_SCANCODE_SPACE) { if (tasMode == TAS_COUNTDOWN) { toast("INPUT RECORDING COUNTDOWN ACTIVE"); return; } paused = !paused; resetAudioQueue(!paused); nextFrameAt = nowSeconds(); updateTitle(); toast(paused ? "PAUSED" : "RESUMED"); return; }
     if (key == SDL_SCANCODE_M) { muted = !muted; ciphernes_set_audio_enabled(core, muted ? 0 : 1); resetAudioQueue(!muted && !paused); toast(muted ? "MUTED" : "AUDIO ON"); return; }
     if (key >= SDL_SCANCODE_1 && key <= SDL_SCANCODE_5) { int channel = key - SDL_SCANCODE_1; apuMask ^= uint8_t(1u << channel); ciphernes_set_apu_channel_mask(core, apuMask); toast("APU MASK " + std::to_string(apuMask)); return; }
@@ -2453,8 +2494,14 @@ void App::handleEvents() {
     while (sdl.PollEvent(&event)) {
         if (event.type == SDL_QUIT) running = false;
         else if (event.type == SDL_KEYDOWN) handleKey(event.key);
-        else if (event.type == SDL_MOUSEMOTION) handleMouseMotion(event.motion.x, event.motion.y);
-        else if (event.type == SDL_MOUSEBUTTONDOWN && event.button.button == SDL_BUTTON_LEFT) handleMouseDown(event.button.x, event.button.y);
+        else if (event.type == SDL_MOUSEMOTION) {
+            int x=event.motion.x,y=event.motion.y; mouseToOutput(x,y); zapperInside=true; handleMouseMotion(x,y);
+        } else if (event.type == SDL_MOUSEBUTTONDOWN && event.button.button == SDL_BUTTON_LEFT) {
+            int x=event.button.x,y=event.button.y; mouseToOutput(x,y); zapperInside=true;
+            if (hasZapper() && romLoaded && !paused && screenMode==SCREEN_GAME && activeMenu<0 && (y>=MENU_BAR_H || (fullscreen && menuSlide==0.0f && y>0))) {
+                zapperHeld=zapperClick=true; mouseX=x; mouseY=y;
+            } else { zapperHeld=zapperClick=false; handleMouseDown(x,y); }
+        } else if (event.type == SDL_MOUSEBUTTONUP && event.button.button == SDL_BUTTON_LEFT) { zapperHeld=false; }
         else if (event.type == SDL_CONTROLLERBUTTONDOWN && capturePort >= 0 && captureIndex >= 0)
             setCapturedPadBinding(PadBinding(PAD_BIND_GAMEPAD_BUTTON, event.cbutton.button, 0), event.cbutton.which);
         else if (event.type == SDL_CONTROLLERAXISMOTION && capturePort >= 0 && captureIndex >= 0 && std::abs(int(event.caxis.value)) > 16000)
@@ -2486,7 +2533,10 @@ void App::handleEvents() {
         else if (event.type == SDL_WINDOWEVENT && event.window.windowID == mainWindowId &&
                  (event.window.event == SDL_WINDOWEVENT_RESIZED || event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED)) {
             rendererOutputW = rendererOutputH = 0;
+        } else if (event.type == SDL_WINDOWEVENT && event.window.event == SDL_WINDOWEVENT_LEAVE) {
+            zapperInside=false; zapperHeld=zapperClick=false;
         } else if (event.type == SDL_WINDOWEVENT && event.window.event == SDL_WINDOWEVENT_FOCUS_LOST) {
+            zapperInside=false; zapperHeld=zapperClick=false;
             ciphernes_set_controller(core, 0, 0); ciphernes_set_controller(core, 1, 0);
         } else if(event.type==SDL_MOUSEWHEEL&&screenMode==SCREEN_CHEATS){cheatScroll=std::max(0,std::min(cheatScroll-event.wheel.y*3,std::max(0,int(cheats.size())-1)));
         }
@@ -2497,109 +2547,31 @@ void App::handleEvents() {
     }
 }
 
-void App::drawMenuBar(int outW, int outH) {
-    (void)outH;
-    const int slideY = fullscreen ? int((menuSlide - 1.0f) * MENU_BAR_H) : 0;
-    SDL_Rect bar = { 0, slideY, outW, MENU_BAR_H }; sdl.SetRenderDrawColor(renderer, 24, 35, 48, 255); sdl.RenderFillRect(renderer, &bar);
-    sdl.SetRenderDrawColor(renderer, 72, 105, 136, 255); sdl.RenderDrawLine(renderer, 0, slideY + MENU_BAR_H - 1, outW, slideY + MENU_BAR_H - 1);
-    int at = 0;
-    for (size_t i = 0; i < menus.size(); ++i) {
-        int width = textWidth(menus[i].text, 2) + 30; SDL_Rect root = { at, slideY, width, MENU_BAR_H };
-        if (menus[i].enabled && (activeMenu == int(i) || pointInRect(mouseX, mouseY, root))) { sdl.SetRenderDrawColor(renderer, activeMenu == int(i) ? 45 : 34, 76, 109, 255); sdl.RenderFillRect(renderer, &root); }
-        drawText(sdl, renderer, at + 15, slideY + 12, menus[i].text, 2, menus[i].enabled ? 238 : 112, menus[i].enabled ? 243 : 122, menus[i].enabled ? 248 : 132); at += width;
-    }
-    if ((fullscreen && menuSlide < 0.99f) || activeMenu < 0 || activeMenu >= int(menus.size())) return;
-    int rootX = 0; for (int i = 0; i < activeMenu; ++i) rootX += textWidth(menus[i].text, 2) + 30;
-    int width = 260; for (size_t i = 0; i < menus[activeMenu].items.size(); ++i) width = std::max(width, textWidth(menus[activeMenu].items[i].text, 2) + 64);
-    SDL_Rect drop = { rootX, MENU_BAR_H, width, int(menus[activeMenu].items.size()) * MENU_ITEM_H }; drawPanel(sdl, renderer, drop, 19, 28, 39);
-    for (size_t i = 0; i < menus[activeMenu].items.size(); ++i) {
-        const MenuItemDef& item = menus[activeMenu].items[i]; int y = MENU_BAR_H + int(i) * MENU_ITEM_H;
-        if (item.separator) { sdl.SetRenderDrawColor(renderer, 72, 91, 110, 255); sdl.RenderDrawLine(renderer, rootX + 10, y + MENU_ITEM_H / 2, rootX + width - 10, y + MENU_ITEM_H / 2); continue; }
-        SDL_Rect row = { rootX + 1, y, width - 2, MENU_ITEM_H };
-        if (item.enabled && (pointInRect(mouseX, mouseY, row) || activeSubmenu == int(i))) { sdl.SetRenderDrawColor(renderer, 38, 85, 128, 255); sdl.RenderFillRect(renderer, &row); }
-        if (itemChecked(item)) drawText(sdl, renderer, rootX + 10, y + 9, "X", 2, 255, 218, 91);
-        drawText(sdl, renderer, rootX + 36, y + 9, item.text, 2, item.enabled ? 235 : 118, item.enabled ? 241 : 128, item.enabled ? 247 : 138);
-        if (item.submenu) drawText(sdl, renderer, rootX + width - 24, y + 9, ">", 2, item.enabled ? 180 : 95, item.enabled ? 207 : 105, item.enabled ? 230 : 115);
-    }
-    if (activeSubmenu >= 0 && activeSubmenu < int(menus[activeMenu].items.size())) {
-        const MenuItemDef& parent = menus[activeMenu].items[activeSubmenu]; std::vector<MenuItemDef> sub = submenuItemsFor(parent.submenu); if (sub.empty()) return;
-        SDL_Rect box = { rootX + width, MENU_BAR_H + activeSubmenu * MENU_ITEM_H, 230, int(sub.size()) * MENU_ITEM_H }; drawPanel(sdl, renderer, box, 19, 28, 39);
-        for (size_t i = 0; i < sub.size(); ++i) { SDL_Rect row={box.x+1,box.y+int(i)*MENU_ITEM_H,box.w-2,MENU_ITEM_H}; if(sub[i].enabled&&pointInRect(mouseX,mouseY,row)){sdl.SetRenderDrawColor(renderer,38,85,128,255);sdl.RenderFillRect(renderer,&row);} if(itemChecked(sub[i]))drawText(sdl,renderer,box.x+10,row.y+9,"X",2,255,218,91); drawText(sdl,renderer,box.x+36,row.y+9,sub[i].text,2,sub[i].enabled?235:118,sub[i].enabled?241:128,sub[i].enabled?247:138); }
-    }
+void App::drawMenuBar(int outW,int outH){
+    int sy=fullscreen&&screenMode==SCREEN_GAME?int((menuSlide-1.0f)*MENU_BAR_H):0;
+    drawPanel(sdl,renderer,{0,sy,outW,MENU_BAR_H},15,25,38);
+    auto label=[&](int x,int y,std::string t,int maxW,int r=232,int g=239,int b=245){t.resize(std::min(t.size(),size_t(std::max(0,maxW/12))));drawText(sdl,renderer,x,y,t,2,r,g,b);};
+    for(size_t i=0;i<menus.size();++i){int x=menuRootX(menus,i),ww=menuRootWidth(menus[i]);SDL_Rect r={x,sy+3,ww,MENU_BAR_H-6};if(activeMenu==int(i)||pointInRect(mouseX,mouseY,r)){sdl.SetRenderDrawColor(renderer,34,76,112,255);sdl.RenderFillRect(renderer,&r);}label(x+12,sy+12,menus[i].text,ww-12);}
+    if(activeMenu<0||(fullscreen&&screenMode==SCREEN_GAME&&menuSlide<0.99f))return;
+    auto d=menuDrop(menus,activeMenu,outW);auto drawItems=[&](SDL_Rect box,const std::vector<MenuItemDef>& items){drawPanel(sdl,renderer,box,18,30,45);for(size_t i=0;i<items.size();++i){auto item=items[i];SDL_Rect r={box.x,box.y+int(i)*MENU_ITEM_H,box.w,MENU_ITEM_H};if(item.enabled&&pointInRect(mouseX,mouseY,r)){sdl.SetRenderDrawColor(renderer,45,91,132,255);sdl.RenderFillRect(renderer,&r);}label(r.x+10,r.y+9,item.text,r.w-60,item.enabled?232:118,item.enabled?239:128,item.enabled?245:138);if(item.submenu)label(r.x+r.w-20,r.y+9,">",20);else if(itemChecked(item))label(r.x+r.w-46,r.y+9,"[X]",46);}};
+    drawItems(d,menus[activeMenu].items);if(activeSubmenu>=0){auto items=submenuItemsFor(menus[activeMenu].items[activeSubmenu].submenu);if(!items.empty())drawItems(menuSub(d,activeSubmenu,items,outW,outH),items);}
 }
 
-void App::drawControllerScreen(int outW, int outH) {
-    SDL_Rect bg = { 0, MENU_BAR_H, outW, outH - MENU_BAR_H - STATUS_BAR_H };
-    drawPanel(sdl, renderer, bg, 9, 15, 24);
-    drawText(sdl, renderer, 24, MENU_BAR_H + 18, "CONTROLLER INPUT", 3, 102, 196, 255);
-    drawText(sdl, renderer, 24, MENU_BAR_H + 52,
-        "CLICK DEVICE TO CHANGE IT. CLICK A ROW, THEN PRESS A KEY, BUTTON, HAT, TRIGGER, OR AXIS.",
-        2, 188, 210, 228);
-
-    const char* controls[8 + SPECIAL_ACTION_COUNT] = {
-        "UP", "DOWN", "LEFT", "RIGHT", "A", "B", "START", "SELECT",
-        "SAVE STATE", "LOAD STATE", "CHANGE SLOT", "SCREENSHOT", "START AVI", "STOP AVI", "REWIND", "FAST FORWARD"
-    };
-    int keyCount = 0;
-    const Uint8* keys = sdl.GetKeyboardState(&keyCount);
-    int colW = (outW - 60) / 2;
-
-    for (int port = 0; port < 2; ++port) {
-        int x = 20 + port * (colW + 20);
-        SDL_Rect panel = { x, 115, colW, 435 };
-        drawPanel(sdl, renderer, panel, 13, 24, 37);
-        drawText(sdl, renderer, x + 12, 126,
-            "PORT " + std::to_string(port + 1) + (portConnected[port] ? "  PLUGGED" : "  UNPLUGGED"),
-            2, portConnected[port] ? 118 : 220, portConnected[port] ? 239 : 120, portConnected[port] ? 146 : 120);
-
-        SDL_Rect deviceRow = { x + 8, 142, colW - 16, 24 };
-        if (pointInRect(mouseX, mouseY, deviceRow)) {
-            sdl.SetRenderDrawColor(renderer, 31, 70, 104, 255);
-            sdl.RenderFillRect(renderer, &deviceRow);
-        }
-        std::string device = "DEVICE: " + assignedControllerName(port) + "  (CLICK)";
-        int maxDeviceChars = std::max(8, (colW - 28) / 12);
-        if (int(device.size()) > maxDeviceChars) device.resize(maxDeviceChars);
-        drawText(sdl, renderer, x + 14, 148, device, 2, 255, 214, 92);
-
-        for (int i = 0; i < 8 + SPECIAL_ACTION_COUNT; ++i) {
-            int y = 174 + i * 20;
-            SDL_Rect row = { x + 8, y - 3, colW - 16, 19 };
-            bool selected = capturePort == port && captureIndex == i;
-            SDL_Scancode key = i < 8 ? controllerKeys[port][i] : specialKeys[port][i - 8];
-            PadBinding padBinding = i < 8 ? controllerPadBindings[port][i] : specialPadBindings[port][i - 8];
-            bool keyDown = key != SDL_SCANCODE_UNKNOWN && key >= 0 && key < keyCount && keys[key];
-            bool active = keyDown || padBindingDown(port, padBinding);
-            if (selected || active) {
-                if (selected) sdl.SetRenderDrawColor(renderer, 44, 91, 132, 255);
-                else sdl.SetRenderDrawColor(renderer, 28, 91, 61, 255);
-                sdl.RenderFillRect(renderer, &row);
-            }
-            drawText(sdl, renderer, x + 14, y, controls[i], 2, active ? 145 : 166, active ? 245 : 202, active ? 165 : 230);
-
-            std::string name = scancodeName(key) + " / " + padBindingName(padBinding);
-            int maxChars = std::max(10, (colW - 190) / 12);
-            if (int(name.size()) > maxChars) name.resize(maxChars);
-            int tx = x + colW - textWidth(name, 2) - 16;
-            drawText(sdl, renderer, std::max(x + 170, tx), y, name, 2,
-                selected ? 255 : 238, selected ? 213 : 238, selected ? 91 : 242);
-        }
-    }
-
-    int by = outH - STATUS_BAR_H - 50;
-    int bw = std::max(105, (outW - 100) / 4);
-    const char* buttons[4] = { "RESET DEFAULTS", "UNASSIGN", "SAVE", "RETURN" };
-    for (int i = 0; i < 4; ++i) {
-        SDL_Rect b = { 20 + i * (bw + 15), by, bw, 34 };
-        drawButton(sdl, renderer, b, buttons[i], pointInRect(mouseX, mouseY, b));
-    }
+void App::drawControllerScreen(int outW,int outH){
+    drawPanel(sdl,renderer,{0,MENU_BAR_H,outW,outH-MENU_BAR_H-STATUS_BAR_H},9,15,24);
+    drawText(sdl,renderer,24,MENU_BAR_H+18,"CONTROLLER INPUT",3,102,196,255);
+    drawText(sdl,renderer,24,MENU_BAR_H+52,"SELECT KEY OR PAD CELL TO REMAP. ESC CANCELS CAPTURE.",2,180,207,228);
+    const char* names[]={"UP","DOWN","LEFT","RIGHT","A","B","START","SELECT","SAVE STATE","LOAD STATE","CHANGE SLOT","SCREENSHOT","START AVI","STOP AVI","REWIND","FAST FORWARD"};
+    int cw=(outW-60)/2;for(int p=0;p<2;++p){int x=20+p*(cw+20);drawPanel(sdl,renderer,{x,115,cw,outH-STATUS_BAR_H-175},13,24,37);drawText(sdl,renderer,x+12,126,"PORT "+std::to_string(p+1)+(portZapper[p]?"  ZAPPER":portConnected[p]?"  PLUGGED":"  UNPLUGGED"),2,118,239,146);SDL_Rect dev={x+10,147,cw-20,26};std::string t="DEVICE: "+assignedControllerName(p);t.resize(std::min(t.size(),size_t((cw-36)/6)));drawButton(sdl,renderer,dev,t,pointInRect(mouseX,mouseY,dev));
+        for(int i=0;i<8+SPECIAL_ACTION_COUNT;++i){auto kr=inputCell(outW,outH,p,i,false),pr=inputCell(outW,outH,p,i,true);int scale=textWidth(names[i],2)<kr.x-x-14&&kr.h>=16?2:1;drawText(sdl,renderer,x+10,kr.y+(kr.h-7*scale)/2,names[i],scale,180,207,228);auto key=i<8?controllerKeys[p][i]:specialKeys[p][i-8];auto pad=i<8?controllerPadBindings[p][i]:specialPadBindings[p][i-8];bool selected=capturePort==p&&captureIndex==i;drawButton(sdl,renderer,kr,selected&&!capturePad?"PRESS KEY":scancodeName(key),pointInRect(mouseX,mouseY,kr));drawButton(sdl,renderer,pr,selected&&capturePad?"PRESS PAD":padBindingName(pad),pointInRect(mouseX,mouseY,pr));}}
+    const char* buttons[]={"RESET DEFAULTS","UNASSIGN","SAVE","RETURN"};for(int i=0;i<4;++i){auto r=inputBottom(outW,outH,i);drawButton(sdl,renderer,r,buttons[i],pointInRect(mouseX,mouseY,r));}
 }
 
 void App::drawCheatsScreen(int outW, int outH) {
     SDL_Rect bg={0,MENU_BAR_H,outW,outH-MENU_BAR_H-STATUS_BAR_H};drawPanel(sdl,renderer,bg,9,15,24);
     drawText(sdl,renderer,24,MENU_BAR_H+18,"GAME GENIE CHEATS",3,102,196,255);
     drawText(sdl,renderer,24,MENU_BAR_H+55,"CLICK THE BOX TO ENABLE OR DISABLE A CODE",2,180,207,228);
-    int visible=std::max(1,(outH-250)/34);if(selectedCheat>=cheatScroll+visible)cheatScroll=selectedCheat-visible+1;if(selectedCheat<cheatScroll)cheatScroll=std::max(0,selectedCheat);
+    int visible=std::max(1,(outH-250)/34);cheatScroll=std::max(0,std::min(cheatScroll,int(cheats.size())-visible));
     for(int row=0;row<visible;++row){int index=cheatScroll+row;if(index>=int(cheats.size()))break;int y=130+row*34;SDL_Rect rr={22,y-7,outW-44,30};if(index==selectedCheat){sdl.SetRenderDrawColor(renderer,34,76,112,255);sdl.RenderFillRect(renderer,&rr);}drawText(sdl,renderer,34,y,cheats[index].enabled?"[X]":"[ ]",2,cheats[index].enabled?255:160,cheats[index].enabled?216:180,90);drawText(sdl,renderer,90,y,cheats[index].name,2,232,239,245);drawText(sdl,renderer,std::max(400,outW-180),y,cheats[index].code,2,145,205,245);}
     if(cheats.empty())drawText(sdl,renderer,30,150,"NO CODES YET. CHOOSE ADD.",2,180,198,216);
     int by=outH-STATUS_BAR_H-54,bw=std::max(94,(outW-80)/6);const char* buttons[6]={"ADD","REMOVE","EDIT","ENCODER","RESET","RETURN"};for(int i=0;i<6;++i){SDL_Rect b={15+i*(bw+8),by,bw,38};drawButton(sdl,renderer,b,buttons[i],pointInRect(mouseX,mouseY,b));}
@@ -2609,35 +2581,13 @@ void App::drawCheatsScreen(int outW, int outH) {
 void App::drawGameGenieScreen(int outW, int outH) {
     SDL_Rect bg={0,MENU_BAR_H,outW,outH-MENU_BAR_H-STATUS_BAR_H};drawPanel(sdl,renderer,bg,9,15,24);
     drawText(sdl,renderer,28,MENU_BAR_H+18,"GAME GENIE ENCODER / DECODER",3,102,196,255);
-    drawText(sdl,renderer,28,MENU_BAR_H+55,"DECODE A 6 OR 8 LETTER CODE, OR ENTER CPU ADDRESS AND REPLACEMENT BYTE TO ENCODE.",2,180,207,228);
+    drawText(sdl,renderer,28,MENU_BAR_H+55,"NES 6 OR 8 LETTER CODE. COMPARE BYTE OPTIONAL.",2,180,207,228);
     SDL_Rect fields[4]={{60,150,outW-120,38},{60,240,outW-120,38},{60,320,outW-120,38},{60,400,outW-120,38}};drawTextBox(sdl,renderer,fields[0],"GAME GENIE CODE",ggCode,activeTextField==3);drawTextBox(sdl,renderer,fields[1],"CPU ADDRESS (8000-FFFF)",ggAddress,activeTextField==4);drawTextBox(sdl,renderer,fields[2],"REPLACE BYTE (00-FF)",ggValue,activeTextField==5);drawTextBox(sdl,renderer,fields[3],"OPTIONAL COMPARE BYTE (00-FF)",ggCompare,activeTextField==6);
     drawText(sdl,renderer,60,465,ggStatus,2,255,215,90);
     int by=outH-STATUS_BAR_H-58,bw=std::max(110,(outW-70)/5);const char* buttons[5]={"DECODE","ENCODE","CLEAR","USE IN CHEATS","RETURN"};for(int i=0;i<5;++i){SDL_Rect b={15+i*(bw+8),by,bw,40};drawButton(sdl,renderer,b,buttons[i],pointInRect(mouseX,mouseY,b));}
 }
 
-void App::drawInfoScreen(int outW, int outH) {
-    // The About panel is responsive, and uses the real logo on every platform.
-    const int pw = std::min(780, std::max(260, outW - 36));
-    const int ph = std::min(360, std::max(200, outH - MENU_BAR_H - STATUS_BAR_H - 30));
-    SDL_Rect panel = {(outW - pw) / 2, (outH - ph) / 2, pw, ph};
-    drawPanel(sdl, renderer, panel, 12, 22, 34);
-    const int logoSize = std::min(ph - 28, std::min(300, pw / 2 - 18));
-    const int logoX = panel.x + 20;
-    const int logoY = panel.y + (panel.h - logoSize) / 2;
-    if (logoTexture) {
-        SDL_Rect image = { logoX, logoY, logoSize, logoSize };
-        sdl.RenderCopy(renderer, logoTexture, NULL, &image);
-    }
-    const int textX = panel.x + logoSize + 48;
-    const int textW = std::max(0, panel.x + panel.w - textX - 12);
-    const int textScale = textW >= textWidth("CIPHERNES", 3) ? 3 : 2;
-    drawText(sdl, renderer, textX, panel.y + 66, "CIPHERNES", textScale, 220, 188, 255);
-    drawText(sdl, renderer, textX, panel.y + 128, "HODGKINSSTUDIOS", 2, 237, 240, 252);
-    drawText(sdl, renderer, textX, panel.y + 179, "NES / FAMICOM EMULATOR", 2, 190, 213, 229);
-    drawText(sdl, renderer, textX, panel.y + 220, "VERSION 1.1", 2, 255, 204, 120);
-    drawText(sdl, renderer, textX, panel.y + 259, "LINUX", 2, 174, 194, 214);
-    drawText(sdl, renderer, textX, panel.y + 295, "ESC OR CLICK TO RETURN", 2, 128, 159, 185);
-}
+void App::drawInfoScreen(int outW,int outH){drawPanel(sdl,renderer,{0,MENU_BAR_H,outW,outH-MENU_BAR_H-STATUS_BAR_H},9,15,24);drawText(sdl,renderer,24,MENU_BAR_H+18,"ABOUT CIPHERNES",3,102,196,255);int pw=std::min(820,outW-40),ph=std::min(360,outH-MENU_BAR_H-STATUS_BAR_H-60);SDL_Rect p={(outW-pw)/2,(outH-ph)/2,pw,ph};drawPanel(sdl,renderer,p,12,22,34);int size=std::min(ph-32,pw/2-20);if(logoTexture){SDL_Rect im={p.x+18,p.y+(ph-size)/2,size,size};sdl.RenderCopy(renderer,logoTexture,NULL,&im);}int x=p.x+size+36;drawText(sdl,renderer,x,p.y+55,"CIPHERNES",3,220,188,255);drawText(sdl,renderer,x,p.y+115,"HODGKINSSTUDIOS",2,232,239,245);drawText(sdl,renderer,x,p.y+164,"NES / FAMICOM",2,190,213,229);drawText(sdl,renderer,x,p.y+202,"VERSION 1.1.1",2,255,204,120);drawText(sdl,renderer,x,p.y+242,"UBUNTU / LINUX - MIT",2,174,194,214);SDL_Rect r={20,outH-STATUS_BAR_H-50,outW-40,34};drawButton(sdl,renderer,r,"RETURN",pointInRect(mouseX,mouseY,r));}
 
 void App::drawCurrentScreen(int outW, int outH) {
     if(screenMode==SCREEN_CONTROLLER)drawControllerScreen(outW,outH);else if(screenMode==SCREEN_CHEATS)drawCheatsScreen(outW,outH);else if(screenMode==SCREEN_GAME_GENIE)drawGameGenieScreen(outW,outH);else if(screenMode==SCREEN_INFO)drawInfoScreen(outW,outH);
@@ -2645,18 +2595,18 @@ void App::drawCurrentScreen(int outW, int outH) {
 
 void App::drawOverlay(int outW, int outH) {
     SDL_Rect bar = { 0, outH - STATUS_BAR_H, outW, STATUS_BAR_H };
-    if (!fullscreen) {
-    sdl.SetRenderDrawColor(renderer, 7, 13, 21, 245); sdl.RenderFillRect(renderer, &bar);
-    sdl.SetRenderDrawColor(renderer, 72, 105, 136, 255); sdl.RenderDrawLine(renderer, 0, bar.y, outW, bar.y);
-    std::ostringstream status; status << (romLoaded ? romBase : "NO ROM") << "  SLOT " << stateSlot << "  " << speedPercent << "%";
-    if (muted) status << "  MUTED"; if (cheatsEnabled) status << "  CHEATS"; if (avi.isOpen()) status << "  REC";
-    if (rewindHeld) status << "  REWIND";
-    else if (fastForwardMultiplier > 1.01) status << "  FF " << int(fastForwardMultiplier * 100) << "% target / "
-        << int(actualSpeedMultiplier * 100) << "% actual";
-    if (tasMode == TAS_RECORDING) status << "  TAS REC " << tasFrames.size();
-    else if (tasMode == TAS_PLAYBACK) status << "  TAS PLAY " << tasPlaybackPosition << "/" << tasFrames.size();
-    drawText(sdl, renderer, 10, bar.y + 9, status.str(), 2, 225, 235, 245);
+    if (!fullscreen || screenMode!=SCREEN_GAME) {
+        drawPanel(sdl,renderer,bar,7,13,21);
+        std::ostringstream status; status << (romLoaded ? romBase : "READY - LOAD A ROM") << "  SLOT " << stateSlot << "  NTSC  " << speedPercent << "%";
+        if (muted) status << "  MUTED"; if (cheatsEnabled) status << "  CHEATS"; if (avi.isOpen()) status << "  REC";
+        if (rewindHeld) status << "  REWIND";
+        else if (fastForwardMultiplier > 1.01) status << "  FF " << int(fastForwardMultiplier * 100) << "% target / "
+            << int(actualSpeedMultiplier * 100) << "% actual";
+        if (tasMode == TAS_RECORDING) status << "  TAS REC " << tasFrames.size();
+        else if (tasMode == TAS_PLAYBACK) status << "  TAS PLAY " << tasPlaybackPosition << "/" << tasFrames.size();
+        std::string st=status.str()+(paused?"  PAUSED":"");st.resize(std::min(st.size(),size_t(std::max(0,(outW-20)/12))));drawText(sdl,renderer,10,bar.y+9,st,2,225,235,245);
     }
+    if (avi.isOpen() && (recordWithToast||recordWithTimer) && screenMode==SCREEN_GAME) drawText(sdl,renderer,15,(fullscreen?0:MENU_BAR_H)+10,recordWithTimer?"REC "+std::to_string((sdl.GetTicks()-recordingStartedAt)/1000)+" SEC":"REC",2,255,110,100);
     if (toastUntil && Sint32(toastUntil - sdl.GetTicks()) > 0) {
         int width = textWidth(toastText, 2) + 30; SDL_Rect box = { std::max(8, (outW - width) / 2), outH - (fullscreen ? 58 : STATUS_BAR_H + 58), std::min(width, outW - 16), 42 };
         sdl.SetRenderDrawColor(renderer, 4, 8, 14, 225); sdl.RenderFillRect(renderer, &box);
@@ -2664,7 +2614,7 @@ void App::drawOverlay(int outW, int outH) {
         drawText(sdl, renderer, box.x + 15, box.y + 13, toastText, 2, 255, 235, 150);
     }
     if (screenMode != SCREEN_GAME) drawCurrentScreen(outW, outH);
-    if (!fullscreen || menuSlide > 0.0f) drawMenuBar(outW, outH);
+    if (!fullscreen || screenMode!=SCREEN_GAME || menuSlide > 0.0f) drawMenuBar(outW, outH);
 }
 
 void App::render() {
@@ -2672,12 +2622,13 @@ void App::render() {
         sdl.GetRendererOutputSize(renderer, &rendererOutputW, &rendererOutputH);
     const int outW = rendererOutputW;
     const int outH = rendererOutputH;
-    if (fullscreen) {
+    if (fullscreen && screenMode==SCREEN_GAME) {
         const Uint32 now = sdl.GetTicks();
         // Keep the menu open while the pointer is on the bar or its dropdown.
         if (menuHoverActivated && pointerOverMenu(mouseX, mouseY)) lastMenuHover = now;
         bool revealed = menuHoverActivated && Uint32(now - lastMenuHover) < 1000u;
         if (!revealed && activeMenu >= 0) activeMenu = activeSubmenu = -1;
+        if (!revealed) menuHoverActivated = false;
         menuSlide += revealed ? 0.18f : -0.18f;
         menuSlide = std::max(0.0f, std::min(1.0f, menuSlide));
     } else menuSlide = 1.0f;
@@ -2689,19 +2640,12 @@ void App::render() {
             sdl.UpdateTexture(texture, NULL, pixels, NES_W * 4);
             frameTextureDirty = false;
         }
-        SDL_Rect dst;
-        int contentY = fullscreen ? 0 : MENU_BAR_H;
-        int contentH = std::max(1, fullscreen ? outH : outH - MENU_BAR_H - STATUS_BAR_H);
-        if (stretched) { dst.x = 0; dst.y = contentY; dst.w = outW; dst.h = contentH; }
-        else {
-            double scale = std::min(double(outW) / NES_W, double(contentH) / NES_H);
-            if (scale >= 1.0) scale = std::max(1.0, std::floor(scale));
-            dst.w = int(NES_W * scale); dst.h = int(NES_H * scale); dst.x = (outW - dst.w) / 2; dst.y = contentY + (contentH - dst.h) / 2;
-        }
+        const NesViewport viewport = gameViewport(outW,outH);
+        SDL_Rect dst = {viewport.x,viewport.y,viewport.w,viewport.h};
         sdl.RenderCopy(renderer, texture, NULL, &dst);
     } else {
-        drawText(sdl, renderer, std::max(20, outW / 2 - 288), outH / 2 - 45, PLATFORM_SPLASH_TITLE, 4, 100, 190, 255);
-        drawText(sdl, renderer, std::max(20, outW / 2 - 210), outH / 2 + 25, "USE FILE > LOAD ROM", 3, 235, 235, 240);
+        drawText(sdl, renderer, std::max(20, (outW-textWidth(PLATFORM_SPLASH_TITLE,4))/2), outH / 2 - 45, PLATFORM_SPLASH_TITLE, 4, 100, 190, 255);
+        drawText(sdl, renderer, std::max(20, (outW-textWidth("USE FILE > LOAD ROM",3))/2), outH / 2 + 25, "USE FILE > LOAD ROM", 3, 235, 235, 240);
     }
     drawOverlay(outW, outH); sdl.RenderPresent(renderer);
 }
@@ -2827,7 +2771,7 @@ int App::run(const std::string& initialRom) {
 
 bool App::savePreview(const std::string& path, const std::string& initialRom) {
     if(!initialRom.empty()){if(!loadRom(initialRom))return false;for(int i=0;i<3;++i)runOneFrame(false);}const char* requested=std::getenv("CIPHERNES_UI_PREVIEW_SCREEN");std::string which=requested?lowerText(requested):"menu";
-    if(which=="controller")screenMode=SCREEN_CONTROLLER;else if(which=="cheats")screenMode=SCREEN_CHEATS;else if(which=="genie")screenMode=SCREEN_GAME_GENIE;else if(which=="info")screenMode=SCREEN_INFO;else if(which=="tools"){activeMenu=-1;for(size_t i=0;i<menus.size();++i)if(lowerText(menus[i].text)=="tools"){activeMenu=int(i);break;}}else if(which=="tas"){activeMenu=-1;for(size_t i=0;i<menus.size();++i)if(lowerText(menus[i].text)=="tas"){activeMenu=int(i);break;}}else activeMenu=0;
+    if(which=="controller")screenMode=SCREEN_CONTROLLER;else if(which=="cheats")screenMode=SCREEN_CHEATS;else if(which=="genie")screenMode=SCREEN_GAME_GENIE;else if(which=="info")screenMode=SCREEN_INFO;else if(which=="tools"){activeMenu=-1;for(size_t i=0;i<menus.size();++i)if(lowerText(menus[i].text)=="tools"){activeMenu=int(i);break;}}else if(which=="tas"){activeMenu=-1;for(size_t i=0;i<menus.size();++i)if(lowerText(menus[i].text)=="tas"){activeMenu=int(i);break;}}else {activeMenu=0;for(size_t i=0;i<menus.size();++i)if(lowerText(menus[i].text)==which)activeMenu=int(i);}
     // Optional static framebuffer preview of fullscreen behavior for packaging audits.
     const char* previewFullscreen = std::getenv("CIPHERNES_UI_PREVIEW_FULLSCREEN");
     if (previewFullscreen) {
@@ -3160,6 +3104,7 @@ void printUsage() {
 } // namespace
 
 int main(int argc, char** argv) {
+    if(argc>1 && std::string(argv[1])=="--native-chooser-helper")return nesui::runNativeChooserHelper(argc,argv);
     std::string command = argc > 1 ? argv[1] : "";
     std::string suppliedPath, previewOutput, previewRom;
     if (!command.empty() && command[0] != '-') suppliedPath = absoluteBeforeChdir(command);

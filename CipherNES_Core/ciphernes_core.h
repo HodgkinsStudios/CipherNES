@@ -9,8 +9,8 @@ typedef struct CIPHERNES_Handle CIPHERNES_Handle;
 // API versioning
 // Increment CIPHERNES_API_VERSION whenever you change any exported function signature
 // or exported struct layout.
-#define CIPHERNES_API_VERSION 12
-#define CIPHERNES_STATE_VERSION 16
+#define CIPHERNES_API_VERSION 13
+#define CIPHERNES_STATE_VERSION 17
 
 // Buttons bitmask (per controller port)
 enum CIPHERNES_Button : uint8_t {
@@ -79,6 +79,11 @@ CIPHERNES_API uint64_t ciphernes_run_frame(CIPHERNES_Handle* h);
 CIPHERNES_API uint64_t ciphernes_run_frame_with_input(CIPHERNES_Handle* h, uint8_t port1_buttons, uint8_t port2_buttons);
 
 // Input
+// Zapper replaces the standard controller on the selected port (0 or 1).
+// Native PPU coordinates; invalid coordinates mean off-screen. Trigger is 0/1.
+CIPHERNES_API int ciphernes_set_zapper_connected(CIPHERNES_Handle* h, int port, int connected);
+CIPHERNES_API int ciphernes_set_zapper_input(CIPHERNES_Handle* h, int port, int x, int y, int trigger);
+
 // controller_port: 0 or 1
 // buttons: bitmask using CIPHERNES_Button
 CIPHERNES_API void ciphernes_set_controller(CIPHERNES_Handle* h, int controller_port, uint8_t buttons);

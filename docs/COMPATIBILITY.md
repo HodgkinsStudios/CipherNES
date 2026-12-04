@@ -1,4 +1,6 @@
-# CipherNES v1.1 — Complete startup compatibility register
+# CipherNES — Complete startup compatibility register
+
+**v1.1.1:** This register preserves the v1.1 startup baseline; no new full ROM sweep or commercial Zapper gameplay verification has been performed.
 
 Baseline source: `CipherNES_CP056_CLEAN_SOURCE.zip` SHA-256 `b1f9d01ad21234a8be1404ab3f5bda10257e7698b4dc6c1182be1338b94d8296`. CP067 / Pass 011, 2026-12-03 16:48:11 EST.
 

@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v1.1"><img alt="Release v1.1" src="https://img.shields.io/badge/release-v1.1-2563eb?style=flat-square" /></a>
+  <a href="docs/CHANGELOG.md"><img alt="Version 1.1.1" src="https://img.shields.io/badge/version-v1.1.1-2563eb?style=flat-square" /></a>
   <img alt="Linux" src="https://img.shields.io/badge/platform-Linux-475569?style=flat-square" />
   <img alt="C++" src="https://img.shields.io/badge/language-C%2B%2B-00599C?style=flat-square" />
   <img alt="AccuracyCoin 147 of 147" src="https://img.shields.io/badge/AccuracyCoin-147%2F147-16803c?style=flat-square" />
@@ -32,10 +32,10 @@
 
 CipherNES is an independent native C++ emulator of the Nintendo Entertainment System and Famicom, built around a hardware-oriented emulation core and a Linux SDL2 desktop frontend. Its focus is faithful CPU, PPU, APU, bus and cartridge behavior, with practical tools for playing, testing and recording games.
 
-**Version 1.1** returns the project to a focused Linux-only source distribution and introduces a comprehensive ROM-by-ROM startup compatibility register.
+**Version 1.1.1** focuses on a frontend refresh for the Linux build, matching the CipherSMS v0.4 desktop menu layout and visual style while preserving the existing NES emulation core except for the Zapper implementation. It also includes selectable mouse-controlled NES Zapper light-gun support on either controller port and preserves the established ROM-by-ROM startup compatibility register.
 
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v1.1"><strong>Download v1.1 source</strong></a>
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><strong>Browse releases</strong></a>
   &nbsp;·&nbsp;
   <a href="docs/CHANGELOG.md">Release notes</a>
   &nbsp;·&nbsp;
@@ -54,11 +54,11 @@ CipherNES is an independent native C++ emulator of the Nintendo Entertainment Sy
 
 | Emulation | Desktop experience |
 | :--- | :--- |
-| NTSC-oriented CPU, PPU, APU, DMA and interrupt behavior | Keyboard and gamepad support, hot-plugging and remappable controls |
+| NTSC-oriented CPU, PPU, APU, DMA and interrupt behavior | Keyboard, gamepad and mouse-controlled Zapper support, hot-plugging and remappable controls with refreshed frontend presentation |
 | Cartridge mappers and board variants, iNES, NES 2.0 and supported UNIF images | Windowed, aspect-correct fullscreen and stretched fullscreen |
-| ZIP ROM loading and battery-backed saves | Save states, rewind and fast-forward |
+| ZIP ROM loading and battery-backed saves | Five persistent save-state slots, rewind and fast-forward |
 | Famicom Disk System support with user-supplied BIOS | Game Genie, TAS input recording, screenshots and video capture |
-| Native frame, audio and state API | Per-user configuration, saves and recordings |
+| Native frame, audio and state API | Native file chooser, per-user configuration, saves and recordings |
 
 Mapper registration does not imply verified support for every board variant. See the [core architecture](docs/ARCHITECTURE.md) for implementation details and known limitations.
 
@@ -66,7 +66,7 @@ Mapper registration does not imply verified support for every board variant. See
 
 ### AccuracyCoin — 147 / 147
 
-All 147 scored tests passed in a fresh run on the released **CipherNES v1.1** core using AccuracyCoin by Chris Siebert.
+All 147 scored tests passed on the released **CipherNES v1.1** core using AccuracyCoin by Chris Siebert. A separate regression run on the v1.1.1 core reproduced the same final results screen at frames 4,800, 5,400 and 6,000 with standard controllers selected.
 
 <p align="center">
   <img src="assets/screenshots/accuracycoin-147-of-147.png" width="512" alt="Actual CipherNES v1.1 AccuracyCoin final results screen: Tests passed 147 / 147" />
@@ -78,26 +78,26 @@ All 147 scored tests passed in a fresh run on the released **CipherNES v1.1** co
 | Scored tests | **147 / 147 passed (100%)** |
 | Failed / skipped | 0 / 0 |
 | Target | NTSC |
-| Core API / state format | 12 / 16 |
+| Core API / state format | 13 / 17 (v1.1.1); 12 / 16 (v1.1 reference) |
 
 <details>
 <summary>Reproduction and provenance</summary>
 
-- Tested source: v1.1 release commit [`db77ef9`](https://github.com/HodgkinsStudios/CipherNES/commit/db77ef9322543b33351a5e0f912c1befecf145be).
-- Verified source archive SHA-256: `abe3eb5fc04982b2e5ed35d96cd72391c49a31cd11664239422d3cd0b6b29c4d`.
+- Original v1.1 reference source: release commit [`db77ef9`](https://github.com/HodgkinsStudios/CipherNES/commit/db77ef9322543b33351a5e0f912c1befecf145be).
+- Original v1.1 reference archive SHA-256: `abe3eb5fc04982b2e5ed35d96cd72391c49a31cd11664239422d3cd0b6b29c4d`.
 - AccuracyCoin source archive revision: `fa5e13463e497626cc3c460662f9d56a08d75603`.
 - Test ROM SHA-256: `76081aeafa8e0df857eb7cace90a826cb562282aabed3b42123d5b8bd9a9d622`.
-- Linux non-LTO build, default power-on profile, isolated runtime, unmodified core. Headless API ran 6,000 frames with Start held during frames 301–305 to invoke the full suite. Audio generation was enabled and samples drained.
+- Linux non-LTO builds, default power-on profile and isolated runtime. The v1.1.1 regression includes the Zapper implementation; standard controllers were selected. Headless API ran 6,000 frames with Start held during frames 301–305 to invoke the full suite. Audio generation was enabled and samples drained.
 - Identical final framebuffer at frames 4,800, 5,400 and 6,000. Capture is native 256×240 output enlarged 3× with nearest-neighbor scaling, without retouching.
 - Screenshot SHA-256: `4c5992259b15134eb9c694c1a18e7637bb6568502ef3320ba122538b98085b7b`.
 
 </details>
 
-AccuracyCoin is an NTSC hardware-accuracy suite, not a guarantee of complete NES hardware accuracy. Additional test-ROM suites will be validated separately; their historical results are not presented as new v1.1 results. PAL timing, specialist peripherals, analog video and rare board behaviors remain areas for further verification.
+AccuracyCoin is an NTSC hardware-accuracy suite, not a guarantee of complete NES hardware accuracy. The compatibility register is historical; the v1.1.1 AccuracyCoin regression is separate from that startup screening. The Zapper regression uses synthetic tests; commercial light-gun gameplay and analog sensor calibration remain unverified. PAL timing, specialist peripherals, analog video and rare board behaviors remain areas for further verification.
 
 ## Compatibility
 
-The completed CP067 startup screening covers **10,783 original ROM candidates**, including variants, hacks, diagnostics, nonstandard headers and questionable dumps. Every candidate is identified by filename and SHA-256, allowing exact matching regardless of how a ROM has been renamed.
+The completed v1.1 startup screening covers **10,783 original ROM candidates**, including variants, hacks, diagnostics, nonstandard headers and questionable dumps. Every candidate is identified by filename and SHA-256, allowing exact matching regardless of how a ROM has been renamed.
 
 | Startup result | Count | Share |
 | :--- | ---: | ---: |
@@ -108,7 +108,7 @@ The completed CP067 startup screening covers **10,783 original ROM candidates**,
 | BOOT_FAIL / CRASH / TIMEOUT | 0 | 0.00% |
 | **Total** | **10,783** | **100.00%** |
 
-A PASS establishes a recognizable title screen, menu or equivalent startup milestone, not full gameplay. Inconclusive results require further investigation. Dump-quality flags do not establish emulator defects. Five non-ROM extras are separately inventoried and excluded from the denominator. These results come from the CP056/CP067 baseline, preserved in v1.1.
+A PASS establishes a recognizable title screen, menu or equivalent startup milestone, not full gameplay. Inconclusive results require further investigation. Dump-quality flags do not establish emulator defects. Five non-ROM extras are separately inventoried and excluded from the denominator. These results are inherited from the v1.1 baseline; v1.1.1 has not undergone a new full ROM sweep.
 
 **[Browse the complete compatibility register](docs/COMPATIBILITY.md)** — all filenames, hashes, statuses, mapper summaries and testing methodology. For the large table, use GitHub's raw-file view or download the source archive.
 
@@ -122,18 +122,18 @@ sha256sum your-rom.nes
 
 ### Linux / Ubuntu
 
-Download and extract the [v1.1 source release](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v1.1), or clone the repository. From the source directory:
+Download and extract the source archive from [Releases](https://github.com/HodgkinsStudios/CipherNES/releases), or clone the repository. From the source directory:
 
 ```bash
 sudo apt update
-sudo apt install -y build-essential libsdl2-2.0-0 zlib1g zenity
+sudo apt install -y build-essential libsdl2-2.0-0 zlib1g libgtk-3-0
 ./build_ubuntu.sh
 ./run_ciphernes.sh
 ```
 
-The executable is written to `build/ubuntu/bin/CipherNES`. The build enables LTO by default; set `CIPHERNES_LTO=0` for faster development builds. Code::Blocks users can open `CipherNES_Ubuntu.cbp` and select Release. `kdialog` is an alternative to `zenity`.
+The executable is written to `build/ubuntu/bin/CipherNES`. The build enables LTO by default; set `CIPHERNES_LTO=0` for faster development builds. Code::Blocks users can open `CipherNES_Ubuntu.cbp` and select Release. The runtime-loaded GTK3 native chooser has a `zenity` / `kdialog` fallback.
 
-Open a legally obtained ROM using **File → Open**. FDS requires a separately supplied, legally obtained 8 KiB BIOS. See the [build guide](docs/BUILDING.md) and [user guide](docs/USER_GUIDE.md).
+Open a legally obtained ROM using **File → Load ROM**. FDS requires a separately supplied, legally obtained 8 KiB BIOS (File → Import FDS BIOS). See the [build guide](docs/BUILDING.md) and [user guide](docs/USER_GUIDE.md).
 
 ### Controls
 
@@ -143,6 +143,7 @@ Open a legally obtained ROM using **File → Open**. FDS requires a separately s
 | Rewind | Hold `R` |
 | Fast-forward | Hold `T` |
 | Remap input | Configure → Controller Input |
+| Zapper | Input → Port 1 / Port 2 → Zapper; mouse aim, left click |
 
 User data is stored under `~/.local/share/HodgkinsStudios/CipherNES/`.
 
