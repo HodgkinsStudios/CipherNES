@@ -46,7 +46,7 @@ CipherNES is an independent native C++ emulator of the Nintendo Entertainment Sy
   <tr>
     <td align="center"><strong>147 / 147</strong><br />AccuracyCoin tests passed</td>
     <td align="center"><strong>10,783</strong><br />ROM candidates screened</td>
-    <td align="center"><strong>76.75%</strong><br />Confirmed startup compatibility</td>
+    <td align="center"><strong>81.91%</strong><br />Confirmed startup compatibility (excluding bad dumps/overdumps)</td>
   </tr>
 </table>
 
@@ -95,20 +95,44 @@ All 147 scored tests passed on the released **CipherNES v1.1** core using Accura
 
 AccuracyCoin is an NTSC hardware-accuracy suite, not a guarantee of complete NES hardware accuracy. The compatibility register is historical; the v1.1.1 AccuracyCoin regression is separate from that startup screening. The Zapper regression uses synthetic tests; commercial light-gun gameplay and analog sensor calibration remain unverified. PAL timing, specialist peripherals, analog video and rare board behaviors remain areas for further verification.
 
+### Extended test ROM baseline — 309 files
+
+| Test ROM result | Files |
+| :--- | ---: |
+| **PASS** | **174** |
+| FAIL | 2 |
+| UNVERIFIED | 133 |
+| **Total** | **309** |
+
+The December 3, 2026 v1.1.1 baseline includes AccuracyCoin as one ROM (147/147 individual tests), with 174 of 176 scored files passing (98.86%). The two failures are UNIF loader rejections; 133 files remain unverified. This is not an overall hardware-accuracy percentage.
+
+**[Browse the full accuracy register](docs/ACCURACY.md)** — filenames, SHA-256 hashes, individual results, evidence, prerequisites and limitations.
+
 ## Compatibility
 
-The completed v1.1 startup screening covers **10,783 original ROM candidates**, including variants, hacks, diagnostics, nonstandard headers and questionable dumps. Every candidate is identified by filename and SHA-256, allowing exact matching regardless of how a ROM has been renamed.
+The completed v1.1 startup screening covers **10,783 original ROM candidates**. Of these, **5,853** have neither a bad-dump nor an overdump label and are included in the primary compatibility chart. Every candidate is identified by filename and SHA-256, allowing exact matching regardless of how a ROM has been renamed.
 
 | Startup result | Count | Share |
 | :--- | ---: | ---: |
-| **PASS** | **8,276** | **76.75%** |
-| GRAPHICS_FAIL | 282 | 2.62% |
-| LOAD_FAIL | 276 | 2.56% |
-| INCONCLUSIVE | 1,949 | 18.07% |
+| **PASS** | **4,794** | **81.91%** |
+| GRAPHICS_FAIL | 107 | 1.83% |
+| LOAD_FAIL | 18 | 0.31% |
+| INCONCLUSIVE | 934 | 15.96% |
 | BOOT_FAIL / CRASH / TIMEOUT | 0 | 0.00% |
-| **Total** | **10,783** | **100.00%** |
+| **Total** | **5,853** | **100.00%** |
 
-A PASS establishes a recognizable title screen, menu or equivalent startup milestone, not full gameplay. Inconclusive results require further investigation. Dump-quality flags do not establish emulator defects. Five non-ROM extras are separately inventoried and excluded from the denominator. These results are inherited from the v1.1 baseline; v1.1.1 has not undergone a new full ROM sweep.
+A PASS establishes a recognizable title screen, menu or equivalent startup milestone, not full gameplay. Inconclusive results require further investigation. The primary count does not imply every included ROM is a verified good dump. Five non-ROM extras are separately inventoried and excluded from all ROM counts. These results are inherited from the v1.1 baseline; v1.1.1 has not undergone a new full ROM sweep.
+
+### Bad ROMs — bad dumps and overdumps (excluded)
+
+| Dump classification | Count | PASS | GRAPHICS_FAIL | LOAD_FAIL | INCONCLUSIVE |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Bad dump only | 2,579 | 1,546 | 125 | 254 | 654 |
+| Overdump only | 2,297 | 1,899 | 47 | 4 | 347 |
+| Both labels | 54 | 37 | 3 | 0 | 14 |
+| **Total excluded** | **4,930** | **3,482** | **175** | **258** | **1,015** |
+
+These catalog-labeled bad ROMs or oversized/noncanonical dumps are unsuitable as reliable compatibility references and are excluded from the primary count and percentage. Labels are not independent proof of corrupted cartridge data; neither a PASS nor a failure establishes dump validity or an emulator defect. Files carrying both labels are counted once. Historical results and hashes are retained in the [separate excluded-ROM register](docs/COMPATIBILITY.md#excluded-bad-roms-and-overdumps).
 
 **[Browse the complete compatibility register](docs/COMPATIBILITY.md)** — all filenames, hashes, statuses, mapper summaries and testing methodology. For the large table, use GitHub's raw-file view or download the source archive.
 
@@ -168,7 +192,8 @@ The frontend manages display, sound devices, input and user-facing tools. Hardwa
 | [User guide](docs/USER_GUIDE.md) | Controls, storage, save states and recording |
 | [Build guide](docs/BUILDING.md) | Dependencies, compiler options and setup |
 | [Architecture](docs/ARCHITECTURE.md) | Hardware modules, mapper implementation and limitations |
-| [Compatibility](docs/COMPATIBILITY.md) | Complete SHA-256-indexed startup results |
+| [Accuracy](docs/ACCURACY.md) | AccuracyCoin and SHA-256-indexed test ROM baseline |
+| [Compatibility](docs/COMPATIBILITY.md) | Complete SHA-256-indexed startup results, with bad ROMs separated |
 | [Changelog](docs/CHANGELOG.md) | Version history and release notes |
 
 ## Acknowledgements
