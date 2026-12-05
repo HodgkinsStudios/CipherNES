@@ -139,6 +139,10 @@ void MapperCommonBoards::update243() {
 }
 
 bool MapperCommonBoards::cpuReadDirect(uint16_t addr, uint8_t& data) {
+    return cpuPeekDirect(addr, data);
+}
+
+bool MapperCommonBoards::cpuPeekDirect(uint16_t addr, uint8_t& data) const {
     if ((mapperNumber != 243 && mapperNumber != 150)) return false;
     if ((addr & 0xC101u) == 0x4101u) {
         // ASIC drives only D0-D2; remaining bits retain CPU open bus.

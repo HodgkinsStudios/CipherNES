@@ -1,3 +1,4 @@
+#include "nsf_memory.h"
 #include "bus.h"
 
 #include "cartridge.h"
@@ -43,7 +44,7 @@ void Bus::clearPatches() {
 
 void Bus::insertCartridge(const std::shared_ptr<Cartridge>& cart) {
     cartridge = cart;
-    familyKeyboard.attach(cart && cart->defaultsToFamilyKeyboard());
+    familyKeyboard.attach(cart && cart->defaultsToFamilyKeyboard() && !vaus[2].connected);
     cartridgeUsesCpuClock = cart && cart->usesCpuClock();
     cartridgeUsesPpuClock = cart && cart->usesPpuClock();
     cartridgeCanAssertIrq = cart && cart->canAssertIrq();
@@ -61,6 +62,7 @@ void Bus::reset(bool hardReset) {
     ppuCtrlNmiWritesThisCpuClock = 0;
 
     familyKeyboard.reset();
+    for (auto& paddle : vaus) paddle.reset();
     for (auto& gun : zappers) { gun.lightUntil = 0; gun.trigger = false; }
     controllerStrobe = false;
     controllerState[0] = 0x00;
@@ -162,8 +164,17 @@ uint8_t Bus::dmaFetch(uint16_t addr, uint16_t haltedAddress) {
             // in the middle of the DMC halt/dummy/sample sequence.  This also
             // makes a DMC sample-address conflict with $4016/$4017 count as the
             // immediately preceding read for the CPU access that resumes next.
-            controllerShiftDelay[index] = 2;
-            controllerStrobed = false;
+            // RP2A07 does not clock the opposite joypad when the low
+            // five DMA-address bits alias its port during a halted read.
+            // Preserve the existing data-bus approximation: only the
+            // documented controller clock side effect is suppressed here.
+            const bool palOppositePad = palTiming
+                && (haltedAddress == 0x4016 || haltedAddress == 0x4017)
+                && internalAddr != haltedAddress;
+            if (!palOppositePad) {
+                controllerShiftDelay[index] = 2;
+                controllerStrobed = false;
+            }
 
             if (!(dmaTransfer && pinsDriven)) {
                 value = controllerValue;
@@ -238,7 +249,7 @@ void Bus::clockDmaCycle(uint16_t haltedAddress) {
 void Bus::clock() {
     // PPU always ticks
     if (zappers[0].connected || zappers[1].connected) {
-        const int x = ppu.currentCycle() - 1, y = ppu.currentScanline();
+        const int x = ppu.currentCycle() - 1 - PPU2C02::VideoOutputDelay, y = ppu.currentScanline();
         ppu.clock();
         if (x >= 0 && x < 256 && y >= 0 && y < 240) {
             const uint32_t pixel = ppu.getFrame()[y*256+x];
@@ -252,19 +263,24 @@ void Bus::clock() {
     // Edge-latch NMI requests from PPU (raised at vblank start when enabled)
     bool nmiLatchedThisMasterClock = false;
     if (ppu.nmi) {
+        if(nsfMemory&&nsfMemory->vectors())ppu.nmi=false;
+        else {
         nmiPending = true;
         nmiLatchedThisMasterClock = true;
         ppu.nmi = false;
+        }
     }
 
     // CPU ticks every 3 PPU cycles.  Use an explicit divider instead of
     // systemClockCounter % 3 because this runs millions of times per second.
-    if (cpuClockDivider == 0) {
+    if (palTiming ? cpuClockDivider < 5 : cpuClockDivider == 0) {
         // Preserve this cycle's M2 phase for controller strobe processing,
         // which must observe writes made by the bus operation below.
         const bool cycleWasGet = cpuBusGetCycle;
         const bool dmcRequestBeforeApu = apu.hasDmcDmaRequest();
 
+        if(nsfMemory && nsfMemory->expansionMask) nsfMemory->expansion.tick();
+        if(nsfMemory && nsfMemory->irqFeatures())nsfMemory->tickTimer();
         apu.clock();
         // The verified timing model clocks the DMC output unit after the current CPU gate. If
         // CipherNES raises a reload request in its pre-gate APU step on a GET
@@ -320,7 +336,13 @@ void Bus::clock() {
         // classification above. Reuse both results for DMA arbitration.
         // Reuse it instead of re-running the full microcycle classifier.
         const bool cpuReadCycle = !cpu || !upcomingCpuWrite;
-        const bool dmcBusActive = dmcDmaTransfer && apu.isDmcDmaBusActive();
+        // Model the documented 2A07 read-conflict protection by waiting for
+        // the next instruction boundary before halting for DMC. The exact
+        // electrical address during PAL DMA dummy cycles remains unverified.
+        // Once halted, complete the entire DMA; an ongoing OAM DMA already
+        // owns the CPU bus and may be interrupted by DMC as usual.
+        const bool dmcCanHalt = !palTiming || !cpu || cpu->complete() || dmaTransfer;
+        const bool dmcBusActive = dmcDmaTransfer && apu.isDmcDmaBusActive() && dmcCanHalt;
 
         bool dmcDmaCycleRan = false;
         if (cpuReadCycle && (dmcBusActive || dmaTransfer)) {
@@ -336,7 +358,7 @@ void Bus::clock() {
             }
 
             // APU IRQ is level-sensitive
-            if (apu.irq) {
+            if (apu.irq || (nsfMemory && nsfMemory->timerIrq)) {
                 cpu->irq();
             }
             // Cartridge IRQ (e.g., MMC3) is also level-sensitive
@@ -367,30 +389,33 @@ void Bus::clock() {
 
         // Controller strobing observes writes from this bus cycle.
         if (controllerStrobe) {
-            controllerShiftDelay[0] = 0;
-            controllerShiftDelay[1] = 0;
+            if (!hasVaus(0)) controllerShiftDelay[0] = 0;
+            if (!hasVaus(1)) controllerShiftDelay[1] = 0;
             if (cycleWasGet && !controllerStrobed) {
                 controllerStrobed = true;
                 controllerState[0] = controller[0];
                 controllerState[1] = controller[1];
             }
-        } else {
-            controllerStrobed = false;
-            for (uint8_t i = 0; i < 2; i++) {
-                if (controllerShiftDelay[i] > 0) {
-                    controllerShiftDelay[i]--;
-                    if (controllerShiftDelay[i] == 0) {
-                        controllerState[i] <<= 1;
-                        controllerState[i] |= 0x01;
-                    }
-                }
+        } else controllerStrobed = false;
+        for (uint8_t i=0;i<2;i++) {
+            if (controllerShiftDelay[i] && --controllerShiftDelay[i]==0) {
+                if (!controllerStrobe) {controllerState[i]<<=1;controllerState[i]|=1;}
+                vaus[i].advance();
+                if (i==1) vaus[2].advance();
             }
         }
+        for (auto& paddle : vaus) if (paddle.busy) paddle.clock(palTiming);
+
 
     }
 
-    cpuClockDivider++;
-    if (cpuClockDivider >= 3) cpuClockDivider = 0;
+    if (palTiming) {
+        cpuClockDivider += 5;
+        if (cpuClockDivider >= 16) cpuClockDivider -= 16;
+    } else {
+        cpuClockDivider++;
+        if (cpuClockDivider >= 3) cpuClockDivider = 0;
+    }
 
     systemClockCounter++;
 }
@@ -413,6 +438,7 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
         return v;
     };
 
+    if (nsfMemory && (addr >= 0x4020 || (nsfMemory->irqFeatures()&&addr>=0x401b&&addr<=0x401d))) { data=nsfMemory->read(addr,cpuOpenBus,readOnly); if(!readOnly) cpuOpenBus=data; return finishRead(data); }
     // Cartridge address space (Mapper decides if it handles this address)
     if (cartridge && cartridge->cpuRead(addr, data, readOnly, cpuOpenBus)) {
         // Apply patches on PRG-ROM space reads
@@ -491,7 +517,10 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
         if (controllerStrobe) {
             // Continuously reflect current A button (bit 7 in our MSB-first packing)
             data = uint8_t((cpuOpenBus & 0xE0) | controllerPins(idx));
-            if (!readOnly) cpuOpenBus = data;
+            if (!readOnly) {
+                cpuOpenBus = data;
+                if (hasVaus(idx)) controllerShiftDelay[idx]=2;
+            }
             return finishRead(data, true, idx);
         }
 
@@ -518,7 +547,11 @@ void Bus::cpuWrite(uint16_t addr, uint8_t data) {
     cpuOpenBus = data;
     cpuInternalBus = data;
     lastControllerRead = false;
-    if (addr == 0x4016) familyKeyboard.write(data);
+    if (addr == 0x4016) {
+        familyKeyboard.write(data);
+        for (auto& paddle : vaus) paddle.write((data&1)!=0,palTiming);
+    }
+    if (nsfMemory && (addr >= 0x4020 || (nsfMemory->irqFeatures()&&addr>=0x401b&&addr<=0x401d))) { nsfMemory->recordWrite(systemClockCounter,addr,data); nsfMemory->write(addr,data); dmcDmaHaltedLastRead=false; return; }
     // Cartridge address space
     if (cartridge && cartridge->cpuWrite(addr, data)) {
         // Vs. System mapper 99 observes the $4016 write for CHR banking.
@@ -612,6 +645,7 @@ void Bus::cpuWrite(uint16_t addr, uint8_t data) {
                              cpuBusGetCycle ? 1 : 0, dmcDmaCooldown);
             }
 #endif
+            if(nsfMemory)nsfMemory->recordWrite(systemClockCounter,addr,data);
             apu.cpuWrite(addr, data);
         }
         dmcDmaHaltedLastRead = false;
@@ -688,6 +722,8 @@ void Bus::saveState(std::vector<uint8_t>& out) const {
         write_u32(out, uint32_t(gun.x+1)); write_u32(out, uint32_t(gun.y+1));
         write_u64(out, gun.lightUntil);
     }
+    ppu.saveVideoPipeline(out);
+    for (const auto& paddle : vaus) paddle.save(out);
 }
 
 bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion) {
@@ -708,7 +744,7 @@ bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion
     if (!read_bool(p,end,controllerStrobe)) return false;
 
     if (!read_u64(p,end,systemClockCounter)) return false;
-    cpuClockDivider = uint8_t(systemClockCounter % 3ULL);
+    cpuClockDivider = palTiming ? uint8_t((systemClockCounter % 16ULL) * 5ULL % 16ULL) : uint8_t(systemClockCounter % 3ULL);
     if (!read_pod(p,end,cpuCyclesRemaining)) return false;
     if (!read_bool(p,end,nmiPending)) return false;
     ppuCtrlNmiDelay = 0;
@@ -797,5 +833,11 @@ bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion
         }
     } else for (auto& gun : zappers) gun = Zapper();
 
+    if (!ppu.loadVideoPipeline(p, end, stateVersion >= 18u)) return false;
+    if (stateVersion>=20u) {
+        for (auto& paddle : vaus) if (!paddle.load(p,end,palTiming)) return false;
+        if ((vaus[0].connected && zappers[0].connected)||(vaus[1].connected && zappers[1].connected)||
+            (vaus[2].connected && familyKeyboard.connected)) return false;
+    } else vaus={};
     return true;
 }

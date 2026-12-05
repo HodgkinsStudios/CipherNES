@@ -1,0 +1,8 @@
+#include "ciphernes_core.h"
+#include <iostream>
+#include <cmath>
+#include <cstdlib>
+#include <vector>
+#include <string>
+#include <cstdint>
+int main(int argc,char**argv){if(argc!=3)return 2;auto h=ciphernes_create();if(!ciphernes_load_rom(h,argv[1])||!ciphernes_is_nsf(h)){std::cerr<<"load failed\n";return 3;}const int count=ciphernes_nsf_get_track_count(h),def=ciphernes_nsf_get_default_track(h);std::cout<<"TRACKS "<<count<<" DEFAULT "<<def<<" LOADED "<<ciphernes_nsf_get_track(h)<<" TITLE "<<ciphernes_nsf_get_metadata(h,0)<<"\n";int frames=atoi(argv[2]);int16_t buf[2048];for(int track=1;track<=count;++track){ciphernes_nsf_select_track(h,track);uint64_t total=0,nonzero=0,changes=0;int last=0,lo=32767,hi=-32768;bool sig=false;int result=-1;for(int i=0;i<frames;++i){ciphernes_run_frame(h);int n;while((n=ciphernes_take_audio_samples_i16(h,buf,2048))>0){for(int j=0;j<n;++j){int x=buf[j];nonzero+=x!=0;changes+=x!=last;last=x;lo=std::min(lo,x);hi=std::max(hi,x);}total+=n;}sig=ciphernes_nsf_peek(h,0x6001)==0xde&&ciphernes_nsf_peek(h,0x6002)==0xb0&&ciphernes_nsf_peek(h,0x6003)==0x61;result=sig?ciphernes_nsf_peek(h,0x6000):-1;if(sig&&result<128)break;}std::cout<<"TRACK "<<track<<" TICKS_SEC "<<ciphernes_nsf_elapsed(h)<<" PLAY "<<ciphernes_nsf_play_calls(h)<<" RETURN "<<ciphernes_nsf_completed_calls(h)<<" SAMPLES "<<total<<" NONZERO "<<nonzero<<" CHANGES "<<changes<<" RANGE "<<lo<<":"<<hi<<" SIGNATURE "<<sig<<" RESULT "<<result<<"\n";if(sig){std::string text;for(uint16_t a=0x6004;a<0x8000;++a){int x=ciphernes_nsf_peek(h,a);if(x<=0)break;text+=char(x);}std::cout<<text<<"\n";}}ciphernes_destroy(h);}

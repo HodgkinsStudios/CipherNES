@@ -11,7 +11,7 @@ public:
             (mmc6 ? MAPPER_CAP_CPU_DIRECT : 0u);
     }
     Mapper004(uint8_t prgBanks, uint8_t chrBanks, uint32_t ramBytes = 8192,
-              bool mmc6 = false, bool fixedMirroring = false);
+              bool mmc6 = false, bool fixedMirroring = false, uint32_t chrRamBytes = 8192);
 
     void reset() override;
 
@@ -53,6 +53,7 @@ private:
     const uint32_t ramBytes;
     const bool mmc6;
     const bool fixedMirroring;
+    const uint32_t chrRamBytes;
     uint8_t mmc6Protect = 0;
     bool prgRamEnabled = false;
     bool prgRamWriteProtected = false;

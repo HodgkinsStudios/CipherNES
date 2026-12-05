@@ -1,0 +1,10 @@
+#include "cartridge.h"
+#include <cassert>
+#include <cstdio>
+#include <vector>
+#include <fstream>
+#include <string>
+static void chunk(std::vector<uint8_t>& b,const char* id,const std::vector<uint8_t>& d){b.insert(b.end(),id,id+4);for(int i=0;i<4;i++)b.push_back(uint8_t(d.size()>>(8*i)));b.insert(b.end(),d.begin(),d.end());}
+static void fixture(const std::string& board,unsigned banks,int mirror,bool battery=false,bool chr=true){std::vector<uint8_t>b(32);b[0]='U';b[1]='N';b[2]='I';b[3]='F';b[4]=7;std::vector<uint8_t> name(board.begin(),board.end());name.push_back(0);chunk(b,"MAPR",name);if(mirror>=0)chunk(b,"MIRR",{uint8_t(mirror)});if(battery)chunk(b,"BATR",{});std::vector<uint8_t> prg(banks*16384,0x36);prg.back()=0x99;if(banks==2)prg[16384]=0x82;chunk(b,"PRG0",prg);if(chr)chunk(b,"CHR0",std::vector<uint8_t>(8192,0x53));std::ofstream f("nrom_fixture.unif",std::ios::binary);f.write(reinterpret_cast<const char*>(b.data()),b.size());}
+int main(){for(unsigned n:{1u,2u}) for(int mirror:{0,1}) {fixture(n==1?"NES-NROM-128":"HVC-NROM-256",n,mirror);Cartridge c("nrom_fixture.unif");assert(c.imageValid()&&c.mapperId()==0);uint8_t d=0;assert(c.cpuRead(0x8000,d)&&d==0x36);assert(c.cpuRead(0xc000,d)&&d==(n==1?0x36:0x82));assert(c.cpuRead(0xffff,d)&&d==0x99);assert(!c.cpuRead(0x6000,d));assert(c.ppuRead(0x1fff,d)&&d==0x53);c.ppuWrite(0x1fff,0);assert(c.ppuRead(0x1fff,d)&&d==0x53);}
+fixture("NES-NROM-128",2,1);assert(!Cartridge("nrom_fixture.unif").imageValid());fixture("NROM-256",1,1);assert(!Cartridge("nrom_fixture.unif").imageValid());fixture("NROM-128",1,-1);assert(!Cartridge("nrom_fixture.unif").imageValid());fixture("NROM-128",1,4);assert(!Cartridge("nrom_fixture.unif").imageValid());fixture("NROM-128",1,1,true);assert(!Cartridge("nrom_fixture.unif").imageValid());fixture("NROM-128",1,1,false,false);assert(!Cartridge("nrom_fixture.unif").imageValid());std::remove("nrom_fixture.unif");std::puts("PASS UNIF NROM-128/256 chip geometry, mirroring input, no SRAM, CHR ROM, malformed layout rejection");}

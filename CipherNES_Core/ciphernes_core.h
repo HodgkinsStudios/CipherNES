@@ -9,8 +9,8 @@ typedef struct CIPHERNES_Handle CIPHERNES_Handle;
 // API versioning
 // Increment CIPHERNES_API_VERSION whenever you change any exported function signature
 // or exported struct layout.
-#define CIPHERNES_API_VERSION 13
-#define CIPHERNES_STATE_VERSION 17
+#define CIPHERNES_API_VERSION 18
+#define CIPHERNES_STATE_VERSION 20
 
 // Buttons bitmask (per controller port)
 enum CIPHERNES_Button : uint8_t {
@@ -71,6 +71,11 @@ CIPHERNES_API int ciphernes_fds_insert_next_side(CIPHERNES_Handle* h);
 CIPHERNES_API int ciphernes_queue_datach_barcode(CIPHERNES_Handle* h, const char* digits);
 
 // Timing
+// Select explicit console timing before loading a ROM. 0 = NTSC, 1 = PAL.
+// Returns 0 if a ROM is already loaded or the profile is invalid.
+CIPHERNES_API int ciphernes_set_pal_timing(CIPHERNES_Handle* h, int pal);
+CIPHERNES_API int ciphernes_get_pal_timing(CIPHERNES_Handle* h);
+CIPHERNES_API double ciphernes_get_nominal_frame_rate(CIPHERNES_Handle* h);
 // Run until a full frame is produced (PPU frame_complete). Returns number of master ticks executed.
 CIPHERNES_API uint64_t ciphernes_run_frame(CIPHERNES_Handle* h);
 
@@ -81,6 +86,10 @@ CIPHERNES_API uint64_t ciphernes_run_frame_with_input(CIPHERNES_Handle* h, uint8
 // Input
 // Zapper replaces the standard controller on the selected port (0 or 1).
 // Native PPU coordinates; invalid coordinates mean off-screen. Trigger is 0/1.
+// Production Vaus paddle: ports 0/1 NES, 2 Famicom expansion.
+// position is nominal raw 9-bit counter (0..511), not a screen coordinate.
+CIPHERNES_API int ciphernes_set_vaus_connected(CIPHERNES_Handle* h, int port, int connected);
+CIPHERNES_API int ciphernes_set_vaus_input(CIPHERNES_Handle* h, int port, int position, int trigger);
 CIPHERNES_API int ciphernes_set_zapper_connected(CIPHERNES_Handle* h, int port, int connected);
 CIPHERNES_API int ciphernes_set_zapper_input(CIPHERNES_Handle* h, int port, int x, int y, int trigger);
 
@@ -127,3 +136,51 @@ CIPHERNES_API int  ciphernes_set_game_genie_codes(CIPHERNES_Handle* h, const cha
 CIPHERNES_API void ciphernes_clear_game_genie(CIPHERNES_Handle* h);
 
 // Info
+
+// NSF/NSFe NTSC. Metadata pointers remain valid until the next load/unload.
+CIPHERNES_API int ciphernes_is_nsf(CIPHERNES_Handle* h);
+CIPHERNES_API int ciphernes_nsf_get_track_count(CIPHERNES_Handle* h);
+CIPHERNES_API int ciphernes_nsf_get_track(CIPHERNES_Handle* h);
+CIPHERNES_API int ciphernes_nsf_get_default_track(CIPHERNES_Handle* h);
+CIPHERNES_API const char* ciphernes_nsf_get_metadata(CIPHERNES_Handle* h,int field);
+CIPHERNES_API int ciphernes_nsf_select_track(CIPHERNES_Handle* h,int one_based);
+CIPHERNES_API void ciphernes_nsf_stop(CIPHERNES_Handle* h);
+CIPHERNES_API int ciphernes_nsf_is_stopped(CIPHERNES_Handle* h);
+CIPHERNES_API double ciphernes_nsf_elapsed(CIPHERNES_Handle* h);
+CIPHERNES_API uint64_t ciphernes_nsf_play_calls(CIPHERNES_Handle* h);
+CIPHERNES_API uint64_t ciphernes_nsf_completed_calls(CIPHERNES_Handle* h);
+CIPHERNES_API int ciphernes_nsf_peek(CIPHERNES_Handle* h,uint16_t address);
+
+CIPHERNES_API int ciphernes_nsf_channel_level(CIPHERNES_Handle* h,int channel);
+
+// NSF-only timing: play_hz=0 uses header cadence; sample rate is independent of game audio.
+CIPHERNES_API int ciphernes_nsf_set_timing(CIPHERNES_Handle* h,double cpu_hz,double play_hz);
+CIPHERNES_API double ciphernes_nsf_get_clock(CIPHERNES_Handle* h);
+CIPHERNES_API double ciphernes_nsf_get_play_rate(CIPHERNES_Handle* h);
+CIPHERNES_API double ciphernes_nsf_get_original_play_rate(CIPHERNES_Handle* h);
+CIPHERNES_API int ciphernes_nsf_set_sample_rate(CIPHERNES_Handle* h,double sample_hz);
+
+// Extended metadata: 1=NSF1, 2=returning-routine NSF2, 3=NSFe. Durations in ms, -1=unspecified.
+CIPHERNES_API int ciphernes_nsf_format(CIPHERNES_Handle* h);
+CIPHERNES_API int ciphernes_nsf_expansion_mask(CIPHERNES_Handle* h);
+CIPHERNES_API const char* ciphernes_nsf_track_label(CIPHERNES_Handle* h,int track);
+CIPHERNES_API int ciphernes_nsf_track_duration(CIPHERNES_Handle* h,int track,int fade);
+// Cooperative seeking by deterministic replay, budget in emulated frames. Step returns 1 when finished.
+CIPHERNES_API int ciphernes_nsf_seek_begin(CIPHERNES_Handle* h,double seconds);
+CIPHERNES_API int ciphernes_nsf_seek_step(CIPHERNES_Handle* h,int frames);
+CIPHERNES_API void ciphernes_nsf_seek_cancel(CIPHERNES_Handle* h);
+// Channels 0-4 base APU, 5-10 expansion chips in NSF flag order (one bus/chip).
+CIPHERNES_API int ciphernes_nsf_mix_channel(CIPHERNES_Handle* h,int ch,float gain,float pan);
+CIPHERNES_API int ciphernes_nsf_mix_solo(CIPHERNES_Handle* h,int ch);
+CIPHERNES_API void ciphernes_nsf_mix_stereo(CIPHERNES_Handle* h,int enabled);
+CIPHERNES_API void ciphernes_nsf_mix_restore(CIPHERNES_Handle* h);
+// Interleaved LR samples, capacity and return value count int16 samples, not frames.
+CIPHERNES_API int ciphernes_nsf_take_stereo(CIPHERNES_Handle* h,int16_t* out,int maxSamples);
+CIPHERNES_API int ciphernes_nsf_scope(CIPHERNES_Handle* h,int ch,float* out,int cap);
+CIPHERNES_API void ciphernes_nsf_capture_stems(CIPHERNES_Handle* h,int enabled);
+CIPHERNES_API int ciphernes_nsf_take_stem(CIPHERNES_Handle* h,int ch,int16_t* out,int cap);
+CIPHERNES_API CIPHERNES_Handle* ciphernes_nsf_clone(CIPHERNES_Handle* h);
+CIPHERNES_API int ciphernes_nsf_apu_register(CIPHERNES_Handle* h,int address);
+CIPHERNES_API void ciphernes_nsf_log_writes(CIPHERNES_Handle* h,int enabled);
+CIPHERNES_API int ciphernes_nsf_write_count(CIPHERNES_Handle* h);
+CIPHERNES_API int ciphernes_nsf_write_event(CIPHERNES_Handle* h,int i,uint64_t* tick,uint16_t* addr,uint8_t* val);

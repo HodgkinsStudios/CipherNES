@@ -47,3 +47,11 @@
 *.avi
 *.log
 __pycache__/
+
+# NSF and local audio outputs (user data only)
+/Recordings/
+*.nsf
+*.nsfe
+*.nsf2
+*.wav
+*.pcm

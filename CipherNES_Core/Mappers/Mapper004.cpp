@@ -20,8 +20,8 @@ static_assert(CIPHERNES_MMC3_IRQ_DELAY_DOTS >= 0 && CIPHERNES_MMC3_IRQ_DELAY_DOT
 // Mapper004 (MMC3)
 // -----------------------------------------------------------------------------
 Mapper004::Mapper004(uint8_t prgBanks, uint8_t chrBanks, uint32_t ramBytes,
-                     bool mmc6, bool fixedMirroring)
-    : Mapper(prgBanks, chrBanks), ramBytes(ramBytes), mmc6(mmc6), fixedMirroring(fixedMirroring) {
+                     bool mmc6, bool fixedMirroring, uint32_t chrRamBytes)
+    : Mapper(prgBanks, chrBanks), ramBytes(ramBytes), mmc6(mmc6), fixedMirroring(fixedMirroring), chrRamBytes(chrRamBytes) {
     reset();
 }
 
@@ -55,8 +55,8 @@ uint8_t Mapper004::prgBankCount8k() const {
 }
 
 uint16_t Mapper004::chrBankCount1k() const {
-    // CHR RAM carts report chrBanks == 0 but still expose 8KB of CHR.
-    if (chrBanks == 0) return 8;
+    // CHR RAM size is determined by the installed physical memory.
+    if (chrBanks == 0) return uint16_t((chrRamBytes + 1023u) / 1024u);
     return uint16_t(chrBanks * 8); // 8KB units -> 1KB units
 }
 
@@ -241,6 +241,7 @@ bool Mapper004::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
         // 1KB CHR bank mapping
         uint8_t bank = uint8_t((addr >> 10) & 0x07);
         mappedAddr = (uint32_t(chrBank[bank]) * 0x0400) + (addr & 0x03FF);
+        if (chrBanks == 0) mappedAddr = chrRamBytes ? mappedAddr % chrRamBytes : Mapper::CHR_OPEN_BUS;
         return true;
     }
     return false;
@@ -249,9 +250,9 @@ bool Mapper004::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 bool Mapper004::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t /*data*/) {
     if (addr <= 0x1FFF) {
         // If CHR RAM, allow writes
-        if (chrBanks == 0) {
+        if (chrBanks == 0 && chrRamBytes) {
             uint8_t bank = uint8_t((addr >> 10) & 0x07);
-            mappedAddr = (uint32_t(chrBank[bank]) * 0x0400) + (addr & 0x03FF);
+            mappedAddr = ((uint32_t(chrBank[bank]) * 0x0400) + (addr & 0x03FF)) % chrRamBytes;
             return true;
         }
         return false;
@@ -342,7 +343,9 @@ bool Mapper004::loadState(const uint8_t*& p, const uint8_t* end) {
 
     if (!read_bytes(p,end,prgBank,sizeof(prgBank))) return false;
     if (!read_bytes(p,end,chrBank,sizeof(chrBank))) return false;
-
+    // Cached indices are derived from bank registers and installed geometry.
+    // Older states may contain indices folded to the former 8 KiB limit.
+    updateBanks();
     return true;
 }
 

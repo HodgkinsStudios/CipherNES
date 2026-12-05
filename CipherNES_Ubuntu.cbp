@@ -31,6 +31,12 @@
     <Unit filename="CipherNES_Core/bus.cpp" />
     <Unit filename="CipherNES_Core/cartridge.cpp" />
     <Unit filename="CipherNES_Core/cpu6502.cpp" />
+    <Unit filename="CipherNES_Core/nsf_memory.h" />
+    <Unit filename="CipherNES_Core/nsf_player.h" />
+    <Unit filename="CipherNES_Core/nsf_expansion.h" />
+    <Unit filename="CipherNES_Core/nsf_mix.h" />
+    <Unit filename="CipherNES_Ubuntu/nsf_wav.h" />
+    <Unit filename="CipherNES_Ubuntu/nsf_export.h" />
     <Unit filename="CipherNES_Core/game_genie.cpp" />
     <Unit filename="CipherNES_Core/ciphernes_core.cpp" />
     <Unit filename="CipherNES_Core/ppu2C02.cpp" />

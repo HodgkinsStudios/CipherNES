@@ -1,3 +1,5 @@
+#include "nsf_wav.h"
+#include "nsf_export.h"
 #include "NativeChooser.hpp"
 #include "zapper_viewport.h"
 #include "sdl2_minimal.h"
@@ -31,13 +33,14 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <unistd.h>
+#include <sys/wait.h>
 #include <vector>
 
 namespace {
 
 const int NES_W = 256;
 const int NES_H = 240;
-const double NTSC_FPS = 60.098813897440515;
+bool requestedPalTiming = false;
 const Uint32 AUDIO_PREROLL_SAMPLES = 1536u; // ~34.8 ms at 44.1 kHz
 const uint8_t PAD_A = 0x80;
 const uint8_t PAD_B = 0x40;
@@ -74,6 +77,11 @@ enum CommandId {
     CMD_TAS_RECORD_INPUTS = 800, CMD_TAS_STOP_RECORDING_INPUTS = 801,
     CMD_TAS_VIEW_RECORDED_INPUTS = 802, CMD_TAS_STOP_VIEWING_INPUTS = 803,
     CMD_TAS_RESET_BEFORE_INPUT_RECORDING = 804,
+    CMD_LOAD_NSF=900, CMD_NSF_PLAY, CMD_NSF_STOP, CMD_NSF_RESTART, CMD_NSF_PREV, CMD_NSF_NEXT, CMD_NSF_SELECT, CMD_NSF_DEFAULT, CMD_NSF_INFO,
+    CMD_NSF_AUTOPLAY, CMD_NSF_DEFAULT_START, CMD_NSF_WRAP, CMD_NSF_AUTO_NEXT, CMD_NSF_DURATION, CMD_NSF_FADE, CMD_NSF_ACTIVITY,
+    CMD_NSF_VOLUME_UP, CMD_NSF_VOLUME_DOWN, CMD_NSF_WAV, CMD_NSF_WAV_STOP, CMD_NSF_WAV_FOLDER, CMD_NSF_WAV_DEFAULT,
+    
+
 };
 
 enum TasMode {
@@ -377,7 +385,7 @@ std::string safeTemporaryRomName(const std::string& entryName) {
         const unsigned char c = static_cast<unsigned char>(name[i]);
         safe += (std::isalnum(c) || c == '.' || c == '_' || c == '-') ? char(c) : '_';
     }
-    if (safe.empty() || !(hasExtension(safe, ".nes") || hasExtension(safe, ".unf") || hasExtension(safe, ".unif") || hasExtension(safe, ".fds") || hasExtension(safe, ".qd")))
+    if (safe.empty() || !(hasExtension(safe, ".nes") || hasExtension(safe, ".unf") || hasExtension(safe, ".unif") || hasExtension(safe, ".fds") || hasExtension(safe, ".qd") || (hasExtension(safe, ".nsf") || hasExtension(safe,".nsfe") || hasExtension(safe,".nsf2"))))
         safe = "archive_rom.nes";
     return safe;
 }
@@ -390,17 +398,18 @@ void cleanupPreparedRom(PreparedRomPath& prepared) {
     prepared = PreparedRomPath();
 }
 
-bool prepareRomPath(const std::string& inputPath, PreparedRomPath& prepared, std::string& errorText) {
+bool prepareRomPath(const std::string& inputPath, PreparedRomPath& prepared, std::string& errorText, bool nsfOnly=false) {
     prepared = PreparedRomPath();
     errorText.clear();
     if (!hasExtension(inputPath, ".zip")) {
+        if(nsfOnly && !(hasExtension(inputPath,".nsf") || hasExtension(inputPath,".nsfe") || hasExtension(inputPath,".nsf2"))){errorText="Select an NSF file or ZIP archive.";return false;}
         prepared.corePath = inputPath;
         prepared.displayBase = stemName(inputPath);
         return true;
     }
 
     ZipRomLoadResult zip;
-    if (!loadNesRomFromZip(inputPath, zip, errorText)) return false;
+    if (!loadNesRomFromZip(inputPath, zip, errorText,nsfOnly)) return false;
     char directoryTemplate[] = "/tmp/ciphernes-rom-XXXXXX";
     char* directory = ::mkdtemp(directoryTemplate);
     if (!directory) {
@@ -666,13 +675,14 @@ const uint8_t* glyph(char c) {
     static const uint8_t lbracket[7] = {14,8,8,8,8,8,14};
     static const uint8_t rbracket[7] = {14,2,2,2,2,2,14};
     static const uint8_t comma[7] = {0,0,0,0,0,4,8};
+    static const uint8_t ampersand[7] = {12,18,20,8,21,18,13};
     c = char(std::toupper(static_cast<unsigned char>(c)));
     if (c >= 'A' && c <= 'Z') return FONT_LETTERS[c - 'A'];
     if (c >= '0' && c <= '9') return FONT_DIGITS[c - '0'];
     switch (c) { case '-': return dash; case ':': return colon; case '.': return dot; case '/': return slash;
         case '<': return lt; case '>': return gt; case '+': return plus; case '!': return bang; case '?': return question;
         case '(': return lparen; case ')': return rparen; case '=': return equals; case '%': return percent;
-        case '_': return underscore; case '\'': return quote; case '[': return lbracket; case ']': return rbracket; case ',': return comma; }
+        case '_': return underscore; case '\'': return quote; case '[': return lbracket; case ']': return rbracket; case ',': return comma; case '&': return ampersand; }
     return blank;
 }
 
@@ -864,7 +874,7 @@ std::string readDialogCommand(const char* command) {
 }
 std::string nativeSelectPath(int kind, SDL_Window*) {
     const bool useZenity = std::system("command -v zenity >/dev/null 2>&1") == 0;
-    if (kind == 4)
+    if (kind == 4 || kind == 8)
         return readDialogCommand(useZenity ?
             "zenity --file-selection --directory --title='Choose AVI output folder' 2>/dev/null" :
             "kdialog --getexistingdirectory 2>/dev/null");
@@ -874,6 +884,7 @@ std::string nativeSelectPath(int kind, SDL_Window*) {
         return readDialogCommand(useZenity ?
             "zenity --file-selection --title='Open CipherNES TAS recording' --file-filter='CipherNES recordings | *.ci' 2>/dev/null" :
             "kdialog --getopenfilename . '*.ci' 2>/dev/null");
+    if(kind==7)return readDialogCommand(useZenity?"zenity --file-selection --title='Open NSF' --file-filter='NSF files | *.nsf *.NSF *.nsfe *.NSFE *.nsf2 *.NSF2 *.zip *.ZIP' 2>/dev/null":"kdialog --getopenfilename . '*.nsf *.NSF *.nsfe *.NSFE *.nsf2 *.NSF2 *.zip' 2>/dev/null");
     return readDialogCommand(useZenity ?
         "zenity --file-selection --title='Open NES ROM' --file-filter='NES ROMs | *.nes *.unf *.unif *.fds *.qd *.zip' 2>/dev/null" :
         "kdialog --getopenfilename . '*.nes *.unf *.unif *.fds *.qd *.zip' 2>/dev/null");
@@ -887,6 +898,7 @@ public:
     int run(const std::string& initialRom);
     bool savePreview(const std::string& path, const std::string& initialRom);
     int runControllerSelfTest();
+    int runNsfUiSelfTest(const std::string& path);
     int runTasBranchSelfTest(const std::string& rom);
 private:
     SDLApi sdl;
@@ -955,12 +967,48 @@ private:
     std::string portDeviceChoice[2];
     bool specialWasDown[2][SPECIAL_ACTION_COUNT];
     AviWriter avi;
+    NsfWavWriter nsfWav;
+    std::string nsfWavPath, nsfAudioFolder;
+    bool nsfAutoplay=true,nsfDefaultStart=true,nsfWrap=true,nsfAutoNext=false,nsfActivity=true,nsfInfoDialog=false;
+    bool nsfMuted=false,gameMutedBeforeNsf=false,nsfVolumeDragging=false;
+    uint8_t nsfMask=0x1f,gameMaskBeforeNsf=0x1f;
+    int nsfTab=0,nsfMixerPage=0,nsfScopeChannel=0,nsfSolo=-1,audioChannels=1;
+    std::array<int,11> nsfGains{{100,100,100,100,100,100,100,100,100,100,100}},nsfPans{};
+    bool nsfStereo=false,nsfSeekActive=false,nsfSeekPaused=false,nsfLogging=false,nsfExportStems=false;
+    NsfExport nsfExport;
+    void nsfApplyMix();
+    void nsfSeek(double seconds);
+    void nsfExportAnalysis(bool dmc);
+    double nsfTrackEnd() const;
+    double nsfTrackFade() const;
+    bool nsfCustomTiming=false,nsfLinkedTiming=false;
+    int nsfClockHz=1789773,nsfPlayCentiHz=0,nsfSampleRequest=0,gameSampleBeforeNsf=44100;
+    int nsfTimingDrag=0,nsfTimingEdit=0;
+    std::string nsfTimingText;
+    void nsfApplyTiming();
+    void nsfRestoreTiming();
+    void nsfTimingAt(int x,int w,int h);
+    void nsfEditTiming(const SDL_KeyboardEvent& event);
+    void nsfSetOutputRate(int requested);
+    void reopenAudioRate(int requested,bool nsfMode);
+    void nsfVolumeAt(int x,int w,int h);
+    void nsfModeChanged(bool wasNsf);
+    int nsfAutoMode=0; uint32_t nsfShuffleState=0x4e534621;
+    int nsfDuration=120,nsfFade=5,nsfVolume=100,nsfTrackOffset=0,gameSpeedBeforeNsf=100;
+    bool isNsf()const{return ciphernes_is_nsf(core)!=0;}
+    void nsfSelect(int n,bool start=true);
+    void nsfAdvance(int delta,bool automatic=false);
+    void nsfStopWav();
+    void nsfStartWav();
+    void drawNsf(int w,int h);
+    bool nsfClick(int x,int y,int w,int h);
+
 
     double nowSeconds() const;
     void idleUntil(double deadlineSeconds);
     void resetAudioQueue(bool primePlayback);
     void toast(const std::string& message, Uint32 milliseconds = 1600);
-    bool loadRom(const std::string& path);
+    bool loadRom(const std::string& path,bool nsfOnly=false);
     bool loadRomImage(const uint8_t* data, uint32_t bytes, const std::string& virtualPath, const std::string& displayName);
     void unloadRom();
     void updateTitle();
@@ -1061,8 +1109,10 @@ App::App() : window(NULL), renderer(NULL), texture(NULL), logoTexture(NULL), aud
 }
 
 App::~App() {
+    if(nsfExport.active())nsfExport.finish(true);
     if (tasMode == TAS_COUNTDOWN || tasMode == TAS_RECORDING) stopTasRecording();
     else if (tasMode == TAS_PLAYBACK) stopTasPlayback(false);
+    nsfStopWav();
     stopRecording();
     unloadRom();
     if (core) ciphernes_destroy(core);
@@ -1185,6 +1235,7 @@ bool App::initialize() {
     audioDevice = sdl.OpenAudioDevice(NULL, 0, &wanted, &obtained, SDL_AUDIO_ALLOW_FREQUENCY_CHANGE | SDL_AUDIO_ALLOW_SAMPLES_CHANGE);
     core = ciphernes_create();
     if (!core) { std::cerr << "Could not create CipherNES core.\n"; return false; }
+    ciphernes_set_pal_timing(core, requestedPalTiming ? 1 : 0);
     audioSampleRate = audioDevice && obtained.freq > 0 ? obtained.freq : 44100;
     ciphernes_set_audio_sample_rate(core, double(audioSampleRate));
     if (audioDevice) sdl.PauseAudioDevice(audioDevice, 0);
@@ -1382,8 +1433,14 @@ bool App::loadInputBindings() {
     std::vector<unsigned char> bytes = readBinary("CipherNES.cfg");
     if (bytes.empty()) return saveInputBindings();
     std::string xml(bytes.begin(), bytes.end());
+    nsfAutoplay=xmlTag(xml,"NsfAutoplay")!="0";nsfDefaultStart=xmlTag(xml,"NsfDefaultStart")!="0";nsfWrap=xmlTag(xml,"NsfWrap")!="0";nsfAutoNext=xmlTag(xml,"NsfAutoNext")=="1";nsfActivity=xmlTag(xml,"NsfActivity")!="0";
+    auto readInt=[&](const char* tag,int def,int min,int max){auto v=xmlTag(xml,tag);return v.empty()?def:std::max(min,std::min(max,std::atoi(v.c_str())));};
+    nsfAutoMode=readInt("NsfAutoMode",0,0,2);nsfDuration=readInt("NsfDuration",120,60,180);nsfFade=readInt("NsfFade",5,0,10);nsfVolume=readInt("NsfVolume",100,0,100);nsfAudioFolder=xmlTag(xml,"NsfAudioFolder");nsfMuted=xmlTag(xml,"NsfMuted")=="1";nsfMask=uint8_t(readInt("NsfMask",31,0,31));nsfStereo=xmlTag(xml,"NsfStereo")=="1";for(int i=0;i<11;++i){nsfGains[i]=readInt(("NsfGain"+std::to_string(i)).c_str(),100,0,200);nsfPans[i]=readInt(("NsfPan"+std::to_string(i)).c_str(),0,-100,100);}
+    nsfCustomTiming=xmlTag(xml,"NsfCustomTiming")=="1";nsfLinkedTiming=xmlTag(xml,"NsfLinkedTiming")=="1";
+    nsfClockHz=readInt("NsfClockHz",1789773,500000,4000000);nsfPlayCentiHz=readInt("NsfPlayCentiHz",0,0,24000);if(nsfPlayCentiHz<1000)nsfPlayCentiHz=0;
+    nsfSampleRequest=readInt("NsfSampleRequest",0,0,96000);if(nsfSampleRequest!=22050&&nsfSampleRequest!=32000&&nsfSampleRequest!=44100&&nsfSampleRequest!=48000&&nsfSampleRequest!=96000)nsfSampleRequest=0;
     customAviDirectory=xmlTag(xml,"AviDirectory");
-    for(const auto& entity:std::vector<std::pair<std::string,std::string>>{{"&lt;","<"},{"&gt;",">"},{"&quot;","\""},{"&apos;","'"},{"&amp;","&"}}){size_t at=0;while((at=customAviDirectory.find(entity.first,at))!=std::string::npos){customAviDirectory.replace(at,entity.first.size(),entity.second);at+=entity.second.size();}} customAviOutput=!customAviDirectory.empty();
+    for(const auto& entity:std::vector<std::pair<std::string,std::string>>{{"&lt;","<"},{"&gt;",">"},{"&quot;","\""},{"&apos;","'"},{"&amp;","&"}}){size_t at=0;while((at=customAviDirectory.find(entity.first,at))!=std::string::npos){customAviDirectory.replace(at,entity.first.size(),entity.second);at+=entity.second.size();}size_t at2=0;while((at2=nsfAudioFolder.find(entity.first,at2))!=std::string::npos){nsfAudioFolder.replace(at2,entity.first.size(),entity.second);at2+=entity.second.size();}} customAviOutput=!customAviDirectory.empty();
     const int storedSlot=std::atoi(xmlTag(xml,"StateSlot").c_str()); if(storedSlot>=1&&storedSlot<=5)stateSlot=storedSlot;
     recordWithToast=xmlTag(xml,"RecordToast")=="1"; recordWithTimer=xmlTag(xml,"RecordTimer")=="1";
     const char* controllerTags[8] = { "Up", "Down", "Left", "Right", "A", "B", "Start", "Select" };
@@ -1435,13 +1492,17 @@ bool App::saveInputBindings() {
         for (int i = 0; i < SPECIAL_ACTION_COUNT; ++i) xml << "\t\t<" << specialTags[i] << "Pad>" << padBindingToken(specialPadBindings[port][i]) << "</" << specialTags[i] << "Pad>\r\n";
         xml << "\t  </Controller>\r\n\t</Port" << port + 1 << ">\r\n";
     }
+    xml << "<NsfCustomTiming>"<<nsfCustomTiming<<"</NsfCustomTiming>\n<NsfLinkedTiming>"<<nsfLinkedTiming<<"</NsfLinkedTiming>\n<NsfClockHz>"<<nsfClockHz<<"</NsfClockHz>\n<NsfPlayCentiHz>"<<nsfPlayCentiHz<<"</NsfPlayCentiHz>\n<NsfSampleRequest>"<<nsfSampleRequest<<"</NsfSampleRequest>\n";
+    xml << "<NsfStereo>"<<nsfStereo<<"</NsfStereo>\n";for(int i=0;i<11;++i)xml<<"<NsfGain"<<i<<">"<<nsfGains[i]<<"</NsfGain"<<i<<">\n<NsfPan"<<i<<">"<<nsfPans[i]<<"</NsfPan"<<i<<">\n";
+    xml << "<NsfAutoMode>"<<nsfAutoMode<<"</NsfAutoMode>\n";
+    xml << "<NsfAutoplay>"<<nsfAutoplay<<"</NsfAutoplay>\n<NsfDefaultStart>"<<nsfDefaultStart<<"</NsfDefaultStart>\n<NsfWrap>"<<nsfWrap<<"</NsfWrap>\n<NsfAutoNext>"<<nsfAutoNext<<"</NsfAutoNext>\n<NsfActivity>"<<nsfActivity<<"</NsfActivity>\n<NsfDuration>"<<nsfDuration<<"</NsfDuration>\n<NsfFade>"<<nsfFade<<"</NsfFade>\n<NsfVolume>"<<nsfVolume<<"</NsfVolume>\n<NsfMuted>"<<nsfMuted<<"</NsfMuted>\n<NsfMask>"<<int(nsfMask)<<"</NsfMask>\n<NsfAudioFolder>"<<xmlEscape(nsfAudioFolder)<<"</NsfAudioFolder>\n";
     xml << "<AviDirectory>" << xmlEscape(customAviOutput?customAviDirectory:std::string()) << "</AviDirectory>\n<RecordToast>" << recordWithToast << "</RecordToast>\n<RecordTimer>" << recordWithTimer << "</RecordTimer>\n<StateSlot>" << stateSlot << "</StateSlot>\n</CipherNES>\r\n"; return writeTextFile("CipherNES.cfg", xml.str());
 }
 
 void App::buildMenus() {
     menus.clear(); MenuRootDef root;
     auto add=[&](const char* title,std::initializer_list<MenuItemDef> items){root.text=title;root.items=items;menus.push_back(root);};
-    add("File",{{CMD_LOAD_ROM,"Load ROM"},{0,"Reset",1},{0,"FDS Disk",7},{CMD_FDS_BIOS,"Import FDS BIOS"},{CMD_QUIT,"Quit"}});
+    add("File",{{CMD_LOAD_ROM,"Load ROM"},{CMD_LOAD_NSF,"Load NSF"},{0,"Reset",1},{0,"FDS Disk",7},{CMD_FDS_BIOS,"Import FDS BIOS"},{CMD_QUIT,"Quit"}});
     add("Input",{{0,"Port 1",2},{0,"Port 2",3}});
     add("Configure",{{CMD_CONFIG_CONTROLLER_INPUT,"Controller Input"},{CMD_FULLSCREEN,"Full Screen"},{CMD_FULLSCREEN_STRETCHED,"Full Screen (Stretched)"},{CMD_WINDOWED,"Windowed"},{0,"Emulator Speed",8}});
     add("System",{{CMD_PAUSE,"Pause Emulation"},{CMD_SAVE_STATE,"Save State"},{CMD_LOAD_STATE,"Load State"},{0,"Save State Slot",6}});
@@ -1454,7 +1515,7 @@ void App::buildMenus() {
 }
 
 std::vector<MenuItemDef> App::submenuItemsFor(int submenu) const {
-    return submenuItems(submenu);
+    auto v=submenuItems(submenu);if(isNsf() && (submenu==1||submenu==2||submenu==3||submenu==6||submenu==7||submenu==8||submenu==5))for(auto& i:v)i.enabled=false;return v;
 }
 
 void App::updateTitle() {
@@ -1477,16 +1538,18 @@ void App::updateTitle() {
         title << " [RECORDING INPUTS]";
     else if (tasMode == TAS_PLAYBACK)
         title << " [VIEWING INPUTS]";
+    if(isNsf())title<<" [NSF "<<ciphernes_nsf_get_track(core)<<"/"<<ciphernes_nsf_get_track_count(core)<<"]";
     if (paused) title << " [PAUSED]";
     if (avi.isOpen()) title << " [RECORDING]";
     sdl.SetWindowTitle(window, title.str().c_str());
 }
 
 void App::updateTasMenuState() {
-    const bool idleWithRom = romLoaded && tasMode == TAS_IDLE && !hasZapper();
+    const bool idleWithRom = romLoaded && !isNsf() && tasMode == TAS_IDLE && !hasZapper();
     for (size_t r = 0; r < menus.size(); ++r) {
         for (size_t i = 0; i < menus[r].items.size(); ++i) {
             MenuItemDef& item = menus[r].items[i];
+            if(item.submenu==1||item.submenu==5||item.command==CMD_MUTE||item.submenu==2||item.submenu==3||item.submenu==6||item.submenu==7||item.command==CMD_CONFIG_CONTROLLER_INPUT||item.command==CMD_SAVE_STATE||item.command==CMD_LOAD_STATE||item.command==CMD_RECORD||item.command==CMD_STOP_RECORDING||item.command==CMD_RECORD_WITH_TOAST||item.command==CMD_RECORD_WITH_TIMER||item.command==CMD_CUSTOM_AVI||item.command==CMD_DEFAULT_AVI||item.command==CMD_CONFIG_CHEATS||item.command==CMD_GAME_GENIE||item.command==CMD_ENABLE_CHEATS||item.command==CMD_FDS_BIOS){item.enabled=!isNsf();continue;}
             switch (item.command) {
                 case CMD_TAS_RECORD_INPUTS:
                 case CMD_TAS_VIEW_RECORDED_INPUTS:
@@ -1693,18 +1756,20 @@ void App::stopTasForRomChange() {
     updateTitle();
 }
 
-bool App::loadRom(const std::string& path) {
+bool App::loadRom(const std::string& path,bool nsfOnly) {
+    nsfStopWav();
     stopTasForRomChange();
     stopRecording();
     clearRewindHistory();
     PreparedRomPath prepared;
     std::string loadError;
-    if (!prepareRomPath(path, prepared, loadError)) {
+    if (!prepareRomPath(path, prepared, loadError,nsfOnly)) {
         std::cerr << "ROM preparation failed for " << path << ": " << loadError << "\n";
         toast(hasExtension(path, ".zip") ? "ZIP ROM LOAD FAILED" : "ROM LOAD FAILED");
         return false;
     }
 
+    const bool wasNsf=isNsf();
     const bool loaded = ciphernes_load_rom(core, prepared.corePath.c_str()) != 0;
     const std::string displayBase = prepared.displayBase;
     const std::string archiveNotice = prepared.notice;
@@ -1716,10 +1781,12 @@ bool App::loadRom(const std::string& path) {
     }
 
     romLoaded = true; romPath = path; romBase = displayBase; paused = false; cheatsEnabled = false;
+    nsfSeekActive=false;nsfLogging=false;nsfSolo=-1;nsfTab=0;nsfInfoDialog=false;nsfVolumeDragging=false;nsfTimingEdit=nsfTimingDrag=0;screenMode=SCREEN_GAME;
+    nsfModeChanged(wasNsf);
     const uint32_t stateBytes = ciphernes_get_state_size(core);
     stateBufferCapacity = stateBytes > UINT32_MAX - 4096u ? stateBytes : stateBytes + 4096u;
 
-    ciphernes_set_apu_channel_mask(core, apuMask); ciphernes_set_audio_enabled(core, muted ? 0 : 1);
+    ciphernes_set_apu_channel_mask(core, apuMask); ciphernes_set_audio_enabled(core, isNsf() || !muted ? 1 : 0);
     resetAudioQueue(true);
     frameTextureDirty = true;
     audioScratch.clear(); captureRewindFrame();
@@ -1731,9 +1798,11 @@ bool App::loadRom(const std::string& path) {
 
 bool App::loadRomImage(const uint8_t* data, uint32_t bytes, const std::string& virtualPath, const std::string& displayName) {
     if (!data || bytes < 16u) { toast("IN-MEMORY ROM LOAD FAILED"); return false; }
+    nsfStopWav();
     stopTasForRomChange();
     stopRecording();
     clearRewindHistory();
+    const bool wasNsf=isNsf();
     if (!ciphernes_load_rom_image(core, data, bytes, virtualPath.c_str())) {
         std::cerr << "Core rejected in-memory ROM image for " << virtualPath << "\n";
         toast("IN-MEMORY ROM LOAD FAILED");
@@ -1744,11 +1813,13 @@ bool App::loadRomImage(const uint8_t* data, uint32_t bytes, const std::string& v
     romPath = virtualPath;
     romBase = displayName.empty() ? stemName(virtualPath) : displayName;
     paused = false; cheatsEnabled = false;
+    nsfSeekActive=false;nsfLogging=false;nsfSolo=-1;nsfTab=0;nsfInfoDialog=false;nsfVolumeDragging=false;nsfTimingEdit=nsfTimingDrag=0;screenMode=SCREEN_GAME;
+    nsfModeChanged(wasNsf);
     const uint32_t stateBytes = ciphernes_get_state_size(core);
     stateBufferCapacity = stateBytes > UINT32_MAX - 4096u ? stateBytes : stateBytes + 4096u;
 
     ciphernes_set_apu_channel_mask(core, apuMask);
-    ciphernes_set_audio_enabled(core, muted ? 0 : 1);
+    ciphernes_set_audio_enabled(core, isNsf() || !muted ? 1 : 0);
     resetAudioQueue(true);
 
     frameTextureDirty = true; audioScratch.clear(); captureRewindFrame();
@@ -1759,10 +1830,12 @@ bool App::loadRomImage(const uint8_t* data, uint32_t bytes, const std::string& v
 }
 
 void App::unloadRom() {
+    nsfStopWav();const bool wasNsf=isNsf();
     if (core && romLoaded) {
 
         ciphernes_unload_rom(core);
     }
+    if(wasNsf)nsfModeChanged(true);
     romLoaded = false;
     clearRewindHistory();
     tasMode = TAS_IDLE; tasFrames.clear(); tasPlaybackPosition = 0; tasPlaybackPath.clear();
@@ -1794,7 +1867,7 @@ bool App::specialDown(int port, int index) const {
 }
 
 void App::pollSpecialBindings() {
-    if (screenMode != SCREEN_GAME || activeMenu >= 0) return;
+    if (isNsf() || screenMode != SCREEN_GAME || activeMenu >= 0) return;
     for (int i = 0; i < SPECIAL_ACTION_COUNT; ++i) {
         bool down0 = specialDown(0, i), down1 = specialDown(1, i);
         bool down = down0 || down1;
@@ -1816,7 +1889,7 @@ void App::drainAudio(bool queuePlayback, bool collectForAvi) {
     // synchronized device query on every frame in the emulation hot path.
     if (queuePlayback && audioDevice && ++audioQueueCheckCountdown >= 4) {
         audioQueueCheckCountdown = 0;
-        const Uint32 maxQueueBytes = static_cast<Uint32>(audioSampleRate * sizeof(int16_t) * 0.14);
+        const Uint32 maxQueueBytes = static_cast<Uint32>(audioSampleRate * audioChannels * sizeof(int16_t) * 0.14);
         if (sdl.GetQueuedAudioSize(audioDevice) > maxQueueBytes)
             resetAudioQueue(false); // last-resort recovery after a host stall
     }
@@ -1826,8 +1899,15 @@ void App::drainAudio(bool queuePlayback, bool collectForAvi) {
         audioScratch.insert(audioScratch.end(), buffer, buffer + count);
         if (count < 4096) break;
     }
+    if(isNsf()){
+        double gain=nsfVolume/100.0;
+        if(nsfStereo){audioScratch.clear();int n;while((n=ciphernes_nsf_take_stereo(core,buffer,4096))>0)audioScratch.insert(audioScratch.end(),buffer,buffer+n);}
+        if(nsfAutoNext&&nsfTrackFade()>0)gain*=std::max(0.0,std::min(1.0,(nsfTrackEnd()-ciphernes_nsf_elapsed(core))/nsfTrackFade()));
+        for(auto& sample:audioScratch)sample=int16_t(sample*gain);
+        if(nsfWav.active()&&!nsfWav.append(audioScratch))nsfStopWav();
+    }
     if (queuePlayback && audioDevice && !muted && !audioScratch.empty()) {
-        if (fastForwardMultiplier > 1.001) {
+        if (fastForwardMultiplier > 1.001 && !isNsf()) {
             // At the attainable 150% target, follow the request directly for
             // sample-accurate 90-fps/44.1-kHz output. Only limit to measured
             // throughput on underpowered hosts; the allowance covers noise in
@@ -1844,7 +1924,7 @@ void App::drainAudio(bool queuePlayback, bool collectForAvi) {
 }
 
 bool App::actionHeld(int index) const {
-    if (!romLoaded || screenMode != SCREEN_GAME || activeMenu >= 0) return false;
+    if (isNsf() || !romLoaded || screenMode != SCREEN_GAME || activeMenu >= 0) return false;
     return specialDown(0, index) || specialDown(1, index);
 }
 
@@ -1858,7 +1938,7 @@ void App::clearRewindHistory() {
 }
 
 void App::captureRewindFrame() {
-    if (!romLoaded) return;
+    if (isNsf() || !romLoaded) return;
     // Rewind serializes every emulated frame, including fast-forward frames.
     // Reuse the staging buffer instead of allocating a fresh vector at 240 Hz.
     if (stateBufferCapacity < 4096u) {
@@ -1966,6 +2046,10 @@ void App::updateZappers() {
     zapperClick=false;
 }
 void App::runOneFrame(bool unpaced) {
+    if(isNsf()){
+        if(!ciphernes_nsf_is_stopped(core)){ciphernes_run_frame(core);drainAudio(!muted&&!unpaced,false);if(nsfAutoNext&&ciphernes_nsf_elapsed(core)>=nsfTrackEnd())nsfAdvance(1,true);}
+        return;
+    }
     updateZappers();
     uint8_t p1 = readPad(0), p2 = readPad(1);
 
@@ -2142,16 +2226,18 @@ void App::takeScreenshot() {
     if (!romLoaded) { toast("NO ROM LOADED"); return; }
     std::string prefix = "Screenshots/" + romBase; std::string path = prefix + ".png";
     for (int i = 1; fileExists(path); ++i) path = prefix + "_" + std::to_string(i) + ".png";
+    if(isNsf()){int w=0,h=0;sdl.GetRendererOutputSize(renderer,&w,&h);std::vector<uint32_t> pixels(size_t(w)*h);bool ok=w>0&&h>0&&sdl.RenderReadPixels(renderer,NULL,SDL_PIXELFORMAT_ARGB8888,pixels.data(),w*4)==0&&writePng(path,pixels.data(),w,h);toast(ok?"SAVED "+baseName(path):"SCREENSHOT FAILED");return;}
     toast(writePng(path, ciphernes_get_framebuffer(core), NES_W, NES_H) ? "SAVED " + baseName(path) : "SCREENSHOT FAILED");
 }
 
 void App::toggleRecording() {
+    if(isNsf()){nsfStartWav();return;}
     if (avi.isOpen()) { stopRecording(); return; }
     if (!romLoaded) { toast("NO ROM LOADED"); return; }
     std::string directory = customAviOutput && !customAviDirectory.empty() ? customAviDirectory : "Videos";
     makeDir(directory); std::string prefix = directory + "/" + romBase; std::string path = prefix + ".avi";
     for (int i = 1; fileExists(path); ++i) path = prefix + "_" + std::to_string(i) + ".avi";
-    if (avi.open(path, NES_W, NES_H, 60, 44100)) { currentVideoPath = path; recordingStartedAt = sdl.GetTicks(); toast("RECORDING STARTED"); updateTitle(); }
+    if (avi.open(path, NES_W, NES_H, ciphernes_get_pal_timing(core) ? 50 : 60, 44100)) { currentVideoPath = path; recordingStartedAt = sdl.GetTicks(); toast("RECORDING STARTED"); updateTitle(); }
     else toast("RECORDING FAILED");
 }
 
@@ -2223,7 +2309,7 @@ void App::openBrowser(int kind) {
     activeMenu = activeSubmenu = -1;
     resetAudioQueue(false);
     nesui::NativeChooser chooser;
-    auto choice=chooser.choose(kind==4?"Choose AVI output folder":kind==5?"Open CipherNES TAS recording":kind==6?"Import FDS BIOS":"Open NES ROM",kind==4?std::filesystem::absolute("Videos"):std::filesystem::path(),kind==4,kind==5?std::vector<const char*>{"*.ci"}:kind==6?std::vector<const char*>{"*.rom","*.bin","*.ROM","*.BIN"}:std::vector<const char*>{"*.nes","*.NES","*.unf","*.unif","*.fds","*.qd","*.zip","*.ZIP"});
+    auto choice=chooser.choose(kind==8?"Choose audio output folder":kind==7?"Open NSF":kind==4?"Choose AVI output folder":kind==5?"Open CipherNES TAS recording":kind==6?"Import FDS BIOS":"Open NES ROM",kind==4?std::filesystem::absolute("Videos"):std::filesystem::path(),(kind==4||kind==8),kind==7?std::vector<const char*>{"*.nsf","*.NSF","*.nsfe","*.NSFE","*.nsf2","*.NSF2","*.zip","*.ZIP"}:kind==5?std::vector<const char*>{"*.ci"}:kind==6?std::vector<const char*>{"*.rom","*.bin","*.ROM","*.BIN"}:std::vector<const char*>{"*.nes","*.NES","*.unf","*.unif","*.fds","*.qd","*.zip","*.ZIP"});
     std::string path;
     if(choice.result==nesui::NativeChoice::Selected) path=choice.path.string();
     else if(choice.result==nesui::NativeChoice::Unavailable){if(std::system("command -v zenity >/dev/null 2>&1")==0||std::system("command -v kdialog >/dev/null 2>&1")==0)path=nativeSelectPath(kind,window);else toast("INSTALL LIBGTK-3-0 OR ZENITY",3500);}
@@ -2234,7 +2320,8 @@ void App::openBrowser(int kind) {
         if(bytes.size()!=8192){toast("FDS BIOS MUST BE 8192 BYTES");return;}
         if(!writeBinary("bios/disksys.rom.tmp",bytes)||std::rename("bios/disksys.rom.tmp","bios/disksys.rom")!=0){std::remove("bios/disksys.rom.tmp");toast("BIOS IMPORT FAILED");return;}
         toast("FDS BIOS IMPORTED - LOAD OR REOPEN DISK");
-    } else if (kind == 0) loadRom(path);
+    } else if (kind == 0 || kind==7) loadRom(path,kind==7);
+    else if(kind==8){nsfAudioFolder=path;saveInputBindings();toast("AUDIO FOLDER SET");}
     else if (kind == 4) { customAviDirectory = path; customAviOutput = true; saveInputBindings(); toast("AVI FOLDER SET"); }
     else if (kind == 5) startTasPlayback(path);
 }
@@ -2268,9 +2355,30 @@ void App::dispatchCommand(int command) {
     activeMenu = activeSubmenu = -1;
     switch (command) {
         case CMD_LOAD_ROM: openBrowser(0); break;
+        case CMD_LOAD_NSF: openBrowser(7);break;
+        case CMD_NSF_PLAY: if(isNsf()){if(ciphernes_nsf_is_stopped(core))nsfSelect(ciphernes_nsf_get_track(core));else{paused=!paused;resetAudioQueue(!paused);nextFrameAt=nowSeconds();updateTitle();}}break;
+        case CMD_NSF_STOP: if(isNsf()){ciphernes_nsf_stop(core);paused=true;resetAudioQueue(false);updateTitle();}break;
+        case CMD_NSF_RESTART: if(isNsf())nsfSelect(ciphernes_nsf_get_track(core));break;
+        case CMD_NSF_PREV: if(isNsf())nsfAdvance(-1);break;
+        case CMD_NSF_NEXT: if(isNsf())nsfAdvance(1);break;
+        case CMD_NSF_DEFAULT: if(isNsf())nsfSelect(ciphernes_nsf_get_default_track(core));break;
+        case CMD_NSF_SELECT: if(isNsf()){nsfTab=1;nsfInfoDialog=false;nsfTrackOffset=std::max(0,ciphernes_nsf_get_track(core)-1-4);}break;
+        case CMD_NSF_INFO: if(isNsf()){nsfInfoDialog=!nsfInfoDialog;nsfTab=0;}break;
+        case CMD_NSF_AUTOPLAY: nsfAutoplay=!nsfAutoplay;saveInputBindings();break;
+        case CMD_NSF_DEFAULT_START: nsfDefaultStart=!nsfDefaultStart;saveInputBindings();break;
+        case CMD_NSF_WRAP: nsfWrap=!nsfWrap;saveInputBindings();break;
+        case CMD_NSF_AUTO_NEXT: nsfAutoNext=!nsfAutoNext;saveInputBindings();break;
+        case CMD_NSF_DURATION: nsfDuration=nsfDuration>=180?60:nsfDuration+60;saveInputBindings();toast("TRACK DURATION "+std::to_string(nsfDuration)+" SEC");break;
+        case CMD_NSF_FADE: nsfFade=nsfFade>=10?0:nsfFade+5;saveInputBindings();toast("FADE "+std::to_string(nsfFade)+" SEC");break;
+        case CMD_NSF_ACTIVITY: nsfActivity=!nsfActivity;saveInputBindings();break;
+        case CMD_NSF_VOLUME_UP: case CMD_NSF_VOLUME_DOWN: nsfVolume=std::max(0,std::min(100,nsfVolume+(command==CMD_NSF_VOLUME_UP?5:-5)));saveInputBindings();toast("VOLUME "+std::to_string(nsfVolume)+"%");break;
+        case CMD_NSF_WAV: if(isNsf())nsfStartWav();break;
+        case CMD_NSF_WAV_STOP: nsfStopWav();break;
+        case CMD_NSF_WAV_FOLDER: openBrowser(8);break;
+        case CMD_NSF_WAV_DEFAULT: nsfAudioFolder.clear();saveInputBindings();toast("DEFAULT AUDIO FOLDER");break;
         case CMD_FDS_BIOS: openBrowser(6); break;
-        case CMD_SOFT_RESET: if (romLoaded) { ciphernes_reset_soft(core); clearRewindHistory(); resetAudioQueue(!paused); toast("SOFT RESET"); } break;
-        case CMD_HARD_RESET: if (romLoaded) { ciphernes_reset_hard(core); clearRewindHistory(); resetAudioQueue(!paused); toast("HARD RESET"); } break;
+        case CMD_SOFT_RESET: if(isNsf()){nsfSelect(ciphernes_nsf_get_track(core));break;} if (romLoaded) { ciphernes_reset_soft(core); clearRewindHistory(); resetAudioQueue(!paused); toast("SOFT RESET"); } break;
+        case CMD_HARD_RESET: if(isNsf()){nsfSelect(ciphernes_nsf_get_track(core));break;} if (romLoaded) { ciphernes_reset_hard(core); clearRewindHistory(); resetAudioQueue(!paused); toast("HARD RESET"); } break;
         case CMD_FDS_EJECT:
             if (!romLoaded || !ciphernes_is_fds(core)) toast("LOAD AN FDS DISK FIRST");
             else { ciphernes_fds_eject(core); clearRewindHistory(); resetAudioQueue(!paused); updateTitle(); toast("FDS DISK EJECTED"); }
@@ -2288,7 +2396,7 @@ void App::dispatchCommand(int command) {
         case CMD_PORT1_ZAPPER: selectPortDevice(0,true); break;
         case CMD_PORT2_CONTROLLER: selectPortDevice(1,false); break;
         case CMD_PORT2_ZAPPER: selectPortDevice(1,true); break;
-        case CMD_PAUSE: if(tasMode!=TAS_COUNTDOWN){paused=!paused; resetAudioQueue(!paused); nextFrameAt=nowSeconds(); updateTitle();} break;
+        case CMD_PAUSE: if(isNsf()){dispatchCommand(CMD_NSF_PLAY);break;} if(tasMode!=TAS_COUNTDOWN){paused=!paused; resetAudioQueue(!paused); nextFrameAt=nowSeconds(); updateTitle();} break;
         case CMD_CONFIG_CONTROLLER_INPUT: screenMode = SCREEN_CONTROLLER; capturePort = captureIndex = -1; break;
         case CMD_RECORD_WITH_TOAST: recordWithToast = !recordWithToast; saveInputBindings(); break;
         case CMD_RECORD_WITH_TIMER: recordWithTimer = !recordWithTimer; saveInputBindings(); break;
@@ -2298,9 +2406,9 @@ void App::dispatchCommand(int command) {
         case CMD_WINDOWED: setFullscreenMode(false, false); break;
         case CMD_FULLSCREEN: setFullscreenMode(true, false); break;
         case CMD_FULLSCREEN_STRETCHED: setFullscreenMode(true, true); break;
-        case CMD_MUTE: muted = !muted; ciphernes_set_audio_enabled(core, muted ? 0 : 1); resetAudioQueue(!muted && !paused); break;
+        case CMD_MUTE: muted = !muted; if(isNsf()){nsfMuted=muted;saveInputBindings();} ciphernes_set_audio_enabled(core, isNsf() || !muted ? 1 : 0); resetAudioQueue(!muted && !paused); break;
         case CMD_APU_PULSE1: case CMD_APU_PULSE2: case CMD_APU_TRIANGLE: case CMD_APU_NOISE: case CMD_APU_DMC:
-            apuMask ^= uint8_t(1u << (command - CMD_APU_PULSE1)); ciphernes_set_apu_channel_mask(core, apuMask); break;
+            apuMask ^= uint8_t(1u << (command - CMD_APU_PULSE1)); if(isNsf()){nsfMask=apuMask;saveInputBindings();} ciphernes_set_apu_channel_mask(core, apuMask); break;
         case CMD_SAVE_STATE: saveState(); break; case CMD_LOAD_STATE: loadState(); break;
         case CMD_STATE_SLOT_1: case CMD_STATE_SLOT_2: case CMD_STATE_SLOT_3: case CMD_STATE_SLOT_4: case CMD_STATE_SLOT_5:
             stateSlot = command - CMD_STATE_SLOT_1 + 1; saveInputBindings(); toast("STATE SLOT " + std::to_string(stateSlot)); break;
@@ -2371,12 +2479,13 @@ void App::setFullscreenMode(bool enable, bool useStretch) {
     frameTextureDirty = true;
 }
 
-void App::handleMouseMotion(int x,int y){mouseX=x;mouseY=y;if(fullscreen&&pointerOverMenu(x,y)){lastMenuHover=sdl.GetTicks();menuHoverActivated=true;}if(activeMenu<0)return;int w=0,h=0;sdl.GetRendererOutputSize(renderer,&w,&h);auto d=menuDrop(menus,activeMenu,w);if(activeSubmenu>=0&&pointInRect(x,y,menuSub(d,activeSubmenu,submenuItemsFor(menus[activeMenu].items[activeSubmenu].submenu),w,h)))return;if(pointInRect(x,y,d)){int row=(y-d.y)/MENU_ITEM_H;activeSubmenu=menus[activeMenu].items[row].submenu?row:-1;}}
+void App::handleMouseMotion(int x,int y){mouseX=x;mouseY=y;if(fullscreen&&pointerOverMenu(x,y)){lastMenuHover=sdl.GetTicks();menuHoverActivated=true;}if(activeMenu<0)return;int w=0,h=0;sdl.GetRendererOutputSize(renderer,&w,&h);auto d=menuDrop(menus,activeMenu,w);if(activeSubmenu>=0&&pointInRect(x,y,menuSub(d,activeSubmenu,submenuItemsFor(menus[activeMenu].items[activeSubmenu].submenu),w,h)))return;if(pointInRect(x,y,d)){int row=(y-d.y)/MENU_ITEM_H;activeSubmenu=menus[activeMenu].items[row].enabled&&menus[activeMenu].items[row].submenu?row:-1;}}
 
 void App::handleMouseDown(int x, int y) {
     mouseX=x;mouseY=y;int outW=0,outH=0;sdl.GetRendererOutputSize(renderer,&outW,&outH);
-    if(y<MENU_BAR_H){menuHoverActivated=true;lastMenuHover=sdl.GetTicks();for(size_t i=0;i<menus.size();++i){int rx=menuRootX(menus,i);if(x>=rx&&x<rx+menuRootWidth(menus[i])){activeMenu=activeMenu==int(i)?-1:int(i);activeSubmenu=-1;return;}}activeMenu=activeSubmenu=-1;return;}
+    if(y<MENU_BAR_H){nsfTimingEdit=nsfTimingDrag=0;menuHoverActivated=true;lastMenuHover=sdl.GetTicks();for(size_t i=0;i<menus.size();++i){int rx=menuRootX(menus,i);if(x>=rx&&x<rx+menuRootWidth(menus[i])){if(!menus[i].enabled){activeMenu=activeSubmenu=-1;return;}activeMenu=activeMenu==int(i)?-1:int(i);activeSubmenu=-1;return;}}activeMenu=activeSubmenu=-1;return;}
     if(activeMenu>=0){auto d=menuDrop(menus,activeMenu,outW);if(activeSubmenu>=0){auto items=submenuItemsFor(menus[activeMenu].items[activeSubmenu].submenu);auto r=menuSub(d,activeSubmenu,items,outW,outH);if(pointInRect(x,y,r)){auto item=items[(y-r.y)/MENU_ITEM_H];if(item.enabled)dispatchCommand(item.command);return;}}if(pointInRect(x,y,d)){int row=(y-d.y)/MENU_ITEM_H;auto item=menus[activeMenu].items[row];if(item.enabled&&!item.separator){if(item.submenu)activeSubmenu=row;else dispatchCommand(item.command);}return;}activeMenu=activeSubmenu=-1;return;}
+    if(isNsf()&&screenMode==SCREEN_GAME&&nsfClick(x,y,outW,outH))return;
     if(screenMode==SCREEN_CONTROLLER){int cw=(outW-60)/2;for(int p=0;p<2;++p){int xx=20+p*(cw+20);if(pointInRect(x,y,{xx+10,147,cw-20,26})){cycleControllerForPort(p);return;}for(int i=0;i<8+SPECIAL_ACTION_COUNT;++i)for(int k=0;k<2;++k)if(pointInRect(x,y,inputCell(outW,outH,p,i,k!=0))){capturePort=p;captureIndex=i;capturePad=k!=0;return;}}
         for(int i=0;i<4;++i)if(pointInRect(x,y,inputBottom(outW,outH,i))){if(i==0){resetInputBindings();capturePort=captureIndex=-1;}else if(i==1&&capturePort>=0){if(capturePad){if(captureIndex<8)controllerPadBindings[capturePort][captureIndex]=PadBinding();else specialPadBindings[capturePort][captureIndex-8]=PadBinding();}else{if(captureIndex<8)controllerKeys[capturePort][captureIndex]=SDL_SCANCODE_UNKNOWN;else specialKeys[capturePort][captureIndex-8]=SDL_SCANCODE_UNKNOWN;}capturePort=captureIndex=-1;}else if(i==2){toast(saveInputBindings()?"BINDINGS SAVED":"SAVE FAILED");}else if(i==3){resetInputBindings();loadInputBindings();screenMode=SCREEN_GAME;capturePort=captureIndex=-1;}return;}return;
     }
@@ -2460,10 +2569,17 @@ void App::handleKey(const SDL_KeyboardEvent& event) {
         if (captureIndex < 8) controllerKeys[capturePort][captureIndex] = key; else specialKeys[capturePort][captureIndex - 8] = key;
         toast("BOUND TO " + scancodeName(key)); capturePort = captureIndex = -1; return;
     }
+    if(isNsf()&&nsfTimingEdit){nsfEditTiming(event);return;}
     if (activeTextField) { editActiveText(event); return; }
     if (activeMenu >= 0) { if (key == SDL_SCANCODE_ESCAPE) activeMenu = activeSubmenu = -1; return; }
     if (screenMode != SCREEN_GAME) { if (key == SDL_SCANCODE_ESCAPE) {if(screenMode==SCREEN_CONTROLLER){resetInputBindings();loadInputBindings();}screenMode = SCREEN_GAME;} return; }
     if (ctrl && key == SDL_SCANCODE_O) { openBrowser(0); return; }
+    if(isNsf()){
+        if(key==SDL_SCANCODE_ESCAPE&&nsfInfoDialog){nsfInfoDialog=false;return;}
+        int cmd=0;
+        if(key==SDL_SCANCODE_LEFT)cmd=CMD_NSF_PREV;else if(key==SDL_SCANCODE_RIGHT)cmd=CMD_NSF_NEXT;else if(key==SDL_SCANCODE_SPACE)cmd=CMD_NSF_PLAY;else if(key==SDL_SCANCODE_F2)cmd=CMD_NSF_RESTART;else if(key==SDL_SCANCODE_S)cmd=CMD_NSF_STOP;else if(key==SDL_SCANCODE_M)cmd=CMD_MUTE;else if(key==SDL_SCANCODE_EQUALS)cmd=CMD_NSF_VOLUME_UP;else if(key==SDL_SCANCODE_MINUS)cmd=CMD_NSF_VOLUME_DOWN;else if(key==SDL_SCANCODE_F10)cmd=CMD_NSF_WAV;else if(key==SDL_SCANCODE_F12)cmd=CMD_NSF_WAV_STOP;else if(key==SDL_SCANCODE_F9)cmd=CMD_SCREENSHOT;
+        if(cmd){dispatchCommand(cmd);return;}if(key!=SDL_SCANCODE_ESCAPE&&key!=SDL_SCANCODE_F11)return;
+    }
     if (ctrl && key == SDL_SCANCODE_C) { toggleCheats(); return; }
     if (key == SDL_SCANCODE_F2) { if (romLoaded) { bool hard = (event.keysym.mod & (KMOD_LSHIFT | KMOD_RSHIFT)) != 0; if (hard) ciphernes_reset_hard(core); else ciphernes_reset_soft(core); clearRewindHistory(); resetAudioQueue(!paused); toast("RESET"); } return; }
     if (key == SDL_SCANCODE_F5) { saveState(); return; }
@@ -2482,7 +2598,7 @@ void App::handleKey(const SDL_KeyboardEvent& event) {
     if (key == SDL_SCANCODE_F10) { if(!avi.isOpen())toggleRecording(); return; }
     if (key == SDL_SCANCODE_F12) { stopRecording(); return; }
     if (key == SDL_SCANCODE_SPACE) { if (tasMode == TAS_COUNTDOWN) { toast("INPUT RECORDING COUNTDOWN ACTIVE"); return; } paused = !paused; resetAudioQueue(!paused); nextFrameAt = nowSeconds(); updateTitle(); toast(paused ? "PAUSED" : "RESUMED"); return; }
-    if (key == SDL_SCANCODE_M) { muted = !muted; ciphernes_set_audio_enabled(core, muted ? 0 : 1); resetAudioQueue(!muted && !paused); toast(muted ? "MUTED" : "AUDIO ON"); return; }
+    if (key == SDL_SCANCODE_M) { muted = !muted; ciphernes_set_audio_enabled(core, isNsf() || !muted ? 1 : 0); resetAudioQueue(!muted && !paused); toast(muted ? "MUTED" : "AUDIO ON"); return; }
     if (key >= SDL_SCANCODE_1 && key <= SDL_SCANCODE_5) { int channel = key - SDL_SCANCODE_1; apuMask ^= uint8_t(1u << channel); ciphernes_set_apu_channel_mask(core, apuMask); toast("APU MASK " + std::to_string(apuMask)); return; }
     if (key == SDL_SCANCODE_MINUS) { speedPercent = speedPercent == 100 ? 50 : 25; updateTitle(); toast("SPEED " + std::to_string(speedPercent) + "%"); return; }
     if (key == SDL_SCANCODE_EQUALS) { speedPercent = speedPercent == 25 ? 50 : 100; updateTitle(); toast("SPEED " + std::to_string(speedPercent) + "%"); return; }
@@ -2495,13 +2611,13 @@ void App::handleEvents() {
         if (event.type == SDL_QUIT) running = false;
         else if (event.type == SDL_KEYDOWN) handleKey(event.key);
         else if (event.type == SDL_MOUSEMOTION) {
-            int x=event.motion.x,y=event.motion.y; mouseToOutput(x,y); zapperInside=true; handleMouseMotion(x,y);
+            int x=event.motion.x,y=event.motion.y; mouseToOutput(x,y); zapperInside=true; handleMouseMotion(x,y); if((nsfVolumeDragging||nsfTimingDrag)&&isNsf()){int w=0,h=0;sdl.GetRendererOutputSize(renderer,&w,&h);if(nsfVolumeDragging)nsfVolumeAt(x,w,h);if(nsfTimingDrag)nsfTimingAt(x,w,h);}
         } else if (event.type == SDL_MOUSEBUTTONDOWN && event.button.button == SDL_BUTTON_LEFT) {
             int x=event.button.x,y=event.button.y; mouseToOutput(x,y); zapperInside=true;
-            if (hasZapper() && romLoaded && !paused && screenMode==SCREEN_GAME && activeMenu<0 && (y>=MENU_BAR_H || (fullscreen && menuSlide==0.0f && y>0))) {
+            if (!isNsf() && hasZapper() && romLoaded && !paused && screenMode==SCREEN_GAME && activeMenu<0 && (y>=MENU_BAR_H || (fullscreen && menuSlide==0.0f && y>0))) {
                 zapperHeld=zapperClick=true; mouseX=x; mouseY=y;
             } else { zapperHeld=zapperClick=false; handleMouseDown(x,y); }
-        } else if (event.type == SDL_MOUSEBUTTONUP && event.button.button == SDL_BUTTON_LEFT) { zapperHeld=false; }
+        } else if (event.type == SDL_MOUSEBUTTONUP && event.button.button == SDL_BUTTON_LEFT) { zapperHeld=false; if(nsfVolumeDragging||nsfTimingDrag){nsfVolumeDragging=false;nsfTimingDrag=0;saveInputBindings();} }
         else if (event.type == SDL_CONTROLLERBUTTONDOWN && capturePort >= 0 && captureIndex >= 0)
             setCapturedPadBinding(PadBinding(PAD_BIND_GAMEPAD_BUTTON, event.cbutton.button, 0), event.cbutton.which);
         else if (event.type == SDL_CONTROLLERAXISMOTION && capturePort >= 0 && captureIndex >= 0 && std::abs(int(event.caxis.value)) > 16000)
@@ -2525,7 +2641,7 @@ void App::handleEvents() {
             }
         }
         else if (event.type == SDL_DROPFILE) {
-            if (event.drop.file) { std::string path = event.drop.file; if (hasExtension(path, ".nes") || hasExtension(path, ".unf") || hasExtension(path, ".unif") || hasExtension(path, ".fds") || hasExtension(path, ".qd") || hasExtension(path, ".zip")) loadRom(path); else if (hasExtension(path, ".ci") && romLoaded && tasMode == TAS_IDLE) startTasPlayback(path); sdl.Free(event.drop.file); }
+            if (event.drop.file) { std::string path = event.drop.file; if (hasExtension(path, ".nes") || hasExtension(path, ".unf") || hasExtension(path, ".unif") || hasExtension(path, ".fds") || hasExtension(path, ".qd") || (hasExtension(path, ".nsf") || hasExtension(path,".nsfe") || hasExtension(path,".nsf2")) || hasExtension(path, ".zip")) loadRom(path); else if (hasExtension(path, ".ci") && !isNsf() && romLoaded && tasMode == TAS_IDLE) startTasPlayback(path); sdl.Free(event.drop.file); }
         } else if (event.type == SDL_CONTROLLERDEVICEADDED || event.type == SDL_CONTROLLERDEVICEREMOVED ||
                    event.type == SDL_CONTROLLERDEVICEREMAPPED || event.type == SDL_JOYDEVICEADDED || event.type == SDL_JOYDEVICEREMOVED) {
             refreshControllers = true;
@@ -2534,10 +2650,11 @@ void App::handleEvents() {
                  (event.window.event == SDL_WINDOWEVENT_RESIZED || event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED)) {
             rendererOutputW = rendererOutputH = 0;
         } else if (event.type == SDL_WINDOWEVENT && event.window.event == SDL_WINDOWEVENT_LEAVE) {
-            zapperInside=false; zapperHeld=zapperClick=false;
+            zapperInside=false; zapperHeld=zapperClick=false; if(nsfVolumeDragging||nsfTimingDrag){nsfVolumeDragging=false;nsfTimingDrag=0;saveInputBindings();}
         } else if (event.type == SDL_WINDOWEVENT && event.window.event == SDL_WINDOWEVENT_FOCUS_LOST) {
-            zapperInside=false; zapperHeld=zapperClick=false;
+            zapperInside=false; zapperHeld=zapperClick=false; if(nsfVolumeDragging||nsfTimingDrag){nsfVolumeDragging=false;nsfTimingDrag=0;saveInputBindings();}
             ciphernes_set_controller(core, 0, 0); ciphernes_set_controller(core, 1, 0);
+        } else if(event.type==SDL_MOUSEWHEEL&&isNsf()&&nsfTab==1&&activeMenu<0){nsfTrackOffset=std::max(0,std::min(nsfTrackOffset-event.wheel.y*3,std::max(0,ciphernes_nsf_get_track_count(core)-9)));
         } else if(event.type==SDL_MOUSEWHEEL&&screenMode==SCREEN_CHEATS){cheatScroll=std::max(0,std::min(cheatScroll-event.wheel.y*3,std::max(0,int(cheats.size())-1)));
         }
     }
@@ -2551,7 +2668,7 @@ void App::drawMenuBar(int outW,int outH){
     int sy=fullscreen&&screenMode==SCREEN_GAME?int((menuSlide-1.0f)*MENU_BAR_H):0;
     drawPanel(sdl,renderer,{0,sy,outW,MENU_BAR_H},15,25,38);
     auto label=[&](int x,int y,std::string t,int maxW,int r=232,int g=239,int b=245){t.resize(std::min(t.size(),size_t(std::max(0,maxW/12))));drawText(sdl,renderer,x,y,t,2,r,g,b);};
-    for(size_t i=0;i<menus.size();++i){int x=menuRootX(menus,i),ww=menuRootWidth(menus[i]);SDL_Rect r={x,sy+3,ww,MENU_BAR_H-6};if(activeMenu==int(i)||pointInRect(mouseX,mouseY,r)){sdl.SetRenderDrawColor(renderer,34,76,112,255);sdl.RenderFillRect(renderer,&r);}label(x+12,sy+12,menus[i].text,ww-12);}
+    for(size_t i=0;i<menus.size();++i){int x=menuRootX(menus,i),ww=menuRootWidth(menus[i]);SDL_Rect r={x,sy+3,ww,MENU_BAR_H-6};if(menus[i].enabled&&(activeMenu==int(i)||pointInRect(mouseX,mouseY,r))){sdl.SetRenderDrawColor(renderer,34,76,112,255);sdl.RenderFillRect(renderer,&r);}label(x+12,sy+12,menus[i].text,ww-12,menus[i].enabled?232:118,menus[i].enabled?239:128,menus[i].enabled?245:138);}
     if(activeMenu<0||(fullscreen&&screenMode==SCREEN_GAME&&menuSlide<0.99f))return;
     auto d=menuDrop(menus,activeMenu,outW);auto drawItems=[&](SDL_Rect box,const std::vector<MenuItemDef>& items){drawPanel(sdl,renderer,box,18,30,45);for(size_t i=0;i<items.size();++i){auto item=items[i];SDL_Rect r={box.x,box.y+int(i)*MENU_ITEM_H,box.w,MENU_ITEM_H};if(item.enabled&&pointInRect(mouseX,mouseY,r)){sdl.SetRenderDrawColor(renderer,45,91,132,255);sdl.RenderFillRect(renderer,&r);}label(r.x+10,r.y+9,item.text,r.w-60,item.enabled?232:118,item.enabled?239:128,item.enabled?245:138);if(item.submenu)label(r.x+r.w-20,r.y+9,">",20);else if(itemChecked(item))label(r.x+r.w-46,r.y+9,"[X]",46);}};
     drawItems(d,menus[activeMenu].items);if(activeSubmenu>=0){auto items=submenuItemsFor(menus[activeMenu].items[activeSubmenu].submenu);if(!items.empty())drawItems(menuSub(d,activeSubmenu,items,outW,outH),items);}
@@ -2587,7 +2704,247 @@ void App::drawGameGenieScreen(int outW, int outH) {
     int by=outH-STATUS_BAR_H-58,bw=std::max(110,(outW-70)/5);const char* buttons[5]={"DECODE","ENCODE","CLEAR","USE IN CHEATS","RETURN"};for(int i=0;i<5;++i){SDL_Rect b={15+i*(bw+8),by,bw,40};drawButton(sdl,renderer,b,buttons[i],pointInRect(mouseX,mouseY,b));}
 }
 
-void App::drawInfoScreen(int outW,int outH){drawPanel(sdl,renderer,{0,MENU_BAR_H,outW,outH-MENU_BAR_H-STATUS_BAR_H},9,15,24);drawText(sdl,renderer,24,MENU_BAR_H+18,"ABOUT CIPHERNES",3,102,196,255);int pw=std::min(820,outW-40),ph=std::min(360,outH-MENU_BAR_H-STATUS_BAR_H-60);SDL_Rect p={(outW-pw)/2,(outH-ph)/2,pw,ph};drawPanel(sdl,renderer,p,12,22,34);int size=std::min(ph-32,pw/2-20);if(logoTexture){SDL_Rect im={p.x+18,p.y+(ph-size)/2,size,size};sdl.RenderCopy(renderer,logoTexture,NULL,&im);}int x=p.x+size+36;drawText(sdl,renderer,x,p.y+55,"CIPHERNES",3,220,188,255);drawText(sdl,renderer,x,p.y+115,"HODGKINSSTUDIOS",2,232,239,245);drawText(sdl,renderer,x,p.y+164,"NES / FAMICOM",2,190,213,229);drawText(sdl,renderer,x,p.y+202,"VERSION 1.1.1",2,255,204,120);drawText(sdl,renderer,x,p.y+242,"UBUNTU / LINUX - MIT",2,174,194,214);SDL_Rect r={20,outH-STATUS_BAR_H-50,outW-40,34};drawButton(sdl,renderer,r,"RETURN",pointInRect(mouseX,mouseY,r));}
+void App::drawInfoScreen(int outW,int outH){drawPanel(sdl,renderer,{0,MENU_BAR_H,outW,outH-MENU_BAR_H-STATUS_BAR_H},9,15,24);drawText(sdl,renderer,24,MENU_BAR_H+18,"ABOUT CIPHERNES",3,102,196,255);int pw=std::min(820,outW-40),ph=std::min(360,outH-MENU_BAR_H-STATUS_BAR_H-60);SDL_Rect p={(outW-pw)/2,(outH-ph)/2,pw,ph};drawPanel(sdl,renderer,p,12,22,34);int size=std::min(ph-32,pw/2-20);if(logoTexture){SDL_Rect im={p.x+18,p.y+(ph-size)/2,size,size};sdl.RenderCopy(renderer,logoTexture,NULL,&im);}int x=p.x+size+36;drawText(sdl,renderer,x,p.y+55,"CIPHERNES",3,220,188,255);drawText(sdl,renderer,x,p.y+115,"HODGKINSSTUDIOS",2,232,239,245);drawText(sdl,renderer,x,p.y+164,"NES / FAMICOM",2,190,213,229);drawText(sdl,renderer,x,p.y+202,"VERSION 1.2",2,255,204,120);drawText(sdl,renderer,x,p.y+242,"UBUNTU / LINUX - MIT",2,174,194,214);SDL_Rect r={20,outH-STATUS_BAR_H-50,outW-40,34};drawButton(sdl,renderer,r,"RETURN",pointInRect(mouseX,mouseY,r));}
+
+void App::nsfSelect(int n,bool start){nsfSeekActive=false;if(!isNsf()||!ciphernes_nsf_select_track(core,n))return;paused=!start;nsfInfoDialog=false;resetAudioQueue(!paused&&!muted);nextFrameAt=nowSeconds();updateTitle();}
+void App::nsfAdvance(int delta,bool automatic){int n=ciphernes_nsf_get_track(core)+delta,count=ciphernes_nsf_get_track_count(core);if(automatic&&nsfAutoMode==1)n=ciphernes_nsf_get_track(core);else if(automatic&&nsfAutoMode==2){nsfShuffleState=1664525u*nsfShuffleState+1013904223u;n=count>1?1+int((ciphernes_nsf_get_track(core)-1+1+nsfShuffleState%uint32_t(count-1))%count):1;}if(n<1||n>count){if(!nsfWrap){if(automatic)dispatchCommand(CMD_NSF_STOP);return;}n=n<1?count:1;}nsfSelect(n);}
+void App::nsfStopWav(){if(!nsfWav.active())return;bool ok=nsfWav.close();toast(ok?"SAVED "+baseName(nsfWavPath):"WAV WRITE FAILED");nsfWavPath.clear();}
+void App::nsfStartWav(){if(!isNsf()||nsfWav.active()||nsfSeekActive)return;std::string dir=nsfAudioFolder.empty()?"Recordings/Audio":nsfAudioFolder;std::error_code ec;std::filesystem::create_directories(dir,ec);if(ec){toast("AUDIO FOLDER FAILED");return;}std::string prefix=dir+"/"+romBase+"_track_"+std::to_string(ciphernes_nsf_get_track(core));nsfWavPath=prefix+".wav";for(int i=1;fileExists(nsfWavPath);++i)nsfWavPath=prefix+"_"+std::to_string(i)+".wav";toast(nsfWav.open(nsfWavPath,audioSampleRate,audioChannels)?"WAV RECORDING STARTED":"WAV RECORDING FAILED");}
+// All NSF controls use the same reference coordinates for rendering and input.
+// Reserve the menu reveal area even in fullscreen so it cannot intercept tabs.
+struct NsfLayout {
+    SDL_Rect p;
+    NsfLayout(int w,int h,bool full,bool stretch) {
+        int avail=std::max(1,h-MENU_BAR_H-(full?0:STATUS_BAR_H));
+        int ph=std::max(1,std::min(avail-16,760));
+        int pw=std::max(1,std::min(w-24,full&&stretch?w-24:ph*800/560));
+        p={(w-pw)/2,MENU_BAR_H+(avail-ph)/2,pw,ph};
+    }
+    SDL_Rect rect(int x,int y,int w,int h) const {return {p.x+x*p.w/800,p.y+y*p.h/560,std::max(1,w*p.w/800),std::max(1,h*p.h/560)};}
+    SDL_Rect tab(int i)const{return rect(24+i*126,65,122,35);}
+    SDL_Rect clockSlider()const{return rect(40,191,512,25);}
+    SDL_Rect playSlider()const{return rect(40,286,512,25);}
+    SDL_Rect clockField()const{return rect(568,185,192,36);}
+    SDL_Rect playField()const{return rect(568,280,192,36);}
+    SDL_Rect transport(int i)const{return rect(24+i*152,420,144,40);}
+    SDL_Rect volume()const{return rect(136,474,534,28);}
+    SDL_Rect track(int i)const{return rect(24,158+i*39,752,34);}
+    SDL_Rect setting(int i)const{return rect(24,150+i*43,752,36);}
+};
+void App::nsfModeChanged(bool wasNsf){
+    if(isNsf()){
+        if(!wasNsf){gameSpeedBeforeNsf=speedPercent;gameMutedBeforeNsf=muted;gameMaskBeforeNsf=apuMask;gameSampleBeforeNsf=audioSampleRate;}
+        muted=nsfMuted;apuMask=nsfMask;speedPercent=100;
+        if(!nsfDefaultStart)ciphernes_nsf_select_track(core,1);paused=!nsfAutoplay;
+        nsfApplyTiming();nsfApplyMix();reopenAudioRate(nsfSampleRequest?nsfSampleRequest:gameSampleBeforeNsf,true);
+    }else if(wasNsf){speedPercent=gameSpeedBeforeNsf;muted=gameMutedBeforeNsf;apuMask=gameMaskBeforeNsf;reopenAudioRate(gameSampleBeforeNsf,false);nsfTimingDrag=nsfTimingEdit=0;}
+}
+// Reopen only the host output device. The NSF sample generator is separate
+// from the game APU, and an active WAV must retain a single sample rate.
+void App::reopenAudioRate(int requested,bool nsfMode){
+    const int wantedChannels=nsfMode&&nsfStereo?2:1;
+    if(requested!=audioSampleRate||!audioDevice||audioChannels!=wantedChannels){
+        int old=audioSampleRate;
+        if(audioDevice){sdl.CloseAudioDevice(audioDevice);audioDevice=0;}
+        auto open=[&](int rate){SDL_AudioSpec want{},got{};want.freq=rate;want.format=SDL_AUDIO_S16SYS;want.channels=uint8_t(wantedChannels);want.samples=1024;
+            auto device=sdl.OpenAudioDevice(nullptr,0,&want,&got,SDL_AUDIO_ALLOW_FREQUENCY_CHANGE|SDL_AUDIO_ALLOW_SAMPLES_CHANGE);
+            if(device){audioSampleRate=got.freq;sdl.PauseAudioDevice(device,0);}return device;};
+        audioDevice=open(requested);if(!audioDevice)audioDevice=open(old);
+        if(!audioDevice)audioSampleRate=requested; // still allow offline WAV capture
+        audioChannels=wantedChannels;
+        if(!audioDevice||audioSampleRate!=requested)toast("AUDIO RATE NEGOTIATED / CHECK ACTUAL HZ");
+    }
+    if(nsfMode){int16_t discard[4096];while(ciphernes_take_audio_samples_i16(core,discard,4096)>0){}ciphernes_nsf_set_sample_rate(core,audioSampleRate);}
+    else ciphernes_set_audio_sample_rate(core,audioSampleRate);
+    resetAudioQueue(!paused&&!muted);nextFrameAt=nowSeconds();
+}
+void App::nsfSetOutputRate(int requested){if(!isNsf()||nsfWav.active())return;nsfSampleRequest=requested;reopenAudioRate(requested?requested:gameSampleBeforeNsf,true);saveInputBindings();}
+void App::nsfApplyTiming(){
+    if(!isNsf())return;
+    const double original=ciphernes_nsf_get_original_play_rate(core);
+    double rate=nsfPlayCentiHz/100.0;
+    if(nsfLinkedTiming)rate=std::clamp(original*nsfClockHz/1789773.0,10.0,240.0);
+    ciphernes_nsf_set_timing(core,nsfCustomTiming?nsfClockHz:1789773,nsfCustomTiming?rate:0);
+}
+void App::nsfRestoreTiming(){nsfCustomTiming=nsfLinkedTiming=false;nsfClockHz=1789773;nsfPlayCentiHz=0;nsfTimingDrag=nsfTimingEdit=0;nsfApplyTiming();if(!nsfWav.active())nsfSetOutputRate(0);else toast("ORIGINAL CLOCK / WAV RATE LOCKED");saveInputBindings();}
+void App::nsfTimingAt(int x,int w,int h){
+    if(!nsfCustomTiming||!nsfTimingDrag)return;NsfLayout l(w,h,fullscreen,stretched);auto r=nsfTimingDrag==1?l.clockSlider():l.playSlider();double f=std::clamp(double(x-r.x)/std::max(1,r.w-1),0.0,1.0);
+    if(nsfTimingDrag==1)nsfClockHz=500000+int(std::round(f*3500))*1000;else if(!nsfLinkedTiming)nsfPlayCentiHz=1000+int(std::round(f*2300))*10;nsfApplyTiming();
+}
+void App::nsfEditTiming(const SDL_KeyboardEvent& event){
+    auto key=event.keysym.scancode;
+    if(key==SDL_SCANCODE_ESCAPE){nsfTimingEdit=0;return;}
+    if(key==SDL_SCANCODE_RETURN||key==88){try{size_t used=0;double v=std::stod(nsfTimingText,&used);if(used!=nsfTimingText.size()||!std::isfinite(v))throw std::invalid_argument("value");
+        if(nsfTimingEdit==1&&v>=500000&&v<=4000000)nsfClockHz=int(std::lround(v));else if(nsfTimingEdit==2&&v>=10&&v<=240)nsfPlayCentiHz=int(std::lround(v*100));else throw std::invalid_argument("range");nsfApplyTiming();saveInputBindings();nsfTimingEdit=0;}
+        catch(...){toast("INVALID HZ / ENTER A VALUE IN RANGE");}return;}
+    if(key==SDL_SCANCODE_BACKSPACE){if(!nsfTimingText.empty())nsfTimingText.pop_back();return;}
+    char c=scancodeCharacter(key,false);if(key==55)c='.'; // SDL_SCANCODE_PERIOD
+    if(key>=89&&key<=97)c=char('1'+key-89);if(key==98)c='0';if(key==99)c='.'; // keypad
+    if(nsfTimingText.size()<12&&((c>='0'&&c<='9')||(c=='.'&&nsfTimingEdit==2&&nsfTimingText.find('.')==std::string::npos)))nsfTimingText+=c;
+}
+void App::nsfVolumeAt(int x,int w,int h){auto r=NsfLayout(w,h,fullscreen,stretched).volume();nsfVolume=std::max(0,std::min(100,(x-r.x)*100/std::max(1,r.w-1)));}
+static bool nsfOpenFolder(const std::string& dir){
+    std::error_code ec;std::filesystem::create_directories(dir,ec);if(ec)return false;
+    auto path=std::filesystem::absolute(dir,ec).string();if(ec)return false;
+    // Detached helper: no shell interpolation, no blocked emulator or zombie child.
+    pid_t pid=fork();if(pid<0)return false;
+    if(pid==0){pid_t child=fork();if(child<0)_exit(1);if(child>0)_exit(0);execlp("xdg-open","xdg-open",path.c_str(),(char*)nullptr);_exit(127);}
+    int status=0;while(waitpid(pid,&status,0)<0){if(errno!=EINTR)return false;}return WIFEXITED(status)&&WEXITSTATUS(status)==0;
+}
+double App::nsfTrackEnd()const{int tr=ciphernes_nsf_get_track(core),t=ciphernes_nsf_track_duration(core,tr,0);return t>=0?t/1000.0+nsfTrackFade():nsfDuration;}
+double App::nsfTrackFade()const{int f=ciphernes_nsf_track_duration(core,ciphernes_nsf_get_track(core),1);return f>=0?f/1000.0:nsfFade;}
+void App::nsfApplyMix(){if(!isNsf())return;for(int i=0;i<11;++i)ciphernes_nsf_mix_channel(core,i,nsfGains[i]/100.f,nsfPans[i]/100.f);ciphernes_nsf_mix_solo(core,nsfSolo);ciphernes_nsf_mix_stereo(core,nsfStereo);}
+void App::nsfSeek(double t){if(!isNsf()||nsfWav.active())return;bool old=nsfSeekActive?nsfSeekPaused:paused;if(!ciphernes_nsf_seek_begin(core,t))return;nsfSeekActive=true;nsfSeekPaused=old;paused=true;resetAudioQueue(false);}
+void App::nsfExportAnalysis(bool dmc){
+    auto dir=std::filesystem::path(nsfAudioFolder.empty()?"Recordings/Audio":nsfAudioFolder);std::error_code ec;std::filesystem::create_directories(dir,ec);if(ec){toast("OUTPUT FOLDER FAILED");return;}
+    auto path=dir/(dmc?"DMC_sample.dmc":"NSF_registers.tsv");for(int i=1;std::filesystem::exists(path);++i)path=dir/((dmc?"DMC_sample_":"NSF_registers_")+std::to_string(i)+(dmc?".dmc":".tsv"));
+    std::ofstream out(path,std::ios::binary);if(!out){toast("EXPORT FAILED");return;}
+    if(dmc){uint16_t a=uint16_t(0xc000|(ciphernes_nsf_apu_register(core,0x4012)<<6));int n=ciphernes_nsf_apu_register(core,0x4013)*16+1;while(n--){out.put(char(ciphernes_nsf_peek(core,a)));a=a==0xffff?0x8000:uint16_t(a+1);}}
+    else{out<<"master_tick\taddress_hex\tdata_hex\n";int n=ciphernes_nsf_write_count(core);for(int i=0;i<n;++i){uint64_t t;uint16_t a;uint8_t v;if(ciphernes_nsf_write_event(core,i,&t,&a,&v))out<<std::dec<<t<<"\t"<<std::hex<<a<<"\t"<<int(v)<<"\n";}out<<"# Current APU write latches\n";for(int a=0x4000;a<=0x4017;++a)out<<std::hex<<a<<"\t"<<ciphernes_nsf_apu_register(core,a)<<"\n";}
+    out.close();toast(out?"SAVED "+path.filename().string():"EXPORT FAILED");
+}
+void App::drawNsf(int w,int h){
+    NsfLayout l(w,h,fullscreen,stretched);drawPanel(sdl,renderer,l.p,13,24,37);
+    auto label=[&](int x,int y,int width,const std::string& t,int scale=2,int r=195,int g=218,int b=234){auto q=l.rect(x,y,width,18);if(scale>1&&l.p.w<620)scale=1;auto str=t.substr(0,size_t(std::max(0,q.w/(6*scale))));drawText(sdl,renderer,q.x,q.y,str,scale,r,g,b);};
+    auto panel=[&](int x,int y,int width,int height){drawPanel(sdl,renderer,l.rect(x,y,width,height),19,35,52);};
+    auto button=[&](SDL_Rect b,const std::string& t,bool selected=false,bool enabled=true){if(!enabled){drawPanel(sdl,renderer,b,22,30,40);int scale=b.w>=textWidth(t,2)+16&&b.h>=16?2:1;drawCenteredText(sdl,renderer,b.x+b.w/2,b.y+(b.h-7*scale)/2,t,scale,125,141,157);}else drawButton(sdl,renderer,b,t,selected||pointInRect(mouseX,mouseY,b));};
+    const int tr=ciphernes_nsf_get_track(core),count=ciphernes_nsf_get_track_count(core),def=ciphernes_nsf_get_default_track(core);
+    const int elapsed=int(ciphernes_nsf_elapsed(core));char time[32];std::snprintf(time,sizeof(time),"%02d:%02d",elapsed/60,elapsed%60);
+    std::string title=ciphernes_nsf_get_metadata(core,0);if(title.empty())title=romBase;
+    label(24,14,540,"CIPHERNES",3,102,196,255);label(24,40,540,"HODGKINSSTUDIOS / NSF PLAYER",2);
+    label(558,18,218,nsfWav.active()?(nsfCustomTiming?"REC / CUSTOM":"WAV REC"):nsfCustomTiming?"CUSTOM TIMING":ciphernes_nsf_format(core)==3?"NTSC / NSFE":ciphernes_nsf_format(core)==2?"NTSC / NSF2":"NTSC / NSF V1",2,nsfWav.active()||nsfCustomTiming?255:160,nsfWav.active()?105:190,nsfWav.active()?105:215);
+    const char* tabs[]={"PLAYER","TRACKS","RECORDING","SETTINGS","TIMING & AUDIO","MIX / ANALYSIS"};for(int i=0;i<6;i++)button(l.tab(i),tabs[i],nsfTab==i);
+    if(nsfTab==0){
+        panel(24,111,752,126);label(40,119,560,title,3,238,244,250);button(l.rect(657,116,103,30),"INFO");
+        label(40,147,720,std::string("ARTIST: ")+ciphernes_nsf_get_metadata(core,1));
+        label(40,166,720,std::string("COPYRIGHT: ")+ciphernes_nsf_get_metadata(core,2));
+        label(40,188,720,"TRACK "+std::to_string(tr)+" / "+std::to_string(count)+"     TIME "+time,2,240,244,250);
+        label(40,211,350,nsfSeekActive?"SEEKING":ciphernes_nsf_is_stopped(core)?"STOPPED":paused?"PAUSED":"PLAYING",2,118,239,146);
+        button(l.rect(440,205,100,27),"-10 SEC",false,!nsfWav.active());button(l.rect(550,205,100,27),"+10 SEC",false,!nsfWav.active());button(l.rect(660,205,100,27),nsfSeekActive?"CANCEL":"+60 SEC",false,!nsfWav.active());
+        label(24,249,740,nsfActivity?"APU CHANNEL ACTIVITY":"APU CHANNEL CONTROLS (METERS HIDDEN)");
+        const char* names[]={"PULSE 1","PULSE 2","TRIANGLE","NOISE","DMC"};for(int i=0;i<5;i++){
+            int y=274+i*27;bool on=(apuMask&(1<<i))!=0;label(24,y+4,122,names[i]);auto bg=l.rect(154,y+4,495,15);
+            if(nsfActivity){sdl.SetRenderDrawColor(renderer,31,51,70,255);sdl.RenderFillRect(renderer,&bg);int val=paused||!on?0:ciphernes_nsf_channel_level(core,i);auto bar=bg;bar.w=std::max(0,std::min(bg.w,int(bg.w*double(val)/(i==4?127:15))));sdl.SetRenderDrawColor(renderer,66,149,201,255);sdl.RenderFillRect(renderer,&bar);}
+            button(l.rect(670,y,106,24),on?"ON":"OFF",on);
+        }
+        const char* b[]={"PREV","RESTART",paused?"PLAY":"PAUSE","STOP","NEXT"};for(int i=0;i<5;i++)button(l.transport(i),b[i],i==2);
+        button(l.rect(24,474,104,28),muted?"UNMUTE":"MUTE",muted);auto vol=l.volume();drawPanel(sdl,renderer,vol,22,37,54);auto fill=vol;fill.w=vol.w*nsfVolume/100;sdl.SetRenderDrawColor(renderer,66,149,201,255);sdl.RenderFillRect(renderer,&fill);auto knob=vol;knob.x=std::min(vol.x+vol.w-5,vol.x+fill.w);knob.w=5;sdl.SetRenderDrawColor(renderer,235,244,255,255);sdl.RenderFillRect(renderer,&knob);label(684,480,92,std::to_string(nsfVolume)+"%",2);
+        button(l.rect(24,514,370,32),"SELECT TRACK");button(l.rect(406,514,370,32),nsfWav.active()?"STOP RECORDING":"RECORD AUDIO",nsfWav.active());
+    }else if(nsfTab==1){
+        label(24,119,510,std::to_string(count)+" TRACKS / DEFAULT "+std::to_string(def),2);button(l.rect(570,112,206,34),"DEFAULT TRACK");
+        const int rows=9;nsfTrackOffset=std::max(0,std::min(nsfTrackOffset,std::max(0,count-rows)));
+        for(int i=0;i<rows&&nsfTrackOffset+i<count;i++){int n=nsfTrackOffset+i+1;std::string nm=ciphernes_nsf_track_label(core,n);if(nm.size()>38)nm.resize(38);button(l.track(i),"TRACK "+std::to_string(n)+(nm.empty()?"":" - "+nm)+(n==tr?" [CURRENT]":"")+(n==def?" [DEFAULT]":""),n==tr);}
+        button(l.rect(24,514,240,32),"PAGE UP",false,nsfTrackOffset>0);button(l.rect(280,514,240,32),"PAGE DOWN",false,nsfTrackOffset+rows<count);button(l.rect(536,514,240,32),"RETURN TO PLAYER");
+    }else if(nsfTab==2){
+        panel(24,116,752,113);label(40,130,720,nsfWav.active()?"RECORDING WAV":"READY TO RECORD",3,nsfWav.active()?255:118,nsfWav.active()?110:239,146);
+        label(40,164,720,"TRACK "+std::to_string(tr)+" / PCM WAV / "+std::to_string(audioSampleRate)+" HZ / "+(nsfStereo?"STEREO":"MONO"));
+        label(40,192,720,nsfWav.active()?baseName(nsfWavPath):"CAPTURES THE PLAYER AUDIO STREAM");
+        button(l.rect(24,245,752,45),nsfWav.active()?"STOP AUDIO RECORDING":"START AUDIO RECORDING",nsfWav.active());
+        label(24,315,752,"OUTPUT FOLDER");panel(24,340,752,62);auto folder=nsfAudioFolder.empty()?"Recordings/Audio":nsfAudioFolder;label(40,355,720,folder);
+        button(l.rect(24,417,240,44),"CHOOSE FOLDER");button(l.rect(280,417,240,44),"RESTORE DEFAULT");button(l.rect(536,417,240,44),"OPEN FOLDER");
+        label(24,473,752,nsfExport.active()?"EXPORT TRACK "+std::to_string(nsfExport.track)+" / "+std::to_string(nsfExport.last)+"  "+std::to_string(int(nsfExport.written*100/std::max<uint64_t>(1,nsfExport.goal)))+"%":nsfExport.status.empty()?"OFFLINE EXPORT: HEADER TIME OR SETTINGS DURATION / ORIGINAL MIX":nsfExport.status,1);
+        button(l.rect(24,491,240,54),nsfExport.active()?"CANCEL EXPORT":"EXPORT CURRENT",nsfExport.active());button(l.rect(280,491,240,54),"EXPORT ALL",false,!nsfExport.active());button(l.rect(536,491,240,54),nsfExportStems?"STEMS: ON":"STEMS: OFF",nsfExportStems,!nsfExport.active());
+    }else if(nsfTab==3){
+        label(24,119,752,"PLAYBACK SETTINGS",2);
+        const std::string t[]={std::string("AUTOPLAY LOADED FILES: ")+(nsfAutoplay?"ON":"OFF"),std::string("START AT DEFAULT TRACK: ")+(nsfDefaultStart?"ON":"OFF"),std::string("WRAP TRACK SELECTION: ")+(nsfWrap?"ON":"OFF"),std::string("AUTOMATIC NEXT TRACK: ")+(nsfAutoNext?"ON":"OFF"),"TRACK DURATION: "+std::to_string(nsfDuration)+" SEC", "TRACK FADE: "+std::to_string(nsfFade)+" SEC",std::string("SHOW APU ACTIVITY: ")+(nsfActivity?"ON":"OFF")};
+        for(int i=0;i<7;i++)button(l.setting(i),t[i],false,(i!=4&&i!=5)||nsfAutoNext);
+        button(l.setting(7),std::string("AUTO ADVANCE MODE: ")+(nsfAutoMode==1?"REPEAT TRACK":nsfAutoMode==2?"SHUFFLE FILE":"SEQUENTIAL"),false,nsfAutoNext);
+        label(24,495,752,"CLICK TO TOGGLE OR CYCLE VALUES / SAVED AUTOMATICALLY",1);
+        button(l.rect(24,514,370,32),"RESTORE DEFAULT SETTINGS");button(l.rect(406,514,370,32),"RETURN TO PLAYER");
+    }else if(nsfTab==4){
+        auto decimal=[](double v,int digits){char b[48];std::snprintf(b,sizeof(b),"%.*f",digits,v);return std::string(b);};
+        auto slider=[&](SDL_Rect r,double f,bool enabled){drawPanel(sdl,renderer,r,22,37,54);auto b=r;b.w=int(r.w*std::clamp(f,0.0,1.0));sdl.SetRenderDrawColor(renderer,enabled?66:60,enabled?149:73,enabled?201:86,255);sdl.RenderFillRect(renderer,&b);b.x=std::min(r.x+r.w-5,r.x+b.w);b.w=5;sdl.SetRenderDrawColor(renderer,210,225,238,255);sdl.RenderFillRect(renderer,&b);};
+        const double clock=ciphernes_nsf_get_clock(core),rate=ciphernes_nsf_get_play_rate(core),original=ciphernes_nsf_get_original_play_rate(core);
+        label(24,120,300,"TIMING MODE");button(l.rect(338,110,211,35),"ORIGINAL",!nsfCustomTiming);button(l.rect(557,110,219,35),"CUSTOM",nsfCustomTiming);
+        panel(24,151,752,94);label(40,161,720,"CPU / APU CLOCK: "+decimal(clock/1000000,6)+" MHZ  ("+decimal(clock/1789773*100,1)+"%)");
+        slider(l.clockSlider(),(clock-500000)/3500000,nsfCustomTiming);button(l.clockField(),nsfTimingEdit==1?nsfTimingText+"_":std::to_string(int(clock))+" HZ",nsfTimingEdit==1,nsfCustomTiming);label(40,226,720,"500 KHZ - 4 MHZ / PITCH AND HARDWARE TIMING",1);
+        panel(24,252,752,112);label(40,262,720,"PLAY RATE: "+decimal(rate,2)+" HZ / HEADER: "+decimal(original,2)+" HZ");
+        slider(l.playSlider(),(rate-10)/230,nsfCustomTiming&&!nsfLinkedTiming);button(l.playField(),nsfTimingEdit==2?nsfTimingText+"_":decimal(rate,2)+" HZ",nsfTimingEdit==2,nsfCustomTiming&&!nsfLinkedTiming);
+        button(l.rect(40,324,720,30),std::string("LINK PLAY RATE TO CLOCK: ")+(nsfLinkedTiming?"ON":"OFF"),false,nsfCustomTiming);
+        label(24,379,752,"CLOCK PRESETS / 100% = ORIGINAL / CUSTOM PLAY RATE 10-240 HZ",1);const int pct[]={50,75,100,125,150,200};for(int i=0;i<6;i++)button(l.rect(24+i*126,395,122,31),std::to_string(pct[i])+"%");
+        label(24,438,752,"PCM SAMPLE RATE / "+std::string(audioDevice?"DEVICE: ":"OFFLINE: ")+std::to_string(audioSampleRate)+" HZ",2);
+        const int rates[]={0,22050,32000,44100,48000,96000};const char* names[]={"AUTO","22050","32000","44100","48000","96000"};for(int i=0;i<6;i++)button(l.rect(24+i*126,459,122,30),names[i],nsfSampleRequest==rates[i],!nsfWav.active());
+        label(24,497,752,nsfWav.active()?"SAMPLE RATE LOCKED DURING WAV RECORDING":"CLICK HZ FIELD / TYPE VALUE / ENTER TO APPLY",1);
+        button(l.rect(24,514,370,32),"RESTORE ORIGINAL TIMING");button(l.rect(406,514,370,32),"RETURN TO PLAYER");
+    }else if(nsfTab==5){
+        label(24,112,420,"DIGITAL MIX / RAW CHANNEL SCOPE",2);button(l.rect(465,104,145,30),nsfMixerPage?"BASE APU":"EXPANSIONS");button(l.rect(618,104,158,30),nsfStereo?"STEREO":"MONO",nsfStereo,!nsfWav.active());
+        label(24,145,145,"CHANNEL",1);label(175,145,240,"GAIN 0-200%",1);label(435,145,220,"PAN L / R",1);
+        const int start=nsfMixerPage?5:0,rows=nsfMixerPage?6:5;int flags=ciphernes_nsf_expansion_mask(core);
+        for(int i=0;i<rows;++i){int ch=start+i,y=160+i*34;bool available=ch<5||(flags&(1<<(ch-5)));button(l.rect(24,y,140,30),NsfExport::name(ch),nsfScopeChannel==ch,available);
+            auto bar=[&](SDL_Rect r,int val,int lo,int hi){drawPanel(sdl,renderer,r,24,39,55);auto k=r;k.x+=std::clamp((val-lo)*(r.w-5)/(hi-lo),0,r.w-5);k.w=5;sdl.SetRenderDrawColor(renderer,80,181,234,255);sdl.RenderFillRect(renderer,&k);};
+            bar(l.rect(175,y+3,170,24),nsfGains[ch],0,200);label(350,y+7,62,std::to_string(nsfGains[ch])+"%",1);bar(l.rect(435,y+3,150,24),nsfPans[ch],-100,100);label(590,y+7,62,std::to_string(nsfPans[ch]),1);button(l.rect(660,y,116,30),"SOLO",nsfSolo==ch,available);
+        }
+        panel(24,370,752,104);label(34,376,720,std::string("SCOPE: ")+NsfExport::name(nsfScopeChannel),1);float wave[256];int n=ciphernes_nsf_scope(core,nsfScopeChannel,wave,256);auto r=l.rect(34,393,732,69);sdl.SetRenderDrawColor(renderer,75,192,240,255);for(int i=1;i<n;++i){int a=r.x+(i-1)*r.w/255,b=r.x+i*r.w/255;int ya=r.y+r.h/2-int(std::clamp(wave[i-1],-1.f,1.f)*(r.h/2-2)),yb=r.y+r.h/2-int(std::clamp(wave[i],-1.f,1.f)*(r.h/2-2));sdl.RenderDrawLine(renderer,a,ya,b,yb);}
+        int ch=nsfScopeChannel;if(ch<3){int base=0x4000+4*ch;int timer=ciphernes_nsf_apu_register(core,base+2)|(ciphernes_nsf_apu_register(core,base+3)&7)<<8;double hz=ciphernes_nsf_get_clock(core)/((ch==2?32:16)*(timer+1));int midi=int(std::lround(69+12*std::log2(hz/440.)));const char* notes[]={"C","C#","D","D#","E","F","F#","G","G#","A","A#","B"};std::string note=midi>=0&&midi<=127?std::string(notes[midi%12])+std::to_string(midi/12-1):"--";char regs[32];std::snprintf(regs,sizeof(regs),"%02X %02X %02X %02X",ciphernes_nsf_apu_register(core,base),ciphernes_nsf_apu_register(core,base+1),ciphernes_nsf_apu_register(core,base+2),ciphernes_nsf_apu_register(core,base+3));label(34,463,710,"PROGRAMMED "+std::to_string(int(hz))+" HZ / "+note+" / REGS "+regs,1);}
+        button(l.rect(24,486,180,28),"RESTORE MIX",false,!nsfWav.active());button(l.rect(214,486,180,28),nsfLogging?"STOP LOG":"START LOG",nsfLogging);button(l.rect(404,486,180,28),"SAVE LOG");button(l.rect(594,486,182,28),"EXTRACT DMC");
+        label(24,526,752,"MIXER IS CREATIVE / EXPANSIONS GROUPED BY CHIP / LOG LIMIT 65536",1);
+    }
+    if(nsfInfoDialog){panel(45,112,710,430);label(63,130,670,"NSF INFORMATION",3,102,196,255);const std::string fields[]={"TITLE: "+title,std::string("ARTIST: ")+ciphernes_nsf_get_metadata(core,1),std::string("COPYRIGHT: ")+ciphernes_nsf_get_metadata(core,2),"FILE: "+baseName(romPath),"TRACKS: "+std::to_string(count)+" / DEFAULT: "+std::to_string(def),"FORMAT: "+std::string(ciphernes_nsf_format(core)==3?"NSFE":ciphernes_nsf_format(core)==2?"NSF2":"NSF V1")+" / NTSC / CHIP MASK "+std::to_string(ciphernes_nsf_expansion_mask(core)),"PLAY CALLS: "+std::to_string(ciphernes_nsf_play_calls(core)),"RETURNED CALLS: "+std::to_string(ciphernes_nsf_completed_calls(core))};for(int i=0;i<8;i++)label(63,172+i*33,670,fields[i]);button(l.rect(63,485,674,40),"CLOSE");}
+}
+bool App::nsfClick(int x,int y,int w,int h){
+    NsfLayout l(w,h,fullscreen,stretched);auto hit=[&](SDL_Rect r){return pointInRect(x,y,r);};
+    if(nsfInfoDialog){if(hit(l.rect(63,485,674,40)))nsfInfoDialog=false;return true;}
+    nsfTimingEdit=nsfTimingDrag=0;
+    for(int i=0;i<6;i++)if(hit(l.tab(i))){if(i==1&&nsfTab!=1)nsfTrackOffset=std::max(0,ciphernes_nsf_get_track(core)-5);nsfTab=i;return true;}
+    auto rec=[&](){dispatchCommand(nsfWav.active()?CMD_NSF_WAV_STOP:CMD_NSF_WAV);};
+    if(nsfTab==0){
+        if(hit(l.rect(657,116,103,30)))dispatchCommand(CMD_NSF_INFO);
+        if(!nsfWav.active()){double t=ciphernes_nsf_elapsed(core);if(hit(l.rect(440,205,100,27)))nsfSeek(std::max(0.,t-10));if(hit(l.rect(550,205,100,27)))nsfSeek(std::min(3600.,t+10));if(hit(l.rect(660,205,100,27))){if(nsfSeekActive){ciphernes_nsf_seek_cancel(core);nsfSeekActive=false;paused=nsfSeekPaused;}else nsfSeek(std::min(3600.,t+60));}}
+        for(int i=0;i<5;i++)if(hit(l.rect(670,274+i*27,106,24)))dispatchCommand(CMD_APU_PULSE1+i);
+        const int cmds[]={CMD_NSF_PREV,CMD_NSF_RESTART,CMD_NSF_PLAY,CMD_NSF_STOP,CMD_NSF_NEXT};for(int i=0;i<5;i++)if(hit(l.transport(i)))dispatchCommand(cmds[i]);
+        if(hit(l.rect(24,474,104,28)))dispatchCommand(CMD_MUTE);
+        if(hit(l.volume())){nsfVolumeDragging=true;nsfVolumeAt(x,w,h);saveInputBindings();}
+        if(hit(l.rect(24,514,370,32)))dispatchCommand(CMD_NSF_SELECT);
+        if(hit(l.rect(406,514,370,32)))rec();
+    }else if(nsfTab==1){
+        const int count=ciphernes_nsf_get_track_count(core);nsfTrackOffset=std::max(0,std::min(nsfTrackOffset,std::max(0,count-9)));
+        if(hit(l.rect(570,112,206,34))){dispatchCommand(CMD_NSF_DEFAULT);nsfTrackOffset=std::max(0,ciphernes_nsf_get_track(core)-5);}
+        for(int i=0;i<9&&nsfTrackOffset+i<count;i++)if(hit(l.track(i)))nsfSelect(nsfTrackOffset+i+1);
+        if(hit(l.rect(24,514,240,32)))nsfTrackOffset=std::max(0,nsfTrackOffset-9);
+        if(hit(l.rect(280,514,240,32)))nsfTrackOffset=std::min(std::max(0,count-9),nsfTrackOffset+9);
+        if(hit(l.rect(536,514,240,32)))nsfTab=0;
+    }else if(nsfTab==2){
+        if(hit(l.rect(24,245,752,45)))rec();
+        if(hit(l.rect(24,417,240,44)))dispatchCommand(CMD_NSF_WAV_FOLDER);
+        if(hit(l.rect(280,417,240,44)))dispatchCommand(CMD_NSF_WAV_DEFAULT);
+        if(hit(l.rect(536,417,240,44)))toast(nsfOpenFolder(nsfAudioFolder.empty()?"Recordings/Audio":nsfAudioFolder)?"OPEN FOLDER REQUESTED":"FOLDER OPEN FAILED");
+        if(hit(l.rect(24,491,240,54))){if(nsfExport.active())nsfExport.finish(true);else if(!nsfExport.begin(core,nsfAudioFolder.empty()?"Recordings/Audio":nsfAudioFolder,audioSampleRate,nsfDuration,nsfFade,false,nsfExportStems))toast("EXPORT START FAILED");}
+        if(hit(l.rect(280,491,240,54))&&!nsfExport.active()&&!nsfExport.begin(core,nsfAudioFolder.empty()?"Recordings/Audio":nsfAudioFolder,audioSampleRate,nsfDuration,nsfFade,true,nsfExportStems))toast("EXPORT START FAILED");
+        if(hit(l.rect(536,491,240,54))&&!nsfExport.active())nsfExportStems=!nsfExportStems;
+    }else if(nsfTab==3){
+        const int cmds[]={CMD_NSF_AUTOPLAY,CMD_NSF_DEFAULT_START,CMD_NSF_WRAP,CMD_NSF_AUTO_NEXT,CMD_NSF_DURATION,CMD_NSF_FADE,CMD_NSF_ACTIVITY};for(int i=0;i<7;i++)if(hit(l.setting(i))&&((i!=4&&i!=5)||nsfAutoNext))dispatchCommand(cmds[i]);
+        if(hit(l.setting(7))&&nsfAutoNext){nsfAutoMode=(nsfAutoMode+1)%3;saveInputBindings();}
+        if(hit(l.rect(24,514,370,32))){nsfAutoMode=0;nsfAutoplay=nsfDefaultStart=nsfWrap=nsfActivity=true;nsfAutoNext=false;nsfDuration=120;nsfFade=5;nsfVolume=100;nsfMuted=muted=false;nsfMask=apuMask=31;ciphernes_set_apu_channel_mask(core,apuMask);resetAudioQueue(!paused);nsfRestoreTiming();saveInputBindings();}
+        if(hit(l.rect(406,514,370,32)))nsfTab=0;
+    }else if(nsfTab==4){
+        if(hit(l.rect(338,110,211,35))){nsfCustomTiming=false;nsfApplyTiming();saveInputBindings();}
+        if(hit(l.rect(557,110,219,35))){nsfCustomTiming=true;nsfApplyTiming();saveInputBindings();}
+        if(nsfCustomTiming&&hit(l.clockSlider())){nsfTimingDrag=1;nsfTimingAt(x,w,h);saveInputBindings();}
+        if(nsfCustomTiming&&!nsfLinkedTiming&&hit(l.playSlider())){nsfTimingDrag=2;nsfTimingAt(x,w,h);saveInputBindings();}
+        if(nsfCustomTiming&&hit(l.clockField())){nsfTimingEdit=1;nsfTimingText.clear();}
+        if(nsfCustomTiming&&!nsfLinkedTiming&&hit(l.playField())){nsfTimingEdit=2;nsfTimingText.clear();}
+        if(nsfCustomTiming&&hit(l.rect(40,324,720,30))){nsfLinkedTiming=!nsfLinkedTiming;nsfApplyTiming();saveInputBindings();}
+        const int pct[]={50,75,100,125,150,200};for(int i=0;i<6;i++)if(hit(l.rect(24+i*126,395,122,31))){nsfCustomTiming=true;nsfClockHz=int(std::lround(1789773.0*pct[i]/100));nsfApplyTiming();saveInputBindings();}
+        const int rates[]={0,22050,32000,44100,48000,96000};for(int i=0;i<6;i++)if(hit(l.rect(24+i*126,459,122,30)))nsfSetOutputRate(rates[i]);
+        if(hit(l.rect(24,514,370,32)))nsfRestoreTiming();if(hit(l.rect(406,514,370,32)))nsfTab=0;
+    }else if(nsfTab==5){
+        if(hit(l.rect(465,104,145,30)))nsfMixerPage=1-nsfMixerPage;
+        if(hit(l.rect(618,104,158,30))&&!nsfWav.active()){nsfStereo=!nsfStereo;nsfApplyMix();reopenAudioRate(audioSampleRate,true);saveInputBindings();}
+        int start=nsfMixerPage?5:0,rows=nsfMixerPage?6:5,flags=ciphernes_nsf_expansion_mask(core);
+        for(int i=0;i<rows;++i){int ch=start+i,y=160+i*34;if(ch>=5&&!(flags&(1<<(ch-5))))continue;
+            if(hit(l.rect(24,y,140,30)))nsfScopeChannel=ch;
+            auto gain=l.rect(175,y+3,170,24),pan=l.rect(435,y+3,150,24);
+            if(hit(gain)){nsfGains[ch]=std::clamp((x-gain.x)*200/std::max(1,gain.w-1),0,200);nsfScopeChannel=ch;}
+            if(hit(pan)){nsfPans[ch]=std::clamp((x-pan.x)*200/std::max(1,pan.w-1)-100,-100,100);nsfScopeChannel=ch;}
+            if(hit(l.rect(660,y,116,30)))nsfSolo=nsfSolo==ch?-1:ch;
+        }
+        if(hit(l.rect(24,486,180,28))&&!nsfWav.active()){nsfGains.fill(100);nsfPans.fill(0);nsfSolo=-1;nsfStereo=false;nsfApplyMix();reopenAudioRate(audioSampleRate,true);}
+        if(hit(l.rect(214,486,180,28))){if(nsfLogging){nsfExportAnalysis(false);nsfLogging=false;ciphernes_nsf_log_writes(core,0);}else{nsfLogging=true;ciphernes_nsf_log_writes(core,1);}}
+        if(hit(l.rect(404,486,180,28)))nsfExportAnalysis(false);
+        if(hit(l.rect(594,486,182,28)))nsfExportAnalysis(true);
+        nsfApplyMix();saveInputBindings();
+    }return true;
+}
 
 void App::drawCurrentScreen(int outW, int outH) {
     if(screenMode==SCREEN_CONTROLLER)drawControllerScreen(outW,outH);else if(screenMode==SCREEN_CHEATS)drawCheatsScreen(outW,outH);else if(screenMode==SCREEN_GAME_GENIE)drawGameGenieScreen(outW,outH);else if(screenMode==SCREEN_INFO)drawInfoScreen(outW,outH);
@@ -2597,7 +2954,7 @@ void App::drawOverlay(int outW, int outH) {
     SDL_Rect bar = { 0, outH - STATUS_BAR_H, outW, STATUS_BAR_H };
     if (!fullscreen || screenMode!=SCREEN_GAME) {
         drawPanel(sdl,renderer,bar,7,13,21);
-        std::ostringstream status; status << (romLoaded ? romBase : "READY - LOAD A ROM") << "  SLOT " << stateSlot << "  NTSC  " << speedPercent << "%";
+        std::ostringstream status; status << (romLoaded ? romBase : "READY - LOAD A ROM") << (isNsf()?"  NSF TRACK ":"  SLOT ") << (isNsf()?ciphernes_nsf_get_track(core):stateSlot) << (ciphernes_get_pal_timing(core) ? "  PAL  " : "  NTSC  ") << speedPercent << "%";
         if (muted) status << "  MUTED"; if (cheatsEnabled) status << "  CHEATS"; if (avi.isOpen()) status << "  REC";
         if (rewindHeld) status << "  REWIND";
         else if (fastForwardMultiplier > 1.01) status << "  FF " << int(fastForwardMultiplier * 100) << "% target / "
@@ -2607,7 +2964,11 @@ void App::drawOverlay(int outW, int outH) {
         std::string st=status.str()+(paused?"  PAUSED":"");st.resize(std::min(st.size(),size_t(std::max(0,(outW-20)/12))));drawText(sdl,renderer,10,bar.y+9,st,2,225,235,245);
     }
     if (avi.isOpen() && (recordWithToast||recordWithTimer) && screenMode==SCREEN_GAME) drawText(sdl,renderer,15,(fullscreen?0:MENU_BAR_H)+10,recordWithTimer?"REC "+std::to_string((sdl.GetTicks()-recordingStartedAt)/1000)+" SEC":"REC",2,255,110,100);
-    if (toastUntil && Sint32(toastUntil - sdl.GetTicks()) > 0) {
+    if (toastUntil && Sint32(toastUntil - sdl.GetTicks()) > 0 && isNsf() && screenMode==SCREEN_GAME) {
+        SDL_Rect notice={0,fullscreen?0:outH-STATUS_BAR_H,outW,fullscreen?MENU_BAR_H:STATUS_BAR_H};
+        drawPanel(sdl,renderer,notice,7,13,21);auto msg=toastText.substr(0,size_t(std::max(0,(outW-20)/12)));
+        drawText(sdl,renderer,10,notice.y+(notice.h-14)/2,msg,2,255,215,120);
+    } else if (toastUntil && Sint32(toastUntil - sdl.GetTicks()) > 0) {
         int width = textWidth(toastText, 2) + 30; SDL_Rect box = { std::max(8, (outW - width) / 2), outH - (fullscreen ? 58 : STATUS_BAR_H + 58), std::min(width, outW - 16), 42 };
         sdl.SetRenderDrawColor(renderer, 4, 8, 14, 225); sdl.RenderFillRect(renderer, &box);
         sdl.SetRenderDrawColor(renderer, 255, 205, 70, 255); sdl.RenderDrawRect(renderer, &box);
@@ -2633,7 +2994,8 @@ void App::render() {
         menuSlide = std::max(0.0f, std::min(1.0f, menuSlide));
     } else menuSlide = 1.0f;
     sdl.SetRenderDrawColor(renderer, 10, 14, 22, 255); sdl.RenderClear(renderer);
-    if (romLoaded) {
+    if(isNsf())drawNsf(outW,outH);
+    else if (romLoaded) {
         if (frameTextureDirty) {
             const uint32_t* pixels = rewindShowingFrame && rewindHistory.image() ? rewindHistory.image() :
                 (restoredDisplayVisible && restoredDisplay.size() == NES_W * NES_H ? restoredDisplay.data() : ciphernes_get_framebuffer(core));
@@ -2658,12 +3020,15 @@ int App::run(const std::string& initialRom) {
     uint64_t diagnosticFrames = 0;
     while (running) {
         handleEvents();
+        if(nsfExport.active())nsfExport.pump();
+        if(nsfSeekActive&&isNsf()){if(ciphernes_nsf_seek_step(core,8)==1){nsfSeekActive=false;paused=nsfSeekPaused;resetAudioQueue(!paused&&!muted);nextFrameAt=nowSeconds();}}
+        const double nominalFps=ciphernes_get_nominal_frame_rate(core);
         keyboardState = sdl.GetKeyboardState(&keyboardStateCount);
         updateTasTimers();
         pollSpecialBindings();
         const bool uiClear = screenMode == SCREEN_GAME && activeMenu < 0;
         const bool tasFrameBlocked = tasMode == TAS_COUNTDOWN;
-        const bool normalPacedGameplay = romLoaded && !paused && uiClear && !tasFrameBlocked;
+        const bool normalPacedGameplay = romLoaded && !paused && !nsfSeekActive && (uiClear || (isNsf()&&screenMode==SCREEN_GAME)) && !tasFrameBlocked;
         const bool wantsRewind = romLoaded && uiClear && !tasFrameBlocked && !avi.isOpen() && actionHeld(REWIND_SPECIAL);
         const bool wantsFast = normalPacedGameplay && !wantsRewind && tasMode != TAS_RECORDING && !avi.isOpen() && actionHeld(FAST_FORWARD_SPECIAL);
         const double speedNow = nowSeconds();
@@ -2693,14 +3058,14 @@ int App::run(const std::string& initialRom) {
             commitRewindBranch();
         }
         if (rewindHeld) {
-            const double interval = 1.0 / NTSC_FPS;
+            const double interval = 1.0 / nominalFps;
             if (speedNow >= nextFrameAt) {
                 emulatedFrame = rewindOneFrame();
                 nextFrameAt += interval;
                 if (nextFrameAt < nowSeconds() - interval) nextFrameAt = nowSeconds() + interval;
             }
         } else if (normalPacedGameplay) {
-            const double interval = (1.0 / NTSC_FPS) * (100.0 / speedPercent) / fastForwardMultiplier;
+            const double interval = (1.0 / nominalFps) * (100.0 / speedPercent) / fastForwardMultiplier;
             double now = speedNow;
             int framesThisPresentation = 0;
             const int maxFrames = fastForwardMultiplier > 1.01 ? 4 : 2;
@@ -2723,7 +3088,7 @@ int App::run(const std::string& initialRom) {
             const double measureAt = nowSeconds();
             const double elapsed = measureAt - speedMeasureSince;
             if (elapsed >= 0.16) {
-                const double observed = double(speedMeasureFrames) / (elapsed * NTSC_FPS);
+                const double observed = double(speedMeasureFrames) / (elapsed * nominalFps);
                 const double bounded = std::max(0.1, std::min(8.0, observed));
                 actualSpeedMultiplier = actualSpeedMultiplier * 0.45 + bounded * 0.55;
                 speedMeasureSince = measureAt;
@@ -2743,15 +3108,15 @@ int App::run(const std::string& initialRom) {
         if (periodicUiRender || (emulatedFrame && fastForwardMultiplier <= 1.01)) {
             if (emulatedFrame || !normalPacedGameplay || rewindHeld) render();
             const double renderedAt = nowSeconds();
-            nextRenderAt += 1.0 / NTSC_FPS;
-            if (nextRenderAt < renderedAt) nextRenderAt = renderedAt + 1.0 / NTSC_FPS;
+            nextRenderAt += 1.0 / nominalFps;
+            if (nextRenderAt < renderedAt) nextRenderAt = renderedAt + 1.0 / nominalFps;
         }
 
         if (timingDiagnostics) {
             diagnosticFrames += static_cast<uint64_t>(emulatedFrameCount);
             const double sampleAt = nowSeconds();
             if (sampleAt - diagnosticSince >= 1.0) {
-                const double achieved = double(diagnosticFrames) / ((sampleAt - diagnosticSince) * NTSC_FPS);
+                const double achieved = double(diagnosticFrames) / ((sampleAt - diagnosticSince) * nominalFps);
                 std::cerr << "[Pacing] target=" << fastForwardMultiplier * 100.0 << "% achieved="
                           << achieved * 100.0 << "% rewind=" << (rewindHeld ? 1 : 0)
                           << " queue_ms=" << (audioDevice ? (1000.0 * sdl.GetQueuedAudioSize(audioDevice)
@@ -2771,7 +3136,7 @@ int App::run(const std::string& initialRom) {
 
 bool App::savePreview(const std::string& path, const std::string& initialRom) {
     if(!initialRom.empty()){if(!loadRom(initialRom))return false;for(int i=0;i<3;++i)runOneFrame(false);}const char* requested=std::getenv("CIPHERNES_UI_PREVIEW_SCREEN");std::string which=requested?lowerText(requested):"menu";
-    if(which=="controller")screenMode=SCREEN_CONTROLLER;else if(which=="cheats")screenMode=SCREEN_CHEATS;else if(which=="genie")screenMode=SCREEN_GAME_GENIE;else if(which=="info")screenMode=SCREEN_INFO;else if(which=="tools"){activeMenu=-1;for(size_t i=0;i<menus.size();++i)if(lowerText(menus[i].text)=="tools"){activeMenu=int(i);break;}}else if(which=="tas"){activeMenu=-1;for(size_t i=0;i<menus.size();++i)if(lowerText(menus[i].text)=="tas"){activeMenu=int(i);break;}}else {activeMenu=0;for(size_t i=0;i<menus.size();++i)if(lowerText(menus[i].text)==which)activeMenu=int(i);}
+    if(which=="nsf-player"){activeMenu=-1;}else if(which=="nsf-tracks"){activeMenu=-1;nsfTab=1;nsfTrackOffset=std::max(0,ciphernes_nsf_get_track(core)-5);}else if(which=="nsf-recording"){activeMenu=-1;nsfTab=2;}else if(which=="nsf-settings"){activeMenu=-1;nsfTab=3;}else if(which=="nsf-timing"){activeMenu=-1;nsfTab=4;}else if(which=="nsf-mixer"){activeMenu=-1;nsfTab=5;}else if(which=="controller")screenMode=SCREEN_CONTROLLER;else if(which=="cheats")screenMode=SCREEN_CHEATS;else if(which=="genie")screenMode=SCREEN_GAME_GENIE;else if(which=="info")screenMode=SCREEN_INFO;else if(which=="tools"){activeMenu=-1;for(size_t i=0;i<menus.size();++i)if(lowerText(menus[i].text)=="tools"){activeMenu=int(i);break;}}else if(which=="tas"){activeMenu=-1;for(size_t i=0;i<menus.size();++i)if(lowerText(menus[i].text)=="tas"){activeMenu=int(i);break;}}else {activeMenu=0;for(size_t i=0;i<menus.size();++i)if(lowerText(menus[i].text)==which)activeMenu=int(i);}
     // Optional static framebuffer preview of fullscreen behavior for packaging audits.
     const char* previewFullscreen = std::getenv("CIPHERNES_UI_PREVIEW_FULLSCREEN");
     if (previewFullscreen) {
@@ -2835,6 +3200,67 @@ int App::runTasBranchSelfTest(const std::string& rom) {
     std::cout << "TAS BRANCH TEST PASS: rewind/commit, slot 1, restored future slot 2, "
                  "exact state + input-prefix, clean .ci export.\n";
     return 0;
+}
+
+int App::runNsfUiSelfTest(const std::string& path){
+    auto check=[&](bool pass,const char* name){std::cout<<(pass?"PASS ":"FAIL ")<<name<<"\n";return pass;};
+    bool ok=true;nsfAutoplay=nsfDefaultStart=nsfWrap=nsfActivity=true;nsfAutoNext=false;nsfMuted=false;nsfMask=31;nsfVolume=100;nsfAudioFolder="NSF_UI_TEST";nsfCustomTiming=nsfLinkedTiming=false;nsfClockHz=1789773;nsfPlayCentiHz=nsfSampleRequest=0;muted=true;apuMask=27;
+    ok&=check(loadRom(path,true)&&isNsf(),"NSF direct or ZIP load");if(!isNsf())return 30;
+    const int count=ciphernes_nsf_get_track_count(core),def=ciphernes_nsf_get_default_track(core);
+    ok&=check(count>1&&ciphernes_nsf_get_track(core)==def&&!paused,"header default/autoplay");
+    bool menuClean=menus.size()==9,loadEntry=false;for(auto& m:menus){menuClean&=m.text!="NSF";for(auto& i:m.items){if(i.command==CMD_LOAD_NSF)loadEntry=m.text=="File";else menuClean&=i.command<CMD_LOAD_NSF&&i.submenu<9;}}ok&=check(menuClean&&loadEntry,"only NSF menu item File Load NSF");
+    ok&=check(submenuItems(9).empty()&&submenuItems(10).empty(),"old NSF submenus absent");
+    int w=0,h=0;sdl.GetRendererOutputSize(renderer,&w,&h);auto l=NsfLayout(w,h,fullscreen,stretched);
+    auto click=[&](SDL_Rect b){handleMouseDown(b.x+b.w/2,b.y+b.h/2);};auto tab=[&](int i){click(l.tab(i));};auto tr=[&](){return ciphernes_nsf_get_track(core);};
+    click(l.transport(2));ok&=check(paused,"transport pause");click(l.transport(2));ok&=check(!paused,"transport resume");
+    click(l.transport(4));ok&=check(tr()==(def==count?1:def+1),"transport next");click(l.transport(0));ok&=check(tr()==def,"transport previous");
+    for(int i=0;i<10;i++)runOneFrame(true);double elapsed=ciphernes_nsf_elapsed(core);tab(1);render();ok&=check(nsfTab==1&&tr()==def&&!paused&&ciphernes_nsf_elapsed(core)==elapsed,"tab preserves playback");
+    runOneFrame(true);ok&=check(ciphernes_nsf_elapsed(core)>elapsed,"clock advances on Tracks tab");
+    click(l.track(0));ok&=check(tr()==nsfTrackOffset+1&&nsfTab==1,"select track in place");click(l.rect(570,112,206,34));ok&=check(tr()==def,"default track button");
+    if(count>9){click(l.rect(280,514,240,32));click(l.track(0));ok&=check(tr()>9,"paged track selection");click(l.rect(24,514,240,32));ok&=check(nsfTrackOffset<count-9,"page up");}
+    tab(0);click(l.transport(1));ok&=check(ciphernes_nsf_elapsed(core)==0,"restart resets elapsed");click(l.transport(3));ok&=check(paused&&ciphernes_nsf_is_stopped(core),"stop");click(l.transport(2));ok&=check(!paused&&!ciphernes_nsf_is_stopped(core),"play after stop");
+    click(l.volume());nsfVolumeDragging=false;ok&=check(nsfVolume>=49&&nsfVolume<=51,"volume slider");click(l.rect(24,474,104,28));ok&=check(muted&&nsfMuted,"mute");click(l.rect(24,474,104,28));ok&=check(!muted,"unmute");
+    for(int i=0;i<5;i++)click(l.rect(670,274+i*27,106,24));ok&=check(apuMask==0&&nsfMask==0,"five APU toggles");for(int i=0;i<5;i++)click(l.rect(670,274+i*27,106,24));ok&=check(apuMask==31,"restore APU channels");
+    click(l.rect(657,116,103,30));ok&=check(nsfInfoDialog,"info opens");click(l.rect(63,485,674,40));ok&=check(!nsfInfoDialog,"info closes");
+    tab(3);click(l.setting(0));click(l.setting(1));click(l.setting(2));click(l.setting(6));ok&=check(!nsfAutoplay&&!nsfDefaultStart&&!nsfWrap&&!nsfActivity,"settings toggles");click(l.setting(4));ok&=check(nsfDuration==120,"duration disabled without auto-next");click(l.setting(3));click(l.setting(4));click(l.setting(5));ok&=check(nsfAutoNext&&nsfDuration==180&&nsfFade==10,"auto-next duration fade controls");
+    nsfSelect(count);nsfAdvance(1);ok&=check(tr()==count,"no-wrap next");saveInputBindings();nsfAutoNext=false;nsfDuration=60;nsfFade=0;nsfVolume=0;loadInputBindings();ok&=check(nsfAutoNext&&nsfDuration==180&&nsfFade==10&&nsfVolume>=49&&nsfVolume<=51,"settings persistence");
+    click(l.rect(24,514,370,32));ok&=check(nsfAutoplay&&nsfDefaultStart&&nsfWrap&&nsfActivity&&!nsfAutoNext&&nsfDuration==120&&nsfFade==5&&nsfVolume==100,"restore settings defaults");
+    nsfSelect(def);nsfAutoNext=true;nsfDuration=0;runOneFrame(true);ok&=check(tr()==(def==count?1:def+1)&&nsfTab==3,"auto-next preserves tab");nsfAutoNext=false;nsfDuration=120;
+    tab(0);click(l.rect(406,514,370,32));ok&=check(nsfWav.active(),"player record shortcut");std::string recording=nsfWavPath;tab(2);ok&=check(nsfWav.active()&&nsfTab==2,"recording persists across tabs");for(int i=0;i<12;i++)runOneFrame(true);click(l.rect(24,245,752,45));auto wav=readBinary(recording);ok&=check(!nsfWav.active()&&wav.size()>44&&std::memcmp(wav.data(),"RIFF",4)==0&&std::memcmp(wav.data()+36,"data",4)==0,"WAV from player and recording tabs");
+    click(l.rect(280,417,240,44));ok&=check(nsfAudioFolder.empty(),"restore default folder");
+    tab(4);ok&=check(nsfTab==4&&!nsfCustomTiming&&ciphernes_nsf_get_clock(core)==1789773,"timing tab original mode");
+    auto press=[&](int sc){SDL_KeyboardEvent e{};e.keysym.scancode=SDL_Scancode(sc);handleKey(e);};
+    auto exact=[&](SDL_Rect r,const std::string& val){click(r);for(char c:val)press(c=='.'?55:c=='0'?SDL_SCANCODE_0:SDL_SCANCODE_1+c-'1');press(SDL_SCANCODE_RETURN);};
+    click(l.clockSlider());ok&=check(ciphernes_nsf_get_clock(core)==1789773&&!nsfTimingDrag,"original locks sliders");
+    click(l.rect(557,110,219,35));const double before=ciphernes_nsf_elapsed(core);const int trackBefore=tr();const auto callsBefore=ciphernes_nsf_play_calls(core);
+    exact(l.clockField(),"2000000");ok&=check(nsfCustomTiming&&ciphernes_nsf_get_clock(core)==2000000&&!nsfTimingEdit&&ciphernes_nsf_elapsed(core)==before&&tr()==trackBefore&&ciphernes_nsf_play_calls(core)==callsBefore,"exact clock edit preserves execution");
+    exact(l.playField(),"75.25");ok&=check(std::abs(ciphernes_nsf_get_play_rate(core)-75.25)<1e-6,"exact decimal PLAY rate");
+    exact(l.clockField(),"1");ok&=check(nsfTimingEdit==1&&ciphernes_nsf_get_clock(core)==2000000,"invalid clock rejected");press(SDL_SCANCODE_ESCAPE);
+    click(l.clockSlider());ok&=check(nsfTimingDrag==1&&nsfClockHz>2200000&&nsfClockHz<2300000,"clock slider");nsfTimingAt(l.clockSlider().x,w,h);ok&=check(nsfClockHz==500000&&ciphernes_nsf_get_clock(core)==500000,"clock drag endpoint");nsfTimingDrag=0;
+    click(l.playSlider());ok&=check(nsfTimingDrag==2&&ciphernes_nsf_get_play_rate(core)>124&&ciphernes_nsf_get_play_rate(core)<126,"rate slider");nsfTimingAt(l.playSlider().x+l.playSlider().w-1,w,h);ok&=check(ciphernes_nsf_get_play_rate(core)==240,"rate drag endpoint");nsfTimingDrag=0;
+    click(l.rect(40,324,720,30));click(l.rect(24+5*126,395,122,31));const double header=ciphernes_nsf_get_original_play_rate(core);ok&=check(nsfLinkedTiming&&ciphernes_nsf_get_clock(core)==3579546&&std::abs(ciphernes_nsf_get_play_rate(core)-std::clamp(header*2,10.,240.))<1e-6,"linked 200 percent preset");
+    click(l.playField());ok&=check(!nsfTimingEdit,"linked rate field disabled");
+    runOneFrame(true);ok&=check(ciphernes_nsf_elapsed(core)>before&&tr()==trackBefore,"custom timing continues track");
+    click(l.rect(338,110,211,35));ok&=check(!nsfCustomTiming&&ciphernes_nsf_get_clock(core)==1789773&&ciphernes_nsf_get_play_rate(core)==header,"original mode restores header timing");
+    click(l.rect(557,110,219,35));ok&=check(ciphernes_nsf_get_clock(core)==3579546,"custom settings retained on mode toggle");
+    const int rates[]={22050,32000,44100,48000,96000};for(int i=0;i<5;++i){click(l.rect(24+(i+1)*126,459,122,30));ok&=check(nsfSampleRequest==rates[i]&&audioSampleRate==rates[i]&&audioDevice,"SDL sample rate selection");}
+    nsfAudioFolder="NSF_UI_TEST";nsfStartWav();const std::string customWav=nsfWavPath;runOneFrame(true);click(l.rect(24+4*126,459,122,30));ok&=check(nsfWav.active()&&audioSampleRate==96000&&nsfSampleRequest==96000,"sample rate locked during WAV");
+    nsfStopWav();auto captured=readBinary(customWav);auto word32=[&](int i){return uint32_t(captured[i])|uint32_t(captured[i+1])<<8|uint32_t(captured[i+2])<<16|uint32_t(captured[i+3])<<24;};ok&=check(captured.size()>44&&word32(24)==96000&&word32(28)==192000&&word32(40)==captured.size()-44,"96 kHz WAV sample rate and data length");
+    saveInputBindings();nsfCustomTiming=nsfLinkedTiming=false;nsfClockHz=1789773;nsfSampleRequest=0;loadInputBindings();ok&=check(nsfCustomTiming&&nsfLinkedTiming&&nsfClockHz==3579546&&nsfSampleRequest==96000,"timing settings persist");
+    click(l.rect(24,514,370,32));ok&=check(!nsfCustomTiming&&!nsfLinkedTiming&&ciphernes_nsf_get_clock(core)==1789773&&ciphernes_nsf_get_play_rate(core)==header&&audioSampleRate==gameSampleBeforeNsf&&nsfSampleRequest==0,"restore original timing and output");
+    bool stateDisabled=false,recordDisabled=false;for(auto& root:menus)for(auto& item:root.items){if(item.command==CMD_SAVE_STATE)stateDisabled=!item.enabled;if(item.command==CMD_RECORD)recordDisabled=!item.enabled;}ok&=check(stateDisabled&&recordDisabled&&!actionHeld(REWIND_SPECIAL),"game-only commands disabled");
+    for(bool stretch:{false,true}){setFullscreenMode(true,stretch);sdl.GetRendererOutputSize(renderer,&w,&h);l=NsfLayout(w,h,fullscreen,stretched);tab(3);ok&=check(nsfTab==3&&l.tab(3).y>=MENU_BAR_H,"fullscreen settings reachable");tab(4);ok&=check(nsfTab==4&&l.tab(4).y>=MENU_BAR_H,"fullscreen timing reachable");tab(0);render();}setFullscreenMode(false,false);
+    sdl.GetRendererOutputSize(renderer,&w,&h);l=NsfLayout(w,h,fullscreen,stretched);tab(5);ok&=check(nsfTab==5,"mixer tab reachable");
+    click(l.rect(175,163,170,24));click(l.rect(435,163,150,24));click(l.rect(660,160,116,30));ok&=check(nsfGains[0]>=95&&nsfGains[0]<=105&&nsfPans[0]>=-5&&nsfPans[0]<=5&&nsfSolo==0,"gain pan solo controls");
+    click(l.rect(618,104,158,30));ok&=check(nsfStereo&&audioChannels==2,"stereo device");nsfStartWav();auto stereoWav=nsfWavPath;runOneFrame(true);click(l.rect(618,104,158,30));ok&=check(nsfStereo&&nsfWav.active(),"stereo locked during recording");nsfStopWav();auto stereoBytes=readBinary(stereoWav);ok&=check(stereoBytes.size()>44&&stereoBytes[22]==2&&stereoBytes[23]==0,"stereo WAV header");
+    click(l.rect(214,486,180,28));nsfSelect(tr());runOneFrame(true);click(l.rect(214,486,180,28));ok&=check(!nsfLogging&&std::filesystem::exists("NSF_UI_TEST/NSF_registers.tsv"),"register log saved");click(l.rect(594,486,182,28));ok&=check(std::filesystem::exists("NSF_UI_TEST/DMC_sample.dmc"),"DMC export saved");click(l.rect(24,486,180,28));ok&=check(!nsfStereo&&nsfSolo==-1&&audioChannels==1,"original mix restored");
+    nsfSeek(.1);while(ciphernes_nsf_seek_step(core,8)==0){}nsfSeekActive=false;paused=nsfSeekPaused;ok&=check(ciphernes_nsf_elapsed(core)>=.1&&ciphernes_nsf_elapsed(core)<.12,"seek controls execute");
+    tab(3);nsfAutoNext=true;nsfAutoMode=0;click(l.setting(7));int previous=tr();nsfAdvance(1,true);ok&=check(nsfAutoMode==1&&tr()==previous,"repeat track");click(l.setting(7));nsfAdvance(1,true);ok&=check(nsfAutoMode==2&&(count==1||tr()!=previous),"shuffle within file");nsfAutoMode=0;nsfAutoNext=false;
+    tab(2);nsfDuration=1;nsfFade=0;click(l.rect(536,491,240,54));click(l.rect(24,491,240,54));ok&=check(nsfExport.active(),"offline stems export started");while(nsfExport.active())nsfExport.pump(30);ok&=check(nsfExport.done==1&&nsfExport.status=="EXPORT COMPLETE","offline export completes");nsfDuration=120;nsfFade=5;
+    nsfSetOutputRate(48000);const int restoreRate=gameSampleBeforeNsf;
+    std::vector<uint8_t> game(16+16384+8192,0);game[0]='N';game[1]='E';game[2]='S';game[3]=0x1a;game[4]=1;game[5]=1;
+    ok&=check(loadRomImage(game.data(),game.size(),"synthetic.nes","NSF SWITCH TEST")&&!isNsf()&&ciphernes_get_state_size(core)>0,"switch back to game");ok&=check(muted&&apuMask==27&&audioSampleRate==restoreRate,"game audio settings and sample rate restored");
+    bool gameMenus=false;for(auto& root:menus)for(auto& item:root.items)if(item.command==CMD_RECORD)gameMenus=item.enabled;ok&=check(gameMenus,"game menu restored");return ok?0:31;
 }
 
 int App::runControllerSelfTest() {
@@ -3004,6 +3430,8 @@ int validateCore(const std::string& rom, int frames, bool benchmark,
     std::cout << ciphernes_get_core_version_string() << "\nAPI version: " << ciphernes_get_api_version() << "\n";
     if (ciphernes_get_api_version() != CIPHERNES_API_VERSION) { std::cerr << "Core/header API mismatch\n"; return 2; }
     CIPHERNES_Handle* core = ciphernes_create(); if (!core) return 3;
+    ciphernes_set_pal_timing(core, requestedPalTiming ? 1 : 0);
+
     PreparedRomPath prepared; std::string prepareError;
     if (!prepareRomPath(rom, prepared, prepareError)) {
         std::cerr << "Could not prepare validation ROM: " << prepareError << "\n";
@@ -3015,6 +3443,8 @@ int validateCore(const std::string& rom, int frames, bool benchmark,
         std::cerr << "Could not load validation ROM: " << rom << "\n"; ciphernes_destroy(core); return 4;
     }
     cleanupPreparedRom(prepared);
+    const double nominalFps = ciphernes_get_nominal_frame_rate(core);
+    std::cout << "Region: " << (ciphernes_get_pal_timing(core) ? "PAL" : "NTSC") << " (" << nominalFps << " nominal FPS)\n";
     if (mmc3Profile >= 0) {
         if (!ciphernes_set_mmc3_alternate_irq_revision(core, mmc3Profile)) {
             std::cerr << "The requested MMC3 IRQ revision requires a mapper 4 cartridge.\n";
@@ -3047,6 +3477,10 @@ int validateCore(const std::string& rom, int frames, bool benchmark,
         }
     }
     double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
+    if(ciphernes_is_nsf(core)){
+        std::cout<<"NSF: "<<ciphernes_nsf_get_metadata(core,0)<<"\nTrack: "<<ciphernes_nsf_get_track(core)<<"/"<<ciphernes_nsf_get_track_count(core)<<"\nEmulated seconds: "<<ciphernes_nsf_elapsed(core)<<"\nPLAY calls: "<<ciphernes_nsf_play_calls(core)<<"; completed INIT/PLAY: "<<ciphernes_nsf_completed_calls(core)<<"\nPCM samples: "<<emittedAudioSamples<<"; nonzero: "<<nonzeroAudioSamples<<"; peak: "<<maxAbsAudio<<"\nExecution-only check; NSF cartridge state and framebuffer validation not applicable.\n";
+        ciphernes_destroy(core);return captureOutput.empty()&&clocks>0&&emittedAudioSamples>0?0:5;
+    }
     const uint32_t* frame = ciphernes_get_framebuffer(core); uint32_t frameCrc = crc32(frame, NES_W * NES_H * 4u);
     const bool captureOk = captureOutput.empty() || writePng(captureOutput, frame, NES_W, NES_H);
     std::vector<uint32_t> distinct(frame, frame + NES_W*NES_H);
@@ -3064,7 +3498,7 @@ int validateCore(const std::string& rom, int frames, bool benchmark,
     std::cout << "Elapsed: " << seconds << " s, emulated FPS: " << (seconds > 0 ? frames / seconds : 0) << "\n";
     ciphernes_destroy(core);
     if (!reload || frameCrc == 0 || !captureOk) return 5;
-    if (benchmark) std::cout << "Real-time multiple: " << (seconds > 0 ? (frames / seconds) / NTSC_FPS : 0) << "x\n";
+    if (benchmark) std::cout << "Real-time multiple: " << (seconds > 0 ? (frames / seconds) / nominalFps : 0) << "x\n";
     return 0;
 }
 
@@ -3089,15 +3523,17 @@ bool enterRuntimeDirectory() {
 
 void printUsage() {
     std::cout << "CipherNES " << PLATFORM_DISPLAY_NAME << "\n"
-              << "Usage: CipherNES [game.nes|game.unf|disk.fds|disk.qd|archive.zip]\n"
-              << "       CipherNES --validate [game.nes|game.unf|disk.fds|disk.qd|archive.zip] [frames] [--mmc3-irq=nec|sharp]\n"
+              << "Usage: CipherNES [game.nes|game.unf|disk.fds|disk.qd|music.nsf|archive.zip]\n"
+              << "       CipherNES --validate [game.nes|game.unf|disk.fds|disk.qd|music.nsf|archive.zip] [frames] [--mmc3-irq=nec|sharp]\n"
               << "       CipherNES --capture-image game.nes screenshot.png [frames]  (headless)\n"
-              << "       CipherNES --benchmark [game.nes|game.unf|disk.fds|disk.qd|archive.zip] [frames] [--mmc3-irq=nec|sharp]\n"
+              << "       CipherNES --benchmark [game.nes|game.unf|disk.fds|disk.qd|music.nsf|archive.zip] [frames] [--mmc3-irq=nec|sharp]\n"
               << "       CipherNES --barcode UPC_OR_EAN_DIGITS game.nes [frames] [scan-frame]  (headless)\n"
+              << "       CipherNES --nsf-ui-test multitrack.nsf\n"
               << "       CipherNES --controller-test\n"
               << "       CipherNES --tas-branch-test owned-rom.nes\n"
-              << "       CipherNES --ui-preview output.png [game.nes|game.unf|disk.fds|disk.qd|archive.zip]\n"
+              << "       CipherNES --ui-preview output.png [game.nes|game.unf|disk.fds|disk.qd|music.nsf|archive.zip]\n"
               << "       CipherNES --sdl-runtime-test\n";
+    std::cout << "Use --region=pal or --region=ntsc with GUI or headless commands (default NTSC).\n";
     std::cout << "The GUI needs libsdl2-2.0-0. Validation and benchmarks are headless.\n";
 }
 
@@ -3105,10 +3541,21 @@ void printUsage() {
 
 int main(int argc, char** argv) {
     if(argc>1 && std::string(argv[1])=="--native-chooser-helper")return nesui::runNativeChooserHelper(argc,argv);
+    // A session-wide region option can appear before or after the command/path.
+    // Strip it so existing positional command arguments are unchanged.
+    int kept = 1;
+    for (int i = 1; i < argc; ++i) {
+        const std::string arg = argv[i];
+        if (arg == "--region=pal") requestedPalTiming = true;
+        else if (arg == "--region=ntsc") requestedPalTiming = false;
+        else if (arg.compare(0, 9, "--region=") == 0) { std::cerr << "Unsupported region: " << arg << "\n"; return 2; }
+        else argv[kept++] = argv[i];
+    }
+    argc = kept; argv[argc] = nullptr;
     std::string command = argc > 1 ? argv[1] : "";
     std::string suppliedPath, previewOutput, previewRom;
     if (!command.empty() && command[0] != '-') suppliedPath = absoluteBeforeChdir(command);
-    else if ((command == "--validate" || command == "--benchmark" || command == "--tas-branch-test" || command == "--capture-image") && argc > 2) suppliedPath = absoluteBeforeChdir(argv[2]);
+    else if ((command == "--validate" || command == "--benchmark" || command == "--tas-branch-test" || command == "--nsf-ui-test" || command == "--capture-image") && argc > 2) suppliedPath = absoluteBeforeChdir(argv[2]);
     else if (command == "--barcode" && argc > 3) suppliedPath = absoluteBeforeChdir(argv[3]);
     else if(command=="--ui-preview"&&argc>2){previewOutput=absoluteBeforeChdir(argv[2]);if(argc>3)previewRom=absoluteBeforeChdir(argv[3]);}
     if (!enterRuntimeDirectory()) return 1;
@@ -3157,6 +3604,7 @@ int main(int argc, char** argv) {
         if (!app.initialize()) return 1;
         return app.runTasBranchSelfTest(suppliedPath);
     }
+    if(command=="--nsf-ui-test"){if(suppliedPath.empty())return 2;App app;if(!app.initialize())return 1;return app.runNsfUiSelfTest(suppliedPath);}
     if (command == "--controller-test") {
         setenv("SDL_VIDEODRIVER", "dummy", 0);
         setenv("SDL_AUDIODRIVER", "dummy", 0);

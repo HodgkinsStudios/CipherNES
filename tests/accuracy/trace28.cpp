@@ -1,0 +1,3 @@
+#include "ciphernes_core.cpp"
+#include <cstdio>
+int main(int argc,char**argv){auto*h=ciphernes_create(); if(!ciphernes_load_rom(h,argv[1]))return 3;for(int t=0;t<2000000;t++){auto&b=h->bus;uint16_t a=0;bool wr=false;bool valid=b.cpuClockDivider==0&&h->cpu.upcomingBusAccess(a,wr);uint16_t pc=h->cpu.PC; if(b.cpuClockDivider==0&&h->cpu.complete()&&pc>=0x400&&pc<0x500&&t>355000&&t<355300)printf("I %d %04x %02x %02x %02x A=%02x X=%02x Y=%02x P=%02x\n",t,pc,b.cpuRead(pc,true),b.cpuRead(pc+1,true),b.cpuRead(pc+2,true),h->cpu.A,h->cpu.X,h->cpu.Y,h->cpu.P); b.clock();if(valid&&wr&&a>=0x5000&&!(a>=0x6000&&a<0x8000))printf("%d PC=%04x W %04x=%02x banks=%02x,%02x\n",t,pc,a,b.cpuOpenBus,b.cpuRead(0xbfff,true),b.cpuRead(0xffff,true));}}

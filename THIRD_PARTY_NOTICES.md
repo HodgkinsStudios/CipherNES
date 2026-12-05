@@ -2,7 +2,7 @@
 
 CipherNES is distributed under the MIT License in `LICENSE`.
 
-CipherNES was developed and validated using public NES hardware documentation plus independent test and reference projects. The public source repository deliberately includes no `TEST_ROMS/` directory, independent test-ROM binaries, external test runners or external diagnostic development tools; those remain outside release sources. The included ROM-free regression programs are project source, not bundled third-party ROMs. External ROM and diagnostic-tool licenses and redistribution rights have not been confirmed; they are not covered by the CipherNES MIT license. Review permissions before redistributing any external fixtures.
+CipherNES was developed and validated using public NES hardware documentation plus independent test and reference projects. The public source repository deliberately includes no `TEST_ROMS/` directory, independent test-ROM binaries, third-party test runners or third-party diagnostic development tools; those remain outside release sources. The included ROM-free regression programs are project source, not bundled third-party ROMs. External ROM and diagnostic-tool licenses and redistribution rights have not been confirmed; they are not covered by the CipherNES MIT license. Review permissions before redistributing any external fixtures.
 
 ## AccuracyCoin / TriCNES
 
@@ -19,7 +19,7 @@ AprNes was consulted as an additional behavioral reference while resolving DMC/D
 
 ## NESdev
 
-The NESdev Wiki and community documentation were used as hardware references for the Ricoh 2A03/2C02, cartridge mappers, Famicom Disk System, and related behavior.
+The NESdev Wiki and community documentation were used as hardware references for the Ricoh 2A03/2C02, cartridge mappers, Famicom Disk System, and related behavior, including NSF, NSF2, NSFe, expansion audio, PAL timing and Vaus protocols.
 
 - Documentation: `https://www.nesdev.org/wiki/Nesdev_Wiki`
 
@@ -41,3 +41,10 @@ Taito TC0690 factual board identity CRC records from the same NES 2.0 catalog; t
 ## CipherSMS desktop frontend
 
 The native GTK chooser and desktop UI conventions were adapted from CipherSMS v0.4 source (MIT, Copyright © 2026 HodgkinsStudios).
+
+## NSF playback verification
+
+Game Music Emu was used as an independent playback comparison for the two multitrack NSF fixtures; no Game Music Emu library or code is bundled in CipherNES.
+
+- Project: `https://github.com/libgme/game-music-emu`
+- Format references: `https://www.nesdev.org/wiki/NSF`, `https://www.nesdev.org/wiki/NSF2`, `https://www.nesdev.org/wiki/NSFe`

@@ -28,9 +28,11 @@ Linux defaults to the fixed `~/.local/share` directory. `CIPHERNES_RUNTIME_DIR` 
 
 For FDS, place an owner-supplied, legally obtained **8192-byte** `disksys.rom` in the per-user `bios/` subdirectory. Do not bundle firmware with executable or source artifacts.
 
-## Peripheral regression test
+## Regression tests
 
-Run `bash tests/build_zapper_test.sh` for the ROM-free Zapper bus, beam timing, trigger, viewport and state/API regression. This uses the normal non-LTO build.
+Run `CIPHERNES_JOBS=4 bash tests/build_all_regressions.sh` for all 32 ROM-free hardware/runtime tests. Each executable runs in a fresh working directory. Run `bash tests/build_zapper_test.sh` for the focused Zapper regression. These use a non-LTO build. See [accuracy](ACCURACY.md) for exact-hash external test-ROM evidence and [diagnostic harnesses](../tests/accuracy/README.md) for reproduction.
+
+Precompiled Linux release archives include `CipherNES` and a launcher. The manually dispatched `.github/workflows/release-v1.2.yml` workflow targets Ubuntu 24.04 x86-64, runs ROM-free regressions, builds and packages the selected main commit, and publishes only when explicitly dispatched; local builds are recommended for older distributions or incompatible libraries. No compiler is required for the binary archive. Install SDL2 and optional GTK3 runtime dependencies, extract, and run `./CipherNES` (or the included launcher).
 
 ## Source hygiene
 

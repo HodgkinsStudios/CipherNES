@@ -193,7 +193,7 @@ void Mapper019::stepAudio() {
     const uint8_t index = uint8_t((uint32_t(phase >> 16u) + chipRam[base + 6u]) & 0xFFu);
     const uint8_t waveByte = chipRam[index >> 1u];
     const int wave = (index & 1u) ? (waveByte >> 4u) : (waveByte & 0x0F);
-    heldOutput = float((wave - 8) * (chipRam[base + 7u] & 0x0Fu));
+    heldOutput = float((wave - 8) * int(chipRam[base + 7u] & 0x0Fu));
     if (currentChannel == first) currentChannel = 7;
     else --currentChannel;
 }

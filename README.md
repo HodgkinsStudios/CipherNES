@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/CHANGELOG.md"><img alt="Version 1.1.1" src="https://img.shields.io/badge/version-v1.1.1-2563eb?style=flat-square" /></a>
+  <a href="docs/CHANGELOG.md"><img alt="Version 1.2" src="https://img.shields.io/badge/version-v1.2-2563eb?style=flat-square" /></a>
   <img alt="Linux" src="https://img.shields.io/badge/platform-Linux-475569?style=flat-square" />
   <img alt="C++" src="https://img.shields.io/badge/language-C%2B%2B-00599C?style=flat-square" />
   <img alt="AccuracyCoin 147 of 147" src="https://img.shields.io/badge/AccuracyCoin-147%2F147-16803c?style=flat-square" />
@@ -32,7 +32,7 @@
 
 CipherNES is an independent native C++ emulator of the Nintendo Entertainment System and Famicom, built around a hardware-oriented emulation core and a Linux SDL2 desktop frontend. Its focus is faithful CPU, PPU, APU, bus and cartridge behavior, with practical tools for playing, testing and recording games.
 
-**Version 1.1.1** focuses on a frontend refresh for the Linux build, matching the CipherSMS v0.4 desktop menu layout and visual style while preserving the existing NES emulation core except for the Zapper implementation. It also includes selectable mouse-controlled NES Zapper light-gun support on either controller port and preserves the established ROM-by-ROM startup compatibility register.
+**Version 1.2** adds cartridge and PPU/DMA accuracy improvements, experimental PAL console timing, core-level Vaus support, and a native NSF/NSFe/NSF2 music player with expansion audio, custom timing, mixing, analysis and WAV export. The Linux desktop layout and existing game tools are preserved.
 
 <p align="center">
   <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><strong>Browse releases</strong></a>
@@ -45,8 +45,8 @@ CipherNES is an independent native C++ emulator of the Nintendo Entertainment Sy
 <table>
   <tr>
     <td align="center"><strong>147 / 147</strong><br />AccuracyCoin tests passed</td>
-    <td align="center"><strong>10,783</strong><br />ROM candidates screened</td>
-    <td align="center"><strong>81.91%</strong><br />Confirmed startup compatibility (excluding bad dumps/overdumps)</td>
+    <td align="center"><strong>5,853</strong><br />ROM candidates counted (10,783 screened)</td>
+    <td align="center"><strong>82.18%</strong><br />Recorded startup compatibility<br />(historical + targeted retests)</td>
   </tr>
 </table>
 
@@ -54,10 +54,11 @@ CipherNES is an independent native C++ emulator of the Nintendo Entertainment Sy
 
 | Emulation | Desktop experience |
 | :--- | :--- |
-| NTSC-oriented CPU, PPU, APU, DMA and interrupt behavior | Keyboard, gamepad and mouse-controlled Zapper support, hot-plugging and remappable controls with refreshed frontend presentation |
+| NTSC CPU, PPU, APU, DMA and interrupt behavior; experimental opt-in PAL timing | Keyboard, gamepad and mouse-controlled Zapper support, hot-plugging and remappable controls with refreshed frontend presentation |
 | Cartridge mappers and board variants, iNES, NES 2.0 and supported UNIF images | Windowed, aspect-correct fullscreen and stretched fullscreen |
 | ZIP ROM loading and battery-backed saves | Five persistent save-state slots, rewind and fast-forward |
 | Famicom Disk System support with user-supplied BIOS | Game Genie, TAS input recording, screenshots and video capture |
+| NTSC NSF v1, NSF2 and NSFe playback, bank switching and six expansion audio adapters (synthetic-tested) | Six-tab NSF player with metadata, independent timing, mixer and scopes, seeking, WAV recording, batch export and stems |
 | Native frame, audio and state API | Native file chooser, per-user configuration, saves and recordings |
 
 Mapper registration does not imply verified support for every board variant. See the [core architecture](docs/ARCHITECTURE.md) for implementation details and known limitations.
@@ -66,7 +67,7 @@ Mapper registration does not imply verified support for every board variant. See
 
 ### AccuracyCoin — 147 / 147
 
-All 147 scored tests passed on the released **CipherNES v1.1** core using AccuracyCoin by Chris Siebert. A separate regression run on the v1.1.1 core reproduced the same final results screen at frames 4,800, 5,400 and 6,000 with standard controllers selected.
+All 147 scored tests pass on the v1.2 core using AccuracyCoin by Chris Siebert. The final native framebuffer exactly matches the earlier v1.1 reference.
 
 <p align="center">
   <img src="assets/screenshots/accuracycoin-147-of-147.png" width="512" alt="Actual CipherNES v1.1 AccuracyCoin final results screen: Tests passed 147 / 147" />
@@ -77,8 +78,8 @@ All 147 scored tests passed on the released **CipherNES v1.1** core using Accura
 | :--- | :--- |
 | Scored tests | **147 / 147 passed (100%)** |
 | Failed / skipped | 0 / 0 |
-| Target | NTSC |
-| Core API / state format | 13 / 17 (v1.1.1); 12 / 16 (v1.1 reference) |
+| Target | NTSC (PAL tested separately) |
+| Core API / game state format | 18 / 20 (v1.2) |
 
 <details>
 <summary>Reproduction and provenance</summary>
@@ -88,51 +89,53 @@ All 147 scored tests passed on the released **CipherNES v1.1** core using Accura
 - AccuracyCoin source archive revision: `fa5e13463e497626cc3c460662f9d56a08d75603`.
 - Test ROM SHA-256: `76081aeafa8e0df857eb7cace90a826cb562282aabed3b42123d5b8bd9a9d622`.
 - Linux non-LTO builds, default power-on profile and isolated runtime. The v1.1.1 regression includes the Zapper implementation; standard controllers were selected. Headless API ran 6,000 frames with Start held during frames 301–305 to invoke the full suite. Audio generation was enabled and samples drained.
-- Identical final framebuffer at frames 4,800, 5,400 and 6,000. Capture is native 256×240 output enlarged 3× with nearest-neighbor scaling, without retouching.
+- v1.2 final native framebuffer at 6,000 frames: `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1`. Earlier reference matched at frames 4,800, 5,400 and 6,000. Capture is native 256×240 output enlarged 3× with nearest-neighbor scaling, without retouching.
 - Screenshot SHA-256: `4c5992259b15134eb9c694c1a18e7637bb6568502ef3320ba122538b98085b7b`.
 
 </details>
 
-AccuracyCoin is an NTSC hardware-accuracy suite, not a guarantee of complete NES hardware accuracy. The compatibility register is historical; the v1.1.1 AccuracyCoin regression is separate from that startup screening. The Zapper regression uses synthetic tests; commercial light-gun gameplay and analog sensor calibration remain unverified. PAL timing, specialist peripherals, analog video and rare board behaviors remain areas for further verification.
+AccuracyCoin is an NTSC hardware-accuracy suite, not a guarantee of complete NES hardware accuracy. The compatibility register combines historical screening with limited targeted v1.2 retests; the AccuracyCoin regression is separate from that screening. The Zapper regression uses synthetic tests; commercial light-gun gameplay and analog sensor calibration remain unverified. PAL-specific video and mapper behavior, specialist peripherals, analog video and rare board behaviors remain areas for further verification.
 
-### Extended test ROM baseline — 309 files
+### Extended test ROM baseline — 292 NTSC-focused files
 
 | Test ROM result | Files |
 | :--- | ---: |
-| **PASS** | **174** |
-| FAIL | 2 |
-| UNVERIFIED | 133 |
-| **Total** | **309** |
+| **PASS** | **206** |
+| FAIL | 6 |
+| LOAD_FAIL | 1 |
+| UNVERIFIED | 79 |
+| UNSUPPORTED_FORMAT | 0 |
+| **Total** | **292** |
 
-The December 3, 2026 v1.1.1 baseline includes AccuracyCoin as one ROM (147/147 individual tests), with 174 of 176 scored files passing (98.86%). The two failures are UNIF loader rejections; 133 files remain unverified. This is not an overall hardware-accuracy percentage.
+206 of 213 scored entries pass (96.71%); this is not an overall hardware-accuracy percentage. AccuracyCoin counts as one file. All 13 original NSF files were exercised (12 PASS, 1 FAIL); 32 ROM-free regressions pass. The primary register is a cumulative result, not a fresh full resweep. Release preparation repeated AccuracyCoin, all 13 NSF diagnostics and 32 ROM-free regressions. PAL-specific tests are excluded: [16 separate entries](docs/PAL_TEST_ROM_RESULTS.csv) (11 PASS, 1 FAIL, 4 UNVERIFIED). [Two FDS diagnostics](docs/FDS_TEST_ROM_RESULTS.csv) are separately recorded as unverified because they require an owner-supplied BIOS.
 
-**[Browse the full accuracy register](docs/ACCURACY.md)** — filenames, SHA-256 hashes, individual results, evidence, prerequisites and limitations.
+**[Browse the full accuracy register](docs/ACCURACY.md)** — original filenames, SHA-256 hashes, verdicts, evidence, prerequisites and limitations.
 
 ## Compatibility
 
-The completed v1.1 startup screening covers **10,783 original ROM candidates**. Of these, **5,853** have neither a bad-dump nor an overdump label and are included in the primary compatibility chart. Every candidate is identified by filename and SHA-256, allowing exact matching regardless of how a ROM has been renamed.
+The completed v1.1 startup screening covers **10,783 original ROM candidates**, including variants, hacks, diagnostics and questionable dumps. The v1.2 quick chart counts **5,853** candidates after excluding **4,930** bad/overdump-labeled originals (overlap counted once). Every candidate remains identified by filename and SHA-256.
 
 | Startup result | Count | Share |
 | :--- | ---: | ---: |
-| **PASS** | **4,794** | **81.91%** |
-| GRAPHICS_FAIL | 107 | 1.83% |
+| **PASS** | **4,810** | **82.18%** |
+| GRAPHICS_FAIL | 95 | 1.62% |
 | LOAD_FAIL | 18 | 0.31% |
-| INCONCLUSIVE | 934 | 15.96% |
+| INCONCLUSIVE | 930 | 15.89% |
 | BOOT_FAIL / CRASH / TIMEOUT | 0 | 0.00% |
 | **Total** | **5,853** | **100.00%** |
 
-A PASS establishes a recognizable title screen, menu or equivalent startup milestone, not full gameplay. Inconclusive results require further investigation. The primary count does not imply every included ROM is a verified good dump. Five non-ROM extras are separately inventoried and excluded from all ROM counts. These results are inherited from the v1.1 baseline; v1.1.1 has not undergone a new full ROM sweep.
+A PASS establishes a recognizable title screen, menu or equivalent startup milestone, not full gameplay. Inconclusive results require further investigation. Dump-quality flags do not establish emulator defects; other malformed files may remain in the count. Five non-ROM extras are separately inventoried and excluded. Results combine the historical v1.1 baseline with documented v1.2 targeted retests, not a new full v1.2 sweep. See [problem ROMs](docs/PROBLEM_ROMS.md).
 
 ### Bad ROMs — bad dumps and overdumps (excluded)
 
-| Dump classification | Count | PASS | GRAPHICS_FAIL | LOAD_FAIL | INCONCLUSIVE |
+| Dump classification | Files | PASS | GRAPHICS_FAIL | LOAD_FAIL | INCONCLUSIVE |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | Bad dump only | 2,579 | 1,546 | 125 | 254 | 654 |
 | Overdump only | 2,297 | 1,899 | 47 | 4 | 347 |
 | Both labels | 54 | 37 | 3 | 0 | 14 |
 | **Total excluded** | **4,930** | **3,482** | **175** | **258** | **1,015** |
 
-These catalog-labeled bad ROMs or oversized/noncanonical dumps are unsuitable as reliable compatibility references and are excluded from the primary count and percentage. Labels are not independent proof of corrupted cartridge data; neither a PASS nor a failure establishes dump validity or an emulator defect. Files carrying both labels are counted once. Historical results and hashes are retained in the [separate excluded-ROM register](docs/COMPATIBILITY.md#excluded-bad-roms-and-overdumps).
+These catalog-labeled bad ROMs/overdumps are excluded from primary compatibility statistics. Labels are not independent proof of corruption; all original filenames and hashes remain in the [separate excluded-ROM register](docs/COMPATIBILITY.md#excluded-bad-roms-and-overdumps).
 
 **[Browse the complete compatibility register](docs/COMPATIBILITY.md)** — all filenames, hashes, statuses, mapper summaries and testing methodology. For the large table, use GitHub's raw-file view or download the source archive.
 
@@ -146,6 +149,8 @@ sha256sum your-rom.nes
 
 ### Linux / Ubuntu
 
+For a precompiled release, download the Linux x86-64 ZIP from [Releases](https://github.com/HodgkinsStudios/CipherNES/releases), extract it and run `./run_ciphernes.sh` or `./CipherNES`. Install the SDL2 runtime and optional GTK3 chooser if needed. If your system libraries are older than those used to build the binary, use the source build below.
+
 Download and extract the source archive from [Releases](https://github.com/HodgkinsStudios/CipherNES/releases), or clone the repository. From the source directory:
 
 ```bash
@@ -157,7 +162,7 @@ sudo apt install -y build-essential libsdl2-2.0-0 zlib1g libgtk-3-0
 
 The executable is written to `build/ubuntu/bin/CipherNES`. The build enables LTO by default; set `CIPHERNES_LTO=0` for faster development builds. Code::Blocks users can open `CipherNES_Ubuntu.cbp` and select Release. The runtime-loaded GTK3 native chooser has a `zenity` / `kdialog` fallback.
 
-Open a legally obtained ROM using **File → Load ROM**. FDS requires a separately supplied, legally obtained 8 KiB BIOS (File → Import FDS BIOS). See the [build guide](docs/BUILDING.md) and [user guide](docs/USER_GUIDE.md).
+Open a legally obtained ROM using **File → Load ROM**, or music via **File → Load NSF**. FDS requires a separately supplied, legally obtained 8 KiB BIOS (File → Import FDS BIOS). See the [build guide](docs/BUILDING.md) and [user guide](docs/USER_GUIDE.md).
 
 ### Controls
 
@@ -171,6 +176,14 @@ Open a legally obtained ROM using **File → Load ROM**. FDS requires a separate
 
 User data is stored under `~/.local/share/HodgkinsStudios/CipherNES/`.
 
+## NSF music player
+
+<p align="center">
+  <img src="assets/screenshots/nsf-mixer.png" width="512" alt="Actual CipherNES v1.2 NSF Mix / Analysis interface" />
+</p>
+
+The six-tab player supports track selection, original or custom clock/PLAY timing, PCM sample-rate control, creative stereo mixing, seeking, register logs, DMC extraction, live WAV recording and offline batch/stem export. NTSC NSF v1, NSF2 and NSFe playback and all six legacy expansion adapters are implemented; extended formats and expansion sound have focused synthetic coverage, not exhaustive music-file or analog validation. PAL NSF is deferred. No playlists or favorites. See the [player guide](docs/USER_GUIDE.md#nsf-music-player) for controls and limitations.
+
 ## Architecture
 
 ```text
@@ -181,6 +194,7 @@ Linux desktop frontend (SDL2)
   CPU / PPU / APU / bus / DMA
              |
    Cartridge boards and FDS
+             + NSF playback machine (separate CPU/APU)
 ```
 
 The frontend manages display, sound devices, input and user-facing tools. Hardware emulation resides in `CipherNES_Core/`, with the native interface declared in `ciphernes_core.h`.
@@ -192,8 +206,10 @@ The frontend manages display, sound devices, input and user-facing tools. Hardwa
 | [User guide](docs/USER_GUIDE.md) | Controls, storage, save states and recording |
 | [Build guide](docs/BUILDING.md) | Dependencies, compiler options and setup |
 | [Architecture](docs/ARCHITECTURE.md) | Hardware modules, mapper implementation and limitations |
-| [Accuracy](docs/ACCURACY.md) | AccuracyCoin and SHA-256-indexed test ROM baseline |
-| [Compatibility](docs/COMPATIBILITY.md) | Complete SHA-256-indexed startup results, with bad ROMs separated |
+| [Accuracy register](docs/ACCURACY.md) | Detailed test ROM results and verification scope |
+| [Compatibility](docs/COMPATIBILITY.md) | Complete SHA-256-indexed startup results |
+| [Problem ROMs](docs/PROBLEM_ROMS.md) | Exact-hash unresolved startup worklist |
+| [Dump quality](docs/DUMP_QUALITY.md) | Separately indexed bad/overdump-labeled originals |
 | [Changelog](docs/CHANGELOG.md) | Version history and release notes |
 
 ## Acknowledgements

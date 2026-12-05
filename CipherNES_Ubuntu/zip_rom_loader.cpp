@@ -1,3 +1,4 @@
+#include "../CipherNES_Core/nsf_memory.h"
 #include "zip_rom_loader.h"
 
 #include <algorithm>
@@ -48,7 +49,7 @@ bool hasSuffix(const std::string& value, const char* suffix) {
 }
 
 bool isSupportedRomName(const std::string& name) {
-    return hasSuffix(name, ".nes") || hasSuffix(name, ".unf") || hasSuffix(name, ".unif") || hasSuffix(name, ".fds") || hasSuffix(name, ".qd");
+    return hasSuffix(name, ".nes") || hasSuffix(name, ".unf") || hasSuffix(name, ".unif") || hasSuffix(name, ".fds") || hasSuffix(name, ".qd") || (hasSuffix(name, ".nsf") || hasSuffix(name, ".nsfe") || hasSuffix(name, ".nsf2"));
 }
 
 bool isInesImage(const std::vector<unsigned char>& data) {
@@ -68,6 +69,7 @@ bool isQdImage(const std::vector<unsigned char>& data) {
 }
 
 bool isSupportedRomImage(const std::string& name, const std::vector<unsigned char>& data) {
+    if ((hasSuffix(name, ".nsf") || hasSuffix(name, ".nsfe") || hasSuffix(name, ".nsf2"))) { NsfMemory nsf;return nsf.parse(data.data(),data.size()); }
     if (hasSuffix(name, ".nes")) return isInesImage(data);
     if (hasSuffix(name, ".unf") || hasSuffix(name, ".unif")) return data.size() >= 32 && data[0]=='U' && data[1]=='N' && data[2]=='I' && data[3]=='F';
     if (hasSuffix(name, ".fds")) return isFdsImage(data);
@@ -280,7 +282,7 @@ bool parseEntries(const std::vector<unsigned char>& archive, std::vector<Entry>&
         pos = next;
     }
     if (entries.empty()) {
-        errorText = "The ZIP archive does not contain a supported .nes, .unf, .unif, .fds, or .qd image.";
+        errorText = "The ZIP archive does not contain a supported .nes, .unf, .unif, .fds, .qd, or NSF/NSFe image.";
         return false;
     }
     return true;
@@ -341,7 +343,7 @@ bool extractEntry(const std::vector<unsigned char>& archive, const Entry& entry,
 
 } // namespace
 
-bool loadNesRomFromZip(const std::string& archivePath, ZipRomLoadResult& result, std::string& errorText) {
+bool loadNesRomFromZip(const std::string& archivePath, ZipRomLoadResult& result, std::string& errorText, bool nsfOnly) {
     result = ZipRomLoadResult();
     errorText.clear();
     const std::vector<unsigned char> archive = readFile(archivePath, errorText);
@@ -361,6 +363,7 @@ bool loadNesRomFromZip(const std::string& archivePath, ZipRomLoadResult& result,
     ZlibApi zlib;
     std::string lastError;
     for (size_t i = 0; i < entries.size(); ++i) {
+        if(nsfOnly&&!(hasSuffix(entries[i].name,".nsf")||hasSuffix(entries[i].name,".nsfe")||hasSuffix(entries[i].name,".nsf2")))continue;
         std::vector<unsigned char> rom;
         std::string entryError;
         if (!extractEntry(archive, entries[i], zlib, rom, entryError)) {
@@ -380,6 +383,6 @@ bool loadNesRomFromZip(const std::string& archivePath, ZipRomLoadResult& result,
         }
         return true;
     }
-    errorText = lastError.empty() ? "No valid NES/FDS/QD image could be extracted from the ZIP archive." : lastError;
+    errorText = lastError.empty() ? "No valid NES/FDS/QD/NSF image could be extracted from the ZIP archive." : lastError;
     return false;
 }

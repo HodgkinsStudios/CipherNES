@@ -1,0 +1,58 @@
+name: Publish CipherNES v1.2
+
+# Manual release only: pushing the prepared source does not publish anything.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ciphernes-v1.2-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout selected main commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y build-essential zlib1g-dev zip python3
+      - name: Verify version and ROM-free regressions
+        env:
+          CIPHERNES_JOBS: '2'
+        run: |
+          set -euo pipefail
+          test "$(cat VERSION)" = "1.2"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          bash tests/build_all_regressions.sh
+      - name: Build optimized Linux release
+        env:
+          CIPHERNES_JOBS: '2'
+        run: |
+          set -euo pipefail
+          ./build_ubuntu.sh
+          bash scripts/package_linux_release.sh build/ubuntu/bin/CipherNES dist
+          git archive --format=zip --prefix=CipherNES/ HEAD -o dist/CipherNES-v1.2-source.zip
+          (cd dist && sha256sum CipherNES-v1.2-linux-x86_64.zip CipherNES-v1.2-source.zip > SHA256SUMS.txt)
+          awk '/^## v1\.2$/{f=1;next} /^## /&&f{exit} f' docs/CHANGELOG.md > dist/release-notes.md
+          test -s dist/release-notes.md
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v1.2 >/dev/null 2>&1; then
+            echo "Release already exists; leaving it unchanged."
+            exit 0
+          fi
+          if git ls-remote --exit-code --tags origin refs/tags/v1.2 >/dev/null 2>&1; then
+            echo "Tag v1.2 exists without a visible release; verify the tag manually before publishing."
+            exit 1
+          fi
+          gh release create v1.2 --target "$GITHUB_SHA" --title "CipherNES v1.2" --notes-file dist/release-notes.md dist/CipherNES-v1.2-linux-x86_64.zip dist/CipherNES-v1.2-source.zip dist/SHA256SUMS.txt

@@ -21,11 +21,15 @@ public:
     uint8_t ppuRead(uint16_t addr, bool readOnly = false);
     void ppuWrite(uint16_t addr, uint8_t data);
 
+    void setPalTiming(bool enabled) { palTiming = enabled; }
+    int preRenderLine() const { return palTiming ? 311 : 261; }
     void reset();
     void clock();
     int16_t currentScanline() const { return scanline; }
     int16_t currentCycle() const { return cycle; }
 
+    // NTSC 2C02 outputs pixel 0 at dot 4, after three pipeline dots.
+    static constexpr int VideoOutputDelay = 3;
     // Frame output (ARGB)
     bool frame_complete = false;
     const std::array<uint32_t, 256 * 240>& getFrame() const { return frame; }
@@ -44,8 +48,11 @@ public:
     // Captures the pre-render odd-frame dot-skip decision at frame boundaries.
     bool pendingOddFrameSkip() const { return odd_frame_skip_pending; }
     void restorePendingOddFrameSkip(bool pending) { odd_frame_skip_pending = pending; }
+    void saveVideoPipeline(std::vector<uint8_t>& out) const;
+    bool loadVideoPipeline(const uint8_t*& p, const uint8_t* end, bool present);
 
 private:
+    bool palTiming = false;
     std::shared_ptr<Cartridge> cartridge;
     Cartridge* cartridgeRaw = nullptr;
     bool cartridgeUsesFetchHooks = false;
@@ -173,6 +180,9 @@ private:
     // derived from tbl_palette + the grayscale mask and is never serialized.
     std::array<uint32_t, 32> palette_color_cache{};
 
+    // Palette addresses in flight from the pixel multiplexer to video output.
+    std::array<uint8_t, VideoOutputDelay> video_palette_pipeline{};
+
     // Framebuffer
     std::array<uint32_t, 256 * 240> frame{};
 
@@ -252,7 +262,7 @@ private:
     // Helpers
     bool renderingEnabled() const { return mask.render_background || mask.render_sprites; }
     bool renderingFetchActive() const {
-        return renderingEnabled() && ((scanline >= 0 && scanline < 240) || scanline == 261);
+        return renderingEnabled() && ((scanline >= 0 && scanline < 240) || scanline == preRenderLine());
     }
 
     void incrementScrollX();
@@ -271,8 +281,9 @@ private:
     uint8_t readOAM(uint8_t index) const;
     uint8_t cpuReadOAMData() const;
     bool oamWriteBlockedByRendering() const;
+    bool palOamRefreshActive() const { return palTiming && scanline >= 265 && scanline <= 310; }
 
-    uint32_t getColorFromPaletteRam(uint8_t palette, uint8_t pixel);
+    uint8_t pixelPaletteAddress(uint8_t palette, uint8_t pixel);
     void rebuildPaletteColorCache();
     void updatePaletteColorCacheEntry(uint8_t addr);
     void driveOpenBus(uint8_t value, uint8_t mask = 0xFF);

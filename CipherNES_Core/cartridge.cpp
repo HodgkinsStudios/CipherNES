@@ -109,7 +109,10 @@ static bool normalizeUnif(const std::vector<uint8_t>& in, std::vector<uint8_t>& 
     // Only board types with a corresponding implemented mapper are listed.
     // TLROM has no WRAM; the remaining boards are ROM-based discrete/ASIC carts.
     uint16_t mapper;
-    if (board=="NES-TLROM" || board=="HVC-TLROM" || board=="TLROM") mapper=4;
+    const bool nrom128 = board=="NES-NROM-128" || board=="HVC-NROM-128" || board=="NROM-128";
+    const bool nrom256 = board=="NES-NROM-256" || board=="HVC-NROM-256" || board=="NROM-256";
+    if (nrom128 || nrom256) mapper=0;
+    else if (board=="NES-TLROM" || board=="HVC-TLROM" || board=="TLROM") mapper=4;
     else if (board=="UNL-SA-72008" || board=="SA-72008") mapper=133;
     else if (board=="BMC-NOVELDIAMOND9999999IN1" || board=="NOVELDIAMOND9999999IN1") mapper=201;
     else if (board=="BTL-MARIO1-MALEE2" || board=="MARIO1-MALEE2") mapper=55;
@@ -131,6 +134,12 @@ static bool normalizeUnif(const std::vector<uint8_t>& in, std::vector<uint8_t>& 
         pbytes.insert(pbytes.end(),prg[i].begin(),prg[i].end());
         cbytes.insert(cbytes.end(),chr[i].begin(),chr[i].end());
     }
+    // Standard NROM has one PRG and one CHR chip, no PRG RAM, and fixed H/V
+    // nametable wiring. Require explicit wiring rather than invent a default.
+    if (mapper==0 && (pbytes.size()!=(nrom128?0x4000u:0x8000u) ||
+        prg[0].size()!=pbytes.size() || cbytes.size()!=0x2000u ||
+        chr[0].size()!=cbytes.size() || (mirroring!=0 && mirroring!=1)))
+        return fail("unsupported NROM chip geometry or mirroring");
     // Supervision uses 2 MiB game ROM and a 32 KiB menu EPROM at the end
     // of this UNIF layout. Mapper053 already supports the menu-last layout.
     if (mapper==53 && (pbytes.size()!=0x208000u || !cbytes.empty() ||
@@ -354,7 +363,13 @@ Cartridge::Cartridge(const std::string& nesFilePath, const std::string& saveIden
     const bool archaicStamp = legacyGeometry &&
         (std::memcmp(rawHeader + 10, "Ni0330", 6) == 0 ||
          std::memcmp(rawHeader + 7, "TWO BUMS", 9) == 0);
-    if (std::memcmp(rawHeader + 7, "DiskDude!", 9) == 0 ||
+    // A legacy patcher stamp occupies all nine mapper/reserved bytes.
+    // The observed 127-byte tail is not part of the declared cartridge.
+    const bool diskasterStamp = rawHeader[4] != 0 &&
+        wholeImage.size() >= legacySize && wholeImage.size() - legacySize <= 128u &&
+        std::memcmp(rawHeader + 7, "Diskaster", 9) == 0;
+    const bool diskDudeStamp = std::memcmp(rawHeader + 7, "DiskDude!", 9) == 0;
+    if (diskDudeStamp || diskasterStamp ||
         std::memcmp(rawHeader + 7, "demiforce", 9) == 0 || archaicStamp)
         std::memset(reinterpret_cast<uint8_t*>(&header) + 7, 0, 9);
 
@@ -432,6 +447,19 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
     familyKeyboardDefault = legacyFamilyRam != 0 ||
         (isNes2 && (header.padding[4] & 0x3Fu) == 0x23u);
 
+    // The translated Ninja Kid payload retains CNROM's 32 KiB PRG and
+    // 32 KiB CHR geometry, but a DiskDude stamp plus incorrect low mapper
+    // nibble made it appear to be NROM. Confirm the complete payload CRC;
+    // do not infer a mapper from excess CHR alone (many are overdumps).
+    // The original NES-NK-USA board is documented as vertical CNROM.
+    // https://nesdir.github.io/mapper3.html (original CRC 02CC3973).
+    if (diskDudeStamp && !isNes2 && mapper == 0u && !hasTrainer &&
+        prgBankCount == 2u && chrBankCount == 4u &&
+        wholeImage.size() == 16u + 64u*1024u + 128u &&
+        crc32Bytes(wholeImage.data()+16u, 64u*1024u) == 0xD60E10AAu) {
+        mapper = 3u; mirror = Mirror::VERTICAL;
+    }
+
     // Exact legacy dump metadata: YS-612 (Mapper 43) and VT5201/T3H53
     // (Mapper 59, formerly 60). These oversized NROM declarations cannot
     // represent their physical bank decoders. Keep original ROM data intact.
@@ -505,6 +533,18 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
         crc32Bytes(wholeImage.data()+16u, 40u*1024u) == 0x2BE254E9u;
     if (cataloguedNrom) { mapper = 0u; mirror = Mirror::VERTICAL; batteryBacked = false; }
 
+    // The two independently documented AVE-NINA-06 revisions use fixed
+    // vertical CIRAM wiring, not the HES NTD-8 programmable mirroring latch.
+    // NesCartDB profiles 962 and 1447: combined CRCs BEE54426 and 8EAB381C.
+    // Require exact complete legacy payload geometry; never override NES 2.0.
+    if (!isNes2 && mapper == 113u && !hasTrainer && prgBankCount == 4u &&
+        chrBankCount == 8u && wholeImage.size() == 16u + 128u*1024u) {
+        const uint32_t crc = crc32Bytes(wholeImage.data()+16u, 128u*1024u);
+        if (crc == 0xBEE54426u || crc == 0x8EAB381Cu) {
+            mapper = 79u; mirror = Mirror::VERTICAL; batteryBacked = false;
+        }
+    }
+
     // Sachen SA-0036 uses D7 CHR selection rather than the HES NTD-8 latch.
     if (!isNes2 && mapper == 113u && !hasTrainer && prgBankCount == 2u &&
         chrBankCount == 2u && wholeImage.size() == 16u + 48u*1024u &&
@@ -557,7 +597,14 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
         prgBankCount == 8u && chrBankCount == 1u && wholeImage.size() == 16u + 136u*1024u &&
         crc32Bytes(wholeImage.data()+16u, 128u*1024u) == 0xA5E0208Au &&
         crc32Bytes(wholeImage.data()+16u+128u*1024u, 8u*1024u) == 0x9D988209u;
-    if (legacyPc10InstructionRom) chrBankCount = 0u;
+    // MAME pc_moglf: ug-u4 game PRG and ug-u2 Z80 instruction ROM.
+    // This MMC1 cartridge still requires game-side WRAM; unlike AxROM,
+    // leave its existing WRAM/battery configuration intact.
+    const bool legacyPc10Mmc1InstructionRom = !isNes2 && mapper == 1u && !hasTrainer &&
+        prgBankCount == 16u && chrBankCount == 1u && wholeImage.size() == 16u + 264u*1024u &&
+        crc32Bytes(wholeImage.data()+16u, 256u*1024u) == 0x091A6A4Cu &&
+        crc32Bytes(wholeImage.data()+16u+256u*1024u, 8u*1024u) == 0xE932FE2Bu;
+    if (legacyPc10InstructionRom || legacyPc10Mmc1InstructionRom) chrBankCount = 0u;
 
     // Catalogued Jaleco JF-11/14 wiring: latch at $6000-$7FFF,
     // not the GxROM $8000-$FFFF latch of mapper 66.
@@ -683,6 +730,22 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
                 submapperNumber = mmc1Board->sub;
                 batteryBacked = mmc1Board->nvram != 0;
             } else mmc1Board = nullptr;
+        }
+    }
+
+    // Validate the complete cartridge payload before allocating PRG/CHR or
+    // copying a trainer. Board metadata normalization above may correct bank
+    // counts; FDS images use a separate disk payload format. Trailing bytes
+    // are intentionally permitted (legacy overdumps / PlayChoice data).
+    if (mapper != 20u) {
+        const size_t payloadOffset = 16u + (hasTrainer ? 512u : 0u);
+        const uint64_t required = uint64_t(payloadOffset) +
+            uint64_t(prgBankCount) * 16384u + uint64_t(chrBankCount) * 8192u;
+        if (wholeImage.size() < required) {
+            std::cerr << "Truncated cartridge payload: declared " << required
+                      << " bytes, got " << wholeImage.size() << " bytes\n";
+            valid = false;
+            return;
         }
     }
 
@@ -918,10 +981,20 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
         }
     } else {
         // CHR RAM. Action 53 mapper 28 exposes four banked 8KB pages.
-        const size_t chrRamBytes =
+        size_t chrRamBytes =
             (mapper == 6 || mapper == 8 || mapper == 28 || mapper == 96)
                 ? 32768u
                 : (mapper == 17 ? 262144u : ((mapper == 13 || mapper == 111) ? 16384u : 8192u));
+        // Explicit NES 2.0 mapper-4 volatile CHR RAM geometry. Legacy iNES
+        // remains at 8 KiB. CHR NVRAM persistence is not implemented here.
+        if (mapper == 4u && isNes2 && (header.padding[0] >> 4) == 0u) {
+            const uint8_t shift = header.padding[0] & 0x0Fu; // byte 11
+            chrRamBytes = shift ? (size_t(64) << shift) : 0u;
+            if (chrRamBytes > 262144u) {
+                std::cerr << "Unsupported MMC3 CHR RAM geometry\n";
+                valid = false; return;
+            }
+        }
         chrMemory.resize(chrRamBytes, 0x00);
     }
 
@@ -1000,7 +1073,8 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
             break;
         case 4:
             mapperImpl = std::make_shared<Mapper004>(prgBankCount, chrBankCount, prgRamBytes,
-                explicitMmc6, mirror == Mirror::FOUR_SCREEN || (isNes2 && submapperNumber == 2));
+                explicitMmc6, mirror == Mirror::FOUR_SCREEN || (isNes2 && submapperNumber == 2),
+                uint32_t(chrBankCount == 0 ? chrMemory.size() : 0u));
             // NES 2.0 submapper 4 explicitly denotes the earlier MMC3 IRQ
             // behavior. Other submappers preserve the later/default profile;
             // legacy iNES has no silicon metadata and remains user-selectable.
@@ -1822,8 +1896,9 @@ void Cartridge::observeInternalCpuRead(uint16_t addr, uint8_t data) {
 bool Cartridge::cpuRead(uint16_t addr, uint8_t& data, bool readOnly, uint8_t openBus) {
     if (!mapperImpl) return false;
     // MMC5 read-only accesses must not acknowledge IRQs or snoop PCM/NMI.
+    // Sachen ASIC register reads are side-effect-free and drive only D0-D2.
     // Other mappers retain their existing debugger semantics.
-    const bool peek = readOnly && mapper == 5;
+    const bool peek = readOnly && (mapper == 5 || mapper == 150 || mapper == 243);
     const bool observe = !peek && (mapperCapabilities & MAPPER_CAP_CPU_OBSERVE) != 0;
     if (observe) mapperImpl->beforeCpuRead(addr);
 
@@ -2070,8 +2145,14 @@ void Cartridge::saveState(std::vector<uint8_t>& out) const {
 
 bool Cartridge::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion) {
     using namespace ciphernes_state;
-    if (!read_bool(p,end,valid)) return false;
-    if (!read_u16(p,end,mapper)) return false;
+    // A serialized mapper must match the installed board implementation.
+    // In particular, old legacy-header states cannot be loaded into a
+    // newly identified NINA-06 board using the old mapper-113 layout.
+    bool savedValid = false;
+    uint16_t savedMapper = 0;
+    if (!read_bool(p,end,savedValid)) return false;
+    if (!read_u16(p,end,savedMapper) || savedMapper != mapper) return false;
+    valid = savedValid;
     if (!read_u16(p,end,prgBankCount)) return false;
     if (!read_u16(p,end,chrBankCount)) return false;
     uint8_t mir=0; if (!read_u8(p,end,mir)) return false; mirror = (Mirror)mir;
@@ -2093,7 +2174,9 @@ bool Cartridge::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateV
         std::copy(prgRam.begin()+2048u, prgRam.begin()+4096u,prgRam.begin());
         prgRam.resize(2048u);
     }
+    const size_t configuredChrBytes = chrMemory.size();
     if (!read_vec(p,end,chrMemory)) return false;
+    if (mapper == 4u && chrBankCount == 0u) chrMemory.resize(configuredChrBytes, 0);
     if (mapper == 17u || mapper == 6u || mapper == 8u) chrMemory.resize(ffeInitialChr.size(),0);
     if (!read_vec(p,end,chrRam)) return false;
 

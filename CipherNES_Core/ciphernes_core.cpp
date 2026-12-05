@@ -23,12 +23,15 @@
 
 #include "state_io.h"
 #include "game_genie.h"
+#include "nsf_player.h"
+#include <iterator>
 
 struct CIPHERNES_Handle {
     Bus bus;
     CPU6502 cpu;
     std::shared_ptr<Cartridge> cart;
     bool romLoaded = false;
+    std::unique_ptr<NsfPlayer> nsf;
 
     double audioSampleRate = 44100.0;
 
@@ -79,12 +82,13 @@ CIPHERNES_API int ciphernes_get_api_version() {
 
 CIPHERNES_API const char* ciphernes_get_core_version_string() {
     // Keep stable for UI display and debugging.
-    return "CipherNES Core 1.1.1 (Ubuntu, NTSC)";
+    return "CipherNES Core 1.2 (Ubuntu, NTSC/PAL timing, NSF/NSFe)";
 }
 
 static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_ptr<Cartridge>& c) {
     if (!h || !c || !c->imageValid()) return 0;
     c->setExpansionAudioSampleRate(h->audioSampleRate);
+    h->nsf.reset();
     h->cart = c;
     h->bus.insertCartridge(h->cart);
     h->romLoaded = true;
@@ -97,8 +101,18 @@ static void ciphernes_flush_replaced_cartridge(CIPHERNES_Handle* h) {
     if (h && h->cart) h->cart->flushSave();
 }
 
+static int load_nsf_image(CIPHERNES_Handle* h,const uint8_t* p,size_t n){
+    auto player=std::make_unique<NsfPlayer>();
+    player->sampleRate(h->audioSampleRate);
+    if(!player->load(p,n))return 0;
+    player->bus.apu.setChannelMask(h->bus.apu.getChannelMask());
+    player->bus.apu.setAudioEnabled(h->bus.apu.getAudioEnabled());
+    ciphernes_unload_rom(h);h->nsf=std::move(player);return 1;
+}
 CIPHERNES_API int ciphernes_load_rom(CIPHERNES_Handle* h, const char* nes_file_path) {
     if (!h || !nes_file_path) return 0;
+    { std::ifstream f(nes_file_path,std::ios::binary); char magic[5];
+      if(f.read(magic,5) && NsfMemory::magic(reinterpret_cast<const uint8_t*>(magic),5)){f.seekg(0,std::ios::end);auto size=f.tellg();if(size<4||size>static_cast<std::streamoff>(NsfMemory::maxFile))return 0;f.seekg(0);std::vector<uint8_t> b(static_cast<size_t>(size));if(!f.read(reinterpret_cast<char*>(b.data()),size))return 0;return load_nsf_image(h,b.data(),b.size());} }
     // Flush the currently loaded battery SRAM before constructing/loading the
     // replacement cartridge. Without this, reloading the same ROM could read
     // the old .SAV before the old cartridge destructor had a chance to write it.
@@ -108,6 +122,7 @@ CIPHERNES_API int ciphernes_load_rom(CIPHERNES_Handle* h, const char* nes_file_p
 
 CIPHERNES_API int ciphernes_load_rom_image(CIPHERNES_Handle* h, const uint8_t* image_data, uint32_t image_bytes, const char* virtual_path) {
     if (!h || !image_data || image_bytes < 16u) return 0;
+    if(NsfMemory::magic(image_data,image_bytes))return load_nsf_image(h,image_data,image_bytes);
     const std::string identity = (virtual_path && *virtual_path) ? std::string(virtual_path) : std::string("InMemoryROM.nes");
 
 #if defined(SYS_memfd_create)
@@ -134,6 +149,7 @@ CIPHERNES_API int ciphernes_load_rom_image(CIPHERNES_Handle* h, const uint8_t* i
 
 CIPHERNES_API void ciphernes_unload_rom(CIPHERNES_Handle* h) {
     if (!h) return;
+    h->nsf.reset();
     if (h->cart) h->cart->flushSave();
     h->cart.reset();
     h->bus.insertCartridge(std::shared_ptr<Cartridge>());
@@ -144,6 +160,7 @@ CIPHERNES_API void ciphernes_unload_rom(CIPHERNES_Handle* h) {
 
 CIPHERNES_API void ciphernes_reset_soft(CIPHERNES_Handle* h) {
     if (!h) return;
+    if(h->nsf){h->nsf->select(h->nsf->track);return;}
     // Preserve battery saves before resetting.
     if (h->cart) h->cart->flushSave();
     // Preserve APU register state that survives the physical RESET line.
@@ -152,6 +169,7 @@ CIPHERNES_API void ciphernes_reset_soft(CIPHERNES_Handle* h) {
 
 CIPHERNES_API void ciphernes_reset_hard(CIPHERNES_Handle* h) {
     if (!h) return;
+    if(h->nsf){h->nsf->select(h->nsf->track);return;}
     // Preserve battery saves before resetting.
     if (h->cart) h->cart->flushSave();
     // Approximate power cycle: initialize CPU SRAM and reset all devices.
@@ -165,8 +183,20 @@ CIPHERNES_API int ciphernes_set_power_on_ram_profile(CIPHERNES_Handle* h, int pr
     return 1;
 }
 
+CIPHERNES_API int ciphernes_set_vaus_connected(CIPHERNES_Handle* h, int port, int connected) {
+    if (!h || port<0 || port>2 || (connected!=0 && connected!=1)) return 0;
+    if (connected && (port<2 ? h->bus.zappers[port].connected : h->bus.familyKeyboard.connected)) return 0;
+    h->bus.vaus[port].attach(connected!=0,h->bus.controllerStrobe);
+    return 1;
+}
+CIPHERNES_API int ciphernes_set_vaus_input(CIPHERNES_Handle* h,int port,int position,int trigger) {
+    if (!h || port<0 || port>2 || position<0 || position>511 || (trigger!=0 && trigger!=1) || !h->bus.vaus[port].connected) return 0;
+    auto& p=h->bus.vaus[port];p.position=uint16_t(position);p.trigger=trigger!=0;return 1;
+}
+
 CIPHERNES_API int ciphernes_set_zapper_connected(CIPHERNES_Handle* h, int port, int connected) {
     if (!h || port < 0 || port > 1 || (connected != 0 && connected != 1)) return 0;
+    if (connected && h->bus.vaus[port].connected) return 0;
     h->bus.zappers[port].attach(connected != 0);
     return 1;
 }
@@ -178,6 +208,7 @@ CIPHERNES_API int ciphernes_set_zapper_input(CIPHERNES_Handle* h, int port, int 
 
 CIPHERNES_API int ciphernes_set_family_keyboard_connected(CIPHERNES_Handle* h, int connected) {
     if (!h || (connected != 0 && connected != 1)) return 0;
+    if (connected && h->bus.vaus[2].connected) return 0;
     h->bus.familyKeyboard.attach(connected != 0);
     return 1;
 }
@@ -219,9 +250,23 @@ CIPHERNES_API int ciphernes_queue_datach_barcode(CIPHERNES_Handle* h, const char
     return h && h->cart && digits && h->cart->queueDatachBarcode(digits) ? 1 : 0;
 }
 
+CIPHERNES_API int ciphernes_set_pal_timing(CIPHERNES_Handle* h, int pal) {
+    if (!h || h->romLoaded || h->nsf || (pal != 0 && pal != 1)) return 0;
+    h->bus.setPalTiming(pal != 0);
+    h->bus.reset(true);
+    return 1;
+}
+
+CIPHERNES_API int ciphernes_get_pal_timing(CIPHERNES_Handle* h) { return h && !h->nsf && h->bus.palTiming ? 1 : 0; }
+
+CIPHERNES_API double ciphernes_get_nominal_frame_rate(CIPHERNES_Handle* h) {
+    return ciphernes_get_pal_timing(h) ? 5320342.5 / 106392.0 : 60.098813897440515;
+}
+
 CIPHERNES_API uint64_t ciphernes_run_frame(CIPHERNES_Handle* h) {
     if (!h) return 0;
 
+    if(h->nsf)return h->nsf->frame();
     uint64_t ticks = 0;
     // Clear any stale completion flag so callers can run exactly one frame.
     h->bus.ppu.frame_complete = false;
@@ -259,11 +304,13 @@ CIPHERNES_API void ciphernes_set_audio_sample_rate(CIPHERNES_Handle* h, double s
     if (sample_rate_hz <= 0.0) return;
     h->audioSampleRate = sample_rate_hz;
     h->bus.apu.setSampleRate(sample_rate_hz);
+    if(h->nsf)h->nsf->sampleRate(sample_rate_hz);
     if (h->cart) h->cart->setExpansionAudioSampleRate(sample_rate_hz);
 }
 
 CIPHERNES_API int ciphernes_take_audio_samples_i16(CIPHERNES_Handle* h, int16_t* out_samples, int max_samples) {
     if (!h || !out_samples || max_samples <= 0) return 0;
+    if(h->nsf)return h->nsf->bus.apu.copyAndClearSamplesI16(out_samples,max_samples);
     int n = h->bus.apu.copyAndClearSamplesI16(out_samples, max_samples);
     // Expansion audio is already combined at each APU sample tick. Mixing it
     // again here would double its volume and flatten the waveform per frame.
@@ -273,11 +320,13 @@ CIPHERNES_API int ciphernes_take_audio_samples_i16(CIPHERNES_Handle* h, int16_t*
 CIPHERNES_API void ciphernes_set_audio_enabled(CIPHERNES_Handle* h, int enabled) {
     if (!h) return;
     h->bus.apu.setAudioEnabled(enabled != 0);
+    if(h->nsf)h->nsf->bus.apu.setAudioEnabled(enabled!=0);
 }
 
 CIPHERNES_API void ciphernes_set_apu_channel_mask(CIPHERNES_Handle* h, uint8_t mask) {
     if (!h) return;
     h->bus.apu.setChannelMask(mask);
+    if(h->nsf)h->nsf->bus.apu.setChannelMask(mask);
 }
 
 static inline std::vector<uint8_t>& build_state_blob(CIPHERNES_Handle* h, bool flushBattery) {
@@ -292,6 +341,7 @@ static inline std::vector<uint8_t>& build_state_blob(CIPHERNES_Handle* h, bool f
     const uint32_t magic = 0x53545047u; // Save-state file marker
     ciphernes_state::write_u32(tmp, magic);
     ciphernes_state::write_u32(tmp, CIPHERNES_STATE_VERSION);
+    ciphernes_state::write_bool(tmp, h->bus.palTiming);
     ciphernes_state::write_bool(tmp, false); // State v6 legacy turbo field
     ciphernes_state::write_u64(tmp, h->toastUntilUtcMs);
     ciphernes_state::write_string(tmp, h->toastText);
@@ -332,7 +382,11 @@ CIPHERNES_API int ciphernes_load_state(CIPHERNES_Handle* h, const uint8_t* state
     if (!ciphernes_state::read_u32(p,end,ver)) return 0;
     if (magic != 0x53545047u) return 0;
     // Accept earlier formats; v13 records MMC1 consecutive-write latch flags.
-    if (ver != 11u && ver != 12u && ver != 13u && ver != 14u && ver != 15u && ver != 16u && ver != CIPHERNES_STATE_VERSION) return 0;
+    if (ver != 11u && ver != 12u && ver != 13u && ver != 14u && ver != 15u && ver != 16u && ver != 17u && ver != 18u && ver != 19u && ver != CIPHERNES_STATE_VERSION) return 0;
+
+    bool statePal = false;
+    if (ver >= 19u && !ciphernes_state::read_bool(p,end,statePal)) return 0;
+    if (statePal != h->bus.palTiming) return 0;
 
     bool turbo=false;
     uint64_t toastUntil=0;
@@ -380,3 +434,45 @@ CIPHERNES_API void ciphernes_clear_game_genie(CIPHERNES_Handle* h) {
     h->bus.clearPatches();
 }
 
+
+CIPHERNES_API int ciphernes_is_nsf(CIPHERNES_Handle* h){return h&&h->nsf?1:0;}
+CIPHERNES_API int ciphernes_nsf_get_track_count(CIPHERNES_Handle* h){return ciphernes_is_nsf(h)?h->nsf->memory.tracks:0;}
+CIPHERNES_API int ciphernes_nsf_get_track(CIPHERNES_Handle* h){return ciphernes_is_nsf(h)?h->nsf->track:0;}
+CIPHERNES_API int ciphernes_nsf_get_default_track(CIPHERNES_Handle* h){return ciphernes_is_nsf(h)?h->nsf->memory.first:0;}
+CIPHERNES_API const char* ciphernes_nsf_get_metadata(CIPHERNES_Handle* h,int field){if(!ciphernes_is_nsf(h))return "";auto& m=h->nsf->memory;return field==0?m.title.c_str():field==1?m.artist.c_str():field==2?m.copyright.c_str():"";}
+CIPHERNES_API int ciphernes_nsf_select_track(CIPHERNES_Handle* h,int n){return ciphernes_is_nsf(h)&&h->nsf->select(n);}
+CIPHERNES_API void ciphernes_nsf_stop(CIPHERNES_Handle* h){if(ciphernes_is_nsf(h)){h->nsf->select(h->nsf->track);h->nsf->stopped=true;}}
+CIPHERNES_API int ciphernes_nsf_is_stopped(CIPHERNES_Handle* h){return ciphernes_is_nsf(h)&&h->nsf->stopped;}
+CIPHERNES_API double ciphernes_nsf_elapsed(CIPHERNES_Handle* h){return ciphernes_is_nsf(h)?h->nsf->elapsed():0;}
+CIPHERNES_API uint64_t ciphernes_nsf_play_calls(CIPHERNES_Handle* h){return ciphernes_is_nsf(h)?h->nsf->playCalls:0;}
+CIPHERNES_API uint64_t ciphernes_nsf_completed_calls(CIPHERNES_Handle* h){return ciphernes_is_nsf(h)?h->nsf->completedCalls:0;}
+CIPHERNES_API int ciphernes_nsf_peek(CIPHERNES_Handle* h,uint16_t a){return ciphernes_is_nsf(h)?h->nsf->bus.cpuRead(a,true):-1;}
+
+CIPHERNES_API int ciphernes_nsf_channel_level(CIPHERNES_Handle* h,int ch){return ciphernes_is_nsf(h)&&ch>=0&&ch<5?h->nsf->peaks[ch]:0;}
+
+CIPHERNES_API int ciphernes_nsf_set_timing(CIPHERNES_Handle* h,double hz,double rate){return ciphernes_is_nsf(h)&&h->nsf->timing(hz,rate);}
+CIPHERNES_API double ciphernes_nsf_get_clock(CIPHERNES_Handle* h){return ciphernes_is_nsf(h)?h->nsf->cpuHz:0;}
+CIPHERNES_API double ciphernes_nsf_get_play_rate(CIPHERNES_Handle* h){return ciphernes_is_nsf(h)?h->nsf->effectiveRate():0;}
+CIPHERNES_API double ciphernes_nsf_get_original_play_rate(CIPHERNES_Handle* h){return ciphernes_is_nsf(h)?h->nsf->originalRate():0;}
+CIPHERNES_API int ciphernes_nsf_set_sample_rate(CIPHERNES_Handle* h,double hz){if(!ciphernes_is_nsf(h)||!std::isfinite(hz)||hz<8000||hz>192000)return 0;h->nsf->sampleRate(hz);return 1;}
+
+CIPHERNES_API int ciphernes_nsf_format(CIPHERNES_Handle* h){return ciphernes_is_nsf(h)?h->nsf->memory.format:0;}
+CIPHERNES_API int ciphernes_nsf_expansion_mask(CIPHERNES_Handle* h){return ciphernes_is_nsf(h)?h->nsf->memory.expansionMask:0;}
+CIPHERNES_API const char* ciphernes_nsf_track_label(CIPHERNES_Handle* h,int track){if(!ciphernes_is_nsf(h)||track<1||size_t(track)>h->nsf->memory.labels.size())return "";return h->nsf->memory.labels[track-1].c_str();}
+CIPHERNES_API int ciphernes_nsf_track_duration(CIPHERNES_Handle* h,int track,int fade){if(!ciphernes_is_nsf(h)||track<1)return -1;const auto& v=fade?h->nsf->memory.fades:h->nsf->memory.times;return size_t(track)<=v.size()?v[track-1]:-1;}
+CIPHERNES_API int ciphernes_nsf_seek_begin(CIPHERNES_Handle* h,double seconds){return ciphernes_is_nsf(h)&&h->nsf->seekBegin(seconds);}
+CIPHERNES_API int ciphernes_nsf_seek_step(CIPHERNES_Handle* h,int frames){return ciphernes_is_nsf(h)?h->nsf->seekStep(frames):-1;}
+CIPHERNES_API void ciphernes_nsf_seek_cancel(CIPHERNES_Handle* h){if(ciphernes_is_nsf(h))h->nsf->seekTarget=-1;}
+CIPHERNES_API int ciphernes_nsf_mix_channel(CIPHERNES_Handle* h,int ch,float gain,float pan){return ciphernes_is_nsf(h)&&h->nsf->memory.mix.channel(ch,gain,pan);}
+CIPHERNES_API int ciphernes_nsf_mix_solo(CIPHERNES_Handle* h,int ch){return ciphernes_is_nsf(h)&&h->nsf->memory.mix.setSolo(ch);}
+CIPHERNES_API void ciphernes_nsf_mix_stereo(CIPHERNES_Handle* h,int enabled){if(ciphernes_is_nsf(h))h->nsf->memory.mix.setStereo(enabled!=0);}
+CIPHERNES_API void ciphernes_nsf_mix_restore(CIPHERNES_Handle* h){if(ciphernes_is_nsf(h))h->nsf->memory.mix.restore();}
+CIPHERNES_API int ciphernes_nsf_take_stereo(CIPHERNES_Handle* h,int16_t* out,int maxSamples){if(!ciphernes_is_nsf(h))return 0;return NsfMix::take(h->nsf->memory.mix.stereoPcm,out,maxSamples&~1);}
+CIPHERNES_API int ciphernes_nsf_scope(CIPHERNES_Handle* h,int ch,float* out,int cap){return ciphernes_is_nsf(h)?h->nsf->memory.mix.scope(ch,out,cap):0;}
+CIPHERNES_API void ciphernes_nsf_capture_stems(CIPHERNES_Handle* h,int enabled){if(ciphernes_is_nsf(h)){auto& m=h->nsf->memory.mix;m.captureStems=enabled!=0;m.clearQueues();}}
+CIPHERNES_API int ciphernes_nsf_take_stem(CIPHERNES_Handle* h,int ch,int16_t* out,int cap){return ciphernes_is_nsf(h)&&ch>=0&&ch<NsfMix::channels?NsfMix::take(h->nsf->memory.mix.stems[ch],out,cap):0;}
+CIPHERNES_API CIPHERNES_Handle* ciphernes_nsf_clone(CIPHERNES_Handle* h){if(!ciphernes_is_nsf(h))return nullptr;auto copy=std::make_unique<CIPHERNES_Handle>();copy->audioSampleRate=h->nsf->outputRate;if(!load_nsf_image(copy.get(),h->nsf->image.data(),h->nsf->image.size()))return nullptr;copy->nsf->timing(h->nsf->cpuHz,h->nsf->playHz);return copy.release();}
+CIPHERNES_API int ciphernes_nsf_apu_register(CIPHERNES_Handle* h,int address){return ciphernes_is_nsf(h)&&address>=0x4000&&address<=0x4017?h->nsf->memory.apuRegisters[address-0x4000]:-1;}
+CIPHERNES_API void ciphernes_nsf_log_writes(CIPHERNES_Handle* h,int enabled){if(ciphernes_is_nsf(h)){h->nsf->memory.logWrites=enabled!=0;h->nsf->memory.writes.clear();}}
+CIPHERNES_API int ciphernes_nsf_write_count(CIPHERNES_Handle* h){return ciphernes_is_nsf(h)?int(h->nsf->memory.writes.size()):0;}
+CIPHERNES_API int ciphernes_nsf_write_event(CIPHERNES_Handle* h,int i,uint64_t* tick,uint16_t* addr,uint8_t* val){if(!ciphernes_is_nsf(h)||i<0||size_t(i)>=h->nsf->memory.writes.size()||!tick||!addr||!val)return 0;auto e=h->nsf->memory.writes[i];*tick=e.tick;*addr=e.address;*val=e.data;return 1;}

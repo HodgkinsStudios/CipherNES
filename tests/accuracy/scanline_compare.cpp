@@ -1,0 +1,4 @@
+#include "ciphernes_core.cpp"
+#include <cassert>
+#include <cstdio>
+int main(int argc,char**argv){auto*a=ciphernes_create();auto*b=ciphernes_create();if(!ciphernes_load_rom(a,argv[1])||!ciphernes_load_rom(b,argv[2]))return 2;int16_t audio[4096];for(int n=1;n<=600;n++){if(!ciphernes_run_frame_with_input(a,0,0)||!ciphernes_run_frame_with_input(b,0,0))return 3;while(ciphernes_take_audio_samples_i16(a,audio,4096)>0){}while(ciphernes_take_audio_samples_i16(b,audio,4096)>0){}if(n==60||n==120||n==180||n==300||n==360||n==600){const auto*x=ciphernes_get_framebuffer(a),*y=ciphernes_get_framebuffer(b);unsigned diff=0;for(int i=0;i<256*240;i++)diff+=x[i]!=y[i];printf("frame %d differences %u\n",n,diff);if(diff)return 4;char path[64];snprintf(path,sizeof(path),"frame-%d.raw",n);FILE*f=fopen(path,"wb");fwrite(y,4,256*240,f);fclose(f);}}ciphernes_destroy(a);ciphernes_destroy(b);}

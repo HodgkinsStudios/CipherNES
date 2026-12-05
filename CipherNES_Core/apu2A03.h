@@ -24,12 +24,15 @@ struct Bus;
 struct APU2A03 {
     void connectBus(Bus* b) { bus = b; }
 
+    void setPalTiming(bool enabled);
     void reset();
     void softReset();
     void clock();
 
     // Configure output sample rate (e.g. 44100).
     void setSampleRate(double sampleRateHz);
+    // Only invoked on the separate NSF machine; game timing is unchanged.
+    void setNsfClock(double hz) { timePerCpuTick = 1.0 / hz; }
 
     // Fetch and clear all queued audio samples generated since the last call.
 
@@ -48,6 +51,7 @@ struct APU2A03 {
     // This mutes channel output only; emulation state/timing/register writes still run.
     void setChannelMask(uint8_t mask) { channelMask = mask & 0x1Fu; }
     uint8_t getChannelMask() const { return channelMask & 0x1Fu; }
+    uint8_t channelLevel(int channel) const { switch(channel){case 0:return pulse1.output();case 1:return pulse2.output();case 2:return tri.output();case 3:return noise.output();case 4:return dmc.output();default:return 0;} }
 
     // Turbo hint: when true, the APU may skip buffering samples to run faster.
 
@@ -89,6 +93,7 @@ private:
     // ------------------------------
     // Timing
     // ------------------------------
+    bool palTiming = false;
     static constexpr double CPU_CLOCK_HZ = 1789773.0; // NTSC CPU clock
 
     double sampleRate = 44100.0;
@@ -285,7 +290,7 @@ private:
         void clockEnvelope();
         void clockLength();
         uint8_t output() const;
-        void updatePeriod();
+        void updatePeriod(bool pal = false);
     } noise;
 
     static const uint16_t noisePeriodTable[16];
@@ -338,7 +343,7 @@ private:
         bool implicitAbortActive = false;
 
         void reset();
-        void updateRate();
+        void updateRate(bool pal = false);
 
         void startSample();
         void clockTimer(APU2A03& apu);

@@ -5,6 +5,7 @@ void Mapper113::reset() { prgBank = 0; chrBank = 0; mirrorMode = 0; }
 
 bool Mapper113::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (addr < 0x8000u) return false;
+    if (prgBanks == 1) { mappedAddr = addr & 0x3FFFu; return true; }
     const uint16_t count32 = prgBanks ? uint16_t((prgBanks + 1u) / 2u) : 1u;
     mappedAddr = uint32_t(uint16_t(prgBank) % count32) * 0x8000u + uint32_t(addr & 0x7FFFu);
     return true;

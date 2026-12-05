@@ -4,6 +4,7 @@
 
 #include "bus.h"
 #include "cartridge.h"
+#include "nsf_memory.h"
 
 #include <algorithm>
 #include <cmath>
@@ -248,8 +249,9 @@ void APU2A03::Noise::reset() {
     updatePeriod();
 }
 
-void APU2A03::Noise::updatePeriod() {
-    timerPeriod = APU2A03::noisePeriodTable[periodIndex() & 0x0F];
+void APU2A03::Noise::updatePeriod(bool pal) {
+    static const uint16_t palPeriods[16] = {4,8,14,30,60,88,118,148,188,236,354,472,708,944,1890,3778};
+    timerPeriod = (pal ? palPeriods : APU2A03::noisePeriodTable)[periodIndex() & 0x0F];
 }
 
 void APU2A03::Noise::clockTimer() {
@@ -338,8 +340,9 @@ void APU2A03::DMC::reset() {
     updateRate();
 }
 
-void APU2A03::DMC::updateRate() {
-    timerPeriod = APU2A03::dmcRateTable[rateIndex() & 0x0F];
+void APU2A03::DMC::updateRate(bool pal) {
+    static const uint16_t palRates[16] = {398,354,316,298,276,236,210,198,176,148,132,118,98,78,66,50};
+    timerPeriod = (pal ? palRates : APU2A03::dmcRateTable)[rateIndex() & 0x0F];
 }
 
 void APU2A03::DMC::startSample() {
@@ -432,6 +435,13 @@ void APU2A03::DMC::clockTimer(APU2A03& apu) {
 // APU core
 // ------------------------------
 
+void APU2A03::setPalTiming(bool enabled) {
+    palTiming = enabled;
+    timePerCpuTick = 1.0 / (palTiming ? 1662607.03125 : CPU_CLOCK_HZ);
+    noise.updatePeriod(palTiming);
+    dmc.updateRate(palTiming);
+}
+
 void APU2A03::reset() {
     cpuCycle = 0;
     irq = false;
@@ -454,6 +464,8 @@ void APU2A03::reset() {
     tri.reset();
     noise.reset();
     dmc.reset();
+    noise.updatePeriod(palTiming);
+    dmc.updateRate(palTiming);
 
     clearSampleQueue();
     sampleTimeAccumulator = 0.0;
@@ -506,14 +518,14 @@ void APU2A03::softReset() {
     noise.reg2 = oldNoise.reg2;
     noise.reg3 = oldNoise.reg3;
     noise.lengthHaltEffective = noise.lengthHalt();
-    noise.updatePeriod();
+    noise.updatePeriod(palTiming);
 
     dmc.reg0 = oldDmc.reg0;
     dmc.reg1 = oldDmc.reg1;
     dmc.reg2 = oldDmc.reg2;
     dmc.reg3 = oldDmc.reg3;
     dmc.outputLevel = oldDmc.outputLevel;
-    dmc.updateRate();
+    dmc.updateRate(palTiming);
 
     frameCounterReg = oldFrameCounterReg;
     fiveStepMode = (frameCounterReg & 0x80) != 0;
@@ -577,7 +589,7 @@ void APU2A03::enforceSampleQueueLimit() {
 void APU2A03::setSampleRate(double sampleRateHz) {
     sampleRate = std::max(8000.0, sampleRateHz);
     timePerSample = 1.0 / sampleRate;
-    timePerCpuTick = 1.0 / CPU_CLOCK_HZ;
+    timePerCpuTick = 1.0 / (palTiming ? 1662607.03125 : CPU_CLOCK_HZ);
 
     updateFilterCoeffs();
 }
@@ -666,8 +678,8 @@ bool APU2A03::halfFrameWillClockOnNextCpuCycle() const {
     if ((cpuCycle & 1ULL) == 0ULL) return false;
     if (frameSeqResetPending && frameSeqResetDelay == 0 && fiveStepMode) return true;
     const uint32_t next = frameSeqCounter + 1;
-    if (fiveStepMode) return next == 7457 || next == 18641;
-    return next == 7457 || next == 14915;
+    if (fiveStepMode) return next == (palTiming ? 8314u : 7457u) || next == (palTiming ? 20783u : 18641u);
+    return next == (palTiming ? 8314u : 7457u) || next == (palTiming ? 16627u : 14915u);
 }
 
 void APU2A03::applyPendingLengthControls() {
@@ -703,14 +715,14 @@ void APU2A03::clockFrameSequencer() {
     frameSeqCounter++;
 
     if (!fiveStepMode) {
-        if (frameSeqCounter == 3729) clockQuarterFrame();
-        if (frameSeqCounter == 7457) { clockQuarterFrame(); clockHalfFrame(); }
-        if (frameSeqCounter == 11186) clockQuarterFrame();
-        if (frameSeqCounter == 14914) {
+        if (frameSeqCounter == (palTiming ? 4157u : 3729u)) clockQuarterFrame();
+        if (frameSeqCounter == (palTiming ? 8314u : 7457u)) { clockQuarterFrame(); clockHalfFrame(); }
+        if (frameSeqCounter == (palTiming ? 12470u : 11186u)) clockQuarterFrame();
+        if (frameSeqCounter == (palTiming ? 16626u : 14914u)) {
             frameIrqInhibitTransient = frameIrqInhibit ? 2 : 0;
             frameIrqPulseRemaining = 4;
         }
-        if (frameSeqCounter == 14915) {
+        if (frameSeqCounter == (palTiming ? 16627u : 14915u)) {
             clockQuarterFrame();
             clockHalfFrame();
             frameIrqFlag = true;
@@ -719,10 +731,10 @@ void APU2A03::clockFrameSequencer() {
             frameSeqCounter = 0;
         }
     } else {
-        if (frameSeqCounter == 3729) clockQuarterFrame();
-        if (frameSeqCounter == 7457) { clockQuarterFrame(); clockHalfFrame(); }
-        if (frameSeqCounter == 11186) clockQuarterFrame();
-        if (frameSeqCounter == 18641) {
+        if (frameSeqCounter == (palTiming ? 4157u : 3729u)) clockQuarterFrame();
+        if (frameSeqCounter == (palTiming ? 8314u : 7457u)) { clockQuarterFrame(); clockHalfFrame(); }
+        if (frameSeqCounter == (palTiming ? 12470u : 11186u)) clockQuarterFrame();
+        if (frameSeqCounter == (palTiming ? 20783u : 18641u)) {
             clockQuarterFrame();
             clockHalfFrame();
             frameSeqCounter = 0;
@@ -818,6 +830,13 @@ void APU2A03::clock() {
         if (audioEnabled) {
             float value = mixOutput();
             if (bus && bus->cartridge) value += bus->cartridge->expansionAudioAtSample();
+            if (bus && bus->nsfMemory) {
+                auto& m=*bus->nsfMemory;
+                std::array<float,NsfMix::channels> raw{};
+                for(int ch=0;ch<5;++ch)raw[ch]=channelLevel(ch);
+                if(m.expansionMask){auto ext=m.expansion.samples();for(int j=0;j<6;++j){raw[5+j]=ext[j];value+=ext[j];}}
+                value=m.mix.process(value,raw,channelMask);
+            }
             samples.push_back(filterSample(value));
             enforceSampleQueueLimit();
         }
@@ -1073,7 +1092,7 @@ void APU2A03::cpuWrite(uint16_t addr, uint8_t data) {
                 noise.lengthHaltPending = false;
             }
         } break;
-        case 0x400E: noise.reg2 = data; noise.updatePeriod(); break;
+        case 0x400E: noise.reg2 = data; noise.updatePeriod(palTiming); break;
         case 0x400F:
             noise.reg3 = data;
             noise.envelopeStart = true;
@@ -1087,7 +1106,7 @@ void APU2A03::cpuWrite(uint16_t addr, uint8_t data) {
             break;
 
         // DMC
-        case 0x4010: dmc.reg0 = data; dmc.updateRate(); if (!dmc.irqEnable()) dmc.irqFlag = false; break;
+        case 0x4010: dmc.reg0 = data; dmc.updateRate(palTiming); if (!dmc.irqEnable()) dmc.irqFlag = false; break;
         case 0x4011: dmc.reg1 = data; dmc.outputLevel = data & 0x7F; break;
         case 0x4012: dmc.reg2 = data; break;
         case 0x4013: dmc.reg3 = data; break;

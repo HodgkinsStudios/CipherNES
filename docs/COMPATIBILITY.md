@@ -1,12 +1,12 @@
 # CipherNES — Complete startup compatibility register
 
-**v1.1.1:** This register preserves the v1.1 startup baseline; no new full ROM sweep or commercial Zapper gameplay verification has been performed.
+**v1.2:** This register preserves the v1.1 startup baseline and applies only documented, exact-hash targeted retests. The last commercial verdict changes were in development checkpoint CP005; later core and NSF work has not undergone a full commercial resweep. Commercial Zapper gameplay has not been independently verified.
 
 Baseline source: `CipherNES_CP056_CLEAN_SOURCE.zip` SHA-256 `b1f9d01ad21234a8be1404ab3f5bda10257e7698b4dc6c1182be1338b94d8296`. CP067 / Pass 011, 2026-12-03 16:48:11 EST.
 
 **10,783 ROM candidates tested; 5 non-ROM extras separately inventoried; 10,788 catalogued files accounted for.**
 
-Confirmed startup PASS among ROMs without bad-dump or overdump labels: **81.91%** (4,794 / 5,853). The 4,930 labeled bad ROMs/overdumps are excluded from this rate and reported separately. This is a startup screening, not a claim of complete gameplay, timing accuracy or support for all peripherals.
+Confirmed startup PASS among candidates without bad/overdump filename labels: **82.18%** (4,810 / 5,853). Historical and targeted results are mixed; the unfiltered full-register PASS share is 76.90%. This is a startup screening, not a claim of complete gameplay, timing accuracy or support for all peripherals.
 
 ## Methodology
 
@@ -16,36 +16,85 @@ Immutable CP056 core; exact verified external probe; 360 frames, no input throug
 
 | Status | Original entries | Unique SHA-256 within status |
 |---|---:|---:|
-| PASS | 4,794 | 4,794 |
-| GRAPHICS_FAIL | 107 | 107 |
+| PASS | 4,810 | 4,810 |
+| GRAPHICS_FAIL | 95 | 95 |
 | LOAD_FAIL | 18 | 18 |
-| INCONCLUSIVE | 934 | 934 |
+| INCONCLUSIVE | 930 | 930 |
 | BOOT_FAIL | 0 | 0 |
 | CRASH | 0 | 0 |
 | TIMEOUT | 0 | 0 |
 | **Total** | **5,853** | **5,853** |
 
-Unique ROM hashes overall, including excluded dumps: 10,783; exact duplicate hashes: 0. The primary register includes all entries without a bad-dump or overdump label; this is not a guarantee that every remaining file is a verified good dump. Other historical quality flags remain in the appendix.
+Unique ROM hashes overall, including excluded dumps: 10,783; exact duplicate hashes: 0. The primary register includes entries without a bad-dump or overdump filename label, not necessarily verified good dumps.
 
 ## Excluded bad ROMs — summary
 
-Bad-dump labels (`[b]`, `[b1]`…`[be]`) identify catalogued bad ROMs; overdump labels (`[o]`, `[o1]` etc.) identify noncanonical oversized dumps. Both are unsuitable as reliable compatibility references. These labels are catalog evidence, not independent verification of the original cartridge bytes. Historical startup observations are preserved but excluded from all primary compatibility counts. Files carrying both labels are counted once.
+Bad-dump and overdump labels identify catalogued bad ROMs or noncanonical oversized dumps, not independent proof of corruption. Their historical verdicts and hashes are retained but are excluded from the primary counts. Both labels are counted once.
 
-| Dump classification | Files | PASS | GRAPHICS_FAIL | LOAD_FAIL | INCONCLUSIVE | Other |
-|---|---:|---:|---:|---:|---:|---:|
-| Bad dump only | 2,579 | 1,546 | 125 | 254 | 654 | 0 |
-| Overdump only | 2,297 | 1,899 | 47 | 4 | 347 | 0 |
-| Both labels | 54 | 37 | 3 | 0 | 14 | 0 |
-| Total excluded | 4,930 | 3,482 | 175 | 258 | 1,015 | 0 |
+| Dump classification | Files | PASS | GRAPHICS_FAIL | LOAD_FAIL | INCONCLUSIVE |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Bad dump only | 2,579 | 1,546 | 125 | 254 | 654 |
+| Overdump only | 2,297 | 1,899 | 47 | 4 | 347 |
+| Both labels | 54 | 37 | 3 | 0 | 14 |
+| **Total excluded** | **4,930** | **3,482** | **175** | **258** | **1,015** |
 
 [Full excluded-ROM register](#excluded-bad-roms-and-overdumps)
+
+## v1.2 targeted verdict changes — initial board fixes
+
+The original CP067 verdicts are preserved below for changed rows. Exact original SHA-256 remains the identity in the main table. Extended review used 1,200 frames with Start at 301–305, audio drained and sampled native framebuffers; visual review, not run success, determines PASS. No commercial screenshots are distributed.
+
+| Stable ID | Original verdict | Current verdict | Evidence |
+|---|---|---|---|
+| M0079-000031 | INCONCLUSIVE | PASS | Recognizable Solitaire menu at frame 1200; extended startup, no board change. |
+| M0113-000001 | GRAPHICS_FAIL | PASS | Recognizable 16 Mahjong title at 300 and game tiles at 1200; existing mapper-149 identification, not a newly fixed title. |
+| M0113-000004 | INCONCLUSIVE | PASS | Identifiable Deathbots gameplay at 1200, with corrected fixed-vertical nametable layout; NINA-06 board identification. |
+| M0113-000006 | INCONCLUSIVE | PASS | Identifiable Deathbots gameplay at 1200, with corrected fixed-vertical nametable layout; NINA-06 board identification. |
+| M0113-000008 | INCONCLUSIVE | PASS | Recognizable Mahjong Companion title at frame 300; extended review, no board change. |
+
+See [problem ROMs](PROBLEM_ROMS.md) for unresolved failures and inconclusive results.
+
+### Load failure investigation
+
+All 18 counted LOAD_FAIL entries were retrieved by exact SHA-256 and retested. Seventeen have payloads shorter than the declared header geometry; one has invalid iNES magic. All still reject correctly. See [load-failure evidence](LOAD_FAILURE_EVIDENCE.tsv). No speculative dump repair or verdict change.
+
+### CNROM and legacy-header review
+
+| Stable ID | Previous verdict | Current verdict | Evidence |
+|---|---|---|---|
+| M0000-001147 | GRAPHICS_FAIL | PASS | Corrected CNROM board identification; original hash matched diagnostic vertical CNROM run at every sampled frame, recognizable title at 300 and gameplay at 600/1200. |
+| M0000-001459 | GRAPHICS_FAIL | PASS | Extended visual review: clear Sqoon title and phase-1 gameplay at 600/1200; identical CP001/CP003 frame hashes. |
+| M0000-001460 | GRAPHICS_FAIL | PASS | Extended visual review: clear Sqoon title and phase-1 gameplay at 600/1200; identical CP001/CP003 frame hashes. |
+| M0000-001464 | GRAPHICS_FAIL | PASS | Extended visual review: clear Sqoon title and phase-1 gameplay at 600/1200; identical CP001/CP003 frame hashes. |
+| M0000-001540 | GRAPHICS_FAIL | PASS | Corrected legacy Diskaster header stamp; original hash matched diagnostic run, title/menu at 300 and gameplay at 600/1200. |
+
+
+### PlayChoice-10 and extended review
+
+| Stable ID | Previous verdict | Current verdict | Evidence |
+|---|---|---|---|
+| M0001-001621 | GRAPHICS_FAIL | PASS | Exact catalogued PC10 instruction ROM separated from game CHR RAM; clean title at 60/180/300 and mode menu at 600/1200. |
+| M0001-002161 | GRAPHICS_FAIL | PASS | Extended run: recognizable Sesame Street Countdown title at 1200; no title corruption observed. |
+| M0001-002167 | GRAPHICS_FAIL | PASS | Extended run: readable title and prompt at 600/1200. |
+| M0001-002441 | GRAPHICS_FAIL | PASS | Extended run: readable Tecmo Bowl prototype title/menu at 600/1200. |
+| M0001-002605 | GRAPHICS_FAIL | PASS | Extended run: readable French Venus Wars menu at 600/1200. |
+
+
+### Sachen and clean-directory retesting
+
+| Stable ID | Previous verdict | Current verdict | Evidence |
+|---|---|---|---|
+| M0113-000011 | GRAPHICS_FAIL | PASS | Clean-directory original-ROM rerun: recognizable Othello title and playable board/status display at 1200; unchanged hardware mapping, extended-review confirmation only. |
+
+
+The targeted passes changed 16 original verdicts relative to the v1.1 baseline (4,794 PASS → 4,810 PASS); no other rows were promoted. The final release core was not used for a new commercial sweep.
 
 ## Mapper coverage (excluding bad dumps and overdumps)
 
 | Mapper archive group | Tested | PASS | GRAPHICS_FAIL | LOAD_FAIL | INCONCLUSIVE | Other |
 |---|---:|---:|---:|---:|---:|---:|
-| M0000 | 1239 | 1089 | 20 | 1 | 129 | 0 |
-| M0001 | 1258 | 1122 | 19 | 4 | 113 | 0 |
+| M0000 | 1239 | 1094 | 15 | 1 | 129 | 0 |
+| M0001 | 1258 | 1127 | 14 | 4 | 113 | 0 |
 | M0002 | 567 | 501 | 20 | 0 | 46 | 0 |
 | M0003 | 386 | 358 | 4 | 3 | 21 | 0 |
 | M0004 | 1406 | 1040 | 19 | 3 | 344 | 0 |
@@ -63,7 +112,6 @@ Bad-dump labels (`[b]`, `[b1]`…`[be]`) identify catalogued bad ROMs; overdump 
 | M0017 | 28 | 7 | 2 | 0 | 19 | 0 |
 | M0018 | 19 | 15 | 0 | 0 | 4 | 0 |
 | M0019 | 52 | 37 | 4 | 0 | 11 | 0 |
-| M0020 | 0 | 0 | 0 | 0 | 0 | 0 |
 | M0021 | 6 | 4 | 0 | 0 | 2 | 0 |
 | M0022 | 3 | 3 | 0 | 0 | 0 | 0 |
 | M0023 | 29 | 29 | 0 | 0 | 0 | 0 |
@@ -106,7 +154,7 @@ Bad-dump labels (`[b]`, `[b1]`…`[be]`) identify catalogued bad ROMs; overdump 
 | M0076 | 1 | 1 | 0 | 0 | 0 | 0 |
 | M0077 | 2 | 2 | 0 | 0 | 0 | 0 |
 | M0078 | 3 | 2 | 0 | 0 | 1 | 0 |
-| M0079 | 20 | 19 | 0 | 0 | 1 | 0 |
+| M0079 | 20 | 20 | 0 | 0 | 0 | 0 |
 | M0080 | 8 | 6 | 0 | 0 | 2 | 0 |
 | M0082 | 5 | 4 | 0 | 0 | 1 | 0 |
 | M0083 | 5 | 5 | 0 | 0 | 0 | 0 |
@@ -123,13 +171,12 @@ Bad-dump labels (`[b]`, `[b1]`…`[be]`) identify catalogued bad ROMs; overdump 
 | M0095 | 3 | 3 | 0 | 0 | 0 | 0 |
 | M0096 | 2 | 2 | 0 | 0 | 0 | 0 |
 | M0097 | 1 | 1 | 0 | 0 | 0 | 0 |
-| M0098 | 0 | 0 | 0 | 0 | 0 | 0 |
 | M0099 | 35 | 17 | 0 | 0 | 18 | 0 |
 | M0105 | 1 | 1 | 0 | 0 | 0 | 0 |
 | M0107 | 1 | 0 | 0 | 0 | 1 | 0 |
 | M0111 | 1 | 1 | 0 | 0 | 0 | 0 |
 | M0112 | 2 | 2 | 0 | 0 | 0 | 0 |
-| M0113 | 16 | 11 | 2 | 0 | 3 | 0 |
+| M0113 | 16 | 16 | 0 | 0 | 0 | 0 |
 | M0114 | 1 | 1 | 0 | 0 | 0 | 0 |
 | M0115 | 2 | 2 | 0 | 0 | 0 | 0 |
 | M0117 | 1 | 0 | 0 | 0 | 1 | 0 |
@@ -153,12 +200,9 @@ Bad-dump labels (`[b]`, `[b1]`…`[be]`) identify catalogued bad ROMs; overdump 
 | M0188 | 4 | 0 | 0 | 0 | 4 | 0 |
 | M0189 | 6 | 4 | 0 | 0 | 2 | 0 |
 | M0193 | 2 | 0 | 0 | 0 | 2 | 0 |
-| M0195 | 0 | 0 | 0 | 0 | 0 | 0 |
 | M0200 | 2 | 2 | 0 | 0 | 0 | 0 |
 | M0201 | 2 | 2 | 0 | 0 | 0 | 0 |
-| M0202 | 0 | 0 | 0 | 0 | 0 | 0 |
 | M0203 | 1 | 1 | 0 | 0 | 0 | 0 |
-| M0204 | 0 | 0 | 0 | 0 | 0 | 0 |
 | M0205 | 2 | 2 | 0 | 0 | 0 | 0 |
 | M0210 | 1 | 0 | 0 | 0 | 1 | 0 |
 | M0211 | 1 | 1 | 0 | 0 | 0 | 0 |
@@ -189,12 +233,13 @@ Bad-dump labels (`[b]`, `[b1]`…`[be]`) identify catalogued bad ROMs; overdump 
 | M0254 | 1 | 1 | 0 | 0 | 0 | 0 |
 | M0255 | 3 | 3 | 0 | 0 | 0 | 0 |
 
-## Special-format originals (excluding bad dumps and overdumps)
+## Special-format originals
 
-Special IDs are stable group/member ordinals, not mapper claims. UNIF board strings are read directly from MAPR; a bare [U] catalog tag on a UNIF file is ambiguous and is not treated as an underdump claim. Both invalid-header images were offered unchanged to the core; the bad-dump-labeled image is now listed only in the excluded-ROM register. Five text/JPEG files are not ROMs and excluded from the compatibility denominator.
+This format inventory includes excluded entries where applicable; see the main/excluded hash tables for classification. Special IDs are stable group/member ordinals, not mapper claims. UNIF board strings are read directly from MAPR; a bare [U] catalog tag on a UNIF file is ambiguous and is not treated as an underdump claim. Both invalid-header images were offered unchanged to the core. Five text/JPEG files are not ROMs and excluded from the compatibility denominator.
 
 | ID | Raw format | Raw UNIF board | Status |
 |---|---|---|---|
+| SINVALID-000001 | INVALID_OR_UNKNOWN | — | LOAD_FAIL |
 | SINVALID-000002 | INVALID_OR_UNKNOWN | — | LOAD_FAIL |
 | SUNIF_ID-000001 | UNIF | UNL-Sachen-74LS374N | PASS |
 | SUNIF_ID-000002 | UNIF | UNL-SA-72008 | PASS |
@@ -209,9 +254,10 @@ Special IDs are stable group/member ordinals, not mapper claims. UNIF board stri
 | SUNIF_ID-000011 | UNIF | NES-TLROM | PASS |
 | SUNIF_UNKNOWN-000001 | UNIF | BMC-Super24in1SC03 | PASS |
 
-## Complete ROM compatibility table (excluding bad dumps and overdumps)
+## Primary ROM compatibility table
 
-Every non-excluded original file is listed in established archive/member order. Exact SHA-256 refers to the unmodified original bytes, not an in-memory normalized image. Detailed run notes, samples, raw mapper fields and review provenance remain in the archived CP067 evidence bundle (not distributed with release source).
+All 5,853 primary original files are listed in established archive/member order. SHA-256 identifies unmodified original bytes, not normalized in-memory images. See the separate excluded table for the other 4,930.
+
 
 ### M0000
 
@@ -930,7 +976,7 @@ Every non-excluded original file is listed in established archive/member order. 
 | M0000-001144 | Ninja Hattori Kun (J) [p1].nes | `17d30431ccd759884a870e059b3256d6af13813192cec4314f5b8ca3ff5deefc` | PASS |
 | M0000-001145 | Ninja Hattori Kun (J) [p2].nes | `1cb0ed8fb8b3a599f3028039afd947278b2a0a62a889dbf411249f8fd24e7718` | PASS |
 | M0000-001146 | Ninja Hattori Kun (J).nes | `11816e593672cb1ef1c24ebf29b3f757b427f44ffae1a04e678b3a791b9fb242` | PASS |
-| M0000-001147 | Ninja Kid (U) [T+Chi].nes | `afb73d267d46768625a0c1c1d2cbeed705ff4fa9c72e2080ea69a28df6f3dfd8` | GRAPHICS_FAIL |
+| M0000-001147 | Ninja Kid (U) [T+Chi].nes | `afb73d267d46768625a0c1c1d2cbeed705ff4fa9c72e2080ea69a28df6f3dfd8` | PASS |
 | M0000-001150 | Ninja Kun (J) [p1].nes | `41dc2d37ac0b7e5fd9dbd4115d70338975aedde7abcb487aeb9ff1b28ccb84f4` | PASS |
 | M0000-001152 | Ninja Kun (J) [p2].nes | `ddbbcf5b2408131ffabb652a04b3c97df852627049310e7d4be5a92f8f48f37e` | PASS |
 | M0000-001153 | Ninja Kun (J).nes | `0e4346176a1be89b464892e8ad07b86aba199f9f9a4feb551db0520217714ec8` | PASS |
@@ -1141,9 +1187,9 @@ Every non-excluded original file is listed in established archive/member order. 
 | M0000-001455 | Spy Vs Spy (J) [hM00].nes | `5e602e233921836de8c10893c2a175e07ddc2b5fdb73073f1733157eb6650d79` | PASS |
 | M0000-001457 | Spy Vs Spy (U) [p1].nes | `5f06c9a729dc9c433839411fb03fe91d54344317bd4360eeaea53e74868cb2d6` | PASS |
 | M0000-001458 | Spy Vs Spy (U).nes | `9441f872c6729286bfd258728ea72a60b5becab6bea435591a0346c33228db1f` | PASS |
-| M0000-001459 | Sqoon (J) [!].nes | `570b5977665731643e491222ae1163dfbf0fd5b697e2980e5d0742342afd31ea` | GRAPHICS_FAIL |
-| M0000-001460 | Sqoon (J) [p1].nes | `793b0cf3f6f428fc14bae6095b313a608523ca988476349b32e1fb7b78cd81c4` | GRAPHICS_FAIL |
-| M0000-001464 | Sqoon (U).nes | `a31def038dbf46af939474dc3ec6ec76f87fc5b9057dc8c0d240953cd88cdef5` | GRAPHICS_FAIL |
+| M0000-001459 | Sqoon (J) [!].nes | `570b5977665731643e491222ae1163dfbf0fd5b697e2980e5d0742342afd31ea` | PASS |
+| M0000-001460 | Sqoon (J) [p1].nes | `793b0cf3f6f428fc14bae6095b313a608523ca988476349b32e1fb7b78cd81c4` | PASS |
+| M0000-001464 | Sqoon (U).nes | `a31def038dbf46af939474dc3ec6ec76f87fc5b9057dc8c0d240953cd88cdef5` | PASS |
 | M0000-001465 | Square City (PD).nes | `c62d62cc1e28b54087ef5aed24faaf90a35ddcdb24dc4ca900c6944251896a07` | PASS |
 | M0000-001468 | Stack Up (Robot Block) (JU).nes | `3ab6bc99246783a6bf7083481027fe358ccdb147dcf1165eaf08aaf4e1b06548` | PASS |
 | M0000-001469 | Star Force (J) [!].nes | `195b5d87e2a97ac1651cd6b732e833e62f44cf532356b1bf6a7b5020e8be9429` | PASS |
@@ -1195,7 +1241,7 @@ Every non-excluded original file is listed in established archive/member order. 
 | M0000-001537 | Super Dirt Bros (SMB1 Hack) [a1].nes | `81039303196e2458801dc7a494ab05f3c3a34da2e6174581afc84516d164d1c1` | PASS |
 | M0000-001538 | Super Dirt Bros (SMB1 Hack).nes | `55649432116b0c5cb87e23e71f64e80e3b4bc95a87207a5c6b7076377798bcab` | PASS |
 | M0000-001539 | Super Dragon Bros (SMB1 Hack).nes | `7a5e4d54fb5d544ab4bffd71ff1114acdabd6a94a8b5c5a7f50637ff01339ee5` | PASS |
-| M0000-001540 | Super Duper Bros (SMB1 Hack).nes | `f45ed1c433e482b1a21f76cb2592e720a3fce039926e3e1e9bb5d536047b46c8` | GRAPHICS_FAIL |
+| M0000-001540 | Super Duper Bros (SMB1 Hack).nes | `f45ed1c433e482b1a21f76cb2592e720a3fce039926e3e1e9bb5d536047b46c8` | PASS |
 | M0000-001541 | Super Dyna'mix Badminton (J) [a1].nes | `ac5ccc21a8597fe7bfc2658fbb98ff22efa4844ba1ac5f26c81ae41083d8af05` | PASS |
 | M0000-001546 | Super Dyna'mix Badminton (J).nes | `042ca60d8e0db9da4854c7f5a6bb9b81472a2819d06f631a18092c43241fc965` | PASS |
 | M0000-001547 | Super Fucked Up Bros (SMB1 Hack).nes | `81140b9089db3362d88d38218a2d600713a32d86ae155af89d29a5e52d8c26fa` | INCONCLUSIVE |
@@ -2197,7 +2243,7 @@ Every non-excluded original file is listed in established archive/member order. 
 | M0001-001616 | Mario Dragon (Double Dragon Hack).nes | `23a1f9a0a1f369731930dbbd479ded261ce5034d514bc43b59fbfa6045abf3a0` | PASS |
 | M0001-001617 | Mario Fantasy Adventure (FF1 Hack).nes | `301860f5ca2d2c9da68710db765e7820aebc9ddcfccc2e115e7fce9b66eb8ea7` | PASS |
 | M0001-001620 | Mario Open Golf (J).nes | `40a518db45925d7404b50c5fcb89db8b2e20767def572354c96226225e8cf4e0` | PASS |
-| M0001-001621 | Mario Open Golf (PC10) [!].nes | `4edb4914a3821a18eddd4e9865e55ce2dd058151268da612969e52515a5e978f` | GRAPHICS_FAIL |
+| M0001-001621 | Mario Open Golf (PC10) [!].nes | `4edb4914a3821a18eddd4e9865e55ce2dd058151268da612969e52515a5e978f` | PASS |
 | M0001-001622 | Mario Warrior (Dragon Warrior Hack) [a1].nes | `af66c60c7a92b17bf8f0375836a6784fa0356166dd0eff47610d3d340b753b1b` | PASS |
 | M0001-001623 | Mario Warrior (Dragon Warrior Hack).nes | `de5f87f06866282b0d891f2ad2e8b710cec1eab10d03759c1150cea29909a07a` | PASS |
 | M0001-001625 | Marusa no Onna (J).nes | `442dd180ef0fba747a9c06e63cf43f142f6b0b766c1c90e30a310e4cf6cdbb07` | PASS |
@@ -2470,12 +2516,12 @@ Every non-excluded original file is listed in established archive/member order. 
 | M0001-002151 | Sesame Street ABC (U) [a2].nes | `1f1632f9a0edd8735ae14c3cb24bb6a1d64443c3ed82a184b6bafdd169a2b8ca` | PASS |
 | M0001-002155 | Sesame Street ABC (U).nes | `fa7bbe94ceecfb98e03852ddbefb143c00182eb46f15b4fbdb08e4826adedc3a` | PASS |
 | M0001-002158 | Sesame Street ABC - 123 (U).nes | `4075bbb959f7933961af8037826bcf2c5af49e52fddfc37ab612b867eb177c68` | PASS |
-| M0001-002161 | Sesame Street Countdown (U).nes | `48dca1846220982a61815df9f7bbf81bbad34fca1b93755acff4c8da234cdb7b` | GRAPHICS_FAIL |
+| M0001-002161 | Sesame Street Countdown (U).nes | `48dca1846220982a61815df9f7bbf81bbad34fca1b93755acff4c8da234cdb7b` | PASS |
 | M0001-002162 | Shadow Warriors (E) [T+Swe1.1_TheTranslator].nes | `05cbaf82518e94cadc64a4b16ce75eb9a8a0c92d4c4e2c9a26be99a2e8d656e4` | GRAPHICS_FAIL |
 | M0001-002163 | Shadow Warriors (E).nes | `2963b555d287794e66499c2241ecc0235a191fd26d58e83fc8e516ef5c0aecd2` | PASS |
 | M0001-002164 | Shikinjou (J) [T+Eng1.00_Suicidal Productions].nes | `7cd99f76160650d96b3df1d3925e58507f07bfeb74758afa1a8fc7e9dfb7b667` | PASS |
 | M0001-002165 | Shikinjou (J).nes | `db43a182a80664438fffab643c258a9837e7458daa89538e573113c4c5467a3a` | PASS |
-| M0001-002167 | Shin Satomi Hakken-Den - Hikari to Yami no Tatakai (J).nes | `a18169bd37054b0c85bc8be27f74062fb08b7d7dc002faeb8d4495b2e2a39713` | GRAPHICS_FAIL |
+| M0001-002167 | Shin Satomi Hakken-Den - Hikari to Yami no Tatakai (J).nes | `a18169bd37054b0c85bc8be27f74062fb08b7d7dc002faeb8d4495b2e2a39713` | PASS |
 | M0001-002168 | Shingen The Ruler (U) [a1].nes | `e7d8a21773a0fd28f4acd5c951b48f85542a711997faaf35d90c790332f8deca` | INCONCLUSIVE |
 | M0001-002173 | Shingen The Ruler (U).nes | `50663546001abb3efa001a036cdbf4dd4c18f1d79498bd92c5980f6e18634164` | INCONCLUSIVE |
 | M0001-002175 | Shinsenden (J).nes | `6b994653f76641bf53685859ed2a689b999368d889c19a56b63dd16a47d8f413` | PASS |
@@ -2576,7 +2622,7 @@ Every non-excluded original file is listed in established archive/member order. 
 | M0001-002435 | Tecmo Bowl (PC10).nes | `144213a5ea4077bb6005bf5249c3ae2d7bc48537eea0deab1d6e1fec797db7e8` | PASS |
 | M0001-002439 | Tecmo Bowl (U) (PRG0).nes | `48ea5218ee75db7262cf3d50659d2e76e00578b47d149c96b66540c232da44ad` | PASS |
 | M0001-002440 | Tecmo Bowl (U) (PRG1).nes | `61ae87c6713e66ad2cf634f336af952fc90fd014018742931ed61427292c2f29` | PASS |
-| M0001-002441 | Tecmo Bowl (U) (Prototype).nes | `b73ca91457783ee9e75407851d6e2d77fe8fd91e49761ff18e7117d153a01450` | GRAPHICS_FAIL |
+| M0001-002441 | Tecmo Bowl (U) (Prototype).nes | `b73ca91457783ee9e75407851d6e2d77fe8fd91e49761ff18e7117d153a01450` | PASS |
 | M0001-002442 | Tecmo Bowl 97 (Hack) [a1].nes | `50f7a872ff21067ba62eb2a898e019e34bbedf42ef9953503528f226f4fa91fa` | PASS |
 | M0001-002443 | Tecmo Bowl 97 (Hack).nes | `646ae95f45fcb57cc328366c10c54036430f506b4f4cdf8231c4fde3db1dbaf4` | PASS |
 | M0001-002444 | Tecmo Bowl 97 Special Edition (Hack).nes | `cf68314a1d253eafcbc38eaa5178ab3af7a02b16c392e53d14badb6c0b722db1` | PASS |
@@ -2648,7 +2694,7 @@ Every non-excluded original file is listed in established archive/member order. 
 | M0001-002600 | Vegas Connection - Casino Kara Ai wo Komete (J).nes | `b143d286aa3ebc1d3ddf5f52cec2f4eec945cb78993d873a955359fcb7a928e1` | PASS |
 | M0001-002603 | Vegas Dream (U).nes | `c619b606dfb56e477e63062225c6a3439b45610f02daa88f99aac0ab0d2235e3` | PASS |
 | M0001-002604 | Venus Senki (J) [T+Eng2.0_J2e].nes | `aceb30e81da2802283fb90d3a88ff65dd9376758f5f0e83afa90c46dea3e8a45` | PASS |
-| M0001-002605 | Venus Senki (J) [T+FreBeta2J2e+Generation IX].nes | `da5d48098323b5fdd1b75f80b47466eb51e6eba5b13303c7591e10511714d2b9` | GRAPHICS_FAIL |
+| M0001-002605 | Venus Senki (J) [T+FreBeta2J2e+Generation IX].nes | `da5d48098323b5fdd1b75f80b47466eb51e6eba5b13303c7591e10511714d2b9` | PASS |
 | M0001-002606 | Venus Senki (J) [T-Eng1.0_J2e].nes | `446981ae80bedcf52acd949b593b3d0bb15d360ed75309c825ec035b1e7db504` | PASS |
 | M0001-002607 | Venus Senki (J) [T-Eng1.1].nes | `b655f9754782b206257c2f4eb21936d1629b91ff0cd973f70ff0729c3d1e3019` | PASS |
 | M0001-002608 | Venus Senki (J) [T-EngX.X].nes | `84f36856fda314c5744d6e500ae67a760b288514e80c0a2a967959230afd123f` | PASS |
@@ -6095,7 +6141,7 @@ Every non-excluded original file is listed in established archive/member order. 
 | M0079-000022 | Poke Block (U) (Prototype).nes | `d1df02653c9d03799632a4892f1b6865ab2325fd0f99f641c7c9ce375ea5d982` | PASS |
 | M0079-000025 | Puzzle (PD).nes | `a676b741998fbb1d5fa367d8f476cd95461bfcfbcdb0010b24741900bbc4ce18` | PASS |
 | M0079-000026 | Religious Blackjack [p1].nes | `d1f75c5139f3bd6250f6b177f03453756e137ede0fd70ac5672fbd60910badb1` | PASS |
-| M0079-000031 | Solitaire (U).nes | `f534a6ece5b4fa8ec04a3d4ea03fec81a4400c6589ff93afb290efef76d75a47` | INCONCLUSIVE |
+| M0079-000031 | Solitaire (U).nes | `f534a6ece5b4fa8ec04a3d4ea03fec81a4400c6589ff93afb290efef76d75a47` | PASS |
 | M0079-000033 | Tiles of Fate (U).nes | `c8b9c079489707e8ba9e34b05cc1717b06cb52966b7d5771f8cfef6d721add1e` | PASS |
 | M0079-000034 | Trolls on Treasure Island (U) [a1].nes | `4f1ea356fec39731fdb9ff7a11787906e63a145048c336a40141f004c530139c` | PASS |
 | M0079-000036 | Trolls on Treasure Island (U).nes | `e1ed4b9fe2928829f7952ea78379324e9f1d2b18f3c87f4f2b89d4627c56dacb` | PASS |
@@ -6314,16 +6360,16 @@ Every non-excluded original file is listed in established archive/member order. 
 
 | Stable ID | Original filename | SHA-256 | Status |
 |---|---|---|---|
-| M0113-000001 | 16 Mahjong [p1][!].nes | `cdf51be37c97a37affda48f7bfac19a2bde1f67f151de024d3775593e24d9d4f` | GRAPHICS_FAIL |
+| M0113-000001 | 16 Mahjong [p1][!].nes | `cdf51be37c97a37affda48f7bfac19a2bde1f67f151de024d3775593e24d9d4f` | PASS |
 | M0113-000002 | AV Hanafuda Club (Hacker) [!].nes | `d616ab65da83e1c83a4ae3fb90a6cd67519549f1cc6c9e2cd9b081f44a031b4f` | PASS |
 | M0113-000003 | AV Soccer (Hacker) [!].nes | `e2ed1159218bb6d7303aabfdac3e4bc60cc631a14e8e421502e534e8a887c6c3` | PASS |
-| M0113-000004 | Deathbots (U) [a1].nes | `442fd73eae8892fbb9b0a6f4e2fd515d8aa9ba65d0569ce84b9231af4c077e43` | INCONCLUSIVE |
-| M0113-000006 | Deathbots (U).nes | `1b19a995eca8d251a01382c1ef537f176ca7aed7364846b16be1c5707ac232fb` | INCONCLUSIVE |
+| M0113-000004 | Deathbots (U) [a1].nes | `442fd73eae8892fbb9b0a6f4e2fd515d8aa9ba65d0569ce84b9231af4c077e43` | PASS |
+| M0113-000006 | Deathbots (U).nes | `1b19a995eca8d251a01382c1ef537f176ca7aed7364846b16be1c5707ac232fb` | PASS |
 | M0113-000007 | HES 6-in-1 (A).nes | `55bfd725ad10b045e6930fbc3a2024fe28a6ddc7cf08cabdd028f518355be43d` | PASS |
-| M0113-000008 | Mahjong Companion (Sachen) [!].nes | `3e91324686eaaa962517a250d9a73c6a24ac5112fb1067b903aed22f1bd3314f` | INCONCLUSIVE |
+| M0113-000008 | Mahjong Companion (Sachen) [!].nes | `3e91324686eaaa962517a250d9a73c6a24ac5112fb1067b903aed22f1bd3314f` | PASS |
 | M0113-000009 | Metal Fighter (U) [p1][!].nes | `9d3f3ccdb88744b4579b70649d34668c06c245d38e202047b6274b8ed8510965` | PASS |
 | M0113-000010 | Mind Blower Pak [p1].nes | `a7ead7e9138c6bab1f5b32830db1a3f909893a30513a0e9d0c027a246d7b606b` | PASS |
-| M0113-000011 | Othello (HES) [!].nes | `916425ca3d054a80d8c8a13e23f5bc8735ad05689d9aa100c9343346476cd011` | GRAPHICS_FAIL |
+| M0113-000011 | Othello (HES) [!].nes | `916425ca3d054a80d8c8a13e23f5bc8735ad05689d9aa100c9343346476cd011` | PASS |
 | M0113-000012 | Papillion (As) [!].nes | `96e80e2d3646906ed47f97013a3453587e578dfc5ec733d81b189b4dd4943e81` | PASS |
 | M0113-000013 | Papillion (As) [a1].nes | `e4f25ad381047f98289ecc600bec06409fb669e298fdaa081beea121cad0b698` | PASS |
 | M0113-000014 | Rad Racket - Deluxe Tennis II (U) [!].nes | `314a842976c87c20404e8bda5cfc7210d00ae2949401fe331e90482db26f4daf` | PASS |
@@ -6778,9 +6824,9 @@ Every non-excluded original file is listed in established archive/member order. 
 
 ## Excluded bad ROMs and overdumps
 
-These are catalog-labeled bad dumps and/or overdumps, separated from the primary compatibility register. A PASS here does not validate the dump, and a failure is not by itself evidence of an emulator defect. Stable IDs, original names, SHA-256 hashes and observed statuses are unchanged. No ROM is listed twice.
+These 4,930 entries are excluded from the primary startup count. Historical verdicts remain observations, not proof of dump integrity. The [dump-quality index](DUMP_QUALITY.md) provides the same categorized hashes.
 
-### Bad dumps only (2,579)
+### Bad dump (2,579)
 
 | Stable ID | Original filename | SHA-256 | Status |
 |---|---|---|---|
@@ -9364,7 +9410,7 @@ These are catalog-labeled bad dumps and/or overdumps, separated from the primary
 | M0255-000004 | 110-in-1 [p1][b3].nes | `59e1ed097bdbaa75f5faa7d47284672a7c6a33c6dd58f6e6459355374fd95760` | INCONCLUSIVE |
 | SINVALID-000001 | Home Alone 2 - Lost in New York (U) [b3].nes | `63a71155720ceaec2e4b549b6dd81f18086079e1c3a733dccd0a06137a2cb2b0` | LOAD_FAIL |
 
-### Overdumps only (2,297)
+### Overdump (2,297)
 
 | Stable ID | Original filename | SHA-256 | Status |
 |---|---|---|---|
@@ -11666,7 +11712,7 @@ These are catalog-labeled bad dumps and/or overdumps, separated from the primary
 | M0232-000011 | Quattro Sports (U) [o1].nes | `8ae581940c958d7a16b7c95df83560eba686c8d93fc972787fa7500a0cf55ac6` | PASS |
 | M0240-000001 | Bird Week (J) [hM00][o1].nes | `8df83c9b6cdad6e3c58377dcec5dcb5510a5fa9c3c773ffcd2aac37121f02352` | PASS |
 
-### Both bad-dump and overdump labels (54)
+### Bad + overdump (54)
 
 | Stable ID | Original filename | SHA-256 | Status |
 |---|---|---|---|
@@ -11725,9 +11771,10 @@ These are catalog-labeled bad dumps and/or overdumps, separated from the primary
 | M0075-000008 | Ganbare Goemon! - Karakuri Douchuu (J) [b1][o1][T-Eng1.01_NeoDemiforce].nes | `965f8ad7788387a2832e8eca12dfe23429caec309da1785b2b8a0ffd5ada7a43` | INCONCLUSIVE |
 | M0082-000002 | Kyuukyoku Harikiri Koushien (J) [b1][o1].nes | `1de059d61cfa3c531cc5cdceae19a9c90adf029bf1576f8673b77e5723fed4f8` | INCONCLUSIVE |
 
+
 ## Separate dump-quality appendix
 
-The table below preserves the original CP067 quality-flag occurrence counts (overlapping categories). These are catalog labels or observed header/size conditions. The updated exclusion policy above counts each ROM once; the filename reclassification includes 18 additional letter-suffixed bad-dump labels missed by the historical BAD_DUMP_LABEL count (2,633 rather than 2,615). Other flags do not by themselves remove entries from the primary register. The full per-ROM quality, exact duplicate and follow-up registers remain in the archived CP067 evidence bundle.
+Quality flags are catalog labels or observed header/size conditions, not proof that a dump is bad. Bad/overdump labels are now excluded from the README denominator, while their original/effective startup verdicts remain in the excluded table. The [excluded-dump index](DUMP_QUALITY.md) lists each of the 4,930 excluded hashes separately. There are 2,633 bad-dump labels, 2,351 overdump labels, and 54 overlaps (2,579 bad-only, 2,297 over-only). The historical CP067 quality table below reported 2,615 bad labels; the new filename parser also recognizes 18 lettered bad-dump variants. Other aggregate flags are historical and not re-derived; the original per-ROM quality records remain in the CP067 evidence bundle.
 
 | Quality flag | Occurrences |
 |---|---:|
@@ -11756,4 +11803,4 @@ The table below preserves the original CP067 quality-flag occurrence counts (ove
 
 ## Remaining work
 
-No unswept original ROM candidates remain. INCONCLUSIVE entries need extended, appropriate startup testing before final compatibility conclusions. Graphics and load failures in the primary register need diagnosis; malformed dumps or unsupported configurations are not automatically core defects. Excluded bad dumps and overdumps are not primary compatibility targets. No emulator or original ROM modifications were made during the recorded sweep. The v1.1 release cleanup retains the original Linux emulation paths; this table records CP056/CP067 results, not a new v1.1 sweep.
+No unswept original ROM candidates remain. INCONCLUSIVE entries need extended, appropriate startup testing before final compatibility conclusions. Graphics and load failures need diagnosis; some are malformed dumps or unsupported configurations, not automatically core defects. No emulator or original ROM modifications were made during the original recorded sweep. v1.2 includes targeted core changes and a limited retest overlay, not a fresh full sweep. Follow the separate problem-ROM worklist for further development.

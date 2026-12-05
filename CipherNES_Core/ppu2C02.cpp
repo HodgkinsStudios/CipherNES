@@ -95,7 +95,7 @@ uint8_t PPU2C02::readOAM(uint8_t index) const {
 }
 
 bool PPU2C02::oamWriteBlockedByRendering() const {
-    return renderingEnabled() && ((scanline >= 0 && scanline < 240) || scanline == 261);
+    return palOamRefreshActive() || (renderingEnabled() && ((scanline >= 0 && scanline < 240) || scanline == preRenderLine()));
 }
 
 uint8_t PPU2C02::cpuReadOAMData() const {
@@ -118,6 +118,7 @@ void PPU2C02::reset() {
     mask.reg = 0x00;
     pending_mask_reg = 0x00;
     pending_mask_delay = 0x00;
+    video_palette_pipeline.fill(0);
     status.reg = 0x00;
 
     oam_addr = 0x00;
@@ -233,7 +234,7 @@ uint8_t PPU2C02::cpuRead(uint16_t addr, bool readOnly) {
             // Sprite overflow reaches the CPU-facing status latch one PPU dot
             // after the evaluator detects the ninth sprite.  Bit 0 of the
             // otherwise-unused status field holds that delayed level.
-            const bool overflowForCpu = (scanline == 261 && cycle <= 4)
+            const bool overflowForCpu = (scanline == preRenderLine() && cycle <= 4)
                 ? ((statusSnapshot & 0x20) != 0)
                 : ((statusSnapshot & 0x01) != 0);
             data = (statusSnapshot & 0xC0)
@@ -283,7 +284,7 @@ uint8_t PPU2C02::cpuRead(uint16_t addr, bool readOnly) {
             if ((ppu_2007_read_pending >> 4) == 1) {
                 ppu_data_buffer = fetchExternalPpuBus();
                 const bool blank = !renderingEnabled()
-                    || (scanline >= 240 && scanline < 261);
+                    || (scanline >= 240 && scanline < preRenderLine());
                 if (blank) {
                     vram_addr.reg = uint16_t(vram_addr.reg
                         + (control.increment_mode ? 32 : 1));
@@ -366,13 +367,8 @@ void PPU2C02::cpuWrite(uint16_t addr, uint8_t data) {
             if (!oamWriteBlockedByRendering()) oam_corruption_pending = false;
             break;
         }
-        case 0x4: { // OAMDATA
-            if (oamWriteBlockedByRendering()) {
-                oam_addr = uint8_t((oam_addr + 4) & 0xFC);
-            } else {
-                oam[oam_addr] = data;
-                oam_addr++;
-            }
+        case 0x4: { // OAMDATA -- same physical port as DMA PUT
+            dmaWriteOam(data);
             break;
         }
         case 0x5: { // PPUSCROLL
@@ -419,6 +415,16 @@ void PPU2C02::cpuWrite(uint16_t addr, uint8_t data) {
 }
 
 void PPU2C02::dmaWriteOam(uint8_t data) {
+    // The 2A03 DMA PUT cycle is a write to the same $2004 port as a
+    // CPU store. During active rendering it cannot replace OAM bytes.
+    driveOpenBus(data);
+    if (oamWriteBlockedByRendering()) {
+        // Retain the existing rendering-time address approximation.
+        // Simply preserving the low two bits regresses AccuracyCoin;
+        // evaluator-dependent sub-dot collisions still need investigation.
+        oam_addr = uint8_t((oam_addr + 4) & 0xFC);
+        return;
+    }
     if ((oam_addr & 0x03) == 0x02) {
         data &= 0xE3;
     }
@@ -976,7 +982,7 @@ void PPU2C02::clockRenderingDataBus(int16_t sl) {
 void PPU2C02::clockPpuDataBus(int16_t sl) {
     const bool rendering = renderingEnabled();
     const bool renderLine = (sl >= -1 && sl < 240);
-    const bool blank = !rendering || (scanline >= 240 && scanline < 261);
+    const bool blank = !rendering || (scanline >= 240 && scanline < preRenderLine());
 
     // The five-latch $2007 read/write machines spend virtually every PPU dot
     // in this stable idle state.  Bypass their propagation work until a CPU
@@ -1134,7 +1140,9 @@ void PPU2C02::updatePaletteColorCacheEntry(uint8_t addr) {
     // This RGB approximation preserves the base palette when no emphasis is
     // selected and gives the host a distinct output for emphasis states.
     uint32_t rgb = kNesPalette[index];
-    const uint8_t emphasis = uint8_t(mask.reg >> 5);
+    uint8_t emphasis = uint8_t(mask.reg >> 5);
+    // RP2C07 swaps red/green emphasis pins relative to the 2C02.
+    if (palTiming) emphasis = uint8_t((emphasis & 4u) | ((emphasis & 1u) << 1) | ((emphasis & 2u) >> 1));
     if (emphasis) {
         uint32_t r = (rgb >> 16) & 0xFFu;
         uint32_t g = (rgb >> 8) & 0xFFu;
@@ -1155,12 +1163,12 @@ void PPU2C02::rebuildPaletteColorCache() {
     }
 }
 
-uint32_t PPU2C02::getColorFromPaletteRam(uint8_t palette, uint8_t pixel) {
+uint8_t PPU2C02::pixelPaletteAddress(uint8_t palette, uint8_t pixel) {
     // Hot path: palette bytes and grayscale conversion are decoded only when
     // either input changes, leaving one canonical-address lookup per pixel.
     uint8_t addr = uint8_t(((uint16_t(palette) << 2) + uint16_t(pixel)) & 0x1F);
     if ((addr & 0x13) == 0x10) addr = uint8_t(addr & 0x0F);
-    return palette_color_cache[addr];
+    return addr;
 }
 
 
@@ -1200,7 +1208,7 @@ void PPU2C02::clock() {
             if (pending_mask_delay == 0) {
                 const bool oldRendering = (mask.render_background || mask.render_sprites);
                 const bool newRendering = (pending_mask_reg & 0x18) != 0;
-                const bool inEvalRange = (scanline >= 0 && scanline < 240) || scanline == 261;
+                const bool inEvalRange = (scanline >= 0 && scanline < 240) || scanline == preRenderLine();
                 if (oldRendering && !newRendering && inEvalRange) {
                     bg_pattern_fetch_valid = false;
                     if (cycle >= 1 && cycle <= 64) {
@@ -1215,7 +1223,7 @@ void PPU2C02::clock() {
                     oam_corruption_pending = true;
                 }
                 if (!oldRendering && newRendering && inEvalRange) {
-                    if (scanline == 261 && cycle > 66) {
+                    if (scanline == preRenderLine() && cycle > 66) {
                         scanline0_sprite_eval_enable = true;
                     }
                 }
@@ -1244,7 +1252,7 @@ void PPU2C02::clock() {
 
     // Convert internal scanline to OLC-style pre-render (-1)
     int16_t sl = scanline;
-    if (sl == 261) sl = -1;
+    if (sl == preRenderLine()) sl = -1;
 
     // Sample the odd-frame shortening decision late enough for precisely
     // timed PPUMASK writes, but preserve the final pre-render bus phase. The
@@ -1253,7 +1261,7 @@ void PPU2C02::clock() {
         ? ((pending_mask_reg & 0x18) != 0)
         : (mask.render_background || mask.render_sprites);
     if (sl == -1 && cycle == 339) {
-        odd_frame_skip_pending = odd_frame && oddFrameRenderEnabled;
+        odd_frame_skip_pending = !palTiming && odd_frame && oddFrameRenderEnabled;
     }
     if (sl == 0 && cycle == 0 && odd_frame_skip_pending) {
         cycle = 1;
@@ -1279,8 +1287,30 @@ void PPU2C02::clock() {
         vblank_nmi_suppressed = false;
     }
 
+    // RP2C07 refreshes OAM during late vblank even when rendering is disabled.
+    // Preserve the RAM contents while advancing its address once per two dots.
+    if (palOamRefreshActive() && cycle != 0 && (cycle & 1) == 0) ++oam_addr;
     clockSpriteEvaluation(sl);
 
+    // Shift the video-output pipeline independently of the sprite/background
+    // logic. Pixel 0 is emitted at dot 4, not dot 1 (2C02 internal pipeline).
+    // Select the palette colour at emission time: asynchronous grayscale
+    // changes affect the pixel already travelling towards the video pins.
+    if (sl >= 0 && sl < 240 && cycle >= 1 && cycle <= 256 + VideoOutputDelay) {
+        if (cycle > VideoOutputDelay) {
+            const int x = cycle - 1 - VideoOutputDelay;
+            // The 2C07's fixed black border intrudes into the nominal
+            // picture by one top scanline and two pixels on either side.
+            // This is video output only: the PPU still evaluates sprites,
+            // fetches background data and updates status at those positions.
+            const bool palBorder = palTiming && (sl == 0 || x < 2 || x >= 254);
+            frame[size_t(sl) * 256 + size_t(x)] = palBorder
+                ? 0xFF000000u : palette_color_cache[video_palette_pipeline[0]];
+        }
+        video_palette_pipeline[0] = video_palette_pipeline[1];
+        video_palette_pipeline[1] = video_palette_pipeline[2];
+        video_palette_pipeline[2] = 0;
+    }
     // Render pixel (visible area)
     if (sl >= 0 && sl < 240 && cycle >= 1 && cycle <= 256) {
         uint8_t bg_pixel = 0;
@@ -1402,9 +1432,9 @@ void PPU2C02::clock() {
         // Otherwise the forced-blanking backdrop is universal background.
         const bool forcedPalette = !renderingEnabled()
             && (vram_addr.reg & 0x3F00u) == 0x3F00u;
-        frame[size_t(sl) * 256 + size_t(cycle - 1)] = forcedPalette
-            ? palette_color_cache[mirrorPaletteAddr(vram_addr.reg) & 0x1Fu]
-            : getColorFromPaletteRam(final_palette, final_pixel);
+        video_palette_pipeline[2] = forcedPalette
+            ? uint8_t(mirrorPaletteAddr(vram_addr.reg) & 0x1Fu)
+            : pixelPaletteAddress(final_palette, final_pixel);
     }
     applyPendingMask();
 
@@ -1463,7 +1493,7 @@ void PPU2C02::clock() {
     }
 
     if (oam_corruption_pending && renderingEnabled()
-        && (((scanline >= 0 && scanline < 240) || scanline == 261) && cycle == 1)) {
+        && (((scanline >= 0 && scanline < 240) || scanline == preRenderLine()) && cycle == 1)) {
         const uint8_t dst = uint8_t(oam_corruption_row << 3);
         for (uint8_t i = 0; i < 8; i++) {
             oam[uint8_t(dst + i)] = oam[i];
@@ -1495,7 +1525,7 @@ void PPU2C02::clock() {
     if (cycle >= 341) {
         cycle = 0;
         scanline++;
-        if (scanline >= 262) {
+        if (scanline > preRenderLine()) {
             scanline = 0;
             odd_frame = !odd_frame;
             frame_complete = true;
@@ -1716,5 +1746,16 @@ bool PPU2C02::loadState(const uint8_t*& p, const uint8_t* end) {
     // so it is intentionally reconstructed as inactive after loading a state.
     odd_frame_skip_pending = false;
 
+    return true;
+}
+
+void PPU2C02::saveVideoPipeline(std::vector<uint8_t>& out) const {
+    ciphernes_state::write_bytes(out, video_palette_pipeline.data(), video_palette_pipeline.size());
+}
+
+bool PPU2C02::loadVideoPipeline(const uint8_t*& p, const uint8_t* end, bool present) {
+    if (!present) { video_palette_pipeline.fill(0); return true; }
+    if (!ciphernes_state::read_bytes(p, end, video_palette_pipeline.data(), video_palette_pipeline.size())) return false;
+    for (uint8_t address : video_palette_pipeline) if (address >= 32) return false;
     return true;
 }

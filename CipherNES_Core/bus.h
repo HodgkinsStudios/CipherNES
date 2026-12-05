@@ -9,8 +9,10 @@
 #include "apu2A03.h"
 #include "FamilyBasicKeyboard.h"
 #include "Zapper.h"
+#include "Vaus.h"
 
 class Cartridge;
+struct NsfMemory;
 struct CPU6502;
 
 // NES CPU bus (early stage)
@@ -26,6 +28,7 @@ struct Bus {
     std::array<uint8_t, 2048> ram{}; // $0000-$07FF
 
     std::shared_ptr<Cartridge> cartridge;
+    NsfMemory* nsfMemory = nullptr; // owned by an independent NSF playback machine
     // Immutable mapper feature flags cached at cartridge insertion. These avoid
     // virtual feature-query calls on every CPU/PPU master cycle.
     bool cartridgeUsesCpuClock = false;
@@ -55,6 +58,8 @@ struct Bus {
     // Faster CPU/PPU divider than systemClockCounter % 3 on every master tick.
     // Kept derived from systemClockCounter for save-state compatibility.
     uint8_t cpuClockDivider = 0;
+    bool palTiming = false;
+    void setPalTiming(bool enabled) { palTiming = enabled; ppu.setPalTiming(enabled); apu.setPalTiming(enabled); }
     int cpuCyclesRemaining = 0;
     bool nmiPending = false; // edge-latched NMI pending for CPU
     uint8_t ppuCtrlNmiDelay = 0;
@@ -103,10 +108,17 @@ struct Bus {
 
     FamilyBasicKeyboard familyKeyboard;
     std::array<Zapper, 2> zappers{};
+    // Ports 0/1: NES Vaus, 2: Famicom expansion Vaus (D1).
+    std::array<Vaus,3> vaus{};
+    bool hasVaus(unsigned port) const { return vaus[port].connected || (port==1 && vaus[2].connected); }
     uint8_t controllerPins(unsigned port) const {
-        if (zappers[port].connected) return zappers[port].read(systemClockCounter);
-        return uint8_t(((controllerStrobe ? controller[port] : controllerState[port]) & 0x80 ? 1 : 0)
+        uint8_t result;
+        if (vaus[port].connected) result=uint8_t((vaus[port].trigger?8:0)|(vaus[port].serial()?16:0));
+        else if (zappers[port].connected) result=zappers[port].read(systemClockCounter);
+        else result=uint8_t(((controllerStrobe ? controller[port] : controllerState[port]) & 0x80 ? 1 : 0)
             | (port == 1 ? familyKeyboard.read() : 0));
+        if (vaus[2].connected && (port==0 ? vaus[2].trigger : vaus[2].serial())) result|=2;
+        return result;
     }
 
     // Save-state support
