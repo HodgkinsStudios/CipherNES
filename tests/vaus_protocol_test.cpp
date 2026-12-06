@@ -52,12 +52,12 @@ int main(){
     assert(ciphernes_load_state(h,apiState.data(),apiSize));
     assert(ciphernes_set_vaus_input(h,1,385,0));
     apiState[4]=19;
-    assert(ciphernes_load_state(h,apiState.data(),apiSize-39));
+    assert(ciphernes_load_state(h,apiState.data(),apiSize-39-16-1));
     assert(!ciphernes_set_vaus_input(h,1,385,0));
     // Use the Bus serializer for an actual mid-conversion round-trip with CPU.
     Bus sb;CPU6502 cpu;sb.cpu=&cpu;cpu.connect(&sb);sb.vaus[1].attach(true);sb.vaus[1].position=333;sb.cpuWrite(0x4016,1);sb.cpuWrite(0x4016,0);
-    for(int i=0;i<250;i++)sb.clock();std::vector<uint8_t> st;sb.saveState(st);const uint8_t* ptr=st.data();assert(sb.loadState(ptr,ptr+st.size(),20)&&ptr==st.data()+st.size());assert(sb.vaus[1].busy&&sb.vaus[1].position==333);
-    ptr=st.data();assert(sb.loadState(ptr,ptr+st.size()-39,19)&&ptr==st.data()+st.size()-39);assert(!sb.vaus[1].connected);
+    for(int i=0;i<250;i++)sb.clock();std::vector<uint8_t> st;sb.saveState(st);const uint8_t* ptr=st.data();assert(sb.loadState(ptr,ptr+st.size(),22)&&ptr==st.data()+st.size());assert(sb.vaus[1].busy&&sb.vaus[1].position==333);
+    ptr=st.data();assert(sb.loadState(ptr,ptr+st.size()-39-16-1,19)&&ptr==st.data()+st.size()-39-16-1);assert(!sb.vaus[1].connected);
     ciphernes_destroy(h);std::remove("vaus_state.nes");
     std::printf("PASS Vaus %u region/position cases; conversion timing, busy strobes, held OUT0, Q0, pins, API and v19/v20 states\n",cases);
 }

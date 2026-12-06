@@ -5,7 +5,7 @@ ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 BIN="$(realpath "${1:-$ROOT/build/ubuntu/bin/CipherNES}")"
 DEST="$(realpath -m "${2:-$ROOT/dist}")"
 VERSION="$(cat "$ROOT/VERSION")"
-test "$VERSION" = 1.2
+test "$VERSION" = 1.2.1
 test -x "$BIN"
 mkdir -p "$DEST"
 NAME="CipherNES-v${VERSION}-linux-x86_64"
@@ -21,7 +21,7 @@ cp -a "$ROOT/assets/." "$PKG/assets/"
 python3 - "$PKG" <<'PYDOC'
 import pathlib,sys
 p=pathlib.Path(sys.argv[1])/'docs'
-base='https://github.com/HodgkinsStudios/CipherNES/blob/v1.2/'
+base='https://github.com/HodgkinsStudios/CipherNES/blob/v1.2.1/'
 for f in p.glob('*.md'):
  s=f.read_text(); s=s.replace('(../tests/accuracy/README.md)','('+base+'tests/accuracy/README.md)');f.write_text(s)
 PYDOC
@@ -33,10 +33,10 @@ exec "$ROOT/CipherNES" "$@"
 LAUNCH
 chmod 755 "$PKG/run_ciphernes.sh"
 cat > "$PKG/START_HERE.txt" <<'INFO'
-CipherNES v1.2 — Linux x86-64
+CipherNES v1.2.1 — Linux x86-64
 
 Install SDL2 and the optional GTK3 chooser runtime using your distribution's package manager.
-On Ubuntu 24.04: sudo apt install libsdl2-2.0-0 zlib1g libgtk-3-0
+On Ubuntu 24.04: sudo apt install libsdl2-2.0-0 zlib1g libgtk-3-0t64
 Extract the archive, then run ./run_ciphernes.sh or ./CipherNES.
 File > Load ROM opens games; File > Load NSF opens NSF/NSFe/NSF2 music.
 No ROMs, music binaries or BIOS files are bundled.

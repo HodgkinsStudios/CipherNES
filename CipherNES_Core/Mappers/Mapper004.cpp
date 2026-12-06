@@ -20,8 +20,8 @@ static_assert(CIPHERNES_MMC3_IRQ_DELAY_DOTS >= 0 && CIPHERNES_MMC3_IRQ_DELAY_DOT
 // Mapper004 (MMC3)
 // -----------------------------------------------------------------------------
 Mapper004::Mapper004(uint8_t prgBanks, uint8_t chrBanks, uint32_t ramBytes,
-                     bool mmc6, bool fixedMirroring, uint32_t chrRamBytes)
-    : Mapper(prgBanks, chrBanks), ramBytes(ramBytes), mmc6(mmc6), fixedMirroring(fixedMirroring), chrRamBytes(chrRamBytes) {
+                     bool mmc6, bool fixedMirroring, uint32_t chrRamBytes, bool mcAcc)
+    : Mapper(prgBanks, chrBanks), ramBytes(ramBytes), mmc6(mmc6), fixedMirroring(fixedMirroring), chrRamBytes(chrRamBytes), mcAcc(mcAcc) {
     reset();
 }
 
@@ -212,10 +212,11 @@ bool Mapper004::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
         if ((addr & 0x0001) == 0) {
             irqLatch = data;
         } else {
-            // Request IRQ counter reload on next eligible A12 rising edge.
+            // Request IRQ counter reload on the next eligible edge.
             // Many MMC3 implementations also clear the counter here.
             irqReload = true;
             irqCounter = 0;
+            if (mcAcc) a12LowCounter = 0; // $C001 rephases the divide-by-eight counter
         }
         mappedAddr = 0;
         return true;
@@ -340,6 +341,7 @@ bool Mapper004::loadState(const uint8_t*& p, const uint8_t* end) {
 
     if (!read_u16(p,end,lastA12)) return false;
     if (!read_u8(p,end,a12LowCounter)) return false;
+    if (mcAcc) a12LowCounter &= 7u;
 
     if (!read_bytes(p,end,prgBank,sizeof(prgBank))) return false;
     if (!read_bytes(p,end,chrBank,sizeof(chrBank))) return false;
@@ -366,7 +368,15 @@ void Mapper004::ppuAddressBus(uint16_t addr) {
     const bool a12 = (addr & kA12SampleBit) != 0;
     const bool previousA12 = (lastA12 & kA12SampleBit) != 0;
 
-    if (!a12) {
+    if (mcAcc) {
+        // Acclaim MC-ACC clocks on the first falling edge, then every eighth
+        // falling edge. No low-time filter. Reuse the serialized filter byte
+        // for the prescaler phase; the board identity comes from the ROM.
+        if (previousA12 && !a12) {
+            if (a12LowCounter == 0) clockIrqCounter();
+            a12LowCounter = uint8_t((a12LowCounter + 1u) & 7u);
+        }
+    } else if (!a12) {
         // Reject short A12-low gaps between pattern-plane fetches. A valid
         // rising edge requires about three CPU cycles (eight PPU dots) low.
         if (a12LowCounter < 0xFF) ++a12LowCounter;

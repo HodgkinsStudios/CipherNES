@@ -10,6 +10,7 @@ class Cartridge;
 // NES PPU (2C02) - cycle-accurate core
 class PPU2C02 {
 public:
+    void setGenieMenu(bool enabled) { genieMenu=enabled; }
     void connectCartridge(const std::shared_ptr<Cartridge>& cart);
 
     // CPU register access ($2000-$2007)
@@ -53,6 +54,7 @@ public:
 
 private:
     bool palTiming = false;
+    bool genieMenu = false;
     std::shared_ptr<Cartridge> cartridge;
     Cartridge* cartridgeRaw = nullptr;
     bool cartridgeUsesFetchHooks = false;

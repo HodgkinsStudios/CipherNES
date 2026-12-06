@@ -15,6 +15,7 @@ public:
     }
     void reset() override;
     bool cpuReadDirect(uint16_t addr, uint8_t& data) override;
+    bool cpuPeekDirect(uint16_t addr, uint8_t& data) const override;
     bool cpuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
     bool cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) override;
     bool ppuMapRead(uint16_t addr, uint32_t& mappedAddr) override;

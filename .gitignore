@@ -55,3 +55,7 @@ __pycache__/
 *.nsf2
 *.wav
 *.pcm
+
+/GG/
+/Cassettes/
+*.cnt

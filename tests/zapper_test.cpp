@@ -47,7 +47,7 @@ int main() {
     assert(ciphernes_set_zapper_input(h,0,12,34,1)); assert(ciphernes_set_zapper_input(h,1,55,66,0));
     std::vector<uint8_t> state(ciphernes_get_state_size(h)); auto n=ciphernes_save_state_transient(h,state.data(),state.size()); assert(n==state.size());
     assert(ciphernes_set_zapper_connected(h,0,0)); assert(ciphernes_load_state(h,state.data(),n)); assert(ciphernes_set_zapper_input(h,0,0,0,1));
-    state.erase(state.begin()+8); state[4]=17; assert(ciphernes_load_state(h,state.data(),n-4-39)); assert(ciphernes_set_zapper_input(h,0,0,0,1));
-    state[4]=16; assert(ciphernes_load_state(h,state.data(),n-40-39)); assert(!ciphernes_set_zapper_input(h,0,0,0,1)); ciphernes_destroy(h);
+    state.erase(state.begin()+8); state[4]=17; assert(ciphernes_load_state(h,state.data(),n-4-39-16-1)); assert(ciphernes_set_zapper_input(h,0,0,0,1));
+    state[4]=16; assert(ciphernes_load_state(h,state.data(),n-40-39-16-1)); assert(!ciphernes_set_zapper_input(h,0,0,0,1)); ciphernes_destroy(h);
     std::puts("PASS Zapper both ports, live PPU beam, light decay, darkness, offscreen, trigger, pad, viewport, API/state v16/v17/v18");
 }

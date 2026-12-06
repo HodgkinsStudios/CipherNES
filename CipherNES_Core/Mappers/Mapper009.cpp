@@ -1,11 +1,12 @@
+#include "../diagnostic_trace.h"
 #include "../state_io.h"
 #include "Mapper009.h"
 
 // MMC2 / Mapper 9 reference:
 // https://www.nesdev.org/wiki/MMC2
 
-Mapper009::Mapper009(uint8_t prgBanks, uint8_t chrBanks)
-    : Mapper(prgBanks, chrBanks) {}
+Mapper009::Mapper009(uint8_t prgBanks, uint8_t chrBanks, uint32_t ramBytes)
+    : Mapper(prgBanks, chrBanks), ramBytes(ramBytes) {}
 
 void Mapper009::reset() {
     prgBank8k = 0;
@@ -24,9 +25,10 @@ void Mapper009::reset() {
 }
 
 bool Mapper009::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
-    // PRG-RAM $6000-$7FFF (PlayChoice variants). We always expose it.
+    // PNROM has no WRAM; only explicitly populated conversion boards drive this bus.
     if (addr >= 0x6000 && addr <= 0x7FFF) {
-        mappedAddr = Mapper::PRG_RAM_FLAG | uint32_t(addr & 0x1FFF);
+        if (!ramBytes) return false;
+        mappedAddr = Mapper::PRG_RAM_FLAG | (uint32_t(addr & 0x1FFF) % ramBytes);
         return true;
     }
 
@@ -67,7 +69,8 @@ bool Mapper009::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 bool Mapper009::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
     // PRG-RAM write
     if (addr >= 0x6000 && addr <= 0x7FFF) {
-        mappedAddr = Mapper::PRG_RAM_FLAG | uint32_t(addr & 0x1FFF);
+        if (!ramBytes) return false;
+        mappedAddr = Mapper::PRG_RAM_FLAG | (uint32_t(addr & 0x1FFF) % ramBytes);
         (void)data;
         return true;
     }
@@ -122,6 +125,7 @@ uint32_t Mapper009::mapChr4k(uint8_t bank4k, uint16_t addr) const {
 
 bool Mapper009::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (addr > 0x1FFF) return false;
+    CN_TRACE("MMC_LATCH_PRE", addr, latch0, latch1, latch0 == 0xFD ? chrFD_0000 : chrFE_0000, latch1 == 0xFD ? chrFD_1000 : chrFE_1000);
 
     if (chrBanks == 0) {
         // CHR RAM
@@ -149,8 +153,15 @@ bool Mapper009::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t /*data*
 }
 
 void Mapper009::ppuAddressLatch(uint16_t addr) {
-    // Mask to pattern table space
-    addr &= 0x1FFF;
+#ifdef CIPHERNES_DIAGNOSTIC_TRACE
+    struct TraceLatch {
+        uint16_t address; const uint8_t& lo; const uint8_t& hi;
+        uint8_t oldLo, oldHi;
+        ~TraceLatch() { if (oldLo != lo || oldHi != hi) CN_TRACE("MMC_LATCH_CHANGE", address, oldLo, oldHi, lo, hi); }
+    } traceLatch{addr, latch0, latch1, latch0, latch1};
+#endif
+    // Only pattern-table reads may clock the latch.
+    if (addr > 0x1FFFu) return;
 
     // Latch 0 triggers
     if (addr == 0x0FD8) {

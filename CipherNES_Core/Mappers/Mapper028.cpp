@@ -1,3 +1,4 @@
+#include "../diagnostic_trace.h"
 // Created by Jacob Hodgkins
 // Action 53 multicart mapper (iNES mapper 28)
 
@@ -138,6 +139,12 @@ bool Mapper028::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
             break;
     }
 
+#ifdef CIPHERNES_DIAGNOSTIC_TRACE
+    if (ciphernes_trace::active) {
+        uint16_t lo=0, hi=0; calculatePrgBanks(lo,hi);
+        CN_TRACE("M28_REG_STATE", selectedRegister, mode, outerBank, innerPrgBank, lo, hi);
+    }
+#endif
     mappedAddr = 0;
     return true;
 }

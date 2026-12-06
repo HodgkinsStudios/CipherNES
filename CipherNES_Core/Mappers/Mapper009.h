@@ -9,7 +9,7 @@
 // PRG:
 //   $8000-$9FFF : 8 KB switchable
 //   $A000-$FFFF : last 24 KB fixed (three 8 KB banks)
-//   $6000-$7FFF : 8 KB PRG-RAM (PlayChoice variants)
+//   $6000-$7FFF : undriven on PNROM, optional declared RAM on conversions
 //
 // CHR:
 //   Two 4 KB regions ($0000-$0FFF and $1000-$1FFF), each controlled by a latch.
@@ -18,7 +18,7 @@
 class Mapper009 : public Mapper {
 public:
     uint32_t capabilities() const override { return MAPPER_CAP_MIRRORING | MAPPER_CAP_PPU_ADDR_LATCH; }
-    Mapper009(uint8_t prgBanks, uint8_t chrBanks);
+    Mapper009(uint8_t prgBanks, uint8_t chrBanks, uint32_t ramBytes = 0);
 
     void reset() override;
 
@@ -36,6 +36,7 @@ public:
     bool loadState(const uint8_t*& p, const uint8_t* end) override;
 
 private:
+    const uint32_t ramBytes;
     // PRG: 8 KB bank index for $8000-$9FFF
     uint8_t prgBank8k = 0;
 

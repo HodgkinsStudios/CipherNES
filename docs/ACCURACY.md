@@ -1,8 +1,8 @@
-# CipherNES v1.2 — Accuracy
+# CipherNES v1.2.1 — Accuracy
 
 ## AccuracyCoin — 147 / 147
 
-All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The final v1.2 core reproduces the original reference framebuffer; AccuracyCoin is one file in the extended register, not 147 additional files.
+All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2 reference, CP044 development core and v1.2.1 release candidate reproduce the original reference framebuffer; AccuracyCoin is one file in the extended register, not 147 additional files.
 
 | Validation | Result |
 |---|---|
@@ -11,34 +11,41 @@ All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The final v1.2 
 | Scored tests | **147 / 147 (100%)** |
 | Failed / skipped | 0 / 0 |
 | Target | NTSC |
-| Core API / game state format | 18 / 20 |
+| Core API / game state format | 18 / 20 (v1.2 reference); 20 / 22 (v1.2.1) |
 | Final native framebuffer SHA-256 | `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1` |
 
 ![Actual CipherNES AccuracyCoin reference results screen](../assets/screenshots/accuracycoin-147-of-147.png)
 
 The [README reproduction notes](../README.md#accuracycoin--147--147) document the reference capture. This suite does not establish complete hardware accuracy.
 
-## Extended test ROM baseline — NTSC-focused
+## Current verification and scope
+
+Latest functional checkpoint CP044 and release-preparation CP045: 47/47 ROM-free regressions; exact 6,000-frame AccuracyCoin reference; 266,240 Namco 163 inspection-port checks; six Game Genie firmware suites (three accepted dumps × NTSC/PAL, repeated in CP044); SDL Game Genie 42/42, Family BASIC/Data Recorder 58/58 and Power Pad/Family Trainer 32/32, original TAS and virtual controller PASS. Earlier real-cartridge acceptance established BASIC program SAVE/LOAD in three revisions and mat interaction in two cartridges; see [peripheral acceptance](PERIPHERAL_ACCEPTANCE.md). Physical accessories, complete gameplay, cross-version real state files and full NSF desktop acceptance remain outstanding.
+
+## Extended test ROM register — NTSC-focused (v1.2.1; cumulative diagnostic register unchanged since CP037)
 
 The v1.2 cartridge/NSF manifest contains **308 entries (305 unique SHA-256 hashes)**, including a distinct nested TV diagnostic. PAL-specific entries are separated from the primary register. The supplied archive also contains two BIOS-dependent FDS diagnostics, which were excluded from this manifest; they are preserved in a separate register below. The older v1.1.1 count of 309 consisted of the earlier inventory including those two FDS files but not the nested TV image. In total, 310 distinct file entries (307 unique hashes) are accounted for across the three registers. All 310 original file hashes were checked against the supplied archive. Counts are by file entry, not independent hardware features.
 
 | Status | Files |
 |---|---:|
-| **PASS** | **206** |
-| FAIL | 6 |
+| **PASS** | **227** |
+| FAIL | 9 |
 | LOAD_FAIL | 1 |
-| UNVERIFIED | 79 |
+| UNVERIFIED | 55 |
 | UNSUPPORTED_FORMAT | 0 |
 | **Total** | **292** |
 
-PASS among scored entries: 206/213 (96.71%), including the load failure in the denominator. This is **not** a total hardware-accuracy percentage. 79 entries have no definitive verdict. Results combine targeted runs on successive v1.2 builds and carried-forward observations, not a fresh full test-ROM resweep on the final release. Full machine-readable history: [NTSC CSV](TEST_ROM_RESULTS.csv).
+PASS among scored entries: 227/237 (95.78%), including the load failure in the denominator. This is **not** a total hardware-accuracy percentage. 55 entries have no definitive verdict. The pre-CP024 baseline was 206 PASS / 6 FAIL / 1 LOAD_FAIL / 79 UNVERIFIED. Results combine targeted runs on successive v1.2 builds and carried-forward observations, not a fresh full test-ROM resweep on the final release. Full machine-readable history: [NTSC CSV](TEST_ROM_RESULTS.csv).
 
 ### Failures and unresolved areas
 
+- Stars SE original ROM remains a scoped FAIL. CP029 confirms a persistent frame IRQ loop caused by cartridge initialization; a test-only $4017 inhibit restores animation and sound. No production workaround.
+
+- Two TV pass/fail variants are scoped failures of the authored analog NTSC crosstalk criterion: native RGB output shows a patterned band instead of the visible PASS lettering. This is a previously unscored display limitation, not a CP027 regression.
 - Three MMC3/MMC6 revision-specific ROMs fail the default IRQ profile but pass the alternate profile. This is not a claim that all physical revisions are automatically detected.
 - Mapper 28 legacy `test28.nes` reports failure #2; independent bank, mirroring and bus-conflict regressions pass. The original verdict remains FAIL.
 - NEStress reports legacy sprite collision/limiter errors. The trace indicates a stale sprite-hit flag and dependent overflow setup; modern sprite-hit/overflow suites pass. No inaccurate workarounds applied.
-- LINUS.NSF stalls on PLAY on all 45 tracks; independent Game Music Emu reports illegal instruction and silence. The cause is not conclusively established. LINUSMUS.NES has malformed magic and remains LOAD_FAIL.
+- LINUS.NSF stalls on PLAY on all 45 tracks; independent Game Music Emu reports illegal instruction and silence. CP025 identified a defective PLAY address ($9A8B points inside an instruction; source routine starts $9A7B). A temporary diagnostic header correction restored returning PLAY calls on all 45 tracks and nonzero samples on 43 during 120 frames per track. Original FAIL retained; no emulator workaround. LINUSMUS.NES has malformed magic and remains LOAD_FAIL.
 - Two FDS diagnostics are listed separately below; an isolated current-build load attempt confirms both need a legally supplied 8192-byte BIOS. Remaining demos, audio/calibration tests and peripheral tests lack fully validated criteria; the older paddle test remains unverified.
 - The 13 NSF entries include 11 author-scored instruction passes, one scoped six-track music pass and one failure. All 62 tracks were exercised. Original timing is used; custom mixing or clocks are not accuracy tests.
 
@@ -48,17 +55,17 @@ PASS among scored entries: 206/213 (96.71%), including the load failure in the d
 - Linux C++17 non-LTO core; isolated working directories and runtime data; default hardware timing. AccuracyCoin runs 6,000 frames, Start held 301–305, audio drained. The final result uses the exact reference framebuffer hash above.
 - PASS requires documented terminal signature/result, accepted CRC, explicit screen, independently checked source-defined behavior or a stated scoped functional/measurement criterion. Some PCM thresholds are analyst-selected, not calibrated hardware comparisons. Running or displaying a nonblank image alone is not PASS.
 - Release preparation on December 5, 2026: all 32 ROM-free regression executables passed in a fresh build, AccuracyCoin reproduced the exact reference framebuffer, and all 13 original NSF diagnostic logs reproduced the prior result. Eleven instruction files ran up to 600 frames; the two multitrack files ran 180 frames per track. The remaining 278 primary and 16 PAL verdicts are carried forward. The synthetic tests include mapper, DMA, PPU, peripheral, PAL and NSF coverage. Extended NSF formats and expansion audio are synthetic-tested, not exhaustively validated. The packaged optimized Linux executable passed 233 desktop control checks across direct NSF, mixed ZIP and the 45-track NSF via a virtual display and dummy audio. No physical audio or complete commercial resweep.
-- Run `bash tests/build_all_regressions.sh`; see [diagnostic harness instructions](../tests/accuracy/README.md). Full CSV history retains original observations, scoped verdict changes, alternate revision tests, and carry-forward annotations. The final two columns identify the release-preparation verification status.
+- Run `bash tests/build_all_regressions.sh`; see [diagnostic harness instructions](../tests/accuracy/README.md). Full CSV history retains original observations, scoped verdict changes, alternate revision tests, and carry-forward annotations. The historical release-verification columns describe v1.2, while later checkpoint columns describe subsequent targeted results.
 
 ### Full primary test-ROM register
 
 | ID | ROM path | SHA-256 | Status | Evidence |
 |---|---|---|---|---|
-| 000 | `AccuracyCoin-main/AccuracyCoin.nes` | `76081aeafa8e0df857eb7cace90a826cb562282aabed3b42123d5b8bd9a9d622` | **PASS** | 147/147, no failures or skips; exact final framebuffer match. |
-| 001 | `nes-test-roms-master/240pee/240pee-bnrom.nes` | `21f3e85683b32d2a6cea7adc134b7811dc94285c1cef5522df13a186995fb71e` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 002 | `nes-test-roms-master/240pee/240pee.nes` | `228a370b32daacec4c95927aa18243a57be2d45d1d038479ba9d4bb19d05985e` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 000 | `AccuracyCoin-main/AccuracyCoin.nes` | `76081aeafa8e0df857eb7cace90a826cb562282aabed3b42123d5b8bd9a9d622` | **PASS** | Fresh clean-build 6000-frame reference reproduced; 147/147. |
+| 001 | `nes-test-roms-master/240pee/240pee-bnrom.nes` | `21f3e85683b32d2a6cea7adc134b7811dc94285c1cef5522df13a186995fb71e` | **PASS** | 240p suite BNROM: title/menu entry, gradient color bar selection and return confirmed by scripted A/B/Down input; scoped digital interaction, not analog calibration. |
+| 002 | `nes-test-roms-master/240pee/240pee.nes` | `228a370b32daacec4c95927aa18243a57be2d45d1d038479ba9d4bb19d05985e` | **PASS** | 240p suite NROM: title/menu entry, gradient color bar selection and return confirmed by scripted A/B/Down input; scoped digital interaction, not analog calibration. |
 | 003 | `nes-test-roms-master/MMC1_A12/mmc1_a12.nes` | `42f622a8f3c5d352cdffdad7e2fdbc982c9ef97cf83e98ac71230df86cc85fc1` | **PASS** | MMC1_A12/mmc1_a12.asm and author discussion https://forums.nesdev.org/viewtopic.php?t=7050: grayscale bar height responds to delay. At frames 60/180/240/300/600, 16/37/61/84/87 grayscale rows (central 240 pixels, >90% gray), upper edge y135. Delay changed $10 to $50. Functional A12/WRAM scanline counting; not exact cycle/height validation. |
-| 004 | `nes-test-roms-master/PaddleTest3/PaddleTest.nes` | `3b4ab0f028e6e977a2e8856aa273e2d3452b8bb761ab7aad5a3f95d30fef6a02` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 004 | `nes-test-roms-master/PaddleTest3/PaddleTest.nes` | `3b4ab0f028e6e977a2e8856aa273e2d3452b8bb761ab7aad5a3f95d30fef6a02` | **UNVERIFIED** | Port 1 trigger tile and connection indicator correct; disconnected $0003=255, attached sampled values 10/130/160 not a reliable monotonic knob response. Historical real-hardware erratic behavior reported; no change to Vaus model. |
 | 005 | `nes-test-roms-master/apu_mixer/dmc.nes` | `036e7a3222f56e7a823b693bae0243e6c8c7ae032defbbd15c8631da468d6ea7` | **PASS** | Between tones max 100 ms RMS -23.58 dB relative to opening tone peak; threshold <= -20 dB, analyst selected. |
 | 006 | `nes-test-roms-master/apu_mixer/noise.nes` | `47b637cc911dc4416f55891c67976780e0985b6729b339a3f1db277ef6bd4910` | **PASS** | Noise envelope rises then falls; 1 kHz prominence 2.73 dB above local median; criterion <6 dB, analyst selected. RMS thirds 921/1431/699 counts. |
 | 007 | `nes-test-roms-master/apu_mixer/square.nes` | `b16e333a2d3698201fc45c21375507a80981928562d3b10f865e23da3922696a` | **PASS** | Between tones max 100 ms RMS -20.59 dB relative to opening tone peak; threshold <= -20 dB, analyst selected. |
@@ -89,8 +96,8 @@ PASS among scored entries: 206/213 (96.71%), including the load failure in the d
 | 032 | `nes-test-roms-master/blargg_apu_2005.07.30/09.reset_timing.nes` | `bb04f8328a51abb2d17e6e5362b8375f3cbfbf0641733d068b22f23e7dc588e6` | **PASS** | Screen result $01 (suite README defines 1 as success) |
 | 033 | `nes-test-roms-master/blargg_apu_2005.07.30/10.len_halt_timing.nes` | `cbdaa9a5cf9c19ba2360d3349a47922eec25a3e610374d963c422f2b67c57ac9` | **PASS** | Screen result $01 (suite README defines 1 as success) |
 | 034 | `nes-test-roms-master/blargg_apu_2005.07.30/11.len_reload_timing.nes` | `40e633285a4a8710780bfd80d346dee62406f4be161eb75615f469cd9e84e132` | **PASS** | Screen result $01 (suite README defines 1 as success) |
-| 035 | `nes-test-roms-master/blargg_litewall/blargg_litewall-10c.nes` | `8e3e5669e1ca099cfe67b25549e7502fd31f38b9588b2cfedb945e34a2bb9327` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 036 | `nes-test-roms-master/blargg_litewall/blargg_litewall-9.nes` | `d6ef2a72c283c26326c26952a9449ae907274e7d099561d27b67c14986c3b3a8` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 035 | `nes-test-roms-master/blargg_litewall/blargg_litewall-10c.nes` | `8e3e5669e1ca099cfe67b25549e7502fd31f38b9588b2cfedb945e34a2bb9327` | **PASS** | CP037: Scoped Litewall-10c black startup and documented-family Right/Right/Left pattern selection, visible 10x8 animated grid. No exact palette/raster certification. |
+| 036 | `nes-test-roms-master/blargg_litewall/blargg_litewall-9.nes` | `d6ef2a72c283c26326c26952a9449ae907274e7d099561d27b67c14986c3b3a8` | **PASS** | CP037: Scoped Litewall-9 author-defined black startup then Right/Right/Left cycles visible 10x8 grid patterns. No exact palette/raster certification. |
 | 037 | `nes-test-roms-master/blargg_litewall/litewall2.nes` | `2e46679309c8c5b696e31f1be374ff973c5efbbe72ae4c622ddc989b4bad8979` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 038 | `nes-test-roms-master/blargg_litewall/litewall3.nes` | `e5cb07617aa7902fc721507a1f7b682cf04ddfd66f5ad9575f1ba1536e1e2c44` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 039 | `nes-test-roms-master/blargg_litewall/litewall5.nes` | `bdfc225989e2ecf1c50c03ecce20a69bb457819471110c8a45e0d9863824e3d4` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
@@ -129,9 +136,9 @@ PASS among scored entries: 206/213 (96.71%), including the load failure in the d
 | 072 | `nes-test-roms-master/dmc_tests/status_irq.nes` | `81013c38721e966f037969aae7c66a5f904fc706f96437910b93f7262cb77a70` | **PASS** | DMC 17-byte sample with IRQ enabled: at final fetch cycle 98872 $4015 bit 7 set, bit 4 clear, IRQ asserted; at cycle 98889 IRQ handler has cleared flag via $4010. Exact address sequence $E040..$E051. Hardware reference https://www.nesdev.org/wiki/DMC. |
 | 073 | `nes-test-roms-master/dpcmletterbox/dpcmletterbox.nes` | `dbf91829a13baa8ab672fb6846be7c5ca8f5e2826ef939c189e261ed9ba43729` | **PASS** | 14 snapshots; window y38..200 inclusive stable; right then left input scrolls and restores text. DMC IRQ letterbox behavior, not exhaustive pixel accuracy. |
 | 074 | `nes-test-roms-master/exram/mmc5exram.nes` | `8297cfb986a8393ffbd47549b120d16fac53c1bf96da4f26ceb9ff30ecca50d2` | **PASS** | Moving raster bars and readable text; PC sampled in ExRAM $5C00-$5FFF starting frame 5, 51 distinct PC values from frame 6 onward. Source exram/mmc5exram.asm. |
-| 075 | `nes-test-roms-master/full_palette/flowing_palette.nes` | `bcac93cba22243da0625e82126c4c12bf529b20b57dcc626d8cb0776df5156f0` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 076 | `nes-test-roms-master/full_palette/full_palette.nes` | `7924ba0a808fb1b7029fab5b3fcfe08c8a318a9bdae2948258ffdcbb8d99b657` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 077 | `nes-test-roms-master/full_palette/full_palette_smooth.nes` | `cf3dccb3e149d6edfd53d1d020bce988973c732f51e5cfbedac1c69fedec495f` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 075 | `nes-test-roms-master/full_palette/flowing_palette.nes` | `bcac93cba22243da0625e82126c4c12bf529b20b57dcc626d8cb0776df5156f0` | **UNVERIFIED** | Flowing Palette: 358 distinct digital RGB colors and moving band; no exact mid-frame reference. |
+| 076 | `nes-test-roms-master/full_palette/full_palette.nes` | `7924ba0a808fb1b7029fab5b3fcfe08c8a318a9bdae2948258ffdcbb8d99b657` | **PASS** | Digital palette layout: 384 chromatic hue/luminance/emphasis cells match smooth variant after assembly-defined row permutation across five captures; no analog calibration claim. |
+| 077 | `nes-test-roms-master/full_palette/full_palette_smooth.nes` | `cf3dccb3e149d6edfd53d1d020bce988973c732f51e5cfbedac1c69fedec495f` | **PASS** | Digital palette layout: 384 chromatic hue/luminance/emphasis cells match regular variant after assembly-defined row permutation across five captures; no analog calibration claim. |
 | 078 | `nes-test-roms-master/instr_misc/instr_misc.nes` | `b6762e20a285216304dfd2b5e1f192459354b23a5e48b2f5f9fb7cb0dac51243` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
 | 079 | `nes-test-roms-master/instr_misc/rom_singles/01-abs_x_wrap.nes` | `892e892b3b5d3526913b5491252f628d987baf44509dd28a7d109efc8a16bacc` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
 | 080 | `nes-test-roms-master/instr_misc/rom_singles/02-branch_wrap.nes` | `2e535f572a16ab0e27bf6e076de6aaa2a9885c9ae1b02acda7853810529b24c5` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
@@ -180,20 +187,20 @@ PASS among scored entries: 206/213 (96.71%), including the load failure in the d
 | 123 | `nes-test-roms-master/mmc3_irq_tests/2.Details.nes` | `0af95238b69806c072c28aed0fa8ad812157dfee928a6c9cea8d5420268baade` | **PASS** | Screen PASSED |
 | 124 | `nes-test-roms-master/mmc3_irq_tests/3.A12_clocking.nes` | `3b936e1079f12bdc5e55aa82def017ddc76fd79e3879ff0478d41ca718302e7c` | **PASS** | Screen PASSED |
 | 125 | `nes-test-roms-master/mmc3_irq_tests/4.Scanline_timing.nes` | `3369e8f73a96ec97918c6c9440804a369a19256c57df91e62881555f21528894` | **PASS** | Screen PASSED |
-| 126 | `nes-test-roms-master/mmc3_irq_tests/5.MMC3_rev_A.nes` | `6b662c2d08ee4094d89b6d1ddde330e47f81929fb642dc217b6e4c33f8926944` | **FAIL** | Default B/C FAIL #3; alternate IRQ revision passes. |
+| 126 | `nes-test-roms-master/mmc3_irq_tests/5.MMC3_rev_A.nes` | `6b662c2d08ee4094d89b6d1ddde330e47f81929fb642dc217b6e4c33f8926944` | **FAIL** | Default screen FAILED #3; alternate screen PASSED, inspected both. Profile-dependent; original verdict retained. |
 | 127 | `nes-test-roms-master/mmc3_irq_tests/6.MMC3_rev_B.nes` | `d8a2af42cdafe8046b36109e6f6ff71ca0d7f5d62c7d5953e0aa1d1828a86088` | **PASS** | Screen PASSED |
 | 128 | `nes-test-roms-master/mmc3_test/1-clocking.nes` | `57c77c66edde8c45e17bda02691dd3c7fd0b270c1ec024dff4e11a7778dfaa37` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
 | 129 | `nes-test-roms-master/mmc3_test/2-details.nes` | `89e1f16514aafeee90b5ab849dd73dbf1456dbd363ec2e3b798461125a33068a` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
 | 130 | `nes-test-roms-master/mmc3_test/3-A12_clocking.nes` | `dc6779b3d64e27b8d3b2b6dee7a1b528b9b6401ac0e6a9a1d5ab928dcd8ad6bb` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
 | 131 | `nes-test-roms-master/mmc3_test/4-scanline_timing.nes` | `0474550dbf811bf1acda2178bf355edd5c100088479a09d881f84994c1690b82` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
 | 132 | `nes-test-roms-master/mmc3_test/5-MMC3.nes` | `f714089b5d056a50d63854a8d13359914d20d6144d8b25e48f880116ae73d8fd` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
-| 133 | `nes-test-roms-master/mmc3_test/6-MMC6.nes` | `e6bdbadf46cc4bf7b26e496ecab44e60a8b1279c1b9cf16df090c9832adf6943` | **FAIL** | Default result #3; alternate IRQ revision passes; not exhaustive MMC6 RAM validation. |
+| 133 | `nes-test-roms-master/mmc3_test/6-MMC6.nes` | `e6bdbadf46cc4bf7b26e496ecab44e60a8b1279c1b9cf16df090c9832adf6943` | **FAIL** | Default $6000=3; alternate stable terminal $6000=0 (52 frames). Profile-dependent. |
 | 134 | `nes-test-roms-master/mmc3_test_2/rom_singles/1-clocking.nes` | `b06d8a97f0ca672be92c841d6af7d1e650696e86e9cc0cf6eeb90d67a6ab499b` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
 | 135 | `nes-test-roms-master/mmc3_test_2/rom_singles/2-details.nes` | `e7af16c764b119e60effb7b1cfeec3dd8e2e657041283693cdbbeedb4081f1e3` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
 | 136 | `nes-test-roms-master/mmc3_test_2/rom_singles/3-A12_clocking.nes` | `b375f15b9f9d372c8084b9c50928be9e41a3ac48be831ce82d203c18891433ad` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
 | 137 | `nes-test-roms-master/mmc3_test_2/rom_singles/4-scanline_timing.nes` | `14a220b9d1272acc7a820ab38e9762a7cdf2d54c65e753be87f23dfcaf1bb845` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
 | 138 | `nes-test-roms-master/mmc3_test_2/rom_singles/5-MMC3.nes` | `e0824123d60b83868dac1189b28250f8e10376a01be468a5a74aa59937cb32ca` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
-| 139 | `nes-test-roms-master/mmc3_test_2/rom_singles/6-MMC3_alt.nes` | `56698b6918453d161a8d4e51f66e363d6966b054939c8176c53c401a6b55269b` | **FAIL** | Default result #2; alternate IRQ revision passes. |
+| 139 | `nes-test-roms-master/mmc3_test_2/rom_singles/6-MMC3_alt.nes` | `56698b6918453d161a8d4e51f66e363d6966b054939c8176c53c401a6b55269b` | **FAIL** | Default $6000=2; alternate stable terminal $6000=0 (57 frames). Profile-dependent. |
 | 140 | `nes-test-roms-master/mmc5test/mmc5test.nes` | `540eaebed9d44067c57de352719fbc3582bbea3946ec3d4d1cfd2a6c0a31c819` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 141 | `nes-test-roms-master/mmc5test_v2/mmc5test.nes` | `f18f60a27cae9c00b51782caa3b77cf96a11e1c45e4323a9815474728e5b2980` | **PASS** | MMC5 v2 assembly BankOrderData/ReadData and https://www.nesdev.org/wiki/MMC5: calculated last-written bank set independently from four write orders. All eight bank-order/sprite-size combinations match all 8 CPU PPUDATA readbacks (64 combinations of bank position and configuration). Rendering, ExRAM and mirroring options not fully scored. |
 | 142 | `nes-test-roms-master/nes15-1.0.0/nes15-NTSC.nes` | `01b0507abdee44e6b78edcbe95f1de951c9d7ec39e7fcc5306f5e06b732ef92c` | **PASS** | Bundled nes15-1.0.0/README: A starts, Select toggles auto-solver. At frame 3600 display reads SOLVED! MOVES 113, with 1..15 in correct positions and blank last. Functional end-to-end input/logic/rendering check; not a dedicated hardware accuracy test. |
@@ -220,25 +227,25 @@ PASS among scored entries: 206/213 (96.71%), including the load failure in the d
 | 164 | `nes-test-roms-master/nes_instr_test/rom_singles/10-stack.nes` | `799160a3c982702638b41f5a115bc4286a036ac3f233184dd302aefe1afea6b5` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
 | 165 | `nes-test-roms-master/nes_instr_test/rom_singles/11-special.nes` | `1abc8c2164ff09fbaf11e3e302f5783ddef6dea037ba65694fdfd8c5fc8a9966` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
 | 166 | `nes-test-roms-master/nmi_sync/demo_ntsc.nes` | `6f630cf1b37fea5c34d62800855a5384e8bacd578aba3131752f1fb777b4638a` | **PASS** | Middle x80/81 as authored; outer reference x81. Scoped output alignment pass; not comprehensive raster verification. |
-| 168 | `nes-test-roms-master/nrom368/fail368.nes` | `add79b68cad5aa849afbe7b34ce33ef160ae43e1b29287d0d5be1fdf524b24ce` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 168 | `nes-test-roms-master/nrom368/fail368.nes` | `add79b68cad5aa849afbe7b34ce33ef160ae43e1b29287d0d5be1fdf524b24ce` | **UNVERIFIED** | 32 KiB file, screen marks $4800-$7FFF unavailable and PRG pages checked. NROM-368 normally requires 48 KiB; expected negative-control criterion not established. |
 | 169 | `nes-test-roms-master/nrom368/test1.nes` | `f81f312e248dd174e2172e29c7d4cc1300f7536eb40af5a82f25dc8b09c94327` | **PASS** | HELLO, WORLD! and all expected text from supplied test1.c displayed |
 | 170 | `nes-test-roms-master/ny2011/ny2011.nes` | `13e1bbf14cb678ef78c2e9159c6abddb360ca4e0134482bf177f6d03e2aadf8c` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 171 | `nes-test-roms-master/oam_read/oam_read.nes` | `f298973dabeb61ca35007445f7a615f77e87703c958c870986af83b1aabde926` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
 | 172 | `nes-test-roms-master/oam_stress/oam_stress.nes` | `95882d72a7acabe928fd277e3b3e0372f21ef3d41e36d7d8fb17fc017a356f70` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
 | 173 | `nes-test-roms-master/other/2003-test.nes` | `60d231bee53aa50cc44e3a806a8ff4b61caed712fa5e130fb5062cb5d17cfd6d` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 174 | `nes-test-roms-master/other/8bitpeoples_-_deadline_console_invitro.nes` | `17ef31a8f36934994e456797677412f1b9b8c0de8f8fce9e23d9e9e2162a5ce0` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 175 | `nes-test-roms-master/other/BLOCKS.NES` | `24fb6bd84047d6750ab249e73007c28a0d54c1cb05323348f7bde975514a9571` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 176 | `nes-test-roms-master/other/BladeBuster.nes` | `0195973f2a9783a3642325b30fdbb3bf9da4e70554fb56c2ceb6cb38ccc9930a` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 175 | `nes-test-roms-master/other/BLOCKS.NES` | `24fb6bd84047d6750ab249e73007c28a0d54c1cb05323348f7bde975514a9571` | **PASS** | CP037: Scoped animated-background/controller interaction: f660 scene shifted after Right and f720 returns after Left; matched-time neutral run remains unshifted. Not a PPU timing test. |
+| 176 | `nes-test-roms-master/other/BladeBuster.nes` | `0195973f2a9783a3642325b30fdbb3bf9da4e70554fb56c2ceb6cb38ccc9930a` | **PASS** | CP037: Scoped BladeBuster functionality: Down changes 2-minute to 5-minute mode, Select returns, Start launches game; f600–780 timer counts down and score changes. |
 | 177 | `nes-test-roms-master/other/CMC80s.NES` | `2df522ee68039700b69f34d7de3518744f9cb2dc57d90c6824dc66b6582537d7` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 178 | `nes-test-roms-master/other/DROPOFF7.NES` | `1502ed09f95474bfdba10d144e6e58562f07a970412ec3861c5e2c6c25024163` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 179 | `nes-test-roms-master/other/Duelito.nes` | `ffd2c28639c9c9ec9e5be75fa8a016a1a037e86f1743f5d657e69ee30638e2ec` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 179 | `nes-test-roms-master/other/Duelito.nes` | `ffd2c28639c9c9ec9e5be75fa8a016a1a037e86f1743f5d657e69ee30638e2ec` | **UNVERIFIED** | Duelito: movement/jump OAM changes observed; author warns floor adjusted to NESticle, no validated correct raster reference. |
 | 180 | `nes-test-roms-master/other/FLAME.NES` | `e0fabba9989983d0dce75dad704924980930ede84efa17aaceeb2ab6a24e5610` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 181 | `nes-test-roms-master/other/GENIE.NES` | `d83046ef64bce4aad9c31fd38e4f7925be7a8f6262f634ed07246822967656d9` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 181 | `nes-test-roms-master/other/GENIE.NES` | `d83046ef64bce4aad9c31fd38e4f7925be7a8f6262f634ed07246822967656d9` | **PASS** | CP037: Scoped GENIE UI only: Right/A adds E then P, B removes P; f360/420/450 code text confirms editing. Not cheat execution or cartridge passthrough. |
 | 182 | `nes-test-roms-master/other/GREYS.NES` | `5da525ec4ebe38d06f80f89d4c84bf38e31bbe5facec47111d95bf2f20ce0787` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 183 | `nes-test-roms-master/other/LINUS.NSF` | `2cb24bb232b721d611f7824581d61bb2d24c005324dc68c5a17735b1c537e18c` | **FAIL** | All 45 tracks stall at PLAY; independent Game Music Emu also reports illegal instruction and silence; source-file defect not proven. |
-| 184 | `nes-test-roms-master/other/LINUSMUS.NES` | `604f62f39f4212e4719cd12d1ea9e5a3be802e879070a0806e3b0d55a6ff0d4f` | **LOAD_FAIL** | Malformed iNES signature; rejected without patching the input. |
+| 183 | `nes-test-roms-master/other/LINUS.NSF` | `2cb24bb232b721d611f7824581d61bb2d24c005324dc68c5a17735b1c537e18c` | **FAIL** | Original 45 tracks, 120 frames/track: only one PLAY invocation per track, all silence; CP025 incorrect header evidence retained. |
+| 184 | `nes-test-roms-master/other/LINUSMUS.NES` | `604f62f39f4212e4719cd12d1ea9e5a3be802e879070a0806e3b0d55a6ff0d4f` | **LOAD_FAIL** | Exact original malformed-header image rejected, rc=3. |
 | 185 | `nes-test-roms-master/other/MOTION.NES` | `3d9fca4dbc4a942dd52f46d9d8e062ce98e9487b331b1eeb09400052ff078c64` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 186 | `nes-test-roms-master/other/PCM.demo.wgraphics.nes` | `fa824f67f25be8efd0d330943637f60521c12cee36fed2d2034e15ed9fbbcbf2` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 186 | `nes-test-roms-master/other/PCM.demo.wgraphics.nes` | `fa824f67f25be8efd0d330943637f60521c12cee36fed2d2034e15ed9fbbcbf2` | **PASS** | 360-frame source-informed functional PCM/graphics check: 84609 DAC writes, 106 levels, 84608 controller reads, 300/300 visible PCM-active sampled frames, 174 changed frames, 256074 nonzero samples. No analog quality or input-response certification. |
 | 187 | `nes-test-roms-master/other/RasterChromaLuma.NES` | `57ec42a70978c8c918c20713a57531b7348f4206fcaa57c29b7864275d982825` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 188 | `nes-test-roms-master/other/RasterDemo.NES` | `3be513caffcebfea69fc11b05b7127e404bf7b556b1f4dc29def31aef91fb5e2` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 189 | `nes-test-roms-master/other/RasterTest1.NES` | `fa87031826cf83d6305bacfd898ccb167c3807d9896910b11f05f28b4b981149` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
@@ -253,23 +260,23 @@ PASS among scored entries: 206/213 (96.71%), including the load failure in the d
 | 199 | `nes-test-roms-master/other/SPRITE.NES` | `c4184be1cc3e8517b99aa01609c2d007f705dafbd3a1ddc776c22b60820dd55b` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 200 | `nes-test-roms-master/other/Sayoonara!.NES` | `2e5fae335ca6f5a3717adf971ea573c6ef8ee347c50301fd9852bf46c4f09c02` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 201 | `nes-test-roms-master/other/SimpleParallaxDemo.nes` | `a6aac521725c2244eb0db712c9df5691c50143586e173726b4d59edeb7e8823d` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 202 | `nes-test-roms-master/other/Streemerz_bundle.nes` | `a942a3cd2fdb0dad94bd539e83c0cb06060bb6c339dfe9f13c024a2320a432fe` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 202 | `nes-test-roms-master/other/Streemerz_bundle.nes` | `a942a3cd2fdb0dad94bd539e83c0cb06060bb6c339dfe9f13c024a2320a432fe` | **PASS** | CP037: Scoped Streemerz bundle menu: Start opens catalog, A details, Right/Left changes selected game and returns. Launch not verified. |
 | 203 | `nes-test-roms-master/other/TANESPOT.NES` | `b92d3bb7bd34ec936ebdd6d7cab0a2b65aabf0fb53d6fef4c2716378c5aa2648` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 204 | `nes-test-roms-master/other/TEST.NES` | `edaa326c3ac2f5607ade04b436ee978e25fa33472b279a9224bad12eaeff7aa3` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 205 | `nes-test-roms-master/other/apocalypse.nes` | `6205195e383354a55213fefbdd8a068dbd5c6da5e8aa01c27f22e38ed3ad6634` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 205 | `nes-test-roms-master/other/apocalypse.nes` | `6205195e383354a55213fefbdd8a068dbd5c6da5e8aa01c27f22e38ed3ad6634` | **PASS** | Source-defined frame count and evolving display 240/240 each; 11280/11280 dot tile addresses match after NMI returns to main loop. Scoped functional animation pass. |
 | 206 | `nes-test-roms-master/other/blargg_litewall-2.nes` | `b767132c92c2cd91a5cb63da1e47858325a0681a0e9770a190fa8c3057a090bf` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 207 | `nes-test-roms-master/other/blargg_litewall-9.nes` | `d6ef2a72c283c26326c26952a9449ae907274e7d099561d27b67c14986c3b3a8` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 207 | `nes-test-roms-master/other/blargg_litewall-9.nes` | `d6ef2a72c283c26326c26952a9449ae907274e7d099561d27b67c14986c3b3a8` | **PASS** | CP037: Exact duplicate Litewall-9 SHA, independent replay matches ID036 frame hashes; same scoped functional criterion, not another unique hardware test. |
 | 208 | `nes-test-roms-master/other/demo jitter.nes` | `1d81594faad17a6a8b849ad4eec50ecc3db07385a9af97ad0e4607ab5707667f` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 209 | `nes-test-roms-master/other/demo.nes` | `bbeaf9989c3e78bbc20516d24d831aa20670ff16108d7ece73e61685c587a2b9` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 210 | `nes-test-roms-master/other/dnsf2_enginetest3.nsf` | `6099d8ce63bb764c04bc191096fd6f60bed422ad9a01bfacc5c79eb2b14ec267` | **PASS** | Scoped playback PASS: default track 5; all six tracks return INIT and 179 PLAY calls; 132083 PCM samples each; track 1 silent, tracks 2–6 varying nonzero audio, independently reproduced by Game Music Emu. Not a waveform accuracy test. |
 | 211 | `nes-test-roms-master/other/fceuxd.nes` | `3075a440489fc13f0fb47d4258ece42841d63b2dd293c0f83cdfce5142663c25` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 212 | `nes-test-roms-master/other/firefly.nes` | `5c1f822369f43413c994cc15ff335eac33a1c91ab1490dee03ad0e398bb79aea` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 212 | `nes-test-roms-master/other/firefly.nes` | `5c1f822369f43413c994cc15ff335eac33a1c91ab1490dee03ad0e398bb79aea` | **PASS** | 512/512 sprite X increments and wing tile changes; two light levels in 222/222 interior samples, Start shifts light centroid ~23 dots (source seven CPU cycles). Scoped digital animation/raster interaction; not exact analog/pixel timing. |
 | 213 | `nes-test-roms-master/other/high-hopes.nes` | `c4ce89b820971ffdc65e7f605d1cd27471fb6351106a997abdc7da04a0f9edb6` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 214 | `nes-test-roms-master/other/logo (E).nes` | `396f9b24c6b4eb64d9cf3de23997bea77050a70f7871216b2e0e8701215015d8` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 215 | `nes-test-roms-master/other/manhole.nes` | `6431e37c7e4a31431242da181b55a7622464b55ccb05614f3ef619dc03992bfa` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 215 | `nes-test-roms-master/other/manhole.nes` | `6431e37c7e4a31431242da181b55a7622464b55ccb05614f3ef619dc03992bfa` | **PASS** | CP037: Scoped manhole title-to-game startup and moving sprites/score change at f660; no full gameplay certification. |
 | 216 | `nes-test-roms-master/other/max-300.nes` | `3c2d3faace72728a5cf55da1807daff4466981dd33fc443bdcce472f3ffc09ff` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 217 | `nes-test-roms-master/other/midscanline.nes` | `97ee5ea681a1cdf6b846a9f5153305e3190bc917e37079605a5492fe92c179cf` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 218 | `nes-test-roms-master/other/minipack.nes` | `2b3c3f706537d3e4bb51cd53d889622438ba235fbe5e2a4c42029f82836e041f` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 218 | `nes-test-roms-master/other/minipack.nes` | `2b3c3f706537d3e4bb51cd53d889622438ba235fbe5e2a4c42029f82836e041f` | **PASS** | CP037: Scoped Minigame2003 menu Select changes to Escape From Pong; Start enters visible Pong gameplay with moving ball. |
 | 219 | `nes-test-roms-master/other/nescafe.nes` | `2621dc92035b8a47aac53a3bc8e6665427880775539cb6abaa88977befd08feb` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 220 | `nes-test-roms-master/other/nestest.nes` | `f67d55fd6b3cf0bad1cc85f1df0d739c65b53e79cecb7fea8f77ec0eadab0004` | **PASS** | Start at run-all menu: all displayed instruction categories OK (default official instruction selection) |
 | 221 | `nes-test-roms-master/other/nestopia.nes` | `6c9f0a6f345f8a04dac86c3645c31c9ae13901e044d8fb5cf20f0e909d1755ef` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
@@ -284,7 +291,7 @@ PASS among scored entries: 206/213 (96.71%), including the load failure in the d
 | 230 | `nes-test-roms-master/other/read2004.nes` | `91eb7535c03f112170653d62e43338c5eec92e0485557729ef69ef3522ee6def` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 231 | `nes-test-roms-master/other/snow.nes` | `7db551e868b2c0182941bd68adc447c2f0668098a4425e8e170b20e4327b7210` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 232 | `nes-test-roms-master/other/test001.nes` | `b7b0bb24f7e4c0c66c4d16523af05b00e9792fa4fbbfc34e68b17ffebbf29601` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 233 | `nes-test-roms-master/other/test28.nes` | `3fca3128bf8f81b41d0b1d661b5de54e617789d60a44a1b4dff3b7d7b71eff66` | **FAIL** | Original screen FAIL #2; independent mapper-28 board regression passes. Conflicting legacy expectation retained. |
+| 233 | `nes-test-roms-master/other/test28.nes` | `3fca3128bf8f81b41d0b1d661b5de54e617789d60a44a1b4dff3b7d7b71eff66` | **FAIL** | Default run completed 600 frames, previous source-based bank-test #2 failure retained; no new hardware conclusion. |
 | 234 | `nes-test-roms-master/other/window2_ntsc.nes` | `a30a3d097369d93f9a428ab9ae1ee76d42b280f34b9e8806656ccf4ab52e9877` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 236 | `nes-test-roms-master/other/window_old_ntsc.nes` | `f1388c215ab9bd6b9abcaf0e7ed7c23013afe6ca76a79f8a75d895e68acae2fd` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 248 | `nes-test-roms-master/ppu_open_bus/ppu_open_bus.nes` | `d4208a3ff6340532dd0fced7f9d408d5b6585853a0ddc9c1f64ee1722ef08e67` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
@@ -301,7 +308,7 @@ PASS among scored entries: 206/213 (96.71%), including the load failure in the d
 | 259 | `nes-test-roms-master/ppu_vbl_nmi/rom_singles/09-even_odd_frames.nes` | `1ac04283021ddd9294cc74ee709c55e20a350dc4815c15a8a93b3654837e858d` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
 | 260 | `nes-test-roms-master/ppu_vbl_nmi/rom_singles/10-even_odd_timing.nes` | `7217d2d172ce11ad45c4da40c2f22201cf0eb758bc2cd8dd39d2cf0a7d4ca83e` | **PASS** | Documented result protocol: terminal $6000=0; Passed text |
 | 261 | `nes-test-roms-master/read_joy3/count_errors.nes` | `3cfa68394b8202d5fb84b8b0bea9994de70ed7b12ce2f70117edb1e4332cf2ea` | **PASS** | 1000 compensated reads completed; 47 conflicts are diagnostic events, no explicit test_failed result. Author source branches to failure on incorrect compensated read. |
-| 262 | `nes-test-roms-master/read_joy3/count_errors_fast.nes` | `6f2899711449e126e0804898c28bc97f993d7802cece30c12e60ee12bd3b0d6e` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 262 | `nes-test-roms-master/read_joy3/count_errors_fast.nes` | `6f2899711449e126e0804898c28bc97f993d7802cece30c12e60ee12bd3b0d6e` | **PASS** | Scoped functional DMC/controller diagnostic: completes 1000 intentionally unprotected reads and displays 22 errors at frame 2400; not certification of exact error rate. |
 | 263 | `nes-test-roms-master/read_joy3/test_buttons.nes` | `15f53317fd2adf8454256fdafb4ea6c5fb27940166adcdadd17e9e6fb94fdfac` | **PASS** | Scripted A, B, Select, Start, Up, Down, Left, Right presses and releases: test_buttons Passed |
 | 264 | `nes-test-roms-master/read_joy3/thorough_test.nes` | `e59de3d542043acd1dbca1e499ea9987b581f8be168ba88603e6e90826f87cf9` | **PASS** | Screen PASSED |
 | 265 | `nes-test-roms-master/scanline/scanline.nes` | `cde711acf138fa8287c7173f2d4862ae17f898d76ca282b12511dbeec1c264ff` | **PASS** | Six sampled frames 60,120,180,300,360,600; no error stars in x199..255 y40..231. Source scanline/scanline.asm. |
@@ -309,7 +316,7 @@ PASS among scored entries: 206/213 (96.71%), including the load failure in the d
 | 267 | `nes-test-roms-master/scanline-a1/scanline.nes` | `cde711acf138fa8287c7173f2d4862ae17f898d76ca282b12511dbeec1c264ff` | **PASS** | Six sampled frames 60,120,180,300,360,600; no error stars in x199..255 y40..231. Source scanline-a1/scanline.asm. |
 | 268 | `nes-test-roms-master/scanline-a1/scanline.unif` | `645dafcb0b3efcc61e3f12786e5677d29e184785a4fed4698660ad5fd6ec3243` | **PASS** | Six sampled frames each (60,120,180,300,360,600) identical within format pair. Error-star ROI x199..255,y40..231 is uniformly background in all six captures. |
 | 269 | `nes-test-roms-master/scrolltest/scroll.nes` | `04ebe8b768ffc31fc1fa18a21f2e1884d0d3df2588f5efee53e881a339874db7` | **PASS** | scrolltest/scroll.s uses sprite 0 split at $C0 and distinct panel scroll. Held right then up; upper region y0..189 changes, bottom y200..239 pixel-identical at all sampled frames 120..420. Zero-page scroll X/Y respond to directions. Verifies split panel stability, not full tile-level or timing accuracy. |
-| 270 | `nes-test-roms-master/soundtest/SNDTEST.NES` | `baae326d642b95637d56d4964a0bbd93799088aad111a6fb718193d33e6f4d29` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 270 | `nes-test-roms-master/soundtest/SNDTEST.NES` | `baae326d642b95637d56d4964a0bbd93799088aad111a6fb718193d33e6f4d29` | **PASS** | Controller-edited pulse registers $00=BF and $02=FD, bit selector wrap, channels 1/2/3/0; 43967 nonzero samples in 60 frames, range -4358..4358. Scoped functional pass, not analog calibration. |
 | 271 | `nes-test-roms-master/sprdma_and_dmc_dma/sprdma_and_dmc_dma.nes` | `db3199bc1b0bdc07a316b3ab999d8fd8bb361456d2154e364c132cb06a26a10f` | **PASS** | Screen PASSED |
 | 272 | `nes-test-roms-master/sprdma_and_dmc_dma/sprdma_and_dmc_dma_512.nes` | `3789f5134b0561b4344e3f4ce08b4d2a416f67435e083917a80d87fdb9d3583c` | **PASS** | Screen PASSED |
 | 273 | `nes-test-roms-master/sprite_hit_tests_2005.10.05/01.basics.nes` | `51819e8e502bd88fe3b7244198a074dbeef2e848f66c587be04b04f1f0d4bb52` | **PASS** | Screen PASSED |
@@ -328,13 +335,13 @@ PASS among scored entries: 206/213 (96.71%), including the load failure in the d
 | 286 | `nes-test-roms-master/sprite_overflow_tests/3.Timing.nes` | `2252ec8fc35932b408f409ef9b6863edf084aa871fc10ad180b0ac4c2468ef8c` | **PASS** | Screen PASSED |
 | 287 | `nes-test-roms-master/sprite_overflow_tests/4.Obscure.nes` | `aebf2199344321465ae0d8dcd81f6c528c7f661f31f1814711365b4e573a8263` | **PASS** | Screen PASSED |
 | 288 | `nes-test-roms-master/sprite_overflow_tests/5.Emulator.nes` | `cf994454219696de82794f0b84f2bd63458444d12a1171c85bba8697ab94acb4` | **PASS** | Screen PASSED |
-| 289 | `nes-test-roms-master/spritecans-2011/spritecans.nes` | `87ccbff575df8679b7474688090ba758c50334bcf3a794ec64867fddded2c61d` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 290 | `nes-test-roms-master/stars_se/StarsSE.NES` | `8af02af3831f961bfb0606744c76d505c13817002980c8b4f5b31d7c7d96edb0` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 291 | `nes-test-roms-master/stomper/smwstomp.nes` | `df4a0816e040a622dced4eb9f27fa940a6f1bcf4f8dcec098475680454106af3` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 292 | `nes-test-roms-master/stomper/smwstomp.unif` | `d1358a557f5e48962d628639b6d87b147435c1e6d0791ea71e9e02f0a04971bf` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 293 | `nes-test-roms-master/stress/NEStress.NES` | `971783427c1c52fcffb93c79a6962b165d4b6859fd6accc44ba78958a1f3c09b` | **FAIL** | Legacy sprite collision/limiter failures retained; modern sprite suites pass. |
+| 289 | `nes-test-roms-master/spritecans-2011/spritecans.nes` | `87ccbff575df8679b7474688090ba758c50334bcf3a794ec64867fddded2c61d` | **PASS** | Scoped Sprite Cans animation: OAM active sprites ramp 1/2/8/64 at frames 60/120/300/600, 64 distinct coordinates and ongoing animation/audio through frame 1200; no per-scanline fidelity claim. |
+| 290 | `nes-test-roms-master/stars_se/StarsSE.NES` | `8af02af3831f961bfb0606744c76d505c13817002980c8b4f5b31d7c7d96edb0` | **FAIL** | Original startup enters unacknowledged APU frame IRQ loop (15904 handler entries, 0/240 scroll updates). Diagnostic-only initial $4017=$40 inhibition restores 240/240 scroll updates and audio; original ROM unchanged, cartridge initialization defect strongly supported. |
+| 291 | `nes-test-roms-master/stomper/smwstomp.nes` | `df4a0816e040a622dced4eb9f27fa940a6f1bcf4f8dcec098475680454106af3` | **PASS** | All seven source-defined animation modes, 16 transitions in 900 frames; 643911 nonzero PCM samples; six NES/UNIF frame captures pixel-identical. Scoped functional pass. |
+| 292 | `nes-test-roms-master/stomper/smwstomp.unif` | `d1358a557f5e48962d628639b6d87b147435c1e6d0791ea71e9e02f0a04971bf` | **PASS** | Same complete animation sequence and audio count as NES version; six pixel-identical frames. Scoped functional pass. |
+| 293 | `nes-test-roms-master/stress/NEStress.NES` | `971783427c1c52fcffb93c79a6962b165d4b6859fd6accc44ba78958a1f3c09b` | **FAIL** | Scripted Start repeated graphics checks; PPU register stage 11/11, sprite stage 11/13 and total after vblank 12/14; collision/limiter errors reproduced. |
 | 294 | `nes-test-roms-master/tutor/tutor.nes` | `ce737994efc360c6c58335a8de9d0ddd20dab61f0e96d7b163086f3e7a30f621` | **PASS** | tutor/tutorprg.asm react_to_input/update_sprite: OAM Y 112 at frame 120, 102 after 10 up-input frames, 112 after 10 down-input frames. A reverses direction (dx 1 -> $FF), OAM X decreases by 60 between frames 300 and 360. Functional source-based input/sprite check, not exhaustive PPU accuracy. |
-| 295 | `nes-test-roms-master/tvpassfail/tv.nes` | `ef6f28af4f9f893f696be477540373d912cc1b873146ba90273d099988d8e0cc` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 295 | `nes-test-roms-master/tvpassfail/tv.nes` | `ef6f28af4f9f893f696be477540373d912cc1b873146ba90273d099988d8e0cc` | **FAIL** | 600-frame default execution; prior CP027 interactive analog criterion failure retained. |
 | 296 | `nes-test-roms-master/vaus-test/vaus-test.nes` | `0de3f3de7c8c94261b8b280e2e20e3d5ed0d279afd7117385b0ec7bbd19f50cc` | **PASS** | Both identify correct controller type; positions 80/128/192/64 and 8 correct button readings per layout; player follows. Not analog calibration. |
 | 297 | `nes-test-roms-master/vbl_nmi_timing/1.frame_basics.nes` | `719bf4b4ea9022aad4216b159f59846ea57f98c8bddc5069b70286f5b810e998` | **PASS** | Screen PASSED |
 | 298 | `nes-test-roms-master/vbl_nmi_timing/2.vbl_timing.nes` | `39231f002784b62e5d0ab67735855198b6b62c6c6ef06b0549333cd818879fb2` | **PASS** | Screen PASSED |
@@ -345,7 +352,7 @@ PASS among scored entries: 206/213 (96.71%), including the load failure in the d
 | 303 | `nes-test-roms-master/vbl_nmi_timing/7.nmi_timing.nes` | `26a2475828ef9ebd6178129f530a8aaa6f9f1ddd493616f1524d8323d6e56a4c` | **PASS** | Screen PASSED |
 | 304 | `nes-test-roms-master/volume_tests/volumes.nes` | `36c4628d400212adb61bc08f2f7b32c522e4c2d3ae949d35304ea4b12fed0df8` | **PASS** | All 36 tones within -2.84..+2.82 dB robust peak-to-peak amplitude vs bundled physical NES recording, normalized to tone 3; analyst ±3 dB criterion. Noise RMS 4.36..7.68 dB higher; unresolved spectral difference. |
 | 305 | `nes-test-roms-master/window5/colorwin_ntsc.nes` | `1088c837de409db898a60530fbbe65a0ae4d47cf2662c1b3ef10d527ff6d35c8` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
-| 307 | `nes-test-roms-master/tvpassfail/nested_archive/tv.nes` | `13c395e4f783d712cf96cf8cd5bfcafabb52453d18dbbd81ddb63a27b4b43f91` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
+| 307 | `nes-test-roms-master/tvpassfail/nested_archive/tv.nes` | `13c395e4f783d712cf96cf8cd5bfcafabb52453d18dbbd81ddb63a27b4b43f91` | **FAIL** | 600-frame default execution; prior CP027 interactive analog criterion failure retained. |
 
 ## Separate PAL register (experimental; excluded from primary statistics)
 
@@ -356,12 +363,12 @@ PASS among scored entries: 206/213 (96.71%), including the load failure in the d
 | UNVERIFIED | 4 |
 | **Total** | **16** |
 
-Ten PAL APU tests pass under the explicit PAL timing profile; the PAL puzzle passes a scoped solver check. PAL NMI alignment remains failed and four demos lack validated criteria. PAL results are retained from previous targeted runs; PAL development is deferred, not removed. [Full PAL CSV history](PAL_TEST_ROM_RESULTS.csv).
+Ten PAL APU tests pass under the explicit PAL timing profile; the PAL puzzle passes a scoped solver check. PAL NMI alignment remains failed and four demos lack validated criteria. PAL results combine previous targeted runs and the CP029 NMI bus trace; the remaining alignment failure is unresolved. [Full PAL CSV history](PAL_TEST_ROM_RESULTS.csv).
 
 | ID | ROM path | SHA-256 | Status | Evidence |
 |---|---|---|---|---|
 | 143 | `nes-test-roms-master/nes15-1.0.0/nes15-PAL.nes` | `eae29885ae9b055d8b34d8589065ef112a27fd22c806ba3ea8e2ae97e76dd78b` | **PASS** | SOLVED! displayed; ordered tiles 1–15, blank last, 155 moves. Not comprehensive timing or hardware validation. |
-| 167 | `nes-test-roms-master/nmi_sync/demo_pal.nes` | `8848fb7f7a20c9acb58a4cdeae2d04a9fd4a33159524cec1f77c802d36861851` | **FAIL** | PAL alignment outside reference bounds; remains unresolved. |
+| 167 | `nes-test-roms-master/nmi_sync/demo_pal.nes` | `8848fb7f7a20c9acb58a4cdeae2d04a9fd4a33159524cec1f77c802d36861851` | **FAIL** | Explicit PAL phase 0: grayscale write observed sl121 dots84/86, elapsed 65556/65558 PPU ticks from preceding vblank start; preceding DMA 513/514 CPU cycles. NMI vector entries alternate dots28/30 at sl241. Existing framebuffer alignment criterion still fails; output phase needs hardware evidence. |
 | 197 | `nes-test-roms-master/other/Retrocoders - Years behind.NES` | `d78be2829908465ba503a1554643e7c2c619570c455534a83f30f42362bacf3b` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 235 | `nes-test-roms-master/other/window2_pal.nes` | `933cb7ff699e7136f4ecc9983b12e92b5b2991c2e6874c6e39a4fed8278f9e77` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |
 | 237 | `nes-test-roms-master/other/window_old_pal.nes` | `c4092bd7d3a2a2d7df0e929e2788016d64eacea5d38c2652c242f027e69eea33` | **UNVERIFIED** | No validated final criterion; see CSV history for observations and prerequisites. |

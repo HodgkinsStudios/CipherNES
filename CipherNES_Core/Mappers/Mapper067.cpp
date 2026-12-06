@@ -36,11 +36,12 @@ bool Mapper067::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 bool Mapper067::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
     mappedAddr = 0;
 
-    // Registers are mirrored; use mask $F800 (see nesdev wiki)
+    // The eight bank/control registers use $F800; IRQ acknowledge
+    // uses only A15 and A11 ($8800), independently of A14-A12.
     const uint16_t reg = addr & 0xF800;
 
     // IRQ acknowledge ($8000)
-    if (reg == 0x8000) {
+    if ((addr & 0x8800u) == 0x8000u) {
         irqActive = false;
         return true;
     }

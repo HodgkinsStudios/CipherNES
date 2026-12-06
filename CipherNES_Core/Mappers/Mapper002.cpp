@@ -24,7 +24,7 @@ bool Mapper002::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     }
     if (addr >= 0xC000) {
         // Fixed to last 16KB bank
-        uint8_t lastBank = (prgBanks > 0) ? (prgBanks - 1) : 0;
+        uint16_t lastBank = (prgBanks > 0) ? (prgBanks - 1) : 0;
         mappedAddr = (uint32_t(lastBank) * 0x4000) + (addr & 0x3FFF);
         return true;
     }
@@ -41,11 +41,11 @@ bool Mapper002::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
     }
 
     if (addr >= 0x8000) {
-        // Bank select is lower bits; mask to available banks
-        // Oversize UxROM with 512 KiB PRG wires D4 to ROM A18.
-        // Keep the original four-bit latch for smaller legacy boards.
-        prgBankSelect = data & (prgBanks == 32 ? 0x1F : 0x0F);
-        if (prgBanks) prgBankSelect %= prgBanks;
+        // Mapper 2 permits an eight-bit bank latch (up to 4 MiB of PRG).
+        // Smaller power-of-two boards naturally ignore unconnected lines.
+        // Keep the existing ROM-size normalization for partial geometries.
+        // Bus conflicts (submapper 2) are applied by Cartridge before this call.
+        prgBankSelect = prgBanks ? uint8_t(uint16_t(data) % prgBanks) : 0;
         mappedAddr = 0; // no direct memory write
         return true;
     }

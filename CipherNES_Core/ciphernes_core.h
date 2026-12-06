@@ -9,8 +9,8 @@ typedef struct CIPHERNES_Handle CIPHERNES_Handle;
 // API versioning
 // Increment CIPHERNES_API_VERSION whenever you change any exported function signature
 // or exported struct layout.
-#define CIPHERNES_API_VERSION 18
-#define CIPHERNES_STATE_VERSION 20
+#define CIPHERNES_API_VERSION 20
+#define CIPHERNES_STATE_VERSION 22
 
 // Buttons bitmask (per controller port)
 enum CIPHERNES_Button : uint8_t {
@@ -57,6 +57,16 @@ CIPHERNES_API int ciphernes_set_power_on_ram_profile(CIPHERNES_Handle* h, int pr
 // Expansion keyboard: select after ROM load. Rows 0-8, bits 0-3 column 0,
 // bits 4-7 column 1. Set a bit to press that matrix position.
 CIPHERNES_API int ciphernes_set_family_keyboard_connected(CIPHERNES_Handle* h, int connected);
+CIPHERNES_API int ciphernes_get_family_keyboard_connected(CIPHERNES_Handle* h);
+// Tape commands: 0 stop, 1 play, 2 record (append only), 3 rewind, 4 end, 5 new, 6 eject.
+CIPHERNES_API int ciphernes_tape_command(CIPHERNES_Handle* h,int command);
+CIPHERNES_API int ciphernes_tape_mode(CIPHERNES_Handle* h); // -1 no tape; 0 stopped; 1 play; 2 record
+CIPHERNES_API uint64_t ciphernes_tape_position(CIPHERNES_Handle* h);
+CIPHERNES_API uint64_t ciphernes_tape_length(CIPHERNES_Handle* h);
+CIPHERNES_API uint32_t ciphernes_tape_rate(CIPHERNES_Handle* h);
+CIPHERNES_API int ciphernes_tape_seek(CIPHERNES_Handle* h,uint64_t ticks);
+CIPHERNES_API uint32_t ciphernes_tape_export(CIPHERNES_Handle* h,uint8_t* out,uint32_t cap);
+CIPHERNES_API int ciphernes_tape_import(CIPHERNES_Handle* h,const uint8_t* in,uint32_t size);
 CIPHERNES_API int ciphernes_set_family_keyboard_row(CIPHERNES_Handle* h, int row, uint8_t pressed);
 
 // Famicom Disk System controls. Side indices are zero-based: disk 1 side A=0,
@@ -92,6 +102,12 @@ CIPHERNES_API int ciphernes_set_vaus_connected(CIPHERNES_Handle* h, int port, in
 CIPHERNES_API int ciphernes_set_vaus_input(CIPHERNES_Handle* h, int port, int position, int trigger);
 CIPHERNES_API int ciphernes_set_zapper_connected(CIPHERNES_Handle* h, int port, int connected);
 CIPHERNES_API int ciphernes_set_zapper_input(CIPHERNES_Handle* h, int port, int x, int y, int trigger);
+
+// Power Pad ports 0/1; Family Trainer expansion port 2.
+// 12-bit physical sensor mask (bit 0 = sensor 1).
+CIPHERNES_API int ciphernes_set_power_pad_connected(CIPHERNES_Handle* h, int port, int connected);
+CIPHERNES_API int ciphernes_set_power_pad_input(CIPHERNES_Handle* h, int port, uint16_t pressed);
+CIPHERNES_API int ciphernes_get_power_pad_connected(CIPHERNES_Handle* h, int port);
 
 // controller_port: 0 or 1
 // buttons: bitmask using CIPHERNES_Button
@@ -134,6 +150,14 @@ CIPHERNES_API int ciphernes_set_mmc3_alternate_irq_revision(CIPHERNES_Handle* h,
 
 CIPHERNES_API int  ciphernes_set_game_genie_codes(CIPHERNES_Handle* h, const char** codes_utf8, int count);
 CIPHERNES_API void ciphernes_clear_game_genie(CIPHERNES_Handle* h);
+// Additive API: validate a ROMDUMP Game Genie image and start an optional
+// hardware boot overlay on an already loaded cartridge. No firmware is bundled.
+CIPHERNES_API int ciphernes_validate_game_genie_boot_rom(const uint8_t* image, uint32_t size);
+CIPHERNES_API int ciphernes_begin_game_genie_boot(CIPHERNES_Handle* h,const uint8_t* image,uint32_t size);
+// 0 = normal boot, 1 = firmware menu, 2 = passthrough session.
+CIPHERNES_API int ciphernes_game_genie_boot_stage(CIPHERNES_Handle* h);
+CIPHERNES_API int ciphernes_game_genie_boot_code_count(CIPHERNES_Handle* h);
+
 
 // Info
 

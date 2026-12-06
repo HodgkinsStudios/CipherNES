@@ -1,3 +1,4 @@
+#include "../diagnostic_trace.h"
 #include "Mapper010.h"
 #include "../state_io.h"
 
@@ -10,7 +11,8 @@ void Mapper010::reset() {
 
 bool Mapper010::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (addr >= 0x6000 && addr <= 0x7FFF) {
-        mappedAddr = Mapper::PRG_RAM_FLAG | uint32_t(addr & 0x1FFF);
+        if (!ramBytes) return false;
+        mappedAddr = Mapper::PRG_RAM_FLAG | (uint32_t(addr & 0x1FFF) % ramBytes);
         return true;
     }
     if (addr >= 0x8000 && addr <= 0xBFFF) {
@@ -27,7 +29,8 @@ bool Mapper010::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 
 bool Mapper010::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
     if (addr >= 0x6000 && addr <= 0x7FFF) {
-        mappedAddr = Mapper::PRG_RAM_FLAG | uint32_t(addr & 0x1FFF);
+        if (!ramBytes) return false;
+        mappedAddr = Mapper::PRG_RAM_FLAG | (uint32_t(addr & 0x1FFF) % ramBytes);
         return true;
     }
     if (addr >= 0xA000 && addr <= 0xAFFF) {
@@ -50,6 +53,7 @@ uint32_t Mapper010::mapChr4k(uint8_t bank4k, uint16_t addr) const {
 
 bool Mapper010::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (addr > 0x1FFF) return false;
+    CN_TRACE("MMC_LATCH_PRE", addr, latch0, latch1, latch0 == 0xFD ? chrFD_0000 : chrFE_0000, latch1 == 0xFD ? chrFD_1000 : chrFE_1000);
     if (chrBanks == 0) { mappedAddr = addr; return true; }
     if (addr <= 0x0FFF) {
         mappedAddr = mapChr4k(latch0 == 0xFD ? chrFD_0000 : chrFE_0000, addr);
@@ -66,9 +70,16 @@ bool Mapper010::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t /*data*
 }
 
 void Mapper010::ppuAddressLatch(uint16_t addr) {
-    addr &= 0x1FFF;
-    if (addr == 0x0FD8) { latch0 = 0xFD; return; }
-    if (addr == 0x0FE8) { latch0 = 0xFE; return; }
+#ifdef CIPHERNES_DIAGNOSTIC_TRACE
+    struct TraceLatch {
+        uint16_t address; const uint8_t& lo; const uint8_t& hi;
+        uint8_t oldLo, oldHi;
+        ~TraceLatch() { if (oldLo != lo || oldHi != hi) CN_TRACE("MMC_LATCH_CHANGE", address, oldLo, oldHi, lo, hi); }
+    } traceLatch{addr, latch0, latch1, latch0, latch1};
+#endif
+    if (addr > 0x1FFFu) return;
+    if (addr >= 0x0FD8 && addr <= 0x0FDF) { latch0 = 0xFD; return; }
+    if (addr >= 0x0FE8 && addr <= 0x0FEF) { latch0 = 0xFE; return; }
     if (addr >= 0x1FD8 && addr <= 0x1FDF) { latch1 = 0xFD; return; }
     if (addr >= 0x1FE8 && addr <= 0x1FEF) { latch1 = 0xFE; return; }
 }

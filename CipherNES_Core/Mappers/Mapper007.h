@@ -9,7 +9,7 @@
 class Mapper007 final : public Mapper {
 public:
     uint32_t capabilities() const override { return MAPPER_CAP_MIRRORING | ((submapper == 2) ? MAPPER_CAP_BUS_CONFLICT : 0u); }
-    Mapper007(uint8_t prgBanks, uint8_t chrBanks, uint8_t submapper = 0);
+    Mapper007(uint8_t prgBanks, uint8_t chrBanks, uint8_t submapper = 0, uint32_t ramBytes = 0);
 
     void reset() override;
 
@@ -27,6 +27,7 @@ public:
 
 private:
     const uint8_t submapper;
+    const uint32_t ramBytes;
     uint8_t prgBank32k = 0;
     uint8_t mirrorMode = 3; // 3=1scA, 4=1scB (Cartridge::Mirror)
 };

@@ -6,7 +6,7 @@
 // Mapper 2 (UxROM)
 class Mapper002 final : public Mapper {
 public:
-    Mapper002(uint8_t prgBanks, uint8_t chrBanks, uint8_t submapper = 0, uint32_t ramBytes = 8192) : Mapper(prgBanks, chrBanks), submapper(submapper), ramBytes(ramBytes) { reset(); }
+    Mapper002(uint16_t prgBanks, uint16_t chrBanks, uint8_t submapper = 0, uint32_t ramBytes = 8192) : Mapper(prgBanks, chrBanks), submapper(submapper), ramBytes(ramBytes) { reset(); }
 
     uint32_t capabilities() const override { return (submapper == 2) ? MAPPER_CAP_BUS_CONFLICT : 0u; }
     void reset() override;

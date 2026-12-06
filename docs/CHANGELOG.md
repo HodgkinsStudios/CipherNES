@@ -1,5 +1,26 @@
 # CipherNES release notes
 
+## v1.2.1
+
+### Peripherals and desktop
+
+- NES Power Pad and Famicom Family Trainer sides A/B, twelve simultaneous sensors and remapping. Family BASIC 72-key keyboard, virtual keys, digital Data Recorder with CNT1 and WAV interchange.
+- Optional authentic Game Genie firmware boot: hash-verified user import, three temporary code slots layered above enabled persistent cheats, no firmware bundled. Original TAS unchanged; boot sessions cannot record/play legacy TAS.
+- API 20 and save-state format 22; keep backups of previous states.
+
+### Hardware accuracy and completeness
+
+- Extended UxROM and AxROM bank selection, AxROM trainer/declared RAM, explicit MMC3 MC-ACC IRQ prescaler, MMC1 hardwired nametable variant, MMC2/MMC4 CHR latch timing and RAM decode.
+- Rendering-time PPUDATA scrolling, legacy Sachen CHR image layout, exact fixed-mirroring and MMC1 metadata corrections, NeCo/WIN legacy header handling, Sunsoft-3 IRQ acknowledge decoding and non-mutating Namco 163 inspection.
+- Opt-in CPU/PPU/mapper tracing and external reference replay harnesses for diagnosing remaining failures.
+
+### Validation and limitations
+
+- 147/147 AccuracyCoin, exact reference hash; 47 ROM-free regression executables; scoped Game Genie, peripheral and controller acceptance. Release preparation repeats the exact AccuracyCoin run, all 47 regressions and eight frontend acceptance runs. Historical NSF results unchanged.
+- 5,078/5,853 recorded startup passes (86.76%), 50 GRAPHICS_FAIL, 18 LOAD_FAIL, 707 INCONCLUSIVE; 4,930 excluded dump-label entries and all 10,783 exact identities retained. Compared with v1.2: +268 passes, 45 fewer graphics failures and 223 fewer inconclusive entries.
+- Primary diagnostic register: 227 PASS, 9 FAIL, 1 LOAD_FAIL, 55 UNVERIFIED (292); PAL 11 PASS, 1 FAIL, 4 UNVERIFIED; FDS two UNVERIFIED. Cumulative, not a fresh full sweep.
+- Physical hardware, analog timing/output, broad Game Genie gameplay, cross-version real states and full gameplay remain outstanding. See [Accuracy](ACCURACY.md), [Compatibility](COMPATIBILITY.md) and [User guide](USER_GUIDE.md).
+
 ## v1.2
 
 ### NSF music player

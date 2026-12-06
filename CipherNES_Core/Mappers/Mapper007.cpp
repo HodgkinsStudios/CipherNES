@@ -3,8 +3,8 @@
 
 #include <algorithm>
 
-Mapper007::Mapper007(uint8_t prgBanks, uint8_t chrBanks, uint8_t submapper)
-    : Mapper(prgBanks, chrBanks), submapper(submapper) {
+Mapper007::Mapper007(uint8_t prgBanks, uint8_t chrBanks, uint8_t submapper, uint32_t ramBytes)
+    : Mapper(prgBanks, chrBanks), submapper(submapper), ramBytes(ramBytes) {
     reset();
 }
 
@@ -14,6 +14,10 @@ void Mapper007::reset() {
 }
 
 bool Mapper007::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
+    if (addr >= 0x6000 && addr < 0x8000 && ramBytes) {
+        mappedAddr = PRG_RAM_FLAG | (uint32_t(addr & 0x1FFF) % ramBytes);
+        return true;
+    }
     if (addr >= 0x8000) {
         // 32KB banking ($8000-$FFFF)
         if (prgBanks <= 1) {
@@ -29,9 +33,14 @@ bool Mapper007::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 }
 
 bool Mapper007::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
+    if (addr >= 0x6000 && addr < 0x8000 && ramBytes) {
+        mappedAddr = PRG_RAM_FLAG | (uint32_t(addr & 0x1FFF) % ramBytes);
+        return true;
+    }
     if (addr >= 0x8000) {
-        // Bits 0-2: 32KB PRG bank select
-        prgBank32k = data & 0x07;
+        // Standard AxROM uses three PRG bank bits. The documented 512 KiB
+        // AxROM-compatible variant wires D3 to the fourth PRG bank bit.
+        prgBank32k = data & (prgBanks > 16u ? 0x0Fu : 0x07u);
         // Bit 4: one-screen mirroring select (0=NT0, 1=NT1)
         mirrorMode = (data & 0x10) ? 4 : 3;
         mappedAddr = 0;

@@ -1,6 +1,6 @@
 # User guide
 
-CipherNES v1.2 provides a native SDL2 desktop frontend for Linux, with a refreshed interface adapted from the CipherSMS v0.4 desktop frontend.
+CipherNES v1.2.1 provides a native SDL2 desktop frontend for Linux, with a refreshed interface adapted from the CipherSMS v0.4 desktop frontend.
 
 ## Console timing (experimental PAL)
 
@@ -10,8 +10,8 @@ NTSC remains the default. Start `./run_ciphernes.sh --region=pal game.nes` for P
 
 | Menu | Functions |
 | --- | --- |
-| File | Load ROM, Load NSF, soft/hard reset, FDS eject/next side, import FDS BIOS, quit |
-| Input | Controller, Zapper or Unplugged for either NES port |
+| File | Load ROM, Import Game Genie ROM, Boot NES ROM thru Game Genie (toggle), Load NSF, soft/hard reset, FDS eject/next side, import FDS BIOS, quit |
+| Input | Controller, Zapper, Power Pad A/B or Unplugged for either NES port; Family Trainer A/B on port 2 menu; Family BASIC Keyboard and Data Recorder |
 | Configure | Controller input, fullscreen, stretched fullscreen, windowed, emulator speed |
 | System | Pause emulation, save/load state, slots 1–5 |
 | Record | Record, screenshot, stop recording, recording toast/timer options, custom/default AVI folder |
@@ -63,11 +63,27 @@ Controller Input has separate keyboard and pad cells. Select a cell, press the a
 
 Select **Input → Port 1 → Zapper** or **Input → Port 2 → Zapper** (most NES light-gun games expect Port 2). Move the normal mouse pointer over the NES image to aim and press/release the left mouse button to fire. Letterboxing and areas outside the NES image are dark; clicking a letterbox can simulate an off-screen shot. The menu and configuration screen do not fire the gun. Aim uses the same viewport as rendering in windowed, aspect-correct fullscreen and stretched fullscreen modes. In fullscreen with a Zapper selected, move to the topmost edge to reveal the menu, or use Esc to cycle display modes.
 
-Select **Controller** again to return that port to its keyboard/gamepad mapping. Choose Unplugged in the same port submenu to disconnect it. The peripheral selection is saved in `CipherNES.cfg`; existing configurations default to standard controllers. Both ports may select Zapper independently, but the desktop currently supplies the same mouse to both guns. The opposite standard controller continues to work. Zapper state has been included since save-state format 17. The current game state format is 20; older supported states retain migration limitations. The frontend's selected peripheral remains authoritative when live emulation resumes. TAS `.ci` files store only pad bytes, so TAS recording/playback requires standard controllers; switch back before using it. Switching peripheral type clears rewind history rather than mixing incompatible input histories.
+Select **Controller** again to return that port to its keyboard/gamepad mapping. Choose Unplugged in the same port submenu to disconnect it. The peripheral selection is saved in `CipherNES.cfg`; existing configurations default to standard controllers. Both ports may select Zapper independently, but the desktop currently supplies the same mouse to both guns. The opposite standard controller continues to work. Zapper state has been included since save-state format 17. The current game state format is 22; older supported states retain migration limitations. The frontend's selected peripheral remains authoritative when live emulation resumes. TAS `.ci` files store only pad bytes, so TAS recording/playback requires standard controllers; switch back before using it. Switching peripheral type clears rewind history rather than mixing incompatible input histories.
 
 The optical response is an approximation of CRT light persistence using actual beam-timed PPU pixels, not a game-specific hitbox or mouse-coordinate cheat. Real light-gun games and optical calibration still need dedicated validation.
 
 ## Emulator features
+
+### Power Pad / Family Trainer (v1.2.1)
+
+Choose **Input → Port 2 → Power Pad Side B** (or Side A, as required by the game). Port 1 is also available. For the Famicom expansion-port protocol, choose **Family Trainer Side A/B** under Port 2; the standard controller D0 line is retained. Select Controller or Unplugged to remove the mat. All selections are manual, including NES 2.0 cartridges.
+
+Default 12-cell keyboard layout (numeric keypad, left to right, top to bottom):
+
+| Row | Left | Left-center | Right-center | Right |
+|---|---|---|---|---|
+| Top | KP7 | KP8 | KP9 | KP/ |
+| Middle | KP4 | KP5 | KP6 | KP* |
+| Bottom | KP1 | KP2 | KP3 | KP- |
+
+Side B is numbered 1–12 in row order; Side A reverses each row of physical sensors. All twelve cells are available even where side A lacks printed markings. Simultaneous presses are supported; keyboard hardware rollover can limit which combinations a real keyboard reports. Both ports initially use the same keyboard layout; assign distinct keys for independent simultaneous mats. The default pad bindings are raw joystick buttons 1–12, suitable for a USB mat exposing such buttons. Open **Configure → Controller Input** after selecting the mat to remap each cell's key and pad input individually, including buttons, axes or hats. Select the host device and Save; Return discards unsaved edits. Standard-controller/special bindings are preserved, and can be edited with Controller selected. Mat keys take precedence over ordinary non-Ctrl keyboard shortcuts; choose nonoverlapping bindings where possible. Mat input is neutral while the configuration screen/menu is open or the window is unfocused. Family Trainer uses port 2's assigned USB device for the mat and retains standard port 2 keyboard input (not that same USB device as a joypad). Port 1 can remain a standard controller.
+
+Power Pad / Family Trainer state (including serial progress and selected rows) was introduced in game state v21 and is retained in current v22. Older supported game states load with mats disconnected; frontend settings are reapplied before live frames. Peripheral changes clear rewind history. The original TAS .ci format remains unchanged and only supports standard controller input: select Controller before recording/playing a movie. The Family Trainer row settling analog behavior, physical mat adapters, automatic header selection, and broad commercial gameplay remain unverified or unimplemented; see [peripheral acceptance](PERIPHERAL_ACCEPTANCE.md).
 
 **Rewind:** Stores bounded frame history, machine state, image deltas, captured PCM and recorded input cursor; reverse audio uses captured samples. Branching backward discards future TAS inputs. The rewind budget is bounded (tested at 600 frames / 64 MiB).
 
@@ -75,7 +91,14 @@ The optical response is an approximation of CRT light persistence using actual b
 
 **States and movies:** Save-state and host TAS formats are versioned. Current states may not load in older app builds (or vice versa); keep a backup. Do not load a state without necessary recorded-input history while a TAS recording is active.
 
-**Game Genie:** Cheat input and application are frontend-controlled; test each cheat independently and retain the original ROM.
+**Game Genie (v1.2.1):** Existing Cheats menu manages persistent game-specific codes and master enable. Optional original firmware boot is independent:
+
+1. File → Import Game Genie ROM: select an exact verified iNES image you supply. [Accepted image hashes](GAME_GENIE_FIRMWARE.csv). No firmware included. Import validates the entire file and installs `GG/GameGenie.nes` in the runtime root.
+2. File → Boot NES ROM thru Game Genie: check to enable for subsequent cartridge loads. Unchecked on every application startup; disabled if missing or invalid. Revalidation on boot prevents loading a corrupt installation.
+3. Load a cartridge normally, then use your mapped pad controls to enter up to three 6- or 8-character codes on the authentic firmware screen. Start launches the game, even with no codes.
+4. If existing Cheats master enable was active, enabled saved codes for the selected game apply first; the firmware codes compare against and layer over that result. Temporary codes never enter the saved cheat list or state file and never rewrite the ROM.
+
+Soft reset retains temporary codes; hard reset reopens firmware with empty slots, reload/new game/unload/quit discards them. Toggle changes apply to next load. State/rewind unavailable until handoff; subsequent state loads use current boot's codes, never restore a prior boot's temporary codes. Input-only TAS recording/replay is disabled for Genie sessions (not ordinary loads). FDS/NSF bypass; special trainer bootstrap may fall back to normal boot. Physical accessory electrical behavior and broader game coverage remain unverified. See [Game Genie boot details](GAME_GENIE.md).
 
 ## Supported files and legal data
 
@@ -87,8 +110,18 @@ No commercial game ROMs, external test binaries or BIOS images are distributed w
 
 The Record menu lets you configure an AVI folder or explicitly restore `Videos/`. The AVI folder, recording toast/timer preferences and save-state slot persist in the existing configuration. Optional toast/timer overlays in captured AVI retain CipherNES behavior.
 
-All user-writable files are kept in the platform's per-user data root, not the executable directory. The application creates directories such as `Saves/`, `SaveState/`, `Screenshots/`, `Videos/`, `TAS/`, `Cheats/`, `bios/`, `config/` and `logs/` without erasing their contents. See [platform storage](BUILDING.md#per-user-data-paths).
+All user-writable files are kept in the platform's per-user data root, not the executable directory. The application creates directories such as `Saves/`, `SaveState/`, `Screenshots/`, `Videos/`, `TAS/`, `Cheats/`, `GG/` (created on valid firmware import), `bios/`, `config/` and `logs/` without erasing their contents. See [platform storage](BUILDING.md#per-user-data-paths).
 
 ## About CipherNES
 
 Open **Help → About** to see the CipherNES logo, studio name, version and supported platform. The artwork is embedded in the native Linux frontend, so it also works when running without the source tree.
+
+### Family BASIC keyboard and Data Recorder (v1.2.1)
+
+Load a compatible Family BASIC cartridge (not supplied). Input → Family BASIC Keyboard → Auto honors supported cartridge metadata (NES 2.0 expansion device $23 and known legacy identification); Connect keyboard forces it on; Disconnect keyboard turns it off. Disconnect overlapping peripherals first. The 72-key physical matrix is mapped to PC scancodes rather than text characters. F12 switches between BASIC keyboard capture and host shortcuts when connected (use the Record menu for AVI stop while captured). The ordinary PC letters, numbers, punctuation, F1–F8, arrows, Enter, Shift, Home, Insert, Backspace and Space are mapped. Special defaults: Right Alt = KANA, Left Alt = GRPH, Pause = STOP, grave = @, apostrophe = :, equals = ^, Right Ctrl = _, backslash = YEN. Left Ctrl is CTRL. Select Virtual keyboard for all matrix keys, click a key, or latch modifiers using the displayed Shift controls. Choose Remap virtual key, click a cell and press a host key (F11/F12 reserved); Reset keyboard mappings restores defaults. Mappings and connection mode persist. Release capture with F12 to use host shortcuts; menu-based controls remain available. Input is cleared on focus loss.
+
+**Data Recorder:** With the keyboard connected, Input → Data Recorder offers New cassette, Open CNT / WAV, Play, Record (append), Stop, Rewind, Fast forward to end, Save cassette copy, Export WAV, Eject, and Recorder panel. The panel also has a clickable position bar. To save a program, make a new cassette, start recording, then use the cartridge's own SAVE workflow. Stop the recorder when finished; the digital recording is saved in the runtime `Cassettes/` folder as `tape_N.cnt`. To load, open a tape or rewind an existing one, start playback at the correct point in the cartridge's LOAD workflow, and stop when complete. The cartridge, not CipherNES, encodes and decodes its own data. Recording only appends at the end of a tape recorded at the current region clock; use New cassette for a fresh recording. Files are never intentionally overwritten; modified tapes get numbered copies on Stop, rewind/seek, eject or ROM switch. Explicit Save cassette copy also writes a copy. Keep important recordings separately from save states. The native CNT1 format stores digital pulse durations at the recording CPU clock; it is a CipherNES-specific format. Maximum one million runs or two hours, whichever comes first. WAV import accepts uncompressed 8/16-bit mono/stereo PCM, 8–192 kHz, with a zero-threshold digital slicer and a roughly 64 MB input limit; WAV export is 96 kHz 16-bit mono with a 32-million-sample limit. WAV conversion is lossy in timing; retain native files for exact digital signal storage. No guarantee of recovery from noisy real cassette recordings. The recorder advances with emulated CPU clocks, not wall time, including during normal speed changes; it stops progressing while emulation is paused. State v22 includes the complete mounted tape, transport position/phase and output level; rewind restores them, and transport commands clear rewind history. Existing supported old state formats migrate without a mounted cassette. Old `.ci` TAS files remain supported only with ordinary digital controllers; no TAS Studio.
+
+### Real-cartridge manual acceptance (CP023)
+
+See [Peripheral acceptance and manual testing](PERIPHERAL_ACCEPTANCE.md) for exact ROM hashes, verified BASIC tape round trips, mat race input sequences and remaining checks. In older Family BASIC V2.x, hold T during the startup prompt, then select 1. For SAVE, wait until WRITING finishes and OK appears before stopping the recorder. In World Class Track Meet, wait for the race screen and hold the left pair of sensors until the race starts, then alternate them.

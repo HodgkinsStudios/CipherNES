@@ -31,9 +31,14 @@ void Mapper019::stepChipAddr() {
 }
 
 bool Mapper019::cpuReadDirect(uint16_t addr, uint8_t& data) {
+    if (!cpuPeekDirect(addr, data)) return false;
+    if (addr >= 0x4800u && addr < 0x5000u) stepChipAddr();
+    return true;
+}
+
+bool Mapper019::cpuPeekDirect(uint16_t addr, uint8_t& data) const {
     if (addr >= 0x4800u && addr < 0x5000u) {
         data = chipRam[chipAddr];
-        stepChipAddr();
         return true;
     }
     if (addr >= 0x5000u && addr < 0x5800u) {

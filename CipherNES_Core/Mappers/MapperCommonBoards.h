@@ -9,7 +9,7 @@
 // in the switch below; this is not a heuristic fallback.
 class MapperCommonBoards final : public Mapper {
 public:
-    MapperCommonBoards(uint16_t prgBanks16k, uint16_t chrBanks8k, uint16_t mapperNumber, bool waixing242 = false, uint8_t solderPads242 = 0);
+    MapperCommonBoards(uint16_t prgBanks16k, uint16_t chrBanks8k, uint16_t mapperNumber, bool waixing242 = false, uint8_t solderPads242 = 0, bool legacySachenChrOrder = false);
 
     uint32_t capabilities() const override;
     void reset() override;
@@ -32,6 +32,9 @@ private:
     // Physical solder-strap levels used on the 43272/ET-113 when m=1.
     // These are board configuration, not writable emulation registers.
     const uint8_t solderPads242;
+    // Physical board registers are unchanged; these legacy image payloads
+    // stored CHR bank bits in historical mapper-243 order.
+    const bool legacySachenChrOrder;
     uint16_t prg8[4]{};
     uint16_t chr1[8]{};
     uint8_t mirrorMode = 0xFF;

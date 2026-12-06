@@ -7,13 +7,13 @@
 class Mapper001 final : public Mapper {
 public:
     uint32_t capabilities() const override {
-        return MAPPER_CAP_MIRRORING
+        return (hardwiredMirror ? 0u : MAPPER_CAP_MIRRORING)
             | ((snrom() || ramBytes > 8192u || (chrBanks == 0 && prgBanks > 16)) ? MAPPER_CAP_PPU_ADDRESS_BUS : 0u);
     }
     Mapper001(uint16_t prgBanks, uint16_t chrBanks, uint8_t submapper = 0,
               bool mmc1a = false, uint32_t ramBytes = 8192u, uint32_t nvramBytes = 0)
         : Mapper(prgBanks, chrBanks), fixedPrg(submapper == 5 && prgBanks == 2),
-          mmc1a(mmc1a || submapper == 3), ramBytes(ramBytes), nvramBytes(nvramBytes) { reset(); }
+          mmc1a(mmc1a || submapper == 3), hardwiredMirror(submapper == 7), ramBytes(ramBytes), nvramBytes(nvramBytes) { reset(); }
 
     void reset() override;
     bool usesCpuClock() const override { return true; }
@@ -28,14 +28,16 @@ public:
     bool ppuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
     bool ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) override;
 
-    uint8_t mirroringOverride() const override { return mirrorMode; }
+    uint8_t mirroringOverride() const override { return hardwiredMirror ? 0xFF : mirrorMode; }
     void ppuAddressBus(uint16_t addr) override { currentPpuA12 = (addr & 0x1000u) != 0; }
 
     void saveState(std::vector<uint8_t>& out) const override;
     bool loadState(const uint8_t*& p, const uint8_t* end) override;
 
 private:
-    const bool fixedPrg, mmc1a;
+    // KS-7058 disconnects the MMC1 mirroring output from CIRAM.
+    // The cartridge header describes the physical nametable wiring.
+    const bool fixedPrg, mmc1a, hardwiredMirror;
     const uint32_t ramBytes, nvramBytes;
     bool snrom() const { return chrBanks == 0 && prgBanks <= 16 && ramBytes == 8192u; }
     uint8_t activeChrRegister() const { return (control & 0x10u) && currentPpuA12 ? chrBank1 : chrBank0; }

@@ -8,8 +8,10 @@
 #include "ppu2C02.h"
 #include "apu2A03.h"
 #include "FamilyBasicKeyboard.h"
+#include "FamilyBasicTape.h"
 #include "Zapper.h"
 #include "Vaus.h"
+#include "PowerPad.h"
 
 class Cartridge;
 struct NsfMemory;
@@ -101,22 +103,43 @@ struct Bus {
     std::array<uint8_t, 0x8000> patchFlags{};
 
 
+    // Game Genie boot device: temporary session state, never serialized.
+    // The target cart is disconnected until the firmware's master-control write.
+    std::shared_ptr<Cartridge> genieTarget;
+    std::array<uint8_t,4096> genieFirmware{};
+    std::array<uint8_t,12> genieRegisters{};
+    std::array<Patch,3> geniePatches{};
+    unsigned geniePatchCount = 0;
+    bool genieMenu = false;
+    bool genieSession = false;
+    void connectBusCartridge(const std::shared_ptr<Cartridge>& cart);
+    bool beginGenieBoot(const uint8_t* prg);
+    void genieWrite(uint16_t addr, uint8_t data);
+    void clearGenieBoot();
+
     void insertCartridge(const std::shared_ptr<Cartridge>& cart);
     void reset(bool hardReset = true);
     void rebuildPatchLookup();
     void clearPatches();
 
     FamilyBasicKeyboard familyKeyboard;
+    FamilyBasicTape familyTape;
     std::array<Zapper, 2> zappers{};
     // Ports 0/1: NES Vaus, 2: Famicom expansion Vaus (D1).
     std::array<Vaus,3> vaus{};
-    bool hasVaus(unsigned port) const { return vaus[port].connected || (port==1 && vaus[2].connected); }
+    std::array<PowerPad,2> powerPads{};
+    FamilyTrainer familyTrainer;
+    bool hasVaus(unsigned port) const { return !genieMenu && (vaus[port].connected || (port==1 && vaus[2].connected)); }
     uint8_t controllerPins(unsigned port) const {
+        if (genieMenu) return ((controllerStrobe ? controller[port] : controllerState[port]) >> 7) & 1;
         uint8_t result;
-        if (vaus[port].connected) result=uint8_t((vaus[port].trigger?8:0)|(vaus[port].serial()?16:0));
+        if (powerPads[port].connected) result=powerPads[port].read(controllerStrobe);
+        else if (vaus[port].connected) result=uint8_t((vaus[port].trigger?8:0)|(vaus[port].serial()?16:0));
         else if (zappers[port].connected) result=zappers[port].read(systemClockCounter);
         else result=uint8_t(((controllerStrobe ? controller[port] : controllerState[port]) & 0x80 ? 1 : 0)
             | (port == 1 ? familyKeyboard.read() : 0));
+        if (port==0 && familyKeyboard.connected) result|=familyTape.read((familyKeyboard.output&4)!=0);
+        if (port==1 && familyTrainer.connected) result|=familyTrainer.read();
         if (vaus[2].connected && (port==0 ? vaus[2].trigger : vaus[2].serial())) result|=2;
         return result;
     }

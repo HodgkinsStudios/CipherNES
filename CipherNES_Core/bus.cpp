@@ -1,3 +1,4 @@
+#include "diagnostic_trace.h"
 #include "nsf_memory.h"
 #include "bus.h"
 
@@ -5,6 +6,7 @@
 #include "cpu6502.h"
 
 #include "state_io.h"
+#include <algorithm>
 
 #ifdef CIPHERNES_DEBUG_DMC_SYNC
 #include <cstdio>
@@ -42,9 +44,8 @@ void Bus::clearPatches() {
     patchCompare.fill(0);
 }
 
-void Bus::insertCartridge(const std::shared_ptr<Cartridge>& cart) {
+void Bus::connectBusCartridge(const std::shared_ptr<Cartridge>& cart) {
     cartridge = cart;
-    familyKeyboard.attach(cart && cart->defaultsToFamilyKeyboard() && !vaus[2].connected);
     cartridgeUsesCpuClock = cart && cart->usesCpuClock();
     cartridgeUsesPpuClock = cart && cart->usesPpuClock();
     cartridgeCanAssertIrq = cart && cart->canAssertIrq();
@@ -52,7 +53,59 @@ void Bus::insertCartridge(const std::shared_ptr<Cartridge>& cart) {
     apu.connectBus(this);
 }
 
+void Bus::clearGenieBoot() {
+    genieMenu = genieSession = false;
+    geniePatchCount = 0;
+    genieRegisters.fill(0);
+    geniePatches.fill(Patch{});
+    genieFirmware.fill(0);
+    genieTarget.reset();
+    ppu.setGenieMenu(false);
+}
+
+void Bus::insertCartridge(const std::shared_ptr<Cartridge>& cart) {
+    clearGenieBoot();
+    familyTape=FamilyBasicTape();
+    if(cart && cart->defaultsToFamilyKeyboard()) {familyTrainer.attach(false);powerPads[1].attach(false);zappers[1].attach(false);vaus[1].attach(false,false);vaus[2].attach(false,false);}
+    familyKeyboard.attach(cart && cart->defaultsToFamilyKeyboard() && !vaus[2].connected && !familyTrainer.connected);
+    connectBusCartridge(cart);
+}
+
+bool Bus::beginGenieBoot(const uint8_t* prg) {
+    if (!prg || !cartridge || genieSession) return false;
+    genieTarget=cartridge;
+    std::copy_n(prg,genieFirmware.size(),genieFirmware.begin());
+    genieRegisters.fill(0xff);
+    geniePatchCount=0;
+    genieMenu=genieSession=true;
+    connectBusCartridge(nullptr);
+    ppu.setGenieMenu(true);
+    return true;
+}
+
+void Bus::genieWrite(uint16_t addr, uint8_t data) {
+    if (addr>=0x8001 && addr<=0x800c) { genieRegisters[addr-0x8001]=data; return; }
+    if (addr!=0x8000 || !(data&1)) return;
+    // Bit 0 switches the bus immediately. The subsequent firmware write to
+    // $8000 reaches the target mapper, as on the physical passthrough device.
+    for(unsigned i=0;i<3;++i){
+        if(data & (0x10u<<i)) continue;
+        const auto* r=genieRegisters.data()+4*i;
+        Patch p{uint16_t(0x8000 | ((r[0]&0x7f)<<8) | r[1]),r[3],bool(data&(2u<<i)),r[2]};
+        // Hardware prioritizes the first enabled slot for duplicate addresses.
+        bool duplicate=false;
+        for(unsigned j=0;j<geniePatchCount;++j) if(geniePatches[j].addr==p.addr) duplicate=true;
+        if(!duplicate) geniePatches[geniePatchCount++]=p;
+    }
+    genieMenu=false;
+    ppu.setGenieMenu(false);
+    connectBusCartridge(genieTarget);
+    genieTarget.reset();
+    genieRegisters.fill(0);
+}
+
 void Bus::reset(bool hardReset) {
+    if (genieMenu) genieRegisters.fill(0xff);
     // In a full NES, we'd also reset APU and other I/O.
     systemClockCounter = 0;
     cpuClockDivider = 0;
@@ -62,6 +115,9 @@ void Bus::reset(bool hardReset) {
     ppuCtrlNmiWritesThisCpuClock = 0;
 
     familyKeyboard.reset();
+    familyTape.output=false;
+    for(auto& pad:powerPads) pad.reset();
+    familyTrainer.reset();
     for (auto& paddle : vaus) paddle.reset();
     for (auto& gun : zappers) { gun.lightUntil = 0; gun.trigger = false; }
     controllerStrobe = false;
@@ -191,6 +247,7 @@ uint8_t Bus::dmaFetch(uint16_t addr, uint16_t haltedAddress) {
 }
 
 void Bus::clockDmaCycle(uint16_t haltedAddress) {
+    CN_TRACE("DMA_CYCLE", haltedAddress, cpuBusGetCycle, dmaTransfer, dmcDmaTransfer, dmaAddr, dmaPage);
     if (dmaFirstCycle && dmaTransfer) {
         dmaFirstCycle = false;
         if (cpuBusGetCycle) {
@@ -247,6 +304,13 @@ void Bus::clockDmaCycle(uint16_t haltedAddress) {
 }
 
 void Bus::clock() {
+#ifdef CIPHERNES_DIAGNOSTIC_TRACE
+    if (ciphernes_trace::active) {
+        ciphernes_trace::tick = systemClockCounter;
+        ciphernes_trace::scanline = ppu.currentScanline();
+        ciphernes_trace::dot = ppu.currentCycle();
+    }
+#endif
     // PPU always ticks
     if (zappers[0].connected || zappers[1].connected) {
         const int x = ppu.currentCycle() - 1 - PPU2C02::VideoOutputDelay, y = ppu.currentScanline();
@@ -267,6 +331,7 @@ void Bus::clock() {
         else {
         nmiPending = true;
         nmiLatchedThisMasterClock = true;
+        CN_TRACE("NMI_EDGE", cpu ? cpu->PC : 0);
         ppu.nmi = false;
         }
     }
@@ -353,16 +418,19 @@ void Bus::clock() {
             // Cycle-accurate CPU ticking: one CPU clock every 3 PPU clocks.
             // Latch NMI requests and let the CPU service them between instructions.
             if (nmiPending && !nmiLatchedThisMasterClock) {
+                CN_TRACE("NMI_REQUEST", cpu->PC);
                 cpu->nmi();
                 nmiPending = false;
             }
 
             // APU IRQ is level-sensitive
             if (apu.irq || (nsfMemory && nsfMemory->timerIrq)) {
+                CN_TRACE("IRQ_APU_REQUEST", cpu->PC);
                 cpu->irq();
             }
             // Cartridge IRQ (e.g., MMC3) is also level-sensitive
             if (cartridgeCanAssertIrq && cartridge->irqState()) {
+                CN_TRACE("IRQ_CART_REQUEST", cpu->PC);
                 cpu->irq();
             }
             ppuCtrlNmiWritesThisCpuClock = 0;
@@ -399,12 +467,13 @@ void Bus::clock() {
         } else controllerStrobed = false;
         for (uint8_t i=0;i<2;i++) {
             if (controllerShiftDelay[i] && --controllerShiftDelay[i]==0) {
-                if (!controllerStrobe) {controllerState[i]<<=1;controllerState[i]|=1;}
+                if (!controllerStrobe) {controllerState[i]<<=1;controllerState[i]|=1;powerPads[i].advance();}
                 vaus[i].advance();
                 if (i==1) vaus[2].advance();
             }
         }
         for (auto& paddle : vaus) if (paddle.busy) paddle.clock(palTiming);
+        if(familyKeyboard.connected && familyTape.mode) familyTape.tick(palTiming);
 
 
     }
@@ -431,6 +500,7 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
     auto finishRead = [&](uint8_t v, bool controllerRead = false, uint8_t controllerIndex = 0,
                           bool updateInternalBus = true) -> uint8_t {
         if (!readOnly) {
+            CN_TRACE("CPU_READ", addr, v, cpu ? cpu->PC : 0, ppu.currentScanline(), ppu.currentCycle());
             lastControllerRead = controllerRead;
             lastControllerReadIndex = controllerIndex;
             if (updateInternalBus) cpuInternalBus = v;
@@ -439,6 +509,11 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
     };
 
     if (nsfMemory && (addr >= 0x4020 || (nsfMemory->irqFeatures()&&addr>=0x401b&&addr<=0x401d))) { data=nsfMemory->read(addr,cpuOpenBus,readOnly); if(!readOnly) cpuOpenBus=data; return finishRead(data); }
+    if (genieMenu && addr >= 0x8000) {
+        data = addr >= 0xc000 ? genieFirmware[addr & 0x0fff] : cpuOpenBus;
+        if (!readOnly) cpuOpenBus=data;
+        return finishRead(data);
+    }
     // Cartridge address space (Mapper decides if it handles this address)
     if (cartridge && cartridge->cpuRead(addr, data, readOnly, cpuOpenBus)) {
         // Apply patches on PRG-ROM space reads
@@ -448,9 +523,16 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
             if (flags & 0x01) {
                 if (!(flags & 0x02) || patchCompare[idx] == data) {
                     data = patchValue[idx];
-                    if (!readOnly) cpuOpenBus = data;
-                    return finishRead(data);
+
                 }
+            }
+        }
+        // The temporary hardware layer compares against the value already
+        // returned by the persistent Cheats menu layer, not the raw ROM.
+        if (geniePatchCount && addr>=0x8000) {
+            for (unsigned i=0;i<geniePatchCount;++i) {
+                const auto& p=geniePatches[i];
+                if (p.addr==addr && (!p.hasCompare || p.compare==data)) {data=p.value;break;}
             }
         }
         if (!readOnly) cpuOpenBus = data;
@@ -536,6 +618,8 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
 }
 
 void Bus::cpuWrite(uint16_t addr, uint8_t data) {
+    CN_TRACE("CPU_WRITE", addr, data, cpu ? cpu->PC : 0,
+             ppu.currentScanline(), ppu.currentCycle());
     if (apu.cancelDmcImplicitAbortOnWrite(dmcDmaHalt)) {
         dmcDmaTransfer = false;
         dmcDmaHalt = false;
@@ -549,9 +633,13 @@ void Bus::cpuWrite(uint16_t addr, uint8_t data) {
     lastControllerRead = false;
     if (addr == 0x4016) {
         familyKeyboard.write(data);
+        if(familyKeyboard.connected) familyTape.output=(data&1)!=0;
+        familyTrainer.write(data);
+        for(auto& pad:powerPads) pad.write((data&1)!=0 || controllerStrobe);
         for (auto& paddle : vaus) paddle.write((data&1)!=0,palTiming);
     }
     if (nsfMemory && (addr >= 0x4020 || (nsfMemory->irqFeatures()&&addr>=0x401b&&addr<=0x401d))) { nsfMemory->recordWrite(systemClockCounter,addr,data); nsfMemory->write(addr,data); dmcDmaHaltedLastRead=false; return; }
+    if (genieMenu && addr>=0x8000) { genieWrite(addr,data); dmcDmaHaltedLastRead=false; return; }
     // Cartridge address space
     if (cartridge && cartridge->cpuWrite(addr, data)) {
         // Vs. System mapper 99 observes the $4016 write for CHR banking.
@@ -724,6 +812,9 @@ void Bus::saveState(std::vector<uint8_t>& out) const {
     }
     ppu.saveVideoPipeline(out);
     for (const auto& paddle : vaus) paddle.save(out);
+    for(const auto& pad:powerPads) pad.save(out);
+    familyTrainer.save(out);
+    familyTape.save(out);
 }
 
 bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion) {
@@ -839,5 +930,12 @@ bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion
         if ((vaus[0].connected && zappers[0].connected)||(vaus[1].connected && zappers[1].connected)||
             (vaus[2].connected && familyKeyboard.connected)) return false;
     } else vaus={};
+    if(stateVersion>=21u) {
+        for(auto& pad:powerPads) if(!pad.load(p,end)) return false;
+        if(!familyTrainer.load(p,end)) return false;
+        for(unsigned i=0;i<2;++i) if(powerPads[i].connected && (zappers[i].connected||vaus[i].connected||(i==1 && familyKeyboard.connected))) return false;
+        if(familyTrainer.connected && (familyKeyboard.connected||vaus[2].connected||powerPads[1].connected||zappers[1].connected||vaus[1].connected)) return false;
+    } else {powerPads={};familyTrainer={};}
+    if(stateVersion>=22u){if(!familyTape.load(p,end,palTiming))return false;}else familyTape=FamilyBasicTape();
     return true;
 }

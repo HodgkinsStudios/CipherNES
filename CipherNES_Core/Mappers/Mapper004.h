@@ -11,7 +11,7 @@ public:
             (mmc6 ? MAPPER_CAP_CPU_DIRECT : 0u);
     }
     Mapper004(uint8_t prgBanks, uint8_t chrBanks, uint32_t ramBytes = 8192,
-              bool mmc6 = false, bool fixedMirroring = false, uint32_t chrRamBytes = 8192);
+              bool mmc6 = false, bool fixedMirroring = false, uint32_t chrRamBytes = 8192, bool mcAcc = false);
 
     void reset() override;
 
@@ -33,7 +33,7 @@ public:
     void ppuAddressLatch(uint16_t addr) override;
     void ppuAddressBus(uint16_t addr) override;
     void setMmc3AlternateIrqRevision(bool alternate) override {
-        alternateIrqRevision = alternate;
+        alternateIrqRevision = !mcAcc && alternate;
     }
 
     void saveState(std::vector<uint8_t>& out) const override;
@@ -54,6 +54,7 @@ private:
     const bool mmc6;
     const bool fixedMirroring;
     const uint32_t chrRamBytes;
+    const bool mcAcc; // NES 2.0 submapper 4:3; falling-edge prescaler
     uint8_t mmc6Protect = 0;
     bool prgRamEnabled = false;
     bool prgRamWriteProtected = false;
@@ -73,7 +74,7 @@ private:
     // reserved for a tiny scheduler-phase IRQ delay without changing the save
     // state layout.
     uint16_t lastA12 = 0;
-    uint8_t a12LowCounter = 0;
+    uint8_t a12LowCounter = 0; // MC-ACC instead stores its modulo-8 edge phase here
 
     // Cached bank indices
     uint8_t prgBank[4]{};   // 8KB banks

@@ -1,3 +1,4 @@
+#include "diagnostic_trace.h"
 #include "ppu2C02.h"
 #include "cartridge.h"
 
@@ -289,6 +290,9 @@ uint8_t PPU2C02::cpuRead(uint16_t addr, bool readOnly) {
                     vram_addr.reg = uint16_t(vram_addr.reg
                         + (control.increment_mode ? 32 : 1));
                 } else {
+                    // Rendering-time $2007 clocks both scroll counters, not
+                    // the linear PPUCTRL-selected address increment.
+                    incrementScrollX();
                     incrementScrollY();
                 }
             }
@@ -319,6 +323,7 @@ uint8_t PPU2C02::cpuRead(uint16_t addr, bool readOnly) {
 }
 
 void PPU2C02::cpuWrite(uint16_t addr, uint8_t data) {
+    CN_TRACE("PPU_REGISTER", addr, data, vram_addr.reg, tram_addr.reg, fine_x, address_latch);
     addr &= 0x0007;
 
     // Writes drive the PPU's CPU data bus; treat as open bus update.
@@ -440,6 +445,11 @@ uint8_t PPU2C02::ppuRead(uint16_t addr, bool readOnly) {
     addr &= 0x3FFF;
 
     if (addr <= 0x1FFF) {
+        // The physical Game Genie generates patterns from address-line gates.
+        if (genieMenu) {
+            const unsigned shift=(addr&4)?4:6;
+            return uint8_t(((addr>>shift)&1?0xf0:0)|((addr>>(shift+1))&1?0x0f:0));
+        }
         // Cartridge CHR/pattern. Nametable/palette reads are handled locally;
         // avoiding a mapper virtual call for those hot-path fetches is a
         // noticeable speed win during normal rendering.
@@ -474,6 +484,7 @@ uint8_t PPU2C02::ppuRead(uint16_t addr, bool readOnly) {
             else if (m == Cartridge::Mirror::ONE_SCREEN_HI) table = 1;
         }
 
+        CN_TRACE("CIRAM_READ", (addr & 0x0FFF) | 0x2000, table, offset, tbl_name[table][offset]);
         return tbl_name[table][offset];
     }
 
@@ -489,9 +500,11 @@ uint8_t PPU2C02::ppuRead(uint16_t addr, bool readOnly) {
 }
 
 void PPU2C02::ppuWrite(uint16_t addr, uint8_t data) {
+    CN_TRACE("PPU_WRITE", addr & 0x3FFF, data, vram_addr.reg, tram_addr.reg, fine_x, mask.reg);
     addr &= 0x3FFF;
 
     if (addr <= 0x1FFF) {
+        if (genieMenu) return;
         // Cartridge CHR/pattern (CHR RAM writes)
         if (cartridgeRaw && cartridgeRaw->ppuWrite(addr, data)) {
             return;
@@ -521,6 +534,7 @@ void PPU2C02::ppuWrite(uint16_t addr, uint8_t data) {
             else if (m == Cartridge::Mirror::ONE_SCREEN_HI) table = 1;
         }
 
+        CN_TRACE("CIRAM_WRITE", (addr & 0x0FFF) | 0x2000, table, offset, data);
         tbl_name[table][offset] = data;
         return;
     }
@@ -842,6 +856,7 @@ uint8_t PPU2C02::fetchExternalPpuBus(uint8_t fetchKind) {
         cartridge->beforePpuFetch(address, fetchKind, scanline, cycle, 0);
     }
     const uint8_t data = ppuRead(address);
+    CN_TRACE("PPU_FETCH", address, data, fetchKind, vram_addr.reg, tram_addr.reg, fine_x);
     if (cartridgeUsesFetchHooks && cartridge) {
         cartridge->afterPpuFetch(address, fetchKind, scanline, cycle, 0, data);
     }
@@ -1106,7 +1121,16 @@ void PPU2C02::clockPpuDataBus(int16_t sl) {
 
     if (previousWriteDataPhase || earlyReadBufferClock) {
         if (blank) vram_addr.reg = uint16_t(vram_addr.reg + (control.increment_mode ? 32 : 1));
-        else incrementScrollY();
+        else {
+            // See NESdev PPU scrolling, "$2007 reads and writes". Model
+            // simultaneous ordinary and CPU-I/O counter clocks as one pulse.
+            // The rendering bus has already clocked X; Y at dot 256 follows
+            // this function. Do not clock either counter twice on that dot.
+            const bool normalX = ((cycle >= 1 && cycle <= 256)
+                || (cycle >= 321 && cycle <= 336)) && (cycle & 7) == 0;
+            if (!normalX) incrementScrollX();
+            if (cycle != 256) incrementScrollY();
+        }
     }
 
     // Re-arm the common idle fast path only after both latch halves and every
@@ -1529,6 +1553,20 @@ void PPU2C02::clock() {
             scanline = 0;
             odd_frame = !odd_frame;
             frame_complete = true;
+#ifdef CIPHERNES_DIAGNOSTIC_TRACE
+            if (ciphernes_trace::active) {
+                for (unsigned i=0; i<tbl_name.size(); ++i)
+                    ciphernes_trace::snapshot("CIRAM_FRAME", i, tbl_name[i].data(), tbl_name[i].size());
+                if (cartridgeRaw) {
+                    const auto& chr = cartridgeRaw->chrMem();
+                    const auto& ram = cartridgeRaw->chrRamMem();
+                    ciphernes_trace::snapshot("CHR_FRAME", 0, chr.data(), chr.size());
+                    ciphernes_trace::snapshot("CHR_RAM_FRAME", 0, ram.data(), ram.size());
+                    CN_TRACE("PPU_FRAME", vram_addr.reg, tram_addr.reg, fine_x, control.reg, mask.reg,
+                             static_cast<unsigned>(cartridgeRaw->mirroring()));
+                }
+            }
+#endif
         }
     }
 

@@ -29,6 +29,11 @@
     <Unit filename="CipherNES_Ubuntu/zip_rom_loader.cpp" />
     <Unit filename="CipherNES_Core/apu2A03.cpp" />
     <Unit filename="CipherNES_Core/bus.cpp" />
+    <Unit filename="CipherNES_Core/PowerPad.h" />
+    <Unit filename="CipherNES_Core/FamilyBasicKeyboard.h" />
+    <Unit filename="CipherNES_Core/FamilyBasicTape.h" />
+    <Unit filename="CipherNES_Ubuntu/family_basic_keys.h" />
+    <Unit filename="CipherNES_Ubuntu/family_basic_wav.h" />
     <Unit filename="CipherNES_Core/cartridge.cpp" />
     <Unit filename="CipherNES_Core/cpu6502.cpp" />
     <Unit filename="CipherNES_Core/nsf_memory.h" />

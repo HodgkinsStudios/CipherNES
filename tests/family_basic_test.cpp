@@ -52,7 +52,7 @@ int main() {
     assert(!ciphernes_set_family_keyboard_row(h,0,1));
     assert(ciphernes_load_state(h,st.data(),n)); assert(ciphernes_set_family_keyboard_row(h,0,0x81));
     // The v14 extension is twelve bytes before the 36-byte v17 Zapper extension and 3-byte v18 video pipeline; old v13 defaults to the cartridge device.
-    st.erase(st.begin()+8); st[4]=13; assert(ciphernes_load_state(h,st.data(),n-52-39)); assert(ciphernes_set_family_keyboard_row(h,0,1));
+    st.erase(st.begin()+8); st[4]=13; assert(ciphernes_load_state(h,st.data(),n-52-39-16-1)); assert(ciphernes_set_family_keyboard_row(h,0,1));
     ciphernes_destroy(h);
     std::puts("PASS NES2 2 KiB and 4 KiB mirroring, absent SRAM, keyboard bus and matrix, v14/v13 state and API");
 }

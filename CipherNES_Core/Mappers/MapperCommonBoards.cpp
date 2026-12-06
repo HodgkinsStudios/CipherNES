@@ -4,8 +4,9 @@
 #include <algorithm>
 #include <cstring>
 
-MapperCommonBoards::MapperCommonBoards(uint16_t p, uint16_t c, uint16_t m, bool waixing, uint8_t pads)
-    : Mapper(p, c), mapperNumber(m), waixing242(m == 242 && waixing), solderPads242(uint8_t(pads & 0x1Fu)) { reset(); }
+MapperCommonBoards::MapperCommonBoards(uint16_t p, uint16_t c, uint16_t m, bool waixing, uint8_t pads, bool legacyChr)
+    : Mapper(p, c), mapperNumber(m), waixing242(m == 242 && waixing), solderPads242(uint8_t(pads & 0x1Fu)),
+      legacySachenChrOrder((m == 150 || m == 243) && legacyChr) { reset(); }
 
 uint32_t MapperCommonBoards::capabilities() const {
     uint32_t caps = 0;
@@ -125,7 +126,12 @@ void MapperCommonBoards::update243() {
         return;
     }
     const uint16_t prg32 = uint16_t(regs[5] & 0x03u);
-    const uint16_t chr8 = mapperNumber == 150
+    // Decode the published physical pinout for native dumps. The legacy
+    // mapper-243 dump convention stores bank bits in R2/R6/R4 order;
+    // cartridge metadata opts in only for independently verified payloads.
+    const uint16_t chr8 = legacySachenChrOrder
+        ? uint16_t(((regs[2] & 1u) << 3) | ((regs[6] & 3u) << 1) | (regs[4] & 1u))
+        : mapperNumber == 150
         ? uint16_t(((regs[4] & 1u) << 2) | (regs[6] & 3u))
         : uint16_t((regs[2] & 1u) | ((regs[4] & 1u) << 1) | ((regs[6] & 3u) << 2));
     setPrg32(prg32);
@@ -413,7 +419,11 @@ bool MapperCommonBoards::loadState(const uint8_t*& p, const uint8_t* end) {
     using namespace ciphernes_state;
     for (uint16_t& v : prg8) if (!read_u16(p,end,v)) return false;
     for (uint16_t& v : chr1) if (!read_u16(p,end,v)) return false;
-    return read_u8(p,end,mirrorMode) && read_bytes(p,end,regs,sizeof(regs)) &&
+    const bool ok = read_u8(p,end,mirrorMode) && read_bytes(p,end,regs,sizeof(regs)) &&
            read_u8(p,end,currentReg) && read_u8(p,end,outerChr) &&
            read_u8(p,end,prgBank41) && read_u8(p,end,chrBank41) && read_bytes(p,end,ntRam.data(),ntRam.size());
+    // CP034 and older saved derived bank arrays under native pinout rules.
+    // The latched registers remain authoritative for the corrected layout.
+    if (ok && legacySachenChrOrder) update243();
+    return ok;
 }

@@ -82,7 +82,7 @@ CIPHERNES_API int ciphernes_get_api_version() {
 
 CIPHERNES_API const char* ciphernes_get_core_version_string() {
     // Keep stable for UI display and debugging.
-    return "CipherNES Core 1.2 (Ubuntu, NTSC/PAL timing, NSF/NSFe)";
+    return "CipherNES Core 1.2.1 (Ubuntu, NTSC/PAL timing, NSF/NSFe)";
 }
 
 static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_ptr<Cartridge>& c) {
@@ -91,6 +91,9 @@ static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_pt
     h->nsf.reset();
     h->cart = c;
     h->bus.insertCartridge(h->cart);
+    // A new image must not read the replaced cartridge's cheat patches,
+    // including during the initial reset-vector read. Hosts apply its own list after load.
+    h->bus.clearPatches();
     h->romLoaded = true;
     h->initializePowerOnRam();
     h->bus.reset(true);
@@ -172,6 +175,13 @@ CIPHERNES_API void ciphernes_reset_hard(CIPHERNES_Handle* h) {
     if(h->nsf){h->nsf->select(h->nsf->track);return;}
     // Preserve battery saves before resetting.
     if (h->cart) h->cart->flushSave();
+    // Power cycling the installed Game Genie opens its menu with empty slots.
+    if(h->bus.genieSession && !h->bus.genieMenu) {
+        const auto firmware=h->bus.genieFirmware;
+        h->cart->resetMapper(true);
+        h->bus.clearGenieBoot();
+        h->bus.beginGenieBoot(firmware.data());
+    }
     // Approximate power cycle: initialize CPU SRAM and reset all devices.
     h->initializePowerOnRam();
     h->bus.reset(true);
@@ -185,7 +195,7 @@ CIPHERNES_API int ciphernes_set_power_on_ram_profile(CIPHERNES_Handle* h, int pr
 
 CIPHERNES_API int ciphernes_set_vaus_connected(CIPHERNES_Handle* h, int port, int connected) {
     if (!h || port<0 || port>2 || (connected!=0 && connected!=1)) return 0;
-    if (connected && (port<2 ? h->bus.zappers[port].connected : h->bus.familyKeyboard.connected)) return 0;
+    if (connected && (port<2 ? (h->bus.zappers[port].connected || h->bus.powerPads[port].connected || (port==1 && (h->bus.familyTrainer.connected||h->bus.familyKeyboard.connected))) : (h->bus.familyKeyboard.connected || h->bus.familyTrainer.connected))) return 0;
     h->bus.vaus[port].attach(connected!=0,h->bus.controllerStrobe);
     return 1;
 }
@@ -194,9 +204,31 @@ CIPHERNES_API int ciphernes_set_vaus_input(CIPHERNES_Handle* h,int port,int posi
     auto& p=h->bus.vaus[port];p.position=uint16_t(position);p.trigger=trigger!=0;return 1;
 }
 
+CIPHERNES_API int ciphernes_set_power_pad_connected(CIPHERNES_Handle* h,int port,int connected) {
+    if(!h || port<0 || port>2 || (connected!=0 && connected!=1)) return 0;
+    auto& b=h->bus;
+    if(port==2) {
+        if(connected && (b.familyKeyboard.connected||b.vaus[2].connected||b.powerPads[1].connected||b.zappers[1].connected||b.vaus[1].connected)) return 0;
+        b.familyTrainer.attach(connected!=0);
+    } else {
+        if(connected && (b.zappers[port].connected||b.vaus[port].connected||(port==1 && (b.familyTrainer.connected||b.familyKeyboard.connected)))) return 0;
+        b.powerPads[port].attach(connected!=0);
+    }
+    return 1;
+}
+CIPHERNES_API int ciphernes_set_power_pad_input(CIPHERNES_Handle* h,int port,uint16_t pressed) {
+    if(!h || port<0 || port>2 || pressed>0xfff) return 0;
+    if(port==2) {if(!h->bus.familyTrainer.connected)return 0;h->bus.familyTrainer.pressed=pressed;}
+    else {if(!h->bus.powerPads[port].connected)return 0;h->bus.powerPads[port].pressed=pressed;}
+    return 1;
+}
+CIPHERNES_API int ciphernes_get_power_pad_connected(CIPHERNES_Handle* h,int port) {
+    return h && port>=0 && port<=2 && (port==2?h->bus.familyTrainer.connected:h->bus.powerPads[port].connected);
+}
+
 CIPHERNES_API int ciphernes_set_zapper_connected(CIPHERNES_Handle* h, int port, int connected) {
     if (!h || port < 0 || port > 1 || (connected != 0 && connected != 1)) return 0;
-    if (connected && h->bus.vaus[port].connected) return 0;
+    if (connected && (h->bus.vaus[port].connected || h->bus.powerPads[port].connected || (port==1 && (h->bus.familyTrainer.connected||h->bus.familyKeyboard.connected)))) return 0;
     h->bus.zappers[port].attach(connected != 0);
     return 1;
 }
@@ -208,10 +240,23 @@ CIPHERNES_API int ciphernes_set_zapper_input(CIPHERNES_Handle* h, int port, int 
 
 CIPHERNES_API int ciphernes_set_family_keyboard_connected(CIPHERNES_Handle* h, int connected) {
     if (!h || (connected != 0 && connected != 1)) return 0;
-    if (connected && h->bus.vaus[2].connected) return 0;
-    h->bus.familyKeyboard.attach(connected != 0);
+    if (connected && (h->bus.vaus[2].connected || h->bus.familyTrainer.connected || h->bus.powerPads[1].connected || h->bus.zappers[1].connected || h->bus.vaus[1].connected)) return 0;
+    if(h->bus.familyKeyboard.connected != (connected!=0)) h->bus.familyKeyboard.attach(connected != 0);
+    if(!connected)h->bus.familyTape.mode=FamilyBasicTape::Stopped;
     return 1;
 }
+CIPHERNES_API int ciphernes_get_family_keyboard_connected(CIPHERNES_Handle* h){return h&&h->bus.familyKeyboard.connected;}
+CIPHERNES_API int ciphernes_tape_command(CIPHERNES_Handle* h,int cmd){
+    if(!h||!h->romLoaded||!h->bus.familyKeyboard.connected)return 0;auto& t=h->bus.familyTape;
+    switch(cmd){case 0:t.mode=0;return 1;case 1:return t.play();case 2:t.output=(h->bus.familyKeyboard.output&1)!=0;return t.record(h->bus.palTiming);case 3:t.rewind();return t.mounted;case 4:t.end();return t.mounted;case 5:t.create(h->bus.palTiming);return 1;case 6:t=FamilyBasicTape();return 1;default:return 0;}
+}
+CIPHERNES_API int ciphernes_tape_mode(CIPHERNES_Handle* h){return h&&h->bus.familyTape.mounted?h->bus.familyTape.mode:-1;}
+CIPHERNES_API uint64_t ciphernes_tape_position(CIPHERNES_Handle* h){return h?h->bus.familyTape.position():0;}
+CIPHERNES_API uint64_t ciphernes_tape_length(CIPHERNES_Handle* h){return h?h->bus.familyTape.length():0;}
+CIPHERNES_API uint32_t ciphernes_tape_rate(CIPHERNES_Handle* h){return h?h->bus.familyTape.rate:0;}
+CIPHERNES_API int ciphernes_tape_seek(CIPHERNES_Handle* h,uint64_t ticks){if(!h||!h->bus.familyTape.mounted)return 0;h->bus.familyTape.seek(ticks);return 1;}
+CIPHERNES_API uint32_t ciphernes_tape_export(CIPHERNES_Handle* h,uint8_t* out,uint32_t cap){if(!h||!h->bus.familyTape.mounted)return 0;auto v=h->bus.familyTape.encode();if(!out)return uint32_t(v.size());if(cap<v.size())return 0;std::memcpy(out,v.data(),v.size());return uint32_t(v.size());}
+CIPHERNES_API int ciphernes_tape_import(CIPHERNES_Handle* h,const uint8_t* in,uint32_t n){return h&&h->romLoaded&&h->bus.familyKeyboard.connected&&h->bus.familyTape.decode(in,n);}
 CIPHERNES_API int ciphernes_set_family_keyboard_row(CIPHERNES_Handle* h, int row, uint8_t pressed) {
     if (!h || row < 0 || row >= 9 || !h->bus.familyKeyboard.connected) return 0;
     h->bus.familyKeyboard.keys[size_t(row)] = pressed;
@@ -350,13 +395,13 @@ static inline std::vector<uint8_t>& build_state_blob(CIPHERNES_Handle* h, bool f
 }
 
 CIPHERNES_API uint32_t ciphernes_get_state_size(CIPHERNES_Handle* h) {
-    if (!h || !h->romLoaded) return 0;
+    if (!h || !h->romLoaded || h->bus.genieMenu) return 0;
     std::vector<uint8_t>& tmp = build_state_blob(h, false);
     return (uint32_t)tmp.size();
 }
 
 CIPHERNES_API uint32_t ciphernes_save_state(CIPHERNES_Handle* h, uint8_t* out_state, uint32_t out_capacity) {
-    if (!h || !h->romLoaded || !out_state || out_capacity == 0) return 0;
+    if (!h || !h->romLoaded || h->bus.genieMenu || !out_state || out_capacity == 0) return 0;
     std::vector<uint8_t>& tmp = build_state_blob(h, true);
     if (tmp.size() > out_capacity) return 0;
     std::memcpy(out_state, tmp.data(), tmp.size());
@@ -365,7 +410,7 @@ CIPHERNES_API uint32_t ciphernes_save_state(CIPHERNES_Handle* h, uint8_t* out_st
 
 // Used for per-frame rewind snapshots; do not repeatedly persist battery RAM.
 CIPHERNES_API uint32_t ciphernes_save_state_transient(CIPHERNES_Handle* h, uint8_t* out_state, uint32_t out_capacity) {
-    if (!h || !h->romLoaded || !out_state || !out_capacity) return 0;
+    if (!h || !h->romLoaded || h->bus.genieMenu || !out_state || !out_capacity) return 0;
     std::vector<uint8_t>& tmp = build_state_blob(h, false);
     if (tmp.size() > out_capacity) return 0;
     std::memcpy(out_state, tmp.data(), tmp.size());
@@ -373,7 +418,7 @@ CIPHERNES_API uint32_t ciphernes_save_state_transient(CIPHERNES_Handle* h, uint8
 }
 
 CIPHERNES_API int ciphernes_load_state(CIPHERNES_Handle* h, const uint8_t* state, uint32_t state_size) {
-    if (!h || !h->romLoaded || !state || state_size < 8) return 0;
+    if (!h || !h->romLoaded || h->bus.genieMenu || !state || state_size < 8) return 0;
     const uint8_t* p = state;
     const uint8_t* end = state + state_size;
 
@@ -382,7 +427,7 @@ CIPHERNES_API int ciphernes_load_state(CIPHERNES_Handle* h, const uint8_t* state
     if (!ciphernes_state::read_u32(p,end,ver)) return 0;
     if (magic != 0x53545047u) return 0;
     // Accept earlier formats; v13 records MMC1 consecutive-write latch flags.
-    if (ver != 11u && ver != 12u && ver != 13u && ver != 14u && ver != 15u && ver != 16u && ver != 17u && ver != 18u && ver != 19u && ver != CIPHERNES_STATE_VERSION) return 0;
+    if (ver != 11u && ver != 12u && ver != 13u && ver != 14u && ver != 15u && ver != 16u && ver != 17u && ver != 18u && ver != 19u && ver != 20u && ver != 21u && ver != CIPHERNES_STATE_VERSION) return 0;
 
     bool statePal = false;
     if (ver >= 19u && !ciphernes_state::read_bool(p,end,statePal)) return 0;
@@ -433,6 +478,20 @@ CIPHERNES_API void ciphernes_clear_game_genie(CIPHERNES_Handle* h) {
     if (!h) return;
     h->bus.clearPatches();
 }
+
+CIPHERNES_API int ciphernes_validate_game_genie_boot_rom(const uint8_t* image,uint32_t size){
+    return validate_game_genie_boot_rom(image,size);
+}
+CIPHERNES_API int ciphernes_begin_game_genie_boot(CIPHERNES_Handle* h,const uint8_t* image,uint32_t size){
+    if(!h||!h->romLoaded||h->nsf||!h->cart||h->cart->isDiskSystem()||h->cart->trainerBootAddress()||!validate_game_genie_boot_rom(image,size))return 0;
+    if(!h->bus.beginGenieBoot(image+16))return 0;
+    h->initializePowerOnRam();
+    h->bus.reset(true);
+    return 1;
+}
+CIPHERNES_API int ciphernes_game_genie_boot_stage(CIPHERNES_Handle* h){return !h?0:h->bus.genieMenu?1:h->bus.genieSession?2:0;}
+CIPHERNES_API int ciphernes_game_genie_boot_code_count(CIPHERNES_Handle* h){return h?int(h->bus.geniePatchCount):0;}
+
 
 
 CIPHERNES_API int ciphernes_is_nsf(CIPHERNES_Handle* h){return h&&h->nsf?1:0;}
