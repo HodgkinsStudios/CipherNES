@@ -81,6 +81,33 @@ int main(){
     uint32_t oldSize=0x9000;std::memcpy(state.data()+lengthOffset,&oldSize,4);
     s.resetMapper(true);p=state.data();assert(s.loadState(p,p+state.size(),15)&&p==state.data()+state.size());
     assert(read(s,0x6000)==0xB2&&read(s,0x8000)==11);
+    // FFE 6/8: protected writes bank-switch; unprotected writes address
+    // DRAM through the current bank without changing the latch. WRAM is separate.
+    for (Cartridge* c : {&l,&g}) {
+        c->resetMapper(true);
+        assert(c->cpuWrite(0x6000,0xB4));
+        assert(c->cpuWrite(0x42FC,0xC0)); // mode 6, unprotected
+        const auto original=read(*c,0x8000);
+        assert(c->cpuWrite(0x8000,0xD3)&&read(*c,0x8000)==0xD3);
+        assert(c->cpuWrite(0xC001,0xEA)&&read(*c,0xC001)==0xEA);
+        assert(read(*c,0x6000)==0xB4);
+        assert(c->cpuWrite(0x42FE,0xC0)); // protect without changing mode
+        assert(c->cpuWrite(0x8000,1)&&read(*c,0x8000)==0xD3);
+        state.clear();c->saveState(state);c->resetMapper(true);
+        assert(c->cpuWrite(0x42FC,0xC0)&&read(*c,0x8000)==original);
+        p=state.data();assert(c->loadState(p,p+state.size())&&p==state.data()+state.size());
+        assert(read(*c,0x8000)==0xD3&&read(*c,0xC001)==0xEA&&read(*c,0x6000)==0xB4);
+        // Soft reset resets the mapper latch but must retain DRAM and WRAM.
+        c->resetMapper(false);
+        assert(c->cpuWrite(0x42FC,0xC0));
+        assert(read(*c,0x8000)==0xD3&&read(*c,0xC001)==0xEA&&read(*c,0x6000)==0xB4);
+        // Old cartridge vectors contain no PRG DRAM; preload from original image.
+        state.erase(state.begin()+12+0x2000,state.begin()+12+c->prgRamMem().size());
+        uint32_t old=0x2000;std::memcpy(state.data()+8,&old,4);
+        c->resetMapper(true);p=state.data();
+        assert(c->loadState(p,p+state.size())&&p==state.data()+state.size());
+        assert(read(*c,0x8000)==original&&read(*c,0x6000)==0xB4);
+    }
     // FDS byte IRQ: 150,149,149 CPU-cycle intervals, acknowledgement
     // independent of the SMC counter. Test write-mode and state phase.
     l.resetMapper(true);assert(l.cpuWrite(0x4025,0xE3));

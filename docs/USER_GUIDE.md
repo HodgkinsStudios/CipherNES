@@ -1,6 +1,6 @@
 # User guide
 
-CipherNES v1.2.1 provides a native SDL2 desktop frontend for Linux, with a refreshed interface adapted from the CipherSMS v0.4 desktop frontend.
+CipherNES v1.2.2 provides a native SDL2 desktop frontend for Linux, with a refreshed interface adapted from the CipherSMS v0.4 desktop frontend.
 
 ## Console timing (experimental PAL)
 
@@ -125,3 +125,5 @@ Load a compatible Family BASIC cartridge (not supplied). Input → Family BASIC 
 ### Real-cartridge manual acceptance (CP023)
 
 See [Peripheral acceptance and manual testing](PERIPHERAL_ACCEPTANCE.md) for exact ROM hashes, verified BASIC tape round trips, mat race input sequences and remaining checks. In older Family BASIC V2.x, hold T during the startup prompt, then select 1. For SAVE, wait until WRITING finishes and OK appears before stopping the recorder. In World Class Track Meet, wait for the race screen and hold the left pair of sensors until the race starts, then alternate them.
+
+**VS System (partial):** Documented RGB PPU variants and selected mapper 99, Sunsoft-3 and UNROM single-system boards are supported. Exact identified VS Super Mario Bros., Ninja Jajamaru Kun, VS Platoon and VS Top Gun images have verified startup evidence. Coin/service switches, DIP switches, protection, dual-system hardware and full cabinet peripherals remain incomplete. INSERT COIN does not imply playable arcade operation. Back up old VS save states: corrected mapper identification can make old states incompatible, and cross-version real states have not been certified.

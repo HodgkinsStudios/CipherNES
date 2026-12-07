@@ -5,7 +5,7 @@ ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 BIN="$(realpath "${1:-$ROOT/build/ubuntu/bin/CipherNES}")"
 DEST="$(realpath -m "${2:-$ROOT/dist}")"
 VERSION="$(cat "$ROOT/VERSION")"
-test "$VERSION" = 1.2.1
+[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
 test -x "$BIN"
 mkdir -p "$DEST"
 NAME="CipherNES-v${VERSION}-linux-x86_64"
@@ -17,14 +17,9 @@ install -m 755 "$BIN" "$PKG/CipherNES"
 cp "$ROOT/LICENSE" "$ROOT/THIRD_PARTY_NOTICES.md" "$ROOT/VERSION" "$ROOT/README.md" "$PKG/"
 cp -a "$ROOT/docs/." "$PKG/docs/"
 cp -a "$ROOT/assets/." "$PKG/assets/"
-# Diagnostic harnesses are source-only; all other documentation is included offline.
-python3 - "$PKG" <<'PYDOC'
-import pathlib,sys
-p=pathlib.Path(sys.argv[1])/'docs'
-base='https://github.com/HodgkinsStudios/CipherNES/blob/v1.2.1/'
-for f in p.glob('*.md'):
- s=f.read_text(); s=s.replace('(../tests/accuracy/README.md)','('+base+'tests/accuracy/README.md)');f.write_text(s)
-PYDOC
+# Retain the diagnostic guide for local reproduction.
+mkdir -p "$PKG/tests/accuracy"
+cp "$ROOT/tests/accuracy/README.md" "$PKG/tests/accuracy/README.md"
 cat > "$PKG/run_ciphernes.sh" <<'LAUNCH'
 #!/usr/bin/env bash
 set -euo pipefail
@@ -32,8 +27,8 @@ ROOT="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 exec "$ROOT/CipherNES" "$@"
 LAUNCH
 chmod 755 "$PKG/run_ciphernes.sh"
-cat > "$PKG/START_HERE.txt" <<'INFO'
-CipherNES v1.2.1 — Linux x86-64
+cat > "$PKG/START_HERE.txt" <<INFO
+CipherNES v${VERSION} — Linux x86-64
 
 Install SDL2 and the optional GTK3 chooser runtime using your distribution's package manager.
 On Ubuntu 24.04: sudo apt install libsdl2-2.0-0 zlib1g libgtk-3-0t64

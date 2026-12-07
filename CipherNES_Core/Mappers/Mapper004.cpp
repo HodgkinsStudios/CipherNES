@@ -65,16 +65,19 @@ void Mapper004::updateBanks() {
     const uint8_t prgCount = prgBankCount8k();
     const uint8_t lastBank = prgCount ? (prgCount - 1) : 0;
     const uint8_t secondLast = prgCount > 1 ? (prgCount - 2) : 0;
+    // Genuine MMC3/MMC6 exposes six PRG address bits. Preserve the
+    // pre-existing extended legacy mapping for oversized clone images.
+    const uint8_t prgMask = prgCount <= 64 ? 0x3Fu : 0xFFu;
 
     if (prgMode == 0) {
-        prgBank[0] = bankData[6] % (prgCount ? prgCount : 1);
-        prgBank[1] = bankData[7] % (prgCount ? prgCount : 1);
+        prgBank[0] = (bankData[6] & prgMask) % (prgCount ? prgCount : 1);
+        prgBank[1] = (bankData[7] & prgMask) % (prgCount ? prgCount : 1);
         prgBank[2] = secondLast;
         prgBank[3] = lastBank;
     } else {
         prgBank[0] = secondLast;
-        prgBank[1] = bankData[7] % (prgCount ? prgCount : 1);
-        prgBank[2] = bankData[6] % (prgCount ? prgCount : 1);
+        prgBank[1] = (bankData[7] & prgMask) % (prgCount ? prgCount : 1);
+        prgBank[2] = (bankData[6] & prgMask) % (prgCount ? prgCount : 1);
         prgBank[3] = lastBank;
     }
 

@@ -1,8 +1,8 @@
 #include "../state_io.h"
 #include "Mapper099.h"
 
-Mapper099::Mapper099(uint8_t prgBanks16k, uint8_t chrBanks8k)
-    : Mapper(prgBanks16k, chrBanks8k) {
+Mapper099::Mapper099(uint16_t prgBanks16k, uint16_t chrBanks8k, bool arcade)
+    : Mapper(prgBanks16k, chrBanks8k), arcadeRam(arcade) {
     prgBanks8k = uint32_t(prgBanks16k) * 2u;
 }
 
@@ -11,32 +11,30 @@ void Mapper099::reset() {
 }
 
 bool Mapper099::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
+    // Single-CPU UniSystem with the dedicated shared-RAM jumper.
+    // The 2 KiB motherboard RAM repeats four times; dual-CPU arbitration
+    // requires a separate machine profile and is deliberately not modeled.
+    if (arcadeRam && addr >= 0x6000 && addr < 0x8000) {
+        mappedAddr = PRG_RAM_FLAG | (addr & 0x07FFu);
+        return true;
+    }
     if (addr >= 0x8000) {
-        const uint32_t offset = addr & 0x1FFF;
-        const uint32_t bankRegion = (addr - 0x8000u) >> 13; // 0..3
-
-        const uint32_t lastBank = (prgBanks8k == 0) ? 0 : (prgBanks8k - 1);
-        const uint32_t fixedBase = (prgBanks8k >= 3) ? (prgBanks8k - 3) : 0;
-
-        uint32_t sel = 0;
-        if (bankRegion == 0) {
-            // $8000-$9FFF switchable bank; if there is an alternate bank (40 KiB variants), use bank #4.
-            if (bankSel && prgBanks8k > 4) sel = 4;
-            else sel = 0;
-        } else {
-            // Fixed last 24 KiB
-            sel = fixedBase + (bankRegion - 1);
-            if (sel > lastBank) sel = lastBank;
-        }
-        if (prgBanks8k) sel %= prgBanks8k;
-        mappedAddr = sel * 0x2000u + offset;
+        uint32_t bank = (addr - 0x8000u) >> 13;
+        // The padded iNES 48 KiB image stores Gumshoe's alternate first
+        // socket at bank 4; banks 1,2,3 never move. Empty sockets are open bus.
+        if (bank == 0 && bankSel && prgBanks8k >= 5u) bank = 4;
+        if (bank >= prgBanks8k) return false;
+        mappedAddr = bank * 0x2000u + (addr & 0x1FFFu);
         return true;
     }
     return false;
 }
 
 bool Mapper099::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
-    (void)mappedAddr;
+    if (arcadeRam && addr >= 0x6000 && addr < 0x8000) {
+        mappedAddr = PRG_RAM_FLAG | (addr & 0x07FFu);
+        return true;
+    }
     if (addr == 0x4016) {
         bankSel = (data >> 2) & 0x01;
         return true;
@@ -53,8 +51,8 @@ bool Mapper099::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
         const uint32_t banks = uint32_t(chrBanks);
         const uint32_t bank = uint32_t(bankSel);
         if (bank >= banks) {
-            // Open bus modeled as out-of-range read (Cartridge returns 0)
-            mappedAddr = banks * 0x2000u;
+            // The selected socket is absent: no CHR device drives AD0-AD7.
+            mappedAddr = CHR_OPEN_BUS;
             return true;
         }
         mappedAddr = bank * 0x2000u + addr;

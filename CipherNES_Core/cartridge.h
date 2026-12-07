@@ -25,6 +25,8 @@ public:
     uint16_t mapperId() const { return mapper; }
     uint16_t prgBanks() const { return prgBankCount; }
     uint16_t chrBanks() const { return chrBankCount; }
+    bool isVsUniSystem() const { return vsUniSystem; }
+    uint8_t vsPpuModel() const { return vsPpu; }
     bool defaultsToFamilyKeyboard() const { return familyKeyboardDefault; }
 
     Mirror mirroring() const;
@@ -101,6 +103,8 @@ public:
 private:
     bool valid = false;
     bool familyKeyboardDefault = false;
+    bool vsUniSystem = false;
+    uint8_t vsPpu = 0xff;
 
     uint16_t mapper = 0;
     uint16_t prgBankCount = 0;

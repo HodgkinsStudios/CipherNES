@@ -54,6 +54,7 @@ public:
 
 private:
     bool palTiming = false;
+    uint8_t vsPpuModel = 0xff; // immutable cartridge-derived hardware profile
     bool genieMenu = false;
     std::shared_ptr<Cartridge> cartridge;
     Cartridge* cartridgeRaw = nullptr;

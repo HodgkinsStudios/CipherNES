@@ -5,7 +5,7 @@
 // iNES Mapper 99: Vs. System mapper (CNROM-like)
 class Mapper099 : public Mapper {
 public:
-    Mapper099(uint8_t prgBanks16k, uint8_t chrBanks8k);
+    Mapper099(uint16_t prgBanks16k, uint16_t chrBanks8k, bool arcade = false);
 
     bool cpuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
     bool cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) override;
@@ -21,4 +21,5 @@ public:
 private:
     uint8_t bankSel = 0; // bit2 of $4016
     uint32_t prgBanks8k = 0;
+    bool arcadeRam = false;
 };

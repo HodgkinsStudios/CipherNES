@@ -1,0 +1,53 @@
+#pragma once
+#include <cstdint>
+#include <cstddef>
+// NES 2.0 byte 13 model codes; 0xff means no established RGB model.
+// Hardware DAC ROM values (R,G,B each 0..7): NESdev PPU palettes.
+namespace vs_ppu {
+constexpr uint8_t Unknown = 0xff;
+constexpr bool valid(uint8_t m) { return m == 0 || (m >= 2 && m <= 5) || (m >= 8 && m <= 11); }
+constexpr bool swapped(uint8_t m) { return m >= 8 && m <= 11; }
+constexpr uint8_t statusMask(uint8_t m) { return m == 9 ? 0x3f : (m == 10 || m == 11 ? 0x1f : 0); }
+constexpr uint8_t statusValue(uint8_t m) { return m == 9 ? 0x3d : m == 10 ? 0x1c : m == 11 ? 0x1b : 0; }
+constexpr uint16_t dac[5][64] = {
+ {333,14,6,326,403,503,510,420,320,120,31,40,22,0,0,0,
+  555,36,27,407,507,704,700,630,430,140,40,53,44,0,0,0,
+  777,357,447,637,707,737,740,750,660,360,70,276,77,0,0,0,
+  777,567,657,757,747,755,764,772,773,572,473,276,467,0,0,0},
+ {755,637,700,447,44,120,222,704,777,333,750,503,403,660,320,777,
+  357,653,310,360,467,657,764,27,760,276,0,200,666,444,707,14,
+  3,567,757,70,77,22,53,507,0,420,747,510,407,6,740,0,
+  0,140,555,31,572,326,770,630,20,36,40,111,773,737,430,473},
+ {0,750,430,572,473,737,44,567,700,407,773,747,777,637,467,40,
+  20,357,510,666,53,360,200,447,222,707,3,276,657,320,0,326,
+  403,764,740,757,36,310,555,6,507,760,333,120,27,0,660,777,
+  653,111,70,630,22,14,704,140,0,77,420,770,755,503,31,444},
+ {507,737,473,555,40,777,567,120,14,0,764,320,704,666,653,467,
+  447,44,503,27,140,430,630,53,333,326,0,6,700,510,747,755,
+  637,20,3,770,111,750,740,777,360,403,357,707,36,444,0,310,
+  77,200,572,757,420,70,660,222,31,0,657,773,407,276,760,22},
+ {430,326,44,660,0,755,14,630,555,310,70,3,764,770,40,572,
+  737,200,27,747,0,222,510,740,653,53,447,140,403,0,473,357,
+  503,31,420,6,407,507,333,704,22,666,36,20,111,773,444,707,
+  757,777,320,700,760,276,777,467,0,750,637,567,360,657,77,120}
+};
+constexpr uint32_t color(uint8_t model, uint8_t index, uint8_t emphasis) {
+    const uint16_t d = dac[model >= 2 && model <= 5 ? model - 1 : 0][index & 63];
+    const uint32_t r = (emphasis & 1) ? 255 : (d / 100) * 255 / 7;
+    const uint32_t g = (emphasis & 2) ? 255 : (d / 10 % 10) * 255 / 7;
+    const uint32_t b = (emphasis & 4) ? 255 : (d % 10) * 255 / 7;
+    return 0xff000000u | (r << 16) | (g << 8) | b;
+}
+// Exact legacy stored-image identities, restricted to 48 KiB VS mapper-99
+// images. This supplies missing board metadata only, never changes ROM bytes.
+// VS SMB uses RP2C04-0004 per NESdev and cabinet chipset documentation.
+constexpr uint8_t legacyModel(std::size_t bytes, uint32_t crc) {
+    if (bytes != 49168) return Unknown;
+    switch (crc) {
+        case 0x354be14c: case 0xd1572992: case 0x024779e5: return 5;
+        // NES 2.0 reference identifies Ninja Jajamaru-kun as RC2C05-01.
+        case 0xeb1edf13: return 8;
+        default: return Unknown;
+    }
+}
+}

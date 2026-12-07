@@ -19,6 +19,15 @@
 #include <cstdio>
 #endif
 
+uint8_t Bus::controllerPortValue(unsigned port, uint8_t openBus) const {
+    // Vs. motherboard drives all non-serial bits. The idle cabinet has
+    // DIP switches off, no coin/service pulses and primary-side bit clear.
+    // Configurable DIP, coin/service inputs, Vs. Zapper and dual CPU are future work.
+    if (!genieMenu && cartridge && cartridge->isVsUniSystem())
+        return uint8_t(controllerPins(port) & 1u);
+    return uint8_t((openBus & 0xE0u) | controllerPins(port));
+}
+
 void Bus::rebuildPatchLookup() {
     patchFlags.fill(0);
     patchValue.fill(0);
@@ -211,8 +220,7 @@ uint8_t Bus::dmaFetch(uint16_t addr, uint16_t haltedAddress) {
             return value;
         } else if (internalAddr == 0x4016 || internalAddr == 0x4017) {
             const uint8_t index = uint8_t(internalAddr & 1);
-            const uint8_t controllerValue = uint8_t((value & 0xE0)
-                | controllerPins(index));
+            const uint8_t controllerValue = controllerPortValue(index, value);
 
             // The controller CLK line stays low for a continuous run of reads
             // from the same port.  Every DMA-side read therefore postpones the
@@ -598,7 +606,7 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
 
         if (controllerStrobe) {
             // Continuously reflect current A button (bit 7 in our MSB-first packing)
-            data = uint8_t((cpuOpenBus & 0xE0) | controllerPins(idx));
+            data = controllerPortValue(idx, cpuOpenBus);
             if (!readOnly) {
                 cpuOpenBus = data;
                 if (hasVaus(idx)) controllerShiftDelay[idx]=2;
@@ -606,7 +614,7 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
             return finishRead(data, true, idx);
         }
 
-        data = uint8_t((cpuOpenBus & 0xE0) | controllerPins(idx));
+        data = controllerPortValue(idx, cpuOpenBus);
         if (!readOnly) {
             controllerShiftDelay[idx] = 2;
         }

@@ -1,6 +1,6 @@
 # CipherNES — excluded dump-label index
 
-The v1.2 quick chart excludes bad/overdump filename labels, not all possible malformed or alternate dumps. This index preserves all 4,930 original hashes and historical startup verdicts separately; see the [compatibility register](COMPATIBILITY.md#excluded-bad-roms-and-overdumps).
+The v1.2.2 quick chart excludes bad/overdump filename labels, not all possible malformed or alternate dumps. This index preserves all 4,930 original hashes and historical and targeted startup verdicts separately; see the [compatibility register](COMPATIBILITY.md#excluded-bad-roms-and-overdumps).
 
 ## Bad dump (2,579)
 
@@ -2540,8 +2540,8 @@ The v1.2 quick chart excludes bad/overdump filename labels, not all possible mal
 | M0099-000010 | Duck Hunt (VS) [b1].nes | `a86cafaaf2f1c834f488bbfa5f3e72506839c380de0c17db41893d24333d1d2e` | PASS |
 | M0099-000014 | Golf (VS) [b2].nes | `893fbdcb59d2577803cd6ecb92e3a2f40b26fdcef710e3588deec7f5124f9352` | PASS |
 | M0099-000022 | Mach Rider (VS) [b1].nes | `932eb56f049be89d7256aff85f9efc85191f5ec84f6f347321bfc0b717dd828c` | PASS |
-| M0099-000039 | VS Super Mario Bros. (VS) [b1].nes | `2f5a52a181968a6e25f1a648f57fa7dd3116c8f05f3ba500146951dc14e95a31` | INCONCLUSIVE |
-| M0099-000040 | VS Super Mario Bros. (VS) [b2].nes | `b020f7f8c31d8292bb9b5279f53ccbe8b0f4a80709128326b3f91f62f74387cb` | INCONCLUSIVE |
+| M0099-000039 | VS Super Mario Bros. (VS) [b1].nes | `2f5a52a181968a6e25f1a648f57fa7dd3116c8f05f3ba500146951dc14e95a31` | PASS |
+| M0099-000040 | VS Super Mario Bros. (VS) [b2].nes | `b020f7f8c31d8292bb9b5279f53ccbe8b0f4a80709128326b3f91f62f74387cb` | GRAPHICS_FAIL |
 | M0113-000016 | Rad Racket - Deluxe Tennis II (U) [b1].nes | `4fa952091b2af08681753c691b0b4d93b32ed51b1a13d9fa5d413707d84a8be0` | PASS |
 | M0118-000007 | NES Play Action Football (U) [b1].nes | `44102e9cf1423d29041def90ddc2c48ad903cfc8e1cfb31789268b01ff52a525` | PASS |
 | M0119-000001 | High Speed (E) [b1].nes | `ffa90e2afecc4eaf457d26d3fd24fe5826b450dbb52dd57980803b32c6d8051e` | PASS |

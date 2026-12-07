@@ -1,8 +1,8 @@
-# CipherNES v1.2.1 — Accuracy
+# CipherNES v1.2.2 — Accuracy
 
 ## AccuracyCoin — 147 / 147
 
-All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2 reference, CP044 development core and v1.2.1 release candidate reproduce the original reference framebuffer; AccuracyCoin is one file in the extended register, not 147 additional files.
+All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2 and v1.2.1 reference builds and v1.2.2 CP006 reproduce the original reference framebuffer; AccuracyCoin is one file in the extended register, not 147 additional files.
 
 | Validation | Result |
 |---|---|
@@ -11,7 +11,7 @@ All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2 refere
 | Scored tests | **147 / 147 (100%)** |
 | Failed / skipped | 0 / 0 |
 | Target | NTSC |
-| Core API / game state format | 18 / 20 (v1.2 reference); 20 / 22 (v1.2.1) |
+| Core API / game state format | 18 / 20 (v1.2 reference); 20 / 22 (v1.2.1 and v1.2.2) |
 | Final native framebuffer SHA-256 | `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1` |
 
 ![Actual CipherNES AccuracyCoin reference results screen](../assets/screenshots/accuracycoin-147-of-147.png)
@@ -20,9 +20,23 @@ The [README reproduction notes](../README.md#accuracycoin--147--147) document th
 
 ## Current verification and scope
 
-Latest functional checkpoint CP044 and release-preparation CP045: 47/47 ROM-free regressions; exact 6,000-frame AccuracyCoin reference; 266,240 Namco 163 inspection-port checks; six Game Genie firmware suites (three accepted dumps × NTSC/PAL, repeated in CP044); SDL Game Genie 42/42, Family BASIC/Data Recorder 58/58 and Power Pad/Family Trainer 32/32, original TAS and virtual controller PASS. Earlier real-cartridge acceptance established BASIC program SAVE/LOAD in three revisions and mat interaction in two cartridges; see [peripheral acceptance](PERIPHERAL_ACCEPTANCE.md). Physical accessories, complete gameplay, cross-version real state files and full NSF desktop acceptance remain outstanding.
+Release preparation: CP006 source checksums verified, clean Linux non-LTO build and all 53 ROM-free regression executables passed again. An independent 6,000-frame NTSC AccuracyCoin run on the rebuilt release core reproduced the exact framebuffer SHA-256 shown above. All commercial and diagnostic identities, status totals, public worklists and relative documentation links were checked by `scripts/verify_release_docs.py`; no new external diagnostic or commercial verdicts were assigned.
 
-## Extended test ROM register — NTSC-focused (v1.2.1; cumulative diagnostic register unchanged since CP037)
+CP006: clean Linux build, 53/53 ROM-free regression executables (new `vs_unrom_board_test` plus dedicated FFE6/8 soft-reset memory retention assertions), exact 6,000-frame AccuracyCoin reference SHA-256. 12 additional diagnostic images freshly executed; all verdicts retained, with configured PaddleTest3 and known failures documented in [CP006 diagnostic retests](CP006_DIAGNOSTIC_RETESTS.csv). See [CP006 report](CP006_REPORT.md).
+
+CP005: clean Linux build, 52/52 ROM-free regression executables (expanded `ffe_board_test` for mapper 6/8 writable PRG DRAM, protection, reset and old-state migration), exact 6,000-frame AccuracyCoin reference SHA-256. External diagnostic entries unchanged. See [CP005 report](CP005_REPORT.md).
+
+CP004: clean Linux build, 52/52 ROM-free regression executables (new `vs_sunsoft3_board_test`), exact 6,000-frame AccuracyCoin reference SHA-256. External diagnostic entries unchanged. See [CP004 report](CP004_REPORT.md).
+
+CP003: clean Linux build, 51/51 ROM-free regression executables (new `mmc1_chr_ram_geometry_test` and `mmc3_prg_address_lines_test`), exact 6,000-frame AccuracyCoin reference SHA-256. External diagnostic entries unchanged. See [CP003 report](CP003_REPORT.md).
+
+CP002: clean Linux build, 49/49 ROM-free regression executables (new `vs_rgb_ppu_test`), exact 6,000-frame AccuracyCoin reference SHA-256. RGB palette, emphasis, grayscale, frame timing, 2C05 register routing and documented signatures, NES 2.0 metadata and save-state roundtrip are covered. API/state format remains 20/22. External diagnostic entries unchanged. See [CP002 report](CP002_REPORT.md).
+
+CP001: clean Linux build, 48/48 ROM-free regression executables (new `vs_mapper99_test`), exact 6,000-frame AccuracyCoin reference SHA-256 on both input and candidate. Core API/state format stays 20/22. The new regression checks mapper 99 PRG socket decoding, CHR latch/open bus, VS header isolation, four-screen mirroring, mirrored dedicated RAM, state round-trip and idle controller-port bits. Real arcade hardware and full VS PPU/peripheral support are not established. External diagnostic register verdicts remain unchanged; see [CP001 report](CP001_REPORT.md).
+
+Historical functional checkpoint CP044 and release-preparation CP045: 47/47 ROM-free regressions; exact 6,000-frame AccuracyCoin reference; 266,240 Namco 163 inspection-port checks; six Game Genie firmware suites (three accepted dumps × NTSC/PAL, repeated in CP044); SDL Game Genie 42/42, Family BASIC/Data Recorder 58/58 and Power Pad/Family Trainer 32/32, original TAS and virtual controller PASS. Earlier real-cartridge acceptance established BASIC program SAVE/LOAD in three revisions and mat interaction in two cartridges; see [peripheral acceptance](PERIPHERAL_ACCEPTANCE.md). Physical accessories, complete gameplay, cross-version real state files and full NSF desktop acceptance remain outstanding.
+
+## Extended test ROM register — NTSC-focused (v1.2.2; cumulative verdict counts unchanged since CP037; CP006 targeted evidence added)
 
 The v1.2 cartridge/NSF manifest contains **308 entries (305 unique SHA-256 hashes)**, including a distinct nested TV diagnostic. PAL-specific entries are separated from the primary register. The supplied archive also contains two BIOS-dependent FDS diagnostics, which were excluded from this manifest; they are preserved in a separate register below. The older v1.1.1 count of 309 consisted of the earlier inventory including those two FDS files but not the nested TV image. In total, 310 distinct file entries (307 unique hashes) are accounted for across the three registers. All 310 original file hashes were checked against the supplied archive. Counts are by file entry, not independent hardware features.
 
@@ -65,7 +79,7 @@ PASS among scored entries: 227/237 (95.78%), including the load failure in the d
 | 001 | `nes-test-roms-master/240pee/240pee-bnrom.nes` | `21f3e85683b32d2a6cea7adc134b7811dc94285c1cef5522df13a186995fb71e` | **PASS** | 240p suite BNROM: title/menu entry, gradient color bar selection and return confirmed by scripted A/B/Down input; scoped digital interaction, not analog calibration. |
 | 002 | `nes-test-roms-master/240pee/240pee.nes` | `228a370b32daacec4c95927aa18243a57be2d45d1d038479ba9d4bb19d05985e` | **PASS** | 240p suite NROM: title/menu entry, gradient color bar selection and return confirmed by scripted A/B/Down input; scoped digital interaction, not analog calibration. |
 | 003 | `nes-test-roms-master/MMC1_A12/mmc1_a12.nes` | `42f622a8f3c5d352cdffdad7e2fdbc982c9ef97cf83e98ac71230df86cc85fc1` | **PASS** | MMC1_A12/mmc1_a12.asm and author discussion https://forums.nesdev.org/viewtopic.php?t=7050: grayscale bar height responds to delay. At frames 60/180/240/300/600, 16/37/61/84/87 grayscale rows (central 240 pixels, >90% gray), upper edge y135. Delay changed $10 to $50. Functional A12/WRAM scanline counting; not exact cycle/height validation. |
-| 004 | `nes-test-roms-master/PaddleTest3/PaddleTest.nes` | `3b4ab0f028e6e977a2e8856aa273e2d3452b8bb761ab7aad5a3f95d30fef6a02` | **UNVERIFIED** | Port 1 trigger tile and connection indicator correct; disconnected $0003=255, attached sampled values 10/130/160 not a reliable monotonic knob response. Historical real-hardware erratic behavior reported; no change to Vaus model. |
+| 004 | `nes-test-roms-master/PaddleTest3/PaddleTest.nes` | `3b4ab0f028e6e977a2e8856aa273e2d3452b8bb761ab7aad5a3f95d30fef6a02` | **UNVERIFIED** | CP006: disconnected ND and trigger color correct; configured knob readings include 0A outside the displayed range, unstable/non-monotonic. Historical real-hardware erratic behavior; retain UNVERIFIED pending independent hardware comparison. |
 | 005 | `nes-test-roms-master/apu_mixer/dmc.nes` | `036e7a3222f56e7a823b693bae0243e6c8c7ae032defbbd15c8631da468d6ea7` | **PASS** | Between tones max 100 ms RMS -23.58 dB relative to opening tone peak; threshold <= -20 dB, analyst selected. |
 | 006 | `nes-test-roms-master/apu_mixer/noise.nes` | `47b637cc911dc4416f55891c67976780e0985b6729b339a3f1db277ef6bd4910` | **PASS** | Noise envelope rises then falls; 1 kHz prominence 2.73 dB above local median; criterion <6 dB, analyst selected. RMS thirds 921/1431/699 counts. |
 | 007 | `nes-test-roms-master/apu_mixer/square.nes` | `b16e333a2d3698201fc45c21375507a80981928562d3b10f865e23da3922696a` | **PASS** | Between tones max 100 ms RMS -20.59 dB relative to opening tone peak; threshold <= -20 dB, analyst selected. |

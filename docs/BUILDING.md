@@ -30,9 +30,9 @@ For FDS, place an owner-supplied, legally obtained **8192-byte** `disksys.rom` i
 
 ## Regression tests
 
-Run `CIPHERNES_JOBS=4 bash tests/build_all_regressions.sh` for all 47 ROM-free hardware/runtime tests. Each executable runs in a fresh working directory. Run `bash tests/build_zapper_test.sh` for the focused Zapper regression. These use a non-LTO build. See [accuracy](ACCURACY.md) for exact-hash external test-ROM evidence and [diagnostic harnesses](../tests/accuracy/README.md) for reproduction.
+Run `CIPHERNES_JOBS=4 bash tests/build_all_regressions.sh` for all 53 ROM-free hardware/runtime tests. Each executable runs in a fresh working directory. Run `bash tests/build_zapper_test.sh` for the focused Zapper regression. These use a non-LTO build. See [accuracy](ACCURACY.md) for exact-hash external test-ROM evidence and [diagnostic harnesses](../tests/accuracy/README.md) for reproduction.
 
-Precompiled Linux release archives include `CipherNES` and a launcher. The manually dispatched `.github/workflows/release-v1.2.1.yml` workflow targets Ubuntu 24.04 x86-64, runs ROM-free regressions, builds and packages the selected main commit, and publishes only when explicitly dispatched; local builds are recommended for older distributions or incompatible libraries. No compiler is required for the binary archive. Install SDL2 and optional GTK3 runtime dependencies, extract, and run `./CipherNES` (or the included launcher).
+The `.github/workflows/release-v1.2.2.yml` workflow runs on the authorized main push introducing that workflow, or by manual dispatch on main. It validates the version, checks documentation counts and runs the ROM-free regressions, builds and packages the selected commit on Ubuntu 24.04 x86-64, and publishes a Linux ZIP, source ZIP and SHA-256 checksums only after the checks succeed. It does not overwrite an existing release or tag. AccuracyCoin and other external fixtures are not bundled or executed by the public CI. Local builds are recommended for older distributions. No compiler is required for the binary archive. Install SDL2 and optional GTK3 runtime dependencies, extract, and run `./CipherNES` (or the included launcher).
 
 ## Source hygiene
 

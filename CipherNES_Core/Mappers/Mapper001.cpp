@@ -191,40 +191,22 @@ bool Mapper001::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
 bool Mapper001::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (addr > 0x1FFF) return false;
 
-    const uint8_t chrMode = (control >> 4) & 0x01;
-
-    if (chrMode == 0) {
-        // 8KB CHR banking
-        uint16_t bank8k = uint16_t(chrBank0 & 0x1E) >> 1;
-        uint16_t banks8k = chrBanks ? chrBanks : 1;
-        bank8k %= banks8k;
-        mappedAddr = (uint32_t(bank8k) * 0x2000) + addr;
+    // The five-bit CHR outputs address 4 KiB units; absent high address
+    // lines mirror the installed RAM chip. A missing chip drives no data.
+    if (chrBanks == 0 && chrRamBytes == 0) {
+        mappedAddr = Mapper::CHR_OPEN_BUS;
         return true;
     }
-
-    // 4KB CHR banking
-    if (addr <= 0x0FFF) {
-        uint16_t bank4k = uint16_t(chrBank0 & 0x1F);
-        uint16_t banks4k = chrBanks ? uint16_t(chrBanks * 2) : 2; // 8KB units -> 4KB units
-        bank4k %= (banks4k ? banks4k : 1);
-        mappedAddr = (uint32_t(bank4k) * 0x1000) + (addr & 0x0FFF);
-        return true;
-    }
-
-    uint16_t bank4k = uint16_t(chrBank1 & 0x1F);
-    uint16_t banks4k = chrBanks ? uint16_t(chrBanks * 2) : 2;
-    bank4k %= (banks4k ? banks4k : 1);
-    mappedAddr = (uint32_t(bank4k) * 0x1000) + (addr & 0x0FFF);
+    const uint32_t bytes = chrBanks ? uint32_t(chrBanks) * 8192u : chrRamBytes;
+    const uint32_t bank = (control & 0x10u)
+        ? uint32_t(addr & 0x1000u ? chrBank1 : chrBank0)
+        : uint32_t(chrBank0 & 0x1Eu) + (addr >> 12);
+    mappedAddr = (bank * 4096u + (addr & 0x0FFFu)) % bytes;
     return true;
 }
 
 bool Mapper001::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t /*data*/) {
-    if (addr > 0x1FFF) return false;
-
-    // Only if CHR RAM
-    if (chrBanks != 0) return false;
-
-    // Map like ppuMapRead
+    if (addr > 0x1FFF || chrBanks != 0 || chrRamBytes == 0) return false;
     return ppuMapRead(addr, mappedAddr);
 }
 

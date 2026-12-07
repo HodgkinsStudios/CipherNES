@@ -7,7 +7,7 @@ Linux (SDL2) ───► CipherNES_Core (native C++) ───► frame/audio/s
                       └─ CPU · PPU · APU · bus · DMA · cartridge · FDS
 ```
 
-`CipherNES_Core/ciphernes_core.h` declares the C-compatible public interface; `ciphernes_get_api_version()` should match the header's `CIPHERNES_API_VERSION` (currently **20**, v1.2.1). The ABI exposes create/destroy, cartridge and disk loading, frame and clock stepping with controller bytes and per-port Zapper, Vaus and Power Pad/Family Trainer input, framebuffer/PCM access, audio settings, resets and state serialization. The core is compiled into the Linux executable. A dynamic shared-library distribution is not implied by this structure.
+`CipherNES_Core/ciphernes_core.h` declares the C-compatible public interface; `ciphernes_get_api_version()` should match the header's `CIPHERNES_API_VERSION` (currently **20**, unchanged in v1.2.2). The ABI exposes create/destroy, cartridge and disk loading, frame and clock stepping with controller bytes and per-port Zapper, Vaus and Power Pad/Family Trainer input, framebuffer/PCM access, audio settings, resets and state serialization. The core is compiled into the Linux executable. A dynamic shared-library distribution is not implied by this structure.
 
 The frontend owns SDL2 display/audio devices, frame pacing, file dialogs, user controllers, configuration, screenshots, rewind/fast-forward, TAS management, capture and save-file UI. It must not duplicate hardware timing rules.
 
@@ -83,3 +83,25 @@ The keyboard model scans nine 8-key rows plus an empty scan row, exposing active
 ## Namco 163 inspection semantics (CP044)
 
 Mapper019 uses a const `cpuPeekDirect` path for host-only inspection. Actual CPU data-port reads still clock the internal sound-RAM address, saturating at $7F. Cartridge read-only dispatch now selects this non-mutating path for mapper 19; no change to normal CPU transactions or state layout.
+
+### VS UniSystem (v1.2.2 CP002, partial)
+
+Explicit mapper 99 VS flags activate a dedicated single-system board profile; cartridge controls fixed four-screen mirroring and 2 KiB RAM, Mapper099 handles PRG socket/CHR latch decode, and the bus drives idle cabinet input bits. Dual systems and other arcade mappers are outside this profile. Security and full coin/service/DIP support remain open; see [CP002 report](CP002_REPORT.md).
+
+CP002 adds RGB DAC palettes, fixed RGB frame timing and 2C05 register routing/signatures for the scoped mapper 99 single-system profile. NES 2.0 PPU metadata takes precedence over a small exact legacy stored-image CRC32/size board metadata table; unknown legacy images retain prior composite behavior. No dual system, full cabinet/security, or early RGB PPU quirks are claimed.
+
+### CP003 mapper memory geometry
+
+MMC1/155 with explicitly declared NES 2.0 volatile CHR RAM uses physical backing geometry, modulo bank offsets and open-bus handling for absent memory. Explicit volatile geometry is scoped to supported size limits; legacy/NVRAM handling remains unchanged. Mapper 4 explicit volatile CHR RAM backing uses its declared size. Standard MMC3 R6/R7 selection masks the six physical PRG bank address bits; existing oversized legacy-clone behavior is preserved. No game-specific logic. See CP003 regression tests.
+
+### CP004 VS Sunsoft-3 motherboard
+
+Supported VS mapper 67 single-system profiles select fixed 4 KiB motherboard nametable VRAM, idle VS controller bits and the header-declared supported RGB PPU model. Exact legacy stored-image CRC/geometry qualifies the two established VS Platoon images for Sunsoft-3/RP2C04-0001. The home Sunsoft-3 mapper is unchanged. The arcade mapper 67 profile currently exposes no dedicated shared RAM; optional jumper/explicit RAM cases need further work. Legacy states serialized using the incorrect mapper identity intentionally cannot load under the corrected mapper.
+
+### CP005 FFE latch-board PRG DRAM
+
+Mapper 6/8 now maps $8000–$FFFF to writable DRAM separate from the 8 KiB WRAM. In the unprotected mode, writes modify the currently selected bank; protected writes clock the latch as before. Power-on restores original payload, soft reset retains DRAM. Older state vectors containing WRAM only migrate by restoring the initial payload; current vectors serialize DRAM. Existing image-size modulo bank geometry is intentionally retained pending exact board-capacity verification, not claimed as a complete physical SMC model.
+
+### CP006 VS UNROM daughterboard
+
+NES 2.0 VS mapper 2 single-system headers now select the arcade motherboard four-screen and RGB path. The exact legacy VS Top Gun image (131088 bytes, stored CRC32 BED1E5B7, SHA-256 e2f2c3573317ad1ad18faf8d24ebc9f14eb7f497a4e1ee446e9bf6bdc170d0bd) selects RC2C05-04. Unknown legacy mapper 2 and DualSystem headers remain outside this profile. No PRG/CHR code modification; existing UxROM banking unchanged. Full cabinet controls and optional RAM remain outside scope. References: https://www.nesdev.org/wiki/NES_2.0 ; https://www.johnsarcade.com/nintendo_vs_ppu_info.php ; https://forums.arcade-museum.com/threads/anyone-working-on-vs-rom-palette-hacks.335366/ .

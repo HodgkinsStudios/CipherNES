@@ -34,8 +34,8 @@ bool Mapper006::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (addr < 0x8000) return false;
     const uint16_t count = prgBanks ? prgBanks : 1u;
     const uint8_t slot = uint8_t((addr - 0x8000) >> 14);
-    mappedAddr = uint32_t(prg16[slot] % count) * 0x4000u
-               + uint32_t(addr & 0x3FFFu);
+    mappedAddr = PRG_RAM_FLAG | (0x2000u + uint32_t(prg16[slot] % count) * 0x4000u
+               + uint32_t(addr & 0x3FFFu));
     return true;
 }
 
@@ -81,6 +81,12 @@ bool Mapper006::cpuMapWrite(uint16_t addr,
     if (prgWriteProtected) {
         latchValue = data;
         applyLatch();
+    }
+
+    else {
+        // Unprotected writes modify the currently addressed PRG DRAM page.
+        // They do not clock the banking latch.
+        return cpuMapRead(addr, mappedAddr);
     }
 
     mappedAddr = 0;

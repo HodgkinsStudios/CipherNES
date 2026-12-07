@@ -11,3 +11,5 @@ The ROM-free suite is `bash tests/build_all_regressions.sh`. The exact diagnosti
 - `build_external_reference.sh`: builds separate supplied NESRecomp source; no reference implementation or ROM is bundled. Compare visual milestones, not raw cross-core framebuffer hashes.
 - `game_genie_boot_probe.cpp` and `game_genie_cartridge_probe.cpp`: use owner-supplied supported firmware and isolated runtime; firmware hashes in `docs/GAME_GENIE_FIRMWARE.csv`. See the user guide for behavior.
 - Other focused probes cover NEStress, mapper28, PAL NMI, Vaus, NSF and cartridge-specific diagnosis. Compile internal probes using the object recipe above and public API probes with all core objects. No probe changes production behavior.
+
+- `paddletest3_probe.cpp`: exact PaddleTest3 ROM, output prefix, disconnected then four configured knob positions with both trigger states; observe actual binary $0003 and sprite values. Retain UNVERIFIED until hardware reference is established.

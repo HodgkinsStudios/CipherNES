@@ -130,6 +130,7 @@ struct Bus {
     std::array<PowerPad,2> powerPads{};
     FamilyTrainer familyTrainer;
     bool hasVaus(unsigned port) const { return !genieMenu && (vaus[port].connected || (port==1 && vaus[2].connected)); }
+    uint8_t controllerPortValue(unsigned port, uint8_t openBus) const;
     uint8_t controllerPins(unsigned port) const {
         if (genieMenu) return ((controllerStrobe ? controller[port] : controllerState[port]) >> 7) & 1;
         uint8_t result;

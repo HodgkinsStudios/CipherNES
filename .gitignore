@@ -59,3 +59,10 @@ __pycache__/
 /GG/
 /Cassettes/
 *.cnt
+
+# Private development checkpoint material (public retest CSVs are retained)
+/checkpoint_evidence/
+/CONTINUATION_PROMPT.md
+/docs/CHECKPOINT_RULES.md
+/docs/CP*_UNRESOLVED.csv
+/cp*_*.jsonl

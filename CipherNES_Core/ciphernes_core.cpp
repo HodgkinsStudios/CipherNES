@@ -82,7 +82,7 @@ CIPHERNES_API int ciphernes_get_api_version() {
 
 CIPHERNES_API const char* ciphernes_get_core_version_string() {
     // Keep stable for UI display and debugging.
-    return "CipherNES Core 1.2.1 (Ubuntu, NTSC/PAL timing, NSF/NSFe)";
+    return "CipherNES Core 1.2.2 (Ubuntu, NTSC/PAL timing, NSF/NSFe)";
 }
 
 static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_ptr<Cartridge>& c) {

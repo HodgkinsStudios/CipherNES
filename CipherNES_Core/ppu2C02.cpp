@@ -1,12 +1,15 @@
 #include "diagnostic_trace.h"
 #include "ppu2C02.h"
 #include "cartridge.h"
+#include "vs_ppu.h"
 
 #include "state_io.h"
 
 void PPU2C02::connectCartridge(const std::shared_ptr<Cartridge>& cart) {
     cartridge = cart;
     cartridgeRaw = cart.get();
+    vsPpuModel = cart ? cart->vsPpuModel() : vs_ppu::Unknown;
+    rebuildPaletteColorCache();
     cartridgeUsesFetchHooks = cart && cart->usesPpuFetchHooks();
     cartridgeUsesScanlineHook = cart && cart->usesScanlineHook();
     cartridgeUsesPpuAddressBus = cart && cart->usesPpuAddressBus();
@@ -212,7 +215,7 @@ uint8_t PPU2C02::cpuRead(uint16_t addr, bool readOnly) {
         switch (addr) {
             case 0x0: data = control.reg; break;
             case 0x1: data = mask.reg; break;
-            case 0x2: data = status.reg; break;
+            case 0x2: data = uint8_t((status.reg & ~vs_ppu::statusMask(vsPpuModel)) | vs_ppu::statusValue(vsPpuModel)); break;
             case 0x3: data = oam_addr; break;
             case 0x4: data = oam[oam_addr]; break;
             case 0x5: data = 0x00; break;
@@ -241,6 +244,7 @@ uint8_t PPU2C02::cpuRead(uint16_t addr, bool readOnly) {
             data = (statusSnapshot & 0xC0)
                 | (overflowForCpu ? 0x20 : 0x00)
                 | (currentOpenBus() & 0x1F);
+            data = uint8_t((data & ~vs_ppu::statusMask(vsPpuModel)) | vs_ppu::statusValue(vsPpuModel));
 #ifdef CIPHERNES_DEBUG_PPUSTATUS
             std::fprintf(stderr, "R2002 sl=%d cy=%d raw=%02X data=%02X ctrl=%02X mask=%02X\n",
                          int(scanline), int(cycle), int(status.reg), int(data),
@@ -317,7 +321,7 @@ uint8_t PPU2C02::cpuRead(uint16_t addr, bool readOnly) {
     // PPUSTATUS refreshes only D5-D7. Palette reads refresh only D0-D5,
     // and reads of write-only registers do not refresh the decay latch at all.
     if (refreshOpenBus) {
-        driveOpenBus(data, addr == 0x2 ? 0xE0 : drivenMask);
+        driveOpenBus(data, addr == 0x2 ? uint8_t(0xE0 | vs_ppu::statusMask(vsPpuModel)) : drivenMask);
     }
     return data;
 }
@@ -325,6 +329,8 @@ uint8_t PPU2C02::cpuRead(uint16_t addr, bool readOnly) {
 void PPU2C02::cpuWrite(uint16_t addr, uint8_t data) {
     CN_TRACE("PPU_REGISTER", addr, data, vram_addr.reg, tram_addr.reg, fine_x, address_latch);
     addr &= 0x0007;
+
+    if (addr < 2 && vs_ppu::swapped(vsPpuModel)) addr ^= 1;
 
     // Writes drive the PPU's CPU data bus; treat as open bus update.
     driveOpenBus(data);
@@ -1158,6 +1164,10 @@ void PPU2C02::updatePaletteColorCacheEntry(uint8_t addr) {
     addr &= 0x1F;
     uint8_t index = uint8_t(tbl_palette[addr] & 0x3F);
     if (mask.grayscale) index = uint8_t(index & 0x30);
+    if (vs_ppu::valid(vsPpuModel)) {
+        palette_color_cache[addr] = vs_ppu::color(vsPpuModel, index, mask.reg >> 5);
+        return;
+    }
     // The 2C02 color-emphasis pins attenuate the non-emphasized phases of
     // the composite signal. Decode the output color when PPUMASK or a
     // palette byte changes, not in the per-pixel rendering hot path.
@@ -1285,7 +1295,7 @@ void PPU2C02::clock() {
         ? ((pending_mask_reg & 0x18) != 0)
         : (mask.render_background || mask.render_sprites);
     if (sl == -1 && cycle == 339) {
-        odd_frame_skip_pending = !palTiming && odd_frame && oddFrameRenderEnabled;
+        odd_frame_skip_pending = !palTiming && !vs_ppu::valid(vsPpuModel) && odd_frame && oddFrameRenderEnabled;
     }
     if (sl == 0 && cycle == 0 && odd_frame_skip_pending) {
         cycle = 1;

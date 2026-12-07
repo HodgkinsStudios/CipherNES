@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/CHANGELOG.md"><img alt="Version 1.2.1" src="https://img.shields.io/badge/version-v1.2.1-2563eb?style=flat-square" /></a>
+  <a href="docs/CHANGELOG.md"><img alt="Version 1.2.2" src="https://img.shields.io/badge/version-v1.2.2-2563eb?style=flat-square" /></a>
   <img alt="Linux" src="https://img.shields.io/badge/platform-Linux-475569?style=flat-square" />
   <img alt="C++" src="https://img.shields.io/badge/language-C%2B%2B-00599C?style=flat-square" />
   <img alt="AccuracyCoin 147 of 147" src="https://img.shields.io/badge/AccuracyCoin-147%2F147-16803c?style=flat-square" />
@@ -32,6 +32,8 @@
 
 CipherNES is an independent native C++ emulator of the Nintendo Entertainment System and Famicom, built around a hardware-oriented emulation core and a Linux SDL2 desktop frontend. Its focus is faithful CPU, PPU, APU, bus and cartridge behavior, with practical tools for playing, testing and recording games.
 
+**Version 1.2.2** adds partial VS System arcade hardware support (RGB PPU variants, mapper 99, Sunsoft-3 and UNROM motherboard profiles), MMC1 CHR RAM and MMC3 PRG banking corrections, FFE6/8 writable PRG DRAM and enhanced startup verification. The six development checkpoints add 234 verified primary startup passes (5,312/5,853, 90.76%) and retain the exact 147/147 AccuracyCoin reference. See [release notes](docs/CHANGELOG.md#v122) and the [verification history](docs/VERIFICATION_HISTORY.md).
+
 **Version 1.2.1** adds Power Pad, Family Trainer, Family BASIC keyboard and digital Data Recorder support, optional boot through user-imported original Game Genie firmware, cartridge/PPU/IRQ accuracy improvements and expanded exact-hash compatibility verification. It retains the original TAS tools, experimental PAL timing, Zapper and Vaus core support, and the native NSF/NSFe/NSF2 music player introduced in earlier versions.
 
 <p align="center">
@@ -46,7 +48,7 @@ CipherNES is an independent native C++ emulator of the Nintendo Entertainment Sy
   <tr>
     <td align="center"><strong>147 / 147</strong><br />AccuracyCoin tests passed</td>
     <td align="center"><strong>5,853</strong><br />ROM candidates counted (10,783 screened)</td>
-    <td align="center"><strong>86.76%</strong><br />Recorded startup compatibility<br />(historical + targeted retests)</td>
+    <td align="center"><strong>90.76%</strong><br />Recorded startup compatibility<br />(historical + targeted retests)</td>
   </tr>
 </table>
 
@@ -68,7 +70,7 @@ Mapper registration does not imply verified support for every board variant. See
 
 ### AccuracyCoin — 147 / 147
 
-All 147 scored tests pass on the v1.2.1 core using AccuracyCoin by Chris Siebert. The final native framebuffer exactly matches the earlier v1.1 reference.
+All 147 scored tests pass on the v1.2.2 core using AccuracyCoin by Chris Siebert. The final native framebuffer exactly matches the earlier v1.1 reference.
 
 <p align="center">
   <img src="assets/screenshots/accuracycoin-147-of-147.png" width="512" alt="Actual CipherNES v1.1 AccuracyCoin final results screen: Tests passed 147 / 147" />
@@ -80,7 +82,7 @@ All 147 scored tests pass on the v1.2.1 core using AccuracyCoin by Chris Siebert
 | Scored tests | **147 / 147 passed (100%)** |
 | Failed / skipped | 0 / 0 |
 | Target | NTSC (PAL tested separately) |
-| Core API / game state format | 20 / 22 (v1.2.1) |
+| Core API / game state format | 20 / 22 (v1.2.2) |
 
 <details>
 <summary>Reproduction and provenance</summary>
@@ -90,12 +92,12 @@ All 147 scored tests pass on the v1.2.1 core using AccuracyCoin by Chris Siebert
 - AccuracyCoin source archive revision: `fa5e13463e497626cc3c460662f9d56a08d75603`.
 - Test ROM SHA-256: `76081aeafa8e0df857eb7cace90a826cb562282aabed3b42123d5b8bd9a9d622`.
 - Linux non-LTO builds, default power-on profile and isolated runtime. The v1.1.1 regression includes the Zapper implementation; standard controllers were selected. Headless API ran 6,000 frames with Start held during frames 301–305 to invoke the full suite. Audio generation was enabled and samples drained.
-- v1.2.1 final native framebuffer at 6,000 frames: `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1`. Earlier reference matched at frames 4,800, 5,400 and 6,000. Capture is native 256×240 output enlarged 3× with nearest-neighbor scaling, without retouching.
+- v1.2.2 final native framebuffer at 6,000 frames: `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1`. Earlier reference matched at frames 4,800, 5,400 and 6,000. Capture is native 256×240 output enlarged 3× with nearest-neighbor scaling, without retouching.
 - Screenshot SHA-256: `4c5992259b15134eb9c694c1a18e7637bb6568502ef3320ba122538b98085b7b`.
 
 </details>
 
-AccuracyCoin is an NTSC hardware-accuracy suite, not a guarantee of complete NES hardware accuracy. The compatibility register combines historical screening with targeted retests through v1.2.1; the AccuracyCoin regression is separate from that screening. The Zapper regression uses synthetic tests; commercial light-gun gameplay and analog sensor calibration remain unverified. PAL-specific video and mapper behavior, specialist peripherals, analog video and rare board behaviors remain areas for further verification.
+AccuracyCoin is an NTSC hardware-accuracy suite, not a guarantee of complete NES hardware accuracy. The compatibility register combines historical screening with targeted retests through v1.2.2 CP006; the AccuracyCoin regression is separate from that screening. The Zapper regression uses synthetic tests; commercial light-gun gameplay and analog sensor calibration remain unverified. PAL-specific video and mapper behavior, specialist peripherals, analog video and rare board behaviors remain areas for further verification.
 
 ### Extended test ROM baseline — 292 NTSC-focused files
 
@@ -108,33 +110,33 @@ AccuracyCoin is an NTSC hardware-accuracy suite, not a guarantee of complete NES
 | UNSUPPORTED_FORMAT | 0 |
 | **Total** | **292** |
 
-227 of 237 scored entries pass (95.78%, including one load failure in the denominator); this is not an overall hardware-accuracy percentage. AccuracyCoin counts as one file. All 13 original NSF files were exercised historically (12 PASS, 1 FAIL). The latest functional verification includes 47 ROM-free regressions, exact AccuracyCoin, both-region peripheral/controller checks and six real-firmware Game Genie replay suites. These are targeted results, not a fresh full diagnostic resweep. PAL-specific tests are excluded: [16 separate entries](docs/PAL_TEST_ROM_RESULTS.csv) (11 PASS, 1 FAIL, 4 UNVERIFIED). [Two FDS diagnostics](docs/FDS_TEST_ROM_RESULTS.csv) remain unverified pending a user-supplied BIOS.
+227 of 237 scored entries pass (95.78%, including one load failure in the denominator); this is not an overall hardware-accuracy percentage. AccuracyCoin counts as one file. All 13 original NSF files were exercised historically (12 PASS, 1 FAIL). CP006 and the clean v1.2.2 release-preparation rebuild pass all 53 ROM-free regressions and exact AccuracyCoin; previous verification includes both-region peripheral/controller checks and six real-firmware Game Genie replay suites. CP006 retested 12 additional diagnostic images without verdict changes; [fresh diagnostic evidence](docs/CP006_DIAGNOSTIC_RETESTS.csv). These are targeted results, not a fresh full diagnostic resweep. PAL-specific tests are excluded: [16 separate entries](docs/PAL_TEST_ROM_RESULTS.csv) (11 PASS, 1 FAIL, 4 UNVERIFIED). [Two FDS diagnostics](docs/FDS_TEST_ROM_RESULTS.csv) remain unverified pending a user-supplied BIOS.
 
 **[Browse the full accuracy register](docs/ACCURACY.md)** — original filenames, SHA-256 hashes, verdicts, evidence, prerequisites and limitations.
 
 ## Compatibility
 
-The completed v1.1 startup screening covers **10,783 original ROM candidates**, including variants, hacks, diagnostics and questionable dumps. The v1.2.1 quick chart counts **5,853** candidates after excluding **4,930** bad/overdump-labeled originals (overlap counted once). Every candidate remains identified by filename and SHA-256.
+The completed v1.1 startup screening covers **10,783 original ROM candidates**, including variants, hacks, diagnostics and questionable dumps. The v1.2.2 quick chart counts **5,853** candidates after excluding **4,930** bad/overdump-labeled originals (overlap counted once). Every candidate remains identified by filename and SHA-256.
 
 | Startup result | Count | Share |
 | :--- | ---: | ---: |
-| **PASS** | **5,078** | **86.76%** |
+| **PASS** | **5,312** | **90.76%** |
 | GRAPHICS_FAIL | 50 | 0.85% |
 | LOAD_FAIL | 18 | 0.31% |
-| INCONCLUSIVE | 707 | 12.08% |
+| INCONCLUSIVE | 473 | 8.08% |
 | BOOT_FAIL / CRASH / TIMEOUT | 0 | 0.00% |
 | **Total** | **5,853** | **100.00%** |
 
-Mario Runner [p1] now has a verified title and first-stage startup (CP044). Both Captain Skyhawk originals now pass verified title and initial mission startup (CP042); historical graphics verdicts superseded. Tank Demo (Mapper 1 PAL) is a region-qualified PASS with explicit PAL timing; both Sweet Home partial translations pass the title only. Pinbot (E) is a region-qualified PASS with explicit PAL timing; NTSC remains a graphics failure. A PASS establishes a recognizable title screen, menu or equivalent startup milestone, not full gameplay. Inconclusive results require further investigation. Dump-quality flags do not establish emulator defects; other malformed files may remain in the count. Five non-ROM extras are separately inventoried and excluded. Results combine the historical v1.1 baseline with documented targeted retests through v1.2.1, not a fresh full sweep. See [problem ROMs](docs/PROBLEM_ROMS.md).
+Mario Runner [p1] now has a verified title and first-stage startup (CP044). Both Captain Skyhawk originals now pass verified title and initial mission startup (CP042); historical graphics verdicts superseded. Tank Demo (Mapper 0 PAL) and Tank Demo (Mapper 1 PAL) are region-qualified PASS entries with explicit PAL timing; both Sweet Home partial translations pass the title only. Pinbot (E) is a region-qualified PASS with explicit PAL timing; NTSC remains a graphics failure. A PASS establishes a recognizable title screen, menu or equivalent startup milestone, not full gameplay. Inconclusive results require further investigation. Dump-quality flags do not establish emulator defects; other malformed files may remain in the count. Five non-ROM extras are separately inventoried and excluded. Results combine the historical v1.1 baseline with documented targeted retests through v1.2.2 CP006, not a fresh full sweep. See [problem ROMs](docs/PROBLEM_ROMS.md), [CP006 retest evidence](docs/CP006_STARTUP_RETESTS.csv), and [verification history](docs/VERIFICATION_HISTORY.md).
 
 ### Bad ROMs — bad dumps and overdumps (excluded)
 
 | Dump classification | Files | PASS | GRAPHICS_FAIL | LOAD_FAIL | INCONCLUSIVE |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Bad dump only | 2,579 | 1,546 | 125 | 254 | 654 |
+| Bad dump only | 2,579 | 1,547 | 126 | 254 | 652 |
 | Overdump only | 2,297 | 1,899 | 47 | 4 | 347 |
 | Both labels | 54 | 37 | 3 | 0 | 14 |
-| **Total excluded** | **4,930** | **3,482** | **175** | **258** | **1,015** |
+| **Total excluded** | **4,930** | **3,483** | **176** | **258** | **1,013** |
 
 These catalog-labeled bad ROMs/overdumps are excluded from primary compatibility statistics. Labels are not independent proof of corruption; all original filenames and hashes remain in the [separate excluded-ROM register](docs/COMPATIBILITY.md#excluded-bad-roms-and-overdumps).
 
@@ -217,6 +219,7 @@ The frontend manages display, sound devices, input and user-facing tools. Hardwa
 | [Problem ROMs](docs/PROBLEM_ROMS.md) | Exact-hash unresolved startup worklist |
 | [Dump quality](docs/DUMP_QUALITY.md) | Separately indexed bad/overdump-labeled originals |
 | [Changelog](docs/CHANGELOG.md) | Version history and release notes |
+| [Verification history](docs/VERIFICATION_HISTORY.md) | Checkpoint reports and exact-hash retests |
 
 ## Acknowledgements
 
