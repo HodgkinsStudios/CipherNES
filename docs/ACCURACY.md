@@ -2,7 +2,7 @@
 
 ## AccuracyCoin — 147 / 147
 
-All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2 and v1.2.1 reference builds and v1.2.2 CP006 and local post-release CP013 reproduce the original reference framebuffer; AccuracyCoin is one file in the extended register, not 147 additional files.
+All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2.2.1 release baseline (CP025) and release-preparation build reproduce the original reference framebuffer, as did earlier v1.2, v1.2.1 and v1.2.2 builds; AccuracyCoin is one file in the extended register, not 147 additional files.
 
 | Validation | Result |
 |---|---|
@@ -16,9 +16,27 @@ All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2 and v1
 
 ![Actual CipherNES AccuracyCoin reference results screen](../assets/screenshots/accuracycoin-147-of-147.png)
 
-The [README reproduction notes](../README.md#accuracycoin--147--147) document the reference capture. This suite does not establish complete hardware accuracy.
+AccuracyCoin does not establish complete hardware accuracy. The screenshot is the historical reference, not a new capture from the release.
+
+<details>
+<summary>Reproduction and provenance</summary>
+
+- Original v1.1 reference source: release commit [`db77ef9`](https://github.com/HodgkinsStudios/CipherNES/commit/db77ef9322543b33351a5e0f912c1befecf145be).
+- Original v1.1 reference archive SHA-256: `abe3eb5fc04982b2e5ed35d96cd72391c49a31cd11664239422d3cd0b6b29c4d`.
+- AccuracyCoin source archive revision: `fa5e13463e497626cc3c460662f9d56a08d75603`.
+- Test ROM SHA-256: `76081aeafa8e0df857eb7cace90a826cb562282aabed3b42123d5b8bd9a9d622`.
+- Linux non-LTO builds, default power-on profile and isolated runtime. The v1.1.1 regression includes the Zapper implementation; standard controllers were selected. Headless API ran 6,000 frames with Start held during frames 301–305 to invoke the full suite. Audio generation was enabled and samples drained.
+- v1.2.2 final native framebuffer at 6,000 frames: `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1`. Earlier reference matched at frames 4,800, 5,400 and 6,000. Capture is native 256×240 output enlarged 3× with nearest-neighbor scaling, without retouching.
+- Screenshot SHA-256: `4c5992259b15134eb9c694c1a18e7637bb6568502ef3320ba122538b98085b7b`.
+
+</details>
 
 ## Current verification and scope
+
+The v1.2.2.1 release-preparation run recorded 60/60 ROM-free regressions and the exact AccuracyCoin reference. Public release CI runs ROM-free tests; external test binaries are not bundled. For startup results, see [compatibility](COMPATIBILITY.md).
+
+<details>
+<summary>Historical verification by checkpoint</summary>
 
 CP025: 60/60 ROM-free regressions freshly built and run; exact 6,000-frame NTSC AccuracyCoin reference. New VS Namco 108 banking and serial Zapper fixture; original Freedom Force attract-mode PASS. No new diagnostic ROM status changes. [Report](CP025_REPORT.md).
 
@@ -54,7 +72,9 @@ CP001: clean Linux build, 48/48 ROM-free regression executables (new `vs_mapper9
 
 Historical functional checkpoint CP044 and release-preparation CP045: 47/47 ROM-free regressions; exact 6,000-frame AccuracyCoin reference; 266,240 Namco 163 inspection-port checks; six Game Genie firmware suites (three accepted dumps × NTSC/PAL, repeated in CP044); SDL Game Genie 42/42, Family BASIC/Data Recorder 58/58 and Power Pad/Family Trainer 32/32, original TAS and virtual controller PASS. Earlier real-cartridge acceptance established BASIC program SAVE/LOAD in three revisions and mat interaction in two cartridges; see [peripheral acceptance](PERIPHERAL_ACCEPTANCE.md). Physical accessories, complete gameplay, cross-version real state files and full NSF desktop acceptance remain outstanding.
 
-## Extended test ROM register — NTSC-focused (v1.2.2; cumulative verdict counts unchanged since CP037; CP006 and local CP008–CP009 targeted evidence added)
+</details>
+
+## Extended test ROM register — NTSC-focused
 
 The v1.2 cartridge/NSF manifest contains **308 entries (305 unique SHA-256 hashes)**, including a distinct nested TV diagnostic. PAL-specific entries are separated from the primary register. The supplied archive also contains two BIOS-dependent FDS diagnostics, which were excluded from this manifest; they are preserved in a separate register below. The older v1.1.1 count of 309 consisted of the earlier inventory including those two FDS files but not the nested TV image. In total, 310 distinct file entries (307 unique hashes) are accounted for across the three registers. All 310 original file hashes were checked against the supplied archive. Counts are by file entry, not independent hardware features.
 

@@ -1,5 +1,7 @@
 # CipherNES release notes
 
+Published releases are listed newest first. Historical development evidence is retained in expandable sections and the [verification history](VERIFICATION_HISTORY.md). See [GitHub Releases](https://github.com/HodgkinsStudios/CipherNES/releases) for downloadable artifacts.
+
 ## v1.2.2.1
 
 - Incorporates CP008–CP025: MMC3/MMC6 and Action 53 memory geometry, mapper 34 extended BNROM, SS88006 RAM/IRQ, NROM CHR RAM, T9552 address scrambling and standard MMC3 CHR-RAM startup mapping.
@@ -7,6 +9,9 @@
 - Compatibility: **5,460/5,853 (93.29%)**, +148 since v1.2.2; 50 graphics failures, 18 load failures and 325 inconclusive (393 unresolved). MMC3 archive: 1,365/1,406 (97.08%), 41 unresolved. Historical screening plus targeted retests, not a full gameplay sweep.
 - CP025 evidence: exact 147/147 AccuracyCoin and 60/60 ROM-free regressions; diagnostic counts unchanged. API 20, state format 23. Back up old states; corrected mapper identities may reject them, and actual legacy-file migration is not certified. Dendy physical hardware, full arcade controls and first Tenchi post-Start graphics remain unresolved or unverified.
 - Linux x86-64 source and binary release with checksums; no ROMs or BIOS bundled. See [accuracy](ACCURACY.md), [compatibility](COMPATIBILITY.md), [verification history](VERIFICATION_HISTORY.md) and [user guide](USER_GUIDE.md).
+
+<details>
+<summary>Development history (CP008–CP025)</summary>
 
 ### Development CP025
 
@@ -87,6 +92,8 @@
 - MMC3 extended bank-count arithmetic and full-width fixed bank indices; MMC6 non-mutating inspection reads reproduce RAM zero/open-bus behavior. State format unchanged.
 - 53/53 ROM-free regressions; exact AccuracyCoin 147/147. 17 primary MMC3 images tested against both cores, five verification gains; 5,317/5,853 (90.84%). Nine diagnostic images tested under 13 profiles per build; verdicts unchanged.
 
+</details>
+
 ## v1.2.2
 
 ### Hardware improvements
@@ -105,7 +112,10 @@
 - Startup PASS means recognizable expected title/menu/equivalent, not full gameplay. VS cabinet inputs, protection, shared RAM/dual systems, physical peripherals, analog behavior, remaining diagnostic failures and broad gameplay remain unverified or incomplete.
 - Linux x86-64 distribution and clean source; no ROMs or BIOS files bundled. See [accuracy](ACCURACY.md), [compatibility](COMPATIBILITY.md), [user guide](USER_GUIDE.md) and [verification history](VERIFICATION_HISTORY.md).
 
-## v1.2.2 — development CP006
+<details>
+<summary>Development history (CP001–CP006)</summary>
+
+### v1.2.2 — development CP006
 
 - VS UNROM arcade profile, RC2C05-04 metadata for exact VS Top Gun legacy image; clean arcade title now verified.
 - 53/53 internal regressions; added VS UNROM and dedicated FFE6/8 soft-reset assertions.
@@ -113,7 +123,7 @@
 - Exact 147/147 AccuracyCoin; 12 additional diagnostic images retested, verdicts unchanged.
 - See [CP006 report](CP006_REPORT.md).
 
-## v1.2.2 — development CP005
+### v1.2.2 — development CP005
 
 - FFE6/8 writable PRG DRAM, protection, hard reset and old-state migration; expanded synthetic regression.
 - Optional repeated Start startup probe with samples every 60 frames.
@@ -121,33 +131,35 @@
 - 52/52 internal regressions, exact 147/147 AccuracyCoin reference.
 - See [CP005 report](CP005_REPORT.md).
 
-## v1.2.2 — development CP004
+### v1.2.2 — development CP004
 
 - VS Sunsoft-3 fixed motherboard four-screen VRAM, RGB profile and exact legacy VS Platoon board metadata; new ROM-free regression.
 - 58 primary startup promotions; 5,233/5,853 (89.41%). 146 primary exact-hash problem ROMs plus four controls; 194 executions.
 - 52/52 internal regressions, exact 147/147 AccuracyCoin reference; no full external diagnostic resweep.
 - See [CP004 report](CP004_REPORT.md).
 
-## v1.2.2 — development CP003
+### v1.2.2 — development CP003
 
 - NES 2.0 MMC1 CHR RAM geometry and standard MMC3 PRG address-line behavior; two new regression executables.
 - 93 primary startup promotions; 5,175/5,853 (88.42%). 404 distinct exact-hash ROMs, 551 executions.
 - 51/51 internal regressions, exact 147/147 AccuracyCoin reference; no full external diagnostic resweep.
 - See [CP003 report](CP003_REPORT.md).
 
-## v1.2.2 — development CP002
+### v1.2.2 — development CP002
 
 - Scoped VS RGB PPU variants, grayscale/emphasis and 2C05 register behavior; exact legacy metadata where known.
 - Four primary and one excluded startup passes, one new confirmed graphics failure; 5,082/5,853 primary passes (86.83%).
 - 49/49 internal regression executables and exact 147/147 AccuracyCoin reference; external diagnostic register unchanged.
 - 167 distinct ROMs retested, no full commercial resweep; [CP002 report](CP002_REPORT.md).
 
-## v1.2.2 — development CP001
+### v1.2.2 — development CP001
 
 - Correct mapper 99 PRG sockets and CHR open-bus/latch behavior; explicit VS UniSystem cartridges use four-screen mirroring, mirrored dedicated RAM and scoped idle input bits.
 - Three formerly blank VS Super Mario Bros. images reach recognizable titles but RGB palettes remain incorrect; five inconclusive startup verdicts refined to GRAPHICS_FAIL (three primary, two excluded). No new clean PASS.
 - 48/48 ROM-free regression executables and exact 147/147 AccuracyCoin reference; external diagnostic register unchanged.
 - Local checkpoint only; no GitHub publishing. See [CP001 report](CP001_REPORT.md).
+
+</details>
 
 ## v1.2.1
 

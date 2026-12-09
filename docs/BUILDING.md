@@ -1,8 +1,16 @@
 # Building and running CipherNES
 
+[Documentation index](README.md) · [User guide](USER_GUIDE.md)
+
+## Run a published binary
+
+Download the [Linux x86-64 release](https://github.com/HodgkinsStudios/CipherNES/releases/latest) and its `SHA256SUMS.txt`. To verify a downloaded archive, run `sha256sum CipherNES-v1.2.2.1-linux-x86_64.zip` and compare the result with the corresponding checksum. Extract the verified archive, enter its directory and run `./run_ciphernes.sh`. No compiler is required. On Ubuntu 24.04 install `libsdl2-2.0-0`, `zlib1g` and optionally `libgtk-3-0t64` for the native chooser. For older distributions with incompatible system libraries, build locally.
+
+## Build from source
+
 The Linux frontend compiles the native source from `CipherNES_Core/`. The core interface is declared in `CipherNES_Core/ciphernes_core.h`; build scripts link the native implementation into the executable. Compiler switches target a C++17-compatible toolchain (the GTK chooser uses std::filesystem).
 
-## Linux / Ubuntu
+### Linux / Ubuntu
 
 Install dependencies and build from the source root:
 
@@ -14,7 +22,6 @@ CIPHERNES_LTO=0 CIPHERNES_JOBS=4 ./build_ubuntu.sh
 ```
 
 The command targets Ubuntu 24.04; older distributions may use `libgtk-3-0` instead of `libgtk-3-0t64`. GTK3 is dynamically loaded for the native desktop chooser; `zenity` or `kdialog` is a fallback. `./run_ciphernes.sh` launches an existing build. The Linux executable uses host SDL2/zlib runtime libraries.
-
 
 Code::Blocks users can open `CipherNES_Ubuntu.cbp` and build Release. Its output is `build/codeblocks/CipherNES`. The shell build enables LTO by default; set `CIPHERNES_LTO=0` for faster local builds.
 
@@ -32,10 +39,14 @@ For FDS, place an owner-supplied, legally obtained **8192-byte** `disksys.rom` i
 
 Run `CIPHERNES_JOBS=4 bash tests/build_all_regressions.sh` for all 60 ROM-free hardware/runtime tests. Each executable runs in a fresh working directory. Run `bash tests/build_zapper_test.sh` for the focused Zapper regression. These use a non-LTO build. See [accuracy](ACCURACY.md) for exact-hash external test-ROM evidence and [diagnostic harnesses](../tests/accuracy/README.md) for reproduction.
 
-The `.github/workflows/release-v1.2.2.1.yml` workflow runs on the authorized main push introducing that workflow, or by manual dispatch on main. It validates the version, checks documentation counts and runs the ROM-free regressions, builds and packages the selected commit on Ubuntu 24.04 x86-64, and publishes a Linux ZIP, source ZIP and SHA-256 checksums only after the checks succeed. It does not overwrite an existing release or tag. AccuracyCoin and other external fixtures are not bundled or executed by the public CI. Local builds are recommended for older distributions. No compiler is required for the binary archive. Install SDL2 and optional GTK3 runtime dependencies, extract, and run `./CipherNES` (or the included launcher).
+## Release automation
+
+The `.github/workflows/release-v1.2.2.1.yml` workflow runs on the authorized main push introducing that workflow, or by manual dispatch on main. It validates the version, checks documentation counts and runs the ROM-free regressions, builds and packages the selected commit on Ubuntu 24.04 x86-64, and publishes a Linux ZIP, source ZIP and SHA-256 checksums only after the checks succeed. It does not overwrite an existing release or tag. AccuracyCoin and other external fixtures are not bundled or executed by the public CI. The published release is immutable for this documentation-only update.
 
 ## Source hygiene
 
 Keep compiler output (`build/`, `dist/`, `obj/`, executables and libraries), ROMs, BIOS images and generated test results outside the source archive. ROM-independent hardware unit tests in `tests/` remain available for focused development.
+
+## Optional frontend testing
 
 Power Pad frontend regression (requires SDL 2.0.14+ virtual joystick support): `CIPHERNES_RUNTIME_DIR=/tmp/ciphernes-mat-test SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1 SDL_AUDIODRIVER=dummy xvfb-run -a build/ubuntu/bin/CipherNES --power-pad-test synthetic-controller-fixture.nes --region=ntsc` (use a separate runtime directory for PAL). The background-events variable is for virtual-display tests only. Live input remains focus-gated. The included ROM-free `tests/power_pad_test.cpp` covers exhaustive serial/matrix combinations, CPU polling, API conflicts and save-state migration.

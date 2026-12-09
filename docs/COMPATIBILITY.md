@@ -1,5 +1,22 @@
 # CipherNES v1.2.2.1 — Complete startup compatibility register
 
+## At a glance
+
+| Primary candidates | Startup PASS | Unresolved | MMC3 archive PASS |
+| ---: | ---: | ---: | ---: |
+| 5,853 | 5,460 (93.29%) | 393 | 1,365 / 1,406 (97.08%) |
+
+Results combine historical screening and targeted retests through CP025. A PASS is a startup milestone, not a full-game certification. Original hashes, archive memberships and verdicts are retained, including all 4,930 dump-labeled entries outside the primary count. [Documentation index](README.md) · [Unresolved entries](PROBLEM_ROMS.md) · [Verification history](VERIFICATION_HISTORY.md).
+
+- [Methodology](#methodology)
+- [Primary totals](#cumulative-results-excluding-bad-dumps-and-overdumps)
+- [Mapper coverage](#mapper-coverage-excluding-bad-dumps-and-overdumps)
+- [Primary ROM table](#primary-rom-compatibility-table)
+- [Excluded ROM table](#excluded-bad-roms-and-overdumps)
+
+<details>
+<summary>Historical release and checkpoint notes</summary>
+
 **Post-release local CP025:** Freedom Force (VS) now has a correctly colored title and readable arcade attract sequence using the verified Namco 108/RGB PPU profile. Serial VS Zapper support added; coin and full gameplay remain unverified. [Report](CP025_REPORT.md) · [evidence](CP025_STARTUP_RETESTS.csv).
 
 **Post-release local CP024:** Third Chinese Tenchi variant now reaches title/registration through exact-image mapper 198 header recognition, supported by bank comparisons and controlled runtime checks. First variant remains corrupt after Start. [Report](CP024_REPORT.md) · [evidence](CP024_STARTUP_RETESTS.csv).
@@ -48,6 +65,8 @@
 **v1.2.2 development CP001:** Targeted exact-hash retests of five mapper groups, including a mapper 99 hardware correction. Five previously inconclusive entries now have scoped graphics-failure evidence (three primary, two excluded); three of these reach a recognizable title but with incorrect RGB colors. No new clean PASS or full resweep. See [CP001 report](CP001_REPORT.md).
 
 **Historical v1.2.1:** This register preserves the historical v1.1 screening and applies exact-hash targeted retests through CP044. The v1.2.1 release-preparation pass (CP045) preserves every verdict and identity; no fresh full commercial resweep has been performed. Commercial Zapper gameplay remains independently unverified.
+
+</details>
 
 Baseline source: `CipherNES_CP056_CLEAN_SOURCE.zip` SHA-256 `b1f9d01ad21234a8be1404ab3f5bda10257e7698b4dc6c1182be1338b94d8296`. CP067 / Pass 011, 2026-12-03 16:48:11 EST.
 

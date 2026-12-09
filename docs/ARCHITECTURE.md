@@ -1,5 +1,17 @@
 # Core architecture and mapper support
 
+[Documentation index](README.md) · [Build guide](BUILDING.md) · [Accuracy](ACCURACY.md)
+
+This reference describes the native core, desktop boundary and supported hardware behavior in v1.2.2.1. Board registration is not equivalent to full compatibility.
+
+| Component | Location | Responsibility |
+| --- | --- | --- |
+| Core API | `CipherNES_Core/ciphernes_core.h` | Native frame, audio, input and state interface |
+| Hardware | `CipherNES_Core/` | CPU, PPU, APU, bus and cartridge behavior |
+| Cartridge boards | `CipherNES_Core/Mappers/` | Mapper and board-specific memory/IRQ behavior |
+| Desktop | `CipherNES_Ubuntu/` | SDL2 frontend and host services |
+| Verification | `tests/` | ROM-free tests and external diagnostic harnesses |
+
 ## Boundaries
 
 ```text
@@ -11,7 +23,7 @@ Linux (SDL2) ───► CipherNES_Core (native C++) ───► frame/audio/s
 
 The frontend owns SDL2 display/audio devices, frame pacing, file dialogs, user controllers, configuration, screenshots, rewind/fast-forward, TAS management, capture and save-file UI. It must not duplicate hardware timing rules.
 
-## Local CP023 region and MMC3 model
+## Region timing and MMC3 startup model (CP023)
 
 API20 adds `ciphernes_set_timing_region` / `ciphernes_get_timing_region` (0 NTSC, 1 PAL, 2 Dendy), leaving legacy PAL calls intact. Dendy uses 312 scanlines, delayed vblank at 291, 3 PPU dots per CPU cycle and NTSC-style APU sequencing with a Dendy CPU clock. State v23 records the three-region enum in the existing region byte, rejecting cross-region loads. Legacy supported NTSC/PAL state compatibility is intended; synthetic v22 migration tested. Tape timing follows CPU clock; peripheral and clone-specific behavior remain approximate. Standard mapper 4 8 KiB CHR RAM starts with contiguous deterministic CHR bank registers (0,2,4,5,6,7); PRG mapping and subsequent CHR writes unchanged. Excludes MMC6, MC-ACC, T9552, CHR ROM and other geometries. This is not a guarantee of physical power-on values.
 
@@ -87,6 +99,8 @@ The keyboard model scans nine 8-key rows plus an empty scan row, exposing active
 ## Namco 163 inspection semantics (CP044)
 
 Mapper019 uses a const `cpuPeekDirect` path for host-only inspection. Actual CPU data-port reads still clock the internal sound-RAM address, saturating at $7F. Cartridge read-only dispatch now selects this non-mutating path for mapper 19; no change to normal CPU transactions or state layout.
+
+## Board implementation notes
 
 ### VS UniSystem (v1.2.2 CP002, partial)
 

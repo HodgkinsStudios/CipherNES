@@ -1,10 +1,15 @@
 # CipherNES — v1.2.2.1 problem ROM worklist
 
-Updated from the compatibility register for post-release CP025 (VS Namco 108 and RGB PPU startup correction). All non-PASS entries retained, including excluded dumps, with stable ID and SHA-256. INCONCLUSIVE is not a confirmed failure. Unflagged malformed files remain counted. See [load-failure evidence](LOAD_FAILURE_EVIDENCE.tsv) for all 18 load failures.
+Based on the v1.2.2.1 compatibility register through CP025 (VS Namco 108 and RGB PPU startup correction). All non-PASS entries retained, including excluded dumps, with stable ID and SHA-256. INCONCLUSIVE is not a confirmed failure. Unflagged malformed files remain counted. See [load-failure evidence](LOAD_FAILURE_EVIDENCE.tsv) for all 18 load failures.
 
 **393 counted unresolved:** 50 graphics failures, 18 load failures, 325 inconclusive. **1,447 excluded unresolved** are preserved separately.
 
 ## Active investigation notes
+
+Priority areas: 41 unresolved MMC3 archive entries, the first Tenchi variant’s post-Start corruption, and remaining startup failures and inconclusive results. See [verification history](VERIFICATION_HISTORY.md) for the evidence trail.
+
+<details>
+<summary>Historical investigation notes (CP001–CP025)</summary>
 
 - CP025: Freedom Force (VS) reaches title, credits, score table and INSERT COIN with correct RGB PPU palette; 41 MMC3 archive problems remain. Coin/service/DIP inputs and gameplay are unverified. [Report](CP025_REPORT.md) · [evidence](CP025_STARTUP_RETESTS.csv).
 
@@ -56,6 +61,8 @@ Updated from the compatibility register for post-release CP025 (VS Namco 108 and
 - Chinese Fire Emblem Gaiden has zero selected CHR glyph patterns, reproduced in reference cores. Punch-Out ring/HUD artifacts and NEStress timing criteria remain open.
 - VS Platoon alternate now passes startup; VS cabinet input/security and optional shared RAM remain incomplete. Namco 163 non-mutating inspection correction does not resolve its four commercial failures.
 - PAL-qualified PASS entries and previously corrected title screens are no longer on this list; see the complete register.
+
+</details>
 
 ## Priority by mapper archive
 
@@ -1983,4 +1990,3 @@ Do not use these entries to drive speculative hardware changes. See [dump qualit
 | M0019-000041 | Hydlide 3 - Yami Kara no Houmonsha (J) [b1][o1].nes | `5175999ea2c01a92b5a427662f4bdde5610718416a19d5070dafa3383a0c4fb0` | INCONCLUSIVE |
 | M0075-000008 | Ganbare Goemon! - Karakuri Douchuu (J) [b1][o1][T-Eng1.01_NeoDemiforce].nes | `965f8ad7788387a2832e8eca12dfe23429caec309da1785b2b8a0ffd5ada7a43` | INCONCLUSIVE |
 | M0082-000002 | Kyuukyoku Harikiri Koushien (J) [b1][o1].nes | `1de059d61cfa3c531cc5cdceae19a9c90adf029bf1576f8673b77e5723fed4f8` | INCONCLUSIVE |
-
