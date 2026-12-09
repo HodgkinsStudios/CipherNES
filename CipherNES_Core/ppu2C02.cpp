@@ -228,7 +228,7 @@ uint8_t PPU2C02::cpuRead(uint16_t addr, bool readOnly) {
     switch (addr) {
         case 0x2: { // PPUSTATUS
             // Status read: upper 3 bits are status, lower 5 are stale bus bits.
-            const bool vblankSetRace = (scanline == 241 && cycle == 2);
+            const bool vblankSetRace = (scanline == vblankStartLine() && cycle == 2);
             uint8_t statusSnapshot = status.reg;
             if (vblankSetRace) {
                 statusSnapshot &= 0x7F;
@@ -1176,7 +1176,7 @@ void PPU2C02::updatePaletteColorCacheEntry(uint8_t addr) {
     uint32_t rgb = kNesPalette[index];
     uint8_t emphasis = uint8_t(mask.reg >> 5);
     // RP2C07 swaps red/green emphasis pins relative to the 2C02.
-    if (palTiming) emphasis = uint8_t((emphasis & 4u) | ((emphasis & 1u) << 1) | ((emphasis & 2u) >> 1));
+    if (palTiming || dendyTiming) emphasis = uint8_t((emphasis & 4u) | ((emphasis & 1u) << 1) | ((emphasis & 2u) >> 1));
     if (emphasis) {
         uint32_t r = (rgb >> 16) & 0xFFu;
         uint32_t g = (rgb >> 8) & 0xFFu;
@@ -1295,7 +1295,7 @@ void PPU2C02::clock() {
         ? ((pending_mask_reg & 0x18) != 0)
         : (mask.render_background || mask.render_sprites);
     if (sl == -1 && cycle == 339) {
-        odd_frame_skip_pending = !palTiming && !vs_ppu::valid(vsPpuModel) && odd_frame && oddFrameRenderEnabled;
+        odd_frame_skip_pending = !palTiming && !dendyTiming && !vs_ppu::valid(vsPpuModel) && odd_frame && oddFrameRenderEnabled;
     }
     if (sl == 0 && cycle == 0 && odd_frame_skip_pending) {
         cycle = 1;
@@ -1518,11 +1518,11 @@ void PPU2C02::clock() {
     }
 
     // VBlank set
-    if (sl == 241 && cycle == 1) {
+    if (sl == vblankStartLine() && cycle == 1) {
         status.vertical_blank = 1;
         vblank_nmi_start_suppressed = true;
     }
-    if (sl == 241 && cycle == 3) {
+    if (sl == vblankStartLine() && cycle == 3) {
         vblank_nmi_start_suppressed = false;
     }
 

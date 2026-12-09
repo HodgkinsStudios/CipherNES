@@ -19,15 +19,34 @@ static_assert(CIPHERNES_MMC3_IRQ_DELAY_DOTS >= 0 && CIPHERNES_MMC3_IRQ_DELAY_DOT
 // -----------------------------------------------------------------------------
 // Mapper004 (MMC3)
 // -----------------------------------------------------------------------------
-Mapper004::Mapper004(uint8_t prgBanks, uint8_t chrBanks, uint32_t ramBytes,
-                     bool mmc6, bool fixedMirroring, uint32_t chrRamBytes, bool mcAcc)
-    : Mapper(prgBanks, chrBanks), ramBytes(ramBytes), mmc6(mmc6), fixedMirroring(fixedMirroring), chrRamBytes(chrRamBytes), mcAcc(mcAcc) {
+Mapper004::Mapper004(uint16_t prgBanks, uint16_t chrBanks, uint32_t ramBytes,
+                     bool mmc6, bool fixedMirroring, uint32_t chrRamBytes, bool mcAcc, bool t9552)
+    : Mapper(prgBanks, chrBanks), ramBytes(ramBytes), mmc6(mmc6), fixedMirroring(fixedMirroring), chrRamBytes(chrRamBytes), t9552(t9552), mcAcc(mcAcc) {
     reset();
 }
 
+void Mapper004::reset(bool hardReset) {
+    const auto previous = scramblePattern;
+    reset();
+    if (t9552 && !hardReset) { scramblePattern = previous; updateBanks(); }
+}
+
 void Mapper004::reset() {
+    scramblePattern = 0;
     bankSelect = 0;
     std::fill(std::begin(bankData), std::end(bankData), 0);
+    // Deterministic initial mapping for ordinary MMC3 with 8 KiB CHR RAM.
+    // Real power-on register contents are not guaranteed. Mesen2 and FCEUX
+    // choose 0,2,4,5,6,7; preserve all subsequent register writes and aliases.
+    // Scope this model to the board geometry tested by the CP023 ROM trace.
+    // MMC6, MC-ACC, T9552, CHR ROM and other RAM geometries are unchanged.
+    if (chrBanks == 0 && chrRamBytes == 8192 && !mmc6 && !mcAcc && !t9552) {
+        bankData[1] = 2;
+        bankData[2] = 4;
+        bankData[3] = 5;
+        bankData[4] = 6;
+        bankData[5] = 7;
+    }
     prgMode = 0;
     chrMode = 0;
 
@@ -50,21 +69,21 @@ void Mapper004::reset() {
     updateBanks();
 }
 
-uint8_t Mapper004::prgBankCount8k() const {
-    return uint8_t(prgBanks * 2); // 16KB units -> 8KB units
+uint32_t Mapper004::prgBankCount8k() const {
+    return uint32_t(prgBanks) * 2; // 16KB units -> 8KB units
 }
 
-uint16_t Mapper004::chrBankCount1k() const {
+uint32_t Mapper004::chrBankCount1k() const {
     // CHR RAM size is determined by the installed physical memory.
-    if (chrBanks == 0) return uint16_t((chrRamBytes + 1023u) / 1024u);
-    return uint16_t(chrBanks * 8); // 8KB units -> 1KB units
+    if (chrBanks == 0) return (chrRamBytes + 1023u) / 1024u;
+    return uint32_t(chrBanks) * 8; // 8KB units -> 1KB units
 }
 
 void Mapper004::updateBanks() {
     // --- PRG banks (8KB each)
-    const uint8_t prgCount = prgBankCount8k();
-    const uint8_t lastBank = prgCount ? (prgCount - 1) : 0;
-    const uint8_t secondLast = prgCount > 1 ? (prgCount - 2) : 0;
+    const uint32_t prgCount = t9552 ? 64u : prgBankCount8k();
+    const uint32_t lastBank = prgCount ? (prgCount - 1) : 0;
+    const uint32_t secondLast = prgCount > 1 ? (prgCount - 2) : 0;
     // Genuine MMC3/MMC6 exposes six PRG address bits. Preserve the
     // pre-existing extended legacy mapping for oversized clone images.
     const uint8_t prgMask = prgCount <= 64 ? 0x3Fu : 0xFFu;
@@ -90,7 +109,7 @@ void Mapper004::updateBanks() {
     uint16_t r4 = uint16_t(bankData[4]);
     uint16_t r5 = uint16_t(bankData[5]);
 
-    const uint16_t chrCount = std::max<uint16_t>(1, chrBankCount1k());
+    const uint32_t chrCount = t9552 ? 256u : std::max<uint32_t>(1, chrBankCount1k());
 
     if (chrMode == 0) {
         chrBank[0] = (r0 + 0) % chrCount;
@@ -111,11 +130,43 @@ void Mapper004::updateBanks() {
         chrBank[6] = (r1 + 0) % chrCount;
         chrBank[7] = (r1 + 1) % chrCount;
     }
+
+    if (t9552) {
+        // Each row maps one MMC3 output bit (ascending) to the canonical
+        // pattern-2 ROM-file bit. The lower address bits bypass the ASIC.
+        // https://www.nesdev.org/wiki/T9552
+        static constexpr uint8_t prgDest[4][4] = {
+            {4,3,1,2}, {3,4,2,1}, {1,2,3,4}, {2,1,4,3}
+        };
+        static constexpr uint8_t chrDest[8][6] = {
+            {3,7,6,2,4,5}, {5,4,2,3,7,6}, {2,3,4,5,6,7},
+            {4,5,3,7,2,6}, {6,3,7,2,5,4}, {3,7,2,4,5,6},
+            {6,2,4,5,3,7}, {2,6,7,3,4,5}
+        };
+        // Scrambling must precede physical address-line mirroring.
+        for (auto& bank : prgBank) {
+            uint32_t mapped = bank & ~0x1eu;
+            for (unsigned i=0; i<4; ++i)
+                mapped |= ((bank >> (i+1)) & 1u) << prgDest[scramblePattern & 3u][i];
+            bank = mapped % std::max<uint32_t>(1, prgBankCount8k());
+        }
+        for (auto& bank : chrBank) {
+            uint32_t mapped = bank & 3u;
+            for (unsigned i=0; i<6; ++i)
+                mapped |= ((bank >> (i+2)) & 1u) << chrDest[scramblePattern][i];
+            bank = uint16_t(mapped % std::max<uint32_t>(1, chrBankCount1k()));
+        }
+    }
+
 }
 
 // MMC6 drives zero on a disabled half only when the other half is readable.
 // With neither half readable (or master enable off), the bus is undriven.
 bool Mapper004::cpuReadDirect(uint16_t addr, uint8_t& data) {
+    return cpuPeekDirect(addr, data);
+}
+
+bool Mapper004::cpuPeekDirect(uint16_t addr, uint8_t& data) const {
     if (!mmc6 || addr < 0x7000 || addr > 0x7FFF || !(bankSelect & 0x20)) return false;
     const uint8_t readBit = (addr & 0x0200) ? 0x80 : 0x20;
     if ((mmc6Protect & 0xA0) && !(mmc6Protect & readBit)) { data = 0; return true; }
@@ -157,6 +208,12 @@ bool Mapper004::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 }
 
 bool Mapper004::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
+    if (t9552 && addr >= 0x5000 && addr < 0x6000) {
+        scramblePattern = data & 7u;
+        updateBanks();
+        mappedAddr = 0;
+        return true;
+    }
     // PRG-RAM
     if (addr >= 0x6000 && addr <= 0x7FFF) {
         mappedAddr = 0;
@@ -316,7 +373,14 @@ void Mapper004::saveState(std::vector<uint8_t>& out) const {
     write_u16(out, lastA12);
     write_u8(out, a12LowCounter);
 
-    write_bytes(out, prgBank, sizeof(prgBank));
+    // Retain the four legacy cached bytes for state compatibility;
+    // full-width indices are derived from registers on load.
+    for (unsigned i=0; i<4; ++i) {
+        // The cache is ignored on load by CP008 and newer. Preserve its
+        // serialized width without corrupting the ordinary PRG mode byte.
+        const auto value = t9552 && i == 0 ? uint8_t(0x80u | scramblePattern) : uint8_t(prgBank[i]);
+        write_u8(out, value);
+    }
     write_bytes(out, chrBank, sizeof(chrBank));
 }
 
@@ -346,7 +410,10 @@ bool Mapper004::loadState(const uint8_t*& p, const uint8_t* end) {
     if (!read_u8(p,end,a12LowCounter)) return false;
     if (mcAcc) a12LowCounter &= 7u;
 
-    if (!read_bytes(p,end,prgBank,sizeof(prgBank))) return false;
+    uint8_t legacyPrgCache[4];
+    if (!read_bytes(p,end,legacyPrgCache,sizeof(legacyPrgCache))) return false;
+    // Previous states used ordinary MMC3 canonical mapping for submapper 5.
+    if (t9552) scramblePattern = (legacyPrgCache[0] & 0x80u) ? (legacyPrgCache[0] & 7u) : 2u;
     if (!read_bytes(p,end,chrBank,sizeof(chrBank))) return false;
     // Cached indices are derived from bank registers and installed geometry.
     // Older states may contain indices folded to the former 8 KiB limit.

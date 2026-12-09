@@ -5,7 +5,7 @@ ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 BIN="$(realpath "${1:-$ROOT/build/ubuntu/bin/CipherNES}")"
 DEST="$(realpath -m "${2:-$ROOT/dist}")"
 VERSION="$(cat "$ROOT/VERSION")"
-[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
 test -x "$BIN"
 mkdir -p "$DEST"
 NAME="CipherNES-v${VERSION}-linux-x86_64"

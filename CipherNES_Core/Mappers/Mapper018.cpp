@@ -7,6 +7,7 @@ void Mapper018::reset() {
     for (uint8_t& v : prg) v = 0;
     for (uint8_t& v : chr) v = 0;
     for (uint8_t& v : irqReloadNibble) v = 0;
+    ramControl = 3;
     irqCounter = 0;
     irqSize = 0;
     irqEnabled = false;
@@ -28,7 +29,8 @@ void Mapper018::reloadIrq() {
 
 bool Mapper018::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (addr >= 0x6000u && addr <= 0x7FFFu) {
-        mappedAddr = PRG_RAM_FLAG | uint32_t(addr & 0x1FFFu);
+        if (!ramBytes || !(ramControl & 1u)) return false;
+        mappedAddr = PRG_RAM_FLAG | uint32_t((addr & 0x1FFFu) % ramBytes);
         return true;
     }
     if (addr < 0x8000u) return false;
@@ -41,7 +43,9 @@ bool Mapper018::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 
 bool Mapper018::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
     if (addr >= 0x6000u && addr <= 0x7FFFu) {
-        mappedAddr = PRG_RAM_FLAG | uint32_t(addr & 0x1FFFu);
+        mappedAddr = 0;
+        if (!ramBytes || !(ramControl & 1u)) return false;
+        if (ramControl & 2u) mappedAddr = PRG_RAM_FLAG | uint32_t((addr & 0x1FFFu) % ramBytes);
         return true;
     }
     if (addr < 0x8000u) return false;
@@ -51,6 +55,7 @@ bool Mapper018::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
     if (reg == 0x8000u || reg == 0x8001u) writeNibble(prg[0], high, data);
     else if (reg == 0x8002u || reg == 0x8003u) writeNibble(prg[1], high, data);
     else if (reg == 0x9000u || reg == 0x9001u) writeNibble(prg[2], high, data);
+    else if (reg == 0x9002u) ramControl = data & 3u;
     else if (reg >= 0xA000u && reg <= 0xD003u) {
         const uint8_t group = uint8_t((reg >> 12) - 0x0Au);
         const uint8_t pair = uint8_t((reg >> 1) & 1u);
@@ -94,9 +99,10 @@ void Mapper018::cpuClock() {
     if (!irqEnabled) return;
     const uint16_t mask = irqMasks[irqSize & 3u];
     uint16_t counter = uint16_t(irqCounter & mask);
+    const bool borrow = counter == 0u;
     counter = uint16_t((counter - 1u) & mask);
     irqCounter = uint16_t((irqCounter & uint16_t(~mask)) | counter);
-    if (counter == 0u) irqActive = true;
+    if (borrow) irqActive = true;
 }
 
 void Mapper018::saveState(std::vector<uint8_t>& out) const {
@@ -105,7 +111,9 @@ void Mapper018::saveState(std::vector<uint8_t>& out) const {
     for (uint8_t v : chr) write_u8(out, v);
     for (uint8_t v : irqReloadNibble) write_u8(out, v);
     write_u16(out, irqCounter);
-    write_u8(out, irqSize);
+    // The old byte held only 0..3. Tag the added RAM latch in unused bits,
+    // keeping the state length unchanged and accepting old untagged states.
+    write_u8(out, uint8_t(0x80u | (ramControl << 2u) | irqSize));
     write_bool(out, irqEnabled);
     write_bool(out, irqActive);
     write_u8(out, mirrorMode);
@@ -116,7 +124,12 @@ bool Mapper018::loadState(const uint8_t*& p, const uint8_t* end) {
     for (uint8_t& v : prg) if (!read_u8(p, end, v)) return false;
     for (uint8_t& v : chr) if (!read_u8(p, end, v)) return false;
     for (uint8_t& v : irqReloadNibble) if (!read_u8(p, end, v)) return false;
-    return read_u16(p, end, irqCounter) && read_u8(p, end, irqSize) &&
-           read_bool(p, end, irqEnabled) && read_bool(p, end, irqActive) &&
-           read_u8(p, end, mirrorMode);
+    uint8_t packed = 0;
+    if (!read_u16(p, end, irqCounter) || !read_u8(p, end, packed) ||
+        !read_bool(p, end, irqEnabled) || !read_bool(p, end, irqActive) ||
+        !read_u8(p, end, mirrorMode)) return false;
+    if (packed > 3u && (packed & 0xF0u) != 0x80u) return false;
+    irqSize = packed & 3u;
+    ramControl = (packed & 0x80u) ? ((packed >> 2u) & 3u) : 3u;
+    return true;
 }

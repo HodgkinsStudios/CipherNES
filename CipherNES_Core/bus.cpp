@@ -23,6 +23,11 @@ uint8_t Bus::controllerPortValue(unsigned port, uint8_t openBus) const {
     // Vs. motherboard drives all non-serial bits. The idle cabinet has
     // DIP switches off, no coin/service pulses and primary-side bit clear.
     // Configurable DIP, coin/service inputs, Vs. Zapper and dual CPU are future work.
+    if (!genieMenu && cartridge && cartridge->usesVsZapper()) {
+        // VS gun reports unused bits, alarm, light and trigger serially on D0.
+        // The first bit and the unused second port are zero, including while strobe is high.
+        return port == 0 && !controllerStrobe ? uint8_t(controllerState[0] >> 7) : 0u;
+    }
     if (!genieMenu && cartridge && cartridge->isVsUniSystem())
         return uint8_t(controllerPins(port) & 1u);
     return uint8_t((openBus & 0xE0u) | controllerPins(port));
@@ -475,13 +480,17 @@ void Bus::clock() {
         } else controllerStrobed = false;
         for (uint8_t i=0;i<2;i++) {
             if (controllerShiftDelay[i] && --controllerShiftDelay[i]==0) {
-                if (!controllerStrobe) {controllerState[i]<<=1;controllerState[i]|=1;powerPads[i].advance();}
+                if (!controllerStrobe) {
+                    controllerState[i]<<=1;
+                    if (genieMenu || !cartridge || !cartridge->usesVsZapper()) controllerState[i]|=1;
+                    powerPads[i].advance();
+                }
                 vaus[i].advance();
                 if (i==1) vaus[2].advance();
             }
         }
         for (auto& paddle : vaus) if (paddle.busy) paddle.clock(palTiming);
-        if(familyKeyboard.connected && familyTape.mode) familyTape.tick(palTiming);
+        if(familyKeyboard.connected && familyTape.mode) familyTape.tick(timingRegion());
 
 
     }
@@ -565,7 +574,7 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
             // window. Dot 4 can cancel an edge already sampled for the CPU's
             // next instruction, but not one whose interrupt entry has begun.
             if (ppuRegister == 0x2002
-                && ppu.currentScanline() == 241
+                && ppu.currentScanline() == ppu.vblankStartLine()
                 && ppu.currentCycle() >= 2 && ppu.currentCycle() <= 4) {
                 nmiPending = false;
                 ppuCtrlNmiDelay = 0;
@@ -640,6 +649,14 @@ void Bus::cpuWrite(uint16_t addr, uint8_t data) {
     cpuInternalBus = data;
     lastControllerRead = false;
     if (addr == 0x4016) {
+        // Latch on the falling strobe. Existing serialized controllerState
+        // stores the report MSB-first (inverse bit order of the cabinet byte).
+        if (!genieMenu && cartridge && cartridge->usesVsZapper() && controllerStrobe && !(data&1u)) {
+            const auto& gun = zappers[0];
+            controllerState[0] = uint8_t(0x08u | (gun.connected && gun.x>=0 && systemClockCounter<gun.lightUntil ? 2u : 0u)
+                | (gun.connected && gun.trigger ? 1u : 0u));
+            controllerState[1] = 0;
+        }
         familyKeyboard.write(data);
         if(familyKeyboard.connected) familyTape.output=(data&1)!=0;
         familyTrainer.write(data);
@@ -689,7 +706,7 @@ void Bus::cpuWrite(uint16_t addr, uint8_t data) {
         }
         ppu.cpuWrite(addr & 0x2007, data);
         if (ppuCtrlWrite && (data & 0x80) == 0
-            && ppu.currentScanline() == 241
+            && ppu.currentScanline() == ppu.vblankStartLine()
             && ppu.currentCycle() >= 2 && ppu.currentCycle() <= 4) {
             nmiPending = false;
             ppuCtrlNmiDelay = 0;
@@ -944,6 +961,6 @@ bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion
         for(unsigned i=0;i<2;++i) if(powerPads[i].connected && (zappers[i].connected||vaus[i].connected||(i==1 && familyKeyboard.connected))) return false;
         if(familyTrainer.connected && (familyKeyboard.connected||vaus[2].connected||powerPads[1].connected||zappers[1].connected||vaus[1].connected)) return false;
     } else {powerPads={};familyTrainer={};}
-    if(stateVersion>=22u){if(!familyTape.load(p,end,palTiming))return false;}else familyTape=FamilyBasicTape();
+    if(stateVersion>=22u){if(!familyTape.load(p,end,timingRegion()))return false;}else familyTape=FamilyBasicTape();
     return true;
 }

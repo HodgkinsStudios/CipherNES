@@ -44,5 +44,29 @@ int main(){
     Cartridge c("mapper28_fixture.nes");assert(c.imageValid());uint8_t d=0;
     assert(c.cpuWrite(0x5000,0x80)&&c.cpuWrite(0xfff6,0));assert(c.cpuWrite(0x5000,0x81)&&c.cpuWrite(0xfff6,0xff));assert(c.cpuRead(0xbff8,d)&&d==30);assert(c.cpuRead(0xfff8,d)&&d==31);
     assert(c.cpuWrite(0xfff6,0));assert(c.cpuRead(0xbff8,d)&&d==0);assert(c.cpuRead(0xfff8,d)&&d==1);
-    std::remove("mapper28_fixture.nes");std::puts("PASS mapper 28: 1,572,864 bank combinations, mirroring, 32KiB CHR RAM, soft reset, state, cartridge bus conflicts absent");
+    // Explicit NES 2.0 chip population. Exercise the real cartridge path,
+    // all four CHR latches, sub-page aliases, absent RAM, and roundtrip.
+    for(unsigned ps:{0u,2u,5u,7u}) for(unsigned cs:{0u,2u,7u,8u,9u}) {
+        auto image=rom; image[7]=0x18; image[10]=uint8_t(ps); image[11]=uint8_t(cs);
+        {std::ofstream f("mapper28_geometry.nes",std::ios::binary);f.write((const char*)image.data(),image.size());}
+        Cartridge g("mapper28_geometry.nes");assert(g.imageValid());
+        const unsigned pr=ps?64u<<ps:0u, ch=cs?64u<<cs:0u;
+        assert(g.prgRamMem().size()==pr&&g.chrMem().size()==ch);
+        uint8_t val=0;
+        assert(g.cpuWrite(0x6037,0x91)==bool(pr));
+        if(pr){assert(g.cpuRead(0x6037,val)&&val==0x91);if(pr<8192)assert(g.cpuRead(uint16_t(0x6037+pr),val)&&val==0x91);}
+        else assert(!g.cpuRead(0x6037,val));
+        for(unsigned b=0;b<4;b++){
+            assert(g.cpuWrite(0x5000,0)&&g.cpuWrite(0x8000,b));
+            assert(g.ppuWrite(0x37,uint8_t(0x90+b))==bool(ch));
+            assert(g.ppuRead(0x37,val)&&val==(ch?0x90+b:0x37));
+            if(ch&&ch<8192)assert(g.ppuRead(uint16_t(0x37+ch),val)&&val==0x90+b);
+        }
+        if(ch){assert(g.cpuWrite(0x5000,0)&&g.cpuWrite(0x8000,0));assert(g.ppuRead(0x37,val)&&val==0x90+(ch<=8192?3:ch==16384?2:0));}
+        std::vector<uint8_t> state;g.saveState(state);const uint8_t* p=state.data();
+        assert(g.loadState(p,p+state.size(),22)&&p==state.data()+state.size());
+        assert(g.prgRamMem().size()==pr&&g.chrMem().size()==ch);
+    }
+    std::remove("mapper28_geometry.nes");
+    std::remove("mapper28_fixture.nes");std::puts("PASS mapper 28: 1,572,864 bank combinations, mirroring, 32KiB CHR RAM, soft reset, state, cartridge bus conflicts absent, explicit NES2 RAM geometry and aliases");
 }

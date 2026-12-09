@@ -1,0 +1,19 @@
+experiment,rom,sha256,exit,frame,frame_sha256
+tenchi0_baseline,Tenchi o Kurau II - Shokatsu Koumei Den (J) [T+Chi].nes,8c2d24803049a9a834a81050137cab17734eec6943e3a3a3ab41946796768c94,0,f120,a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1
+tenchi0_baseline,Tenchi o Kurau II - Shokatsu Koumei Den (J) [T+Chi].nes,8c2d24803049a9a834a81050137cab17734eec6943e3a3a3ab41946796768c94,0,f1200,a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1
+tenchi0_baseline,Tenchi o Kurau II - Shokatsu Koumei Den (J) [T+Chi].nes,8c2d24803049a9a834a81050137cab17734eec6943e3a3a3ab41946796768c94,0,f600,a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1
+tenchi0_candidate,Tenchi o Kurau II - Shokatsu Koumei Den (J) [T+Chi].nes,a05ecfb71d90078e10fe6de21276b17f40b363e4875cf188546864b436c9b6c4,0,f120,d69e942359075259fe0ac81dbf56081ea89ba3a49ac73d35dc104c097d7c86c6
+tenchi0_candidate,Tenchi o Kurau II - Shokatsu Koumei Den (J) [T+Chi].nes,a05ecfb71d90078e10fe6de21276b17f40b363e4875cf188546864b436c9b6c4,0,f1200,eb70a64aae93d73e7689738baf8aeb04f2a4813486b4fc78d830b89166fdfc27
+tenchi0_candidate,Tenchi o Kurau II - Shokatsu Koumei Den (J) [T+Chi].nes,a05ecfb71d90078e10fe6de21276b17f40b363e4875cf188546864b436c9b6c4,0,f600,eb70a64aae93d73e7689738baf8aeb04f2a4813486b4fc78d830b89166fdfc27
+tenchi1_baseline,Tenchi o Kurau II - Shokatsu Koumei Den (J) [T+Chi][a1].nes,67e5892ee1ca4af9a30476233e859746a030a17b8379695cfccd606b738bf623,0,f120,a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1
+tenchi1_baseline,Tenchi o Kurau II - Shokatsu Koumei Den (J) [T+Chi][a1].nes,67e5892ee1ca4af9a30476233e859746a030a17b8379695cfccd606b738bf623,0,f1200,a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1
+tenchi1_baseline,Tenchi o Kurau II - Shokatsu Koumei Den (J) [T+Chi][a1].nes,67e5892ee1ca4af9a30476233e859746a030a17b8379695cfccd606b738bf623,0,f600,a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1
+tenchi1_candidate,Tenchi o Kurau II - Shokatsu Koumei Den (J) [T+Chi][a1].nes,8fb07c178c538f2e27d7acfc316db6faf694b6b7a015e0a28799522a4a8fa116,0,f120,d69e942359075259fe0ac81dbf56081ea89ba3a49ac73d35dc104c097d7c86c6
+tenchi1_candidate,Tenchi o Kurau II - Shokatsu Koumei Den (J) [T+Chi][a1].nes,8fb07c178c538f2e27d7acfc316db6faf694b6b7a015e0a28799522a4a8fa116,0,f1200,eb70a64aae93d73e7689738baf8aeb04f2a4813486b4fc78d830b89166fdfc27
+tenchi1_candidate,Tenchi o Kurau II - Shokatsu Koumei Den (J) [T+Chi][a1].nes,8fb07c178c538f2e27d7acfc316db6faf694b6b7a015e0a28799522a4a8fa116,0,f600,eb70a64aae93d73e7689738baf8aeb04f2a4813486b4fc78d830b89166fdfc27
+san_ntsc,San Guo Zhi - Ying Jie Zhan (Chinese).nes,2d31d89989cf0fa69737d39cf83aec49efb1d0e6cd55412015180e9150c35d66,0,f120,5a8b7c009860361641bfdd6d0d02a2cd098a80c455518a31f18b84af9285adff
+san_ntsc,San Guo Zhi - Ying Jie Zhan (Chinese).nes,2d31d89989cf0fa69737d39cf83aec49efb1d0e6cd55412015180e9150c35d66,0,f1200,74ea2f99534b8f24bc30c487a9a9ca14c8403cddba5cc0d85ce3ddd9bceccf9a
+san_ntsc,San Guo Zhi - Ying Jie Zhan (Chinese).nes,2d31d89989cf0fa69737d39cf83aec49efb1d0e6cd55412015180e9150c35d66,0,f600,74ea2f99534b8f24bc30c487a9a9ca14c8403cddba5cc0d85ce3ddd9bceccf9a
+san_pal,San Guo Zhi - Ying Jie Zhan (Chinese).nes,2d31d89989cf0fa69737d39cf83aec49efb1d0e6cd55412015180e9150c35d66,0,f120,dfdaa27904481d300c79bd56b6e0a34b3bf298a106b3ff8b3b79b228068667e1
+san_pal,San Guo Zhi - Ying Jie Zhan (Chinese).nes,2d31d89989cf0fa69737d39cf83aec49efb1d0e6cd55412015180e9150c35d66,0,f1200,a3d0e337b5e874bc01d0588b16470db4cd489df5d02fc35cb9798d6479ef3d61
+san_pal,San Guo Zhi - Ying Jie Zhan (Chinese).nes,2d31d89989cf0fa69737d39cf83aec49efb1d0e6cd55412015180e9150c35d66,0,f600,a3d0e337b5e874bc01d0588b16470db4cd489df5d02fc35cb9798d6479ef3d61

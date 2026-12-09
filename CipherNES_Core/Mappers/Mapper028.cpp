@@ -86,7 +86,8 @@ void Mapper028::calculatePrgBanks(uint16_t& low, uint16_t& high) const {
 
 bool Mapper028::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (addr >= 0x6000 && addr <= 0x7FFF) {
-        mappedAddr = PRG_RAM_FLAG | uint32_t(addr & 0x1FFFu);
+        if (!prgRamBytes) return false;
+        mappedAddr = PRG_RAM_FLAG | (uint32_t(addr & 0x1FFFu) % prgRamBytes);
         return true;
     }
     if (addr < 0x8000) return false;
@@ -112,7 +113,8 @@ bool Mapper028::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
         return true;
     }
     if (addr >= 0x6000 && addr <= 0x7FFF) {
-        mappedAddr = PRG_RAM_FLAG | uint32_t(addr & 0x1FFFu);
+        if (!prgRamBytes) return false;
+        mappedAddr = PRG_RAM_FLAG | (uint32_t(addr & 0x1FFFu) % prgRamBytes);
         return true;
     }
     if (addr < 0x8000) return false;
@@ -152,15 +154,17 @@ bool Mapper028::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
 bool Mapper028::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (addr > 0x1FFF) return false;
 
-    const uint16_t count = chrBanks ? chrBanks : 4u;
-    const uint16_t bank = uint16_t(chrBank) % count;
-    mappedAddr = uint32_t(bank) * 0x2000u + uint32_t(addr);
+    const uint32_t raw = uint32_t(chrBank) * 0x2000u + uint32_t(addr);
+    const uint32_t bytes = chrBanks ? uint32_t(chrBanks) * 8192u : chrRamBytes;
+    // Unconnected memory address lines mirror smaller chips; absent
+    // CHR RAM does not drive the PPU external data bus.
+    mappedAddr = bytes ? raw % bytes : Mapper::CHR_OPEN_BUS;
     return true;
 }
 
 bool Mapper028::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t /*data*/) {
     if (!ppuMapRead(addr, mappedAddr)) return false;
-    return chrBanks == 0;
+    return chrBanks == 0 && chrRamBytes != 0;
 }
 
 uint8_t Mapper028::mirroringOverride() const {

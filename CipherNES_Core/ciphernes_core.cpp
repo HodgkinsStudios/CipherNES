@@ -82,7 +82,7 @@ CIPHERNES_API int ciphernes_get_api_version() {
 
 CIPHERNES_API const char* ciphernes_get_core_version_string() {
     // Keep stable for UI display and debugging.
-    return "CipherNES Core 1.2.2 (Ubuntu, NTSC/PAL timing, NSF/NSFe)";
+    return "CipherNES Core 1.2.2.1 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)";
 }
 
 static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_ptr<Cartridge>& c) {
@@ -248,7 +248,7 @@ CIPHERNES_API int ciphernes_set_family_keyboard_connected(CIPHERNES_Handle* h, i
 CIPHERNES_API int ciphernes_get_family_keyboard_connected(CIPHERNES_Handle* h){return h&&h->bus.familyKeyboard.connected;}
 CIPHERNES_API int ciphernes_tape_command(CIPHERNES_Handle* h,int cmd){
     if(!h||!h->romLoaded||!h->bus.familyKeyboard.connected)return 0;auto& t=h->bus.familyTape;
-    switch(cmd){case 0:t.mode=0;return 1;case 1:return t.play();case 2:t.output=(h->bus.familyKeyboard.output&1)!=0;return t.record(h->bus.palTiming);case 3:t.rewind();return t.mounted;case 4:t.end();return t.mounted;case 5:t.create(h->bus.palTiming);return 1;case 6:t=FamilyBasicTape();return 1;default:return 0;}
+    switch(cmd){case 0:t.mode=0;return 1;case 1:return t.play();case 2:t.output=(h->bus.familyKeyboard.output&1)!=0;return t.record(h->bus.timingRegion());case 3:t.rewind();return t.mounted;case 4:t.end();return t.mounted;case 5:t.create(h->bus.timingRegion());return 1;case 6:t=FamilyBasicTape();return 1;default:return 0;}
 }
 CIPHERNES_API int ciphernes_tape_mode(CIPHERNES_Handle* h){return h&&h->bus.familyTape.mounted?h->bus.familyTape.mode:-1;}
 CIPHERNES_API uint64_t ciphernes_tape_position(CIPHERNES_Handle* h){return h?h->bus.familyTape.position():0;}
@@ -296,16 +296,23 @@ CIPHERNES_API int ciphernes_queue_datach_barcode(CIPHERNES_Handle* h, const char
 }
 
 CIPHERNES_API int ciphernes_set_pal_timing(CIPHERNES_Handle* h, int pal) {
-    if (!h || h->romLoaded || h->nsf || (pal != 0 && pal != 1)) return 0;
-    h->bus.setPalTiming(pal != 0);
+    if (pal != 0 && pal != 1) return 0;
+    return ciphernes_set_timing_region(h, pal);
+}
+
+CIPHERNES_API int ciphernes_set_timing_region(CIPHERNES_Handle* h, int region) {
+    if (!h || h->romLoaded || h->nsf || region < 0 || region > 2) return 0;
+    h->bus.setTimingRegion(uint8_t(region));
     h->bus.reset(true);
     return 1;
 }
 
 CIPHERNES_API int ciphernes_get_pal_timing(CIPHERNES_Handle* h) { return h && !h->nsf && h->bus.palTiming ? 1 : 0; }
 
+CIPHERNES_API int ciphernes_get_timing_region(CIPHERNES_Handle* h) { return h && !h->nsf ? h->bus.timingRegion() : 0; }
+
 CIPHERNES_API double ciphernes_get_nominal_frame_rate(CIPHERNES_Handle* h) {
-    return ciphernes_get_pal_timing(h) ? 5320342.5 / 106392.0 : 60.098813897440515;
+    return ciphernes_get_timing_region(h) != 0 ? 5320342.5 / 106392.0 : 60.098813897440515;
 }
 
 CIPHERNES_API uint64_t ciphernes_run_frame(CIPHERNES_Handle* h) {
@@ -386,7 +393,7 @@ static inline std::vector<uint8_t>& build_state_blob(CIPHERNES_Handle* h, bool f
     const uint32_t magic = 0x53545047u; // Save-state file marker
     ciphernes_state::write_u32(tmp, magic);
     ciphernes_state::write_u32(tmp, CIPHERNES_STATE_VERSION);
-    ciphernes_state::write_bool(tmp, h->bus.palTiming);
+    ciphernes_state::write_u8(tmp, h->bus.timingRegion());
     ciphernes_state::write_bool(tmp, false); // State v6 legacy turbo field
     ciphernes_state::write_u64(tmp, h->toastUntilUtcMs);
     ciphernes_state::write_string(tmp, h->toastText);
@@ -427,11 +434,11 @@ CIPHERNES_API int ciphernes_load_state(CIPHERNES_Handle* h, const uint8_t* state
     if (!ciphernes_state::read_u32(p,end,ver)) return 0;
     if (magic != 0x53545047u) return 0;
     // Accept earlier formats; v13 records MMC1 consecutive-write latch flags.
-    if (ver != 11u && ver != 12u && ver != 13u && ver != 14u && ver != 15u && ver != 16u && ver != 17u && ver != 18u && ver != 19u && ver != 20u && ver != 21u && ver != CIPHERNES_STATE_VERSION) return 0;
+    if (ver != 11u && ver != 12u && ver != 13u && ver != 14u && ver != 15u && ver != 16u && ver != 17u && ver != 18u && ver != 19u && ver != 20u && ver != 21u && ver != 22u && ver != CIPHERNES_STATE_VERSION) return 0;
 
-    bool statePal = false;
-    if (ver >= 19u && !ciphernes_state::read_bool(p,end,statePal)) return 0;
-    if (statePal != h->bus.palTiming) return 0;
+    uint8_t stateRegion = 0;
+    if (ver >= 19u && !ciphernes_state::read_u8(p,end,stateRegion)) return 0;
+    if (stateRegion > (ver >= 23u ? 2 : 1) || stateRegion != h->bus.timingRegion()) return 0;
 
     bool turbo=false;
     uint64_t toastUntil=0;

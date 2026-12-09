@@ -54,19 +54,15 @@ bool Mapper000::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t /*data*
 }
 
 bool Mapper000::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
-    // Pattern table address space always mapped directly in NROM
-    if (addr <= 0x1FFF) {
-        mappedAddr = addr;
-        return true;
-    }
-    return false;
+    if (addr > 0x1FFF) return false;
+    // Fixed wiring: smaller RAM chips mirror on unconnected address lines.
+    // Explicitly absent CHR memory leaves the external bus undriven.
+    mappedAddr = chrBanks ? addr : (chrRamBytes ? addr % chrRamBytes : Mapper::CHR_OPEN_BUS);
+    return true;
 }
 
 bool Mapper000::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t /*data*/) {
-    // If CHR is RAM (chrBanks == 0), writes are allowed; if it's ROM, writes should be ignored
-    if (addr <= 0x1FFF) {
-        mappedAddr = addr;
-        return chrBanks == 0;
-    }
-    return false;
+    if (addr > 0x1FFF || chrBanks || !chrRamBytes) return false;
+    mappedAddr = addr % chrRamBytes;
+    return true;
 }

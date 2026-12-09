@@ -9,8 +9,8 @@ void Mapper034::reset() {
 }
 
 bool Mapper034::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
-    if (nina && addr >= 0x6000 && addr <= 0x7FFF) {
-        mappedAddr = Mapper::PRG_RAM_FLAG | uint32_t(addr & 0x1FFF);
+    if (prgRamBytes && addr >= 0x6000 && addr <= 0x7FFF) {
+        mappedAddr = Mapper::PRG_RAM_FLAG | (uint32_t(addr & 0x1FFF) % prgRamBytes);
         return true;
     }
 
@@ -19,8 +19,8 @@ bool Mapper034::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
             mappedAddr = uint32_t(addr & 0x3FFF);
             return true;
         }
-        const uint8_t banks32k = prgBanks > 1 ? uint8_t(prgBanks / 2) : 1;
-        const uint8_t bank = banks32k ? uint8_t(prgBankSelect % banks32k) : 0;
+        const uint16_t banks32k = prgBanks > 1 ? uint16_t(prgBanks / 2) : 1;
+        const uint16_t bank = prgBankSelect % banks32k;
         mappedAddr = uint32_t(bank) * 0x8000 + uint32_t(addr & 0x7FFF);
         return true;
     }
@@ -29,17 +29,24 @@ bool Mapper034::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 }
 
 bool Mapper034::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
-    if (nina && addr >= 0x6000 && addr <= 0x7FFF) {
+    if (addr >= 0x6000 && addr <= 0x7FFF) {
         // The latch and work RAM see the same write; RAM retains all eight bits.
-        if (addr == 0x7FFD) prgBankSelect = data & 1u;
-        if (addr == 0x7FFE) chrBank0 = data & 0x0Fu;
-        if (addr == 0x7FFF) chrBank1 = data & 0x0Fu;
-        mappedAddr = Mapper::PRG_RAM_FLAG | uint32_t(addr & 0x1FFF);
-        return true;
+        if (nina && addr == 0x7FFD) prgBankSelect = data & 1u;
+        if (nina && addr == 0x7FFE) chrBank0 = data & 0x0Fu;
+        if (nina && addr == 0x7FFF) chrBank1 = data & 0x0Fu;
+        if (prgRamBytes) {
+            mappedAddr = Mapper::PRG_RAM_FLAG | (uint32_t(addr & 0x1FFF) % prgRamBytes);
+            return true;
+        }
+        if (nina && addr >= 0x7FFD) { mappedAddr = 0; return true; }
+        return false;
     }
     if (!nina && addr >= 0x8000) {
-        // BNROM uses a two-bit latch; cartridge bus conflicts are applied upstream.
-        prgBankSelect = data & 3u;
+        // Original BNROM uses two address bits. Larger BxROM images
+        // describe the documented oversize extension; retain all eight
+        // latch bits and let the ROM geometry mirror unused lines.
+        // Cartridge bus conflicts are applied upstream.
+        prgBankSelect = prgBanks > 8u ? data : (data & 3u);
         mappedAddr = 0;
         return true;
     }

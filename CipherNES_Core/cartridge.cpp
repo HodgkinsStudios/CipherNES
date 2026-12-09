@@ -380,6 +380,26 @@ Cartridge::Cartridge(const std::string& nesFilePath, const std::string& saveIden
         std::memcmp(rawHeader + 7, "demiforce", 9) == 0 || archaicStamp)
         std::memset(reinterpret_cast<uint8_t*>(&header) + 7, 0, 9);
 
+    // Waixing-F: three identified 640 KiB PRG images were
+    // distributed with an incorrect legacy mapper-4 header. Normalize only
+    // this exact header and known image checksums; never alter the ROM file.
+    // CP021/CP022 evidence: MAME chip SHA-1, Mesen metadata, NES20DB for
+    // the second image, and a controlled title-screen comparison.
+    // CP024: third variant shares 78/80 PRG banks with both catalogued
+    // images; explicit mapper198 trial reproduces title and clean menu.
+    // The third exact image has no independent database mapper assignment.
+    static constexpr uint8_t legacyWaixingFHeader[16] = {
+        'N','E','S',0x1A,0x28,0x00,0x43,0x00,0,0,0,0,0,0,0,0
+    };
+    if (wholeImage.size() == 16u + 640u * 1024u &&
+        std::memcmp(rawHeader, legacyWaixingFHeader, 16) == 0) {
+        const uint32_t crc = crc32Bytes(wholeImage.data(), wholeImage.size());
+        if (crc == 0x31C302FBu || crc == 0xC9B2CE9Fu || crc == 0xE482F309u) {
+            uint8_t* h = reinterpret_cast<uint8_t*>(&header);
+            h[6] = 0x62; h[7] = 0xC8; h[10] = 0x76; h[11] = 7;
+        }
+    }
+
     // NES 2.0 byte 9 uses either linear 12-bit bank counts or an
     // exponent/multiplier byte count when its nibble is 0xF.
     // Reject unrepresentable sizes instead of silently reading incorrect banks.
@@ -453,13 +473,25 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
     const bool legacyVsUnrom = !isNes2 && !hasTrainer && mapper == 2u &&
         (header.flags7 & 3u) == 1u && prgBankCount == 8u && chrBankCount == 0u &&
         wholeImage.size() == 131088u && crc32Bytes(wholeImage.data(), wholeImage.size()) == 0xbed1e5b7u;
+    // Vs. Freedom Force's complete PRG/CHR chip hashes match the arcade
+    // board (CP019/CP021). Legacy iNES 4 cannot express Namco 108 or RGB PPU.
+    const bool legacyVs108 = !isNes2 && !hasTrainer && mapper == 4u &&
+        (header.flags7 & 3u) == 1u && prgBankCount == 8u && chrBankCount == 8u &&
+        wholeImage.size() == 196624u && crc32Bytes(wholeImage.data(), wholeImage.size()) == 0xe2683668u;
+    if (legacyVs108) mapper = 206u;
+    // This pass only supports the verified non-protection VS lightgun board.
+    const bool explicitVs108 = isNes2 && mapper == 206u && submapperNumber == 0u &&
+        (header.flags7 & 3u) == 1u && (header.padding[2] >> 4) == 0u &&
+        (header.padding[4] & 0x7fu) == 7u && !hasTrainer && prgBankCount == 8u && chrBankCount == 8u &&
+        header.flags10 == 5u && header.padding[0] == 0u && (header.flags6 & 2u) == 0u;
+    vsZapper = legacyVs108 || explicitVs108;
     // Only established single-system board profiles; do not infer DualSystem.
     // Mapper 99 is also used by NES-compatible bootlegs.
-    vsUniSystem = legacyVsSunsoft || legacyVsUnrom || ((mapper == 99u || mapper == 67u || (isNes2 && mapper == 2u)) &&
+    vsUniSystem = vsZapper || legacyVsSunsoft || legacyVsUnrom || ((mapper == 99u || mapper == 67u || (isNes2 && mapper == 2u)) &&
         (header.flags7 & 3u) == 1u && (!isNes2 || (header.padding[2] >> 4) < 5u));
     if (vsUniSystem) {
         mirror = Mirror::FOUR_SCREEN;
-        if (legacyVsSunsoft) vsPpu = 2;
+        if (legacyVsSunsoft || legacyVs108) vsPpu = 2;
         else if (legacyVsUnrom) vsPpu = 11;
         else if (isNes2) {
             const uint8_t code = header.padding[2] & 0x0f;
@@ -894,6 +926,18 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
         prgRamBytes = (work ? 64u << work : 0u) + (nv ? 64u << nv : 0u);
     }
 
+    // Action 53 has an optional, unbanked PRG RAM aperture. Explicit
+    // NES 2.0 headers describe its population; legacy iNES keeps the
+    // existing backing geometry. A single physical chip is supported.
+    if ((mapper == 28u || mapper == 18u) && isNes2) {
+        const uint8_t work = header.flags10 & 0x0Fu, nv = header.flags10 >> 4;
+        if ((work && nv) || work > 7u || nv > 7u) {
+            std::cerr << "Unsupported Action 53/SS88006 PRG RAM geometry\n";
+            valid = false; return;
+        }
+        prgRamBytes = work ? 64u << work : (nv ? 64u << nv : 0u);
+    }
+
     // Mapper 15 legacy conversions rely on WRAM and writable CHR RAM in
     // all PRG modes (NESdev Mapper 015). A physical K-1029 has neither
     // WRAM nor CHR writes in modes 0/3. Use explicit conversion metadata
@@ -940,6 +984,19 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
     // VRC3 has a fixed optional 8 KiB PRG RAM aperture.
     if (mapper == 73u && isNes2 && header.flags10 == 0u) prgRamBytes = 0u;
 
+    // Explicit BNROM-derived Union Bond boards may populate PRG RAM;
+    // NINA register writes remain decoded independently of RAM population.
+    // Keep ambiguous iNES mapper 34 backing and decode unchanged.
+    if (mapper == 34u && isNes2) {
+        const uint8_t work = header.flags10 & 0x0Fu, nv = header.flags10 >> 4;
+        if ((work && nv) || work > 7u || nv > 7u) {
+            std::cerr << "Unsupported mapper 34 PRG RAM geometry\n";
+            valid = false; return;
+        }
+        prgRamBytes = work ? 64u << work : (nv ? 64u << nv : 0u);
+        batteryBacked = nv != 0;
+    }
+
     // Legacy 16 KiB ExROM uses two 8 KiB chips, only the first retained.
     // Unknown legacy images otherwise keep the historical allocation.
     if (mapper == 5u && !isNes2 && batteryBacked)
@@ -955,6 +1012,7 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
     // Bandai hardware does not have generic PRG RAM except mapper 153.
     // NES 2.0 header PRG-NVRAM encodes serial EEPROMs, not WRAM, for 157/159.
     if (cataloguedNrom || mapper == 149 || mapper == 235 || mapper == 37 || mapper == 48 || mapper == 53 || mapper == 16 || mapper == 157 || mapper == 159 || mapper == 138 || mapper == 139 || mapper == 141 || mapper == 332 || mapper == 176) prgRamBytes = 0u;
+    if (vsZapper && mapper == 206u) { prgRamBytes = 2048u; batteryPrgRamBytes = 0u; batteryBacked = false; }
     if (vsUniSystem && mapper == 99u) { prgRamBytes = 2048u; batteryPrgRamBytes = batteryBacked ? 2048u : 0u; }
     // Sunsoft-3 arcade images have no established dedicated shared RAM jumper.
     if (vsUniSystem && mapper == 67u) { prgRamBytes = 0u; batteryPrgRamBytes = 0u; }
@@ -1024,6 +1082,13 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
             std::cerr << "Unsupported Mapper 164 board geometry/submapper\n"; valid = false; return;
         }
     }
+    // Mapper 198: the currently tested 640 KiB battery-backed Waixing-F layout.
+    // Other mapper-198 configurations are not yet validated.
+    if (mapper == 198) {
+        if (!isNes2 || submapperNumber != 0 || prgBankCount != 40 || chrBankCount != 0 ||
+            header.flags10 != 0x76 || header.padding[0] != 7) { valid = false; return; }
+        prgRamBytes = 12288; batteryPrgRamBytes = 8192; batteryBacked = true;
+    }
     // Allocate cartridge work RAM before the mapper begins serving CPU reads.
     // Without this, every mapper's PRG_RAM_FLAG mapping silently reads as 0
     // and discards writes, including the $6000 test result channel used by
@@ -1081,6 +1146,24 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
             chrRamBytes = shift ? (size_t(64) << shift) : 0u;
             if (chrRamBytes > (mapper == 4u ? 262144u : 131072u)) {
                 std::cerr << "Unsupported MMC1/MMC3 CHR RAM geometry\n";
+                valid = false; return;
+            }
+        }
+        // NROM's fixed 8 KiB aperture honors explicit volatile NES 2.0
+        // population; legacy headers and unsupported CHR NVRAM are unchanged.
+        if (mapper == 0u && isNes2 && (header.padding[0] >> 4) == 0u) {
+            const uint8_t shift = header.padding[0] & 0x0Fu;
+            chrRamBytes = shift ? (size_t(64) << shift) : 0u;
+            if (chrRamBytes > 8192u) {
+                std::cerr << "Unsupported NROM CHR RAM geometry\n";
+                valid = false; return;
+            }
+        }
+        if (mapper == 28u && isNes2 && (header.padding[0] >> 4) == 0u) {
+            const uint8_t shift = header.padding[0] & 0x0Fu;
+            chrRamBytes = shift ? (size_t(64) << shift) : 0u;
+            if (chrRamBytes > 32768u) {
+                std::cerr << "Unsupported Action 53 CHR RAM geometry\n";
                 valid = false; return;
             }
         }
@@ -1148,7 +1231,7 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
 
     switch (mapper) {
         case 0:
-            mapperImpl = std::make_shared<Mapper000>(prgBankCount, chrBankCount, uint32_t(prgRam.size()));
+            mapperImpl = std::make_shared<Mapper000>(prgBankCount, chrBankCount, uint32_t(prgRam.size()), uint32_t(chrMemory.size()));
             break;
         case 1: case 155:
             mapperImpl = std::make_shared<Mapper001>(prgBankCount, chrBankCount, submapperNumber,
@@ -1165,7 +1248,7 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
             mapperImpl = std::make_shared<Mapper004>(prgBankCount, chrBankCount, prgRamBytes,
                 explicitMmc6, mirror == Mirror::FOUR_SCREEN || (isNes2 && submapperNumber == 2),
                 uint32_t(chrBankCount == 0 ? chrMemory.size() : 0u),
-                isNes2 && submapperNumber == 3);
+                isNes2 && submapperNumber == 3, isNes2 && submapperNumber == 5);
             // NES 2.0 submapper 4 explicitly denotes the earlier MMC3 IRQ
             // behavior. Other submappers preserve the later/default profile;
             // legacy iNES has no silicon metadata and remains user-selectable.
@@ -1225,7 +1308,7 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
             mapperImpl = std::make_shared<Mapper017>(prgBankCount, chrBankCount, mirror == Mirror::VERTICAL);
             break;
         case 18:
-            mapperImpl = std::make_shared<Mapper018>(prgBankCount, chrBankCount);
+            mapperImpl = std::make_shared<Mapper018>(prgBankCount, chrBankCount, uint32_t(prgRam.size()));
             break;
         case 19:
             mapperImpl = std::make_shared<Mapper019>(prgBankCount, chrBankCount, submapperNumber, !prgRam.empty());
@@ -1249,7 +1332,8 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
             mapperImpl = std::make_shared<MapperVrc6>(prgBankCount, chrBankCount, 26);
             break;
         case 28:
-            mapperImpl = std::make_shared<Mapper028>(prgBankCount, chrBankCount);
+            mapperImpl = std::make_shared<Mapper028>(prgBankCount, chrBankCount, uint32_t(prgRam.size()),
+                uint32_t(chrBankCount == 0 ? chrMemory.size() : 0u));
             break;
         case 32:
             mapperImpl = std::make_shared<Mapper032>(prgBankCount, chrBankCount, submapperNumber, prgRamBytes);
@@ -1259,7 +1343,8 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
             mapperImpl = std::make_shared<Mapper033>(prgBankCount, chrBankCount, mapper == 48);
             break;
         case 34:
-            mapperImpl = std::make_shared<Mapper034>(prgBankCount, chrBankCount, submapperNumber);
+            mapperImpl = std::make_shared<Mapper034>(prgBankCount, chrBankCount, submapperNumber,
+                isNes2 ? prgRamBytes : UINT32_MAX);
             break;
         case 41:
             mapperImpl = std::make_shared<MapperCommonBoards>(prgBankCount, chrBankCount, 41);
@@ -1558,6 +1643,9 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
         case 196:
             mapperImpl = std::make_shared<MapperMmc3Variant>(prgBankCount, chrBankCount, 196);
             break;
+        case 198:
+            mapperImpl = std::make_shared<MapperMmc3Variant>(prgBankCount, chrBankCount, 198);
+            break;
         case 199:
             mapperImpl = std::make_shared<MapperMmc3Variant>(prgBankCount, chrBankCount, 199);
             break;
@@ -1578,6 +1666,10 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
             break;
         case 205:
             mapperImpl = std::make_shared<MapperMmc3Variant>(prgBankCount, chrBankCount, 205);
+            break;
+        case 206:
+            if (!vsZapper || !vs_ppu::valid(vsPpu)) { std::cerr << "Unsupported Mapper 206 board profile\n"; valid = false; return; }
+            mapperImpl = std::make_shared<MapperNamco108>(prgBankCount, chrBankCount, 206);
             break;
         case 208:
             if (submapperNumber != 0) { std::cerr << "Unsupported Mapper 208 submapper\n"; valid = false; return; }
@@ -2278,7 +2370,7 @@ bool Cartridge::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateV
             prgRam.resize(configuredRamBytes);
             restoreFfePrgDram();
         } else if (prgRam.size() != configuredRamBytes) return false;
-    } else if (vsUniSystem || mapper == 4u || mapper == 5u || mapper == 9u || mapper == 10u || mapper == 15u || (mapper == 0u && familyKeyboardDefault)) prgRam.resize(configuredRamBytes, 0);
+    } else if (vsUniSystem || mapper == 4u || mapper == 5u || mapper == 9u || mapper == 10u || mapper == 15u || mapper == 18u || mapper == 28u || mapper == 34u || (mapper == 0u && familyKeyboardDefault)) prgRam.resize(configuredRamBytes, 0);
     if (mapper == 246 && prgRam.size() == 8192u) {
         // CP009 and older serialized the physical 2 KiB SRAM into offset
         // $0800 of a mistakenly oversized 8 KiB buffer. Keep old states
@@ -2288,7 +2380,7 @@ bool Cartridge::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateV
     }
     const size_t configuredChrBytes = chrMemory.size();
     if (!read_vec(p,end,chrMemory)) return false;
-    if ((mapper == 1u || mapper == 155u || mapper == 4u) && chrBankCount == 0u) chrMemory.resize(configuredChrBytes, 0);
+    if ((mapper == 0u || mapper == 1u || mapper == 155u || mapper == 4u || mapper == 28u) && chrBankCount == 0u) chrMemory.resize(configuredChrBytes, 0);
     if (mapper == 17u || mapper == 6u || mapper == 8u) chrMemory.resize(ffeInitialChr.size(),0);
     if (!read_vec(p,end,chrRam)) return false;
 

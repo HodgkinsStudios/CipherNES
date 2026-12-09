@@ -436,8 +436,13 @@ void APU2A03::DMC::clockTimer(APU2A03& apu) {
 // ------------------------------
 
 void APU2A03::setPalTiming(bool enabled) {
-    palTiming = enabled;
-    timePerCpuTick = 1.0 / (palTiming ? 1662607.03125 : CPU_CLOCK_HZ);
+    setTimingRegion(enabled ? 1 : 0);
+}
+
+void APU2A03::setTimingRegion(uint8_t region) {
+    palTiming = region == 1;
+    dendyTiming = region == 2;
+    timePerCpuTick = 1.0 / (palTiming ? 1662607.03125 : dendyTiming ? 1773447.5 : CPU_CLOCK_HZ);
     noise.updatePeriod(palTiming);
     dmc.updateRate(palTiming);
 }
@@ -589,7 +594,7 @@ void APU2A03::enforceSampleQueueLimit() {
 void APU2A03::setSampleRate(double sampleRateHz) {
     sampleRate = std::max(8000.0, sampleRateHz);
     timePerSample = 1.0 / sampleRate;
-    timePerCpuTick = 1.0 / (palTiming ? 1662607.03125 : CPU_CLOCK_HZ);
+    timePerCpuTick = 1.0 / (palTiming ? 1662607.03125 : dendyTiming ? 1773447.5 : CPU_CLOCK_HZ);
 
     updateFilterCoeffs();
 }

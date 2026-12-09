@@ -10,7 +10,7 @@ typedef struct CIPHERNES_Handle CIPHERNES_Handle;
 // Increment CIPHERNES_API_VERSION whenever you change any exported function signature
 // or exported struct layout.
 #define CIPHERNES_API_VERSION 20
-#define CIPHERNES_STATE_VERSION 22
+#define CIPHERNES_STATE_VERSION 23
 
 // Buttons bitmask (per controller port)
 enum CIPHERNES_Button : uint8_t {
@@ -81,7 +81,10 @@ CIPHERNES_API int ciphernes_fds_insert_next_side(CIPHERNES_Handle* h);
 CIPHERNES_API int ciphernes_queue_datach_barcode(CIPHERNES_Handle* h, const char* digits);
 
 // Timing
-// Select explicit console timing before loading a ROM. 0 = NTSC, 1 = PAL.
+// Explicit console timing: 0 = NTSC, 1 = PAL, 2 = Dendy.
+CIPHERNES_API int ciphernes_set_timing_region(CIPHERNES_Handle* h, int region);
+CIPHERNES_API int ciphernes_get_timing_region(CIPHERNES_Handle* h);
+// Legacy PAL-only functions retain their original 0/1 contract.
 // Returns 0 if a ROM is already loaded or the profile is invalid.
 CIPHERNES_API int ciphernes_set_pal_timing(CIPHERNES_Handle* h, int pal);
 CIPHERNES_API int ciphernes_get_pal_timing(CIPHERNES_Handle* h);

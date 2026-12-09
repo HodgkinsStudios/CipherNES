@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/CHANGELOG.md"><img alt="Version 1.2.2" src="https://img.shields.io/badge/version-v1.2.2-2563eb?style=flat-square" /></a>
+  <a href="docs/CHANGELOG.md"><img alt="Version 1.2.2.1" src="https://img.shields.io/badge/version-v1.2.2.1-2563eb?style=flat-square" /></a>
   <img alt="Linux" src="https://img.shields.io/badge/platform-Linux-475569?style=flat-square" />
   <img alt="C++" src="https://img.shields.io/badge/language-C%2B%2B-00599C?style=flat-square" />
   <img alt="AccuracyCoin 147 of 147" src="https://img.shields.io/badge/AccuracyCoin-147%2F147-16803c?style=flat-square" />
@@ -32,7 +32,7 @@
 
 CipherNES is an independent native C++ emulator of the Nintendo Entertainment System and Famicom, built around a hardware-oriented emulation core and a Linux SDL2 desktop frontend. Its focus is faithful CPU, PPU, APU, bus and cartridge behavior, with practical tools for playing, testing and recording games.
 
-**Version 1.2.2** adds partial VS System arcade hardware support (RGB PPU variants, mapper 99, Sunsoft-3 and UNROM motherboard profiles), MMC1 CHR RAM and MMC3 PRG banking corrections, FFE6/8 writable PRG DRAM and enhanced startup verification. The six development checkpoints add 234 verified primary startup passes (5,312/5,853, 90.76%) and retain the exact 147/147 AccuracyCoin reference. See [release notes](docs/CHANGELOG.md#v122) and the [verification history](docs/VERIFICATION_HISTORY.md).
+**Version 1.2.2** adds partial VS System arcade hardware support (RGB PPU variants, mapper 99, Sunsoft-3 and UNROM motherboard profiles), MMC1 CHR RAM and MMC3 PRG banking corrections, FFE6/8 writable PRG DRAM and enhanced startup verification. The six pre-release development checkpoints added 234 verified primary startup passes (5,312/5,853, 90.76% at release). **Version 1.2.2.1** incorporates CP008–CP025 and adds 148 startup passes since release (5,460/5,853, 93.29%), including a demonstrated oversized BNROM fix and further verification gains, plus SS88006 RAM/IRQ and NROM CHR RAM geometry corrections and T9552 address scrambling; partial mapper 198 Waixing-F support with three verified title passes; verified VS Namco 108 arcade profile with serial Zapper and Freedom Force attract-mode PASS; exact 147/147 AccuracyCoin retained. See [release notes](docs/CHANGELOG.md#v1221) and the [verification history](docs/VERIFICATION_HISTORY.md).
 
 **Version 1.2.1** adds Power Pad, Family Trainer, Family BASIC keyboard and digital Data Recorder support, optional boot through user-imported original Game Genie firmware, cartridge/PPU/IRQ accuracy improvements and expanded exact-hash compatibility verification. It retains the original TAS tools, experimental PAL timing, Zapper and Vaus core support, and the native NSF/NSFe/NSF2 music player introduced in earlier versions.
 
@@ -48,7 +48,7 @@ CipherNES is an independent native C++ emulator of the Nintendo Entertainment Sy
   <tr>
     <td align="center"><strong>147 / 147</strong><br />AccuracyCoin tests passed</td>
     <td align="center"><strong>5,853</strong><br />ROM candidates counted (10,783 screened)</td>
-    <td align="center"><strong>90.76%</strong><br />Recorded startup compatibility<br />(historical + targeted retests)</td>
+    <td align="center"><strong>93.29%</strong><br />Recorded startup compatibility<br />(historical + targeted retests)</td>
   </tr>
 </table>
 
@@ -56,7 +56,7 @@ CipherNES is an independent native C++ emulator of the Nintendo Entertainment Sy
 
 | Emulation | Desktop experience |
 | :--- | :--- |
-| NTSC CPU, PPU, APU, DMA and interrupt behavior; experimental opt-in PAL timing | Keyboard, gamepad and mouse-controlled Zapper support, hot-plugging and remappable controls with refreshed frontend presentation |
+| NTSC CPU, PPU, APU, DMA and interrupt behavior; experimental opt-in PAL and Dendy timing | Keyboard, gamepad and mouse-controlled Zapper support, hot-plugging and remappable controls with refreshed frontend presentation |
 | Cartridge mappers and board variants, iNES, NES 2.0 and supported UNIF images | Windowed, aspect-correct fullscreen and stretched fullscreen |
 | ZIP ROM loading and battery-backed saves | Five persistent save-state slots, rewind and fast-forward |
 | Famicom Disk System support with user-supplied BIOS | Game Genie code management and optional original firmware boot, TAS input recording, screenshots and video capture |
@@ -70,7 +70,7 @@ Mapper registration does not imply verified support for every board variant. See
 
 ### AccuracyCoin — 147 / 147
 
-All 147 scored tests pass on the v1.2.2 core using AccuracyCoin by Chris Siebert. The final native framebuffer exactly matches the earlier v1.1 reference.
+All 147 scored tests pass on the v1.2.2.1 release baseline (CP025) using AccuracyCoin by Chris Siebert. The final native framebuffer exactly matches the earlier v1.1 reference.
 
 <p align="center">
   <img src="assets/screenshots/accuracycoin-147-of-147.png" width="512" alt="Actual CipherNES v1.1 AccuracyCoin final results screen: Tests passed 147 / 147" />
@@ -82,7 +82,7 @@ All 147 scored tests pass on the v1.2.2 core using AccuracyCoin by Chris Siebert
 | Scored tests | **147 / 147 passed (100%)** |
 | Failed / skipped | 0 / 0 |
 | Target | NTSC (PAL tested separately) |
-| Core API / game state format | 20 / 22 (v1.2.2) |
+| Core API / game state format | 20 / 23 (v1.2.2.1) |
 
 <details>
 <summary>Reproduction and provenance</summary>
@@ -97,7 +97,7 @@ All 147 scored tests pass on the v1.2.2 core using AccuracyCoin by Chris Siebert
 
 </details>
 
-AccuracyCoin is an NTSC hardware-accuracy suite, not a guarantee of complete NES hardware accuracy. The compatibility register combines historical screening with targeted retests through v1.2.2 CP006; the AccuracyCoin regression is separate from that screening. The Zapper regression uses synthetic tests; commercial light-gun gameplay and analog sensor calibration remain unverified. PAL-specific video and mapper behavior, specialist peripherals, analog video and rare board behaviors remain areas for further verification.
+AccuracyCoin is an NTSC hardware-accuracy suite, not a guarantee of complete NES hardware accuracy. The compatibility register combines historical screening with targeted retests through CP025 (v1.2.2.1); the AccuracyCoin regression is separate from that screening. The Zapper regression uses synthetic tests; commercial light-gun gameplay and analog sensor calibration remain unverified. PAL-specific video and mapper behavior, specialist peripherals, analog video and rare board behaviors remain areas for further verification.
 
 ### Extended test ROM baseline — 292 NTSC-focused files
 
@@ -110,24 +110,26 @@ AccuracyCoin is an NTSC hardware-accuracy suite, not a guarantee of complete NES
 | UNSUPPORTED_FORMAT | 0 |
 | **Total** | **292** |
 
-227 of 237 scored entries pass (95.78%, including one load failure in the denominator); this is not an overall hardware-accuracy percentage. AccuracyCoin counts as one file. All 13 original NSF files were exercised historically (12 PASS, 1 FAIL). CP006 and the clean v1.2.2 release-preparation rebuild pass all 53 ROM-free regressions and exact AccuracyCoin; previous verification includes both-region peripheral/controller checks and six real-firmware Game Genie replay suites. CP006 retested 12 additional diagnostic images without verdict changes; [fresh diagnostic evidence](docs/CP006_DIAGNOSTIC_RETESTS.csv). These are targeted results, not a fresh full diagnostic resweep. PAL-specific tests are excluded: [16 separate entries](docs/PAL_TEST_ROM_RESULTS.csv) (11 PASS, 1 FAIL, 4 UNVERIFIED). [Two FDS diagnostics](docs/FDS_TEST_ROM_RESULTS.csv) remain unverified pending a user-supplied BIOS.
+227 of 237 scored entries pass (95.78%, including one load failure in the denominator); this is not an overall hardware-accuracy percentage. AccuracyCoin counts as one file. All 13 original NSF files were exercised historically (12 PASS, 1 FAIL). CP006 and the clean v1.2.2 release-preparation rebuild pass all 53 ROM-free regressions and exact AccuracyCoin; previous verification includes both-region peripheral/controller checks and six real-firmware Game Genie replay suites. CP025 passed all 60 ROM-free regressions and the exact 6,000-frame AccuracyCoin reference; Freedom Force VS title and attract sequence verified. [CP025 report](docs/CP025_REPORT.md). CP024 passed all 59 ROM-free regressions and the exact 6,000-frame AccuracyCoin reference; third Tenchi variant now reaches title/menu. [CP024 report](docs/CP024_REPORT.md). CP023 passed all 59 ROM-free regressions and the exact 6,000-frame AccuracyCoin reference; added experimental Dendy timing and MMC3 CHR-RAM startup mapping, 103 paired 180-frame controls exactly matched. [CP023 report](docs/CP023_REPORT.md). CP022 passed all 58 ROM-free regressions and the exact 6,000-frame AccuracyCoin reference. [CP022 report](docs/CP022_REPORT.md). CP013 passed all 57 ROM-free regressions and exact 6,000-frame AccuracyCoin; no external diagnostic verdict changes. [CP013 report](docs/CP013_REPORT.md). CP012 passed all 56 ROM-free regressions and the exact 6,000-frame AccuracyCoin reference; no external diagnostic verdict changes. [CP012 report](docs/CP012_REPORT.md). CP011 passed all 55 ROM-free regressions and the exact 6,000-frame AccuracyCoin reference; no external diagnostic verdict changes. [CP011 report](docs/CP011_REPORT.md). CP010 passed all 54 ROM-free regressions and the exact 6,000-frame AccuracyCoin reference; no external diagnostic verdict changes. [CP010 report](docs/CP010_REPORT.md). CP009 passed all 53 ROM-free regressions and fresh AccuracyCoin on both cores; mapper 28 test28 failure #2 remains exact. [CP009 diagnostic evidence](docs/CP009_DIAGNOSTIC_RETESTS.csv). CP008 independently reran AccuracyCoin and 53 ROM-free regressions; 13 paired diagnostic profile comparisons on nine images exactly matched CP007, with no verdict changes. [CP008 diagnostic evidence](docs/CP008_DIAGNOSTIC_RETESTS.csv). CP006 retested 12 additional diagnostic images without verdict changes; [fresh diagnostic evidence](docs/CP006_DIAGNOSTIC_RETESTS.csv). These are targeted results, not a fresh full diagnostic resweep. PAL-specific tests are excluded: [16 separate entries](docs/PAL_TEST_ROM_RESULTS.csv) (11 PASS, 1 FAIL, 4 UNVERIFIED). [Two FDS diagnostics](docs/FDS_TEST_ROM_RESULTS.csv) remain unverified pending a user-supplied BIOS.
 
 **[Browse the full accuracy register](docs/ACCURACY.md)** — original filenames, SHA-256 hashes, verdicts, evidence, prerequisites and limitations.
 
 ## Compatibility
 
-The completed v1.1 startup screening covers **10,783 original ROM candidates**, including variants, hacks, diagnostics and questionable dumps. The v1.2.2 quick chart counts **5,853** candidates after excluding **4,930** bad/overdump-labeled originals (overlap counted once). Every candidate remains identified by filename and SHA-256.
+The completed v1.1 startup screening covers **10,783 original ROM candidates**, including variants, hacks, diagnostics and questionable dumps. The v1.2.2.1 quick chart counts **5,853** candidates after excluding **4,930** bad/overdump-labeled originals (overlap counted once). Every candidate remains identified by filename and SHA-256.
 
 | Startup result | Count | Share |
 | :--- | ---: | ---: |
-| **PASS** | **5,312** | **90.76%** |
+| **PASS** | **5,460** | **93.29%** |
 | GRAPHICS_FAIL | 50 | 0.85% |
 | LOAD_FAIL | 18 | 0.31% |
-| INCONCLUSIVE | 473 | 8.08% |
+| INCONCLUSIVE | 325 | 5.55% |
 | BOOT_FAIL / CRASH / TIMEOUT | 0 | 0.00% |
 | **Total** | **5,853** | **100.00%** |
 
-Mario Runner [p1] now has a verified title and first-stage startup (CP044). Both Captain Skyhawk originals now pass verified title and initial mission startup (CP042); historical graphics verdicts superseded. Tank Demo (Mapper 0 PAL) and Tank Demo (Mapper 1 PAL) are region-qualified PASS entries with explicit PAL timing; both Sweet Home partial translations pass the title only. Pinbot (E) is a region-qualified PASS with explicit PAL timing; NTSC remains a graphics failure. A PASS establishes a recognizable title screen, menu or equivalent startup milestone, not full gameplay. Inconclusive results require further investigation. Dump-quality flags do not establish emulator defects; other malformed files may remain in the count. Five non-ROM extras are separately inventoried and excluded. Results combine the historical v1.1 baseline with documented targeted retests through v1.2.2 CP006, not a fresh full sweep. See [problem ROMs](docs/PROBLEM_ROMS.md), [CP006 retest evidence](docs/CP006_STARTUP_RETESTS.csv), and [verification history](docs/VERIFICATION_HISTORY.md).
+Mario Runner [p1] now has a verified title and first-stage startup (CP044). Both Captain Skyhawk originals now pass verified title and initial mission startup (CP042); historical graphics verdicts superseded. Tank Demo (Mapper 0 PAL) and Tank Demo (Mapper 1 PAL) are region-qualified PASS entries with explicit PAL timing; both Sweet Home partial translations pass the title only. Pinbot (E) is a region-qualified PASS with explicit PAL timing; NTSC remains a graphics failure. A PASS establishes a recognizable title screen, menu or equivalent startup milestone, not full gameplay. Inconclusive results require further investigation. Dump-quality flags do not establish emulator defects; other malformed files may remain in the count. Five non-ROM extras are separately inventoried and excluded. Results combine the historical v1.1 baseline with documented targeted retests through CP025 (v1.2.2.1), not a fresh full sweep. San Guo Zhi now reaches title/menu with the corrected MMC3 CHR-RAM initialization. See [CP025 evidence](docs/CP025_STARTUP_RETESTS.csv), [CP024 evidence](docs/CP024_STARTUP_RETESTS.csv), [CP023 evidence](docs/CP023_STARTUP_RETESTS.csv), [problem ROMs](docs/PROBLEM_ROMS.md), [CP022 retest evidence](docs/CP022_STARTUP_RETESTS.csv), [CP020 retest evidence](docs/CP020_STARTUP_RETESTS.csv), [CP021 MMC3 ROM integrity evidence](docs/CP021_MMC3_INTEGRITY.csv), and [verification history](docs/VERIFICATION_HISTORY.md).
+
+**393 unresolved primary entries**; 1,365/1,406 (97.08%) of the original MMC3 archive pass startup. Dendy timing, mapper 198 and the scoped VS Namco 108 profile remain experimental or partial; full gameplay is not certified. Back up save states before upgrading: state format is now 23, and corrected mapper identities can reject older states.
 
 ### Bad ROMs — bad dumps and overdumps (excluded)
 

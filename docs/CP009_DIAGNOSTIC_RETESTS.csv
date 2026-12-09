@@ -1,0 +1,2 @@
+id,path,sha256,status,frames,baseline_frame_sha256,candidate_frame_sha256,observation
+233,nes-test-roms-master/other/test28.nes,3fca3128bf8f81b41d0b1d661b5de54e617789d60a44a1b4dff3b7d7b71eff66,FAIL,360,a121a059de70d26791d8468c87fb3c43f40d7c03ac387aaf1f467b5f439690d6,a121a059de70d26791d8468c87fb3c43f40d7c03ac387aaf1f467b5f439690d6,Exact baseline and prior failure #2 framebuffer; no verdict change

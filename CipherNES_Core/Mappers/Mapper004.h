@@ -10,13 +10,15 @@ public:
         return MAPPER_CAP_MIRRORING | MAPPER_CAP_IRQ | MAPPER_CAP_PPU_ADDRESS_BUS |
             (mmc6 ? MAPPER_CAP_CPU_DIRECT : 0u);
     }
-    Mapper004(uint8_t prgBanks, uint8_t chrBanks, uint32_t ramBytes = 8192,
-              bool mmc6 = false, bool fixedMirroring = false, uint32_t chrRamBytes = 8192, bool mcAcc = false);
+    Mapper004(uint16_t prgBanks, uint16_t chrBanks, uint32_t ramBytes = 8192,
+              bool mmc6 = false, bool fixedMirroring = false, uint32_t chrRamBytes = 8192, bool mcAcc = false, bool t9552 = false);
 
     void reset() override;
+    void reset(bool hardReset) override;
 
     bool cpuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
     bool cpuReadDirect(uint16_t addr, uint8_t& data) override;
+    bool cpuPeekDirect(uint16_t addr, uint8_t& data) const override;
     bool cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) override;
 
     bool ppuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
@@ -54,6 +56,8 @@ private:
     const bool mmc6;
     const bool fixedMirroring;
     const uint32_t chrRamBytes;
+    const bool t9552; // NES 2.0 mapper 4:5, canonical dump order
+    uint8_t scramblePattern = 0;
     const bool mcAcc; // NES 2.0 submapper 4:3; falling-edge prescaler
     uint8_t mmc6Protect = 0;
     bool prgRamEnabled = false;
@@ -77,11 +81,11 @@ private:
     uint8_t a12LowCounter = 0; // MC-ACC instead stores its modulo-8 edge phase here
 
     // Cached bank indices
-    uint8_t prgBank[4]{};   // 8KB banks
+    uint32_t prgBank[4]{};   // 8KB banks
     uint16_t chrBank[8]{};  // 1KB banks
 
     void clockIrqCounter();
     void updateBanks();
-    uint8_t prgBankCount8k() const;
-    uint16_t chrBankCount1k() const;
+    uint32_t prgBankCount8k() const;
+    uint32_t chrBankCount1k() const;
 };

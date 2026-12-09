@@ -42,7 +42,7 @@ namespace {
 
 const int NES_W = 256;
 const int NES_H = 240;
-bool requestedPalTiming = false;
+int requestedTimingRegion = 0;
 const Uint32 AUDIO_PREROLL_SAMPLES = 1536u; // ~34.8 ms at 44.1 kHz
 const uint8_t PAD_A = 0x80;
 const uint8_t PAD_B = 0x40;
@@ -1277,7 +1277,7 @@ bool App::initialize() {
     audioDevice = sdl.OpenAudioDevice(NULL, 0, &wanted, &obtained, SDL_AUDIO_ALLOW_FREQUENCY_CHANGE | SDL_AUDIO_ALLOW_SAMPLES_CHANGE);
     core = ciphernes_create();
     if (!core) { std::cerr << "Could not create CipherNES core.\n"; return false; }
-    ciphernes_set_pal_timing(core, requestedPalTiming ? 1 : 0);
+    ciphernes_set_timing_region(core, requestedTimingRegion);
     audioSampleRate = audioDevice && obtained.freq > 0 ? obtained.freq : 44100;
     ciphernes_set_audio_sample_rate(core, double(audioSampleRate));
     if (audioDevice) sdl.PauseAudioDevice(audioDevice, 0);
@@ -2193,7 +2193,7 @@ bool App::saveTape(bool wav,bool automatic){
 bool App::openTape(const std::string& path){
     if(!hasBasic()||tasMode!=TAS_IDLE)return false;
     std::error_code ec;auto size=std::filesystem::file_size(path,ec);if(ec||size>64000044u){toast("INVALID OR OVERSIZED CASSETTE");return false;}
-    auto bytes=readBinary(path);if(hasExtension(path,".wav")){FamilyBasicTape t;if(!family_wav::import(bytes,ciphernes_get_pal_timing(core),t)){toast("UNSUPPORTED WAV");return false;}bytes=t.encode();}
+    auto bytes=readBinary(path);if(hasExtension(path,".wav")){FamilyBasicTape t;if(!family_wav::import(bytes,ciphernes_get_timing_region(core),t)){toast("UNSUPPORTED WAV");return false;}bytes=t.encode();}
     FamilyBasicTape t;if(!t.decode(bytes.data(),bytes.size())){toast("INVALID CASSETTE");return false;}
     if(!saveTape(false,true))return false;
     if(!ciphernes_tape_import(core,bytes.data(),uint32_t(bytes.size()))){toast("CASSETTE OPEN FAILED");return false;}
@@ -2438,7 +2438,7 @@ void App::toggleRecording() {
     std::string directory = customAviOutput && !customAviDirectory.empty() ? customAviDirectory : "Videos";
     makeDir(directory); std::string prefix = directory + "/" + romBase; std::string path = prefix + ".avi";
     for (int i = 1; fileExists(path); ++i) path = prefix + "_" + std::to_string(i) + ".avi";
-    if (avi.open(path, NES_W, NES_H, ciphernes_get_pal_timing(core) ? 50 : 60, 44100)) { currentVideoPath = path; recordingStartedAt = sdl.GetTicks(); toast("RECORDING STARTED"); updateTitle(); }
+    if (avi.open(path, NES_W, NES_H, ciphernes_get_timing_region(core) != 0 ? 50 : 60, 44100)) { currentVideoPath = path; recordingStartedAt = sdl.GetTicks(); toast("RECORDING STARTED"); updateTitle(); }
     else toast("RECORDING FAILED");
 }
 
@@ -2976,7 +2976,7 @@ void App::drawGameGenieScreen(int outW, int outH) {
     int by=outH-STATUS_BAR_H-58,bw=std::max(110,(outW-70)/5);const char* buttons[5]={"DECODE","ENCODE","CLEAR","USE IN CHEATS","RETURN"};for(int i=0;i<5;++i){SDL_Rect b={15+i*(bw+8),by,bw,40};drawButton(sdl,renderer,b,buttons[i],pointInRect(mouseX,mouseY,b));}
 }
 
-void App::drawInfoScreen(int outW,int outH){drawPanel(sdl,renderer,{0,MENU_BAR_H,outW,outH-MENU_BAR_H-STATUS_BAR_H},9,15,24);drawText(sdl,renderer,24,MENU_BAR_H+18,"ABOUT CIPHERNES",3,102,196,255);int pw=std::min(820,outW-40),ph=std::min(360,outH-MENU_BAR_H-STATUS_BAR_H-60);SDL_Rect p={(outW-pw)/2,(outH-ph)/2,pw,ph};drawPanel(sdl,renderer,p,12,22,34);int size=std::min(ph-32,pw/2-20);if(logoTexture){SDL_Rect im={p.x+18,p.y+(ph-size)/2,size,size};sdl.RenderCopy(renderer,logoTexture,NULL,&im);}int x=p.x+size+36;drawText(sdl,renderer,x,p.y+55,"CIPHERNES",3,220,188,255);drawText(sdl,renderer,x,p.y+115,"HODGKINSSTUDIOS",2,232,239,245);drawText(sdl,renderer,x,p.y+164,"NES / FAMICOM",2,190,213,229);drawText(sdl,renderer,x,p.y+202,"VERSION 1.2.2",2,255,204,120);drawText(sdl,renderer,x,p.y+242,"UBUNTU / LINUX - MIT",2,174,194,214);SDL_Rect r={20,outH-STATUS_BAR_H-50,outW-40,34};drawButton(sdl,renderer,r,"RETURN",pointInRect(mouseX,mouseY,r));}
+void App::drawInfoScreen(int outW,int outH){drawPanel(sdl,renderer,{0,MENU_BAR_H,outW,outH-MENU_BAR_H-STATUS_BAR_H},9,15,24);drawText(sdl,renderer,24,MENU_BAR_H+18,"ABOUT CIPHERNES",3,102,196,255);int pw=std::min(820,outW-40),ph=std::min(360,outH-MENU_BAR_H-STATUS_BAR_H-60);SDL_Rect p={(outW-pw)/2,(outH-ph)/2,pw,ph};drawPanel(sdl,renderer,p,12,22,34);int size=std::min(ph-32,pw/2-20);if(logoTexture){SDL_Rect im={p.x+18,p.y+(ph-size)/2,size,size};sdl.RenderCopy(renderer,logoTexture,NULL,&im);}int x=p.x+size+36;drawText(sdl,renderer,x,p.y+55,"CIPHERNES",3,220,188,255);drawText(sdl,renderer,x,p.y+115,"HODGKINSSTUDIOS",2,232,239,245);drawText(sdl,renderer,x,p.y+164,"NES / FAMICOM",2,190,213,229);drawText(sdl,renderer,x,p.y+202,"VERSION 1.2.2.1",2,255,204,120);drawText(sdl,renderer,x,p.y+242,"UBUNTU / LINUX - MIT",2,174,194,214);SDL_Rect r={20,outH-STATUS_BAR_H-50,outW-40,34};drawButton(sdl,renderer,r,"RETURN",pointInRect(mouseX,mouseY,r));}
 
 void App::nsfSelect(int n,bool start){nsfSeekActive=false;if(!isNsf()||!ciphernes_nsf_select_track(core,n))return;paused=!start;nsfInfoDialog=false;resetAudioQueue(!paused&&!muted);nextFrameAt=nowSeconds();updateTitle();}
 void App::nsfAdvance(int delta,bool automatic){int n=ciphernes_nsf_get_track(core)+delta,count=ciphernes_nsf_get_track_count(core);if(automatic&&nsfAutoMode==1)n=ciphernes_nsf_get_track(core);else if(automatic&&nsfAutoMode==2){nsfShuffleState=1664525u*nsfShuffleState+1013904223u;n=count>1?1+int((ciphernes_nsf_get_track(core)-1+1+nsfShuffleState%uint32_t(count-1))%count):1;}if(n<1||n>count){if(!nsfWrap){if(automatic)dispatchCommand(CMD_NSF_STOP);return;}n=n<1?count:1;}nsfSelect(n);}
@@ -3226,7 +3226,7 @@ void App::drawOverlay(int outW, int outH) {
     SDL_Rect bar = { 0, outH - STATUS_BAR_H, outW, STATUS_BAR_H };
     if (!fullscreen || screenMode!=SCREEN_GAME) {
         drawPanel(sdl,renderer,bar,7,13,21);
-        std::ostringstream status; status << (romLoaded ? romBase : "READY - LOAD A ROM") << (isNsf()?"  NSF TRACK ":"  SLOT ") << (isNsf()?ciphernes_nsf_get_track(core):stateSlot) << (ciphernes_get_pal_timing(core) ? "  PAL  " : "  NTSC  ") << speedPercent << "%";
+        std::ostringstream status; status << (romLoaded ? romBase : "READY - LOAD A ROM") << (isNsf()?"  NSF TRACK ":"  SLOT ") << (isNsf()?ciphernes_nsf_get_track(core):stateSlot) << (ciphernes_get_timing_region(core)==2 ? "  DENDY  " : ciphernes_get_pal_timing(core) ? "  PAL  " : "  NTSC  ") << speedPercent << "%";
         if(hasBasic()){status<<"  BASIC";int m=ciphernes_tape_mode(core);if(m>=0)status<<" TAPE "<<(m==1?"PLAY":m==2?"REC":"STOP");} if (muted) status << "  MUTED"; if (cheatsEnabled) status << "  CHEATS"; if(ggMenuActive()) status<<"  GAME GENIE ENTRY";else if(ggSessionActive())status<<"  GG "<<ciphernes_game_genie_boot_code_count(core); if (avi.isOpen()) status << "  REC";
         if (rewindHeld) status << "  REWIND";
         else if (fastForwardMultiplier > 1.01) status << "  FF " << int(fastForwardMultiplier * 100) << "% target / "
@@ -3803,7 +3803,7 @@ int validateCore(const std::string& rom, int frames, bool benchmark,
     std::cout << ciphernes_get_core_version_string() << "\nAPI version: " << ciphernes_get_api_version() << "\n";
     if (ciphernes_get_api_version() != CIPHERNES_API_VERSION) { std::cerr << "Core/header API mismatch\n"; return 2; }
     CIPHERNES_Handle* core = ciphernes_create(); if (!core) return 3;
-    ciphernes_set_pal_timing(core, requestedPalTiming ? 1 : 0);
+    ciphernes_set_timing_region(core, requestedTimingRegion);
 
     PreparedRomPath prepared; std::string prepareError;
     if (!prepareRomPath(rom, prepared, prepareError)) {
@@ -3817,7 +3817,7 @@ int validateCore(const std::string& rom, int frames, bool benchmark,
     }
     cleanupPreparedRom(prepared);
     const double nominalFps = ciphernes_get_nominal_frame_rate(core);
-    std::cout << "Region: " << (ciphernes_get_pal_timing(core) ? "PAL" : "NTSC") << " (" << nominalFps << " nominal FPS)\n";
+    std::cout << "Region: " << (ciphernes_get_timing_region(core)==2 ? "Dendy" : ciphernes_get_pal_timing(core) ? "PAL" : "NTSC") << " (" << nominalFps << " nominal FPS)\n";
     if (mmc3Profile >= 0) {
         if (!ciphernes_set_mmc3_alternate_irq_revision(core, mmc3Profile)) {
             std::cerr << "The requested MMC3 IRQ revision requires a mapper 4 cartridge.\n";
@@ -3909,7 +3909,7 @@ void printUsage() {
               << "       CipherNES --family-basic-test synthetic-keyboard-tape.nes\n"
               << "       CipherNES --ui-preview output.png [game.nes|game.unf|disk.fds|disk.qd|music.nsf|archive.zip]\n"
               << "       CipherNES --sdl-runtime-test\n";
-    std::cout << "Use --region=pal or --region=ntsc with GUI or headless commands (default NTSC).\n";
+    std::cout << "Use --region=pal, --region=dendy or --region=ntsc with GUI or headless commands (default NTSC).\n";
     std::cout << "The GUI needs libsdl2-2.0-0. Validation and benchmarks are headless.\n";
 }
 
@@ -3922,8 +3922,9 @@ int main(int argc, char** argv) {
     int kept = 1;
     for (int i = 1; i < argc; ++i) {
         const std::string arg = argv[i];
-        if (arg == "--region=pal") requestedPalTiming = true;
-        else if (arg == "--region=ntsc") requestedPalTiming = false;
+        if (arg == "--region=pal") requestedTimingRegion = 1;
+        else if (arg == "--region=dendy") requestedTimingRegion = 2;
+        else if (arg == "--region=ntsc") requestedTimingRegion = 0;
         else if (arg.compare(0, 9, "--region=") == 0) { std::cerr << "Unsupported region: " << arg << "\n"; return 2; }
         else argv[kept++] = argv[i];
     }

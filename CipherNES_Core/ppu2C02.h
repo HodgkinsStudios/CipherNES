@@ -22,8 +22,10 @@ public:
     uint8_t ppuRead(uint16_t addr, bool readOnly = false);
     void ppuWrite(uint16_t addr, uint8_t data);
 
-    void setPalTiming(bool enabled) { palTiming = enabled; }
-    int preRenderLine() const { return palTiming ? 311 : 261; }
+    void setTimingRegion(uint8_t region) { palTiming = region == 1; dendyTiming = region == 2; }
+    void setPalTiming(bool enabled) { setTimingRegion(enabled ? 1 : 0); }
+    int preRenderLine() const { return (palTiming || dendyTiming) ? 311 : 261; }
+    int vblankStartLine() const { return dendyTiming ? 291 : 241; }
     void reset();
     void clock();
     int16_t currentScanline() const { return scanline; }
@@ -54,6 +56,7 @@ public:
 
 private:
     bool palTiming = false;
+    bool dendyTiming = false;
     uint8_t vsPpuModel = 0xff; // immutable cartridge-derived hardware profile
     bool genieMenu = false;
     std::shared_ptr<Cartridge> cartridge;

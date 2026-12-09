@@ -35,7 +35,7 @@ int main(){
     assert(h.cpuWrite(0xA001,0xF0)&&h.cpuWrite(0x8000,0x20)&&!h.cpuRead(0x7000,d));
     assert(h.cpuWrite(0xA001,0x30)&&h.cpuWrite(0x7001,0xAB));
     for(uint16_t a:{0x7001,0x7401,0x7801,0x7C01})assert(h.cpuRead(a,d)&&d==0xAB);
-    assert(h.cpuRead(0x7200,d)&&d==0);assert(h.cpuWrite(0x7200,0xCD));
+    assert(h.cpuRead(0x7200,d)&&d==0);assert(h.cpuRead(0x7200,d,true,0xA5)&&d==0);assert(h.cpuWrite(0x7200,0xCD));
     assert(h.cpuWrite(0xA001,0xD0)&&!h.cpuRead(0x6000,d));
     // Lower write-only bit cannot enable writes; upper is readable/writable.
     assert(h.cpuRead(0x7001,d)&&d==0);assert(h.cpuWrite(0x7001,0xEF));
@@ -47,6 +47,16 @@ int main(){
     const uint8_t* p=state.data();assert(h.loadState(p,p+state.size())&&p==state.data()+state.size());
     assert(h.cpuRead(0x7001,d)&&d==0xAB);assert(h.cpuRead(0x7200,d)&&d==0xCD);
     assert(h.cpuWrite(0xA001,0xA0)&&h.cpuWrite(0x7200,0x11)&&h.cpuRead(0x7200,d)&&d==0xCD);
+    // Debugger/inspection reads must report the same electrical result without
+    // changing the mapper state, across all protection combinations.
+    for(unsigned protect=0;protect<256;protect+=16) {
+        assert(h.cpuWrite(0x8000,0x20)&&h.cpuWrite(0xA001,protect));
+        for(uint16_t a:{0x6000,0x7001,0x7200,0x7401,0x7e00}) {
+            uint8_t live=0xA5,peek=0xA5;
+            bool liveDrives=h.cpuRead(a,live,false,0xA5),peekDrives=h.cpuRead(a,peek,true,0xA5);
+            assert(liveDrives==peekDrives); if(liveDrives)assert(live==peek);
+        }
+    }
     for(auto path:{"mmc3_empty.nes","mmc3_2k.nes","mmc3_fixed.nes","mmc3_four.nes","mmc6.nes"})std::remove(path);
     std::puts("PASS MMC3 explicit absent/mirrored SRAM, enable/protect, fixed/four-screen mirroring; MMC6 1KiB, two half enables, mirroring, zero/open-bus, write protect, state round trip");
 }

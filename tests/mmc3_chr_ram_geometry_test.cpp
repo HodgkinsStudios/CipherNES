@@ -48,7 +48,14 @@ int main(){
     // Legacy iNES defaults to 8 KiB, explicit no-memory drives open bus,
     // and CHR ROM remains read-only regardless of the RAM register value.
     image("legacy.nes",false,0);Cartridge l("legacy.nes");assert(l.imageValid()&&l.chrMem().size()==8192);
-    reg(l,2,8);assert(l.ppuWrite(0x1000,0x43));reg(l,2,0);assert(rd(l,0x1000)==0x43);
+    // An ordinary 8 KiB CHR-RAM board starts with distinct logical windows.
+    // This is deterministic initialization, not a permanent CHR bypass.
+    for(unsigned bank=0;bank<8;bank++)assert(l.ppuWrite(uint16_t(bank*1024),uint8_t(0x20+bank)));
+    for(unsigned bank=0;bank<8;bank++)assert(rd(l,uint16_t(bank*1024))==uint8_t(0x20+bank));
+    reg(l,2,0);assert(rd(l,0x1000)==0x20);reg(l,2,4);assert(rd(l,0x1000)==0x24);
+    reg(l,2,0);assert(l.ppuWrite(0x1000,0x55));assert(rd(l,0)==0x55);
+    l.resetMapper(true);assert(rd(l,0x1000)==0x24); // distinct bank restored; data retained
+        reg(l,2,8);assert(l.ppuWrite(0x1000,0x43));reg(l,2,0);assert(rd(l,0x1000)==0x43);
     // Older state had an 8 KiB allocation even with this larger NES2 header.
     image("migrate.nes",true,9);Cartridge migrated("migrate.nes");assert(migrated.imageValid());
     reg(l,2,31);std::vector<uint8_t> old;l.saveState(old);const uint8_t* cur=old.data();

@@ -25,6 +25,7 @@ struct APU2A03 {
     void connectBus(Bus* b) { bus = b; }
 
     void setPalTiming(bool enabled);
+    void setTimingRegion(uint8_t region);
     void reset();
     void softReset();
     void clock();
@@ -94,6 +95,7 @@ private:
     // Timing
     // ------------------------------
     bool palTiming = false;
+    bool dendyTiming = false;
     static constexpr double CPU_CLOCK_HZ = 1789773.0; // NTSC CPU clock
 
     double sampleRate = 44100.0;

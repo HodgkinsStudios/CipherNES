@@ -7,9 +7,9 @@
 #include <sstream>
 #include <string>
 int main(int argc,char** argv) {
-    if (argc < 2 || argc > 3) {std::cerr << "usage: input_sequence_probe ROM [pal]\n";return 2;}
+    if (argc < 2 || argc > 3) {std::cerr << "usage: input_sequence_probe ROM [pal|dendy|ntsc]\n";return 2;}
     auto* h=ciphernes_create(); if(!h)return 2;
-    if(argc==3 && std::string(argv[2])=="pal")ciphernes_set_pal_timing(h,1);
+    if(argc==3){std::string region=argv[2]; if(region!="pal" && region!="dendy" && region!="ntsc"){ciphernes_destroy(h);return 2;} ciphernes_set_timing_region(h,region=="dendy"?2:region=="pal"?1:0);}
     if(!ciphernes_load_rom(h,argv[1])){ciphernes_destroy(h);return 3;}
     uint64_t frame=0;int16_t audio[4096];std::string line;int rc=0;
     while(std::getline(std::cin,line)) {

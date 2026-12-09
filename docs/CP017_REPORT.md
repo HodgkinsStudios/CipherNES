@@ -1,0 +1,7 @@
+# CP017 — problem ROM startup verification only
+
+Restored CP016 checkpoint archive SHA-256 `e7e404b99bd984361980e4bf7db0544b72d58f1f04cbb6a886949b42f11eb4ed`, matching Drive metadata. All eight internal manifest entries and ZIP integrity verified. Clean source extraction. Core/test files byte-identical to the CP014 clean build, reused probe SHA-256 `c2b478bc1e35adf74fe101236089c32a0598aa474ef1d3be59ce0362de037c5d`. All selected ROM hashes matched prior register. No core or frontend changes; inherited 57/57 regressions and AccuracyCoin 147/147 (not rerun). No GitHub changes.
+
+49 completed visually reviewed exact-hash runs, 19 new primary startup PASS promotions. 1200 NTSC frames, repeated Start pulses and samples every 60 frames. 49/49 completed with zero exit; 30 retain INCONCLUSIVE. Ten mapper conversion cases and three previously flagged long intros were deferred. Static black/green or corrupted output is not sufficient to distinguish unsupported hardware from malformed ROM. Audio-only demo requires suitable audio verification. Individual milestones, hashes and prior/current verdicts in CSV. No ROMs or raw frames included. Verification gains, not hardware fixes or full gameplay certification. 0 selected runs not included in this checkpoint; not counted or promoted without completed reviewed evidence.
+
+Primary 5440 PASS / 50 GRAPHICS_FAIL / 18 LOAD_FAIL / 345 INCONCLUSIVE = 5853 (92.94%); 413 unresolved (61 MMC3). Excluded 1447 unresolved and 310 diagnostic verdicts unchanged. Only compatibility problem ROMs remain in scope.

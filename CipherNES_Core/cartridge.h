@@ -26,6 +26,7 @@ public:
     uint16_t prgBanks() const { return prgBankCount; }
     uint16_t chrBanks() const { return chrBankCount; }
     bool isVsUniSystem() const { return vsUniSystem; }
+    bool usesVsZapper() const { return vsZapper; }
     uint8_t vsPpuModel() const { return vsPpu; }
     bool defaultsToFamilyKeyboard() const { return familyKeyboardDefault; }
 
@@ -104,6 +105,7 @@ private:
     bool valid = false;
     bool familyKeyboardDefault = false;
     bool vsUniSystem = false;
+    bool vsZapper = false;
     uint8_t vsPpu = 0xff;
 
     uint16_t mapper = 0;

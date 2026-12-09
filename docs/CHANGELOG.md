@@ -1,5 +1,92 @@
 # CipherNES release notes
 
+## v1.2.2.1
+
+- Incorporates CP008–CP025: MMC3/MMC6 and Action 53 memory geometry, mapper 34 extended BNROM, SS88006 RAM/IRQ, NROM CHR RAM, T9552 address scrambling and standard MMC3 CHR-RAM startup mapping.
+- Scoped mapper 198 Waixing-F support for three verified Tenchi title screens; scoped VS Namco 108 (mapper 206), RGB PPU, motherboard RAM and serial Zapper for Freedom Force attract mode; experimental manual Dendy timing.
+- Compatibility: **5,460/5,853 (93.29%)**, +148 since v1.2.2; 50 graphics failures, 18 load failures and 325 inconclusive (393 unresolved). MMC3 archive: 1,365/1,406 (97.08%), 41 unresolved. Historical screening plus targeted retests, not a full gameplay sweep.
+- CP025 evidence: exact 147/147 AccuracyCoin and 60/60 ROM-free regressions; diagnostic counts unchanged. API 20, state format 23. Back up old states; corrected mapper identities may reject them, and actual legacy-file migration is not certified. Dendy physical hardware, full arcade controls and first Tenchi post-Start graphics remain unresolved or unverified.
+- Linux x86-64 source and binary release with checksums; no ROMs or BIOS bundled. See [accuracy](ACCURACY.md), [compatibility](COMPATIBILITY.md), [verification history](VERIFICATION_HISTORY.md) and [user guide](USER_GUIDE.md).
+
+### Development CP025
+
+- Verified VS Namco 108 profile (mapper 206), RGB palette, four-screen motherboard RAM, mirrored work RAM, and serial lightgun reports. One new startup PASS: Freedom Force (VS). All 60 ROM-free regressions and exact AccuracyCoin; full cabinet input/play remains unverified.
+
+### Development CP024
+
+- Third Chinese Tenchi variant identified as compatible with mapper 198 from shared PRG banks and controlled runtime tests; exact stored-image metadata normalization only, one new title/menu PASS. First variant post-Start graphics corruption unresolved; 59/59 ROM-free regressions and exact AccuracyCoin.
+
+### Development CP023
+
+- Experimental distinct Dendy timing (manual region selection, 312 lines, 3 PPU dots/CPU cycle, delayed vblank), additive API20 timing functions, state format 23.
+- Standard 8 KiB MMC3 CHR-RAM deterministic initial mapping; one original ROM title/menu PASS, 103 matched startup controls, 59/59 ROM-free tests, exact AccuracyCoin. No full gameplay certification.
+
+### Development CP022
+
+- Added scoped 640 KiB mapper 198 Waixing-F support and exact legacy header normalization; two verified original-ROM title passes, 58/58 ROM-free regressions and exact AccuracyCoin. Gameplay remains unverified.
+
+### Previous local CP021
+
+- Added a separate forensic MMC3 integrity register for all 46 remaining primary problems, with exact historical catalogue identities, external hardware metadata and local byte-level evidence. No startup status, exclusion policy or core change.
+
+### Previous local CP020
+
+- Capcom OST functional player startup verified, one confirmed CHR dump graphics defect and two IRQ-sensitive modified ROMs diagnosed. No retained core changes.
+
+### Previous local CP019
+
+- Six additional verified MMC3 title/menu startup passes, using dense extended sampling. No retained core changes.
+
+### Previous local CP018
+
+- All 61 remaining primary MMC3 problem ROMs retested; eight new verified startup passes; no core changes.
+
+### Previous local CP017
+
+- 19 additional verified problem ROM startup gains; no core changes.
+
+### Previous local CP016
+
+- 18 additional verified problem ROM startup gains; no core changes.
+
+### Previous local CP015
+
+- Nine additional verified problem ROM startup gains; no core changes.
+
+### Previous local CP014
+
+- 17 verified problem ROM startup gains; no core changes.
+
+### Previous local CP013
+
+- Explicit mapper 4:5 T9552 address scrambling, mirrored control register, state migration.
+- King's Quest V and Kabuki US extended startup verification gains; 57/57 ROM-free regressions and exact 147/147 AccuracyCoin.
+
+### Previous local CP012
+
+- NROM explicit NES 2.0 volatile CHR RAM geometry and physical mirroring; absent CHR RAM undriven, oversized geometry rejected. Legacy iNES behavior preserved.
+- 56/56 ROM-free regressions, exact AccuracyCoin reference, three startup verification gains from 119 unresolved NROM images.
+
+### Previous local CP011
+
+- SS88006 mapper 18 PRG RAM geometry and $9002 access/write protection; IRQ asserted on borrow rather than on zero; tagged latch in unused state byte bits with old-state fallback.
+- 55/55 ROM-free regressions, exact 147/147 AccuracyCoin. 26 startup verification gains; all 19 primary mapper18 images now have recorded startup passes.
+
+### Previous local CP010
+
+- Optional mapper34 NES 2.0 PRG RAM, NINA register overlay independent of RAM, oversize BNROM full latch and widened bank count.
+- 54/54 ROM-free regressions, exact 147/147 AccuracyCoin. 15 new startup passes (one hardware fix; 14 verification gains).
+
+### Previous local CP009
+
+- Action 53 explicit NES 2.0 volatile CHR RAM and optional PRG RAM geometry, physical aliasing and absent-memory behavior; configured geometry retained on state restoration.
+- 53/53 ROM-free regressions and exact 147/147 AccuracyCoin on both builds; test28 failure #2 unchanged. 14 startup verification gains, 5,331/5,853 (91.08%). No commercial hardware-caused fix established.
+
+### Previous local CP008
+
+- MMC3 extended bank-count arithmetic and full-width fixed bank indices; MMC6 non-mutating inspection reads reproduce RAM zero/open-bus behavior. State format unchanged.
+- 53/53 ROM-free regressions; exact AccuracyCoin 147/147. 17 primary MMC3 images tested against both cores, five verification gains; 5,317/5,853 (90.84%). Nine diagnostic images tested under 13 profiles per build; verdicts unchanged.
+
 ## v1.2.2
 
 ### Hardware improvements

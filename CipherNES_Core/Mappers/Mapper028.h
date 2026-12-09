@@ -9,7 +9,9 @@
 class Mapper028 final : public Mapper {
 public:
     uint32_t capabilities() const override { return MAPPER_CAP_MIRRORING; }
-    Mapper028(uint16_t prgBanks, uint16_t chrBanks) : Mapper(prgBanks, chrBanks) { reset(); }
+    Mapper028(uint16_t prgBanks, uint16_t chrBanks, uint32_t prgRamBytes = 8192u,
+              uint32_t chrRamBytes = 32768u)
+        : Mapper(prgBanks, chrBanks), prgRamBytes(prgRamBytes), chrRamBytes(chrRamBytes) { reset(); }
 
     void reset() override;
     bool cpuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
@@ -25,6 +27,8 @@ private:
     void calculatePrgBanks(uint16_t& low, uint16_t& high) const;
     uint16_t normalizePrgBank(int bank) const;
 
+    const uint32_t prgRamBytes;
+    const uint32_t chrRamBytes;
     uint8_t selectedRegister = 0;
     uint8_t chrBank = 0;
     uint8_t innerPrgBank = 0x0F;

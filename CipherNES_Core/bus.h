@@ -61,7 +61,13 @@ struct Bus {
     // Kept derived from systemClockCounter for save-state compatibility.
     uint8_t cpuClockDivider = 0;
     bool palTiming = false;
-    void setPalTiming(bool enabled) { palTiming = enabled; ppu.setPalTiming(enabled); apu.setPalTiming(enabled); }
+    bool dendyTiming = false;
+    uint8_t timingRegion() const { return dendyTiming ? 2 : palTiming ? 1 : 0; }
+    void setTimingRegion(uint8_t region) {
+        palTiming = region == 1; dendyTiming = region == 2;
+        ppu.setTimingRegion(region); apu.setTimingRegion(region);
+    }
+    void setPalTiming(bool enabled) { setTimingRegion(enabled ? 1 : 0); }
     int cpuCyclesRemaining = 0;
     bool nmiPending = false; // edge-latched NMI pending for CPU
     uint8_t ppuCtrlNmiDelay = 0;

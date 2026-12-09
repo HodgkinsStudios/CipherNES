@@ -76,6 +76,10 @@ void MapperMmc3Variant::reset(bool hardReset) {
     if (mapperNumber == 208) { mapper208Prg = 0x11; variantMirror = 1; }
     if (mapperNumber == 215) exRegs[1] = 0x0F; // documented outer-bank reset value
 
+    if (mapperNumber == 198) {
+        // Experimental Waixing-F model: fixed PRG slots, unlike MMC3 inversion.
+        bankRegs[6] = 0; bankRegs[7] = 1;
+    }
     if (mapperNumber == 199) {
         exRegs[0] = 0xFE;
         exRegs[1] = 0xFF;
@@ -98,6 +102,11 @@ uint16_t MapperMmc3Variant::innerPrg(uint8_t slot) const {
     const uint16_t count = std::max<uint16_t>(1, uint16_t(prgBanks * 2u));
     const uint16_t last = mapperNumber == 176 ? 0x3Fu : uint16_t(count - 1u);
     const uint16_t second = mapperNumber == 176 ? 0x3Eu : (count > 1 ? uint16_t(count - 2u) : 0u);
+    if (mapperNumber == 198) {
+        if (slot == 0) return bankRegs[6];
+        if (slot == 1) return bankRegs[7];
+        return slot == 2 ? second : last;
+    }
     if (!prgMode) {
         if (slot == 0) return bankRegs[6];
         if (slot == 1) return bankRegs[7];
@@ -111,6 +120,7 @@ uint16_t MapperMmc3Variant::innerPrg(uint8_t slot) const {
 }
 
 uint16_t MapperMmc3Variant::innerChr(uint8_t slot) const {
+    if (mapperNumber == 198 && std::all_of(bankRegs, bankRegs + 6, [](uint8_t v){ return v == 0; })) return slot;
     const uint16_t r0 = uint16_t(bankRegs[0] & 0xFEu);
     const uint16_t r1 = uint16_t(bankRegs[1] & 0xFEu);
     uint16_t map[8];
@@ -429,7 +439,7 @@ void MapperMmc3Variant::observeMmc3Write(uint16_t a, uint8_t d) {
         updateTlsromNametables();
     } else if ((a & 0xE001u) == 0x8001u) {
         const uint8_t reg = uint8_t(bankSelect & 7u);
-        bankRegs[reg] = d;
+        bankRegs[reg] = (mapperNumber == 198 && reg >= 6) ? (d & (d >= 0x40 ? 0x4F : 0x3F)) : d;
         if (reg < 6) updateTlsromNametables();
     }
 }
@@ -465,6 +475,9 @@ void MapperMmc3Variant::cpuFilterRead(uint16_t a, uint8_t& d) {
 }
 
 bool MapperMmc3Variant::cpuMapRead(uint16_t a, uint32_t& m) {
+    if (mapperNumber == 198 && a >= 0x5000u && a < 0x6000u) {
+        m = Mapper::PRG_RAM_FLAG | (0x2000u + (a & 0xFFFu)); return true;
+    }
     if (a < 0x8000u) return (mapperNumber == 176 || mapperNumber == 37 || mapperNumber == 115) ? false : core.cpuMapRead(a, m);
     const uint8_t slot = uint8_t((a - 0x8000u) >> 13);
     uint32_t page = transformPrgPage(innerPrg(slot), slot);
@@ -475,6 +488,9 @@ bool MapperMmc3Variant::cpuMapRead(uint16_t a, uint32_t& m) {
 }
 
 bool MapperMmc3Variant::cpuMapWrite(uint16_t a, uint32_t& m, uint8_t d) {
+    if (mapperNumber == 198 && a >= 0x5000u && a < 0x6000u) {
+        m = Mapper::PRG_RAM_FLAG | (0x2000u + (a & 0xFFFu)); return true;
+    }
     const auto writeCore = [&](uint16_t target, uint8_t value) -> bool {
         if (target >= 0x8000u) observeMmc3Write(target, value);
         return core.cpuMapWrite(target, m, value);
