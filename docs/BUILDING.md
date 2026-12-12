@@ -21,9 +21,9 @@ CIPHERNES_LTO=0 CIPHERNES_JOBS=4 ./build_ubuntu.sh
 ./build/ubuntu/bin/CipherNES
 ```
 
-The command targets Ubuntu 24.04; older distributions may use `libgtk-3-0` instead of `libgtk-3-0t64`. GTK3 is dynamically loaded for the native desktop chooser; `zenity` or `kdialog` is a fallback. `./run_ciphernes.sh` launches an existing build. The Linux executable uses host SDL2/zlib runtime libraries. CP077 dynamically loads Cairo for system sans-serif text; if unavailable, the existing bitmap font fallback remains usable. GIO is optional for reading the GNOME desktop color-scheme at launch; Light and Dark can be selected explicitly. No font assets or Cairo/GIO development headers are bundled or required.
+The command targets Ubuntu 24.04; older distributions may use `libgtk-3-0` instead of `libgtk-3-0t64`. GTK3 is dynamically loaded for the native desktop chooser; `zenity` or `kdialog` is a fallback. `./run_ciphernes.sh` launches an existing build. The Linux executable uses host SDL2/zlib runtime libraries. The desktop frontend dynamically loads Cairo for system sans-serif text; if unavailable, the existing bitmap font fallback remains usable. GIO is optional for reading the GNOME desktop color-scheme at launch; Light and Dark can be selected explicitly. No font assets or Cairo/GIO development headers are bundled or required.
 
-Code::Blocks users can open `CipherNES_Ubuntu.cbp` and build Release. Its output is `build/codeblocks/CipherNES`. The shell build enables portable link-time optimization (LTO) by default; set `CIPHERNES_LTO=0` for faster local compilation. CP072 compared both configurations with exact-output probes and headless benchmarks; see [CP072 report](CP072_REPORT.md). No CPU-specific instructions or fast-math are required.
+Code::Blocks users can open `CipherNES_Ubuntu.cbp` and build Release. Its output is `build/codeblocks/CipherNES`. The shell build enables portable link-time optimization (LTO) by default; set `CIPHERNES_LTO=0` for faster local compilation. Controlled performance testing compared both configurations with exact-output probes and headless benchmarks; see [Mapper PRG optimization and LTO report](CP072_REPORT.md). No CPU-specific instructions or fast-math are required.
 
 ## Per-user data paths
 
@@ -43,7 +43,7 @@ Run `CIPHERNES_JOBS=4 bash tests/build_all_regressions.sh` for all 65 ROM-free h
 
 ## Release automation
 
-The `.github/workflows/release-v1.3.yml` workflow is prepared for manual dispatch on main only, after explicit publication authorization. It validates the version and documentation, runs the ROM-free regressions, builds and packages the selected commit on Ubuntu 24.04 x86-64, and publishes Linux and source ZIPs with SHA-256 checksums. An explicit confirmation input is required; existing releases or tags are not overwritten. External ROM fixtures are not bundled or executed by public CI. No remote workflow was run during local preparation. See [CP078 release verification](CP078_REPORT.md) for the final candidate checks. Local builds are not a substitute for the Ubuntu 24.04 CI package.
+The `.github/workflows/release-v1.3.yml` workflow is supports confirmed manual dispatch on the main branch and the explicit release-commit trigger. It validates the version and documentation, runs the ROM-free regressions, builds and packages the selected commit on Ubuntu 24.04 x86-64, and publishes Linux and source ZIPs with SHA-256 checksums. An explicit confirmation input is required; existing releases or tags are not overwritten. External ROM fixtures are not bundled or executed by public CI. No remote workflow was run during local preparation. See [v1.3 release verification](CP078_REPORT.md) for the final candidate checks. Local builds are not a substitute for the Ubuntu 24.04 CI package.
 
 ## Source hygiene
 
