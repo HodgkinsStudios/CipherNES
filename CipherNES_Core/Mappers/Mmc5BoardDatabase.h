@@ -16,6 +16,10 @@ inline Mmc5Board mmc5LegacyBoard(uint32_t crc) {
         case 0x15FE6D0Fu: case 0xFE3488D1u: case 0x1CED086Fu:
         case 0x6396B988u: case 0x9C18762Bu: case 0xEEE9A682u:
         case 0x8CE478DBu: case 0x39F2CE4Bu: case 0xACA15643u:
+        // CP032: L'Empereur alternate (one PRG byte differs from 9C18762B;
+        // identical CHR). Exact payload; ETROM trial reaches the scenario
+        // menu, whereas EKROM and EWROM trials stall. See CP032_REPORT.md.
+        case 0x26533405u:
             return Mmc5Board::ETROM;
         case 0x6F4E4312u: case 0xF540677Bu: case 0xF011E490u:
         case 0x184C2124u:

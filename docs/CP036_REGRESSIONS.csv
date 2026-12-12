@@ -1,0 +1,213 @@
+test,exit,log
+axrom_extended_bank_test,0,"PASS 8192 AxROM extended-bank reads; mirroring, state and reset
+"
+axrom_trainer_test,0,"PASS AxROM trainer preload, hard/soft reset, state, explicit RAM mirroring and absent RAM
+"
+cartridge_payload_test,0,"PASS legacy mapper identity: 4400 rejected near-matches and unrelated mapper33 fixture
+PASS NROM identity: 4400 rejected near-matches and unrelated mapper64 fixture
+PASS A9711 identity: 4400 rejected near-matches and unrelated mapper1 fixture
+PASS NeCo/WIN legacy stamp: complete geometry, exact signature, truncation and trailing-data guards
+PASS exact legacy header repair: 114400 rejected near matches
+Truncated cartridge payload: declared 40976 bytes, got 40975 bytes
+Truncated cartridge payload: declared 41488 bytes, got 40976 bytes
+Truncated cartridge payload: declared 88121360 bytes, got 40976 bytes
+Truncated cartridge payload: declared 40976 bytes, got 40975 bytes
+Truncated cartridge payload: declared 40976 bytes, got 40975 bytes
+"
+dendy_timing_test,0,"PASS Dendy 3:1 CPU/PPU, 312 lines, delayed vblank/NMI, OAM, no odd skip, 4409 audio samples/5 frames, region isolation and v22 compatibility, tape clock
+"
+discrete_board_test,0,"PASS Mapper 15 strict PRG modes / CHR protection, declared legacy conversion RAM and trainer preload, state roundtrip and explicit NES2 RAM geometry
+PASS AxROM one-screen startup and latch, PRG bank selection, CHR RAM, explicit absent SRAM, unknown legacy CHR ROM preserved
+PASS CNROM absent SRAM, 2 KiB mirrors, legacy SRAM and CHR banks; all 32 UxROM PRG banks and fixed last bank
+"
+family_basic_tape_test,0,"PASS 9216 matrix column checks, all 72 SDL mappings, NTSC/PAL cycle pulses, WAV/native validation, duration cap, cross-clock playback, actual 6502 recording, API conflicts and state round-trip
+"
+family_basic_test,0,"PASS NES2 2 KiB and 4 KiB mirroring, absent SRAM, keyboard bus and matrix, v14/v13 state and API
+"
+ffe_board_test,0,"PASS FFE eight latch modes, GNROM/UN1ROM, mirror/CHR protection, trainer placement, 4 WRAM banks, 2M/4M registers, CHR nametables, MMC4 latches, PA12 IRQ, independent DRAM, register shadows, state migration and FDS byte IRQ
+"
+game_genie_boot_test,0,"PASS Game Genie: 16,384 firmware mirrors, 8,192 CHR gate addresses, register/compare/duplicate/layer semantics, mapper passthrough, ephemeral state and invalid import
+"
+legacy_board_test,0,"PASS UxROM absent SRAM, 2KiB mirrors, explicit bus conflict and legacy submapper default
+"
+legacy_fixed_mirroring_test,0,"PASS legacy fixed mirroring identity gates and unrelated header preservation: 3482 checks
+"
+mapper113_mirror_test,0,"PASS mapper 113 PRG mirror and state board mismatch rejection
+"
+mapper18_board_test,0,"PASS mapper18: 4 RAM geometries, all protect states, register mirrors, save migration, 4 IRQ widths and borrow timing
+"
+mapper198_waixing_f_test,0,"PASS mapper198 scoped geometry, PRG slots, CHR RAM, SRAM protection, scratch RAM, state and negative controls
+"
+mapper28_board_test,0,"PASS mapper 28: 1,572,864 bank combinations, mirroring, 32KiB CHR RAM, soft reset, state, cartridge bus conflicts absent, explicit NES2 RAM geometry and aliases
+"
+mapper34_board_test,0,"PASS mapper 34: explicit NINA/BNROM RAM population, mirrors, register overlay, bank decode, 1280 oversize latch checks, state roundtrip
+"
+mmc1_chr_ram_geometry_test,0,"PASS MMC1 explicit volatile CHR RAM geometry, banks, open bus and state
+"
+mmc1_hardwired_mirror_test,0,"PASS 1304 MMC1 hardwired/dynamic mirror, PRG/CHR, state and reset checks
+"
+mmc1_startup_test,0,"PASS MMC1 deterministic contiguous startup, split banking, serial reset, mapper reset
+"
+mmc2_mmc4_latch_test,0,"PASS 3164 MMC2/MMC4 CHR reads; trigger ordering, address ranges, no write clock, independence and state
+"
+mmc2_mmc4_ram_test,0,"PASS 253952 MMC2/MMC4 PRG-RAM decode/mirror checks, open bus, trainer, PRG and state
+"
+mmc3_chr_ram_geometry_test,0,"PASS MMC3 CHR RAM geometry: 12288 register/inversion cases, 1/8/32/256 KiB; sub-KiB mirror; absent/legacy/ROM; state round-trip
+"
+mmc3_mcacc_test,0,"PASS MC-ACC submapper 3 falling-edge divide-by-8, reload phase, disabled counting, state restoration, Sharp/NEC unchanged
+"
+mmc3_mmc6_board_test,0,"PASS MMC3 explicit absent/mirrored SRAM, enable/protect, fixed/four-screen mirroring; MMC6 1KiB, two half enables, mirroring, zero/open-bus, write protect, state round trip
+"
+mmc3_prg_address_lines_test,0,"PASS MMC3 six PRG address bits, fixed slots, both banking modes, legacy extension retained
+"
+mmc3_t9552_test,0,"PASS T9552: 8 patterns, 2 PRG geometries, PRG and CHR inversion, mirrors, power/soft reset, state roundtrip
+"
+mmc5_bus_test,0,"IRQ at PPU read: line=11 dot=4
+IRQ at PPU read: line=10 dot=4
+IRQ at PPU read: line=10 dot=4
+IRQ at PPU read: line=10 dot=4
+PASS real PPU fetch stream, 4 IRQs, final line=10 dot=4
+PASS real CPU bus PPUSTATUS read observation and debug-peek isolation
+PASS full cartridge and PPU bus ExRAM mapping in every mode
+"
+mmc5_precision_test,0,"PASS 240 Hz length clock, exact die-derived divider boundary, halt/enable
+PASS all 32 MMC5 length reload values including $1C zero
+PASS envelope clocks and periods below eight remain audible
+PASS ExRAM PPU nametable writes and aliases in all four modes
+PASS split initial attribute rows and disable latches
+PASS CHR set A all four modes and all eight slots
+PASS audio divider save-state phase round trip
+PASS CHR set B modes, 8x16 sprite/background selection and PPUDATA last-set access
+PASS $5130 is latched per CHR register write
+9/9 precision groups passed
+"
+mmc5_raster_test,0,"PASS IRQ at fourth read; disabled pending, late enable, level acknowledgement
+PASS long repeated address cannot count multiple scanlines
+PASS three idle M2 edges and NMI-vector reset
+PASS exact PPUSTATUS and PPUMASK transition snooping
+PASS pending across idle, line-zero acknowledgement, 241st boundary reset
+PASS split prefetch columns, side threshold, palette, CHR, PPUDATA isolation
+PASS extended attribute palette and upper CHR bank
+PASS save-state round trip during armed scanline boundary
+PASS all 65536 multiplier combinations
+PASS ExRAM CPU access modes and quadrant/fill routing
+PASS PCM DAC hold, IRQ gate, acknowledge and ROM read-mode selection
+PASS expansion pulse length/status/enable transitions (not exact phase)
+12/12 raster/register groups passed
+"
+mmc5_reset_peek_test,0,"PASS cold ExRAM protection and selective soft reset: PRG/CHR, CIRAM, ExRAM, fill, multiplier
+PASS soft reset gates IRQ outputs without clearing pending state, retains pulse and DAC
+PASS debugger reads of IRQ status and NMI vector do not mutate mapper
+PASS debugger ROM/PCM reads have no DAC or IRQ side effects
+PASS full CPU open bus for write-only registers, absent WRAM and CPU-inaccessible ExRAM
+"
+mmc5_timer_test,0,"PASS timer high-byte preload, 256 M2 edges, peek, acknowledgement, one-shot stop
+PASS timer boundary counts, zero stop, live counter byte writes
+PASS independent raster/PCM/timer IRQs, M2 reset clears timer
+PASS active and pending timer state round trip, Pass 3 state without timer tail
+PASS letterless MMC5 revision reports zero and leaves timer addresses unmapped
+PASS real PPU/CPU bus M2 timer and whole-machine state round trip
+"
+mmc5_wram_test,0,"PASS ELROM absent SRAM/open bus
+PASS EKROM 8KiB aliases, missing chip, write protection
+PASS ETROM chip select, 16K windows, SRAM and ExRAM persistence; volatile RAM cleared
+PASS EWROM 32KiB bank independence and open bus
+PASS NES2 mixed 8K NVRAM+32K volatile
+PASS exact DiskDude signature repair
+PASS migration of 8K+ExRAM save into 32K layout
+PASS CP032 exact alternate ETROM identity, 32 single-bit CRC near-matches rejected
+8/8 synthetic test groups passed
+"
+namco163_peek_test,0,"PASS Namco legacy metadata: complete declared payload and archival tail equivalent, truncated payload rejected
+PASS Namco 163 non-mutating peeks, 266240 mirrored data/IRQ port checks, real read increment/saturation, state stability and IRQ acknowledge
+Truncated cartridge payload: declared 262160 bytes, got 262159 bytes
+"
+nrom_chr_ram_geometry_test,0,"PASS NROM NES2 CHR RAM: eight geometries, mirrors, open bus, legacy states, iNES and CHR ROM
+Unsupported NROM CHR RAM geometry
+"
+nsf_extended_test,0,"NSFe metadata and bounded backward/forward seeking PASS
+chip 0 PCM 32106720 stem 32106720
+chip 1 PCM 37223118 stem 37223118
+chip 2 PCM 84520355 stem 84520355
+chip 3 PCM 27786676 stem 27786676
+chip 4 PCM 82388644 stem 82388644
+chip 5 PCM 29501554 stem 29501554
+Simultaneous six expansion chip buses PASS
+NSF2 required metadata tail and truncation checks PASS
+IRQ timer handler count 6979
+nonreturning INIT 128 129 PLAY 49 count 49
+NSF2 IRQ/nonreturning/PLAY suppression, stereo isolation, scope, log, 12 WAV exports and cancellation PASS
+"
+nsf_runtime_test,0,"NSF header, default and track reset, 100 Hz cadence, PCM, stop, rejection, banks and mode switching passed
+"
+nsf_timing_test,0,"22050 Hz: 22014 samples, 199 PLAY calls, 873 pulse crossings
+32000 Hz: 31948 samples, 200 PLAY calls, 873 pulse crossings
+44100 Hz: 44028 samples, 199 PLAY calls, 873 pulse crossings
+48000 Hz: 47922 samples, 200 PLAY calls, 873 pulse crossings
+96000 Hz: 95843 samples, 200 PLAY calls, 873 pulse crossings
+Original: 44028 samples / 437 crossings / 100 calls; half clock: 219 crossings / 100 calls; half tempo: 437 crossings / 50 calls; linked 2x: 873 crossings / 200 calls
+NSF independent timing, continuity, bounds, sample rates, track/mode isolation passed
+"
+nsf_wav_test,0,"WAV header and signed PCM passed
+"
+pal_dma_boundary_test,0,"NTSC: 386 sample fetches, 282 mid-instruction, 3384 queued-mid dots
+PAL: 391 sample fetches, 0 mid-instruction, 1788 queued-mid dots
+PASS 2A07 DMC instruction-boundary arbitration, 2A03 unchanged
+"
+pal_dma_controller_integration_test,0,"PAL port 1: 1024 reports, 0 corrupt, 1751 sample fetches, 1323 during OAM DMA
+PAL port 2: 1024 reports, 0 corrupt, 1751 sample fetches, 1323 during OAM DMA
+PASS PAL controller reports with overlapping DMC and OAM DMA
+"
+pal_dma_joypad_alias_test,0,"PASS PAL opposite-joypad DMA alias clock suppression; same-port and NTSC controls
+"
+pal_ppu_test,0,"PASS PAL late-vblank OAM refresh range, port restrictions, address stepping, red/green emphasis swap
+"
+pal_timing_test,0,"PASS PAL 5:16 divider, 312 lines, no odd skip, audio 4409 samples/5 frames, save-state deterministic replay and region isolation
+"
+pal_video_border_test,0,"PASS 2C07 fixed black top/side border; NTSC unaffected
+"
+power_pad_test,0,"PASS Power Pad 49152 serial cases, Family Trainer 32768 matrix cases, NTSC/PAL bus clocks, 6502 polling, peeks, state v20/v22, API and conflict checks
+"
+ppu_oam_dma_port_test,0,"PASS $4014 full transfers (crossing blanking: 217 written, 39 untouched)
+PASS NTSC all 256 blocked addresses (CPU and DMA) and physical attribute bits
+PASS PAL all 256 blocked addresses (CPU and DMA) and physical attribute bits
+PASS DMA OAM port access, rendering restriction, address wrap, attribute and open bus
+"
+ppu_ppudata_increment_test,0,"PASS $2007 scroll increment: 34572 register checks
+"
+ppu_video_pipeline_test,0,"PASS NTSC video output dot 4, grayscale at output, last 3 pixels, pipeline state
+"
+sachen_bus_matrix_test,0,"PASS Sachen full cartridge/PPU bus matrix: 177882 checks
+"
+sachen_latch_test,0,"PASS SA-015 / SA-020A register decode, partial open bus, non-mutating peek, CHR/PRG banking, nametable wiring and serialized state
+"
+sunsoft3_irq_test,0,"PASS 65536 Sunsoft-3 IRQ address-decode cases, pause/underflow/latch, state and banks
+"
+unif_nrom_test,0,"PASS UNIF NROM-128/256 chip geometry, mirroring input, no SRAM, CHR ROM, malformed layout rejection
+UNIF: unsupported NROM chip geometry or mirroring: nrom_fixture.unif
+UNIF: unsupported NROM chip geometry or mirroring: nrom_fixture.unif
+UNIF: unsupported NROM chip geometry or mirroring: nrom_fixture.unif
+UNIF: unsupported NROM chip geometry or mirroring: nrom_fixture.unif
+UNIF: battery RAM unsupported for this board mapping: nrom_fixture.unif
+UNIF: unsupported NROM chip geometry or mirroring: nrom_fixture.unif
+"
+uxrom_extended_bank_test,0,"PASS UxROM: all 6144 latch cases (8 geometries x 3 submappers x 256 writes), 1/2/4 MiB NES2 cartridge loads, bus conflicts and one-byte state
+"
+vaus_protocol_test,0,"PASS Vaus 1024 region/position cases; conversion timing, busy strobes, held OUT0, Q0, pins, API and v19/v20 states
+"
+vs_mapper99_test,0,"PASS fixed PRG sockets, padded alternate bank, absent sockets and CHR latch
+PASS Vs. header isolation, four-screen, dedicated mirrored RAM, state, idle port bits and home NES control
+"
+vs_namco108_zapper_test,0,"PASS VS Namco108 banking, arcade RAM, metadata isolation, RGB/four-screen, state and serial gun report
+Unsupported Mapper 206 board profile
+Unsupported Mapper 206 board profile
+Unsupported Mapper 206 board profile
+"
+vs_rgb_ppu_test,0,"PASS all documented VS RGB palette models, emphasis, grayscale, register swap, signatures, fixed frame length, save state and metadata isolation
+"
+vs_sunsoft3_board_test,0,"PASS VS Sunsoft-3 motherboard profile, mirroring isolation, RGB, idle input and state
+"
+vs_unrom_board_test,0,"PASS VS UNROM board profile, fixed VRAM, RGB model, mapper banking, legacy/home/dual isolation and state
+"
+zapper_test,0,"PASS Zapper both ports, live PPU beam, light decay, darkness, offscreen, trigger, pad, viewport, API/state v16/v17/v18
+"

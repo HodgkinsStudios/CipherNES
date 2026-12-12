@@ -4,7 +4,7 @@
 
 ## Run a published binary
 
-Download the [Linux x86-64 release](https://github.com/HodgkinsStudios/CipherNES/releases/latest) and its `SHA256SUMS.txt`. To verify a downloaded archive, run `sha256sum CipherNES-v1.2.2.1-linux-x86_64.zip` and compare the result with the corresponding checksum. Extract the verified archive, enter its directory and run `./run_ciphernes.sh`. No compiler is required. On Ubuntu 24.04 install `libsdl2-2.0-0`, `zlib1g` and optionally `libgtk-3-0t64` for the native chooser. For older distributions with incompatible system libraries, build locally.
+Download the [Linux x86-64 release](https://github.com/HodgkinsStudios/CipherNES/releases/latest) and its `SHA256SUMS.txt`. To verify a downloaded archive, run `sha256sum CipherNES-v1.2.3-linux-x86_64.zip` (substitute the actual downloaded version) and compare the result with the corresponding checksum. Extract the verified archive, enter its directory and run `./run_ciphernes.sh`. No compiler is required. On Ubuntu 24.04 install `libsdl2-2.0-0`, `zlib1g` and optionally `libgtk-3-0t64` for the native chooser. For older distributions with incompatible system libraries, build locally.
 
 ## Build from source
 
@@ -41,7 +41,7 @@ Run `CIPHERNES_JOBS=4 bash tests/build_all_regressions.sh` for all 60 ROM-free h
 
 ## Release automation
 
-The `.github/workflows/release-v1.2.2.1.yml` workflow runs on the authorized main push introducing that workflow, or by manual dispatch on main. It validates the version, checks documentation counts and runs the ROM-free regressions, builds and packages the selected commit on Ubuntu 24.04 x86-64, and publishes a Linux ZIP, source ZIP and SHA-256 checksums only after the checks succeed. It does not overwrite an existing release or tag. AccuracyCoin and other external fixtures are not bundled or executed by the public CI. The published release is immutable for this documentation-only update.
+The `.github/workflows/release-v1.2.3.yml` workflow is prepared for manual dispatch on main only, after explicit publication authorization. It validates the version and documentation, runs the ROM-free regressions, builds and packages the selected commit on Ubuntu 24.04 x86-64, and publishes Linux and source ZIPs with SHA-256 checksums. An explicit confirmation input is required; existing releases or tags are not overwritten. External ROM fixtures are not bundled or executed by public CI. No remote workflow was run during local preparation. See [CP058 release verification](CP058_REPORT.md) for the final candidate checks. Local builds are not a substitute for the Ubuntu 24.04 CI package.
 
 ## Source hygiene
 

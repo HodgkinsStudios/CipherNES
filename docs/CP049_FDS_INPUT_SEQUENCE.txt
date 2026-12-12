@@ -1,0 +1,9 @@
+frames 2400 0 0
+snap title.raw
+frames 8 16 0
+frames 180 0 0
+snap start.raw
+frames 120 1 0
+snap move.raw
+frames 180 0 0
+snap after.raw

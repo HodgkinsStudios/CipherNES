@@ -46,6 +46,7 @@
 *.ci
 *.avi
 *.log
+!docs/CP*_*.log
 __pycache__/
 
 # NSF and local audio outputs (user data only)

@@ -4,7 +4,7 @@
 <h1 align="center">CipherNES</h1>
 <p align="center"><strong>Hardware-focused NES and Famicom emulation for Linux.</strong><br />An independent project by HodgkinsStudios.</p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v1.2.2.1"><img alt="Release v1.2.2.1" src="https://img.shields.io/badge/release-v1.2.2.1-2563eb?style=flat-square" /></a>
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Prepared version v1.2.3" src="https://img.shields.io/badge/version-v1.2.3-2563eb?style=flat-square" /></a>
   <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-475569?style=flat-square" />
   <img alt="C++17" src="https://img.shields.io/badge/language-C%2B%2B17-00599C?style=flat-square" />
   <a href="docs/ACCURACY.md"><img alt="AccuracyCoin 147 of 147" src="https://img.shields.io/badge/AccuracyCoin-147%2F147-16803c?style=flat-square" /></a>
@@ -22,16 +22,16 @@
 
 CipherNES combines a native C++17 emulation core with an SDL2 desktop frontend. It models CPU, PPU, APU, DMA, bus and cartridge behavior, with an emphasis on reproducible hardware tests and compatibility across original cartridge images and board variants.
 
-| AccuracyCoin (NTSC) | Primary startup compatibility | ROM-free regressions |
+| AccuracyCoin (NTSC) | All-ROM startup compatibility | ROM-free regressions |
 | :---: | :---: | :---: |
-| **147 / 147** | **93.29%** | **60 / 60** |
-| Exact reference framebuffer | 5,460 of 5,853 ROM candidates | Release baseline |
+| **147 / 147** | **88.07%** | **60 / 60** |
+| Exact reference framebuffer (CP058) | 9,497 of 10,783 ROM candidates | Fresh CP058 verification |
 
 These are different measurements, not a claim of complete hardware accuracy or full gameplay compatibility.
 
 ## Getting started
 
-**Download [CipherNES v1.2.2.1 for Linux x86-64](https://github.com/HodgkinsStudios/CipherNES/releases/download/v1.2.2.1/CipherNES-v1.2.2.1-linux-x86_64.zip)**, extract the archive, open a terminal in its directory and run:
+**Download the [latest published CipherNES release for Linux x86-64](https://github.com/HodgkinsStudios/CipherNES/releases/latest)**, or build the v1.2.3 source locally. Extract the binary archive, open a terminal in its directory and run:
 
 ```bash
 ./run_ciphernes.sh
@@ -73,15 +73,18 @@ See the [build guide](docs/BUILDING.md) for Code::Blocks, LTO options, runtime r
 
 FDS and Game Genie firmware boot require user-supplied verified firmware. Vaus is supported through the core API, not the desktop input menu. Mapper and peripheral coverage is scoped; see [architecture](docs/ARCHITECTURE.md) and [known limitations](#known-limitations).
 
-## What's new in v1.2.2.1
+## What's new in v1.2.3
 
-- 148 additional recorded startup passes since v1.2.2, including verified board corrections and extended retesting.
-- MMC3/MMC6, Action 53, oversized BNROM, SS88006 and NROM memory geometry or banking corrections; T9552 address scrambling.
-- Scoped Waixing-F (mapper 198), VS Namco 108 (mapper 206), RGB PPU and serial Zapper behavior.
-- Experimental Dendy timing and corrected deterministic MMC3 CHR-RAM initialization.
-- Exact AccuracyCoin reference and all 60 ROM-free regressions retained.
+- Full 10,783-ROM compatibility register now includes bad dumps and overdumps in the headline rate; 9,497 startup passes (88.07%), including 5,507/5,853 unflagged originals (94.09%).
+- Exact-image board and cartridge geometry corrections for NROM, MMC1/MMC3 variants, MMC5 ETROM, Namco 175/340 and other documented boards; original ROM payloads remain unchanged.
+- VS VRC1 motherboard and trainer behavior, Sunsoft-1 (mapper 184) upper CHR banking and two exact VS RGB palette profiles corrected.
+- 69 confirmed broken originals are classified separately as `BAD_ROM`, backed by exact-hash integrity evidence; all still count in the headline rate.
+- All 1,083 remaining inconclusive originals at CP055 completed a 600-frame sweep; 194 earned new startup passes. 889 remain inconclusive after review; successful execution alone is not a pass.
+- One FDS game startup and both FDS IRQ diagnostics verified with user-supplied BIOS; no BIOS is distributed.
+- Extended paired startup and controller-input verification; unresolved graphics and loader anomalies remain documented.
+- AccuracyCoin 147/147 and 60 ROM-free regressions retained; Linux-only release packaging and checksums.
 
-[Full release notes](docs/CHANGELOG.md#v1221) · [Verification history](docs/VERIFICATION_HISTORY.md)
+[Full release notes](docs/CHANGELOG.md#v123) · [Verification history](docs/VERIFICATION_HISTORY.md)
 
 ## Accuracy
 
@@ -90,28 +93,39 @@ FDS and Game Genie firmware boot require user-supplied verified firmware. Vaus i
 <p align="center">
   <img src="assets/screenshots/accuracycoin-147-of-147.png" width="512" alt="AccuracyCoin final test screen: 147 of 147 tests passed" />
 </p>
-<p align="center"><em>Original v1.1 reference capture, December 3, 2026; v1.2.2.1 reproduces the exact final native framebuffer.</em></p>
+<p align="center"><em>Original v1.1 reference capture, December 3, 2026; v1.2.3 reproduces the exact final native framebuffer.</em></p>
 
-The extended NTSC-focused diagnostic register contains 292 files: 227 PASS, 9 FAIL, 1 LOAD_FAIL and 55 UNVERIFIED. Separate PAL and FDS results are documented. These cumulative verdicts are not a fresh full diagnostic sweep. AccuracyCoin is one file in this register.
+The extended NTSC-focused diagnostic register contains 292 files: 227 PASS, 9 FAIL, 1 LOAD_FAIL and 55 UNVERIFIED. Separate PAL results are documented; both BIOS-dependent FDS IRQ diagnostic files now PASS (21/21 displayed cases each). These cumulative verdicts are not a fresh full diagnostic sweep. AccuracyCoin is one file in this register.
 
 [Accuracy register and reproduction notes](docs/ACCURACY.md) · [Diagnostic harnesses](tests/accuracy/README.md)
 
 ## Compatibility
 
-| Primary startup result | Count | Share |
-| :--- | ---: | ---: |
-| **PASS** | **5,460** | **93.29%** |
-| GRAPHICS_FAIL | 50 | 0.85% |
-| LOAD_FAIL | 18 | 0.31% |
-| INCONCLUSIVE | 325 | 5.55% |
-| BOOT_FAIL / CRASH / TIMEOUT | 0 | 0.00% |
-| **Total** | **5,853** | **100.00%** |
+| Status | ROMs | Share |
+|---|---:|---:|
+| PASS | 9,497 | 88.07% |
+| GRAPHICS_FAIL | 128 | 1.19% |
+| LOAD_FAIL | 200 | 1.85% |
+| BAD_ROM | 69 | 0.64% |
+| INCONCLUSIVE | 889 | 8.24% |
+| BOOT_FAIL | 0 | 0.00% |
+| CRASH | 0 | 0.00% |
+| TIMEOUT | 0 | 0.00% |
+| **Total** | **10,783** | **100.00%** |
 
-The register preserves 10,783 exact SHA-256 ROM identities, including 4,930 separately counted bad-dump or overdump-labeled images. A PASS means a recognizable title, menu or equivalent startup milestone, **not full gameplay**. Results combine historical screening and targeted retests through CP025. Labels are not proof of corruption; inconclusive entries are not confirmed failures.
+All 10,783 exact SHA-256 ROM identities count, including bad dumps and overdumps. A PASS means a recognizable title, menu or equivalent startup milestone, **not full gameplay**. The release register incorporates CP057: all 1,083 former inconclusive originals were executed, with 194 newly verified passes across CP056–CP057. The remaining 889 are not necessarily broken; some require longer execution, different inputs or further review. `BAD_ROM` is reserved for strongly evidenced original-file corruption, not filename labels. The secondary unflagged-only subset is 5,507/5,853 (94.09%). Five non-ROM extras are separately inventoried.
 
-The MMC3 archive has 1,365/1,406 (97.08%) recorded startup passes. There are 393 unresolved primary entries overall. To find a specific image, calculate `sha256sum your-rom.nes` and search the [complete register](docs/COMPATIBILITY.md) (use the raw view for the large table).
+| Dump classification | Total | PASS | GRAPHICS_FAIL | LOAD_FAIL | BAD_ROM | INCONCLUSIVE | PASS share |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| No bad/overdump label | 5,853 | 5,507 | 42 | 17 | 0 | 287 | 94.09% |
+| Bad dump only | 2,579 | 1,756 | 78 | 181 | 69 | 495 | 68.09% |
+| Overdump only | 2,297 | 2,193 | 7 | 2 | 0 | 95 | 95.47% |
+| Both labels | 54 | 41 | 1 | 0 | 0 | 12 | 75.93% |
+| **All ROMs** | 10,783 | 9,497 | 128 | 200 | 69 | 889 | 88.07% |
 
-[Unresolved ROMs](docs/PROBLEM_ROMS.md) · [Excluded dump-label index](docs/DUMP_QUALITY.md)
+There are **1,217 unresolved ROMs** and **69 confirmed BAD_ROM files** (1,286 non-PASS total). Of the unresolved entries, 328 are confirmed startup/load or graphics failures and 889 are inconclusive. All remain in the denominator. See [CP057 sweep](docs/CP057_REPORT.md), [CP056 sweep](docs/CP056_REPORT.md), [CP055 inconclusive retests](docs/CP055_REPORT.md), [CP054 paired inconclusive retests](docs/CP054_REPORT.md), [CP053 paired inconclusive retests](docs/CP053_REPORT.md), [CP052 paired inconclusive retests](docs/CP052_REPORT.md), [CP051 paired inconclusive retests](docs/CP051_REPORT.md), [CP050 interior-deletion and FDS audit](docs/CP050_REPORT.md), [CP049 FDS and integrity audit](docs/CP049_REPORT.md), [CP048 PRG/header-variant audit](docs/CP048_REPORT.md), [CP047 aligned-CHR audit](docs/CP047_REPORT.md), [CP046 trainer-tail audit](docs/CP046_REPORT.md) and [CP045 exact-hash integrity audit](docs/CP045_REPORT.md). The full MMC3 archive has 2,295/2,601 (88.24%) passing. To find a specific image, calculate `sha256sum your-rom.nes` and search the [complete register](docs/COMPATIBILITY.md) (use raw view) or [unified CSV](docs/ROM_STATUS.csv).
+
+[All unresolved ROMs](docs/PROBLEM_ROMS.md) · [Dump-label index](docs/DUMP_QUALITY.md)
 
 ## NSF music player
 

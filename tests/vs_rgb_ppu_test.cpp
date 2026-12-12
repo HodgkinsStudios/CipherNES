@@ -32,5 +32,22 @@ int main(){
     for(int f=0;f<3;++f){unsigned dots=0;p.frame_complete=false;while(!p.frame_complete){p.clock();++dots;}assert(dots==341*262);}
     assert(image(1)->vsPpuModel()==vs_ppu::Unknown);assert(image(5,false)->vsPpuModel()==vs_ppu::Unknown);assert(image(5,true,false)->vsPpuModel()==vs_ppu::Unknown);
     assert(vs_ppu::legacyModel(49168,0xd1572992)==5);assert(vs_ppu::legacyModel(49168,0xeb1edf13)==8);assert(vs_ppu::legacyModel(49169,0xd1572992)==vs_ppu::Unknown);
+    constexpr const char* skater="e89d2a745beab1979e89ff0e47b38530c17cb4810efd6858850661d2280ddcc2";
+    constexpr const char* bad2="b020f7f8c31d8292bb9b5279f53ccbe8b0f4a80709128326b3f91f62f74387cb";
+    assert(vs_ppu::legacyDerivativeDigest(49168,skater)==5 && vs_ppu::legacyDerivativeDigest(40976,bad2)==5);
+    assert(vs_ppu::legacyDerivativeDigest(40976,skater)==vs_ppu::Unknown);
+    assert(vs_ppu::legacyDerivativeDigest(49168,bad2)==vs_ppu::Unknown);
+    assert(vs_ppu::legacyDerivativeDigest(49168,"e89d2a745beab1979e89ff0e47b38530c17cb4810efd6858850661d2280ddcc3")==vs_ppu::Unknown);
+    assert(ciphernes_image::sha256(nullptr,0)=="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
+    const uint8_t abc[]={'a','b','c'};
+    assert(ciphernes_image::sha256(abc,3)=="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+    for (unsigned n:{40976u,49168u}) {
+        std::vector<uint8_t> fixture(n,0); const uint8_t hdr[]={0x4e,0x45,0x53,0x1a,2,uint8_t(n==49168u?2:1),0x31,0x61};
+        for(unsigned i=0;i<8;++i)fixture[i]=hdr[i];
+        assert(vs_ppu::legacyDerivativeModel(fixture.data(),n)==vs_ppu::Unknown);
+        fixture[7]=0x60; assert(vs_ppu::legacyDerivativeModel(fixture.data(),n)==vs_ppu::Unknown);
+    }
+    assert(vs_ppu::legacyDerivativeModel(nullptr,49168)==vs_ppu::Unknown);
+    puts("PASS exact VS derivative digest matches, negative identity and header checks, shared SHA-256 known vectors");
     puts("PASS all documented VS RGB palette models, emphasis, grayscale, register swap, signatures, fixed frame length, save state and metadata isolation");
 }

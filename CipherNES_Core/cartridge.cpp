@@ -27,6 +27,7 @@
 #include "Mappers/LegacyMmc1Boards.h"
 #include "Mappers/LegacyFixedMirroring.h"
 #include "Mappers/LegacyMapperIdentity.h"
+#include "Mappers/LegacyHeaderRepair.h"
 
 namespace {
 #pragma pack(push, 1)
@@ -347,7 +348,7 @@ Cartridge::Cartridge(const std::string& nesFilePath, const std::string& saveIden
 
     INesHeader header{};
     ifs.read(reinterpret_cast<char*>(&header), sizeof(header));
-    if (!ifs || !isINesMagic(header)) {
+    if (!ifs) {
         std::cerr << "Not a valid iNES ROM: " << nesFilePath << "\n";
         valid = false;
         return;
@@ -356,6 +357,27 @@ Cartridge::Cartridge(const std::string& nesFilePath, const std::string& saveIden
     // Known legacy dumper signature overwrites bytes 7-15. Match it exactly
     // rather than discarding legitimate mapper bits or NES 2.0 metadata.
     const uint8_t* rawHeader = reinterpret_cast<const uint8_t*>(&header);
+    // CP036: restore only verified legacy header identities before any header
+    // decoding or stamp handling. The original stream remains at byte 16.
+    // UNIF normalization must not be mistaken for an original legacy image.
+    if (!fromUnif) for (const auto& entry : legacy_header_repair::entries) {
+        if (!legacy_header_repair::candidate(entry,rawHeader,wholeImage.size())) continue;
+        if (legacy_header_repair::match(entry,rawHeader,wholeImage.size(),
+                crc32Bytes(wholeImage.data(),wholeImage.size()),
+                crc32Bytes(wholeImage.data()+16u,entry.payloadSize))) {
+            std::memcpy(&header,entry.canonical,16u);
+            break;
+        }
+    }
+
+    // A verified exact-image signature repair can be applied above, but
+    // arbitrary invalid magic remains rejected before geometry decoding.
+    if (!isINesMagic(header)) {
+        std::cerr << "Not a valid iNES ROM: " << nesFilePath << "\n";
+        valid = false;
+        return;
+    }
+
     // Some early dump/patch tools overwrite the last six reserved bytes
     // with Ni0330, even when byte 7 accidentally advertises NES 2.0. Other
     // legacy patch tools stamp the full nine-byte reserved region. Check
@@ -487,7 +509,13 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
     vsZapper = legacyVs108 || explicitVs108;
     // Only established single-system board profiles; do not infer DualSystem.
     // Mapper 99 is also used by NES-compatible bootlegs.
-    vsUniSystem = vsZapper || legacyVsSunsoft || legacyVsUnrom || ((mapper == 99u || mapper == 67u || (isNes2 && mapper == 2u)) &&
+    // Explicit VRC1 UniSystem profile with a dedicated 2 KiB shared-RAM
+    // jumper (NES 2.0 metadata only). Preserve home, protected and dual boards.
+    const bool explicitVsVrc1 = isNes2 && (mapper == 75u || mapper == 151u) &&
+        submapperNumber == 0u && (header.flags7 & 3u) == 1u &&
+        (header.padding[2] >> 4) == 0u && vs_ppu::valid(header.padding[2] & 0x0Fu) &&
+        !hasTrainer && header.flags10 == 5u && (header.flags6 & 2u) == 0u;
+    vsUniSystem = explicitVsVrc1 || vsZapper || legacyVsSunsoft || legacyVsUnrom || ((mapper == 99u || mapper == 67u || (isNes2 && mapper == 2u)) &&
         (header.flags7 & 3u) == 1u && (!isNes2 || (header.padding[2] >> 4) < 5u));
     if (vsUniSystem) {
         mirror = Mirror::FOUR_SCREEN;
@@ -498,6 +526,7 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
             if (vs_ppu::valid(code)) vsPpu = code;
         } else if (mapper == 99u && !hasTrainer) {
             vsPpu = vs_ppu::legacyModel(wholeImage.size(), crc32Bytes(wholeImage.data(), wholeImage.size()));
+            if (vsPpu == vs_ppu::Unknown) vsPpu = vs_ppu::legacyDerivativeModel(wholeImage.data(), wholeImage.size());
         }
     }
 
@@ -508,6 +537,20 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
         legacy_mapper_identity::mmc1(rawHeader,wholeImage.size(),
             crc32Bytes(wholeImage.data()+16u,wholeImage.size()-16u),
             crc32Bytes(wholeImage.data(),wholeImage.size()))) mapper = 1u;
+
+    // Exact legacy NROM conversion with an erroneous RAMBO-1 mapper nibble.
+    // Match the complete image and payload; preserve ordinary NROM handling.
+    if (!isNes2 && mapper == 64u && legacy_mapper_identity::nromFromRamboCandidate(wholeImage.data(),wholeImage.size()) &&
+        legacy_mapper_identity::nromFromRambo(wholeImage.data(),wholeImage.size(),
+            crc32Bytes(wholeImage.data()+16u,wholeImage.size()-16u),
+            crc32Bytes(wholeImage.data(),wholeImage.size()))) mapper = 0u;
+
+    // Exact legacy A9711 image mislabeled MMC1. This is metadata only:
+    // mapper 121 supplies the actual board, with unmodified PRG/CHR bytes.
+    if (!isNes2 && mapper == 1u && legacy_mapper_identity::a9711FromMmc1Candidate(rawHeader,wholeImage.size()) &&
+        legacy_mapper_identity::a9711FromMmc1(rawHeader,wholeImage.size(),
+            crc32Bytes(wholeImage.data()+16u,wholeImage.size()-16u),
+            crc32Bytes(wholeImage.data(),wholeImage.size()))) mapper = 121u;
 
     // Battery-backed PRG-RAM (SRAM)
     batteryBacked = (header.flags6 & 0x02) != 0;
@@ -795,7 +838,10 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
     if (!isNes2 && (mapper == 19u || mapper == 210u)) {
         const size_t offset = 16u + (hasTrainer ? 512u : 0u);
         const size_t bytes = size_t(prgBankCount)*16384u + size_t(chrBankCount)*8192u;
-        if (wholeImage.size() == offset + bytes) {
+        // Hash the complete declared cartridge, not archival trailing bytes.
+        // The loader maps only this PRG/CHR span. Keep the bounds check strict
+        // so incomplete images never reach the catalog lookup.
+        if (bytes != 0 && offset <= wholeImage.size() && bytes <= wholeImage.size()-offset) {
             namcoBoard = legacyNamcoBoard(crc32Bytes(wholeImage.data()+offset, bytes));
             if (namcoBoard) {
                 mapper = 210u;
@@ -1448,7 +1494,7 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
             mapperImpl = std::make_shared<MapperMmc3Variant>(prgBankCount, chrBankCount, 74);
             break;
         case 75:
-            mapperImpl = std::make_shared<Mapper075>(prgBankCount, chrBankCount);
+            mapperImpl = std::make_shared<Mapper075>(prgBankCount, chrBankCount, explicitVsVrc1);
             break;
         case 77:
             mapperImpl = std::make_shared<Mapper077>(prgBankCount, chrBankCount);
@@ -1582,7 +1628,7 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
             mapperImpl = std::make_shared<MapperKaiser202>(prgBankCount, chrBankCount, 142);
             break;
         case 151:
-            mapperImpl = std::make_shared<Mapper075>(prgBankCount, chrBankCount);
+            mapperImpl = std::make_shared<Mapper075>(prgBankCount, chrBankCount, explicitVsVrc1);
             break;
         case 160:
             mapperImpl = std::make_shared<Mapper160>(prgBankCount, chrBankCount);

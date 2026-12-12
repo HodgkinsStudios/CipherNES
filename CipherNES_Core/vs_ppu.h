@@ -1,6 +1,8 @@
 #pragma once
 #include <cstdint>
 #include <cstddef>
+#include <string_view>
+#include "image_identity.h"
 // NES 2.0 byte 13 model codes; 0xff means no established RGB model.
 // Hardware DAC ROM values (R,G,B each 0..7): NESdev PPU palettes.
 namespace vs_ppu {
@@ -49,5 +51,18 @@ constexpr uint8_t legacyModel(std::size_t bytes, uint32_t crc) {
         case 0xeb1edf13: return 8;
         default: return Unknown;
     }
+}
+// Exact CP043 derivatives of the verified RP2C04-0004 VS SMB board.
+// A missing CHR socket is not repaired: only the PPU metadata is supplied.
+constexpr uint8_t legacyDerivativeDigest(std::size_t bytes, std::string_view sha) {
+    if (bytes == 49168u && sha == "e89d2a745beab1979e89ff0e47b38530c17cb4810efd6858850661d2280ddcc2") return 5;
+    if (bytes == 40976u && sha == "b020f7f8c31d8292bb9b5279f53ccbe8b0f4a80709128326b3f91f62f74387cb") return 5;
+    return Unknown;
+}
+inline uint8_t legacyDerivativeModel(const uint8_t* image, std::size_t bytes) {
+    if (!image || (bytes != 49168u && bytes != 40976u)) return Unknown;
+    const uint8_t header[16]={0x4e,0x45,0x53,0x1a,2,uint8_t(bytes==49168u?2:1),0x31,0x61,0,0,0,0,0,0,0,0};
+    for (unsigned i=0;i<16;++i) if (image[i]!=header[i]) return Unknown;
+    return legacyDerivativeDigest(bytes,ciphernes_image::sha256(image,bytes));
 }
 }

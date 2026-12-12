@@ -20,6 +20,9 @@ cp -a "$ROOT/assets/." "$PKG/assets/"
 # Retain the diagnostic guide for local reproduction.
 mkdir -p "$PKG/tests/accuracy"
 cp "$ROOT/tests/accuracy/README.md" "$PKG/tests/accuracy/README.md"
+# Preserve the local historical documentation link to this read-only audit tool.
+mkdir -p "$PKG/scripts"
+cp "$ROOT/scripts/cp042_loader_payload_audit.py" "$PKG/scripts/"
 cat > "$PKG/run_ciphernes.sh" <<'LAUNCH'
 #!/usr/bin/env bash
 set -euo pipefail

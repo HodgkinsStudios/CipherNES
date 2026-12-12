@@ -1,8 +1,8 @@
-# CipherNES v1.2.2.1 — Accuracy
+# CipherNES v1.2.3 — Accuracy
 
 ## AccuracyCoin — 147 / 147
 
-All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2.2.1 release baseline (CP025) and release-preparation build reproduce the original reference framebuffer, as did earlier v1.2, v1.2.1 and v1.2.2 builds; AccuracyCoin is one file in the extended register, not 147 additional files.
+All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2.3 release candidate (CP058, fresh non-LTO and LTO builds) and earlier preparation build (CP044) and historical v1.2.2.1 baseline (CP025) reproduce the original reference framebuffer, as did earlier v1.2, v1.2.1 and v1.2.2 builds; AccuracyCoin is one file in the extended register, not 147 additional files.
 
 | Validation | Result |
 |---|---|
@@ -11,7 +11,7 @@ All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2.2.1 re
 | Scored tests | **147 / 147 (100%)** |
 | Failed / skipped | 0 / 0 |
 | Target | NTSC |
-| Core API / game state format | 18 / 20 (v1.2 reference); 20 / 22 (v1.2.1 and v1.2.2 release); 20 / 23 (v1.2.2.1; introduced CP023) |
+| Core API / game state format | 18 / 20 (v1.2 reference); 20 / 22 (v1.2.1 and v1.2.2 release); 20 / 23 (v1.2.2.1 and v1.2.3; introduced CP023) |
 | Final native framebuffer SHA-256 | `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1` |
 
 ![Actual CipherNES AccuracyCoin reference results screen](../assets/screenshots/accuracycoin-147-of-147.png)
@@ -32,6 +32,60 @@ AccuracyCoin does not establish complete hardware accuracy. The screenshot is th
 </details>
 
 ## Current verification and scope
+
+CP058: fresh non-LTO and optimized LTO builds; both reproduce the exact 6,000-frame 147/147 reference. All 60 assertion-enabled ROM-free regressions passed on the non-LTO build. See [CP058 release verification](CP058_REPORT.md) for the final local release candidate checks. The external diagnostic register remains cumulative rather than a fresh complete test-ROM sweep.
+
+CP057: unchanged production core; CP053 exact AccuracyCoin and 60/60 regressions inherited. [Report](CP057_REPORT.md).
+
+CP056: unchanged production core; CP053 exact AccuracyCoin and 60/60 regressions inherited. [Report](CP056_REPORT.md).
+
+CP055: production core and test sources unchanged; CP053 AccuracyCoin and 60/60 regression results inherited, not rerun. [Report](CP055_REPORT.md).
+
+CP054: unchanged CP053 production core and test sources; CP053 AccuracyCoin and 60/60 regression results inherited, not rerun. [Report](CP054_REPORT.md).
+
+CP053: fresh non-LTO Linux build byte-identical to CP052 and exact 6,000-frame AccuracyCoin reference; 60/60 fresh assertion-enabled regression tests passed. [Report](CP053_REPORT.md).
+
+CP052: fresh non-LTO Linux build byte-identical to CP051 and exact 6,000-frame AccuracyCoin reference; 60/60 fresh assertion-enabled regression tests passed. [Report](CP052_REPORT.md).
+
+CP051: fresh non-LTO Linux build, 60/60 assertion-enabled regressions and exact 6,000-frame AccuracyCoin reference; no production changes. [Report](CP051_REPORT.md).
+
+CP050: both separate FDS IRQ diagnostic originals display 21/21 successful cases using independently verified user-supplied BIOS; fresh 60/60 regressions and exact 6,000-frame AccuracyCoin reference. [Report](CP050_REPORT.md).
+
+CP049: fresh non-LTO Linux build, 60/60 assertion-enabled regressions and exact 6,000-frame AccuracyCoin reference; FDS game startup verified with user-supplied checksum-matched BIOS. Separate FDS IRQ diagnostic verdicts remain unverified. [Report](CP049_REPORT.md).
+
+CP048: fresh non-LTO Linux build, 60/60 regressions and exact 6,000-frame AccuracyCoin reference; diagnostic-only PRG and CHR traces. [Report](CP048_REPORT.md).
+
+CP047: fresh non-LTO Linux build, 60/60 assertion-enabled regressions and exact 6,000-frame AccuracyCoin reference. 22 original loader rejections; diagnostic-only CHR read tracing. No production code changes. [Report](CP047_REPORT.md).
+
+CP046: fresh 6,000-frame AccuracyCoin run reproduced the established final framebuffer SHA-256; 73 targeted original loader rejections independently reproduced. No core/frontend changes. [Report](CP046_REPORT.md).
+
+CP045: documentary integrity classification only, no core/frontend/test changes; CP044 results remain the verified baseline. The new loader probe verified 29 original-file rejections; a fresh AccuracyCoin attempt did not complete within the execution limit. [Report](CP045_REPORT.md).
+
+CP044: fresh Linux release-preparation checks; 60/60 assertion-enabled ROM-free tests and exact 6,000-frame AccuracyCoin reference. No external diagnostic verdict changes. [Report](CP044_REPORT.md).
+
+Local CP043: fresh Linux non-LTO build; all 60 assertion-enabled regressions (including exact SHA-256 VS metadata and shared digest vectors); exact 6,000-frame AccuracyCoin reference. [Report](CP043_REPORT.md) · [regressions](CP043_REGRESSIONS.csv).
+
+Local CP042: fresh Linux non-LTO build; all 60 assertion-enabled regressions, including 3,072 mapper 184 CHR translations and legacy state decoding; exact 6,000-frame AccuracyCoin reference. [Report](CP042_REPORT.md) · [regressions](CP042_REGRESSIONS.csv).
+
+Local CP041: fresh Linux non-LTO build, 60/60 assertion-enabled ROM-free regressions in isolated directories, exact 6,000-frame 147/147 AccuracyCoin reference. No production emulator changes. [Report](CP041_REPORT.md) · [regressions](CP041_REGRESSIONS.csv).
+
+Local CP040: fresh final Linux build, 60/60 ROM-free regressions in clean directories, and exact 6,000-frame 147/147 AccuracyCoin reference. 16 exact-image board/geometry repairs; no CPU/PPU timing changes. [Report](CP040_REPORT.md) · [regressions](CP040_REGRESSIONS.csv).
+
+Local CP039: fresh final Linux executable and 60/60 freshly compiled ROM-free regressions in isolated clean directories; exact 6,000-frame 147/147 AccuracyCoin reference. VS VRC1 board and trainer mapping tests expanded. [Report](CP039_REPORT.md) · [regressions](CP039_REGRESSIONS.csv).
+
+Local CP038: final rebuilt cartridge translation unit, relinked Linux core and executable; 60/60 freshly compiled ROM-free regressions and exact 6,000-frame 147/147 AccuracyCoin reference. [Report](CP038_REPORT.md) · [regressions](CP038_REGRESSIONS.csv).
+
+Local CP037: freshly rebuilt final core passes 60/60 ROM-free regressions and reproduces the exact 6,000-frame 147/147 AccuracyCoin reference. [Report](CP037_REPORT.md) · [regressions](CP037_REGRESSIONS.csv).
+
+Local CP036: final combined build freshly passes all 60 ROM-free regression executables and matches the exact 6,000-frame 147/147 AccuracyCoin reference. Header guard tests reject 114,400 near matches; synthetic Namco payload test accepts archival trailing data and rejects truncation. [Report](CP036_REPORT.md) · [regressions](CP036_REGRESSIONS.csv).
+
+Local CP032: fresh 60/60 ROM-free regressions and exact 147/147 NTSC AccuracyCoin reference after the ETROM identity addition. [Report](CP032_REPORT.md) · [regressions](CP032_REGRESSIONS.csv).
+
+Local CP031: fresh 60/60 ROM-free regressions and exact 147/147 NTSC AccuracyCoin reference after the A9711 metadata correction. [Report](CP031_REPORT.md) · [regressions](CP031_REGRESSIONS.csv).
+
+Local CP030: fresh 60/60 ROM-free regressions and exact 147/147 NTSC AccuracyCoin reference, no core changes. [Report](CP030_REPORT.md) · [regressions](CP030_REGRESSIONS.csv).
+
+Local CP029: 60/60 fresh ROM-free regressions and exact 147/147 NTSC AccuracyCoin reference after exact-image NROM metadata recognition. [Report](CP029_REPORT.md) · [regressions](CP029_REGRESSIONS.csv). No external diagnostic verdict changes.
 
 The v1.2.2.1 release-preparation run recorded 60/60 ROM-free regressions and the exact AccuracyCoin reference. Public release CI runs ROM-free tests; external test binaries are not bundled. For startup results, see [compatibility](COMPATIBILITY.md).
 
@@ -98,7 +152,7 @@ PASS among scored entries: 227/237 (95.78%), including the load failure in the d
 - Mapper 28 legacy `test28.nes` reports failure #2; independent bank, mirroring and bus-conflict regressions pass. The original verdict remains FAIL.
 - NEStress reports legacy sprite collision/limiter errors. The trace indicates a stale sprite-hit flag and dependent overflow setup; modern sprite-hit/overflow suites pass. No inaccurate workarounds applied.
 - LINUS.NSF stalls on PLAY on all 45 tracks; independent Game Music Emu reports illegal instruction and silence. CP025 identified a defective PLAY address ($9A8B points inside an instruction; source routine starts $9A7B). A temporary diagnostic header correction restored returning PLAY calls on all 45 tracks and nonzero samples on 43 during 120 frames per track. Original FAIL retained; no emulator workaround. LINUSMUS.NES has malformed magic and remains LOAD_FAIL.
-- Two FDS diagnostics are listed separately below; an isolated current-build load attempt confirms both need a legally supplied 8192-byte BIOS. Remaining demos, audio/calibration tests and peripheral tests lack fully validated criteria; the older paddle test remains unverified.
+- Two FDS diagnostics are listed separately below; CP050 verified both using a user-supplied 8192-byte BIOS. Remaining demos, audio/calibration tests and peripheral tests lack fully validated criteria; the older paddle test remains unverified.
 - The 13 NSF entries include 11 author-scored instruction passes, one scoped six-track music pass and one failure. All 62 tracks were exercised. Original timing is used; custom mixing or clocks are not accuracy tests.
 
 ### Method and reproducibility
@@ -438,11 +492,11 @@ Ten PAL APU tests pass under the explicit PAL timing profile; the PAL puzzle pas
 
 ## Separate FDS register (BIOS prerequisite; excluded from primary statistics)
 
-Both disk images from the v1.1.1 inventory are present in the supplied archive with the same original SHA-256. Both were offered to the v1.2 build in separate empty runtime directories; the loader correctly requested an 8,192-byte `disksys.rom`. They remain UNVERIFIED, not demonstrated emulation failures. No BIOS is distributed and no FDS gameplay or IRQ results were scored. The 292-entry primary cartridge/NSF count is unchanged.
+Both original disk images match their recorded hashes. CP050 used the independently matched user-supplied BIOS from CP049 and verified each diagnostic displays all 21 success markers and matching result values through 3,008 NTSC frames. No BIOS is distributed. The 292-entry primary cartridge/NSF count is unchanged. [Evidence](CP050_FDS_IRQ_EVIDENCE.csv).
 
 | ROM path | SHA-256 | Status | Evidence |
 |---|---|---|---|
-| `fdsirqtests/fdsirqtests.fds` | `38c3ed71d73c71bd09c54e687173bcc2ceea9aa78c78a2813f6c56106814e86b` | **UNVERIFIED** | Missing BIOS prerequisite |
-| `fdsirqtests/fdsirqtestsV7_patched.fds` | `3ae386ecdf9137c6ba866eb1f2ecbb3d61954f3a2de9441d2b9e60708579a067` | **UNVERIFIED** | Missing BIOS prerequisite |
+| `fdsirqtests/fdsirqtests.fds` | `38c3ed71d73c71bd09c54e687173bcc2ceea9aa78c78a2813f6c56106814e86b` | **PASS** | 21/21 displayed IRQ cases; verified BIOS required |
+| `fdsirqtests/fdsirqtestsV7_patched.fds` | `3ae386ecdf9137c6ba866eb1f2ecbb3d61954f3a2de9441d2b9e60708579a067` | **PASS** | 21/21 displayed IRQ cases; verified BIOS required |
 
 [Machine-readable FDS register](FDS_TEST_ROM_RESULTS.csv).

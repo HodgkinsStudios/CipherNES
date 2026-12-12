@@ -2,7 +2,7 @@
 
 [Documentation index](README.md) · [Build guide](BUILDING.md) · [Accuracy](ACCURACY.md)
 
-This reference describes the native core, desktop boundary and supported hardware behavior in v1.2.2.1. Board registration is not equivalent to full compatibility.
+This reference describes the native core, desktop boundary and supported hardware behavior in v1.2.3. Board registration is not equivalent to full compatibility.
 
 | Component | Location | Responsibility |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Linux (SDL2) ───► CipherNES_Core (native C++) ───► frame/audio/s
                       └─ CPU · PPU · APU · bus · DMA · cartridge · FDS
 ```
 
-`CipherNES_Core/ciphernes_core.h` declares the C-compatible public interface; `ciphernes_get_api_version()` should match the header's `CIPHERNES_API_VERSION` (currently **20**, unchanged in v1.2.2.1). The ABI exposes create/destroy, cartridge and disk loading, frame and clock stepping with controller bytes and per-port Zapper, Vaus and Power Pad/Family Trainer input, framebuffer/PCM access, audio settings, resets and state serialization. The core is compiled into the Linux executable. A dynamic shared-library distribution is not implied by this structure.
+`CipherNES_Core/ciphernes_core.h` declares the C-compatible public interface; `ciphernes_get_api_version()` should match the header's `CIPHERNES_API_VERSION` (currently **20**, unchanged in v1.2.3). The ABI exposes create/destroy, cartridge and disk loading, frame and clock stepping with controller bytes and per-port Zapper, Vaus and Power Pad/Family Trainer input, framebuffer/PCM access, audio settings, resets and state serialization. The core is compiled into the Linux executable. A dynamic shared-library distribution is not implied by this structure.
 
 The frontend owns SDL2 display/audio devices, frame pacing, file dialogs, user controllers, configuration, screenshots, rewind/fast-forward, TAS management, capture and save-file UI. It must not duplicate hardware timing rules.
 
@@ -91,12 +91,12 @@ The keyboard model scans nine 8-key rows plus an empty scan row, exposing active
 
 **AxROM RAM variants (CP030):** ordinary legacy mapper 7 remains electrically unmapped at $6000-$7FFF. Legacy explicit trainer conversions map their existing work RAM; NES 2.0 honors declared RAM geometry (zero stays absent). Generic hard-reset trainer preload initializes $7000-$71FF only in mapped RAM. Soft reset retains contents; no register/state format change. This models a conversion extension, not standard licensed AxROM hardware.
 
-## Optional Game Genie cartridge overlay (CP043)
+## Optional Game Genie cartridge overlay (historical core work)
 
 `game_genie.cpp` validates complete stored images via SHA-256; `Bus` retains selected cartridge during menu and captures the firmware register protocol. PPU patterns are generated from address gates; CPU reads switch to target on actual hardware control write. Temporary compare/replacement layer after existing persistent patches; neither layer edits ROM. API20 additive validation/begin/stage/count functions, state23 in local CP023, no temporary slots serialized. Frontend owns import, runtime location, availability and session toggle; state/rewind menu guards and legacy TAS session guard. [Game Genie boot details](GAME_GENIE.md).
 
 
-## Namco 163 inspection semantics (CP044)
+## Namco 163 inspection semantics (historical core work; predates this release checkpoint)
 
 Mapper019 uses a const `cpuPeekDirect` path for host-only inspection. Actual CPU data-port reads still clock the internal sound-RAM address, saturating at $7F. Cartridge read-only dispatch now selects this non-mutating path for mapper 19; no change to normal CPU transactions or state layout.
 
@@ -151,3 +151,24 @@ Explicit NES 2.0 mapper 4:5 enables the Waixing T9552 register throughout $5000-
 ### v1.2.2.1 CP022–CP025 additions
 
 Scoped Mapper 198 Waixing-F supports the tested 640 KiB geometry, scratch/save RAM and CHR RAM. CP023 adds explicit experimental Dendy timing (312 scanlines, three PPU dots per CPU cycle, vblank line 291), state format 23 and contiguous initial standard 8 KiB MMC3 CHR-RAM mapping. CP025 adds scoped Mapper 206 Namco 108 arcade banking, four-screen nametables, mirrored 2 KiB RAM, RGB PPU and serial VS Zapper. See [CP022](CP022_REPORT.md), [CP023](CP023_REPORT.md), [CP024](CP024_REPORT.md) and [CP025](CP025_REPORT.md). Full mapper coverage, physical hardware and cabinet gameplay are not certified.
+
+
+### Local CP029 cartridge identification
+
+An exact legacy 40 KiB NROM payload was independently matched to a mapper-64-labelled original. The loader recognizes its complete header, length, payload CRC32 and whole-image CRC32 and uses ordinary mapper 0 handling. No ROM bytes, genuine RAMBO-1 behavior, or NES 2.0 declarations are changed. See [CP029 evidence](CP029_REPORT.md).
+
+### CP039 explicit VS VRC1 motherboard
+
+Explicit NES 2.0 mapper 75/151 submapper zero, VS single-system hardware type zero, known supported PPU, 2 KiB volatile PRG RAM and no battery/trainer activate the existing four-screen motherboard/RGB/idle-input path and mirrored 2 KiB RAM at $6000–$7FFF. Home/legacy/dual/protected configurations do not select the new profile. No automatic correction for legacy Goonies dumps. Cabinet coin/DIP/service, physical hardware and state migration remain unverified. See [CP039 report](CP039_REPORT.md).
+
+### CP042 Sunsoft-1 (iNES mapper 184)
+
+The lower 4 KiB CHR window selects banks 0–7 from D0–D2. The upper window selects banks 4–7 from D4–D5 with bit 2 forced, according to the canonical [iNES mapper 184 specification](https://www.nesdev.org/wiki/Sunsoft_1). This replaces the erroneous 0x80 bank bit. PRG, register decoding, CHR RAM behavior and existing reset policy remain unchanged. The reset upper bank is 4. The four-byte mapper state layout is preserved; load normalizes legacy 0x80-based encodings to the corrected hardware range. This is a mapper-model correction, not a measurement of the physical power-on latch. The seven restored loadable mapper 184 images retain all seven sampled framebuffer hashes on the new build.
+
+### CP043 exact VS derivative metadata
+
+Two legacy mapper-99 UniSystem images use the RP2C04-0004 RGB PPU: exact original Super Skater and the incomplete VS Super Mario Bros. [b2]. The profile requires exact header, size and full SHA-256; no filename lookup, no payload modification, no new CHR socket. Existing explicit NES 2.0 and prior legacy profiles unchanged. Shared `image_identity.h` retains the existing Game Genie SHA-256 algorithm. Both originals retain GRAPHICS_FAIL; the visual palette correction does not make damaged or modified tiles valid. [Report](CP043_REPORT.md).
+
+### v1.2.3 release candidate (CP058)
+
+Production core and SDL2 frontend are unchanged from CP057. The CP045–CP057 integrity and startup verification work changes evidence and verdicts, not modeled hardware. See [current verification](CP058_REPORT.md) and [compatibility](COMPATIBILITY.md).

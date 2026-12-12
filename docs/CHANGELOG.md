@@ -1,6 +1,47 @@
 # CipherNES release notes
 
-Published releases are listed newest first. Historical development evidence is retained in expandable sections and the [verification history](VERIFICATION_HISTORY.md). See [GitHub Releases](https://github.com/HodgkinsStudios/CipherNES/releases) for downloadable artifacts.
+Prepared and published release entries are listed newest first. Historical development evidence is retained in expandable sections and the [verification history](VERIFICATION_HISTORY.md). See [GitHub Releases](https://github.com/HodgkinsStudios/CipherNES/releases) for downloadable artifacts.
+
+## v1.2.3
+
+Release candidate includes CP057 compatibility evidence and CP058 release preparation. The headline rate counts every original ROM identity. Compared with CP044 (the initial v1.2.3 release preparation), 353 additional startup passes have been verified and 69 original files have been classified BAD_ROM. These include verification-only gains; not every change is an emulator fix.
+
+- Full collection: **9,497/10,783 PASS (88.07%)**; 128 graphics failures, 200 load failures, 69 confirmed BAD_ROM and 889 inconclusive (1,217 unresolved; 1,286 non-PASS).
+- CP057: full inconclusive execution sweep complete; 1,083/1,083 original-hash executions recorded, 182 newly visually verified startup passes. Unreviewed/ambiguous outcomes remain INCONCLUSIVE. No production changes. [Report](CP057_REPORT.md) · [startup evidence](CP057_SWEEP_STARTUP.csv) · [sweep queue](CP057_SWEEP_QUEUE.csv).
+- CP056: full inconclusive sweep in progress; 661/1,083 original-hash executions recorded, 12 newly visually verified startup passes. Unreviewed/ambiguous outcomes remain INCONCLUSIVE. No production changes. [Report](CP056_REPORT.md) · [startup evidence](CP056_SWEEP_STARTUP.csv) · [sweep queue](CP056_SWEEP_QUEUE.csv).
+- CP055: 67 inconclusive originals verified PASS (35 exact-image pairs and 32 direct visual startup retests); no production changes. [Report](CP055_REPORT.md) · [paired evidence](CP055_PAIRED_STARTUP.csv) · [direct evidence](CP055_DIRECT_STARTUP.csv).
+- CP054: 36 inconclusive MMC3 originals verified PASS with exact declared-image controls; 650 matching sampled frame pairs across 47 paired runs. No production changes. [Report](CP054_REPORT.md) · [startup evidence](CP054_PAIRED_STARTUP.csv) · [remaining pair queue](CP054_REMAINING_PAIR_QUEUE.csv).
+- CP053: 17 inconclusive MMC3 originals verified PASS with exact declared-image controls; 530 matching sampled frame pairs across 31 paired runs. No production changes. [Report](CP053_REPORT.md) · [startup evidence](CP053_PAIRED_STARTUP.csv) · [remaining pair queue](CP053_REMAINING_PAIR_QUEUE.csv).
+- CP052: 18 inconclusive MMC3 originals verified PASS with exact declared-image controls; 410 matching sampled frame pairs across 27 paired runs. No production changes. [Report](CP052_REPORT.md) · [startup evidence](CP052_PAIRED_STARTUP.csv) · [remaining pair queue](CP052_REMAINING_PAIR_QUEUE.csv).
+- CP051: 20 inconclusive MMC3 originals verified PASS with exact declared-image passing controls, 470 matching sampled frame pairs across 29 paired runs (600 or 1,800 NTSC frames). No production changes. [Report](CP051_REPORT.md) · [startup evidence](CP051_PAIRED_STARTUP.csv) · [remaining exact-image queue](CP051_REMAINING_PAIR_QUEUE.csv).
+- CP050: one exact interior CHR deletion confirmed (54 bytes, shifted accessed graphics data); both separate FDS IRQ diagnostics passed all 21 displayed cases using verified user-supplied BIOS. 9,145 PASS, 200 LOAD_FAIL, 69 BAD_ROM; no production code changes. [Report](CP050_REPORT.md) · [deletion audit](CP050_INTERNAL_DELETION_AUDIT.csv) · [FDS diagnostic evidence](CP050_FDS_IRQ_EVIDENCE.csv).
+- CP049: verified one FDS startup and initial gameplay using independently checksum-verified user-supplied firmware; two further exact-prefix runtime-backed BAD_ROM classifications. 9,145 PASS, 201 LOAD_FAIL, 68 BAD_ROM; no production code changes. [Report](CP049_REPORT.md) · [shortage audit](CP049_SHORTAGE_AUDIT.csv) · [FDS evidence](CP049_FDS_EVIDENCE.csv).
+- CP048: 15 additional confirmed missing-data originals; nine exact-header PRG candidates screened (six runtime traces) and 15 header-variant control traces. 66 cumulative BAD_ROM, 204 LOAD_FAIL; no production code changes or startup gains. [Report](CP048_REPORT.md) · [PRG audit](CP048_PRG_AUDIT.csv) · [header-variant audit](CP048_HEADER_VARIANT_AUDIT.csv).
+- CP047: 14 additional BAD_ROM verdicts using observed missing CHR tile reads in complete exact-hash controls. No emulator code changes or startup promotions. [Report](CP047_REPORT.md).
+- CP046: eight trainer-bearing originals confirmed truncated, 73 fresh rejection checks; no emulator code changes or startup promotions. [Report](CP046_REPORT.md).
+- CP045: exact-hash structural audit of all 270 former loader failures; 29 proven truncations, no emulator code changes or startup promotions. [Report](CP045_REPORT.md). All exact ROM identities retained; unflagged subset 5,490/5,853 (93.80%), up 30 since the v1.2.2.1 release baseline. The denominator expansion is not a claim of new hardware fixes.
+- Board and loader improvements from CP029–CP043 include exact NROM, MMC3 variants, MMC5 ETROM, Namco 175/340 and other identity corrections, VS VRC1 motherboard and trainer behavior, corrected Sunsoft-1 CHR banking and scoped VS RGB PPU profiles. Verification gains are distinguished from actual repairs in the reports below.
+- API 20 and game state format 23 retained. AccuracyCoin 147/147 and 60/60 ROM-free regressions retained. Experimental PAL/Dendy and partial VS coverage remain scoped; no full-game or diagnostic re-sweep claimed.
+- CP058: fresh non-LTO and optimized LTO builds, exact AccuracyCoin reference on both, all 60 ROM-free regressions, release documentation and packaging validation. [Report](CP058_REPORT.md).
+- CP044: version synchronization, documentation validation, Linux packaging and manually dispatched release workflow; prepared locally, not published by this checkpoint. See [release verification](CP044_REPORT.md).
+
+### Development evidence since v1.2.2.1
+
+- CP043: two exact original SHA-256 VS RGB PPU profiles corrected, shared existing SHA-256 helper; no startup promotions. Thirteen graphics and nine additional loader investigations; fresh 60/60 regressions and exact AccuracyCoin. [Report](CP043_REPORT.md).
+- CP042: corrected mapper 184 upper CHR bank selection and prior state decoding. Five verification-only graphics passes; 9,144/10,783 (84.80%). All 60 regressions and exact AccuracyCoin preserved. [Report](CP042_REPORT.md).
+- CP041: seven graphics failures verified PASS through extended paired input tests; 9,139/10,783 (84.75%). All 270 loader failures reproduced; fresh 60/60 regressions and exact AccuracyCoin. No production emulator changes. [Report](CP041_REPORT.md).
+- CP040: 16 graphics failures repaired through exact stored-image metadata, including 11 Namco 175/340 profiles; 9,132/10,783 (84.69%). Fresh 60/60 regressions and exact AccuracyCoin. Regenerated mapper and problem summaries and expanded documentation checks. [Report](CP040_REPORT.md).
+- CP039: four graphics verification gains, explicit NES 2.0 VS VRC1 motherboard profile and trainer tests; 9,116/10,783 (84.54%), 60/60 regressions, exact AccuracyCoin. [Report](CP039_REPORT.md).
+- CP038: 15 previously failing ROMs now PASS through exact metadata repairs. 9,112/10,783 (84.50%); 60/60 regressions and exact AccuracyCoin. [Report](CP038_REPORT.md).
+- CP037: 20 previously failing ROMs now PASS (18 metadata repairs, two verification gains). 9,097/10,783 (84.36%). 60/60 regressions, exact AccuracyCoin. [Report](CP037_REPORT.md).
+- CP036: 34 previously failing ROMs now PASS; 26 exact header repairs, general Namco metadata lookup for overdumps, five verification gains. 9,077/10,783 (84.18%). 60/60 regressions, exact AccuracyCoin. [Report](CP036_REPORT.md).
+- CP035: 49 inconclusive overdumps verified PASS, 9,043/10,783 (83.86%); no production changes. See [CP035 report](CP035_REPORT.md).
+- CP034: 27 inconclusive overdumps verified PASS, 8,994/10,783 (83.41%); no emulator changes. See [CP034 report](CP034_REPORT.md).
+- CP033: all 10,783 ROMs now count in the headline compatibility rate (8,967 PASS, 83.16%). Unified all-ROM worklist and CSV; all CP032 verdicts unchanged; no code or version changes. See [CP033 report](CP033_REPORT.md).
+- CP032: exact MMC5 ETROM board metadata for L'Empereur alternate; one repaired startup. See [CP032 report](CP032_REPORT.md).
+- CP031: exact A9711 mapper121 identity correction and 11 other MMC1 archive startup verification gains. See [CP031 report](CP031_REPORT.md).
+- CP030: ten newly verified startup milestones (eight MMC5 and two CNROM); no production code changes. See [CP030 report](CP030_REPORT.md).
+- CP029: exact NROM payload identification corrects one mislabelled mapper-64 image; one startup PASS. See [CP029 report](CP029_REPORT.md). Published release remains unchanged.
 
 ## v1.2.2.1
 

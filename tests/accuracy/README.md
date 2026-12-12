@@ -13,3 +13,7 @@ The ROM-free suite is `bash tests/build_all_regressions.sh`. The exact diagnosti
 - Other focused probes cover NEStress, mapper28, PAL NMI, Vaus, NSF and cartridge-specific diagnosis. Compile internal probes using the object recipe above and public API probes with all core objects. No probe changes production behavior.
 
 - `paddletest3_probe.cpp`: exact PaddleTest3 ROM, output prefix, disconnected then four configured knob positions with both trigger states; observe actual binary $0003 and sprite values. Retain UNVERIFIED until hardware reference is established.
+
+### Mapper 198 payload-read investigation (CP028)
+
+Build the uninstrumented core with `CIPHERNES_LTO=0 ./build_ubuntu.sh` from the repository root. Run `bash tests/accuracy/build_mapper198_payload_probe.sh /tmp/mapper198_payload_probe`. The script instruments a temporary copy of `cartridge.cpp` only; production objects are not modified. Create a newline-separated file of decimal PRG offsets at which the three verified 640 KiB Waixing-F images differ (exclude the 16-byte iNES header). Run the probe with the original image and offset file, in a new isolated working directory for each image. It captures first/last non-read-only access frames and counts of mapped PRG reads in banks 64/79, and physical CHR write counts for frames 1201–1500. Start is held 1201–1205. Raw output includes observed byte values: keep that output private; publish only offset/count evidence. This probe does not establish CPU instruction causality or physical board accuracy. See [CP028 report](../../docs/CP028_REPORT.md).

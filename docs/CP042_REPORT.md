@@ -1,0 +1,23 @@
+# CP042 — Sunsoft-1 CHR banking and paired startup verification
+
+Parent: independently restored CP041, archive size 8,079,474 bytes, SHA-256 `57cbd133171833a44bc491f968e1b8854eb98ae8059418cfb76a2f133ed89481`; all ten parent manifest entries verified. Version 1.2.2.1 retained. No GitHub operations.
+
+## Core change
+
+Canonical iNES mapper 184 selects the upper 4 KiB CHR bank from banks 4–7 (bit 2 forced); the low window selects 0–7. The previous code used 0x80 rather than bit 2, causing incorrect selection for some register values/geometries. See [NESdev mapper 184](https://www.nesdev.org/wiki/INES_Mapper_184). Reset now uses upper bank 4; existing deterministic reset convention retained, not a claim about physical power-on latch state. Legacy serialized upper bank is normalized to `4 | (upper & 3)` and lower to `lower & 7`; two 16-bit serialized fields retained. Truncated reads do not partially update the latch. Added coverage in the existing discrete-board regression source: all 256 writes across three CHR geometries, 3,072 read translations, reset, address boundaries, write protection, round trips, legacy state, truncated state. The new assertion failed against CP041 and passed against CP042. No other production changes.
+
+## Graphics retests
+
+Nine original archives (invalid headers, 3, 6, 17, 66, 79, 184, 245, 252) provided 1,023 unique exact register identities. Scope chosen for small targeted mapper groups; not a full resweep. 22 graphics failures and 17 passing controls run on CP041; all repeated on CP042 plus one additional control. All runs exited normally. Seven NTSC checkpoints through 1,200 frames per image, isolated home directories, scripted Start/A/directional inputs; [sequence](CP042_INPUT_SEQUENCE.txt). All 273 repeated framebuffer hashes unchanged; seven loadable mapper 184 originals account for 49 of these. Visual inspection of samples and paired passing siblings supports five promotions, not full gameplay compatibility. Hudson's Adventure Island [b3] has 4/7 exact paired gameplay frames; Mickey Mousecapage [b1] 3/7 and readable entrance/interior; F-15 City War [b2] 4/7 gameplay frames; Solitaire [b1] and [b2] 6/7 each, usable title/card-back menu and selection changes. Intro/title anomalies remain. All five are bad-dump-labeled; all are verification gains, not caused by the hardware fix. Seventeen retested failures remain unchanged, including the two mapper 184 failures. No independent reference-core execution this pass. Exact filenames, identities, hashes, timing, controls, matched sample indices and qualifications: [retest table](CP042_STARTUP_RETESTS.csv). Full hash records: CP042_BASE_PROBES.jsonl and CP042_FINAL_PROBES.jsonl (no copyrighted frames or ROM data).
+
+## Loader payload evidence
+
+[Read-only audit](../scripts/cp042_loader_payload_audit.py) compares exact registered image bytes against CP041 passing controls in the restored groups. 36 rejected images, 869 passing NES controls; 26 longer passing raw-body prefix matches (17 with matching declared trainer bytes), zero suffix or exact raw-to-mapped/mapped-to-mapped matches. This adds evidence of possible truncation, not proof of irreparability. CP041 rejection evidence retained without redundant rejection runs. No padding, replacement, fabricated BIOS or speculative header overrides. [Per-identity payload evidence](CP042_LOAD_PAYLOAD_AUDIT.csv). All 270 load failures stay unresolved; prerequisite and unusual geometry cases remain open.
+
+## Verification and limits
+
+Fresh non-LTO Linux build with existing build script; all 60 ROM-free regression sources compiled with assertions and executed successfully. AccuracyCoin exact source hash `76081aeafa8e0df857eb7cace90a826cb562282aabed3b42123d5b8bd9a9d622`, NTSC 6,000 frames, Start frames 301–305, audio drained; final framebuffer `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1` exactly matches established 147/147 reference. See CP042_ACCURACYCOIN.log, CP042_REGRESSIONS.csv and CP042_PRE_FIX_REGRESSION.log. No full GUI, physical hardware, full commercial library, or unrelated feature resweep; no new claims about full gameplay or those features. No speculative production changes accepted.
+
+## Register
+
+9,144 PASS (84.80%), 128 GRAPHICS_FAIL, 270 LOAD_FAIL, 1,241 INCONCLUSIVE, 1,639 unresolved out of 10,783; 398 confirmed failures. All identities and dump labels preserved. Unflagged subset 5,490/5,853 (93.80%). Next: target remaining graphics failures with usable sibling controls and meaningful new mapper evidence; separately pursue non-prefix load cases and genuine geometry issues. Do not reclassify inconclusive entries yet. Preserve the AccuracyCoin gate and exact-hash evidence.

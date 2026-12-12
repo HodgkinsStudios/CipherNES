@@ -57,6 +57,21 @@ int main(){
             assert(liveDrives==peekDrives); if(liveDrives)assert(live==peek);
         }
     }
+    // Standard trainer-backed MMC3: preload the executable work RAM on hard
+    // reset, retain CPU-written RAM on soft reset, honor protection.
+    std::vector<uint8_t> trainer(16+512+4*16384+4*8192,0);
+    trainer[0]='N';trainer[1]='E';trainer[2]='S';trainer[3]=26;
+    trainer[4]=4;trainer[5]=4;trainer[6]=0x44;
+    for(unsigned i=0;i<512;i++)trainer[16+i]=uint8_t(i^0x69);
+    {std::ofstream f("mmc3_trainer.nes",std::ios::binary);f.write((const char*)trainer.data(),trainer.size());}
+    Cartridge tr("mmc3_trainer.nes");assert(tr.imageValid());tr.resetMapper(true);
+    for(unsigned i=0;i<512;i++)assert(tr.cpuRead(uint16_t(0x7000+i),d)&&d==uint8_t(i^0x69));
+    assert(tr.cpuWrite(0x7000,0x42));tr.resetMapper(false);assert(tr.cpuRead(0x7000,d)&&d==0x42);
+    tr.resetMapper(true);assert(tr.cpuRead(0x7000,d)&&d==0x69);
+    assert(tr.cpuWrite(0xa001,0xc0)&&tr.cpuWrite(0x7000,0x42)&&tr.cpuRead(0x7000,d)&&d==0x69);
+    assert(tr.cpuWrite(0xa001,0)&&!tr.cpuRead(0x7000,d));
+    std::remove("mmc3_trainer.nes");
+    puts("PASS MMC3 trainer preload, soft/hard reset, RAM protection and open bus");
     for(auto path:{"mmc3_empty.nes","mmc3_2k.nes","mmc3_fixed.nes","mmc3_four.nes","mmc6.nes"})std::remove(path);
     std::puts("PASS MMC3 explicit absent/mirrored SRAM, enable/protect, fixed/four-screen mirroring; MMC6 1KiB, two half enables, mirroring, zero/open-bus, write protect, state round trip");
 }

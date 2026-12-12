@@ -1,5 +1,6 @@
 // Synthetic cartridge tests: no copyrighted ROM required.
 #include "cartridge.h"
+#include "Mappers/Mmc5BoardDatabase.h"
 #include <cassert>
 #include <cstdio>
 #include <fstream>
@@ -34,5 +35,10 @@ int main(){
     image("old.nes",0,9);{std::vector<uint8_t> v(9216,0x45);v[8192]=0xE7;std::ofstream f("Saves/old.SAV",std::ios::binary);f.write((char*)v.data(),v.size());}
     {Cartridge c("old.nes");get(c,0,0x45);get(c,1,0);uint8_t d;c.cpuWrite(0x5104,2);assert(c.cpuRead(0x5C00,d)&&d==0xE7);unlock(c);put(c,3,0x27);c.flushSave();std::ifstream f("Saves/old.SAV",std::ios::ate|std::ios::binary);assert(f.tellg()==33792);}
     puts("PASS migration of 8K+ExRAM save into 32K layout");
-    puts("7/7 synthetic test groups passed");
+    assert(mmc5LegacyBoard(0x26533405u)==Mmc5Board::ETROM);
+    assert(mmc5LegacyBoard(0x9C18762Bu)==Mmc5Board::ETROM);
+    for(unsigned bit=0;bit<32;++bit)
+        assert(mmc5LegacyBoard(0x26533405u^(uint32_t(1)<<bit))==Mmc5Board::Unknown);
+    puts("PASS CP032 exact alternate ETROM identity, 32 single-bit CRC near-matches rejected");
+    puts("8/8 synthetic test groups passed");
 }

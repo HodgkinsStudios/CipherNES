@@ -1,6 +1,7 @@
 // Check payload bounds before allocation; no commercial ROMs required.
 #include "cartridge.h"
 #include "Mappers/LegacyMapperIdentity.h"
+#include "Mappers/LegacyHeaderRepair.h"
 #include <cassert>
 #include <cstdio>
 #include <cstring>
@@ -62,7 +63,51 @@ int main(){
     {std::ofstream f("other_mapper33.nes",std::ios::binary);f.write(reinterpret_cast<const char*>(unrelated.data()),unrelated.size());}
     Cartridge other("other_mapper33.nes");assert(other.imageValid()&&other.mapperId()==33);std::remove("other_mapper33.nes");
     std::printf("PASS legacy mapper identity: %u rejected near-matches and unrelated mapper33 fixture\n",rejected);
+    std::memcpy(exact,legacy_mapper_identity::nromFromRamboHeader,16);
+    constexpr uint32_t nromPayload=0x51EF1F93u,nromImage=0xC12E0922u;
+    assert(legacy_mapper_identity::nromFromRambo(exact,size,nromPayload,nromImage));
+    rejected=0;
+    for(unsigned i=0;i<16;++i){const auto old=exact[i];for(unsigned v=0;v<256;++v){if(v==old)continue;exact[i]=uint8_t(v);assert(!legacy_mapper_identity::nromFromRambo(exact,size,nromPayload,nromImage));++rejected;}exact[i]=old;}
+    for(unsigned i=0;i<32;++i){assert(!legacy_mapper_identity::nromFromRambo(exact,size,nromPayload^(1u<<i),nromImage));assert(!legacy_mapper_identity::nromFromRambo(exact,size,nromPayload,nromImage^(1u<<i)));rejected+=2;}
+    for(size_t n=size-128;n<=size+128;++n)if(n!=size){assert(!legacy_mapper_identity::nromFromRambo(exact,n,nromPayload,nromImage));++rejected;}
+    unrelated.assign(size,0);std::memcpy(unrelated.data(),exact,16);
+    {std::ofstream f("other_mapper64.nes",std::ios::binary);f.write(reinterpret_cast<const char*>(unrelated.data()),unrelated.size());}
+    Cartridge rambo("other_mapper64.nes");assert(rambo.imageValid()&&rambo.mapperId()==64);std::remove("other_mapper64.nes");
+    std::printf("PASS NROM identity: %u rejected near-matches and unrelated mapper64 fixture\n",rejected);
+    std::memcpy(exact,legacy_mapper_identity::a9711FromMmc1Header,16);
+    constexpr size_t a9711Size=524304u;
+    constexpr uint32_t a9711Payload=0x318E5502u,a9711Image=0xB76FBEC1u;
+    assert(legacy_mapper_identity::a9711FromMmc1(exact,a9711Size,a9711Payload,a9711Image));
+    rejected=0;
+    for(unsigned i=0;i<16;++i){const auto old=exact[i];for(unsigned v=0;v<256;++v){if(v==old)continue;exact[i]=uint8_t(v);assert(!legacy_mapper_identity::a9711FromMmc1(exact,a9711Size,a9711Payload,a9711Image));++rejected;}exact[i]=old;}
+    for(unsigned i=0;i<32;++i){assert(!legacy_mapper_identity::a9711FromMmc1(exact,a9711Size,a9711Payload^(1u<<i),a9711Image));assert(!legacy_mapper_identity::a9711FromMmc1(exact,a9711Size,a9711Payload,a9711Image^(1u<<i)));rejected+=2;}
+    for(size_t n=a9711Size-128;n<=a9711Size+128;++n)if(n!=a9711Size){assert(!legacy_mapper_identity::a9711FromMmc1(exact,n,a9711Payload,a9711Image));++rejected;}
+    unrelated.assign(a9711Size,0);std::memcpy(unrelated.data(),exact,16);
+    {std::ofstream f("other_mapper1.nes",std::ios::binary);f.write(reinterpret_cast<const char*>(unrelated.data()),unrelated.size());}
+    Cartridge mmc1Other("other_mapper1.nes");assert(mmc1Other.imageValid()&&mmc1Other.mapperId()==1);std::remove("other_mapper1.nes");
+    std::printf("PASS A9711 identity: %u rejected near-matches and unrelated mapper1 fixture\n",rejected);
     std::puts("PASS NeCo/WIN legacy stamp: complete geometry, exact signature, truncation and trailing-data guards");
+    // Every exact-image correction must reject header, length, and CRC near matches.
+    unsigned cp036Rejected = 0;
+    for (const auto& e : legacy_header_repair::entries) {
+        uint8_t h[16]; std::memcpy(h,e.original,16);
+        assert(legacy_header_repair::match(e,h,e.imageSize,e.imageCrc,e.payloadCrc));
+        assert(e.canonical[6] % 8u < 4u); // no trainer offset change
+        assert(e.payloadSize == size_t(e.canonical[4])*16384u + size_t(e.canonical[5])*8192u);
+        for(unsigned i=0;i<16;++i){auto old=h[i];for(unsigned j=0;j<256;++j){if(j==old)continue;h[i]=uint8_t(j);assert(!legacy_header_repair::match(e,h,e.imageSize,e.imageCrc,e.payloadCrc));++cp036Rejected;}h[i]=old;}
+        for(unsigned i=0;i<32;++i){assert(!legacy_header_repair::match(e,h,e.imageSize,e.imageCrc^(1u<<i),e.payloadCrc));assert(!legacy_header_repair::match(e,h,e.imageSize,e.imageCrc,e.payloadCrc^(1u<<i)));cp036Rejected+=2;}
+        for(size_t n=e.imageSize-128;n<=e.imageSize+128;++n)if(n!=e.imageSize){assert(!legacy_header_repair::match(e,h,n,e.imageCrc,e.payloadCrc));++cp036Rejected;}
+    }
+    std::printf("PASS exact legacy header repair: %u rejected near matches\n",cp036Rejected);
+    // Invalid magic must not become a permissive iNES signature fallback.
+    // Use a complete 32 KiB unrelated NROM image with the same bad signature.
+    std::vector<uint8_t> invalidSignature(16u+32768u,0);
+    invalidSignature[0]='N'; invalidSignature[1]='E'; invalidSignature[2]='S';
+    invalidSignature[3]=0x1B; invalidSignature[4]=2;
+    {std::ofstream f("bad_magic_unrelated.nes",std::ios::binary);f.write(reinterpret_cast<const char*>(invalidSignature.data()),invalidSignature.size());}
+    Cartridge badMagic("bad_magic_unrelated.nes");assert(!badMagic.imageValid());
+    std::remove("bad_magic_unrelated.nes");
+
     std::remove("diskaster.nes");std::remove("diskaster_short.nes");
     for(auto f:{"payload_ok.nes","payload_tail.nes","payload_short.nes","trainer_missing.nes","trainer_ok.nes","nes2_oversized.nes"})std::remove(f);
 }

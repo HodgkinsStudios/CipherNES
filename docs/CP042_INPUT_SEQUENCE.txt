@@ -1,0 +1,20 @@
+frames 240 0 0
+snap 0.raw
+frames 5 16 0
+frames 175 0 0
+snap 1.raw
+frames 5 128 0
+frames 175 0 0
+snap 2.raw
+frames 5 16 0
+frames 175 0 0
+snap 3.raw
+frames 5 128 0
+frames 175 0 0
+snap 4.raw
+frames 60 1 0
+frames 60 0 0
+snap 5.raw
+frames 60 130 0
+frames 60 0 0
+snap 6.raw

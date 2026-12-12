@@ -33,6 +33,21 @@ int main() {
     for(unsigned a=0x5000;a<0x6000;++a){assert(b.cpuRead(a,true)==0xff);assert(c->irqState());++checks;}
     assert(b.cpuRead(0x5000)==0xff&&c->irqState());
     b.cpuWrite(0x5000,0);assert(!c->irqState());
+    // Synthetic zero payload with a four-byte CRC patch for an existing
+    // Namco 175 database key; no commercial PRG or CHR bytes are required.
+    // Trailing data must not alter hardware identity, and short input rejects.
+    std::vector<uint8_t> metadata(16+262144,0);
+    metadata[0]='N';metadata[1]='E';metadata[2]='S';metadata[3]=26;
+    metadata[4]=8;metadata[5]=16;metadata[6]=0x31;metadata[7]=0x10;
+    const uint8_t patch[]={0xB0,0xE6,0x1B,0x94};
+    for(unsigned i=0;i<4;++i)metadata[metadata.size()-4+i]=patch[i];
+    auto writeFixture=[&](const char* name){std::ofstream f(name,std::ios::binary);f.write(reinterpret_cast<const char*>(metadata.data()),metadata.size());};
+    writeFixture("n175_exact.nes");Cartridge exact("n175_exact.nes");assert(exact.imageValid()&&exact.mapperId()==210);
+    metadata.resize(metadata.size()+524288,0xA5);
+    writeFixture("n175_tail.nes");Cartridge tail("n175_tail.nes");assert(tail.imageValid()&&tail.mapperId()==210);
+    metadata.resize(16+262144-1);writeFixture("n175_short.nes");assert(!Cartridge("n175_short.nes").imageValid());
+    for(auto name:{"n175_exact.nes","n175_tail.nes","n175_short.nes"})std::remove(name);
+    std::puts("PASS Namco legacy metadata: complete declared payload and archival tail equivalent, truncated payload rejected");
     std::remove("n163_peek.nes");
     std::printf("PASS Namco 163 non-mutating peeks, %u mirrored data/IRQ port checks, real read increment/saturation, state stability and IRQ acknowledge\n",checks);
 }

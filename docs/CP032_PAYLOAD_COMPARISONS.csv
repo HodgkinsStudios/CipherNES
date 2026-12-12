@@ -1,0 +1,5 @@
+target,target_sha256,reference,reference_sha256,target_prg_bytes,target_chr_bytes,target_extra_bytes,prg_compared_bytes,prg_differences,chr_compared_bytes,chr_differences
+L'Empereur (U) [a1].nes,f132785e5b3563c089da602cbf4e60b4abbed7812016595e530a6f4844f11a31,L'Empereur (U).nes,89fbeb3e9720bf5b48e07271a601d195e089f82cadf866472f7e749ce1379223,262144,131072,0,262144,1,131072,0
+Predator - Schwarzenegger - Soon the Hunt Will Begin (Hack).nes,a33b7d7762ab8e411c34fdff36cd8ae962dc742780559af4e76606cbe5f2c9b5,Predator (U).nes,2813f4b909ce49472f8474931bea5ce809be422044d1bc2c30886fc5703b45bf,131072,114688,3216,131072,0,114688,3850
+Return of Yoda (Zelda 2 Hack).nes,abe0bf1639272712bddffee99f75eda7eeb740cbf2a9e5cc6c784173e6520747,Zelda II - The Adventure of Link (U).nes,ad8c0fbcf092bf84b48e69fd3964eea4ed91bfe62abc352943d537979782680c,131072,114688,0,131072,221,114688,10541
+Simpsons 4 (Swamp Thing Hack).nes,ad028f786f5d8ec4a33e3f374e2775c6a1e2aebc63e7c09a6fff0edbfeed512e,Swamp Thing (U) [!].nes,83423caace3e85600182369a3f1d2e34a23dd768bde636afaf2cfa512c8a2f42,131072,131072,0,131072,2169,131072,74995

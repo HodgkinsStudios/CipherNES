@@ -1,6 +1,8 @@
 # User guide
 
-CipherNES v1.2.2.1 provides a native SDL2 desktop frontend for Linux, with a refreshed interface adapted from the CipherSMS v0.4 desktop frontend.
+CipherNES v1.2.3 provides a native SDL2 desktop frontend for Linux, with a refreshed interface adapted from the CipherSMS v0.4 desktop frontend.
+
+For release verification and the scope of startup compatibility, see [release notes](CHANGELOG.md#v123) and [compatibility](COMPATIBILITY.md). A bad-dump filename label alone is not a reason to reject an image.
 
 ## Quick start
 

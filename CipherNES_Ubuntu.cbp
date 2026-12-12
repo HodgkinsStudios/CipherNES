@@ -116,6 +116,7 @@
     <Unit filename="CipherNES_Core/Mappers/MapperNamco108.cpp" />
     <Unit filename="CipherNES_Core/Mappers/Mapper252.cpp" />
     <Unit filename="CipherNES_Core/vs_ppu.h" />
+    <Unit filename="CipherNES_Core/image_identity.h" />
     <Unit filename="CipherNES_Core/Zapper.h" />
     <Unit filename="CipherNES_Ubuntu/zapper_viewport.h" />
   </Project>

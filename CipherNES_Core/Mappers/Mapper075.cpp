@@ -8,6 +8,10 @@ void Mapper075::reset() {
 }
 
 bool Mapper075::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
+    if (arcadeRam && addr >= 0x6000u && addr < 0x8000u) {
+        mappedAddr = PRG_RAM_FLAG | (addr & 0x07FFu);
+        return true;
+    }
     if (addr < 0x8000u) return false;
     const uint16_t count = prgBanks ? uint16_t(prgBanks * 2u) : 1u;
     const uint8_t slot = uint8_t((addr - 0x8000u) >> 13);
@@ -17,6 +21,10 @@ bool Mapper075::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 }
 
 bool Mapper075::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
+    if (arcadeRam && addr >= 0x6000u && addr < 0x8000u) {
+        mappedAddr = PRG_RAM_FLAG | (addr & 0x07FFu);
+        return true;
+    }
     if (addr < 0x8000u) return false;
     switch (addr & 0xF000u) {
         case 0x8000u: prg[0] = data; break;

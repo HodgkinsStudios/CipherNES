@@ -1,0 +1,68 @@
+name: Publish CipherNES v1.2.3
+
+# Authorized v1.2.3 publication: only a main push changing this workflow or explicit dispatch.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/release-v1.2.3.yml"]
+  workflow_dispatch:
+    inputs:
+      confirm_release:
+        description: 'Confirm publication of CipherNES v1.2.3'
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ciphernes-v1.2.3-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.confirm_release == true)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout selected main commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y build-essential zlib1g-dev zip python3
+      - name: Verify version and ROM-free regressions
+        env:
+          CIPHERNES_JOBS: '2'
+        run: |
+          set -euo pipefail
+          test "$(cat VERSION)" = "1.2.3"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 scripts/verify_release_docs.py
+          bash tests/build_all_regressions.sh
+      - name: Build optimized Linux release
+        env:
+          CIPHERNES_JOBS: '2'
+        run: |
+          set -euo pipefail
+          ./build_ubuntu.sh
+          bash scripts/package_linux_release.sh build/ubuntu/bin/CipherNES dist
+          git archive --format=zip --prefix=CipherNES/ HEAD -o dist/CipherNES-v1.2.3-source.zip
+          (cd dist && sha256sum CipherNES-v1.2.3-linux-x86_64.zip CipherNES-v1.2.3-source.zip > SHA256SUMS.txt)
+          awk '/^## v1\.2\.3$/{f=1;next} /^## /&&f{exit} f' docs/CHANGELOG.md > dist/release-notes.md
+          test -s dist/release-notes.md
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v1.2.3 >/dev/null 2>&1; then
+            echo "Release already exists; leaving it unchanged."
+            exit 0
+          fi
+          if git ls-remote --exit-code --tags origin refs/tags/v1.2.3 >/dev/null 2>&1; then
+            echo "Tag v1.2.3 exists without a visible release; verify the tag manually before publishing."
+            exit 1
+          fi
+          gh release create v1.2.3 --target "$GITHUB_SHA" --title "CipherNES v1.2.3" --notes-file dist/release-notes.md dist/CipherNES-v1.2.3-linux-x86_64.zip dist/CipherNES-v1.2.3-source.zip dist/SHA256SUMS.txt

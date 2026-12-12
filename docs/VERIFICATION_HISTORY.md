@@ -1,8 +1,75 @@
-# Verification history — v1.2.2.1
+# Verification history — v1.2.3
 
 The following checkpoint reports and exact-hash retest CSVs document the cumulative release evidence. The historical development records describe each checkpoint at the time of testing. Original reports, full pending queues, raw probe logs and private storage locations remain in the maintainer’s private checkpoint archives. The current [complete register](COMPATIBILITY.md), [unresolved register](PROBLEM_ROMS.md) and [accuracy register](ACCURACY.md) supersede historical totals.
 
-## Release baseline
+## CP058 release preparation
+
+Release candidate v1.2.3 uses the CP057 register without verdict changes: 9,497/10,783 startup passes (88.07%), 128 graphics failures, 200 load failures, 69 BAD_ROM and 889 inconclusive. See [CP058 report](CP058_REPORT.md) for exact local release checks and limitations. No remote publication.
+
+## CP057 inconclusive sweep
+
+CP057: full inconclusive execution sweep complete; 1,083/1,083 original-hash executions recorded, 182 newly visually verified startup passes. Unreviewed/ambiguous outcomes remain INCONCLUSIVE. No production changes. [Report](CP057_REPORT.md) · [startup evidence](CP057_SWEEP_STARTUP.csv) · [sweep queue](CP057_SWEEP_QUEUE.csv).
+
+## CP056 inconclusive sweep
+
+CP056: full inconclusive sweep in progress; 661/1,083 original-hash executions recorded, 12 newly visually verified startup passes. Unreviewed/ambiguous outcomes remain INCONCLUSIVE. No production changes. [Report](CP056_REPORT.md) · [startup evidence](CP056_SWEEP_STARTUP.csv) · [sweep queue](CP056_SWEEP_QUEUE.csv).
+
+## CP055 multi-mapper inconclusive retests
+
+CP055: 67 inconclusive originals verified PASS (35 exact-image pairs and 32 direct visual startup retests); no production changes. [Report](CP055_REPORT.md) · [paired evidence](CP055_PAIRED_STARTUP.csv) · [direct evidence](CP055_DIRECT_STARTUP.csv).
+
+## CP054 inconclusive exact-image retests
+
+CP054: 36 inconclusive MMC3 originals verified PASS with exact declared-image controls; 650 matching sampled frame pairs across 47 paired runs. No production changes. [Report](CP054_REPORT.md) · [startup evidence](CP054_PAIRED_STARTUP.csv) · [remaining pair queue](CP054_REMAINING_PAIR_QUEUE.csv).
+
+## CP053 inconclusive exact-image retests
+
+CP053: 17 inconclusive MMC3 originals verified PASS with exact declared-image controls; 530 matching sampled frame pairs across 31 paired runs. No production changes. [Report](CP053_REPORT.md) · [startup evidence](CP053_PAIRED_STARTUP.csv) · [remaining pair queue](CP053_REMAINING_PAIR_QUEUE.csv).
+
+## CP052 inconclusive exact-image retests
+
+CP052: 18 inconclusive MMC3 originals verified PASS with exact declared-image controls; 410 matching sampled frame pairs across 27 paired runs. No production changes. [Report](CP052_REPORT.md) · [startup evidence](CP052_PAIRED_STARTUP.csv) · [remaining pair queue](CP052_REMAINING_PAIR_QUEUE.csv).
+
+## CP051 inconclusive exact-image retests
+
+CP051: 20 inconclusive MMC3 originals verified PASS with exact declared-image passing controls, 470 matching sampled frame pairs across 29 paired runs (600 or 1,800 NTSC frames). No production changes. [Report](CP051_REPORT.md) · [startup evidence](CP051_PAIRED_STARTUP.csv) · [remaining exact-image queue](CP051_REMAINING_PAIR_QUEUE.csv).
+
+## CP050 interior CHR deletion and FDS diagnostic verification
+
+CP050: one exact interior CHR deletion confirmed (54 bytes, shifted accessed graphics data); both separate FDS IRQ diagnostics passed all 21 displayed cases using verified user-supplied BIOS. 9,145 PASS, 200 LOAD_FAIL, 69 BAD_ROM; no production code changes. [Report](CP050_REPORT.md) · [deletion audit](CP050_INTERNAL_DELETION_AUDIT.csv) · [FDS diagnostic evidence](CP050_FDS_IRQ_EVIDENCE.csv).
+
+## CP049 FDS startup and shortage evidence
+
+CP049: verified one FDS startup and initial gameplay using independently checksum-verified user-supplied firmware; two further exact-prefix runtime-backed BAD_ROM classifications. 9,145 PASS, 201 LOAD_FAIL, 68 BAD_ROM; no production code changes. [Report](CP049_REPORT.md) · [shortage audit](CP049_SHORTAGE_AUDIT.csv) · [FDS evidence](CP049_FDS_EVIDENCE.csv).
+
+## CP048 PRG and header-variant integrity
+
+CP048: 15 additional confirmed missing-data originals; nine exact-header PRG candidates screened (six runtime traces) and 15 header-variant control traces. 66 cumulative BAD_ROM, 204 LOAD_FAIL; no production code changes or startup gains. [Report](CP048_REPORT.md) · [PRG audit](CP048_PRG_AUDIT.csv) · [header-variant audit](CP048_HEADER_VARIANT_AUDIT.csv).
+
+## CP047 bank-aligned CHR integrity classification
+
+CP047: 14 additional confirmed bank-aligned CHR truncations, 22 fresh original rejections and 600-frame control traces; nine longer control traces. Evidence includes loaded-byte equality, distinctive missing tile reads and uninstrumented framebuffer matches. 51 cumulative BAD_ROM, 219 remaining LOAD_FAIL. [Report](CP047_REPORT.md) · [audit](CP047_ALIGNED_CHR_AUDIT.csv) · [extended audit](CP047_EXTENDED_CHR_AUDIT.csv).
+
+## CP046 trainer-tail integrity classification
+
+73 exact 512-byte-short originals rejected on a fresh build. Eight have identical complete trainer/PRG and available CHR bytes, unique missing CHR tails and no complete payload match. 37 cumulative BAD_ROM; 233 LOAD_FAIL. [Report](CP046_REPORT.md) · [Audit](CP046_TRAINER_TAIL_AUDIT.csv).
+
+## CP045 loader integrity classification
+
+All 270 prior loader failures checked against exact-hash original bytes. 29 confirmed BAD_ROM, 241 remain LOAD_FAIL. No code changes; 29 fresh rejection checks. [Report](CP045_REPORT.md) · [Audit](CP045_BAD_ROM_AUDIT.csv) · [Retests](CP045_LOADER_REJECTIONS.csv).
+
+## v1.2.3 local release-preparation baseline (historical CP044)
+
+| Verification | Recorded result |
+| --- | --- |
+| All-ROM startup compatibility | 9,144/10,783 (84.80%); cumulative through CP043 |
+| Unflagged-only reference | 5,490/5,853 (93.80%) |
+| Unresolved | 1,639 (128 graphics, 270 load, 1,241 inconclusive) |
+| AccuracyCoin | 147/147, exact NTSC framebuffer |
+| ROM-free regressions | 60/60 |
+| Release preparation | [CP044 report](CP044_REPORT.md); remote publication not performed |
+
+## Historical v1.2.2.1 published release baseline
 
 | Verification | Recorded result |
 | --- | --- |
@@ -39,7 +106,25 @@ The following checkpoint reports and exact-hash retest CSVs document the cumulat
 | CP023 (local Dendy/MMC3 CHR RAM) | [Report](CP023_REPORT.md) | [CSV](CP023_STARTUP_RETESTS.csv) |
 | CP024 (local Waixing-F identification) | [Report](CP024_REPORT.md) | [CSV](CP024_STARTUP_RETESTS.csv) |
 | CP025 (local VS Namco 108) | [Report](CP025_REPORT.md) | [CSV](CP025_STARTUP_RETESTS.csv) |
+| CP028 (local post-release investigation) | [Report](CP028_REPORT.md) | [CSV](CP028_STARTUP_RETESTS.csv) |
+| CP029 (local NROM metadata) | [Report](CP029_REPORT.md) | [CSV](CP029_STARTUP_RETESTS.csv) |
+| CP030 (local MMC5/CNROM verification) | [Report](CP030_REPORT.md) | [CSV](CP030_STARTUP_RETESTS.csv) · [interaction](CP030_INTERACTION.csv) |
+| CP031 (local MMC1/A9711 verification) | [Report](CP031_REPORT.md) | [CSV](CP031_STARTUP_RETESTS.csv) · [metadata experiments](CP031_METADATA_EXPERIMENTS.csv) |
+| CP032 (local MMC5 ETROM) | [Report](CP032_REPORT.md) | [CSV](CP032_STARTUP_RETESTS.csv) · [metadata trials](CP032_METADATA_EXPERIMENTS.csv) |
+| CP033 (full collection reporting) | [Report](CP033_REPORT.md) | [Unified status](ROM_STATUS.csv) · [Unified unresolved](ROM_PROBLEMS.csv) |
+| CP034 (inconclusive overdump comparison) | [Report](CP034_REPORT.md) | [Paired retests](CP034_PAIRED_STARTUP.csv) · [Integrity triage](CP034_INTEGRITY_TRIAGE.csv) |
+| CP035 (extended and new overdump comparison) | [Report](CP035_REPORT.md) | [Paired retests](CP035_PAIRED_STARTUP.csv) · [New pair queue](CP035_NEW_PAIR_QUEUE.csv) |
+| CP044 (v1.2.3 release preparation) | [Report](CP044_REPORT.md) | No ROM verdict changes; fresh release checks |
+| CP043 (VS RGB metadata and paired graphics) | [Report](CP043_REPORT.md) | [Startup retests](CP043_STARTUP_RETESTS.csv) · [Payload audit](CP043_LOAD_PAYLOAD_AUDIT.csv) · [Regressions](CP043_REGRESSIONS.csv) |
+| CP042 (Sunsoft-1 banking and paired graphics verification) | [Report](CP042_REPORT.md) | [Startup retests](CP042_STARTUP_RETESTS.csv) · [Loader payload audit](CP042_LOAD_PAYLOAD_AUDIT.csv) · [Regressions](CP042_REGRESSIONS.csv) |
+| CP041 (paired graphics interaction and loader retests) | [Report](CP041_REPORT.md) | [Startup retests](CP041_STARTUP_RETESTS.csv) · [Load triage](CP041_LOAD_FAILURE_TRIAGE.csv) · [Regressions](CP041_REGRESSIONS.csv) |
+| CP040 (Namco board metadata and cross-core diagnostics) | [Report](CP040_REPORT.md) | [Startup retests](CP040_STARTUP_RETESTS.csv) · [Load triage](CP040_LOAD_FAILURE_TRIAGE.csv) · [Regressions](CP040_REGRESSIONS.csv) |
+| CP039 (VS VRC1 and graphics verification) | [Report](CP039_REPORT.md) | [Startup retests](CP039_STARTUP_RETESTS.csv) · [VS evidence](CP039_VS_VRC1_EVIDENCE.csv) · [Regressions](CP039_REGRESSIONS.csv) |
+| CP038 (graphics/load failures) | [Report](CP038_REPORT.md) | [Startup retests](CP038_STARTUP_RETESTS.csv) · [Load triage](CP038_LOAD_FAILURE_TRIAGE.csv) · [Regressions](CP038_REGRESSIONS.csv) |
+| CP037 (graphics/load failures) | [Report](CP037_REPORT.md) | [Startup retests](CP037_STARTUP_RETESTS.csv) · [Load triage](CP037_LOAD_FAILURE_TRIAGE.csv) · [Regressions](CP037_REGRESSIONS.csv) |
+| CP036 (graphics/load failures) | [Report](CP036_REPORT.md) | [Startup retests](CP036_STARTUP_RETESTS.csv) · [Load triage](CP036_LOAD_FAILURE_TRIAGE.csv) · [Regressions](CP036_REGRESSIONS.csv) |
 
 [CP009 diagnostic retests](CP009_DIAGNOSTIC_RETESTS.csv), [CP009 CHR payload comparisons](CP009_CHR_PAYLOAD_COMPARISONS.csv), [CP008 diagnostic retests](CP008_DIAGNOSTIC_RETESTS.csv) and [CP006 diagnostic retests](CP006_DIAGNOSTIC_RETESTS.csv) preserve the exact file hashes, observed outputs and unchanged verdicts. No game ROM, BIOS or raw commercial screenshots are included.
 
 Additional evidence: [CP021 sibling comparisons](CP021_MMC3_SIBLING_COMPARISONS.csv), [CP022 experimental comparisons](CP022_EXPERIMENTAL_COMPARISONS.csv), [CP023 paired CHR controls](CP023_CHR_CONTROL_RESULTS.csv), [CP024 bank comparison](CP024_BANK_COMPARISON.csv), [CP025 control results](CP025_CONTROL_RESULTS.csv) and [CP025 regression results](CP025_REGRESSIONS.csv).
+

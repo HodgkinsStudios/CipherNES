@@ -1,0 +1,19 @@
+Linus Music Demo: https://www.nesdev.org/wiki/Projects
+Original SHA-256: 604f62f39f4212e4719cd12d1ea9e5a3be802e879070a0806e3b0d55a6ff0d4f
+Original 1800-frame run:
+frames=300 total=220138 nonzero=218523 min=-3541 max=4370
+frames=600 total=440277 nonzero=438579 min=-3541 max=4376
+frames=900 total=660415 nonzero=658527 min=-3637 max=4422
+frames=1200 total=880554 nonzero=878456 min=-5756 max=6159
+frames=1500 total=1100693 nonzero=1098466 min=-9846 max=8994
+frames=1800 total=1320831 nonzero=1318414 min=-9846 max=8994
+Signature-only trial:
+frames=300 total=220138 nonzero=218523 min=-3541 max=4370
+frames=600 total=440277 nonzero=438579 min=-3541 max=4376
+frames=900 total=660415 nonzero=658527 min=-3637 max=4422
+frames=1200 total=880554 nonzero=878456 min=-5756 max=6159
+frames=1500 total=1100693 nonzero=1098466 min=-9846 max=8994
+frames=1800 total=1320831 nonzero=1318414 min=-9846 max=8994
+Exact PCM comparison:
+326a8cf3912ac667162b5388fb30dce94188f374e0f91065a7e46b9f031a95ac  linus_trial.pcm
+326a8cf3912ac667162b5388fb30dce94188f374e0f91065a7e46b9f031a95ac  linus_original.pcm

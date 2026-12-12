@@ -2,6 +2,7 @@
 #include "cartridge.h"
 #include "Mappers/Mapper002.h"
 #include "Mappers/Mapper015.h"
+#include "Mappers/Mapper184.h"
 #include <cassert>
 #include <cstdio>
 #include <fstream>
@@ -66,8 +67,44 @@ static void mapper15Tests() {
     for (const char* f:{"m15_legacy_physical.nes","m15_conversion.nes","m15_nes2.nes","m15_nes2_ram.nes"}) std::remove(f);
     std::puts("PASS Mapper 15 strict PRG modes / CHR protection, declared legacy conversion RAM and trainer preload, state roundtrip and explicit NES2 RAM geometry");
 }
+static void mapper184Tests() {
+    // All latch values, both 4 KiB windows, and physical CHR mirroring.
+    for (uint16_t count : {2,4,16}) {
+        Mapper184 m(2,count);
+        uint32_t off=0;
+        assert(m.ppuMapRead(0,off) && off==0);
+        assert(m.ppuMapRead(0x1000,off) && off==(4u%(2u*count))*4096u);
+        for (unsigned v=0;v<256;++v) {
+            assert(m.cpuMapWrite(uint16_t(0x6000+(v*31)%8192),off,uint8_t(v)));
+            for (uint16_t a : {0,0xfff,0x1000,0x1fff}) {
+                unsigned bank=(a&0x1000)?(4u|((v>>4)&3u)):(v&7u);
+                assert(m.ppuMapRead(a,off) && off==(bank%(2u*count))*4096u+(a&0xfff));
+                assert(!m.ppuMapWrite(a,off,0xff));
+            }
+            assert(m.cpuMapRead(0x8000,off) && off==0);
+            assert(m.cpuMapRead(0xffff,off) && off==0x7fff);
+        }
+        assert(m.cpuMapWrite(0x6000,off,0x23));
+        assert(!m.cpuMapWrite(0x5fff,off,0xff));
+        assert(m.cpuMapWrite(0x8000,off,0xff)); // PRG write does not latch CHR.
+        assert(m.ppuMapRead(0x1000,off) && off==(6u%(2u*count))*4096u);
+        std::vector<uint8_t> state; m.saveState(state);
+        assert(state.size()==4);
+        m.reset(); const uint8_t* pos=state.data();
+        assert(m.loadState(pos,state.data()+state.size()) && pos==state.data()+4);
+        assert(m.ppuMapRead(0x1000,off) && off==(6u%(2u*count))*4096u);
+        // Legacy encoding: upper bank 0x82 was the old representation of register $23.
+        const uint8_t old[]={3,0,0x82,0}; pos=old;
+        assert(m.loadState(pos,old+4) && pos==old+4);
+        assert(m.ppuMapRead(0x1000,off) && off==(6u%(2u*count))*4096u);
+        pos=old; assert(!m.loadState(pos,old+3));
+        assert(m.ppuMapRead(0x1000,off) && off==(6u%(2u*count))*4096u);
+    }
+    std::puts("PASS mapper 184 upper bank bit, 3072 CHR translations, reset and legacy state migration");
+}
 int main(){
     mapper15Tests();
+    mapper184Tests();
     uint8_t d=0;
     fixture("cnrom_empty.nes",3,2,4,0);
     Cartridge c("cnrom_empty.nes");assert(c.imageValid()&&c.prgRamMem().empty());
