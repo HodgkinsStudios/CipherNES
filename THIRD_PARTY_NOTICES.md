@@ -51,4 +51,4 @@ Game Music Emu was used as an independent playback comparison for the two multit
 
 ## Optional desktop appearance runtime
 
-CP077 dynamically loads the host Cairo library for font rasterization and optionally host GIO to read the GNOME color-scheme setting. Neither library nor fonts are included in the CipherNES archives. The host system provides and licenses these components independently. CipherNES' desktop style and widget code is project source.
+The desktop frontend dynamically loads the host Cairo library for font rasterization and optionally host GIO to read the GNOME color-scheme setting. Neither library nor fonts are included in the CipherNES archives. The host system provides and licenses these components independently. CipherNES' desktop style and widget code is project source.
