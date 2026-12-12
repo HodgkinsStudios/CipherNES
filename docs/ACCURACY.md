@@ -1,22 +1,22 @@
 # CipherNES v1.3 — Accuracy
 
-verification record 78 updates version identifiers, runtime storage and release packaging; no emulation algorithm or diagnostic/compatibility verdict changes. See [v1.3 release verification report](CP078_REPORT.md) for fresh checks and limitations.
+The v1.3 release updates runtime storage and packaging without changing emulation algorithms or diagnostic and compatibility verdicts. See [v1.3 verification report](CP078_REPORT.md) for fresh checks and limitations.
 
-verification record 77 is a frontend-only redesign. Exact 6,000-frame AccuracyCoin reference and 65 ROM-free regression reruns retained; verification record 76 diagnostic register unchanged. [Report](CP077_REPORT.md).
+The desktop redesign changes the frontend only. The exact 6,000-frame AccuracyCoin reference and all 65 ROM-free regressions were reproduced; the diagnostic register remained unchanged. [Report](CP077_REPORT.md).
 
 **MMC5 scanline ruler investigation:** original MMC5 scanline ruler confirmed FAIL under the documented third-column trigger; 50 primary and 1 PAL remain UNVERIFIED. No production changes. [Report](CP076_REPORT.md).
 
 **PAL raster verification:** three original PAL window-family diagnostics verified against the authored raster color table; PAL 14 PASS / 1 FAIL / 1 UNVERIFIED. Primary counts unchanged. No production core changes. [Report](CP075_REPORT.md).
 
-**V1.2.3.1 release verification:** fresh 147/147 AccuracyCoin on both builds, 65/65 regressions, 308 LTO primary/PAL differential matches and eight cross-version state restores. Existing exact-hash verdicts are unchanged; see [release verification](CP074_REPORT.md) for fresh checks and inherited evidence.
+**v1.2.3.1 release verification:** fresh 147/147 AccuracyCoin on both builds, 65/65 regressions, 308 LTO primary/PAL differential matches and eight cross-version state restores. Existing exact-hash verdicts are unchanged; see [release verification](CP074_REPORT.md) for fresh checks and inherited evidence.
 
-**CPU decode optimization:** exact verification record 72 differential matches on 292 primary, 16 PAL and 56 selected Mapper 1 original images; fresh 147/147 AccuracyCoin, 65/65 internal regressions, 32,768 synthetic CPU cycle samples and eight cross-version state restores. No verdict changes. [Report](CP073_REPORT.md).
+**CPU decode optimization:** exact differential matches against the mapper-optimization baseline on 292 primary, 16 PAL and 56 selected Mapper 1 original images; fresh 147/147 AccuracyCoin, 65/65 internal regressions, 32,768 synthetic CPU cycle samples and eight cross-version state restores. No verdict changes. [Report](CP073_REPORT.md).
 
-**Mapper PRG optimization:** exact verification record 71 differential match on 292 primary, 16 PAL and 56 selected Mapper 1 original images; fresh 147/147 AccuracyCoin and 65/65 internal regressions. No verdict changes. [Report](CP072_REPORT.md).
+**Mapper PRG optimization:** exact differential match against the previous performance baseline on 292 primary, 16 PAL and 56 selected Mapper 1 original images; fresh 147/147 AccuracyCoin and 65/65 internal regressions. No verdict changes. [Report](CP072_REPORT.md).
 
-**PPU and rewind optimization:** exact verification record 70 differential match on 292 primary and 16 PAL diagnostic originals, fresh 147/147 AccuracyCoin and 64/64 regressions. No verdict changes; see [performance report](CP071_REPORT.md).
+**PPU and rewind optimization:** exact differential match against the preceding diagnostic baseline on 292 primary and 16 PAL diagnostic originals, fresh 147/147 AccuracyCoin and 64/64 regressions. No verdict changes; see [performance report](CP071_REPORT.md).
 
-**Automatic MMC3 IRQ selection:** three exact legacy diagnostic SHA-256 identities select the alternate MMC3 IRQ behavior automatically. Fresh 18/18 automatic original MMC3 diagnostics match the verification record 68 passing framebuffers; six manual opposite-profile controls retain expected failures. AccuracyCoin 147/147 and 63/63 internal regressions freshly pass. [Report](CP069_REPORT.md).
+**Automatic MMC3 IRQ selection:** three exact legacy diagnostic SHA-256 identities select the alternate MMC3 IRQ behavior automatically. Fresh 18/18 automatic original MMC3 diagnostics match the passing hardware-profile reference framebuffers; six manual opposite-profile controls retain expected failures. AccuracyCoin 147/147 and 63/63 internal regressions freshly pass. [Report](CP069_REPORT.md).
 
 **MMC3 and MMC6 hardware profiles:** three original MMC3-family diagnostics freshly pass their intended alternate IRQ profile; explicit MMC6 metadata now selects alternate IRQ, and a session-wide manual override works for GUI and headless. Fresh 18/18 MMC3-family originals (intended profiles), 63/63 ROM-free regressions and exact 147/147 AccuracyCoin. [Report](CP068_REPORT.md).
 
@@ -69,7 +69,7 @@ AccuracyCoin does not establish complete hardware accuracy. The screenshot is th
 
 ## Current verification and scope
 
-**V1.2.3 release verification:** fresh non-LTO and optimized LTO builds; both reproduce the exact 6,000-frame 147/147 reference. All 60 assertion-enabled ROM-free regressions passed on the non-LTO build. See [verification record 58 release verification](CP058_REPORT.md) for the final local release candidate checks. The external diagnostic register remains cumulative rather than a fresh complete test-ROM sweep.
+**v1.2.3 release verification:** fresh non-LTO and optimized LTO builds; both reproduce the exact 6,000-frame 147/147 reference. All 60 assertion-enabled ROM-free regressions passed on the non-LTO build. See [verification record 58 release verification](CP058_REPORT.md) for the final local release candidate checks. The external diagnostic register remains cumulative rather than a fresh complete test-ROM sweep.
 
 **Completed inconclusive sweep:** unchanged production core; verification record 53 exact AccuracyCoin and 60/60 regressions inherited. [Report](CP057_REPORT.md).
 
@@ -138,13 +138,13 @@ The v1.2.2.1 release-preparation run recorded 60/60 ROM-free regressions and the
 
 **Verification record 12:** clean Linux build, 56/56 ROM-free regressions; new NROM geometry test fails on original verification record 11 and passes on candidate. Both 6,000-frame AccuracyCoin outputs exactly match the historical 147/147 reference. Mapper 28 test28 failure #2 remains unchanged; no external diagnostic verdict changes. [Report](CP012_REPORT.md).
 
-verification record 11 (local post-release): clean build and 55/55 ROM-free regressions, including SS88006 SRAM protection, IRQ borrow timing at four widths, and old state migration. Exact 6,000-frame AccuracyCoin reference match; no other external diagnostic verdict changes. [Report](CP011_REPORT.md).
+Verification record 11 (local post-release): clean build and 55/55 ROM-free regressions, including SS88006 SRAM protection, IRQ borrow timing at four widths, and old state migration. Exact 6,000-frame AccuracyCoin reference match; no other external diagnostic verdict changes. [Report](CP011_REPORT.md).
 
-verification record 10 (local post-release): all 54 ROM-free regressions on final candidate objects, including new mapper34 RAM and oversized bank coverage. Final 6,000-frame AccuracyCoin matches reference exactly. No external diagnostic verdict changes. [Report](CP010_REPORT.md).
+Verification record 10 (local post-release): all 54 ROM-free regressions on final candidate objects, including new mapper34 RAM and oversized bank coverage. Final 6,000-frame AccuracyCoin matches reference exactly. No external diagnostic verdict changes. [Report](CP010_REPORT.md).
 
-verification record 9 (local post-release): 53/53 ROM-free regressions, expanded Action 53 NES 2.0 geometry coverage, both verification record 8 and verification record 9 exact 6,000-frame AccuracyCoin reference. test28 diagnostic failure #2 reproduced on both cores with identical framebuffer; no verdict changes. [Report](CP009_REPORT.md) · [diagnostic evidence](CP009_DIAGNOSTIC_RETESTS.csv).
+Verification record 9 (local post-release): 53/53 ROM-free regressions, expanded Action 53 NES 2.0 geometry coverage, both verification record 8 and verification record 9 exact 6,000-frame AccuracyCoin reference. test28 diagnostic failure #2 reproduced on both cores with identical framebuffer; no verdict changes. [Report](CP009_REPORT.md) · [diagnostic evidence](CP009_DIAGNOSTIC_RETESTS.csv).
 
-verification record 8 (local post-release): clean non-LTO build, 53/53 ROM-free regressions with expanded MMC3 bank-width and MMC6 inspection-read coverage; fresh 6,000-frame AccuracyCoin exact 147/147 reference on verification record 7 and CP008. Nine diagnostic images, 13 profile combinations per build, 26 total executions: all output hashes and protocol text match. Default revision-A/MMC6/alternate-MMC3 failures remain profile-dependent; opposite revision-B result under alternate profile corroborates distinction. Mapper 28 test28 failure #2 unchanged. See [verification record 8 diagnostic retests](CP008_DIAGNOSTIC_RETESTS.csv) and [report](CP008_REPORT.md).
+Verification record 8 (local post-release): clean non-LTO build, 53/53 ROM-free regressions with expanded MMC3 bank-width and MMC6 inspection-read coverage; fresh 6,000-frame AccuracyCoin exact 147/147 reference on verification record 7 and CP008. Nine diagnostic images, 13 profile combinations per build, 26 total executions: all output hashes and protocol text match. Default revision-A/MMC6/alternate-MMC3 failures remain profile-dependent; opposite revision-B result under alternate profile corroborates distinction. Mapper 28 test28 failure #2 unchanged. See [verification record 8 diagnostic retests](CP008_DIAGNOSTIC_RETESTS.csv) and [report](CP008_REPORT.md).
 
 Release preparation: verification record 6 source checksums verified, clean Linux non-LTO build and all 53 ROM-free regression executables passed again. An independent 6,000-frame NTSC AccuracyCoin run on the rebuilt release core reproduced the exact framebuffer SHA-256 shown above. All commercial and diagnostic identities, status totals, public worklists and relative documentation links were checked by `scripts/verify_release_docs.py`; no new external diagnostic or commercial verdicts were assigned.
 
@@ -179,7 +179,7 @@ The v1.2 cartridge/NSF manifest contains **308 entries (305 unique SHA-256 hashe
 
 PASS among scored entries: 237/242 (97.93%) on the intended supported hardware/display profiles, with no remaining loader failures. This is **not** a total hardware-accuracy percentage. 50 entries have no definitive verdict. verification record 70 automatic IRQ/RGB: 235/241; original verification record 69 profile counts below are historical. The pre-verification record 24 baseline was 206 PASS / 6 FAIL / 1 LOAD_FAIL / 79 UNVERIFIED. Results combine targeted runs on successive v1.2 builds and carried-forward observations, not a fresh full test-ROM resweep on the final release. Full machine-readable history: [NTSC CSV](TEST_ROM_RESULTS.csv).
 
-verification record 70 verified three color-window raster effects and Litewall5 controller-driven pattern changes. Scope and evidence: [diagnostic sweep report](CP070_REPORT.md). All 55 previously unverified files executed successfully; 51 retained UNVERIFIED at CP070.
+Verification record 70 verified three color-window raster effects and Litewall5 controller-driven pattern changes. Scope and evidence: [diagnostic sweep report](CP070_REPORT.md). All 55 previously unverified files executed successfully; 51 retained UNVERIFIED at CP070.
 
 ### Failures and unresolved areas
 
