@@ -19,24 +19,24 @@
   <a href="#compatibility">Compatibility</a>
 </p>
 
-## At a glance
+## Overview
 
 CipherNES combines a native C++17 emulation core with an SDL2 desktop frontend. It models CPU, PPU, APU, DMA, bus and cartridge behavior, with an emphasis on reproducible hardware tests and compatibility across original cartridge images and board variants.
 
 | AccuracyCoin (NTSC) | All-ROM startup compatibility | ROM-free regressions |
 | :---: | :---: | :---: |
 | **147 / 147** | **88.33%** | **65 / 65** |
-| Exact reference framebuffer (CP078) | 9,525 of 10,783 original ROMs (historical) | CP078 freshly compiled and passed |
+| Exact reference framebuffer, v1.3 | 9,525 of 10,783 original ROMs (historical) | Freshly built and passed for v1.3 |
 
-**Source version:** v1.3 · Release verification: CP078. See [GitHub Releases](https://github.com/HodgkinsStudios/CipherNES/releases) for published downloads and [release notes](docs/CHANGELOG.md#v13) for verification scope. Commercial startup results are cumulative through CP064, with targeted differential checks through CP074; the complete collection has not been freshly retested for v1.3.
+**Source version:** v1.3. See [GitHub Releases](https://github.com/HodgkinsStudios/CipherNES/releases) for published downloads and the [release notes](docs/CHANGELOG.md#v13) for verification scope. The commercial startup results combine historical testing with targeted differential checks; the complete collection has not been freshly retested for v1.3.
 
 The headline compatibility figure includes every registered original, including bad dumps and overdumps. Startup compatibility, diagnostic accuracy and full-game playability are distinct measures.
 
-## Desktop interface
+## Desktop experience
 
-v1.3 introduces a compact six-menu desktop layout, antialiased system fonts, Light/Dark/System appearance, optional status bar, unified Preferences and two-port controller tabs. All 77 prior menu commands remain accessible, and the emulation algorithms are unchanged. Game Genie, Family BASIC, Data Recorder, recording, TAS and the six-tab NSF player retain their functions.
+The desktop features a compact six-menu layout, antialiased system fonts, Light/Dark/System appearance, optional status bar, unified Preferences and two-port controller tabs. All 77 menu commands remain accessible; the visual redesign does not change the emulation algorithms. Game Genie, Family BASIC, Data Recorder, recording, TAS and the six-tab NSF player retain their functions.
 
-<p align="center"><img src="assets/screenshots/desktop-idle.png" width="700" alt="CipherNES CP077 minimal desktop interface" /></p>
+<p align="center"><img src="assets/screenshots/desktop-idle.png" width="700" alt="CipherNES desktop interface" /></p>
 
 [Controller configuration](assets/screenshots/desktop-controller.png) · [Preferences](assets/screenshots/desktop-preferences.png) · [Dark appearance](assets/screenshots/desktop-dark.png) · [File menu](assets/screenshots/desktop-file.png) · [v1.3 verification](docs/CP078_REPORT.md)
 
@@ -54,7 +54,7 @@ v1.3 introduces a compact six-menu desktop layout, antialiased system fonts, Lig
 | TIMEOUT | 0 | 0.00% |
 | **Total** | **10,783** | **100.00%** |
 
-The register includes all 10,783 exact SHA-256 ROM identities, including bad dumps and overdumps. A PASS indicates a recognizable title screen, menu or equivalent startup milestone, **not full gameplay**. `BAD_ROM` requires strong evidence of original-file corruption, not a filename label. The 870 inconclusive entries need additional execution, input or review; they are not necessarily defective. The secondary unflagged-only subset is 5,512/5,853 (94.17%). Five non-ROM extras are inventoried separately. See the historical investigations below for individual transitions.
+The register includes all 10,783 exact SHA-256 ROM identities, including bad dumps and overdumps. A PASS indicates a recognizable title screen, menu or equivalent startup milestone, **not full gameplay**. `BAD_ROM` requires strong evidence of original-file corruption, not a filename label. The 870 inconclusive entries need additional execution, input or review; they are not necessarily defective. The secondary unflagged-only subset is 5,512/5,853 (94.17%). Five non-ROM extras are inventoried separately. See the [verification history](docs/VERIFICATION_HISTORY.md) for individual verdict changes.
 
 | Dump classification | Total | PASS | GRAPHICS_FAIL | LOAD_FAIL | BAD_ROM | INCONCLUSIVE | PASS share |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -68,12 +68,7 @@ There are **1,177 unresolved ROMs** and **81 confirmed BAD_ROM files** (1,258 no
 
 [All unresolved ROMs](docs/PROBLEM_ROMS.md) · [Dump-label index](docs/DUMP_QUALITY.md)
 
-<details>
-<summary>Historical compatibility investigations</summary>
-
-[CP064 MMC1 interactive retests](docs/CP064_REPORT.md) · [CP063 MMC1 paired and missing-data investigation](docs/CP063_REPORT.md) · [CP062 MMC1 investigation](docs/CP062_REPORT.md) · See [CP061 known-failure repairs](docs/CP061_REPORT.md), [CP060 paired and extended retests](docs/CP060_REPORT.md), [CP059 extended retests](docs/CP059_REPORT.md), [CP057 sweep](docs/CP057_REPORT.md), [CP056 sweep](docs/CP056_REPORT.md), [CP055 inconclusive retests](docs/CP055_REPORT.md), [CP054 paired inconclusive retests](docs/CP054_REPORT.md), [CP053 paired inconclusive retests](docs/CP053_REPORT.md), [CP052 paired inconclusive retests](docs/CP052_REPORT.md), [CP051 paired inconclusive retests](docs/CP051_REPORT.md), [CP050 interior-deletion and FDS audit](docs/CP050_REPORT.md), [CP049 FDS and integrity audit](docs/CP049_REPORT.md), [CP048 PRG/header-variant audit](docs/CP048_REPORT.md), [CP047 aligned-CHR audit](docs/CP047_REPORT.md), [CP046 trainer-tail audit](docs/CP046_REPORT.md) and [CP045 exact-hash integrity audit](docs/CP045_REPORT.md).
-
-</details>
+Detailed test procedures, original-image evidence and historical verdict changes are available in the [verification history](docs/VERIFICATION_HISTORY.md).
 
 ## Install and play
 
@@ -123,13 +118,13 @@ FDS requires a user-supplied BIOS; original Game Genie boot requires a user-supp
 
 - Redesigned desktop interface with six compact menus, system fonts, light/dark/system appearance and unified preferences.
 - Game Genie ROM import wording and centralized default runtime storage, including the temporary ZIP ROM cache. Existing configuration, save files and explicit custom output folders are retained.
-- Three additional scoped PAL raster passes and one newly confirmed MMC5 diagnostic failure since CP074.
+- Three additional scoped PAL raster passes and one newly confirmed MMC5 diagnostic failure since the v1.2.3.1 verification baseline.
 - 9,525 of 10,783 original ROMs have verified startup milestones (88.33%), up 28 from v1.2.3. Confirmed damaged originals remain in the denominator (81).
 - 237/242 scored primary diagnostics pass under intended hardware/display profiles; 5 FAIL and 50 UNVERIFIED remain among 292 files. AccuracyCoin retains 147/147; 65 ROM-free regressions.
 - Automatic exact-hash MMC3 IRQ profile selection for three verified legacy diagnostic identities, with NES 2.0 metadata and manual overrides preserved.
 - Optional experimental NTSC composite output; default RGB unchanged. Two TV diagnostics pass in composite mode.
 - Reduced PPU open-bus bookkeeping, lossless rewind packing overhead and redundant composite decoding; cached MMC1 PRG mapping and simplified MMC3 PRG indexing; predecoded CPU instruction classifications.
-- Portable LTO remains the default. CP071–CP073 benchmarks show workload-dependent improvements, not a universal speedup; no hardware cycles or features were removed.
+- Portable LTO remains the default. Controlled benchmarks show workload-dependent improvements, not a universal speedup; no hardware cycles or features were removed.
 - API 20 and game save-state format 23 retained. Full commercial retesting and new FDS verification remain outstanding.
 
 [Full release notes](docs/CHANGELOG.md#v13) · [Verification history](docs/VERIFICATION_HISTORY.md) · [Performance evidence](docs/CP073_REPORT.md)
@@ -151,7 +146,7 @@ FDS requires a user-supplied BIOS; original Game Genie boot requires a user-supp
 
 The primary register contains 237 PASS, 5 FAIL, 0 LOAD_FAIL and 50 UNVERIFIED; PAL records 14 PASS, 1 FAIL, 1 UNVERIFIED. The primary scored pass rate is **97.93% (237/242)** on intended hardware and display profiles. Two TV diagnostics require experimental composite output; automatic IRQ selection with default RGB yields 235/242 using targeted retests and inherited results. All 18 MMC3 diagnostic originals pass under their intended profiles, including three exact-hash automatic selections. The MMC5 ruler discrepancy is a confirmed failure; an unsafe candidate correction was rejected.
 
-CP078 freshly reproduces the AccuracyCoin reference on both LTO and non-LTO builds and passes all 65 ROM-free regressions. Earlier CP074 differential checks match 308 primary/PAL samples; CP075 verifies three PAL raster effects. FDS results remain inherited. These scoped, cumulative results are not a fresh full diagnostic sweep or a physical hardware accuracy percentage.
+The v1.3 verification reproduces the AccuracyCoin reference on both LTO and non-LTO builds and passes all 65 ROM-free regressions. Earlier differential checks match 308 primary/PAL samples, and three PAL raster effects have been verified. FDS results remain inherited. These scoped, cumulative results are not a fresh full diagnostic sweep or a physical hardware accuracy percentage.
 
 [MMC3 profiles](docs/CP069_REPORT.md) · [Differential verification](docs/CP074_REPORT.md) · [PAL raster results](docs/CP075_REPORT.md) · [MMC5 investigation](docs/CP076_REPORT.md) · [v1.3 verification](docs/CP078_REPORT.md)
 
