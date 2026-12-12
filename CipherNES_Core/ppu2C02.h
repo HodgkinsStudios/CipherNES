@@ -38,6 +38,11 @@ public:
     const std::array<uint32_t, 256 * 240>& getFrame() const { return frame; }
 
 
+    void setCompositeCapture(bool enabled) { compositeCapture = enabled; compositeFrameValid = false; compositePixelsWritten = 0; }
+    void restoreCompositePhase(uint64_t ppuTicks) { compositePhase = unsigned(ppuTicks % 3)*8 % 12; compositeFrameValid = false; compositePixelsWritten = 0; }
+    bool compositeAvailable() const { return compositeCapture && compositeFrameValid && !palTiming && !dendyTiming && vsPpuModel == 0xff; }
+    const std::array<uint16_t, 256 * 240>& getCompositeCodes() const { return compositeCodes; }
+
     // Latched high when PPU triggers an NMI (vblank start + enabled)
     bool nmi = false;
     bool nmiLineActive() const { return nmi_output; }
@@ -165,6 +170,9 @@ private:
     // PPU dots do not touch the CPU-visible I/O bus, so this mask avoids eight
     // saturated timer checks on every one of the PPU's ~5.37 million dots/sec.
     uint8_t ppu_open_bus_decay_active_bits = 0;
+    // Lazy ages, materialized only at a bus drive or the earliest expiry.
+    uint32_t ppu_open_bus_elapsed = 0;
+    uint32_t ppu_open_bus_next_decay = 0;
 
     // Track NMI output line level to generate edge-triggered NMIs.
     bool nmi_output = false;
@@ -191,6 +199,10 @@ private:
 
     // Framebuffer
     std::array<uint32_t, 256 * 240> frame{};
+    // Presentation-only data, not serialized or fed back into the emulation.
+    std::array<uint16_t, 256 * 240> compositeCodes{};
+    bool compositeCapture = false, compositeFrameValid = false;
+    unsigned compositePhase = 0, compositePixelsWritten = 0;
 
     // -----------------
     // Rendering pipeline
@@ -293,5 +305,7 @@ private:
     void rebuildPaletteColorCache();
     void updatePaletteColorCacheEntry(uint8_t addr);
     void driveOpenBus(uint8_t value, uint8_t mask = 0xFF);
+    void syncOpenBusDecay();
+    void scheduleOpenBusDecay();
     uint8_t currentOpenBus() const;
 };

@@ -1,6 +1,96 @@
 # CipherNES release notes
 
+## v1.3
+
+- Complete desktop visual refresh: compact six-menu shell, system fonts, light/dark/system appearance, unified preferences, two-port controller configuration and redesigned specialist tools/NSF player. All 77 existing menu commands retained.
+- File → Import Game Genie ROM; same verified image validation and install location.
+- Default generated runtime files and temporary ZIP extraction under `~/.local/share/HodgkinsStudios/CipherNES/`; preserve existing saves/settings and explicit output overrides.
+- Primary diagnostics: 237 PASS, 5 FAIL, 50 UNVERIFIED (97.93% scored); PAL 14 PASS, 1 FAIL, 1 UNVERIFIED; FDS 2 PASS (inherited). Three new PAL scoped passes and one confirmed MMC5 failure since CP074.
+- Historical startup compatibility 9,525/10,783 (88.33%); 116 graphics failures, 191 load failures, 81 BAD_ROM, 870 inconclusive. Not a fresh full ROM sweep.
+- Retains API 20, save-state format 23, low-level emulation and CP074 performance optimizations. Linux x86-64 source and binary release packages; manual publication workflow only. [Verification and limitations](CP078_REPORT.md).
+
+## CP077 desktop development (v1.2.3.1, local only)
+
+- New system-font desktop styling, light/dark themes, compact six-menu shell, unified preferences, controller tabs, restyled specialist tools and NSF. Existing core and ROM registers unchanged. [Report](CP077_REPORT.md).
+
+## CP076 diagnostic development (v1.2.3.1, local only)
+
+- One exact original MMC5 diagnostic confirmed FAIL; 237 PASS/5 FAIL/50 UNVERIFIED primary. The experimental mapper correction was rejected after a long-repeat regression failure. No production changes. All 51 remaining original identities available and hash matched. [Report](CP076_REPORT.md).
+
+## CP075 diagnostic development (v1.2.3.1, local only)
+
+- Three PAL window-family original diagnostics verified against the source raster table; PAL 14 PASS, 1 FAIL, 1 UNVERIFIED. Primary, commercial and FDS results retained. No core or frontend changes. [Report](CP075_REPORT.md).
+
+## v1.2.3.1
+
+- 28 additional verified startup passes since v1.2.3: 9,525/10,783 (88.33%); 81 confirmed BAD_ROM, 116 graphics failures, 191 load failures, 870 inconclusive.
+- Primary diagnostics: 237 PASS, 4 FAIL, 51 UNVERIFIED; 98.34% of scored files on intended supported profiles. PAL 11 PASS, 1 FAIL, 4 UNVERIFIED; FDS 2 PASS (inherited).
+- Optional experimental NTSC composite output and automatic verified legacy MMC3 IRQ profile selection, with manual override.
+- Exact-output PPU decay, composite caching, rewind compression, mapper PRG caching and CPU decode optimizations. Portable LTO default; no fast-math or skipped hardware cycles.
+- AccuracyCoin exact 147/147 reference, 65 ROM-free regressions, bounded differential evidence; full commercial and physical hardware retesting outstanding. API 20 and state format 23 unchanged.
+- Linux x86-64 binary and source ZIPs with checksums, explicit manual release workflow. [Verification and limitations](CP074_REPORT.md).
+
+## Local development CP073 (included in v1.2.3.1)
+
+- Predecoded CPU address-mode and special-operation tags; original cycle handlers retained. [Report](CP073_REPORT.md).
+
+## Local development CP072 (included in v1.2.3.1)
+
+- MMC1 PRG window cache for both A12 levels; MMC3 direct PRG slot lookup. 65 fresh ROM-free regressions and exact AccuracyCoin, with 292 primary, 16 PAL and 56 selected Mapper 1 original differential comparisons. [Report](CP072_REPORT.md).
+
+## Local development CP071 (included in v1.2.3.1)
+
+- Lazy PPU open-bus decay, exact composite decode/cache and lossless rewind optimization; 292 primary and 16 PAL exact comparisons, 64 regressions and exact AccuracyCoin. [Report](CP071_REPORT.md).
+
+## Local development CP070 (included in v1.2.3.1)
+
+- Four scoped diagnostic promotions after all 55 unverified originals were exercised. No production core changes. 63/63 regressions, exact AccuracyCoin. [Report](CP070_REPORT.md).
+
+## Local development CP069 (included in v1.2.3.1)
+
+- Exact SHA-256 legacy Mapper 4 IRQ-profile fallback for three verified original diagnostics; preserve explicit metadata and manual overrides. Fresh 18/18 automatic MMC3 diagnostic passes, 63/63 regressions and exact AccuracyCoin. [Report](CP069_REPORT.md).
+
+## Local development CP068 (included in v1.2.3.1)
+
+- NES 2.0 explicit MMC6 alternate IRQ selection; session-wide `--mmc3-irq=auto|nec|sharp` for desktop and headless. Three original profile-specific diagnostic passes, 233/237 scored on intended profiles. Fresh 63/63 regressions and exact 147/147 AccuracyCoin. [Report](CP068_REPORT.md).
+
+## Local development CP067 (included in v1.2.3.1)
+
+- NEStress and Stars SE legacy investigation; original failures retained, new hardware-contract regression. [Report](CP067_REPORT.md).
+
+## Local development CP066 (included in v1.2.3.1)
+
+- Optional experimental NTSC composite decoder based on PPU color, emphasis and signal phase; default RGB unchanged, PAL/VS fallback, deterministic saved-clock phase. Two original TV diagnostics now PASS in composite mode. 61/61 fresh regression tests and exact 147/147 AccuracyCoin. [Report](CP066_REPORT.md).
+
 Prepared and published release entries are listed newest first. Historical development evidence is retained in expandable sections and the [verification history](VERIFICATION_HISTORY.md). See [GitHub Releases](https://github.com/HodgkinsStudios/CipherNES/releases) for downloadable artifacts.
+
+## Local development CP065 (included in v1.2.3.1)
+
+- One original diagnostic register PASS, inherited signature-only correction confirmed by audio and START interaction; 228/292 primary diagnostic files PASS. Expanded Mapper 28 regression, 147/147 AccuracyCoin and 60/60 regression tests. No production change. [Report](CP065_REPORT.md).
+
+## Local development CP064 (included in v1.2.3.1)
+
+- Four verification-only MMC1 startup passes and one confirmed missing-data original. No hardware changes. [Report](CP064_REPORT.md).
+
+## Local development CP063 (included in v1.2.3.1)
+
+- Three verification-only MMC1 startup passes and eight confirmed damaged originals. No hardware edits. [Report](CP063_REPORT.md).
+
+## Local development CP062 (included in v1.2.3.1)
+
+- README presentation refresh and MMC1 confirmed-failure investigation; two damaged originals classified BAD_ROM, no startup gains or hardware changes. [Report](CP062_REPORT.md).
+
+## Local development CP061 (included in v1.2.3.1)
+
+- Repair two legacy NROM metadata identities: duplicated PRG geometry and fixed nametable mirroring. No original ROM edits or API/state/version changes. 9,518/10,783 startup passes; 125 graphics failures, 200 load failures, 70 BAD_ROM, 870 inconclusive. [Report](CP061_REPORT.md).
+
+## Local development CP060 (included in v1.2.3.1)
+
+- 15 verification-only startup gains; 9,516/10,783 (88.25%); 870 inconclusive. No version or hardware changes. [Report](CP060_REPORT.md).
+
+## Local development CP059 (included in v1.2.3.1)
+
+- Four verification-only startup gains; 9,501/10,783 (88.11%); 885 inconclusive. No version or hardware changes. [Report](CP059_REPORT.md).
 
 ## v1.2.3
 

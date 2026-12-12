@@ -119,6 +119,9 @@ CIPHERNES_API void ciphernes_set_controller(CIPHERNES_Handle* h, int controller_
 // Video
 // Returns pointer to 256*240 ARGB32 pixels owned by the core (valid until destroy).
 CIPHERNES_API const uint32_t* ciphernes_get_framebuffer(CIPHERNES_Handle* h);
+// Optional NTSC presentation; returns native RGB when unsupported or unavailable.
+CIPHERNES_API void ciphernes_enable_composite_video(CIPHERNES_Handle* h, int enabled);
+CIPHERNES_API const uint32_t* ciphernes_get_composite_framebuffer(CIPHERNES_Handle* h);
 
 // Audio
 // Configure output sample rate (e.g. 44100). Call after create and whenever you change rate.
@@ -146,7 +149,7 @@ CIPHERNES_API int      ciphernes_load_state(CIPHERNES_Handle* h, const uint8_t* 
 // Select the installed MMC3 IRQ silicon revision for mapper 4 cartridges.
 // 0: Sharp MMC3B/C (reload zero can IRQ each clock).
 // 1: NEC/MMC3A-style (IRQ on nonzero->zero or manual reload only).
-// NES 2.0 submapper 4 selects NEC automatically; legacy iNES 1.0 has no
+// NES 2.0 submappers 1 (MMC6) and 4 select alternate IRQ automatically; iNES 1.0 has no
 // revision metadata, so callers can explicitly override its default.
 // Returns 0 for cartridges not using mapper 4.
 CIPHERNES_API int ciphernes_set_mmc3_alternate_irq_revision(CIPHERNES_Handle* h, int alternate);

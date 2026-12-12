@@ -67,3 +67,7 @@ __pycache__/
 /docs/CHECKPOINT_RULES.md
 /docs/CP*_UNRESOLVED.csv
 /cp*_*.jsonl
+
+# Runtime-only cache (never package extracted ROMs)
+/cache/
+/roms/

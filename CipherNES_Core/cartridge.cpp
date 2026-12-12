@@ -28,6 +28,7 @@
 #include "Mappers/LegacyFixedMirroring.h"
 #include "Mappers/LegacyMapperIdentity.h"
 #include "Mappers/LegacyHeaderRepair.h"
+#include "Mappers/LegacyMmc3IrqProfiles.h"
 
 namespace {
 #pragma pack(push, 1)
@@ -1295,10 +1296,14 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
                 explicitMmc6, mirror == Mirror::FOUR_SCREEN || (isNes2 && submapperNumber == 2),
                 uint32_t(chrBankCount == 0 ? chrMemory.size() : 0u),
                 isNes2 && submapperNumber == 3, isNes2 && submapperNumber == 5);
-            // NES 2.0 submapper 4 explicitly denotes the earlier MMC3 IRQ
-            // behavior. Other submappers preserve the later/default profile;
-            // legacy iNES has no silicon metadata and remains user-selectable.
-            if (isNes2 && submapperNumber == 4)
+            // NES 2.0 submapper 4 denotes alternate MMC3 IRQ behavior.
+            // MMC6 (submapper 1) also uses the alternate IRQ behavior, as
+            // documented by the original MMC6 IRQ diagnostic. Only exact
+            // catalogued legacy iNES images use the hash fallback; NES 2.0
+            // metadata and normalized UNIF boards are never overridden.
+            if (explicitMmc6 || (isNes2 && submapperNumber == 4) ||
+                (!isNes2 && !fromUnif && legacy_mmc3_irq_profiles::usesAlternate(
+                    wholeImage.data(), wholeImage.size())))
                 mapperImpl->setMmc3AlternateIrqRevision(true);
             break;
         case 5:

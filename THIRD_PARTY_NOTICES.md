@@ -48,3 +48,7 @@ Game Music Emu was used as an independent playback comparison for the two multit
 
 - Project: `https://github.com/libgme/game-music-emu`
 - Format references: `https://www.nesdev.org/wiki/NSF`, `https://www.nesdev.org/wiki/NSF2`, `https://www.nesdev.org/wiki/NSFe`
+
+## Optional desktop appearance runtime
+
+CP077 dynamically loads the host Cairo library for font rasterization and optionally host GIO to read the GNOME color-scheme setting. Neither library nor fonts are included in the CipherNES archives. The host system provides and licenses these components independently. CipherNES' desktop style and widget code is project source.

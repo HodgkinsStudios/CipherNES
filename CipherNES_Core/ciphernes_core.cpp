@@ -24,6 +24,7 @@
 #include "state_io.h"
 #include "game_genie.h"
 #include "nsf_player.h"
+#include "ntsc_composite.h"
 #include <iterator>
 
 struct CIPHERNES_Handle {
@@ -38,6 +39,8 @@ struct CIPHERNES_Handle {
     std::string toastText;
     uint64_t toastUntilUtcMs = 0;
     std::vector<uint8_t> saveScratch;
+    std::vector<uint32_t> compositeOutput;
+    std::vector<uint16_t> compositeInputCache; // exact input identity, not serialized
     uint64_t frameCounter = 0;
     int powerOnRamProfile = CIPHERNES_RAM_POWER_FAMICOM_PATTERN;
 
@@ -82,7 +85,7 @@ CIPHERNES_API int ciphernes_get_api_version() {
 
 CIPHERNES_API const char* ciphernes_get_core_version_string() {
     // Keep stable for UI display and debugging.
-    return "CipherNES Core 1.2.3 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)";
+    return "CipherNES Core 1.3 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)";
 }
 
 static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_ptr<Cartridge>& c) {
@@ -348,6 +351,26 @@ CIPHERNES_API void ciphernes_set_controller(CIPHERNES_Handle* h, int controller_
 CIPHERNES_API const uint32_t* ciphernes_get_framebuffer(CIPHERNES_Handle* h) {
     if (!h) return nullptr;
     return h->bus.ppu.getFrame().data();
+}
+
+CIPHERNES_API void ciphernes_enable_composite_video(CIPHERNES_Handle* h, int enabled) {
+    if (h) {
+        h->bus.ppu.setCompositeCapture(enabled != 0);
+        h->bus.ppu.restoreCompositePhase(h->bus.systemClockCounter);
+    }
+}
+CIPHERNES_API const uint32_t* ciphernes_get_composite_framebuffer(CIPHERNES_Handle* h) {
+    if (!h || h->nsf || !h->bus.ppu.compositeAvailable()) return ciphernes_get_framebuffer(h);
+    const auto& codes = h->bus.ppu.getCompositeCodes();
+    // Pure decoder: exact input comparison also covers reset, restore and
+    // phase changes without relying on a fragile frame counter.
+    if (h->compositeInputCache.size() != codes.size() ||
+        !std::equal(codes.begin(), codes.end(), h->compositeInputCache.begin())) {
+        h->compositeOutput.resize(codes.size());
+        ciphernes_composite::decode(codes.data(), h->compositeOutput.data());
+        h->compositeInputCache.assign(codes.begin(), codes.end());
+    }
+    return h->compositeOutput.data();
 }
 
 // Framebuffer interop helpers. These are constants for the current core.

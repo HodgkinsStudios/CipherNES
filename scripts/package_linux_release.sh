@@ -5,7 +5,7 @@ ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 BIN="$(realpath "${1:-$ROOT/build/ubuntu/bin/CipherNES}")"
 DEST="$(realpath -m "${2:-$ROOT/dist}")"
 VERSION="$(cat "$ROOT/VERSION")"
-[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
+[[ "$VERSION" =~ ^[0-9]+\.[0-9]+(\.[0-9]+){0,2}$ ]]
 test -x "$BIN"
 mkdir -p "$DEST"
 NAME="CipherNES-v${VERSION}-linux-x86_64"
@@ -36,7 +36,9 @@ CipherNES v${VERSION} — Linux x86-64
 Install SDL2 and the optional GTK3 chooser runtime using your distribution's package manager.
 On Ubuntu 24.04: sudo apt install libsdl2-2.0-0 zlib1g libgtk-3-0t64
 Extract the archive, then run ./run_ciphernes.sh or ./CipherNES.
-File > Load ROM opens games; File > Load NSF opens NSF/NSFe/NSF2 music.
+File > Open ROM opens games; File > Open NSF opens NSF/NSFe/NSF2 music.
+Default user data: ~/.local/share/HodgkinsStudios/CipherNES/
+File > Import Game Genie ROM imports an owner-supplied supported image.
 No ROMs, music binaries or BIOS files are bundled.
 If the executable requires newer system libraries, build from source on your distribution.
 See docs/USER_GUIDE.md for details and docs/CHANGELOG.md for release notes.

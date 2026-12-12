@@ -1,0 +1,9 @@
+rom,writer,reader,writer_exit,reader_exit,state_sha256,result
+mmc1_a12.nes,before,after,0,0,07b7f6879b0f8b7cef445f128b34bfd3e0cdf9031ea196c277fb1ada6b04d5c4,"PASS exact post-restore framebuffer, 23392 serialized bytes"
+mmc1_a12.nes,after,before,0,0,07b7f6879b0f8b7cef445f128b34bfd3e0cdf9031ea196c277fb1ada6b04d5c4,"PASS exact post-restore framebuffer, 23392 serialized bytes"
+4-scanline_timing.nes,before,after,0,0,ab795f6cb42bda51d49c8a7348e042a2b776d0749c09cd3abfd8e82eaba23b77,"PASS exact post-restore framebuffer, 23425 serialized bytes"
+4-scanline_timing.nes,after,before,0,0,ab795f6cb42bda51d49c8a7348e042a2b776d0749c09cd3abfd8e82eaba23b77,"PASS exact post-restore framebuffer, 23425 serialized bytes"
+M0001-000856.nes,before,after,0,0,45b23d9a9cd469afd13361bf175dcfde04534a6824f9be9cf94532862f49bf7a,"PASS exact post-restore framebuffer, 39776 serialized bytes"
+M0001-000856.nes,after,before,0,0,45b23d9a9cd469afd13361bf175dcfde04534a6824f9be9cf94532862f49bf7a,"PASS exact post-restore framebuffer, 39776 serialized bytes"
+M0001-002727.nes,before,after,0,0,2cbf1d1ab6221e0ce4f42414d482b5e48ca37c3665a995354064e870afa78965,"PASS exact post-restore framebuffer, 129888 serialized bytes"
+M0001-002727.nes,after,before,0,0,2cbf1d1ab6221e0ce4f42414d482b5e48ca37c3665a995354064e870afa78965,"PASS exact post-restore framebuffer, 129888 serialized bytes"

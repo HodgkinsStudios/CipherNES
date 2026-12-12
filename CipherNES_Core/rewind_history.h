@@ -26,7 +26,15 @@ inline std::vector<uint8_t> pack(const uint8_t* src, size_t size) {
     for (size_t i = 0; i < size;) {
         if (src[i] == 0) {
             size_t run = 1;
-            while (run < 128 && i + run < size && src[i + run] == 0) ++run;
+            const size_t limit = std::min<size_t>(128, size-i);
+            // Unaligned-safe word scan, preserving the exact packet format.
+            while (limit-run >= sizeof(uint64_t)) {
+                uint64_t word;
+                std::memcpy(&word, src+i+run, sizeof(word));
+                if (word != 0) break;
+                run += sizeof(word);
+            }
+            while (run < limit && src[i + run] == 0) ++run;
             result.push_back(static_cast<uint8_t>(0x80u | (run - 1)));
             i += run;
         } else {

@@ -21,6 +21,7 @@ void Mapper001::reset() {
     currentPpuA12 = false;
     mirrorMode = 0xFF;
     updateMirroring();
+    updatePrgWindows();
 }
 
 void Mapper001::updateMirroring() {
@@ -55,6 +56,7 @@ void Mapper001::commitRegister(uint16_t addr, uint8_t value) {
         // PRG RAM disable is bit 4: 0=enabled, 1=disabled
         prgRamEnabled = mmc1a || (prgBank & 0x10) == 0;
     }
+    updatePrgWindows();
 }
 
 
@@ -95,7 +97,19 @@ bool Mapper001::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     }
 
     if (addr < 0x8000) return false;
-    if (fixedPrg) { mappedAddr = addr & 0x7FFFu; return true; }
+    mappedAddr = prgWindowBase[currentPpuA12][(addr >> 14) & 1u] + (addr & 0x3FFFu);
+    return true;
+}
+
+void Mapper001::updatePrgWindows() {
+    for (unsigned a12 = 0; a12 < 2; ++a12) {
+        prgWindowBase[a12][0] = mapPrgRom(0x8000u, a12 != 0);
+        prgWindowBase[a12][1] = mapPrgRom(0xC000u, a12 != 0);
+    }
+}
+
+uint32_t Mapper001::mapPrgRom(uint16_t addr, bool a12) const {
+    if (fixedPrg) return addr & 0x7FFFu;
 
     const uint8_t prgMode = (control >> 2) & 0x03;
     const uint8_t prgBankSel = prgBank & 0x0F;
@@ -103,45 +117,39 @@ bool Mapper001::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     // In 4 KiB CHR mode the active CHR register depends on PPU A12.
     // The normally fixed PRG bank is fixed *inside* the selected 256 KiB half.
     const uint16_t outerPrgBase = (chrBanks == 0 && prgBanks > 16)
-        ? uint16_t(((control & 0x10u) && currentPpuA12 ? chrBank1 : chrBank0) & 0x10u)
+        ? uint16_t(((control & 0x10u) && a12 ? chrBank1 : chrBank0) & 0x10u)
         : 0u;
 
     if (prgMode == 0 || prgMode == 1) {
         // 32KB mode
         if (prgBanks <= 1u) {
-            mappedAddr = uint32_t(addr & 0x3FFFu);
-            return true;
+            return uint32_t(addr & 0x3FFFu);
         }
         const uint16_t bank16 = uint16_t(outerPrgBase | (prgBankSel & 0x0Eu));
         const uint16_t bank32 = uint16_t(bank16 / 2u);
         const uint16_t banks32 = std::max<uint16_t>(1u, uint16_t(prgBanks / 2u));
-        mappedAddr = uint32_t(bank32 % banks32) * 0x8000u + (addr & 0x7FFFu);
-        return true;
+        return uint32_t(bank32 % banks32) * 0x8000u + (addr & 0x7FFFu);
     }
 
     if (prgMode == 2) {
         // Fix first 16KB at $8000, switch 16KB at $C000
         if (addr >= 0x8000 && addr <= 0xBFFF) {
-            mappedAddr = uint32_t(fixedBankA17(outerPrgBase) % std::max<uint16_t>(1u, prgBanks)) * 0x4000u + (addr & 0x3FFFu);
-            return true;
+            return uint32_t(fixedBankA17(outerPrgBase) % std::max<uint16_t>(1u, prgBanks)) * 0x4000u + (addr & 0x3FFFu);
         }
         // $C000-$FFFF
         const uint16_t bank16k = uint16_t(outerPrgBase | prgBankSel);
-        mappedAddr = uint32_t(bank16k % std::max<uint16_t>(1u, prgBanks)) * 0x4000u + (addr & 0x3FFFu);
-        return true;
+        return uint32_t(bank16k % std::max<uint16_t>(1u, prgBanks)) * 0x4000u + (addr & 0x3FFFu);
     }
 
     // prgMode == 3
     // Switch 16KB at $8000, fix last 16KB at $C000
     if (addr >= 0x8000 && addr <= 0xBFFF) {
         const uint16_t bank16k = uint16_t(outerPrgBase | prgBankSel);
-        mappedAddr = uint32_t(bank16k % std::max<uint16_t>(1u, prgBanks)) * 0x4000u + (addr & 0x3FFFu);
-        return true;
+        return uint32_t(bank16k % std::max<uint16_t>(1u, prgBanks)) * 0x4000u + (addr & 0x3FFFu);
     }
     // $C000-$FFFF fixed to last bank
     const uint16_t last = uint16_t(outerPrgBase | (prgBanks > 16 ? 15u : (prgBanks ? prgBanks - 1u : 0u)));
-    mappedAddr = uint32_t(fixedBankA17(last) % std::max<uint16_t>(1u, prgBanks)) * 0x4000u + (addr & 0x3FFFu);
-    return true;
+    return uint32_t(fixedBankA17(last) % std::max<uint16_t>(1u, prgBanks)) * 0x4000u + (addr & 0x3FFFu);
 }
 
 bool Mapper001::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
@@ -166,6 +174,7 @@ bool Mapper001::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
         shiftCount = 0;
         control |= 0x0C;
         updateMirroring();
+        updatePrgWindows();
         mappedAddr = 0;
         return true;
     }
@@ -227,6 +236,9 @@ void Mapper001::saveState(std::vector<uint8_t>& out) const {
 
 bool Mapper001::loadState(const uint8_t*& p, const uint8_t* end) {
     using namespace ciphernes_state;
+    // Even a rejected/truncated state can have changed mapper registers;
+    // keep the derived cache consistent with the old partial-load semantics.
+    struct Refresh { Mapper001& mapper; ~Refresh() { mapper.updatePrgWindows(); } } refresh{*this};
     if (!read_u8(p,end,shiftReg)) return false;
     uint8_t serialState = 0;
     if (!read_u8(p,end,serialState)) return false;

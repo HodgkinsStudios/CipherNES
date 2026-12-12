@@ -176,13 +176,13 @@ void CPU6502::clock() {
     } else {
         // BRK performs its interrupt sampling at the status-push cycle,
         // not at normal instruction completion.
-        const bool branchMode = lookup[opcode].addrmode == &CPU6502::REL;
+        const bool branchMode = lookup[opcode].mode == AddressMode::REL;
         const bool branchPageCrossPoll =
             branchMode && microBranchTaken && microPageCrossed && microCycle == 3;
         const bool pollBeforeCycle =
             (((cycles == 1) && !(branchMode && microCycle > 1))
               || branchPageCrossPoll)
-             && lookup[opcode].operate != &CPU6502::BRK;
+             && lookup[opcode].special != SpecialOp::BRK;
         if (pollBeforeCycle) {
             pollInterruptsForNextInstruction();
         }
@@ -275,50 +275,50 @@ bool CPU6502::upcomingBusAccess(uint16_t& addr, bool& isWrite) const {
         return true;
     }
 
-    const auto mode = lookup[opcode].addrmode;
-    const auto op = lookup[opcode].operate;
+    const auto mode = lookup[opcode].mode;
+    const auto op = lookup[opcode].special;
     const bool finalCycle = (cycles == 1);
     const bool rmw = (lookup[opcode].traits & TRAIT_RMW) != 0;
     const bool store = (lookup[opcode].traits & TRAIT_STORE) != 0;
 
-    if (op == &CPU6502::JSR) {
+    if (op == SpecialOp::JSR) {
         isWrite = microCycle == 3 || microCycle == 4;
-    } else if (op == &CPU6502::PHA || op == &CPU6502::PHP) {
+    } else if (op == SpecialOp::PHA || op == SpecialOp::PHP) {
         isWrite = microCycle == 2;
-    } else if (op == &CPU6502::BRK) {
+    } else if (op == SpecialOp::BRK) {
         isWrite = microCycle == 3 || microCycle == 4 || microCycle == 5;
-    } else if (mode == &CPU6502::ZP0) {
+    } else if (mode == AddressMode::ZP0) {
         isWrite = (rmw && (microCycle == 3 || finalCycle)) || (store && finalCycle);
-    } else if (mode == &CPU6502::ZPX || mode == &CPU6502::ZPY) {
+    } else if (mode == AddressMode::ZPX || mode == AddressMode::ZPY) {
         isWrite = (rmw && (microCycle == 4 || finalCycle)) || (store && finalCycle);
-    } else if (mode == &CPU6502::ABS || mode == &CPU6502::JSR_ABS) {
-        isWrite = mode == &CPU6502::ABS
+    } else if (mode == AddressMode::ABS || mode == AddressMode::JSR_ABS) {
+        isWrite = mode == AddressMode::ABS
             && ((rmw && (microCycle == 4 || finalCycle)) || (store && finalCycle));
-    } else if (mode == &CPU6502::ABX || mode == &CPU6502::ABY) {
+    } else if (mode == AddressMode::ABX || mode == AddressMode::ABY) {
         isWrite = (rmw && (microCycle == 5 || finalCycle)) || (store && finalCycle);
-    } else if (mode == &CPU6502::IZX || mode == &CPU6502::IZY) {
+    } else if (mode == AddressMode::IZX || mode == AddressMode::IZY) {
         isWrite = (rmw && (microCycle == 6 || finalCycle)) || (store && finalCycle);
     }
 
-    if (mode == &CPU6502::ABS || mode == &CPU6502::JSR_ABS) {
-        if (mode == &CPU6502::ABS && ((finalCycle && (store || !rmw)) || (rmw && microCycle >= 3))) {
+    if (mode == AddressMode::ABS || mode == AddressMode::JSR_ABS) {
+        if (mode == AddressMode::ABS && ((finalCycle && (store || !rmw)) || (rmw && microCycle >= 3))) {
             addr = addr_abs;
             return true;
         }
     }
-    if (mode == &CPU6502::ZP0) {
+    if (mode == AddressMode::ZP0) {
         if ((finalCycle && (store || !rmw)) || (rmw && microCycle >= 2)) {
             addr = addr_abs;
             return true;
         }
     }
-    if (mode == &CPU6502::ZPX || mode == &CPU6502::ZPY) {
+    if (mode == AddressMode::ZPX || mode == AddressMode::ZPY) {
         if ((finalCycle && (store || !rmw)) || (rmw && microCycle >= 3)) {
             addr = addr_abs;
             return true;
         }
     }
-    if (mode == &CPU6502::ABX || mode == &CPU6502::ABY) {
+    if (mode == AddressMode::ABX || mode == AddressMode::ABY) {
         // Absolute-indexed accesses perform their page-cross/store/RMW dummy
         // read on the cycle after the high operand byte is fetched. DMA must
         // see that exact intermediate address.
@@ -331,8 +331,8 @@ bool CPU6502::upcomingBusAccess(uint16_t& addr, bool& isWrite) const {
             return true;
         }
     }
-    if (mode == &CPU6502::IZX || mode == &CPU6502::IZY) {
-        if (mode == &CPU6502::IZY && microCycle == 4
+    if (mode == AddressMode::IZX || mode == AddressMode::IZY) {
+        if (mode == AddressMode::IZY && microCycle == 4
             && (microPageCrossed || store || rmw)) {
             addr = uint16_t((addr_base & 0xFF00) | (addr_abs & 0x00FF));
             return true;
@@ -342,7 +342,7 @@ bool CPU6502::upcomingBusAccess(uint16_t& addr, bool& isWrite) const {
             return true;
         }
     }
-    if (op == &CPU6502::PHA || op == &CPU6502::PHP) {
+    if (op == SpecialOp::PHA || op == SpecialOp::PHP) {
         if (microCycle == 2) {
             addr = uint16_t(0x0100) + uint16_t(SP);
             return true;
@@ -365,13 +365,13 @@ bool CPU6502::upcomingBusAddress(uint16_t& addr) const {
 }
 
 void CPU6502::executeMicroCycle() {
-    auto mode = lookup[opcode].addrmode;
+    auto mode = lookup[opcode].mode;
     const bool finalCycle = (cycles == 1);
     const bool rmw = isReadModifyWriteOp();
     const bool store = isStoreOp();
-    auto op = lookup[opcode].operate;
+    auto op = lookup[opcode].special;
 
-    if (op == &CPU6502::JSR) {
+    if (op == SpecialOp::JSR) {
         if (microCycle == 1) {
             addr_abs = read(PC++);
         } else if (microCycle == 2) {
@@ -388,7 +388,7 @@ void CPU6502::executeMicroCycle() {
         }
         return;
     }
-    if (op == &CPU6502::RTS) {
+    if (op == SpecialOp::RTS) {
         if (microCycle == 1) {
             read(PC);
         } else if (microCycle == 2) {
@@ -406,7 +406,7 @@ void CPU6502::executeMicroCycle() {
         }
         return;
     }
-    if (op == &CPU6502::RTI) {
+    if (op == SpecialOp::RTI) {
         if (microCycle == 1) {
             read(PC);
         } else if (microCycle == 2) {
@@ -426,7 +426,7 @@ void CPU6502::executeMicroCycle() {
         }
         return;
     }
-    if (op == &CPU6502::BRK) {
+    if (op == SpecialOp::BRK) {
         if (microCycle == 1) {
             microVector = 0xFFFE;
             read(PC++);
@@ -458,7 +458,7 @@ void CPU6502::executeMicroCycle() {
         }
         return;
     }
-    if (op == &CPU6502::PLA) {
+    if (op == SpecialOp::PLA) {
         if (microCycle == 1) {
             read(PC);
         } else if (microCycle == 2) {
@@ -471,7 +471,7 @@ void CPU6502::executeMicroCycle() {
         }
         return;
     }
-    if (op == &CPU6502::PLP) {
+    if (op == SpecialOp::PLP) {
         if (microCycle == 1) {
             read(PC);
         } else if (microCycle == 2) {
@@ -486,18 +486,18 @@ void CPU6502::executeMicroCycle() {
         return;
     }
 
-    if (mode == &CPU6502::IMP) {
+    if (mode == AddressMode::IMP) {
         if (microCycle == 1) read(PC);
         if (finalCycle) finishMicroInstruction();
         return;
     }
-    if (mode == &CPU6502::ACC) {
+    if (mode == AddressMode::ACC) {
         if (microCycle == 1) read(PC);
         fetched = A;
         if (finalCycle) finishMicroInstruction();
         return;
     }
-    if (mode == &CPU6502::IMM) {
+    if (mode == AddressMode::IMM) {
         if (microCycle == 1) {
             addr_abs = PC++;
             fetched = read(addr_abs);
@@ -505,7 +505,7 @@ void CPU6502::executeMicroCycle() {
         if (finalCycle) finishMicroInstruction();
         return;
     }
-    if (mode == &CPU6502::ZP0) {
+    if (mode == AddressMode::ZP0) {
         if (microCycle == 1) {
             addr_abs = read(PC++) & 0x00FF;
         } else if (!store && microCycle == 2) {
@@ -519,8 +519,8 @@ void CPU6502::executeMicroCycle() {
         if (finalCycle && !store) finishMicroInstruction();
         return;
     }
-    if (mode == &CPU6502::ZPX || mode == &CPU6502::ZPY) {
-        const uint8_t idx = (mode == &CPU6502::ZPX) ? X : Y;
+    if (mode == AddressMode::ZPX || mode == AddressMode::ZPY) {
+        const uint8_t idx = (mode == AddressMode::ZPX) ? X : Y;
         if (microCycle == 1) {
             microLo = read(PC++);
         } else if (microCycle == 2) {
@@ -537,8 +537,8 @@ void CPU6502::executeMicroCycle() {
         if (finalCycle && !store) finishMicroInstruction();
         return;
     }
-    if (mode == &CPU6502::ABS || mode == &CPU6502::JSR_ABS) {
-        if (mode == &CPU6502::JSR_ABS) {
+    if (mode == AddressMode::ABS || mode == AddressMode::JSR_ABS) {
+        if (mode == AddressMode::JSR_ABS) {
             if (microCycle == 1) {
                 addr_abs = read(PC++);
             } else if (finalCycle) {
@@ -562,8 +562,8 @@ void CPU6502::executeMicroCycle() {
         if (finalCycle && !store) finishMicroInstruction();
         return;
     }
-    if (mode == &CPU6502::ABX || mode == &CPU6502::ABY) {
-        const uint8_t idx = (mode == &CPU6502::ABX) ? X : Y;
+    if (mode == AddressMode::ABX || mode == AddressMode::ABY) {
+        const uint8_t idx = (mode == AddressMode::ABX) ? X : Y;
         if (microCycle == 1) {
             microLo = read(PC++);
         } else if (microCycle == 2) {
@@ -594,7 +594,7 @@ void CPU6502::executeMicroCycle() {
         if (finalCycle && !store) finishMicroInstruction();
         return;
     }
-    if (mode == &CPU6502::IND) {
+    if (mode == AddressMode::IND) {
         if (microCycle == 1) {
             microLo = read(PC++);
         } else if (microCycle == 2) {
@@ -610,7 +610,7 @@ void CPU6502::executeMicroCycle() {
         if (finalCycle) finishMicroInstruction();
         return;
     }
-    if (mode == &CPU6502::IZX) {
+    if (mode == AddressMode::IZX) {
         if (microCycle == 1) {
             microLo = read(PC++);
         } else if (microCycle == 2) {
@@ -632,7 +632,7 @@ void CPU6502::executeMicroCycle() {
         if (finalCycle && !store) finishMicroInstruction();
         return;
     }
-    if (mode == &CPU6502::IZY) {
+    if (mode == AddressMode::IZY) {
         if (microCycle == 1) {
             microLo = read(PC++);
         } else if (microCycle == 2) {
@@ -661,20 +661,20 @@ void CPU6502::executeMicroCycle() {
         if (finalCycle && !store) finishMicroInstruction();
         return;
     }
-    if (mode == &CPU6502::REL) {
+    if (mode == AddressMode::REL) {
         if (microCycle == 1) {
             addr_rel = read(PC++);
             if (addr_rel & 0x0080) addr_rel |= 0xFF00;
             const uint16_t oldPC = PC;
             bool cond = false;
-            if (op == &CPU6502::BCC) cond = !getFlag(C);
-            else if (op == &CPU6502::BCS) cond = getFlag(C);
-            else if (op == &CPU6502::BEQ) cond = getFlag(Z);
-            else if (op == &CPU6502::BMI) cond = getFlag(N);
-            else if (op == &CPU6502::BNE) cond = !getFlag(Z);
-            else if (op == &CPU6502::BPL) cond = !getFlag(N);
-            else if (op == &CPU6502::BVC) cond = !getFlag(V);
-            else if (op == &CPU6502::BVS) cond = getFlag(V);
+            if (op == SpecialOp::BCC) cond = !getFlag(C);
+            else if (op == SpecialOp::BCS) cond = getFlag(C);
+            else if (op == SpecialOp::BEQ) cond = getFlag(Z);
+            else if (op == SpecialOp::BMI) cond = getFlag(N);
+            else if (op == SpecialOp::BNE) cond = !getFlag(Z);
+            else if (op == SpecialOp::BPL) cond = !getFlag(N);
+            else if (op == SpecialOp::BVC) cond = !getFlag(V);
+            else if (op == SpecialOp::BVS) cond = getFlag(V);
             microBranchTaken = cond;
             if (cond) {
                 microBase = uint16_t(int32_t(PC) + int16_t(addr_rel));
@@ -775,7 +775,7 @@ uint8_t CPU6502::fetch() {
         return fetched;
     }
     // If implied/accumulator, fetched is either unused or A
-    if (lookup[opcode].addrmode != &CPU6502::IMP && lookup[opcode].addrmode != &CPU6502::ACC) {
+    if (lookup[opcode].mode != AddressMode::IMP && lookup[opcode].mode != AddressMode::ACC) {
         fetched = read(addr_abs);
     }
     return fetched;
@@ -1022,7 +1022,7 @@ uint8_t CPU6502::ASL() {
     setFlag(Z, (res & 0x00FF) == 0);
     setFlag(N, (res & 0x0080) != 0);
 
-    if (lookup[opcode].addrmode == &CPU6502::ACC) {
+    if (lookup[opcode].mode == AddressMode::ACC) {
         A = uint8_t(res & 0x00FF);
     } else {
         if (!microFetchCached) write(addr_abs, fetched);
@@ -1038,7 +1038,7 @@ uint8_t CPU6502::LSR() {
     setFlag(Z, (res & 0x00FF) == 0);
     setFlag(N, false);
 
-    if (lookup[opcode].addrmode == &CPU6502::ACC) {
+    if (lookup[opcode].mode == AddressMode::ACC) {
         A = uint8_t(res & 0x00FF);
     } else {
         if (!microFetchCached) write(addr_abs, fetched);
@@ -1054,7 +1054,7 @@ uint8_t CPU6502::ROL() {
     setFlag(Z, (res & 0x00FF) == 0);
     setFlag(N, (res & 0x0080) != 0);
 
-    if (lookup[opcode].addrmode == &CPU6502::ACC) {
+    if (lookup[opcode].mode == AddressMode::ACC) {
         A = uint8_t(res & 0x00FF);
     } else {
         if (!microFetchCached) write(addr_abs, fetched);
@@ -1070,7 +1070,7 @@ uint8_t CPU6502::ROR() {
     setFlag(Z, (res & 0x00FF) == 0);
     setFlag(N, (res & 0x0080) != 0);
 
-    if (lookup[opcode].addrmode == &CPU6502::ACC) {
+    if (lookup[opcode].mode == AddressMode::ACC) {
         A = uint8_t(res & 0x00FF);
     } else {
         if (!microFetchCached) write(addr_abs, fetched);
@@ -1898,6 +1898,37 @@ void CPU6502::initLookup() {
     for (size_t i = 0; i < lookup.size(); ++i) {
         INSTRUCTION& entry = lookup[i];
         const auto op = entry.operate;
+        // Derived tags replace member-pointer comparisons in the hot cycle paths.
+        if (entry.addrmode == &CPU6502::IMP) entry.mode = AddressMode::IMP;
+        else if (entry.addrmode == &CPU6502::ACC) entry.mode = AddressMode::ACC;
+        else if (entry.addrmode == &CPU6502::IMM) entry.mode = AddressMode::IMM;
+        else if (entry.addrmode == &CPU6502::ZP0) entry.mode = AddressMode::ZP0;
+        else if (entry.addrmode == &CPU6502::ZPX) entry.mode = AddressMode::ZPX;
+        else if (entry.addrmode == &CPU6502::ZPY) entry.mode = AddressMode::ZPY;
+        else if (entry.addrmode == &CPU6502::ABS) entry.mode = AddressMode::ABS;
+        else if (entry.addrmode == &CPU6502::JSR_ABS) entry.mode = AddressMode::JSR_ABS;
+        else if (entry.addrmode == &CPU6502::ABX) entry.mode = AddressMode::ABX;
+        else if (entry.addrmode == &CPU6502::ABY) entry.mode = AddressMode::ABY;
+        else if (entry.addrmode == &CPU6502::IND) entry.mode = AddressMode::IND;
+        else if (entry.addrmode == &CPU6502::IZX) entry.mode = AddressMode::IZX;
+        else if (entry.addrmode == &CPU6502::IZY) entry.mode = AddressMode::IZY;
+        else if (entry.addrmode == &CPU6502::REL) entry.mode = AddressMode::REL;
+        if (op == &CPU6502::JSR) entry.special = SpecialOp::JSR;
+        else if (op == &CPU6502::RTS) entry.special = SpecialOp::RTS;
+        else if (op == &CPU6502::RTI) entry.special = SpecialOp::RTI;
+        else if (op == &CPU6502::BRK) entry.special = SpecialOp::BRK;
+        else if (op == &CPU6502::PHA) entry.special = SpecialOp::PHA;
+        else if (op == &CPU6502::PHP) entry.special = SpecialOp::PHP;
+        else if (op == &CPU6502::PLA) entry.special = SpecialOp::PLA;
+        else if (op == &CPU6502::PLP) entry.special = SpecialOp::PLP;
+        else if (op == &CPU6502::BCC) entry.special = SpecialOp::BCC;
+        else if (op == &CPU6502::BCS) entry.special = SpecialOp::BCS;
+        else if (op == &CPU6502::BEQ) entry.special = SpecialOp::BEQ;
+        else if (op == &CPU6502::BMI) entry.special = SpecialOp::BMI;
+        else if (op == &CPU6502::BNE) entry.special = SpecialOp::BNE;
+        else if (op == &CPU6502::BPL) entry.special = SpecialOp::BPL;
+        else if (op == &CPU6502::BVC) entry.special = SpecialOp::BVC;
+        else if (op == &CPU6502::BVS) entry.special = SpecialOp::BVS;
         if (op == &CPU6502::ASL || op == &CPU6502::LSR ||
             op == &CPU6502::ROL || op == &CPU6502::ROR ||
             op == &CPU6502::INC || op == &CPU6502::DEC ||

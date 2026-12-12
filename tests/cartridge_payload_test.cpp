@@ -99,6 +99,27 @@ int main(){
         for(size_t n=e.imageSize-128;n<=e.imageSize+128;++n)if(n!=e.imageSize){assert(!legacy_header_repair::match(e,h,n,e.imageCrc,e.payloadCrc));++cp036Rejected;}
     }
     std::printf("PASS exact legacy header repair: %u rejected near matches\n",cp036Rejected);
+    // CP061: physically mirrored 16 KiB NROM PRG and an identical duplicated
+    // 32 KiB stored PRG must expose the same CPU/PPU bytes and mirroring.
+    // Fixtures contain only deterministic synthetic bytes, not commercial data.
+    for (uint8_t mirrorFlag : {uint8_t(0),uint8_t(1)}) {
+        std::vector<uint8_t> small(16+16384+8192), doubled(16+32768+8192);
+        small[0]='N';small[1]='E';small[2]='S';small[3]=26;
+        small[4]=1;small[5]=1;small[6]=mirrorFlag;
+        for(size_t i=0;i<16384;++i)small[16+i]=uint8_t((i*17)^(i>>5));
+        for(size_t i=0;i<8192;++i)small[16+16384+i]=uint8_t((i*29)^(i>>3));
+        std::memcpy(doubled.data(),small.data(),16+16384);doubled[4]=2;
+        std::memcpy(doubled.data()+16+16384,small.data()+16,16384);
+        std::memcpy(doubled.data()+16+32768,small.data()+16+16384,8192);
+        auto writeFixture=[](const char* path,const std::vector<uint8_t>& b){std::ofstream f(path,std::ios::binary);f.write(reinterpret_cast<const char*>(b.data()),b.size());};
+        writeFixture("nrom128_cp061.nes",small);writeFixture("nrom256_cp061.nes",doubled);
+        Cartridge a("nrom128_cp061.nes"),b("nrom256_cp061.nes");
+        assert(a.imageValid()&&b.imageValid()&&a.mapperId()==0&&b.mapperId()==0&&a.mirroring()==b.mirroring());
+        for(unsigned i=0x8000;i<0x10000;++i){uint8_t x=0,y=0;assert(a.cpuRead(i,x,true)&&b.cpuRead(i,y,true)&&x==y);}
+        for(unsigned i=0;i<8192;++i){uint8_t x=0,y=0;assert(a.ppuRead(i,x)&&b.ppuRead(i,y)&&x==y);}
+        std::remove("nrom128_cp061.nes");std::remove("nrom256_cp061.nes");
+    }
+    std::puts("PASS CP061 mirrored NROM equivalence: 65536 CPU and 16384 PPU comparisons");
     // Invalid magic must not become a permissive iNES signature fallback.
     // Use a complete 32 KiB unrelated NROM image with the same bad signature.
     std::vector<uint8_t> invalidSignature(16u+32768u,0);

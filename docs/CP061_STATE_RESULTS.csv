@@ -1,0 +1,5 @@
+rom_id,phase,exit,log
+M0000-000897,new roundtrip,0,"PASS exact post-restore framebuffer, 23383 serialized bytes"
+M0000-000480,new roundtrip,0,"PASS exact post-restore framebuffer, 23383 serialized bytes"
+M0000-000903,old,0,"PASS exact post-restore framebuffer, 23383 serialized bytes"
+M0000-000903,new,0,"PASS exact post-restore framebuffer, 23383 serialized bytes"

@@ -188,20 +188,9 @@ bool Mapper004::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
         return false;
     }
 
-    if (addr >= 0x8000 && addr <= 0x9FFF) {
-        mappedAddr = (uint32_t(prgBank[0]) * 0x2000) + (addr & 0x1FFF);
-        return true;
-    }
-    if (addr >= 0xA000 && addr <= 0xBFFF) {
-        mappedAddr = (uint32_t(prgBank[1]) * 0x2000) + (addr & 0x1FFF);
-        return true;
-    }
-    if (addr >= 0xC000 && addr <= 0xDFFF) {
-        mappedAddr = (uint32_t(prgBank[2]) * 0x2000) + (addr & 0x1FFF);
-        return true;
-    }
-    if (addr >= 0xE000) {
-        mappedAddr = (uint32_t(prgBank[3]) * 0x2000) + (addr & 0x1FFF);
+    if (addr >= 0x8000) {
+        const unsigned slot = (addr >> 13) & 3u;
+        mappedAddr = (prgBank[slot] * 0x2000u) + (addr & 0x1FFFu);
         return true;
     }
     return false;

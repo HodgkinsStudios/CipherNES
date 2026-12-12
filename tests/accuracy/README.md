@@ -17,3 +17,15 @@ The ROM-free suite is `bash tests/build_all_regressions.sh`. The exact diagnosti
 ### Mapper 198 payload-read investigation (CP028)
 
 Build the uninstrumented core with `CIPHERNES_LTO=0 ./build_ubuntu.sh` from the repository root. Run `bash tests/accuracy/build_mapper198_payload_probe.sh /tmp/mapper198_payload_probe`. The script instruments a temporary copy of `cartridge.cpp` only; production objects are not modified. Create a newline-separated file of decimal PRG offsets at which the three verified 640 KiB Waixing-F images differ (exclude the 16-byte iNES header). Run the probe with the original image and offset file, in a new isolated working directory for each image. It captures first/last non-read-only access frames and counts of mapped PRG reads in banks 64/79, and physical CHR write counts for frames 1201–1500. Start is held 1201–1205. Raw output includes observed byte values: keep that output private; publish only offset/count evidence. This probe does not establish CPU instruction causality or physical board accuracy. See [CP028 report](../../docs/CP028_REPORT.md).
+
+## CP067 legacy test investigation
+
+Build `cp067_stress_phase_probe.cpp` using the internal-probe recipe. Run `stress_phase ORIGINAL 120 240` (first/second Start frame); second Start varies 240–251, first 120–128. `cp067_stress_private_control.py ORIGINAL PRIVATE_OUTPUT` creates a hash-guarded diagnostic copy only; never distribute or promote that copy. The `stars_irq_probe` normal/inhibit comparison is diagnostic-only. See `docs/CP067_REPORT.md`.
+
+## CP073 CPU decode equivalence
+
+Build `cp073_cpu_cycle_probe.cpp` against all core objects in each of the baseline and candidate trees (same compiler and non-LTO flags). Run both probes, then compare stdout. The probe hashes 32,768 sampled CPU cycles (256 opcodes, eight scenarios, sixteen cycles) including CPU serialized state, CPU bus address/direction prediction, RAM and internal/external bus values. This is a deterministic differential test, not an independent hardware oracle; it intentionally includes undocumented opcode paths. No copyrighted ROM payload is required. Use `cp071_compare.py` for original-ROM comparisons.
+
+## CP075 PAL window-family raster verification
+
+Build the separate raster trace and the public input_sequence_probe as described above. Run `python3 tests/accuracy/cp075_pal_window_verify.py ROM_DIR docs/PAL_TEST_ROM_RESULTS.csv /tmp/trace/raster_trace /tmp/input_probe /tmp/window_writes.csv /tmp/window_private` with exact registered ROM names in ROM_DIR. The source-based check validates the 32 palette changes and skipped lines, HBlank writes, initialization/restoration and paired framebuffer SHA-256 across cold runs. Older versions share the source sequence but differ in position/dot phase; no physical reference or analog calibration. Keep private raw traces/frames out of checkpoints.

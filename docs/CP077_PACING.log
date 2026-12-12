@@ -1,0 +1,19 @@
+parent: 6 samples, median=100.027%
+[Pacing] target=100% achieved=100.685% rewind=0 queue_ms=51.3605
+[Pacing] target=100% achieved=99.9517% rewind=0 queue_ms=44.6712
+[Pacing] target=100% achieved=100.081% rewind=0 queue_ms=61.2018
+[Pacing] target=100% achieved=100.107% rewind=0 queue_ms=77.7551
+[Pacing] target=100% achieved=99.9721% rewind=0 queue_ms=71.0658
+[Pacing] target=100% achieved=99.4647% rewind=0 queue_ms=70.9524
+X connection to :99 broken (explicit kill or server shutdown).
+
+desktop: 6 samples, median=100.017%
+[Pacing] target=100% achieved=100.782% rewind=0 queue_ms=51.3605
+[Pacing] target=100% achieved=100.081% rewind=0 queue_ms=44.6712
+[Pacing] target=100% achieved=99.9535% rewind=0 queue_ms=37.9819
+[Pacing] target=100% achieved=99.3038% rewind=0 queue_ms=37.8912
+[Pacing] target=100% achieved=100.512% rewind=0 queue_ms=31.2018
+[Pacing] target=100% achieved=92.8282% rewind=0 queue_ms=13.5374
+XIO:  fatal IO error 4 (Interrupted system call) on X server ":99"
+      after 1459 requests (1459 known processed) with 0 events remaining.
+

@@ -1,0 +1,34 @@
+Headless capture:
+CipherNES Core 1.2.3 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)
+API version: 20
+Region: NTSC (60.0988 nominal FPS)
+MMC3 IRQ revision override: NEC/alternate
+ROM: /mnt/data/cp068/CipherNES/../roms/nes-test-roms-master/mmc3_irq_tests/5.MMC3_rev_A.nes
+Frames: 360
+Master clocks: 32162948
+Framebuffer CRC32: BB63465D
+Framebuffer distinct colors: 2
+Audio emitted samples: 264164, nonzero: 6034, peak magnitude: 4229
+Screenshot: SAVED /mnt/data/cp068/CipherNES/../runs/cli_nec.png
+State bytes: 23425
+State round-trip: PASS
+Elapsed: 1.67567 s, emulated FPS: 214.839
+Headless auto:
+CipherNES Core 1.2.3 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)
+API version: 20
+Region: NTSC (60.0988 nominal FPS)
+ROM: /mnt/data/cp068/CipherNES/../roms/nes-test-roms-master/mmc3_irq_tests/5.MMC3_rev_A.nes
+Frames: 360
+Master clocks: 32162948
+Framebuffer CRC32: 646D4D8A
+Framebuffer distinct colors: 2
+Audio emitted samples: 264164, nonzero: 18031, peak magnitude: 4232
+Screenshot: SAVED /mnt/data/cp068/CipherNES/../runs/cli_auto.png
+State bytes: 23425
+State round-trip: PASS
+Elapsed: 1.78761 s, emulated FPS: 201.387
+GUI preview:
+MMC3 IRQ revision override: NEC/alternate
+invalid profile:
+Unsupported MMC3 IRQ profile: --mmc3-irq=garbage
+exit=2

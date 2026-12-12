@@ -885,6 +885,8 @@ bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion
     dmaPreviousReadAddress = cpuAddressBus;
 
     if (!ppu.loadState(p,end)) return false;
+    // Restore presentation-only subcarrier phase from the existing clock.
+    ppu.restoreCompositePhase(systemClockCounter);
     if (!apu.loadState(p,end)) return false;
     if (cpu) {
         if (!cpu->loadState(p,end)) return false;

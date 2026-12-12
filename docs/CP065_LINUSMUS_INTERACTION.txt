@@ -1,0 +1,6 @@
+frames=300 song=1 enabled=1 samples=220138 nonzero=218523 changes=218416 range=-3541:4370
+frames=302 song=2 enabled=1 samples=1468 nonzero=1209 changes=933 range=-1789:2847
+frames=602 song=2 enabled=1 samples=220138 nonzero=219875 changes=219180 range=-1368:2821
+frames=604 song=3 enabled=1 samples=1468 nonzero=1097 changes=822 range=-3360:3423
+frames=904 song=3 enabled=1 samples=220139 nonzero=220069 changes=203896 range=-8320:9263
+PASS: original music demo plays audio and advances song on START twice

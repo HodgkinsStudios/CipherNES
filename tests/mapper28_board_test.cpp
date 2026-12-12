@@ -39,11 +39,26 @@ int main(){
     }
     // Full cartridge path: ROM bytes are zero, yet register writes must retain all bits.
     std::vector<uint8_t> rom(16+32*16384,0);rom[0]='N';rom[1]='E';rom[2]='S';rom[3]=26;rom[4]=32;rom[6]=0xc0;rom[7]=0x10;
-    for(unsigned b=0;b<32;b++) rom[16+b*16384+0x3ff8]=uint8_t(b);
+    for(unsigned b=0;b<32;b++) {
+        const auto base=16+b*16384;
+        rom[base+0x3ff8]=uint8_t(b);
+        // Independent last-bank markers used by the documented outer-bank
+        // behavior test. They are synthetic, not copied from a diagnostic ROM.
+        rom[base+0x3ff7]=b==31?0xff:0;
+        rom[base+0x3ff9]=b==31?1:0;
+    }
     std::ofstream f("mapper28_fixture.nes",std::ios::binary);f.write(reinterpret_cast<const char*>(rom.data()),rom.size());f.close();
     Cartridge c("mapper28_fixture.nes");assert(c.imageValid());uint8_t d=0;
     assert(c.cpuWrite(0x5000,0x80)&&c.cpuWrite(0xfff6,0));assert(c.cpuWrite(0x5000,0x81)&&c.cpuWrite(0xfff6,0xff));assert(c.cpuRead(0xbff8,d)&&d==30);assert(c.cpuRead(0xfff8,d)&&d==31);
+    assert(c.cpuRead(0xfff7,d)&&d==0xff);assert(c.cpuRead(0xfff9,d)&&d==1);
     assert(c.cpuWrite(0xfff6,0));assert(c.cpuRead(0xbff8,d)&&d==0);assert(c.cpuRead(0xfff8,d)&&d==1);
+    assert(c.cpuRead(0xfff7,d)&&d==0);assert(c.cpuRead(0xfff9,d)&&d==0);
+    // A write to the data port must not AND with the currently visible
+    // marker. Repeat last/first transitions with distinct values at $FFF7.
+    assert(c.cpuWrite(0xfff7,0xff));assert(c.cpuRead(0xbff8,d)&&d==30);
+    assert(c.cpuRead(0xfff9,d)&&d==1);
+    assert(c.cpuWrite(0xfff7,0));assert(c.cpuRead(0xbff8,d)&&d==0);
+    assert(c.cpuRead(0xfff9,d)&&d==0);
     // Explicit NES 2.0 chip population. Exercise the real cartridge path,
     // all four CHR latches, sub-page aliases, absent RAM, and roundtrip.
     for(unsigned ps:{0u,2u,5u,7u}) for(unsigned cs:{0u,2u,7u,8u,9u}) {

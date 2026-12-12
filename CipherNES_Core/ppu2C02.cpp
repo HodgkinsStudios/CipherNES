@@ -74,7 +74,43 @@ static inline uint16_t mirrorPaletteAddr(uint16_t addr) {
 
 static const uint32_t PPU_OPEN_BUS_DECAY_CYCLES = 341u * 262u * 30u;
 
+void PPU2C02::syncOpenBusDecay() {
+    if (!ppu_open_bus_elapsed) return;
+    uint8_t active = ppu_open_bus_decay_active_bits;
+    for (unsigned bit = 0; bit < 8; ++bit) {
+        const uint8_t bitMask = uint8_t(1u << bit);
+        if (!(active & bitMask)) continue;
+        uint32_t& idle = ppu_open_bus_bit_idle_cycles[bit];
+        idle += ppu_open_bus_elapsed;
+        if (idle >= PPU_OPEN_BUS_DECAY_CYCLES) {
+            ppu_open_bus = uint8_t(ppu_open_bus & uint8_t(~bitMask));
+            active = uint8_t(active & uint8_t(~bitMask));
+        }
+    }
+    ppu_open_bus_decay_active_bits = active;
+    ppu_open_bus_idle_cycles = ppu_open_bus_bit_idle_cycles[0];
+    ppu_open_bus_elapsed = 0;
+}
+
+void PPU2C02::scheduleOpenBusDecay() {
+    uint32_t next = PPU_OPEN_BUS_DECAY_CYCLES;
+    for (unsigned bit = 0; bit < 8; ++bit) {
+        if (ppu_open_bus_decay_active_bits & (1u << bit))
+            next = std::min(next, PPU_OPEN_BUS_DECAY_CYCLES - ppu_open_bus_bit_idle_cycles[bit]);
+    }
+    ppu_open_bus_next_decay = next;
+}
+
 void PPU2C02::driveOpenBus(uint8_t value, uint8_t mask) {
+    if (mask == 0xff) {
+        ppu_open_bus = value;
+        ppu_open_bus_bit_idle_cycles.fill(0);
+        ppu_open_bus_decay_active_bits = 0xff;
+        ppu_open_bus_idle_cycles = ppu_open_bus_elapsed = 0;
+        ppu_open_bus_next_decay = PPU_OPEN_BUS_DECAY_CYCLES;
+        return;
+    }
+    syncOpenBusDecay();
     ppu_open_bus = uint8_t((ppu_open_bus & uint8_t(~mask)) | (value & mask));
     for (unsigned bit = 0; bit < 8; ++bit) {
         const uint8_t bitMask = uint8_t(1u << bit);
@@ -82,6 +118,7 @@ void PPU2C02::driveOpenBus(uint8_t value, uint8_t mask) {
     }
     ppu_open_bus_decay_active_bits = uint8_t(ppu_open_bus_decay_active_bits | mask);
     ppu_open_bus_idle_cycles = ppu_open_bus_bit_idle_cycles[0];
+    scheduleOpenBusDecay();
 }
 
 uint8_t PPU2C02::currentOpenBus() const {
@@ -118,6 +155,9 @@ uint8_t PPU2C02::cpuReadOAMData() const {
 // ------------------------------------------------------------
 
 void PPU2C02::reset() {
+    compositeFrameValid = false;
+    compositePhase = 0;
+    compositePixelsWritten = 0;
     control.reg = 0x00;
     mask.reg = 0x00;
     pending_mask_reg = 0x00;
@@ -144,6 +184,8 @@ void PPU2C02::reset() {
     ppu_open_bus_idle_cycles = PPU_OPEN_BUS_DECAY_CYCLES;
     ppu_open_bus_bit_idle_cycles.fill(PPU_OPEN_BUS_DECAY_CYCLES);
     ppu_open_bus_decay_active_bits = 0;
+    ppu_open_bus_elapsed = 0;
+    ppu_open_bus_next_decay = PPU_OPEN_BUS_DECAY_CYCLES;
     rebuildPaletteColorCache();
     fine_x = 0x00;
 
@@ -1211,6 +1253,7 @@ uint8_t PPU2C02::pixelPaletteAddress(uint8_t palette, uint8_t pixel) {
 // ------------------------------------------------------------
 
 void PPU2C02::clock() {
+    if (compositeCapture) compositePhase = (compositePhase + 8) % 12;
     // Sample the external address held from the previous dot before this dot's
     // internal address generator updates it. This aligns mapper observation
     // with the PPU's external address/data bus phase.
@@ -1221,19 +1264,9 @@ void PPU2C02::clock() {
     oam_read_buffer_prev = oam_read_buffer;
     status.unused = uint8_t((status.unused & 0x1E) | status.sprite_overflow);
 
-    if (ppu_open_bus_decay_active_bits != 0) {
-        uint8_t active = ppu_open_bus_decay_active_bits;
-        for (unsigned bit = 0; bit < 8; ++bit) {
-            const uint8_t bitMask = uint8_t(1u << bit);
-            if (!(active & bitMask)) continue;
-            uint32_t& idle = ppu_open_bus_bit_idle_cycles[bit];
-            if (++idle >= PPU_OPEN_BUS_DECAY_CYCLES) {
-                ppu_open_bus = uint8_t(ppu_open_bus & uint8_t(~bitMask));
-                active = uint8_t(active & uint8_t(~bitMask));
-            }
-        }
-        ppu_open_bus_decay_active_bits = active;
-        ppu_open_bus_idle_cycles = ppu_open_bus_bit_idle_cycles[0];
+    if (ppu_open_bus_decay_active_bits != 0 && ++ppu_open_bus_elapsed >= ppu_open_bus_next_decay) {
+        syncOpenBusDecay();
+        scheduleOpenBusDecay();
     }
 
     auto applyPendingMask = [&]() {
@@ -1340,6 +1373,12 @@ void PPU2C02::clock() {
             const bool palBorder = palTiming && (sl == 0 || x < 2 || x >= 254);
             frame[size_t(sl) * 256 + size_t(x)] = palBorder
                 ? 0xFF000000u : palette_color_cache[video_palette_pipeline[0]];
+            if (compositeCapture) {
+                if (compositePixelsWritten == 0) compositeFrameValid = false;
+                ++compositePixelsWritten;
+                const uint8_t color = tbl_palette[video_palette_pipeline[0]] & (mask.grayscale ? 0x30 : 0x3f);
+                compositeCodes[size_t(sl)*256+size_t(x)] = uint16_t(color | ((mask.reg >> 5) << 6) | (compositePhase << 9));
+            }
         }
         video_palette_pipeline[0] = video_palette_pipeline[1];
         video_palette_pipeline[1] = video_palette_pipeline[2];
@@ -1563,6 +1602,8 @@ void PPU2C02::clock() {
             scanline = 0;
             odd_frame = !odd_frame;
             frame_complete = true;
+            compositeFrameValid = compositeCapture && compositePixelsWritten == 256*240;
+            compositePixelsWritten = 0;
 #ifdef CIPHERNES_DIAGNOSTIC_TRACE
             if (ciphernes_trace::active) {
                 for (unsigned i=0; i<tbl_name.size(); ++i)
@@ -1604,7 +1645,7 @@ void PPU2C02::saveState(std::vector<uint8_t>& out) const {
     write_u8(out, address_latch);
     write_u8(out, ppu_data_buffer);
     write_u8(out, ppu_open_bus);
-    write_u32(out, ppu_open_bus_idle_cycles);
+    write_u32(out, ppu_open_bus_idle_cycles + ((ppu_open_bus_decay_active_bits & 1u) ? ppu_open_bus_elapsed : 0u));
     write_u16(out, ppu_address_bus);
     write_u8(out, ppu_octal_latch);
     write_bool(out, ppu_2007_read_sr);
@@ -1674,6 +1715,8 @@ void PPU2C02::saveState(std::vector<uint8_t>& out) const {
 }
 
 bool PPU2C02::loadState(const uint8_t*& p, const uint8_t* end) {
+    compositeFrameValid = false;
+    compositePixelsWritten = 0;
     using namespace ciphernes_state;
     if (!read_u8(p,end,control.reg)) return false;
     if (!read_u8(p,end,mask.reg)) return false;
@@ -1703,6 +1746,8 @@ bool PPU2C02::loadState(const uint8_t*& p, const uint8_t* end) {
     } else {
         ppu_open_bus_decay_active_bits = 0xFF;
     }
+    ppu_open_bus_elapsed = 0;
+    scheduleOpenBusDecay();
     if (!read_u16(p,end,ppu_address_bus)) return false;
     if (!read_u8(p,end,ppu_octal_latch)) return false;
     if (!read_bool(p,end,ppu_2007_read_sr)) return false;

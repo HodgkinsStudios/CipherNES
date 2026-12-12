@@ -1,6 +1,6 @@
 # Game Genie boot
 
-Optional original firmware execution is independent of the saved Cheats menu. See [user guide](USER_GUIDE.md) for controls and [accepted image identities](GAME_GENIE_FIRMWARE.csv) for exact SHA-256 hashes. No firmware is bundled.
+Optional original firmware execution is independent of the saved cheats in Tools → Game Genie. See [user guide](USER_GUIDE.md) for controls and [accepted image identities](GAME_GENIE_FIRMWARE.csv) for exact SHA-256 hashes. No firmware is bundled.
 
 ## Hardware and lifecycle
 

@@ -59,6 +59,11 @@ private:
     bool prgRamEnabled = true;
     bool currentPpuA12 = false;
 
+    // Derived PRG windows for both PPU A12 levels. Never serialized.
+    uint32_t prgWindowBase[2][2]{};
+    uint32_t mapPrgRom(uint16_t addr, bool a12) const;
+    void updatePrgWindows();
+
     void commitRegister(uint16_t addr, uint8_t value);
     void updateMirroring();
     bool prgRamAccessible() const;

@@ -1,0 +1,39 @@
+PASS: release documentation, 10,783 unique commercial identities, all problem/dump entries, mapper and priority tables, status headings and summary totals, 310 diagnostic rows, 60 regression sources, version, local links and source hygiene.
+PASS: CP042 paired startup evidence (5 promotions), 273 unchanged repeated samples, 36 loader comparisons, fresh 60 regressions and AccuracyCoin reference hash.
+PASS: CP043 13 unchanged graphics verdicts, 133 unaffected and 14 trial-matching corrected samples, 45 cumulative loader audit cases, 60 regressions and AccuracyCoin.
+PASS: CP045 full 270-case exact-hash integrity audit; 29 BAD_ROM classifications and fresh loader rejections; 241 retained LOAD_FAIL.
+PASS: CP046 73 fresh rejections, eight additional confirmed CHR truncations, 37 cumulative BAD_ROM, fresh AccuracyCoin and 60 regressions.
+PASS: CP047 22 fresh original rejections, 13 initial and 1 extended runtime-confirmed CHR truncations; 51 cumulative BAD_ROM; exact AccuracyCoin and 60 regressions.
+PASS: v1.2.3 version alignment, release workflow presence and local documentation links.
+PASS: CP048 15 new runtime-backed BAD_ROM verdicts, 66 cumulative, exact AccuracyCoin and 60 regressions.
+PASS: CP049 one exact FDS startup gain, two confirmed BAD_ROM, 201 LOAD_FAIL, 68 BAD_ROM, fresh AccuracyCoin and 60 regressions.
+PASS: CP050 exact interior deletion, two FDS diagnostic passes, 200 LOAD_FAIL and 69 BAD_ROM, fresh regressions and AccuracyCoin.
+PASS: CP051 20 original startup promotions, 470 matching sample pairs, 78 remaining queued pairs, 60 regressions and exact AccuracyCoin.
+PASS: CP052 18 promotions, 410 matching samples, 60 remaining pairs, exact AccuracyCoin.
+PASS: CP052 fresh 60/60 assertion-enabled regressions.
+PASS: CP053 17 promotions, 530 matching samples, 43 remaining pairs, fresh 60 regressions and exact AccuracyCoin.
+PASS: CP054 36 promotions, 650 matching samples, 7 remaining pairs, CP053 accuracy and regression results inherited.
+PASS: CP055 35 paired + 32 direct startup promotions; 103 since CP053; unchanged production baseline.
+PASS: CP056 exact-hash sweep coverage and evidence; no unreviewed execution promoted.
+PASS: CP057 exact-hash sweep coverage and evidence; no unreviewed execution promoted.
+PASS: CP058 required release scripts have executable permissions.
+PASS: CP059 exact identity, extended evidence and promotion ledger.
+PASS: CP060 36 exact target runs, 7 controls, 15 promotions, 6 full sampled matches.
+PASS: CP061 2 exact NROM repairs, 1 confirmed CHR replacement, 24 reproducible loader failures, 60 fresh regressions, exact AccuracyCoin and state replay; all 328 original known-failure identities retained.
+PASS: CP062 all 90 MMC1 confirmed-failure originals retested, 2 missing-data classifications, six extended executions, unchanged production build and inherited accuracy evidence.
+PASS: CP063 3 paired startup passes, 8 proven damaged originals, 77 remaining MMC1 confirmed failures.
+PASS: CP064 four matching interactive startup passes, one confirmed missing-data original, 72 remaining MMC1 confirmed failures.
+PASS: CP065 one original scoped audio/track-change diagnostic promotion, 60 regression results.
+PASS: CP066 original scoped composite passes and 61 regression results.
+PASS: CP067 legacy originals, private controls, 16 sprite ROMs, 62 regressions.
+PASS: CP068 18 intended-profile original MMC3 diagnostics, 3 scoped promotions, 63 regressions.
+PASS: CP070 55 original identities, 165 captures, four scoped promotions, 63 regressions.
+PASS: CP071 exact differential evidence and 64 regressions.
+PASS: CP072 exact differential evidence, 65 regressions and eight cross-version state restores.
+PASS: CP073 exact differential, CPU cycle digest, 65 regressions and eight restores.
+PASS: CP073 LTO exact differential evidence, 308 originals.
+PASS: CP074 308 LTO comparisons, 65 fresh regressions, exact AccuracyCoin on both builds, eight state restores and TAS branch test.
+PASS: CP075 PAL raster evidence and updated register counts.
+PASS: CP075 65 fresh assertion-enabled regression exit codes.
+PASS: CP076 MMC5 trigger evidence, original failure, rejected candidate, 51 remaining identities, 65 regression reruns.
+PASS: CP077 evidence; 186 unchanged core files and two reviewed CP078 version/host-path exceptions.

@@ -1,0 +1,154 @@
+trial-both.txt
+wipe_entry F240 fill_A=A0
+setup F242 sl158 dot301 status00
+hit F242 sl204 dot106 OAM0=C8,01,00,66 nametable_232c=33
+hit F243 sl201 dot106 OAM0=C8,01,00,66 nametable_232c=33
+collision failure F243 sl201 dot148 status40 last_hit F243 sl201 dot106
+hit F244 sl201 dot106 OAM0=C8,01,00,66 nametable_232c=33
+hit F245 sl201 dot106 OAM0=C8,01,00,66 nametable_232c=33
+hit F246 sl201 dot106 OAM0=C8,01,00,66 nametable_232c=33
+hit F247 sl201 dot106 OAM0=C8,01,00,66 nametable_232c=33
+start=120 next=240 setup=1 hit=1 collision_ok=0 collision_fail=1 overflow_ok=0 overflow_fail=1
+
+trial-clean-setup-121.txt
+wipe_entry F240 fill_A=A0
+row00 tiles=00,00
+row01 tiles=00,00
+row02 tiles=2D,2D
+row03 tiles=32,3A
+row04 tiles=2D,2D
+row05 tiles=00,00
+row06 tiles=69,73
+row07 tiles=74,65
+row08 tiles=50,55
+row09 tiles=50,55
+row10 tiles=69,74
+row11 tiles=00,00
+row12 tiles=00,00
+row13 tiles=00,00
+row14 tiles=00,00
+row15 tiles=00,00
+row16 tiles=00,00
+row17 tiles=00,00
+row18 tiles=00,00
+row19 tiles=00,00
+row20 tiles=00,00
+row21 tiles=00,00
+row22 tiles=00,00
+row23 tiles=00,00
+row24 tiles=00,00
+row25 tiles=33,00
+row26 tiles=00,00
+row27 tiles=65,73
+row28 tiles=00,00
+row29 tiles=00,00
+setup F242 sl158 dot276 status00
+hit F245 sl81 dot111 OAM0=50,01,00,66 nametable_232c=33
+hit F246 sl81 dot111 OAM0=50,01,00,66 nametable_232c=33
+hit F247 sl81 dot111 OAM0=50,01,00,66 nametable_232c=33
+hit F248 sl81 dot111 OAM0=50,01,00,66 nametable_232c=33
+start=121 next=240 setup=1 hit=1 collision_ok=1 collision_fail=0 overflow_ok=1 overflow_fail=0
+
+trial-clean-setup.txt
+wipe_entry F240 fill_A=A0
+row00 tiles=00,00
+row01 tiles=00,00
+row02 tiles=2D,2D
+row03 tiles=32,3A
+row04 tiles=2D,2D
+row05 tiles=00,00
+row06 tiles=69,73
+row07 tiles=74,65
+row08 tiles=50,55
+row09 tiles=50,55
+row10 tiles=69,74
+row11 tiles=00,00
+row12 tiles=00,00
+row13 tiles=00,00
+row14 tiles=00,00
+row15 tiles=00,00
+row16 tiles=00,00
+row17 tiles=00,00
+row18 tiles=00,00
+row19 tiles=00,00
+row20 tiles=00,00
+row21 tiles=00,00
+row22 tiles=00,00
+row23 tiles=00,00
+row24 tiles=00,00
+row25 tiles=33,00
+row26 tiles=00,00
+row27 tiles=65,73
+row28 tiles=00,00
+row29 tiles=00,00
+setup F242 sl158 dot286 status00
+hit F244 sl81 dot111 OAM0=50,01,00,66 nametable_232c=33
+hit F245 sl81 dot111 OAM0=50,01,00,66 nametable_232c=33
+hit F246 sl81 dot111 OAM0=50,01,00,66 nametable_232c=33
+hit F247 sl81 dot111 OAM0=50,01,00,66 nametable_232c=33
+start=120 next=240 setup=1 hit=1 collision_ok=1 collision_fail=0 overflow_ok=1 overflow_fail=0
+
+trial-fill.txt
+wipe_entry F240 fill_A=A0
+setup F242 sl158 dot301 status00
+hit F242 sl204 dot106 OAM0=C8,01,00,66 nametable_232c=33
+collision failure F242 sl241 dot108 status40 last_hit F242 sl204 dot106
+hit F244 sl201 dot106 OAM0=C8,01,00,66 nametable_232c=33
+hit F245 sl201 dot106 OAM0=C8,01,00,66 nametable_232c=33
+hit F246 sl201 dot106 OAM0=C8,01,00,66 nametable_232c=33
+hit F247 sl201 dot106 OAM0=C8,01,00,66 nametable_232c=33
+start=120 next=240 setup=1 hit=1 collision_ok=0 collision_fail=1 overflow_ok=0 overflow_fail=1
+
+trial-original.txt
+wipe_entry F240 fill_A=A0
+row00 tiles=00,00
+row01 tiles=00,00
+row02 tiles=2D,2D
+row03 tiles=32,3A
+row04 tiles=2D,2D
+row05 tiles=00,00
+row06 tiles=69,73
+row07 tiles=74,65
+row08 tiles=50,55
+row09 tiles=50,55
+row10 tiles=69,74
+row11 tiles=00,00
+row12 tiles=00,00
+row13 tiles=00,00
+row14 tiles=00,00
+row15 tiles=00,00
+row16 tiles=00,00
+row17 tiles=00,00
+row18 tiles=00,00
+row19 tiles=00,00
+row20 tiles=00,00
+row21 tiles=00,00
+row22 tiles=00,00
+row23 tiles=00,00
+row24 tiles=00,00
+row25 tiles=33,00
+row26 tiles=00,00
+row27 tiles=65,73
+row28 tiles=00,00
+row29 tiles=00,00
+setup F242 sl158 dot286 status00
+hit F242 sl204 dot106 OAM0=C8,01,00,66 nametable_232c=33
+collision failure F242 sl241 dot120 status40 last_hit F242 sl204 dot106
+hit F245 sl201 dot106 OAM0=C8,01,00,66 nametable_232c=33
+hit F246 sl201 dot106 OAM0=C8,01,00,66 nametable_232c=33
+hit F247 sl201 dot106 OAM0=C8,01,00,66 nametable_232c=33
+hit F248 sl201 dot106 OAM0=C8,01,00,66 nametable_232c=33
+start=120 next=240 setup=1 hit=1 collision_ok=0 collision_fail=1 overflow_ok=0 overflow_fail=1
+
+trial-wait.txt
+wipe_entry F240 fill_A=A0
+setup F242 sl158 dot286 status00
+hit F242 sl204 dot106 OAM0=C8,01,00,66 nametable_232c=33
+hit F243 sl201 dot106 OAM0=C8,01,00,66 nametable_232c=33
+collision failure F243 sl201 dot133 status40 last_hit F243 sl201 dot106
+hit F244 sl201 dot106 OAM0=C8,01,00,66 nametable_232c=33
+hit F245 sl201 dot106 OAM0=C8,01,00,66 nametable_232c=33
+hit F246 sl201 dot106 OAM0=C8,01,00,66 nametable_232c=33
+hit F247 sl201 dot106 OAM0=C8,01,00,66 nametable_232c=33
+start=120 next=240 setup=1 hit=1 collision_ok=0 collision_fail=1 overflow_ok=0 overflow_fail=1
+

@@ -1,0 +1,37 @@
+CipherNES Core 1.2.3 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)
+API version: 20
+Region: NTSC (60.0988 nominal FPS)
+ROM: /mnt/data/cp068/roms/nes-test-roms-master/mmc3_irq_tests/5.MMC3_rev_A.nes
+Frames: 360
+Master clocks: 32162948
+Framebuffer CRC32: BB63465D
+Framebuffer distinct colors: 2
+Audio emitted samples: 264164, nonzero: 6034, peak magnitude: 4229
+State bytes: 23425
+State round-trip: PASS
+Elapsed: 1.79797 s, emulated FPS: 200.226
+CipherNES Core 1.2.3 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)
+API version: 20
+Region: NTSC (60.0988 nominal FPS)
+ROM: /mnt/data/cp069/runs/renamed.zip (entry renamed)
+Frames: 360
+Master clocks: 32162948
+Framebuffer CRC32: BB63465D
+Framebuffer distinct colors: 2
+Audio emitted samples: 264164, nonzero: 6034, peak magnitude: 4229
+State bytes: 23425
+State round-trip: PASS
+Elapsed: 1.75136 s, emulated FPS: 205.555
+CipherNES Core 1.2.3 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)
+API version: 20
+Region: NTSC (60.0988 nominal FPS)
+MMC3 IRQ revision override: Sharp/default
+ROM: /mnt/data/cp068/roms/nes-test-roms-master/mmc3_irq_tests/5.MMC3_rev_A.nes
+Frames: 360
+Master clocks: 32162948
+Framebuffer CRC32: 646D4D8A
+Framebuffer distinct colors: 2
+Audio emitted samples: 264164, nonzero: 18031, peak magnitude: 4232
+State bytes: 23425
+State round-trip: PASS
+Elapsed: 1.87028 s, emulated FPS: 192.485

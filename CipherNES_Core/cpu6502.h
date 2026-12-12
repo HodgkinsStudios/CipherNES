@@ -112,12 +112,17 @@ private:
     bool interruptArmed = false;
     uint16_t interruptArmedVector = 0x0000;
 
+    enum class AddressMode : uint8_t { Other, IMP, ACC, IMM, ZP0, ZPX, ZPY, ABS, JSR_ABS, ABX, ABY, IND, IZX, IZY, REL };
+    enum class SpecialOp : uint8_t { Other, JSR, RTS, RTI, BRK, PHA, PHP, PLA, PLP, BCC, BCS, BEQ, BMI, BNE, BPL, BVC, BVS };
+
     struct INSTRUCTION {
         const char* name;
         uint8_t (CPU6502::*operate)(void);
         uint8_t (CPU6502::*addrmode)(void);
         uint8_t cycles;
         uint8_t traits;
+        AddressMode mode = AddressMode::Other;
+        SpecialOp special = SpecialOp::Other;
 
         INSTRUCTION()
             : name(nullptr), operate(nullptr), addrmode(nullptr), cycles(0), traits(0) {}

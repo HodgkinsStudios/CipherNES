@@ -2,7 +2,7 @@
 
 [Documentation index](README.md) · [Build guide](BUILDING.md) · [Accuracy](ACCURACY.md)
 
-This reference describes the native core, desktop boundary and supported hardware behavior in v1.2.3. Board registration is not equivalent to full compatibility.
+This reference describes the native core, desktop boundary and supported hardware behavior in v1.3. Board registration is not equivalent to full compatibility.
 
 | Component | Location | Responsibility |
 | --- | --- | --- |
@@ -19,9 +19,12 @@ Linux (SDL2) ───► CipherNES_Core (native C++) ───► frame/audio/s
                       └─ CPU · PPU · APU · bus · DMA · cartridge · FDS
 ```
 
-`CipherNES_Core/ciphernes_core.h` declares the C-compatible public interface; `ciphernes_get_api_version()` should match the header's `CIPHERNES_API_VERSION` (currently **20**, unchanged in v1.2.3). The ABI exposes create/destroy, cartridge and disk loading, frame and clock stepping with controller bytes and per-port Zapper, Vaus and Power Pad/Family Trainer input, framebuffer/PCM access, audio settings, resets and state serialization. The core is compiled into the Linux executable. A dynamic shared-library distribution is not implied by this structure.
+`CipherNES_Core/ciphernes_core.h` declares the C-compatible public interface; `ciphernes_get_api_version()` should match the header's `CIPHERNES_API_VERSION` (currently **20**, unchanged in v1.3). The ABI exposes create/destroy, cartridge and disk loading, frame and clock stepping with controller bytes and per-port Zapper, Vaus and Power Pad/Family Trainer input, framebuffer/PCM access, audio settings, resets and state serialization. The core is compiled into the Linux executable. A dynamic shared-library distribution is not implied by this structure.
 
 The frontend owns SDL2 display/audio devices, frame pacing, file dialogs, user controllers, configuration, screenshots, rewind/fast-forward, TAS management, capture and save-file UI. It must not duplicate hardware timing rules.
+
+CP077 introduces `CipherNES_Ubuntu/ui/DesktopStyle.h` for shared light/dark palettes, optional Cairo text rendering and an LRU texture cache (512 entries, 8 MiB pixel payload maximum), and `ui/DesktopScreens.inc` for preferences/shortcut rendering and hit geometry. The six menu roots and nested commands route through the existing `App::dispatchCommand`. Input binding and screen geometry share render/hit definitions. Most host services and existing specialist screen layouts still reside in `main_ubuntu.cpp`; this is a staged frontend refactor, not a full replacement of the SDL event/audio/video architecture.
+
 
 ## Region timing and MMC3 startup model (CP023)
 
@@ -57,6 +60,7 @@ Examples include NROM (0), MMC1/SxROM (1), UxROM (2), CNROM (3), MMC3/MMC6 (4), 
 
 ### MMC5 implementation and accuracy boundaries
 
+- CP061: exact legacy NROM metadata recognition covers a verified duplicated 16 KiB PRG plus 8 KiB CHR image and a verified hardwired-mirroring mismatch. Stored payload and original ROM are unchanged; unrelated images and explicit valid NES 2.0 metadata remain authoritative. [Evidence](CP061_NROM_GEOMETRY.csv).
 - Legacy DiskDude! headers are normalized and documented MMC5 board geometry is selected using the legacy PRG+CHR CRC database; explicit NES 2.0 metadata takes precedence. Battery persistence preserves the configured physical RAM layout.
 - Raster IRQ logic detects repeated nametable reads and observes M2 inactivity and relevant CPU bus transactions. Pending and enable are independent. Extended attributes, ExRAM modes 0/1 PPU writes, CHR-bank selection and vertical split substitution are modeled; split timing still relies partly on PPU fetch position.
 - Expansion pulse envelope/length clocks use an M2/7424 divider inferred from die analysis. The length reload table, PCM and multiplier have focused synthetic coverage. Audio phase and amplitude are not calibrated against physical hardware.
@@ -172,3 +176,8 @@ Two legacy mapper-99 UniSystem images use the RP2C04-0004 RGB PPU: exact origina
 ### v1.2.3 release candidate (CP058)
 
 Production core and SDL2 frontend are unchanged from CP057. The CP045–CP057 integrity and startup verification work changes evidence and verdicts, not modeled hardware. See [current verification](CP058_REPORT.md) and [compatibility](COMPATIBILITY.md).
+
+
+## Optional NTSC presentation decoder (CP066)
+
+`ciphernes_enable_composite_video` enables opt-in capture of the original PPU palette/emphasis codes and signal phase. `ciphernes_get_composite_framebuffer` exposes separate decoded presentation pixels, with RGB fallback for unsupported or incomplete frames. Existing native framebuffer and timing interfaces are unchanged. Saved master clock reconstructs phase; state layout remains 23. No calibrated analog model is claimed.

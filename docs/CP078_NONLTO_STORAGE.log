@@ -1,0 +1,7 @@
+PASS default directory tree (including all new folders), fixed ~/.local/share
+PASS existing save and configuration preserved
+PASS battery save under default root, relative ROM input works
+PASS ZIP load and runtime cache cleanup
+PASS explicit relative CLI output stays relative to launch directory
+PASS relative runtime override, ZIP cache and save placement
+PASS no unexpected generated files in launch directory

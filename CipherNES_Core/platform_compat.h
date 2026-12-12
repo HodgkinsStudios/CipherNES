@@ -17,6 +17,7 @@
 #include <dlfcn.h>
 #include <limits.h>
 #include <sys/types.h>
+#include <pwd.h>
 #include <unistd.h>
 
 inline int ciphernes_lstat(const char* path, struct stat* st) {
@@ -55,7 +56,9 @@ inline std::string ciphernes_executable_directory() {
 
 inline std::string ciphernes_home_directory() {
     const char* home = std::getenv("HOME");
-    return home && *home ? std::string(home) : std::string(".");
+    if (home && home[0] == '/') return std::string(home);
+    const struct passwd* pw = ::getpwuid(::getuid());
+    return pw && pw->pw_dir && pw->pw_dir[0] == '/' ? std::string(pw->pw_dir) : std::string();
 }
 
 inline bool ciphernes_launch_process(const char* executable, const char* const* argv, const char* workingDirectory) {
@@ -95,7 +98,8 @@ inline std::string ciphernes_runtime_directory() {
     if (overridePath && *overridePath) return std::string(overridePath);
     // This project intentionally uses ~/.local/share even when XDG_DATA_HOME
     // is set, per the CipherNES project-specific data-location requirement.
-    return ciphernes_home_directory() + "/.local/share/HodgkinsStudios/CipherNES";
+    const std::string home = ciphernes_home_directory();
+    return home.empty() ? std::string() : home + "/.local/share/HodgkinsStudios/CipherNES";
 }
 
 inline bool ciphernes_ensure_directory_tree(const std::string& path) {
@@ -118,7 +122,7 @@ inline bool ciphernes_ensure_directory_tree(const std::string& path) {
 inline bool ciphernes_initialise_runtime_directory() {
     const std::string base = ciphernes_runtime_directory();
     if (!ciphernes_ensure_directory_tree(base)) return false;
-    const char* folders[] = {"SaveState", "Saves", "Screenshots", "Videos", "Cheats", "TAS", "bios", "logs", "roms", "config"};
+    const char* folders[] = {"SaveState", "Saves", "Screenshots", "Videos", "Cheats", "TAS", "bios", "logs", "roms", "config", "GG", "Cassettes", "Recordings", "Recordings/Audio", "cache", "cache/roms"};
     const char separator = '/';
     for (size_t i = 0; i < sizeof(folders) / sizeof(folders[0]); ++i) {
         if (!ciphernes_ensure_directory_tree(base + separator + folders[i])) return false;

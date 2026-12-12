@@ -4,7 +4,7 @@
 <h1 align="center">CipherNES</h1>
 <p align="center"><strong>NES and Famicom emulation for Linux</strong><br />Independent C++17 core · SDL2 desktop frontend · Reproducible hardware testing</p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Published version v1.2.3" src="https://img.shields.io/badge/version-v1.2.3-2563eb?style=flat-square" /></a>
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v1.3" src="https://img.shields.io/badge/version-v1.3-2563eb?style=flat-square" /></a>
   <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-475569?style=flat-square" />
   <img alt="C++17" src="https://img.shields.io/badge/language-C%2B%2B17-00599C?style=flat-square" />
   <a href="docs/ACCURACY.md"><img alt="AccuracyCoin 147 of 147" src="https://img.shields.io/badge/AccuracyCoin-147%2F147-16803c?style=flat-square" /></a>
@@ -25,51 +25,59 @@ CipherNES combines a native C++17 emulation core with an SDL2 desktop frontend. 
 
 | AccuracyCoin (NTSC) | All-ROM startup compatibility | ROM-free regressions |
 | :---: | :---: | :---: |
-| **147 / 147** | **88.07%** | **60 / 60** |
-| Exact reference framebuffer (CP058) | 9,497 of 10,783 original ROMs | Fresh CP058 verification |
+| **147 / 147** | **88.33%** | **65 / 65** |
+| Exact reference framebuffer (CP078) | 9,525 of 10,783 original ROMs (historical) | CP078 freshly compiled and passed |
 
-**Published release:** [v1.2.3](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v1.2.3) · Verification checkpoint CP058.
+**Source version:** v1.3 · Release verification: CP078. See [GitHub Releases](https://github.com/HodgkinsStudios/CipherNES/releases) for published downloads and [release notes](docs/CHANGELOG.md#v13) for verification scope. Commercial startup results are cumulative through CP064, with targeted differential checks through CP074; the complete collection has not been freshly retested for v1.3.
 
 The headline compatibility figure includes every registered original, including bad dumps and overdumps. Startup compatibility, diagnostic accuracy and full-game playability are distinct measures.
+
+## Desktop interface
+
+v1.3 introduces a compact six-menu desktop layout, antialiased system fonts, Light/Dark/System appearance, optional status bar, unified Preferences and two-port controller tabs. All 77 prior menu commands remain accessible, and the emulation algorithms are unchanged. Game Genie, Family BASIC, Data Recorder, recording, TAS and the six-tab NSF player retain their functions.
+
+<p align="center"><img src="assets/screenshots/desktop-idle.png" width="700" alt="CipherNES CP077 minimal desktop interface" /></p>
+
+[Controller configuration](assets/screenshots/desktop-controller.png) · [Preferences](assets/screenshots/desktop-preferences.png) · [Dark appearance](assets/screenshots/desktop-dark.png) · [File menu](assets/screenshots/desktop-file.png) · [v1.3 verification](docs/CP078_REPORT.md)
 
 ## Compatibility
 
 | Status | ROMs | Share |
 |---|---:|---:|
-| PASS | 9,497 | 88.07% |
-| GRAPHICS_FAIL | 128 | 1.19% |
-| LOAD_FAIL | 200 | 1.85% |
-| BAD_ROM | 69 | 0.64% |
-| INCONCLUSIVE | 889 | 8.24% |
+| PASS | 9,525 | 88.33% |
+| GRAPHICS_FAIL | 116 | 1.08% |
+| LOAD_FAIL | 191 | 1.77% |
+| BAD_ROM | 81 | 0.75% |
+| INCONCLUSIVE | 870 | 8.07% |
 | BOOT_FAIL | 0 | 0.00% |
 | CRASH | 0 | 0.00% |
 | TIMEOUT | 0 | 0.00% |
 | **Total** | **10,783** | **100.00%** |
 
-All 10,783 exact SHA-256 ROM identities count, including bad dumps and overdumps. A PASS means a recognizable title, menu or equivalent startup milestone, **not full gameplay**. The release register incorporates CP057: all 1,083 former inconclusive originals were executed, with 194 newly verified passes across CP056–CP057. The remaining 889 are not necessarily broken; some require longer execution, different inputs or further review. `BAD_ROM` is reserved for strongly evidenced original-file corruption, not filename labels. The secondary unflagged-only subset is 5,507/5,853 (94.09%). Five non-ROM extras are separately inventoried.
+The register includes all 10,783 exact SHA-256 ROM identities, including bad dumps and overdumps. A PASS indicates a recognizable title screen, menu or equivalent startup milestone, **not full gameplay**. `BAD_ROM` requires strong evidence of original-file corruption, not a filename label. The 870 inconclusive entries need additional execution, input or review; they are not necessarily defective. The secondary unflagged-only subset is 5,512/5,853 (94.17%). Five non-ROM extras are inventoried separately. See the historical investigations below for individual transitions.
 
 | Dump classification | Total | PASS | GRAPHICS_FAIL | LOAD_FAIL | BAD_ROM | INCONCLUSIVE | PASS share |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| No bad/overdump label | 5,853 | 5,507 | 42 | 17 | 0 | 287 | 94.09% |
-| Bad dump only | 2,579 | 1,756 | 78 | 181 | 69 | 495 | 68.09% |
-| Overdump only | 2,297 | 2,193 | 7 | 2 | 0 | 95 | 95.47% |
+| No bad/overdump label | 5,853 | 5,512 | 42 | 16 | 1 | 282 | 94.17% |
+| Bad dump only | 2,579 | 1,771 | 68 | 173 | 80 | 487 | 68.67% |
+| Overdump only | 2,297 | 2,201 | 5 | 2 | 0 | 89 | 95.82% |
 | Both labels | 54 | 41 | 1 | 0 | 0 | 12 | 75.93% |
-| **All ROMs** | 10,783 | 9,497 | 128 | 200 | 69 | 889 | 88.07% |
+| **All ROMs** | 10,783 | 9,525 | 116 | 191 | 81 | 870 | 88.33% |
 
-There are **1,217 unresolved ROMs** and **69 confirmed BAD_ROM files** (1,286 non-PASS total). Of the unresolved entries, 328 are confirmed startup/load or graphics failures and 889 are inconclusive. All remain in the denominator. The full MMC3 archive has 2,295/2,601 (88.24%) passing. To find a specific image, calculate `sha256sum your-rom.nes` and search the [complete register](docs/COMPATIBILITY.md) (use raw view) or [unified CSV](docs/ROM_STATUS.csv).
+There are **1,177 unresolved ROMs** and **81 confirmed BAD_ROM files** (1,258 non-PASS total). Of the unresolved entries, 307 are confirmed startup/load or graphics failures and 870 are inconclusive. All remain in the denominator. The full MMC3 archive has 2,295/2,601 (88.24%) passing. To find a specific image, calculate `sha256sum your-rom.nes` and search the [complete register](docs/COMPATIBILITY.md) (use raw view) or [unified CSV](docs/ROM_STATUS.csv).
 
 [All unresolved ROMs](docs/PROBLEM_ROMS.md) · [Dump-label index](docs/DUMP_QUALITY.md)
 
 <details>
 <summary>Historical compatibility investigations</summary>
 
-See [CP057 sweep](docs/CP057_REPORT.md), [CP056 sweep](docs/CP056_REPORT.md), [CP055 inconclusive retests](docs/CP055_REPORT.md), [CP054 paired inconclusive retests](docs/CP054_REPORT.md), [CP053 paired inconclusive retests](docs/CP053_REPORT.md), [CP052 paired inconclusive retests](docs/CP052_REPORT.md), [CP051 paired inconclusive retests](docs/CP051_REPORT.md), [CP050 interior-deletion and FDS audit](docs/CP050_REPORT.md), [CP049 FDS and integrity audit](docs/CP049_REPORT.md), [CP048 PRG/header-variant audit](docs/CP048_REPORT.md), [CP047 aligned-CHR audit](docs/CP047_REPORT.md), [CP046 trainer-tail audit](docs/CP046_REPORT.md) and [CP045 exact-hash integrity audit](docs/CP045_REPORT.md).
+[CP064 MMC1 interactive retests](docs/CP064_REPORT.md) · [CP063 MMC1 paired and missing-data investigation](docs/CP063_REPORT.md) · [CP062 MMC1 investigation](docs/CP062_REPORT.md) · See [CP061 known-failure repairs](docs/CP061_REPORT.md), [CP060 paired and extended retests](docs/CP060_REPORT.md), [CP059 extended retests](docs/CP059_REPORT.md), [CP057 sweep](docs/CP057_REPORT.md), [CP056 sweep](docs/CP056_REPORT.md), [CP055 inconclusive retests](docs/CP055_REPORT.md), [CP054 paired inconclusive retests](docs/CP054_REPORT.md), [CP053 paired inconclusive retests](docs/CP053_REPORT.md), [CP052 paired inconclusive retests](docs/CP052_REPORT.md), [CP051 paired inconclusive retests](docs/CP051_REPORT.md), [CP050 interior-deletion and FDS audit](docs/CP050_REPORT.md), [CP049 FDS and integrity audit](docs/CP049_REPORT.md), [CP048 PRG/header-variant audit](docs/CP048_REPORT.md), [CP047 aligned-CHR audit](docs/CP047_REPORT.md), [CP046 trainer-tail audit](docs/CP046_REPORT.md) and [CP045 exact-hash integrity audit](docs/CP045_REPORT.md).
 
 </details>
 
 ## Install and play
 
-**Download the [latest published CipherNES release for Linux x86-64](https://github.com/HodgkinsStudios/CipherNES/releases/latest)**, or build the v1.2.3 source locally. Extract the binary archive, open a terminal in its directory and run:
+**Download the [latest published CipherNES release for Linux x86-64](https://github.com/HodgkinsStudios/CipherNES/releases/latest)**, or build the v1.3 source locally. Extract the binary archive, open a terminal in its directory and run:
 
 ```bash
 ./run_ciphernes.sh
@@ -81,7 +89,7 @@ On Ubuntu 24.04, install the required runtime and optional native chooser if nee
 sudo apt install libsdl2-2.0-0 zlib1g libgtk-3-0t64
 ```
 
-Older distributions may use `libgtk-3-0` instead; if the binary requires newer system libraries, [build from source](docs/BUILDING.md). Open a legally obtained game with **File → Load ROM**, or music with **File → Load NSF**. No game ROMs, BIOS or firmware are bundled.
+Older distributions may use `libgtk-3-0` instead; if the binary requires newer system libraries, [build from source](docs/BUILDING.md). Open a legally obtained game with **File → Open ROM**, or music with **File → Open NSF**. No game ROMs, BIOS or firmware are bundled.
 
 <details>
 <summary>Build from source on Ubuntu</summary>
@@ -107,22 +115,24 @@ See the [build guide](docs/BUILDING.md) for Code::Blocks, LTO options, runtime r
 | iNES, NES 2.0, supported UNIF, ZIP and Famicom Disk System images | Aspect-preserving or stretched fullscreen, windowed mode |
 | Cartridge mappers, board variants and battery-backed RAM | Five save-state slots, rewind, fast-forward and TAS input recording |
 | Partial VS System arcade hardware | Mouse-controlled Zapper, Power Pad, Family Trainer, Family BASIC keyboard and cassette tools |
-| NTSC NSF v1, NSF2, NSFe and six legacy expansion audio adapters | Screenshots, AVI recording, Game Genie codes and optional original firmware boot |
+| NTSC NSF v1, NSF2, NSFe and six legacy expansion audio adapters | Screenshots, AVI recording, Game Genie codes and optional original ROM boot |
 
-FDS and Game Genie firmware boot require user-supplied verified firmware. Vaus is supported through the core API, not the desktop input menu. Mapper and peripheral coverage is scoped; see [architecture](docs/ARCHITECTURE.md) and [known limitations](#known-limitations).
+FDS requires a user-supplied BIOS; original Game Genie boot requires a user-supplied supported Game Genie ROM. Vaus is supported through the core API, not the desktop input menu. Mapper and peripheral coverage is scoped; see [architecture](docs/ARCHITECTURE.md) and [known limitations](#known-limitations).
 
-## Release highlights — v1.2.3
+## Release highlights — v1.3
 
-- Full 10,783-ROM compatibility register now includes bad dumps and overdumps in the headline rate; 9,497 startup passes (88.07%), including 5,507/5,853 unflagged originals (94.09%).
-- Exact-image board and cartridge geometry corrections for NROM, MMC1/MMC3 variants, MMC5 ETROM, Namco 175/340 and other documented boards; original ROM payloads remain unchanged.
-- VS VRC1 motherboard and trainer behavior, Sunsoft-1 (mapper 184) upper CHR banking and two exact VS RGB palette profiles corrected.
-- 69 confirmed broken originals are classified separately as `BAD_ROM`, backed by exact-hash integrity evidence; all still count in the headline rate.
-- All 1,083 remaining inconclusive originals at CP055 completed a 600-frame sweep; 194 earned new startup passes. 889 remain inconclusive after review; successful execution alone is not a pass.
-- One FDS game startup and both FDS IRQ diagnostics verified with user-supplied BIOS; no BIOS is distributed.
-- Extended paired startup and controller-input verification; unresolved graphics and loader anomalies remain documented.
-- AccuracyCoin 147/147 and 60 ROM-free regressions retained; Linux-only release packaging and checksums.
+- Redesigned desktop interface with six compact menus, system fonts, light/dark/system appearance and unified preferences.
+- Game Genie ROM import wording and centralized default runtime storage, including the temporary ZIP ROM cache. Existing configuration, save files and explicit custom output folders are retained.
+- Three additional scoped PAL raster passes and one newly confirmed MMC5 diagnostic failure since CP074.
+- 9,525 of 10,783 original ROMs have verified startup milestones (88.33%), up 28 from v1.2.3. Confirmed damaged originals remain in the denominator (81).
+- 237/242 scored primary diagnostics pass under intended hardware/display profiles; 5 FAIL and 50 UNVERIFIED remain among 292 files. AccuracyCoin retains 147/147; 65 ROM-free regressions.
+- Automatic exact-hash MMC3 IRQ profile selection for three verified legacy diagnostic identities, with NES 2.0 metadata and manual overrides preserved.
+- Optional experimental NTSC composite output; default RGB unchanged. Two TV diagnostics pass in composite mode.
+- Reduced PPU open-bus bookkeeping, lossless rewind packing overhead and redundant composite decoding; cached MMC1 PRG mapping and simplified MMC3 PRG indexing; predecoded CPU instruction classifications.
+- Portable LTO remains the default. CP071–CP073 benchmarks show workload-dependent improvements, not a universal speedup; no hardware cycles or features were removed.
+- API 20 and game save-state format 23 retained. Full commercial retesting and new FDS verification remain outstanding.
 
-[Full release notes](docs/CHANGELOG.md#v123) · [Verification history](docs/VERIFICATION_HISTORY.md)
+[Full release notes](docs/CHANGELOG.md#v13) · [Verification history](docs/VERIFICATION_HISTORY.md) · [Performance evidence](docs/CP073_REPORT.md)
 
 ## Hardware accuracy
 
@@ -131,9 +141,19 @@ FDS and Game Genie firmware boot require user-supplied verified firmware. Vaus i
 <p align="center">
   <img src="assets/screenshots/accuracycoin-147-of-147.png" width="512" alt="AccuracyCoin final test screen: 147 of 147 tests passed" />
 </p>
-<p align="center"><em>Original v1.1 reference capture, December 3, 2026; v1.2.3 reproduces the exact final native framebuffer.</em></p>
+<p align="center"><em>Original v1.1 reference capture, December 3, 2026; v1.3 retains the exact final native framebuffer reference.</em></p>
 
-The extended NTSC-focused diagnostic register contains 292 files: 227 PASS, 9 FAIL, 1 LOAD_FAIL and 55 UNVERIFIED. Separate PAL results are documented; both BIOS-dependent FDS IRQ diagnostic files now PASS (21/21 displayed cases each). These cumulative verdicts are not a fresh full diagnostic sweep. AccuracyCoin is one file in this register.
+| Diagnostic collection | PASS | FAIL | UNVERIFIED | Total |
+|---|---:|---:|---:|---:|
+| Primary (NTSC-focused) | 237 | 5 | 50 | 292 |
+| PAL | 14 | 1 | 1 | 16 |
+| FDS | 2 | 0 | 0 | 2 |
+
+The primary register contains 237 PASS, 5 FAIL, 0 LOAD_FAIL and 50 UNVERIFIED; PAL records 14 PASS, 1 FAIL, 1 UNVERIFIED. The primary scored pass rate is **97.93% (237/242)** on intended hardware and display profiles. Two TV diagnostics require experimental composite output; automatic IRQ selection with default RGB yields 235/242 using targeted retests and inherited results. All 18 MMC3 diagnostic originals pass under their intended profiles, including three exact-hash automatic selections. The MMC5 ruler discrepancy is a confirmed failure; an unsafe candidate correction was rejected.
+
+CP078 freshly reproduces the AccuracyCoin reference on both LTO and non-LTO builds and passes all 65 ROM-free regressions. Earlier CP074 differential checks match 308 primary/PAL samples; CP075 verifies three PAL raster effects. FDS results remain inherited. These scoped, cumulative results are not a fresh full diagnostic sweep or a physical hardware accuracy percentage.
+
+[MMC3 profiles](docs/CP069_REPORT.md) · [Differential verification](docs/CP074_REPORT.md) · [PAL raster results](docs/CP075_REPORT.md) · [MMC5 investigation](docs/CP076_REPORT.md) · [v1.3 verification](docs/CP078_REPORT.md)
 
 [Accuracy register and reproduction notes](docs/ACCURACY.md) · [Diagnostic harnesses](tests/accuracy/README.md)
 
@@ -156,12 +176,13 @@ The six-tab player includes track selection, custom clock and PLAY timing, creat
 | Screenshot | F9 |
 | Start / stop AVI | F10 / F12 |
 | Rewind / fast-forward | Hold R / T |
-| Configure keyboard or controller | Configure → Controller Input |
+| Configure keyboard or controller | Settings → Controller configuration |
 
-User data is stored under `~/.local/share/HodgkinsStudios/CipherNES/`. See the [user guide](docs/USER_GUIDE.md) for peripherals, recordings and all controls.
+Default generated runtime data is stored under `~/.local/share/HodgkinsStudios/CipherNES/`, including saves, states, screenshots, recordings, cheats, BIOS, Game Genie ROM, cassettes, settings and the temporary ZIP ROM cache. Explicit custom recording folders and CLI output paths remain supported. See the [user guide](docs/USER_GUIDE.md) for peripherals, recordings and all controls.
 
 ## Known limitations
 
+- The desktop redesign is verified with virtual devices and headless display testing; physical controllers, audio output and high-DPI acceptance remain outstanding.
 - PAL and Dendy timing are experimental and manually selected. Physical Dendy accuracy is not certified.
 - VS arcade support is partial; complete cabinet input, protection and gameplay remain unverified. Waixing-F support is scoped, and one Tenchi variant still shows post-Start corruption.
 - External test failures, analog video/audio, peripheral calibration and full-game compatibility remain under investigation.
@@ -173,7 +194,7 @@ User data is stored under `~/.local/share/HodgkinsStudios/CipherNES/`. See the [
 | :--- | :--- |
 | [User guide](docs/USER_GUIDE.md) | [Core architecture and mappers](docs/ARCHITECTURE.md) |
 | [Build and installation](docs/BUILDING.md) | [Accuracy and diagnostics](docs/ACCURACY.md) |
-| [Game Genie firmware boot](docs/GAME_GENIE.md) | [Compatibility register](docs/COMPATIBILITY.md) |
+| [Game Genie ROM boot](docs/GAME_GENIE.md) | [Compatibility register](docs/COMPATIBILITY.md) |
 | [Release notes](docs/CHANGELOG.md) | [Verification history](docs/VERIFICATION_HISTORY.md) |
 
 See the [documentation index](docs/README.md) for peripheral acceptance, dump quality, detailed evidence and troubleshooting. Source is separated into `CipherNES_Core/` (hardware and native API), `CipherNES_Ubuntu/` (SDL2 frontend), and `tests/` (regression harnesses).

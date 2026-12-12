@@ -1,6 +1,86 @@
-# Verification history — v1.2.3
+# Verification history — v1.3
+
+## CP078 — v1.3 release preparation
+
+CP078 updates version identifiers, runtime storage and release packaging; no emulation algorithm or diagnostic/compatibility verdict changes. See [CP078 report](CP078_REPORT.md) for fresh checks and limitations.
+
+## CP077 — desktop redesign
+
+- New desktop style, six menus, preferences and controller tabs. All 77 prior menu commands retained. Fresh exact AccuracyCoin and 65 ROM-free reruns; existing diagnostic classifications unchanged. [Report](CP077_REPORT.md).
+
+## CP076 — MMC5 third-column trigger verification
+
+- One exact original MMC5 diagnostic confirmed FAIL; 237 PASS/5 FAIL/50 UNVERIFIED primary. The experimental mapper correction was rejected after a long-repeat regression failure. No production changes. All 51 remaining original identities available and hash matched. [Report](CP076_REPORT.md).
+
+## CP075 — PAL window-family raster verification
+
+- Three exact original PAL ROMs now scoped PASS; 24 traced frames, 808 palette writes, reproducible rendered text boxes; PAL 14 PASS/1 FAIL/1 UNVERIFIED. No production changes. [Report](CP075_REPORT.md).
+
+## CP074 — release preparation
+
+- Version, documentation and release packaging synchronized; both builds reproduce exact AccuracyCoin, 65 fresh regressions, 308 LTO differential matches and eight state restores; historical registers retained. [Report](CP074_REPORT.md).
+
+## CP073 — CPU decode optimization
+
+- Predecoded CPU tags; 32,768 matching cycle samples, 65 ROM-free regressions, exact AccuracyCoin, 308 primary/PAL and 56 commercial sample comparisons. [Report](CP073_REPORT.md).
+
+## CP072 — mapper PRG optimization
+
+- Exact-output differential comparisons, independent bank arithmetic regression, cross-version state replay and portable LTO evaluation. [Report](CP072_REPORT.md).
+
+## CP071 — performance optimization
+
+- Lazy PPU open-bus decay, exact composite decode/cache and lossless rewind optimization; 292 primary and 16 PAL exact comparisons, 64 regressions and exact AccuracyCoin. [Report](CP071_REPORT.md).
+
+## CP070 — unverified diagnostic sweep
+
+55 originals, 165 captures, four scoped passes; 51 remain unverified. Clean non-LTO build, 63 regressions and exact 147/147 AccuracyCoin. [Report](CP070_REPORT.md).
+
+## CP069 — exact-hash automatic MMC3 IRQ selection
+
+Fresh 30 MMC3 diagnostic/profile executions, 18 original automatic passes matching CP068; opposite-profile controls retained, exact-hash loader isolation, ZIP checks, 63/63 regressions, 147/147 AccuracyCoin. [Report](CP069_REPORT.md).
+
+## CP068 — intended MMC3 hardware profiles
+
+24 fresh MMC3 profile/control executions covering 18 original files; three scoped original PASS promotions. Automatic NES 2.0 MMC6 alternate IRQ selection and session-wide CLI override. Fresh 63/63 regressions and exact AccuracyCoin. [Report](CP068_REPORT.md).
+
+## CP067 — NEStress and Stars SE
+
+20 original NEStress timing trials; both private corrected setup checks succeed. Stars SE original IRQ loop reproduced and corroborated by historical reports. 16/16 sprite ROMs, 62/62 ROM-free regressions and exact AccuracyCoin. No original promotion or production changes. [Report](CP067_REPORT.md).
+
+## CP066 — optional NTSC composite
+
+Fresh 16 profile/control runs covering all nine prior original failures, two scoped composite PASS results, 61/61 ROM-free tests and exact AccuracyCoin. No commercial, PAL or FDS resweep. [Report](CP066_REPORT.md).
 
 The following checkpoint reports and exact-hash retest CSVs document the cumulative release evidence. The historical development records describe each checkpoint at the time of testing. Original reports, full pending queues, raw probe logs and private storage locations remain in the maintainer’s private checkpoint archives. The current [complete register](COMPATIBILITY.md), [unresolved register](PROBLEM_ROMS.md) and [accuracy register](ACCURACY.md) supersede historical totals.
+
+## CP065 local diagnostic investigation
+
+Fresh targeted original tests; LINUSMUS functional PASS, alternate MMC3 profile outcomes reproduced, Mapper 28 legacy-check evidence, PAL alignment unresolved. [Report](CP065_REPORT.md).
+
+## CP064 local MMC1 investigation
+
+27 interactive runs and 12 isolated instrumented/plain control comparisons; four startup passes, one damaged original. [Report](CP064_REPORT.md).
+
+## CP063 local MMC1 investigation
+
+Three paired startup promotions and eight missing-data classifications; unchanged production build. [Report](CP063_REPORT.md).
+
+## CP062 local MMC1 investigation
+
+90 known failures retested; two exact-prefix missing-data classifications, no production changes; CP061 verified accuracy and regressions inherited. [Report](CP062_REPORT.md).
+
+## CP061 local confirmed-failure investigation
+
+Two exact legacy NROM metadata corrections, one confirmed replaced CHR, 24 fresh paired loader rejections. Fresh 147/147 AccuracyCoin, 60/60 regressions and affected-state round trips. [Report](CP061_REPORT.md).
+
+## CP060 local paired and extended investigation
+
+15 startup gains in 36 target and seven passing control tests; six exact 30/30 framebuffer sequences; unchanged production code and binary, CP059 accuracy inherited. [Report](CP060_REPORT.md).
+
+## CP059 local extended investigation
+
+Four startup gains in 42 extended original-image tests; fresh 147/147 reference and 60/60 regressions; no production edits. [Report](CP059_REPORT.md).
 
 ## CP058 release preparation
 

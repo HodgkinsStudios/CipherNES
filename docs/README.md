@@ -1,6 +1,6 @@
 # CipherNES documentation
 
-**Source version: v1.2.3 (release preparation).** [Project home](../README.md) · [Downloads](https://github.com/HodgkinsStudios/CipherNES/releases/latest) · [Issue tracker](https://github.com/HodgkinsStudios/CipherNES/issues)
+**Source version: v1.3 (CP078 release candidate; local only).** [Project home](../README.md) · [Downloads](https://github.com/HodgkinsStudios/CipherNES/releases/latest) · [Issue tracker](https://github.com/HodgkinsStudios/CipherNES/issues)
 
 ## Start here
 
@@ -18,7 +18,7 @@
 | [Core architecture](ARCHITECTURE.md) | Native API, CPU/PPU/APU, cartridge boards, peripherals and accuracy boundaries. |
 | [Accuracy](ACCURACY.md) | AccuracyCoin reference, external test-ROM outcomes and reproducibility. |
 | [Compatibility](COMPATIBILITY.md) | 10,783 exact ROM identities, startup verdicts, mapper summaries and methodology. Use the raw view for the full table. |
-| [Unresolved ROMs](PROBLEM_ROMS.md) | All 1,286 non-PASS entries; 1,217 unresolved and 69 confirmed BAD_ROM. |
+| [Unresolved ROMs](PROBLEM_ROMS.md) | All 1,258 non-PASS entries; 1,177 unresolved and 81 confirmed BAD_ROM. |
 | [Dump-label index](DUMP_QUALITY.md) | Original hashes and verdicts for bad/overdump-labeled images counted in the full rate. |
 | [Peripheral acceptance](PERIPHERAL_ACCEPTANCE.md) | Scoped actual-cartridge tests and known limitations. |
 | [Manual test checklist](MANUAL_TEST_CHECKLIST.md) | Historical manual acceptance procedure; not a certification of completion. |
@@ -29,11 +29,37 @@
 | Dataset | Coverage |
 | --- | --- |
 | [All-ROM status](ROM_STATUS.csv) | 10,783 exact SHA-256 ROM entries |
-| [All-ROM non-PASS worklist](ROM_PROBLEMS.csv) | 1,286 exact SHA-256 entries |
+| [All-ROM non-PASS worklist](ROM_PROBLEMS.csv) | 1,258 exact SHA-256 entries |
 | [NTSC-focused diagnostic results](TEST_ROM_RESULTS.csv) | 292 entries |
 | [PAL diagnostics](PAL_TEST_ROM_RESULTS.csv) | 16 entries, tested separately |
 | [FDS diagnostics](FDS_TEST_ROM_RESULTS.csv) | 2 PASS, BIOS required |
 | [Load failure evidence](LOAD_FAILURE_EVIDENCE.tsv) | Historical 18 primary load failures |
+| [CP078 report](CP078_REPORT.md) | Release preparation and user-data path audit |
+| [CP077 report](CP077_REPORT.md) | Desktop redesign, frontend tests, fresh exact AccuracyCoin, limitations |
+| [CP076 report](CP076_REPORT.md) | MMC5 original trigger, confirmed failure, rejected experimental fix, exact remaining identities |
+| [CP075 report](CP075_REPORT.md) | Three original PAL window-family raster PASS results |
+| [CP074 report](CP074_REPORT.md) | Release preparation, packaging and verification scope |
+| [CP073 report](CP073_REPORT.md) | CPU decode optimization and exact-output verification |
+| [CP072 report](CP072_REPORT.md) | Mapper banking optimization and portable LTO evaluation |
+| [CP071 report](CP071_REPORT.md) | Performance benchmarks and exact-output regression gate |
+| [CP070 report](CP070_REPORT.md) | 55 original diagnostic sweep, four scoped passes |
+| [CP069 report](CP069_REPORT.md) | Exact-hash automatic MMC3 IRQ selection, 18 automatic diagnostic passes |
+| [CP068 report](CP068_REPORT.md) | Automatic MMC6/NEC profile selection, 3 scoped original PASS, 63 regressions |
+| [CP067 report](CP067_REPORT.md) | NEStress and Stars SE investigation, 16 dedicated sprite ROMs, 62 regressions |
+| [CP066 report](CP066_REPORT.md) | Experimental NTSC composite display, two new diagnostic passes, all nine original failures retested |
+| [CP065 report](CP065_REPORT.md) | Diagnostic failure audit, one scoped PASS, fresh regression verification |
+| [CP064 report](CP064_REPORT.md) | MMC1 interactive retests and missing-data evidence |
+| [CP064 remaining queue](CP064_MMC1_REMAINING.csv) | 72 confirmed MMC1 failures |
+| [CP063 report](CP063_REPORT.md) | MMC1 paired startup and CHR integrity |
+| [CP063 remaining queue](CP063_MMC1_REMAINING.csv) | 77 confirmed MMC1 failures |
+| [CP062 report](CP062_REPORT.md) | MMC1 confirmed failure investigation and integrity evidence |
+| [CP062 remaining queue](CP062_MMC1_REMAINING.csv) | 88 remaining confirmed MMC1 failures |
+| [CP061 report](CP061_REPORT.md) | Confirmed-failure repairs and integrity evidence |
+| [CP061 known-failure ledger](CP061_KNOWN_FAIL_LEDGER.csv) | Prior confirmed-failure targets and disposition |
+| [CP060 report](CP060_REPORT.md) | Paired and extended startup tests |
+| [CP060 queue](CP060_INVESTIGATION_QUEUE.csv) | Current unresolved cohort and ledger |
+| [CP059 report](CP059_REPORT.md) | Extended startup retests and local verification |
+| [CP059 queue](CP059_INVESTIGATION_QUEUE.csv) | Original unresolved cohort and completion ledger |
 | [CP058 release verification](CP058_REPORT.md) | Final local packaging and release checks |
 | [CP057 report](CP057_REPORT.md) | 1,083/1,083 fresh original executions; 182 new passes |
 | [CP057 sweep queue](CP057_SWEEP_QUEUE.csv) | Complete original target coverage and review state |
@@ -101,7 +127,7 @@ Checkpoint report and CSV filenames remain stable for reproducibility. Historica
 
 ## Reading the results
 
-AccuracyCoin (147/147) is an NTSC accuracy suite. ROM-free regression tests (60/60) exercise modeled hardware without external ROM files. Startup compatibility (9,497/10,783; 88.07%, CP057 sweep; CP058 release preparation) establishes title/menu/equivalent behavior, not full gameplay. These measures are distinct. Results combine historical screening with targeted retests; dump labels are not independent proof of corruption. See each reference for scope and limitations.
+AccuracyCoin (147/147) is an NTSC accuracy suite. ROM-free regression tests (65/65) exercise modeled hardware without external ROM files. Startup compatibility (9,525/10,783; 88.33%, local CP064) establishes title/menu/equivalent behavior, not full gameplay. These measures are distinct. Results combine historical screening with targeted retests; dump labels are not independent proof of corruption. See each reference for scope and limitations.
 
 ## Attribution
 

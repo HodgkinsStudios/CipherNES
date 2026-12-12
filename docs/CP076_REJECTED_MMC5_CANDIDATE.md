@@ -1,0 +1,3 @@
+# Rejected candidate (do not apply as a release fix)
+
+In `Mapper005::detectScanlineStart`, replacing `if (ntReadCounter == 2)` with `if (ntReadCounter >= 2)` and replacing `ntReadCounter = match ? 3 : 0` with `ntReadCounter = match ? 2 : 0` allows overlapping triples. This reproduces the hardware-observed ruler shift in the diagnostic but fails the existing long-repeat test at line 15. It may incorrectly count indefinitely under repeated identical PPU reads. Hardware research describes interacting state machines and questions unrestricted repeated counting. Preserve production implementation and its regression test until long sequences are independently characterized.

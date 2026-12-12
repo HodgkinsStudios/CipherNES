@@ -1,0 +1,25 @@
+frames 600 0 0
+snap f600.raw
+frames 5 16 0
+frames 115 0 0
+snap f720.raw
+frames 5 128 0
+frames 115 0 0
+snap f840.raw
+frames 5 16 0
+frames 115 0 0
+snap f960.raw
+frames 5 4 0
+frames 115 0 0
+snap f1080.raw
+frames 5 16 0
+frames 115 0 0
+snap f1200.raw
+frames 5 128 0
+frames 115 0 0
+snap f1320.raw
+frames 5 16 0
+frames 235 0 0
+snap f1560.raw
+frames 240 0 0
+snap f1800.raw
