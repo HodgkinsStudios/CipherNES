@@ -1,6 +1,6 @@
-# CP023 peripheral acceptance and manual testing
+# Peripheral acceptance and manual testing
 
-Unreleased v1.2.1 development; public version remains 1.2. The CP022 production source was retained unchanged. Real-ROM tests exercise the public core API, not injected RAM or patched ROMs. SDL frontend self-tests use synthetic fixtures. No ROMs are distributed with this build.
+Unreleased v1.2.1 development; public version remains 1.2. The verification record 22 production source was retained unchanged. Real-ROM tests exercise the public core API, not injected RAM or patched ROMs. SDL frontend self-tests use synthetic fixtures. No ROMs are distributed with this build.
 
 ## Real software checks
 
@@ -32,8 +32,8 @@ Physical hardware and noisy analog tapes were not available; clean generated WAV
 
 ## Automated regression
 
-Clean Linux x86-64 build; 34/34 ROM-free executables, Family BASIC SDL 29/29 in each region, Power Pad SDL 16/16 in each region, original TAS and controller tests passed. AccuracyCoin exact reference framebuffer SHA-256 `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1` after 6,000 frames with Start 301–305. Logs and diagnostic scripts are in the checkpoint evidence ZIP. Build host Debian 13, glibc 2.38 minimum; Ubuntu 24.04 or newer recommended; source build on older distributions.
+Clean Linux x86-64 build; 34/34 ROM-free executables, Family BASIC SDL 29/29 in each region, Power Pad SDL 16/16 in each region, original TAS and controller tests passed. AccuracyCoin exact reference framebuffer SHA-256 `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1` after 6,000 frames with Start 301–305. Logs and diagnostic scripts are in the verification evidence ZIP. Build host Debian 13, glibc 2.38 minimum; Ubuntu 24.04 or newer recommended; source build on older distributions.
 
-## CP024 additional Power Pad test
+## Additional Power Pad test
 
-- [ ] Open `Power Pad Test Program by Tennessee Carmel-Veilleux (PD).nes` (ROMDUMP stable ID M0000-001288; SHA-256 `1c7334cb4e91e5db0c568fc46aeac931b9ae160eb8e0b68e4bfa006a9bf717f8`). Connect Power Pad Side B to port 2. Press every sensor individually: exactly its matching 3×4 O/X cell should change. Press all twelve if possible, then release all. Compare remapped and real mat inputs. Automated CP024 full-frame checks: 25 pixels changed in each expected cell, 300 in all cells, release exactly matched neutral.
+- [ ] Open `Power Pad Test Program by Tennessee Carmel-Veilleux (PD).nes` (ROMDUMP stable ID M0000-001288; SHA-256 `1c7334cb4e91e5db0c568fc46aeac931b9ae160eb8e0b68e4bfa006a9bf717f8`). Connect Power Pad Side B to port 2. Press every sensor individually: exactly its matching 3×4 O/X cell should change. Press all twelve if possible, then release all. Compare remapped and real mat inputs. Automated verification record 24 full-frame checks: 25 pixels changed in each expected cell, 300 in all cells, release exactly matched neutral.
