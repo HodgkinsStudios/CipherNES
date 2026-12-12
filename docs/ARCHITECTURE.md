@@ -23,10 +23,10 @@ Linux (SDL2) ───► CipherNES_Core (native C++) ───► frame/audio/s
 
 The frontend owns SDL2 display/audio devices, frame pacing, file dialogs, user controllers, configuration, screenshots, rewind/fast-forward, TAS management, capture and save-file UI. It must not duplicate hardware timing rules.
 
-CP077 introduces `CipherNES_Ubuntu/ui/DesktopStyle.h` for shared light/dark palettes, optional Cairo text rendering and an LRU texture cache (512 entries, 8 MiB pixel payload maximum), and `ui/DesktopScreens.inc` for preferences/shortcut rendering and hit geometry. The six menu roots and nested commands route through the existing `App::dispatchCommand`. Input binding and screen geometry share render/hit definitions. Most host services and existing specialist screen layouts still reside in `main_ubuntu.cpp`; this is a staged frontend refactor, not a full replacement of the SDL event/audio/video architecture.
+The desktop frontend uses `CipherNES_Ubuntu/ui/DesktopStyle.h` for shared light/dark palettes, optional Cairo text rendering and an LRU texture cache (512 entries, 8 MiB pixel payload maximum), and `ui/DesktopScreens.inc` for preferences/shortcut rendering and hit geometry. The six menu roots and nested commands route through the existing `App::dispatchCommand`. Input binding and screen geometry share render/hit definitions. Most host services and existing specialist screen layouts still reside in `main_ubuntu.cpp`; this is a staged frontend refactor, not a full replacement of the SDL event/audio/video architecture.
 
 
-## Region timing and MMC3 startup model (CP023)
+## Region timing and MMC3 startup model
 
 API20 adds `ciphernes_set_timing_region` / `ciphernes_get_timing_region` (0 NTSC, 1 PAL, 2 Dendy), leaving legacy PAL calls intact. Dendy uses 312 scanlines, delayed vblank at 291, 3 PPU dots per CPU cycle and NTSC-style APU sequencing with a Dendy CPU clock. State v23 records the three-region enum in the existing region byte, rejecting cross-region loads. Legacy supported NTSC/PAL state compatibility is intended; synthetic v22 migration tested. Tape timing follows CPU clock; peripheral and clone-specific behavior remain approximate. Standard mapper 4 8 KiB CHR RAM starts with contiguous deterministic CHR bank registers (0,2,4,5,6,7); PRG mapping and subsequent CHR writes unchanged. Excludes MMC6, MC-ACC, T9552, CHR ROM and other geometries. This is not a guarantee of physical power-on values.
 
@@ -39,10 +39,10 @@ API20 adds `ciphernes_set_timing_region` / `ciphernes_get_timing_region` (0 NTSC
 - **CPU (Ricoh 2A03):** 6502-family execution, page crossings, interrupt/reset sequencing, unofficial instruction behavior, dummy bus transactions and DMA-related stalls.
 - **PPU (Ricoh 2C02):** 256×240 ARGB32 output, scanline/dot timing, background/sprite fetches, VRAM scrolling, palette memory, three-dot palette-address output pipeline (dot 4 through 259), sprite-zero hit/overflow, register side effects, VBL/NMI and open bus.
 - **APU:** Two pulse channels, triangle, noise and DMC with frame counter, envelopes, length/sweep controls, sample generation and DMC/IRQ bus interactions.
-- **Bus and DMA:** Internal RAM mirrors, CPU/PPU/APU registers, controller serial reads, OAM/DMC DMA arbitration and mapper-visible address activity. CP007 routes DMA PUT data through PPU $2004 rendering restrictions and refreshes the PPU I/O latch; the existing blocked-address increment approximation is shared with CPU writes.
+- **Bus and DMA:** Internal RAM mirrors, CPU/PPU/APU registers, controller serial reads, OAM/DMC DMA arbitration and mapper-visible address activity. verification record 7 routes DMA PUT data through PPU $2004 rendering restrictions and refreshes the PPU I/O latch; the existing blocked-address increment approximation is shared with CPU writes.
 - **Cartridge:** iNES, NES 2.0 and selected UNIF board parsing (including standard NROM-128/256), PRG/CHR ROM/RAM, mirroring, battery-backed RAM, mapper/submapper detection, optional FDS disks and BIOS integration.
 
-The core uses PPU-dot scheduling, not host frame duration, for hardware ordering. CP008 adds an opt-in PAL 5:16 CPU/PPU divider, 312-line video timing and 2A07 APU timing; NTSC remains the default. Save-state v19 records timing profile before the bus payload and rejects cross-region states. CP009 adds a bounded late-vblank PAL OAM refresh restriction, RP2C07 red/green emphasis mapping and region-aware frontend pacing. CP010 models PAL DMC read-conflict protection with instruction-boundary arbitration and fixed black output borders (one top row, two side pixels); the physical dummy-cycle address and PAL NMI phase remain unresolved; exact OAM refresh phase and analog RGB are approximate. Timing-sensitive behavior is an ongoing accuracy target; no general statement of complete cycle perfection is implied.
+The core uses PPU-dot scheduling, not host frame duration, for hardware ordering. verification record 8 adds an opt-in PAL 5:16 CPU/PPU divider, 312-line video timing and 2A07 APU timing; NTSC remains the default. Save-state v19 records timing profile before the bus payload and rejects cross-region states. verification record 9 adds a bounded late-vblank PAL OAM refresh restriction, RP2C07 red/green emphasis mapping and region-aware frontend pacing. verification record 10 models PAL DMC read-conflict protection with instruction-boundary arbitration and fixed black output borders (one top row, two side pixels); the physical dummy-cycle address and PAL NMI phase remain unresolved; exact OAM refresh phase and analog RGB are approximate. Timing-sensitive behavior is an ongoing accuracy target; no general statement of complete cycle perfection is implied.
 
 ### Zapper peripheral
 
@@ -56,11 +56,11 @@ Mapper implementations live in `CipherNES_Core/Mappers/`, registered by the cart
 
 Examples include NROM (0), MMC1/SxROM (1), UxROM (2), CNROM (3), MMC3/MMC6 (4), MMC5 (5), AxROM (7), MMC2 (9), MMC4 (10), VRC6 (24/26), and additional clone/multicart hardware. Supported board paths can model PRG/CHR bank maps, PRG RAM, mirroring, IRQ counters, expansion audio, scanline/fetch-visible behavior and per-mapper persistent state.
 
-**MMC3 hardware variants:** IRQ behavior differs across early/late chip revisions. Select the correct emulator revision profile when running silicon-specific tests; a mismatch of test and profile is not automatically an emulator bug. Explicit NES 2.0 submapper 4:3 selects the Acclaim MC-ACC falling-edge divide-by-eight profile; legacy iNES remains on the default unless externally selected. See CP027 findings for timing and state migration limits.
+**MMC3 hardware variants:** IRQ behavior differs across early/late chip revisions. Select the correct emulator revision profile when running silicon-specific tests; a mismatch of test and profile is not automatically an emulator bug. Explicit NES 2.0 submapper 4:3 selects the Acclaim MC-ACC falling-edge divide-by-eight profile; legacy iNES remains on the default unless externally selected. See verification record 27 findings for timing and state migration limits.
 
 ### MMC5 implementation and accuracy boundaries
 
-- CP061: exact legacy NROM metadata recognition covers a verified duplicated 16 KiB PRG plus 8 KiB CHR image and a verified hardwired-mirroring mismatch. Stored payload and original ROM are unchanged; unrelated images and explicit valid NES 2.0 metadata remain authoritative. [Evidence](CP061_NROM_GEOMETRY.csv).
+- **NROM metadata repairs:** exact legacy NROM metadata recognition covers a verified duplicated 16 KiB PRG plus 8 KiB CHR image and a verified hardwired-mirroring mismatch. Stored payload and original ROM are unchanged; unrelated images and explicit valid NES 2.0 metadata remain authoritative. [Evidence](CP061_NROM_GEOMETRY.csv).
 - Legacy DiskDude! headers are normalized and documented MMC5 board geometry is selected using the legacy PRG+CHR CRC database; explicit NES 2.0 metadata takes precedence. Battery persistence preserves the configured physical RAM layout.
 - Raster IRQ logic detects repeated nametable reads and observes M2 inactivity and relevant CPU bus transactions. Pending and enable are independent. Extended attributes, ExRAM modes 0/1 PPU writes, CHR-bank selection and vertical split substitution are modeled; split timing still relies partly on PPU fetch position.
 - Expansion pulse envelope/length clocks use an M2/7424 divider inferred from die analysis. The length reload table, PCM and multiplier have focused synthetic coverage. Audio phase and amplitude are not calibrated against physical hardware.
@@ -77,7 +77,7 @@ Fine scanline rendering, sprite evaluation/overflow, composite-video presentatio
 
 `CipherNES_Core/rewind_history.h` is a platform-independent utility for the frontend's bounded rewind timeline; it stores machine snapshots, XOR-differenced frame images, PCM segments and TAS input cursors. State files and movie formats are versioned; do not rely on compatibility across differently built releases without a specific migration test.
 
-CP011 shares CPU and DMA OAM write-port behavior, including attribute bit masking. Blocked-write address increment remains the earlier approximation because a low-bit-preserving model regressed AccuracyCoin. PAL DMA alias handling suppresses the opposite controller clock on a halted controller read, with bus-data approximation retained.
+verification record 11 shares CPU and DMA OAM write-port behavior, including attribute bit masking. Blocked-write address increment remains the earlier approximation because a low-bit-preserving model regressed AccuracyCoin. PAL DMA alias handling suppresses the opposite controller clock on a halted controller read, with bus-data approximation retained.
 
 ## Cartridge and peripheral completeness
 
@@ -93,91 +93,91 @@ Mapper 4 honors explicit NES 2.0 volatile CHR RAM sizes when CHR ROM and CHR NVR
 
 The keyboard model scans nine 8-key rows plus an empty scan row, exposing active-low nibbles through $4017 D1–D4. OUT0 resets row selection, OUT1 selects half/advances the row, and OUT2 enables the interface. `FamilyBasicTape.h` stores cycle-duration runs of OUT0 recorded on $4016, with gated D1 readback at $4016 and a region-aware playback phase. The digital model does not intercept BASIC commands. Native CNT1 is little-endian (magic, CPU Hz, run count, high-bit level / 31-bit duration records, FNV-1a checksum); bounded to one million runs and two hours. State v22 adds mounted tape, transport, output level, cursor and phase; old supported states migrate empty. API 20 exposes keyboard state and recorder transport/import/export. SDL scancode mapping, virtual keys, WAV conversion and storage are frontend-only. References: [NESdev Family BASIC Keyboard](https://www.nesdev.org/wiki/Family_BASIC_Keyboard), [NESdev Data Recorder](https://www.nesdev.org/wiki/Family_BASIC_Data_Recorder). Digital signal behavior only; analog tape response remains unverified.
 
-**AxROM RAM variants (CP030):** ordinary legacy mapper 7 remains electrically unmapped at $6000-$7FFF. Legacy explicit trainer conversions map their existing work RAM; NES 2.0 honors declared RAM geometry (zero stays absent). Generic hard-reset trainer preload initializes $7000-$71FF only in mapped RAM. Soft reset retains contents; no register/state format change. This models a conversion extension, not standard licensed AxROM hardware.
+**AxROM RAM variants (verification record 30):** ordinary legacy mapper 7 remains electrically unmapped at $6000-$7FFF. Legacy explicit trainer conversions map their existing work RAM; NES 2.0 honors declared RAM geometry (zero stays absent). Generic hard-reset trainer preload initializes $7000-$71FF only in mapped RAM. Soft reset retains contents; no register/state format change. This models a conversion extension, not standard licensed AxROM hardware.
 
 ## Optional Game Genie cartridge overlay (historical core work)
 
-`game_genie.cpp` validates complete stored images via SHA-256; `Bus` retains selected cartridge during menu and captures the firmware register protocol. PPU patterns are generated from address gates; CPU reads switch to target on actual hardware control write. Temporary compare/replacement layer after existing persistent patches; neither layer edits ROM. API20 additive validation/begin/stage/count functions, state23 in local CP023, no temporary slots serialized. Frontend owns import, runtime location, availability and session toggle; state/rewind menu guards and legacy TAS session guard. [Game Genie boot details](GAME_GENIE.md).
+`game_genie.cpp` validates complete stored images via SHA-256; `Bus` retains selected cartridge during menu and captures the firmware register protocol. PPU patterns are generated from address gates; CPU reads switch to target on actual hardware control write. Temporary compare/replacement layer after existing persistent patches; neither layer edits ROM. API20 additive validation/begin/stage/count functions, state23 in local verification record 23, no temporary slots serialized. Frontend owns import, runtime location, availability and session toggle; state/rewind menu guards and legacy TAS session guard. [Game Genie boot details](GAME_GENIE.md).
 
 
-## Namco 163 inspection semantics (historical core work; predates this release checkpoint)
+## Namco 163 inspection semantics (historical core behavior)
 
 Mapper019 uses a const `cpuPeekDirect` path for host-only inspection. Actual CPU data-port reads still clock the internal sound-RAM address, saturating at $7F. Cartridge read-only dispatch now selects this non-mutating path for mapper 19; no change to normal CPU transactions or state layout.
 
 ## Board implementation notes
 
-### VS UniSystem (v1.2.2 CP002, partial)
+### VS UniSystem (v1.2.2 verification record 2, partial)
 
-Explicit mapper 99 VS flags activate a dedicated single-system board profile; cartridge controls fixed four-screen mirroring and 2 KiB RAM, Mapper099 handles PRG socket/CHR latch decode, and the bus drives idle cabinet input bits. Dual systems and other arcade mappers are outside this profile. Security and full coin/service/DIP support remain open; see [CP002 report](CP002_REPORT.md).
+Explicit mapper 99 VS flags activate a dedicated single-system board profile; cartridge controls fixed four-screen mirroring and 2 KiB RAM, Mapper099 handles PRG socket/CHR latch decode, and the bus drives idle cabinet input bits. Dual systems and other arcade mappers are outside this profile. Security and full coin/service/DIP support remain open; see [verification record 2 report](CP002_REPORT.md).
 
-CP002 adds RGB DAC palettes, fixed RGB frame timing and 2C05 register routing/signatures for the scoped mapper 99 single-system profile. NES 2.0 PPU metadata takes precedence over a small exact legacy stored-image CRC32/size board metadata table; unknown legacy images retain prior composite behavior. No dual system, full cabinet/security, or early RGB PPU quirks are claimed.
+verification record 2 adds RGB DAC palettes, fixed RGB frame timing and 2C05 register routing/signatures for the scoped mapper 99 single-system profile. NES 2.0 PPU metadata takes precedence over a small exact legacy stored-image CRC32/size board metadata table; unknown legacy images retain prior composite behavior. No dual system, full cabinet/security, or early RGB PPU quirks are claimed.
 
-### CP003 mapper memory geometry
+### mapper memory geometry
 
-MMC1/155 with explicitly declared NES 2.0 volatile CHR RAM uses physical backing geometry, modulo bank offsets and open-bus handling for absent memory. Explicit volatile geometry is scoped to supported size limits; legacy/NVRAM handling remains unchanged. Mapper 4 explicit volatile CHR RAM backing uses its declared size. Standard MMC3 R6/R7 selection masks the six physical PRG bank address bits; existing oversized legacy-clone behavior is preserved. No game-specific logic. See CP003 regression tests.
+MMC1/155 with explicitly declared NES 2.0 volatile CHR RAM uses physical backing geometry, modulo bank offsets and open-bus handling for absent memory. Explicit volatile geometry is scoped to supported size limits; legacy/NVRAM handling remains unchanged. Mapper 4 explicit volatile CHR RAM backing uses its declared size. Standard MMC3 R6/R7 selection masks the six physical PRG bank address bits; existing oversized legacy-clone behavior is preserved. No game-specific logic. See verification record 3 regression tests.
 
-### CP004 VS Sunsoft-3 motherboard
+### VS Sunsoft-3 motherboard
 
 Supported VS mapper 67 single-system profiles select fixed 4 KiB motherboard nametable VRAM, idle VS controller bits and the header-declared supported RGB PPU model. Exact legacy stored-image CRC/geometry qualifies the two established VS Platoon images for Sunsoft-3/RP2C04-0001. The home Sunsoft-3 mapper is unchanged. The arcade mapper 67 profile currently exposes no dedicated shared RAM; optional jumper/explicit RAM cases need further work. Legacy states serialized using the incorrect mapper identity intentionally cannot load under the corrected mapper.
 
-### CP005 FFE latch-board PRG DRAM
+### FFE latch-board PRG DRAM
 
 Mapper 6/8 now maps $8000–$FFFF to writable DRAM separate from the 8 KiB WRAM. In the unprotected mode, writes modify the currently selected bank; protected writes clock the latch as before. Power-on restores original payload, soft reset retains DRAM. Older state vectors containing WRAM only migrate by restoring the initial payload; current vectors serialize DRAM. Existing image-size modulo bank geometry is intentionally retained pending exact board-capacity verification, not claimed as a complete physical SMC model.
 
-### CP006 VS UNROM daughterboard
+### VS UNROM daughterboard
 
 NES 2.0 VS mapper 2 single-system headers now select the arcade motherboard four-screen and RGB path. The exact legacy VS Top Gun image (131088 bytes, stored CRC32 BED1E5B7, SHA-256 e2f2c3573317ad1ad18faf8d24ebc9f14eb7f497a4e1ee446e9bf6bdc170d0bd) selects RC2C05-04. Unknown legacy mapper 2 and DualSystem headers remain outside this profile. No PRG/CHR code modification; existing UxROM banking unchanged. Full cabinet controls and optional RAM remain outside scope. References: https://www.nesdev.org/wiki/NES_2.0 ; https://www.johnsarcade.com/nintendo_vs_ppu_info.php ; https://forums.arcade-museum.com/threads/anyone-working-on-vs-rom-palette-hacks.335366/ .
 
-### Local post-release CP008 MMC3/MMC6 edge cases
+### MMC3/MMC6 edge cases
 
 MMC3 bank-count and fixed-bank arithmetic is widened; standard six-bit R6/R7 addressing remains unchanged, and the prior legacy eight-bit latch extension remains distinct from physical MMC3 capacity. Legacy serialized cached bytes are retained and full-width indices recomputed on load. MMC6 inspection reads share the side-effect-free direct RAM half decode with CPU reads. No IRQ profile default changed.
 
-### Local post-release CP009 Action 53 memory geometry
+### Action 53 memory geometry
 
 Mapper 28 now receives configured PRG and volatile CHR RAM capacities. Physical memory aliases through the fixed aperture and bank latch; unpopulated RAM is undriven. Existing iNES fallback and mapper state byte layout remain. Explicit unsupported dual-chip or oversized PRG RAM declarations are rejected; CHR NVRAM persistence is not implemented.
 
-### Local post-release CP010 mapper 34
+### mapper 34
 
 Explicit NES 2.0 PRG RAM population maps the unbanked $6000–$7FFF aperture with physical mirrors. NINA register writes are independent of RAM; BNROM remains separate. For oversized BNROM PRG images (greater than 128 KiB), the full eight-bit latch and widened 32 KiB bank count support the documented oversize extension; standard-size two-bit behavior and existing bus-conflict policy remain. State layout unchanged. Mixed/oversized PRG RAM declarations rejected. References: https://www.nesdev.org/wiki/NES_2.0_submappers and https://www.nesdev.org/wiki/Oversize .
 
-### Local post-release CP011 SS88006 (mapper 18)
+### SS88006 (mapper 18)
 
 The $9002 register (mirrored by $F003 decode) now controls optional PRG RAM chip enable (bit 0) and write enable (bit 1). Explicit NES 2.0 single-chip geometry up to 8 KiB is mirrored; absent RAM is unmapped. Legacy RAM allocation and reset accessibility are retained until software writes the register. The IRQ counter asserts on borrow at the selected 4/8/12/16-bit boundary and preserves higher bits. Save-state mapper byte length is unchanged: the old 0–3 IRQ-width byte is tagged in bit 7 to encode RAM control in bits 2–3; old states restore read/write access as before. Older executables cannot reproduce the new latch state. Reference: https://www.nesdev.org/wiki/INES_Mapper_018 . ADPCM expansion audio and physical reset behavior remain unverified.
 
-### Local post-release CP012 NROM CHR RAM
+### NROM CHR RAM
 
 For NES 2.0 mapper 0 images with no CHR ROM or declared CHR NVRAM, byte 11 low nibble sets volatile CHR RAM size (zero or 64 shifted by nibble). Physical RAM aliases through the fixed 8 KiB PPU aperture; absent RAM reads use the existing CHR open-bus model and writes are ignored. Larger declarations are rejected. Legacy iNES and existing CHR NVRAM paths are retained; no new NVRAM persistence. State loading normalizes CHR RAM size to the configured geometry, preserving the low prefix of legacy oversized states; contradictory legacy aliases cannot be reconstructed. No state format version change. References: https://www.nesdev.org/wiki/NES_2.0 and https://www.nesdev.org/wiki/NROM .
 
-### Local post-release CP013 T9552
+### T9552
 
-Explicit NES 2.0 mapper 4:5 enables the Waixing T9552 register throughout $5000-$5FFF. The low three bits select the address permutations, applied to the MMC3 output **before** ROM size folding, relative to canonical pattern 2 file order. Power-on/hard reset pattern 0; soft reset retains the scramble latch while existing MMC3 reset behavior is retained. Tagged latch in discarded PRG cache byte keeps state length and PRG mode unchanged; pre-CP013 states restore pattern 2. Older cores cannot represent the new latch. Legacy mapper 249 remains unchanged. Synthetic validation only; physical reset, larger/odd geometry and commercial submapper 5 images not certified. Reference: https://www.nesdev.org/wiki/T9552.
+Explicit NES 2.0 mapper 4:5 enables the Waixing T9552 register throughout $5000-$5FFF. The low three bits select the address permutations, applied to the MMC3 output **before** ROM size folding, relative to canonical pattern 2 file order. Power-on/hard reset pattern 0; soft reset retains the scramble latch while existing MMC3 reset behavior is retained. Tagged latch in discarded PRG cache byte keeps state length and PRG mode unchanged; pre-verification record 13 states restore pattern 2. Older cores cannot represent the new latch. Legacy mapper 249 remains unchanged. Synthetic validation only; physical reset, larger/odd geometry and commercial submapper 5 images not certified. Reference: https://www.nesdev.org/wiki/T9552.
 
-### v1.2.2.1 CP022–CP025 additions
+### v1.2.2.1 verification record 22–verification record 25 additions
 
-Scoped Mapper 198 Waixing-F supports the tested 640 KiB geometry, scratch/save RAM and CHR RAM. CP023 adds explicit experimental Dendy timing (312 scanlines, three PPU dots per CPU cycle, vblank line 291), state format 23 and contiguous initial standard 8 KiB MMC3 CHR-RAM mapping. CP025 adds scoped Mapper 206 Namco 108 arcade banking, four-screen nametables, mirrored 2 KiB RAM, RGB PPU and serial VS Zapper. See [CP022](CP022_REPORT.md), [CP023](CP023_REPORT.md), [CP024](CP024_REPORT.md) and [CP025](CP025_REPORT.md). Full mapper coverage, physical hardware and cabinet gameplay are not certified.
+Scoped Mapper 198 Waixing-F supports the tested 640 KiB geometry, scratch/save RAM and CHR RAM. verification record 23 adds explicit experimental Dendy timing (312 scanlines, three PPU dots per CPU cycle, vblank line 291), state format 23 and contiguous initial standard 8 KiB MMC3 CHR-RAM mapping. verification record 25 adds scoped Mapper 206 Namco 108 arcade banking, four-screen nametables, mirrored 2 KiB RAM, RGB PPU and serial VS Zapper. See [verification record 22](CP022_REPORT.md), [verification record 23](CP023_REPORT.md), [verification record 24](CP024_REPORT.md) and [verification record 25](CP025_REPORT.md). Full mapper coverage, physical hardware and cabinet gameplay are not certified.
 
 
-### Local CP029 cartridge identification
+### cartridge identification
 
-An exact legacy 40 KiB NROM payload was independently matched to a mapper-64-labelled original. The loader recognizes its complete header, length, payload CRC32 and whole-image CRC32 and uses ordinary mapper 0 handling. No ROM bytes, genuine RAMBO-1 behavior, or NES 2.0 declarations are changed. See [CP029 evidence](CP029_REPORT.md).
+An exact legacy 40 KiB NROM payload was independently matched to a mapper-64-labelled original. The loader recognizes its complete header, length, payload CRC32 and whole-image CRC32 and uses ordinary mapper 0 handling. No ROM bytes, genuine RAMBO-1 behavior, or NES 2.0 declarations are changed. See [verification record 29 evidence](CP029_REPORT.md).
 
-### CP039 explicit VS VRC1 motherboard
+### explicit VS VRC1 motherboard
 
-Explicit NES 2.0 mapper 75/151 submapper zero, VS single-system hardware type zero, known supported PPU, 2 KiB volatile PRG RAM and no battery/trainer activate the existing four-screen motherboard/RGB/idle-input path and mirrored 2 KiB RAM at $6000–$7FFF. Home/legacy/dual/protected configurations do not select the new profile. No automatic correction for legacy Goonies dumps. Cabinet coin/DIP/service, physical hardware and state migration remain unverified. See [CP039 report](CP039_REPORT.md).
+Explicit NES 2.0 mapper 75/151 submapper zero, VS single-system hardware type zero, known supported PPU, 2 KiB volatile PRG RAM and no battery/trainer activate the existing four-screen motherboard/RGB/idle-input path and mirrored 2 KiB RAM at $6000–$7FFF. Home/legacy/dual/protected configurations do not select the new profile. No automatic correction for legacy Goonies dumps. Cabinet coin/DIP/service, physical hardware and state migration remain unverified. See [verification record 39 report](CP039_REPORT.md).
 
-### CP042 Sunsoft-1 (iNES mapper 184)
+### Sunsoft-1 (iNES mapper 184)
 
 The lower 4 KiB CHR window selects banks 0–7 from D0–D2. The upper window selects banks 4–7 from D4–D5 with bit 2 forced, according to the canonical [iNES mapper 184 specification](https://www.nesdev.org/wiki/Sunsoft_1). This replaces the erroneous 0x80 bank bit. PRG, register decoding, CHR RAM behavior and existing reset policy remain unchanged. The reset upper bank is 4. The four-byte mapper state layout is preserved; load normalizes legacy 0x80-based encodings to the corrected hardware range. This is a mapper-model correction, not a measurement of the physical power-on latch. The seven restored loadable mapper 184 images retain all seven sampled framebuffer hashes on the new build.
 
-### CP043 exact VS derivative metadata
+### exact VS derivative metadata
 
 Two legacy mapper-99 UniSystem images use the RP2C04-0004 RGB PPU: exact original Super Skater and the incomplete VS Super Mario Bros. [b2]. The profile requires exact header, size and full SHA-256; no filename lookup, no payload modification, no new CHR socket. Existing explicit NES 2.0 and prior legacy profiles unchanged. Shared `image_identity.h` retains the existing Game Genie SHA-256 algorithm. Both originals retain GRAPHICS_FAIL; the visual palette correction does not make damaged or modified tiles valid. [Report](CP043_REPORT.md).
 
-### v1.2.3 release candidate (CP058)
+### v1.2.3 release candidate (verification record 58)
 
-Production core and SDL2 frontend are unchanged from CP057. The CP045–CP057 integrity and startup verification work changes evidence and verdicts, not modeled hardware. See [current verification](CP058_REPORT.md) and [compatibility](COMPATIBILITY.md).
+Production core and SDL2 frontend are unchanged from CP057. The verification record 45–verification record 57 integrity and startup verification work changes evidence and verdicts, not modeled hardware. See [current verification](CP058_REPORT.md) and [compatibility](COMPATIBILITY.md).
 
 
-## Optional NTSC presentation decoder (CP066)
+## Optional NTSC presentation decoder (verification record 66)
 
 `ciphernes_enable_composite_video` enables opt-in capture of the original PPU palette/emphasis codes and signal phase. `ciphernes_get_composite_framebuffer` exposes separate decoded presentation pixels, with RGB fallback for unsupported or incomplete frames. Existing native framebuffer and timing interfaces are unchanged. Saved master clock reconstructs phase; state layout remains 23. No calibrated analog model is claimed.
