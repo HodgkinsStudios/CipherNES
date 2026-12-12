@@ -34,6 +34,11 @@
 | [PAL diagnostics](PAL_TEST_ROM_RESULTS.csv) | 16 entries, tested separately |
 | [FDS diagnostics](FDS_TEST_ROM_RESULTS.csv) | 2 PASS, BIOS required |
 | [Load failure evidence](LOAD_FAILURE_EVIDENCE.tsv) | Historical 18 primary load failures |
+
+## Detailed verification reports
+
+| Report or dataset | Scope |
+| --- | --- |
 | [v1.3 release verification](CP078_REPORT.md) | Release preparation and user-data path audit |
 | [Desktop interface redesign](CP077_REPORT.md) | Desktop redesign, frontend tests, fresh exact AccuracyCoin, limitations |
 | [MMC5 scanline ruler investigation](CP076_REPORT.md) | MMC5 original trigger, confirmed failure, rejected experimental fix, exact remaining identities |
