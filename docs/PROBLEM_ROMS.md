@@ -1,110 +1,110 @@
-# CipherNES — v1.3 unified problem ROM worklist
+# CipherNES v1.3 — Unresolved ROMs and damaged images
 
-The v1.3 register, inherited from CP064, retains all 1,258 non-PASS identities: **1,177 unresolved** (116 graphics failures, 191 load failures, 870 inconclusive) and **81 confirmed BAD_ROM** files. Confirmed broken originals remain counted in the full 10,783-ROM denominator but are not active emulator defects. [Sweep report](CP057_REPORT.md) · [Machine-readable worklist](ROM_PROBLEMS.csv) · [Full register](COMPATIBILITY.md).
+The v1.3 register, retained from the MMC1 interactive retests, retains all 1,258 non-PASS identities: **1,177 unresolved** (116 graphics failures, 191 load failures, 870 inconclusive) and **81 confirmed BAD_ROM** files. Confirmed broken originals remain counted in the full 10,783-ROM denominator but are not active emulator defects. [Sweep report](CP057_REPORT.md) · [Machine-readable worklist](ROM_PROBLEMS.csv) · [Full register](COMPATIBILITY.md).
 
 ## Active investigation notes
 
-CP064: four MMC1 startup-equivalent passes and one missing-data classification. [Report](CP064_REPORT.md).
+**MMC1 interactive retests:** four MMC1 startup-equivalent passes and one missing-data classification. [Report](CP064_REPORT.md).
 
-CP063: three MMC1 startup passes; eight confirmed damaged originals. [Report](CP063_REPORT.md).
+**MMC1 paired startup and CHR integrity:** three MMC1 startup passes; eight confirmed damaged originals. [Report](CP063_REPORT.md).
 
-CP062: all 90 MMC1 confirmed failures retested; two loader rejections proven missing used cartridge data. [Report](CP062_REPORT.md).
+**MMC1 confirmed-failure retests:** all 90 MMC1 confirmed failures retested; two loader rejections proven missing used cartridge data. [Report](CP062_REPORT.md).
 
-CP061: two known graphics failures repaired; one original confirmed to contain replaced CHR data; all 24 tested loader failures remain rejected. [Report](CP061_REPORT.md) · [known failure ledger](CP061_KNOWN_FAIL_LEDGER.csv).
+**NROM metadata repairs:** two known graphics failures repaired; one original confirmed to contain replaced CHR data; all 24 tested loader failures remain rejected. [Report](CP061_REPORT.md) · [known failure ledger](CP061_KNOWN_FAIL_LEDGER.csv).
 
-CP060: 15 verified startup passes. [Report](CP060_REPORT.md) · [queue](CP060_INVESTIGATION_QUEUE.csv).
+**Paired and extended retests:** 15 verified startup passes. [Report](CP060_REPORT.md) · [queue](CP060_INVESTIGATION_QUEUE.csv).
 
-CP059: four verified startup passes. [Report](CP059_REPORT.md) · [queue](CP059_INVESTIGATION_QUEUE.csv).
+**Extended startup retests:** four verified startup passes. [Report](CP059_REPORT.md) · [queue](CP059_INVESTIGATION_QUEUE.csv).
 
-CP057: full inconclusive execution sweep complete; 1,083/1,083 original-hash executions recorded, 182 newly visually verified startup passes. Unreviewed/ambiguous outcomes remain INCONCLUSIVE. No production changes. [Report](CP057_REPORT.md) · [startup evidence](CP057_SWEEP_STARTUP.csv) · [sweep queue](CP057_SWEEP_QUEUE.csv).
+**Completed inconclusive sweep:** full inconclusive execution sweep complete; 1,083/1,083 original-hash executions recorded, 182 newly visually verified startup passes. Unreviewed/ambiguous outcomes remain INCONCLUSIVE. No production changes. [Report](CP057_REPORT.md) · [startup evidence](CP057_SWEEP_STARTUP.csv) · [sweep queue](CP057_SWEEP_QUEUE.csv).
 
-CP056: full inconclusive sweep in progress; 661/1,083 original-hash executions recorded, 12 newly visually verified startup passes. Unreviewed/ambiguous outcomes remain INCONCLUSIVE. No production changes. [Report](CP056_REPORT.md) · [startup evidence](CP056_SWEEP_STARTUP.csv) · [sweep queue](CP056_SWEEP_QUEUE.csv).
+**Interim inconclusive sweep:** full inconclusive sweep in progress; 661/1,083 original-hash executions recorded, 12 newly visually verified startup passes. Unreviewed/ambiguous outcomes remain INCONCLUSIVE. No production changes. [Report](CP056_REPORT.md) · [startup evidence](CP056_SWEEP_STARTUP.csv) · [sweep queue](CP056_SWEEP_QUEUE.csv).
 
-CP055: 67 inconclusive originals verified PASS (35 exact-image pairs and 32 direct visual startup retests); no production changes. [Report](CP055_REPORT.md) · [paired evidence](CP055_PAIRED_STARTUP.csv) · [direct evidence](CP055_DIRECT_STARTUP.csv).
+**Multi-mapper startup retests:** 67 inconclusive originals verified PASS (35 exact-image pairs and 32 direct visual startup retests); no production changes. [Report](CP055_REPORT.md) · [paired evidence](CP055_PAIRED_STARTUP.csv) · [direct evidence](CP055_DIRECT_STARTUP.csv).
 
-CP054: 36 inconclusive MMC3 originals verified PASS with exact declared-image controls; 650 matching sampled frame pairs across 47 paired runs. No production changes. [Report](CP054_REPORT.md) · [startup evidence](CP054_PAIRED_STARTUP.csv) · [remaining pair queue](CP054_REMAINING_PAIR_QUEUE.csv).
+**Fourth MMC3 paired retest:** 36 inconclusive MMC3 originals verified PASS with exact declared-image controls; 650 matching sampled frame pairs across 47 paired runs. No production changes. [Report](CP054_REPORT.md) · [startup evidence](CP054_PAIRED_STARTUP.csv) · [remaining pair queue](CP054_REMAINING_PAIR_QUEUE.csv).
 
-CP053: 17 inconclusive MMC3 originals verified PASS with exact declared-image controls; 530 matching sampled frame pairs across 31 paired runs. No production changes. [Report](CP053_REPORT.md) · [startup evidence](CP053_PAIRED_STARTUP.csv) · [remaining pair queue](CP053_REMAINING_PAIR_QUEUE.csv).
+**Third MMC3 paired retest:** 17 inconclusive MMC3 originals verified PASS with exact declared-image controls; 530 matching sampled frame pairs across 31 paired runs. No production changes. [Report](CP053_REPORT.md) · [startup evidence](CP053_PAIRED_STARTUP.csv) · [remaining pair queue](CP053_REMAINING_PAIR_QUEUE.csv).
 
-CP052: 18 inconclusive MMC3 originals verified PASS with exact declared-image controls; 410 matching sampled frame pairs across 27 paired runs. No production changes. [Report](CP052_REPORT.md) · [startup evidence](CP052_PAIRED_STARTUP.csv) · [remaining pair queue](CP052_REMAINING_PAIR_QUEUE.csv).
+**Second MMC3 paired retest:** 18 inconclusive MMC3 originals verified PASS with exact declared-image controls; 410 matching sampled frame pairs across 27 paired runs. No production changes. [Report](CP052_REPORT.md) · [startup evidence](CP052_PAIRED_STARTUP.csv) · [remaining pair queue](CP052_REMAINING_PAIR_QUEUE.csv).
 
-CP051: 20 inconclusive MMC3 originals verified PASS with exact declared-image passing controls, 470 matching sampled frame pairs across 29 paired runs (600 or 1,800 NTSC frames). No production changes. [Report](CP051_REPORT.md) · [startup evidence](CP051_PAIRED_STARTUP.csv) · [remaining exact-image queue](CP051_REMAINING_PAIR_QUEUE.csv).
+**First MMC3 paired retest:** 20 inconclusive MMC3 originals verified PASS with exact declared-image passing controls, 470 matching sampled frame pairs across 29 paired runs (600 or 1,800 NTSC frames). No production changes. [Report](CP051_REPORT.md) · [startup evidence](CP051_PAIRED_STARTUP.csv) · [remaining exact-image queue](CP051_REMAINING_PAIR_QUEUE.csv).
 
-CP050: one exact interior CHR deletion confirmed (54 bytes, shifted accessed graphics data); both separate FDS IRQ diagnostics passed all 21 displayed cases using verified user-supplied BIOS. 9,145 PASS, 200 LOAD_FAIL, 69 BAD_ROM; no production code changes. [Report](CP050_REPORT.md) · [deletion audit](CP050_INTERNAL_DELETION_AUDIT.csv) · [FDS diagnostic evidence](CP050_FDS_IRQ_EVIDENCE.csv).
+**CHR deletion and FDS IRQ verification:** one exact interior CHR deletion confirmed (54 bytes, shifted accessed graphics data); both separate FDS IRQ diagnostics passed all 21 displayed cases using verified user-supplied BIOS. 9,145 PASS, 200 LOAD_FAIL, 69 BAD_ROM; no production code changes. [Report](CP050_REPORT.md) · [deletion audit](CP050_INTERNAL_DELETION_AUDIT.csv) · [FDS diagnostic evidence](CP050_FDS_IRQ_EVIDENCE.csv).
 
-CP049: verified one FDS startup and initial gameplay using independently checksum-verified user-supplied firmware; two further exact-prefix runtime-backed BAD_ROM classifications. 9,145 PASS, 201 LOAD_FAIL, 68 BAD_ROM; no production code changes. [Report](CP049_REPORT.md) · [shortage audit](CP049_SHORTAGE_AUDIT.csv) · [FDS evidence](CP049_FDS_EVIDENCE.csv).
+**FDS startup investigation:** verified one FDS startup and initial gameplay using independently checksum-verified user-supplied firmware; two further exact-prefix runtime-backed BAD_ROM classifications. 9,145 PASS, 201 LOAD_FAIL, 68 BAD_ROM; no production code changes. [Report](CP049_REPORT.md) · [shortage audit](CP049_SHORTAGE_AUDIT.csv) · [FDS evidence](CP049_FDS_EVIDENCE.csv).
 
-CP048: 15 additional confirmed missing-data originals; nine exact-header PRG candidates screened (six runtime traces) and 15 header-variant control traces. 66 cumulative BAD_ROM, 204 LOAD_FAIL; no production code changes or startup gains. [Report](CP048_REPORT.md) · [PRG audit](CP048_PRG_AUDIT.csv) · [header-variant audit](CP048_HEADER_VARIANT_AUDIT.csv).
+**PRG and header-variant audit:** 15 additional confirmed missing-data originals; nine exact-header PRG candidates screened (six runtime traces) and 15 header-variant control traces. 66 cumulative BAD_ROM, 204 LOAD_FAIL; no production code changes or startup gains. [Report](CP048_REPORT.md) · [PRG audit](CP048_PRG_AUDIT.csv) · [header-variant audit](CP048_HEADER_VARIANT_AUDIT.csv).
 
-CP047: 14 additional confirmed bank-aligned CHR truncations, 22 fresh original rejections and 600-frame control traces; nine longer control traces. Evidence includes loaded-byte equality, distinctive missing tile reads and uninstrumented framebuffer matches. 51 cumulative BAD_ROM, 219 remaining LOAD_FAIL. [Report](CP047_REPORT.md) · [audit](CP047_ALIGNED_CHR_AUDIT.csv) · [extended audit](CP047_EXTENDED_CHR_AUDIT.csv).
+**CHR integrity audit:** 14 additional confirmed bank-aligned CHR truncations, 22 fresh original rejections and 600-frame control traces; nine longer control traces. Evidence includes loaded-byte equality, distinctive missing tile reads and uninstrumented framebuffer matches. 51 cumulative BAD_ROM, 219 remaining LOAD_FAIL. [Report](CP047_REPORT.md) · [audit](CP047_ALIGNED_CHR_AUDIT.csv) · [extended audit](CP047_EXTENDED_CHR_AUDIT.csv).
 
-CP046: eight further confirmed truncated CHR tails; 73 exact 512-byte-short files freshly rejected. [Audit](CP046_TRAINER_TAIL_AUDIT.csv). CP046 priority at the time: remaining LOAD_FAIL first; preserve the graphics and inconclusive queues. CP045 examined all 270 previous load failures and confirmed 29 broken files. [Evidence](CP045_BAD_ROM_AUDIT.csv). Two exact SHA-256 VS metadata profiles are corrected, but both graphics verdicts remain unresolved. [CP043 report](CP043_REPORT.md) · [paired evidence](CP043_STARTUP_RETESTS.csv) · [45-case payload audit](CP043_LOAD_PAYLOAD_AUDIT.csv). CP042: corrected mapper 184 upper CHR bank selection and legacy state decoding; five verification-only graphics startup passes. All 39 repeated original/control probes match CP041 samples, including all seven loadable mapper 184 images. Thirty-six loader failures receive structural evidence, no loader verdict changes. [Report](CP042_REPORT.md) · [startup evidence](CP042_STARTUP_RETESTS.csv) · [payload audit](CP042_LOAD_PAYLOAD_AUDIT.csv). CP035 inconclusive queues remain intact.
+**Trainer-tail audit:** eight further confirmed truncated CHR tails; 73 exact 512-byte-short files freshly rejected. [Audit](CP046_TRAINER_TAIL_AUDIT.csv). verification record 46 priority at the time: remaining LOAD_FAIL first; preserve the graphics and inconclusive queues. verification record 45 examined all 270 previous load failures and confirmed 29 broken files. [Evidence](CP045_BAD_ROM_AUDIT.csv). Two exact SHA-256 VS metadata profiles are corrected, but both graphics verdicts remain unresolved. [verification record 43 report](CP043_REPORT.md) · [paired evidence](CP043_STARTUP_RETESTS.csv) · [45-case payload audit](CP043_LOAD_PAYLOAD_AUDIT.csv). verification record 42: corrected mapper 184 upper CHR bank selection and legacy state decoding; five verification-only graphics startup passes. All 39 repeated original/control probes match verification record 41 samples, including all seven loadable mapper 184 images. Thirty-six loader failures receive structural evidence, no loader verdict changes. [Report](CP042_REPORT.md) · [startup evidence](CP042_STARTUP_RETESTS.csv) · [payload audit](CP042_LOAD_PAYLOAD_AUDIT.csv). verification record 35 inconclusive queues remain intact.
 
-CP041 prior priority: confirmed graphics and load failures. CP041: seven verification-only graphics startup passes from paired extended and input-sequence tests; all 270 loader failures retested and retained. No production core changes. Residual visual defects and unsuccessful trials are recorded. [Load triage](CP041_LOAD_FAILURE_TRIAGE.csv). CP035 inconclusive queues remain intact.
+verification record 41 prior priority: confirmed graphics and load failures. verification record 41: seven verification-only graphics startup passes from paired extended and input-sequence tests; all 270 loader failures retested and retained. No production core changes. Residual visual defects and unsuccessful trials are recorded. [Load triage](CP041_LOAD_FAILURE_TRIAGE.csv). verification record 35 inconclusive queues remain intact.
 
-CP040 prior priority: confirmed graphics and load failures. CP040: 16 exact stored-image metadata repairs (all graphics failures), including 11 Namco 175/340 board declarations. Final originals reproduce all 240 trial framebuffer samples. 42 cross-core comparisons and 19 conversion traces add diagnostic evidence; no load or inconclusive changes. CP035 inconclusive queues remain intact. [Load triage](CP040_LOAD_FAILURE_TRIAGE.csv).
+verification record 40 prior priority: confirmed graphics and load failures. verification record 40: 16 exact stored-image metadata repairs (all graphics failures), including 11 Namco 175/340 board declarations. Final originals reproduce all 240 trial framebuffer samples. 42 cross-core comparisons and 19 conversion traces add diagnostic evidence; no load or inconclusive changes. verification record 35 inconclusive queues remain intact. [Load triage](CP040_LOAD_FAILURE_TRIAGE.csv).
 
-CP039 prior priority: confirmed graphics and load failures. 74 extended graphics probes; four original images now PASS. Namco-to-MMC3 trainer investigations and rejected CHR initialization trial documented. CP035 inconclusive queues remain intact. [Load triage](CP039_LOAD_FAILURE_TRIAGE.csv).
+verification record 39 prior priority: confirmed graphics and load failures. 74 extended graphics probes; four original images now PASS. Namco-to-MMC3 trainer investigations and rejected CHR initialization trial documented. verification record 35 inconclusive queues remain intact. [Load triage](CP039_LOAD_FAILURE_TRIAGE.csv).
 
-Local CP032: one MMC5 board metadata repair; four unflagged MMC5 archive problems remain. Confirmed CNROM and MMC1 graphics failures unchanged. [Report](CP032_REPORT.md).
+Local verification record 32: one MMC5 board metadata repair; four unflagged MMC5 archive problems remain. Confirmed CNROM and MMC1 graphics failures unchanged. [Report](CP032_REPORT.md).
 
-Local CP031: all 40 primary MMC1 problems retested, 12 PASS gains including the exact mapper121 repair for Sonic 3D Blast 6. 28 unflagged MMC1 archive problems remain; all three graphics and four load failures remain. [Report](CP031_REPORT.md).
+Local verification record 31: all 40 primary MMC1 problems retested, 12 PASS gains including the exact mapper121 repair for Sonic 3D Blast 6. 28 unflagged MMC1 archive problems remain; all three graphics and four load failures remain. [Report](CP031_REPORT.md).
 
-Local CP030: 16 primary originals retested plus eight controlled interaction executions (four passing controls); ten new startup passes. Title anomalies remain documented in [CP030 report](CP030_REPORT.md). Five unflagged MMC5 problems remained at CP030.
+Local verification record 30: 16 primary originals retested plus eight controlled interaction executions (four passing controls); ten new startup passes. Title anomalies remain documented in [verification record 30 report](CP030_REPORT.md). Five unflagged MMC5 problems remained at CP030.
 
-Local CP029: all 15 unresolved mapper-3 and mapper-64 originals retested; Motor promoted via exact NROM payload identity, 14 remain unresolved. Several malformed images have demonstrable truncation or program differences; no exclusions changed. [CP029 report](CP029_REPORT.md).
+Local verification record 29: all 15 unresolved mapper-3 and mapper-64 originals retested; Motor promoted via exact NROM payload identity, 14 remain unresolved. Several malformed images have demonstrable truncation or program differences; no exclusions changed. [verification record 29 report](CP029_REPORT.md).
 
-Local CP028 retested all 41 unresolved MMC3 entries; no new clean startup milestone established. Three Tenchi controls matched CP025. See [CP028 report](CP028_REPORT.md) and [startup evidence](CP028_STARTUP_RETESTS.csv).
+Local verification record 28 retested all 41 unresolved MMC3 entries; no new clean startup milestone established. Three Tenchi controls matched CP025. See [Mapper 198 payload investigation report](CP028_REPORT.md) and [startup evidence](CP028_STARTUP_RETESTS.csv).
 
 Prior unflagged priority areas: 41 unresolved MMC3 archive entries, the first Tenchi variant’s post-Start corruption, and remaining startup failures and inconclusive results. See [verification history](VERIFICATION_HISTORY.md) for the evidence trail.
 
 <details>
-<summary>Historical investigation notes (CP001–CP025)</summary>
+<summary>Historical investigation notes (verification record 1–verification record 25)</summary>
 
-- CP025: Freedom Force (VS) reaches title, credits, score table and INSERT COIN with correct RGB PPU palette; 41 MMC3 archive problems remain. Coin/service/DIP inputs and gameplay are unverified. [Report](CP025_REPORT.md) · [evidence](CP025_STARTUP_RETESTS.csv).
+- **VS Namco 108 support:** Freedom Force (VS) reaches title, credits, score table and INSERT COIN with correct RGB PPU palette; 41 MMC3 archive problems remain. Coin/service/DIP inputs and gameplay are unverified. [Report](CP025_REPORT.md) · [evidence](CP025_STARTUP_RETESTS.csv).
 
-- CP024: third Chinese Tenchi variant now passes title/registration using exact-image mapper 198 recognition; 42 MMC3 archive problems remain. First variant post-Start corruption remains. [Report](CP024_REPORT.md) · [evidence](CP024_STARTUP_RETESTS.csv).
+- **Power Pad and cartridge verification:** third Chinese Tenchi variant now passes title/registration using exact-image mapper 198 recognition; 42 MMC3 archive problems remain. First variant post-Start corruption remains. [Report](CP024_REPORT.md) · [evidence](CP024_STARTUP_RETESTS.csv).
 
-- CP023: San Guo Zhi title/menu repaired via generic standard 8 KiB MMC3 CHR-RAM initialization; 43 MMC3 archive problems remain. Dendy timing implemented experimentally, but timing alone did not resolve the corruption. [Report](CP023_REPORT.md).
+- **Dendy timing and peripheral verification:** San Guo Zhi title/menu repaired via generic standard 8 KiB MMC3 CHR-RAM initialization; 43 MMC3 archive problems remain. Dendy timing implemented experimentally, but timing alone did not resolve the corruption. [Report](CP023_REPORT.md).
 
-- CP022: two exact Tenchi Chinese originals reach title using mapper 198; 44 archive-group problems remain. One variant shows corruption after Start; third unrecognized variant remains inconclusive. [Report](CP022_REPORT.md) · [evidence](CP022_STARTUP_RETESTS.csv).
+- **Verification record 22:** two exact Tenchi Chinese originals reach title using mapper 198; 44 archive-group problems remain. One variant shows corruption after Start; third unrecognized variant remains inconclusive. [Report](CP022_REPORT.md) · [evidence](CP022_STARTUP_RETESTS.csv).
 
-- CP021: all 46 primary MMC3 problem identities matched against OpenNES by headerless SHA-1, size and CRC32. 27 carry exact bad-dump/redump catalogue flags; these are not all proven physically corrupt. Separate [integrity register](CP021_MMC3_INTEGRITY.csv), [sibling comparisons](CP021_MMC3_SIBLING_COMPARISONS.csv) and [report](CP021_REPORT.md). No exclusions or startup changes.
+- **Verification record 21:** all 46 primary MMC3 problem identities matched against OpenNES by headerless SHA-1, size and CRC32. 27 carry exact bad-dump/redump catalogue flags; these are not all proven physically corrupt. Separate [integrity register](CP021_MMC3_INTEGRITY.csv), [sibling comparisons](CP021_MMC3_SIBLING_COMPARISONS.csv) and [report](CP021_REPORT.md). No exclusions or startup changes.
 
-- CP020: Capcom OST functional player startup PASS; Crystalis prototype CHR stuck bit confirmed, now GRAPHICS_FAIL (remains counted). 46 MMC3 unresolved. Two hacked fighting ROMs freeze with accurate frame IRQ; diagnostic inhibit only, no production hack. [Report](CP020_REPORT.md) · [evidence](CP020_STARTUP_RETESTS.csv) · [payload comparisons](CP020_PAYLOAD_COMPARISONS.csv).
+- **Verification record 20:** Capcom OST functional player startup PASS; Crystalis prototype CHR stuck bit confirmed, now GRAPHICS_FAIL (remains counted). 46 MMC3 unresolved. Two hacked fighting ROMs freeze with accurate frame IRQ; diagnostic inhibit only, no production hack. [Report](CP020_REPORT.md) · [evidence](CP020_STARTUP_RETESTS.csv) · [payload comparisons](CP020_PAYLOAD_COMPARISONS.csv).
 
-- CP019: six MMC3 startup promotions, 47 remain unresolved. Freedom Force Namco108 arcade board investigation did not resolve graphics and candidate reverted. [Report](CP019_REPORT.md) · [evidence](CP019_STARTUP_RETESTS.csv).
+- **Verification record 19:** six MMC3 startup promotions, 47 remain unresolved. Freedom Force Namco108 arcade board investigation did not resolve graphics and candidate reverted. [Report](CP019_REPORT.md) · [evidence](CP019_STARTUP_RETESTS.csv).
 
-- CP018: all 61 remaining primary MMC3 entries retested, eight startup promotions; 53 remain unresolved. [Report](CP018_REPORT.md) · [evidence](CP018_STARTUP_RETESTS.csv).
-- CP017: 19 further MMC3 startup passes. [Report](CP017_REPORT.md) · [evidence](CP017_STARTUP_RETESTS.csv).
+- **Verification record 18:** all 61 remaining primary MMC3 entries retested, eight startup promotions; 53 remain unresolved. [Report](CP018_REPORT.md) · [evidence](CP018_STARTUP_RETESTS.csv).
+- **Verification record 17:** 19 further MMC3 startup passes. [Report](CP017_REPORT.md) · [evidence](CP017_STARTUP_RETESTS.csv).
 
-- CP016: 18 further MMC3 startup passes. [Report](CP016_REPORT.md) · [evidence](CP016_STARTUP_RETESTS.csv).
+- **Verification record 16:** 18 further MMC3 startup passes. [Report](CP016_REPORT.md) · [evidence](CP016_STARTUP_RETESTS.csv).
 
-- CP015: Nine further MMC3 startup passes; 26 combined with CP014. Russian Kabuki still inconclusive. [Report](CP015_REPORT.md) · [evidence](CP015_STARTUP_RETESTS.csv).
+- **Verification record 15:** Nine further MMC3 startup passes; 26 combined with CP014. Russian Kabuki still inconclusive. [Report](CP015_REPORT.md) · [evidence](CP015_STARTUP_RETESTS.csv).
 
-- CP014: 17 additional MMC3 problem ROMs reach title screen or equivalent. No core changes. [Report](CP014_REPORT.md) · [evidence](CP014_STARTUP_RETESTS.csv).
+- **Verification record 14:** 17 additional MMC3 problem ROMs reach title screen or equivalent. No core changes. [Report](CP014_REPORT.md) · [evidence](CP014_STARTUP_RETESTS.csv).
 
-- CP013: T9552 explicit mapper 4:5 address scrambling; King's Quest V and Kabuki US extended title/menu startup verified. [Report](CP013_REPORT.md) · [evidence](CP013_STARTUP_RETESTS.csv).
+- **Verification record 13:** T9552 explicit mapper 4:5 address scrambling; King's Quest V and Kabuki US extended title/menu startup verified. [Report](CP013_REPORT.md) · [evidence](CP013_STARTUP_RETESTS.csv).
 
-- CP012: all 119 primary NROM problem entries retested; three demo/test startup promotions, 116 unresolved retained. NROM NES 2.0 CHR RAM correction; 24 paired startup probes identical. [Report](CP012_REPORT.md) · [evidence](CP012_STARTUP_RETESTS.csv).
+- **Verification record 12:** all 119 primary NROM problem entries retested; three demo/test startup promotions, 116 unresolved retained. NROM NES 2.0 CHR RAM correction; 24 paired startup probes identical. [Report](CP012_REPORT.md) · [evidence](CP012_STARTUP_RETESTS.csv).
 
-- CP011: SS88006 PRG RAM decode/protection and IRQ borrow timing; all 22 deferred MMC3 entries and four mapper18 entries verified. All 19 primary mapper18 images now have recorded startup passes. [Report](CP011_REPORT.md) · [evidence](CP011_STARTUP_RETESTS.csv).
+- **Verification record 11:** SS88006 PRG RAM decode/protection and IRQ borrow timing; all 22 deferred MMC3 entries and four mapper18 entries verified. All 19 primary mapper18 images now have recorded startup passes. [Report](CP011_REPORT.md) · [evidence](CP011_STARTUP_RETESTS.csv).
 
-- CP010: optional mapper34 NES 2.0 RAM and oversized BNROM PRG latch; 3-D WorldRunner conversion reaches title and initial gameplay, 14 Mega Man translation verification gains. [Report](CP010_REPORT.md) · [evidence](CP010_STARTUP_RETESTS.csv).
+- **Verification record 10:** optional mapper34 NES 2.0 RAM and oversized BNROM PRG latch; 3-D WorldRunner conversion reaches title and initial gameplay, 14 Mega Man translation verification gains. [Report](CP010_REPORT.md) · [evidence](CP010_STARTUP_RETESTS.csv).
 
-- CP009: Action 53 explicit RAM geometry correction; 14 new MMC3 startup milestones; all 15 previous primary MMC3 graphics failures reproduced on CP008; four candidate controls match prior samples. Eight exact conversion/reference CHR payloads are identical; no speculative mapper override. [Report](CP009_REPORT.md) · [evidence](CP009_STARTUP_RETESTS.csv).
+- **Verification record 9:** Action 53 explicit RAM geometry correction; 14 new MMC3 startup milestones; all 15 previous primary MMC3 graphics failures reproduced on verification record 8; four candidate controls match prior samples. Eight exact conversion/reference CHR payloads are identical; no speculative mapper override. [Report](CP009_REPORT.md) · [evidence](CP009_STARTUP_RETESTS.csv).
 
-- CP008: five startup promotions, all matched CP007 framebuffer samples. Four prior MMC3 conversion graphics failures reproduced. [Report](CP008_REPORT.md) · [evidence](CP008_STARTUP_RETESTS.csv).
+- **Verification record 8:** five startup promotions, all matched verification record 7 framebuffer samples. Four prior MMC3 conversion graphics failures reproduced. [Report](CP008_REPORT.md) · [evidence](CP008_STARTUP_RETESTS.csv).
 
-- CP006: VS Top Gun now reaches its arcade title using UNROM/RC2C05-04 metadata; 19 primary startup promotions. Datach title screens do not certify barcode behavior. See [CP006 report](CP006_REPORT.md) and [evidence](CP006_STARTUP_RETESTS.csv).
+- **Verification record 6:** VS Top Gun now reaches its arcade title using UNROM/RC2C05-04 metadata; 19 primary startup promotions. Datach title screens do not certify barcode behavior. See [verification record 6 report](CP006_REPORT.md) and [evidence](CP006_STARTUP_RETESTS.csv).
 
-- CP005: FFE6/8 writable PRG DRAM and state migration; nine FFE6 problem images show unchanged sampled startup output; 60 verified primary startup promotions via longer and repeated-input tests. See [CP005 report](CP005_REPORT.md) and [evidence](CP005_STARTUP_RETESTS.csv).
+- **Verification record 5:** FFE6/8 writable PRG DRAM and state migration; nine FFE6 problem images show unchanged sampled startup output; 60 verified primary startup promotions via longer and repeated-input tests. See [verification record 5 report](CP005_REPORT.md) and [evidence](CP005_STARTUP_RETESTS.csv).
 
-- CP004: VS Platoon alternate now reaches the clean arcade title using the documented Sunsoft-3 profile; 58 primary startup promotions overall. See [CP004 report](CP004_REPORT.md) and [evidence](CP004_STARTUP_RETESTS.csv).
+- **Verification record 4:** VS Platoon alternate now reaches the clean arcade title using the documented Sunsoft-3 profile; 58 primary startup promotions overall. See [verification record 4 report](CP004_REPORT.md) and [evidence](CP004_STARTUP_RETESTS.csv).
 
-- CP003: 93 exact-hash MMC1/MMC3 startup promotions, mostly longer-run verification; two board geometry corrections. See [CP003 report](CP003_REPORT.md) and [evidence](CP003_STARTUP_RETESTS.csv).
+- **Verification record 3:** 93 exact-hash MMC1/MMC3 startup promotions, mostly longer-run verification; two board geometry corrections. See [verification record 3 report](CP003_REPORT.md) and [evidence](CP003_STARTUP_RETESTS.csv).
 
-- CP002: three primary VS titles and one excluded variant now pass RGB startup. Tank Demo (Mapper 0 PAL) passes with explicit PAL; YY-SMB2 alternate now has graphics-failure evidence. See [CP002 report](CP002_REPORT.md) and [retest evidence](CP002_STARTUP_RETESTS.csv).
+- **Verification record 2:** three primary VS titles and one excluded variant now pass RGB startup. Tank Demo (Mapper 0 PAL) passes with explicit PAL; YY-SMB2 alternate now has graphics-failure evidence. See [verification record 2 report](CP002_REPORT.md) and [retest evidence](CP002_STARTUP_RETESTS.csv).
 
 - MMC3 conversions reuse CHR registers across inversion modes; reference comparisons show comparable corruption in several images. No speculative global override.
 - Mickey Mouse [a1] writes $4810 rather than the standard CNROM latch; Mississippi alternate has actual GxROM bus conflicts. Intended board identification remains unresolved.
@@ -518,7 +518,7 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence 
 
 ## BAD_ROM (81)
 
-Confirmed truncated or corrupted original files; [CP061 CHR replacement evidence](CP061_BAD_ROM_EVIDENCE.csv); all retained in the compatibility denominator. See [CP050 internal deletion](CP050_INTERNAL_DELETION_AUDIT.csv), [CP049 shortage audit](CP049_SHORTAGE_AUDIT.csv), [CP045 byte-level evidence](CP045_BAD_ROM_AUDIT.csv), [CP046 trainer-tail evidence](CP046_TRAINER_TAIL_AUDIT.csv) [CP048 program/header-variant evidence](CP048_REPORT.md) and [CP047 runtime CHR evidence](CP047_ALIGNED_CHR_AUDIT.csv).
+Confirmed truncated or corrupted original files; [verification record 61 CHR replacement evidence](CP061_BAD_ROM_EVIDENCE.csv); all retained in the compatibility denominator. See [verification record 50 internal deletion](CP050_INTERNAL_DELETION_AUDIT.csv), [verification record 49 shortage audit](CP049_SHORTAGE_AUDIT.csv), [verification record 45 byte-level evidence](CP045_BAD_ROM_AUDIT.csv), [verification record 46 trainer-tail evidence](CP046_TRAINER_TAIL_AUDIT.csv) [verification record 48 program/header-variant evidence](CP048_REPORT.md) and [verification record 47 runtime CHR evidence](CP047_ALIGNED_CHR_AUDIT.csv).
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 |---|---|---|---|---|
