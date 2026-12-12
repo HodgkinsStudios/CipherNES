@@ -2,7 +2,7 @@
 
 ## v1.3 release verification
 
-verification record 78 updates version identifiers, runtime storage and release packaging; no emulation algorithm or diagnostic/compatibility verdict changes. See [v1.3 release verification report](CP078_REPORT.md) for fresh checks and limitations.
+The v1.3 release updates runtime storage and packaging without changing emulation algorithms or diagnostic and compatibility verdicts. See [v1.3 verification report](CP078_REPORT.md) for fresh checks and limitations.
 
 ## Desktop interface redesign
 
