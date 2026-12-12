@@ -1,32 +1,32 @@
 # CipherNES — dump-label index
 
-All 4,930 labeled ROMs are included in the full compatibility denominator since CP033; CP045–CP050 preserve all labels and reclassify 69 confirmed broken files as BAD_ROM; filename labels alone still never prove corruption. This optional index preserves original hashes and startup verdicts for each label category; a filename label is not evidence of corruption. See the [unified register](COMPATIBILITY.md#unified-rom-compatibility-table).
+All 4,930 labeled ROMs are included in the full compatibility denominator following expansion of the ROM inventory; the loader integrity investigations preserve all labels and reclassify 69 confirmed broken files as BAD_ROM; filename labels alone still never prove corruption. This optional index preserves original hashes and startup verdicts for each label category; a filename label is not evidence of corruption. See the [unified register](COMPATIBILITY.md#unified-rom-compatibility-table).
 
-CP064: four labeled MMC1 startup passes and one labeled damaged original; 81 cumulative BAD_ROM. [Evidence](CP064_VERDICTS.csv).
+**MMC1 interactive retests:** four labeled MMC1 startup passes and one labeled damaged original; 81 cumulative BAD_ROM. [Evidence](CP064_VERDICTS.csv).
 
-CP063: three labeled MMC1 startup passes, eight labeled originals confirmed damaged; 80 cumulative BAD_ROM. [Evidence](CP063_VERDICTS.csv).
+**MMC1 paired startup and CHR integrity:** three labeled MMC1 startup passes, eight labeled originals confirmed damaged; 80 cumulative BAD_ROM. [Evidence](CP063_VERDICTS.csv).
 
-CP062 confirms one labeled and one unflagged original with missing used data; 72 cumulative BAD_ROM (71 labeled, one unflagged). [Evidence](CP062_VERDICTS.csv).
+verification record 62 confirms one labeled and one unflagged original with missing used data; 72 cumulative BAD_ROM (71 labeled, one unflagged). [Evidence](CP062_VERDICTS.csv).
 
-CP061 repaired two labeled originals; one additional labeled original has confirmed missing/replaced CHR data (70 cumulative BAD_ROM). [Verdicts](CP061_VERDICTS.csv).
+verification record 61 repaired two labeled originals; one additional labeled original has confirmed missing/replaced CHR data (70 cumulative BAD_ROM). [Verdicts](CP061_VERDICTS.csv).
 
-CP060 verified 10 additional labeled originals as PASS. [Evidence](CP060_STARTUP.csv).
+verification record 60 verified 10 additional labeled originals as PASS. [Evidence](CP060_STARTUP.csv).
 
-CP059 verified four additional labeled originals as PASS. [Evidence](CP059_STARTUP.csv).
+verification record 59 verified four additional labeled originals as PASS. [Evidence](CP059_STARTUP.csv).
 
-CP057 verified 165 additional labeled originals as PASS. [Evidence](CP057_SWEEP_STARTUP.csv).
+verification record 57 verified 165 additional labeled originals as PASS. [Evidence](CP057_SWEEP_STARTUP.csv).
 
-CP056 verified 12 additional labeled originals as PASS. [Evidence](CP056_SWEEP_STARTUP.csv).
+verification record 56 verified 12 additional labeled originals as PASS. [Evidence](CP056_SWEEP_STARTUP.csv).
 
-CP055 verified 67 additional labeled originals as PASS. [Paired evidence](CP055_PAIRED_STARTUP.csv) · [direct evidence](CP055_DIRECT_STARTUP.csv).
+verification record 55 verified 67 additional labeled originals as PASS. [Paired evidence](CP055_PAIRED_STARTUP.csv) · [direct evidence](CP055_DIRECT_STARTUP.csv).
 
-CP054 verified 36 additional labeled originals as PASS. [Evidence](CP054_PAIRED_STARTUP.csv).
+verification record 54 verified 36 additional labeled originals as PASS. [Evidence](CP054_PAIRED_STARTUP.csv).
 
-CP053 verified 17 additional labeled originals as PASS. [Evidence](CP053_PAIRED_STARTUP.csv).
+verification record 53 verified 17 additional labeled originals as PASS. [Evidence](CP053_PAIRED_STARTUP.csv).
 
-CP052 verified 18 additional labeled originals as PASS. [Evidence](CP052_PAIRED_STARTUP.csv).
+verification record 52 verified 18 additional labeled originals as PASS. [Evidence](CP052_PAIRED_STARTUP.csv).
 
-CP051 verified 20 previously inconclusive labeled originals as PASS (19 overdumps and one bad-dump-labeled image); all labels unchanged. [Evidence](CP051_PAIRED_STARTUP.csv).
+verification record 51 verified 20 previously inconclusive labeled originals as PASS (19 overdumps and one bad-dump-labeled image); all labels unchanged. [Evidence](CP051_PAIRED_STARTUP.csv).
 
 ## Bad dump (2,579)
 
