@@ -1,4 +1,0 @@
-Input: 147 147 16 0; 150 180 2 0 (trace input ends at frame180).
-Trace frames166..170, 2 cold runs byte-identical SHA256 d2da0ffc42afe5d09f1ec98558bcf82dd22bbfb959232ed8aa7a1a1d142d4019.
-24 consecutive identical four-read sequences across 3 frames; 8 per frame at scanlines 0..7.
-Production and rejected candidate probe: 410 frames, pause=147 direction=2. Actual probe Left frames150..406 inclusive; each result independently repeated, byte-identical.

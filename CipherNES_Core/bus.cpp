@@ -20,16 +20,18 @@
 #endif
 
 uint8_t Bus::controllerPortValue(unsigned port, uint8_t openBus) const {
-    // Vs. motherboard drives all non-serial bits. The idle cabinet has
-    // DIP switches off, no coin/service pulses and primary-side bit clear.
-    // Configurable DIP, coin/service inputs, Vs. Zapper and dual CPU are future work.
-    if (!genieMenu && cartridge && cartridge->usesVsZapper()) {
-        // VS gun reports unused bits, alarm, light and trigger serially on D0.
-        // The first bit and the unused second port are zero, including while strobe is high.
-        return port == 0 && !controllerStrobe ? uint8_t(controllerState[0] >> 7) : 0u;
+    // Vs. motherboard drives the upper bits independently of the serial
+    // controller or gun report. Primary UniSystem side, D1 held low.
+    if (!genieMenu && cartridge && (cartridge->isVsUniSystem() || cartridge->usesVsZapper())) {
+        const uint8_t serial = cartridge->usesVsZapper()
+            ? (port == 0 && !controllerStrobe ? uint8_t(controllerState[0] >> 7) : 0u)
+            : uint8_t(controllerPins(port) & 1u);
+        const uint8_t protection=cartridge->vsControllerD3High()?8u:0u;
+        if (port == 0) return uint8_t(protection | serial | (vsServiceContact ? 4u : 0u)
+            | ((vsDipSwitches & 3u) << 3) | ((vsCoinContacts & 3u) << 5)
+            | (vsDualLink && vsDualSide == VsDualLink::Side::Secondary ? 0x80u : 0u));
+        return uint8_t(protection | serial | (vsDipSwitches & 0xFCu));
     }
-    if (!genieMenu && cartridge && cartridge->isVsUniSystem())
-        return uint8_t(controllerPins(port) & 1u);
     return uint8_t((openBus & 0xE0u) | controllerPins(port));
 }
 
@@ -77,8 +79,20 @@ void Bus::clearGenieBoot() {
     ppu.setGenieMenu(false);
 }
 
+bool Bus::attachVsDualLink(std::shared_ptr<VsDualLink> link, VsDualLink::Side side) {
+    // Explicit laboratory attachment only, using the existing mapper-99 RGB
+    // cartridge path. No automatic classification of legacy dual ROMs here.
+    if (!link || !cartridge || !cartridge->isVsUniSystem() || cartridge->mapperId()!=99u ||
+        genieSession || nsfMemory || palTiming || dendyTiming ||
+        (side!=VsDualLink::Side::Primary && side!=VsDualLink::Side::Secondary)) return false;
+    vsDualLink=std::move(link); vsDualSide=side; return true;
+}
+
 void Bus::insertCartridge(const std::shared_ptr<Cartridge>& cart) {
+    detachVsDualLink();
     clearGenieBoot();
+    vsDipSwitches=vsCoinContacts=0; vsServiceContact=false; vsUniCoinOutput=false;
+    ffe4mTrainerPending=false;
     familyTape=FamilyBasicTape();
     if(cart && cart->defaultsToFamilyKeyboard()) {familyTrainer.attach(false);powerPads[1].attach(false);zappers[1].attach(false);vaus[1].attach(false,false);vaus[2].attach(false,false);}
     familyKeyboard.attach(cart && cart->defaultsToFamilyKeyboard() && !vaus[2].connected && !familyTrainer.connected);
@@ -86,7 +100,7 @@ void Bus::insertCartridge(const std::shared_ptr<Cartridge>& cart) {
 }
 
 bool Bus::beginGenieBoot(const uint8_t* prg) {
-    if (!prg || !cartridge || genieSession) return false;
+    if (!prg || !cartridge || genieSession || vsDualLink) return false;
     genieTarget=cartridge;
     std::copy_n(prg,genieFirmware.size(),genieFirmware.begin());
     genieRegisters.fill(0xff);
@@ -119,7 +133,9 @@ void Bus::genieWrite(uint16_t addr, uint8_t data) {
 }
 
 void Bus::reset(bool hardReset) {
+    vsUniCoinOutput=false;
     if (genieMenu) genieRegisters.fill(0xff);
+    ffe4mTrainerPending=false;
     // In a full NES, we'd also reset APU and other I/O.
     systemClockCounter = 0;
     cpuClockDivider = 0;
@@ -180,14 +196,15 @@ void Bus::reset(bool hardReset) {
         if (hardReset && cartridge && cartridge->trainerBootAddress()) {
             if (cartridge->mapperId() == 17u) {
                 cpu->PC = cartridge->trainerBootAddress();
-            } else if (cartridge->mapperId() == 6u || cartridge->mapperId() == 8u) {
-                // Magic Card firmware calls trainer+3, then jumps to the reset
-                // vector. In the supported fixed-upper-bank play mode the
-                // vector is invariant, so initialize the equivalent RTS stack.
-                const uint16_t ret = uint16_t(cpu->PC - 1u);
-                ram[0x100u | cpu->SP--] = uint8_t(ret >> 8);
-                ram[0x100u | cpu->SP--] = uint8_t(ret);
-                cpu->PC = uint16_t(cartridge->trainerBootAddress() + 3u);
+            } else if (cartridge->isFfeMagicCard4m() || cartridge->mapperId() == 6u || cartridge->mapperId() == 8u) {
+                // Magic Card firmware calls trainer+3 and then reads the reset
+                // vector. All latch modes can be changed by the trainer, so
+                // the vector must be read AFTER RTS, not before the call.
+                // $5FF0 is a firmware-free return boundary (not BIOS timing).
+                ram[0x100u | cpu->SP--] = 0x5F;
+                ram[0x100u | cpu->SP--] = 0xEF;
+                cpu->PC = uint16_t(cartridge->trainerBootAddress()+3u);
+                ffe4mTrainerPending=true;
             }
         }
         cpuCyclesRemaining = 0;
@@ -442,11 +459,19 @@ void Bus::clock() {
                 cpu->irq();
             }
             // Cartridge IRQ (e.g., MMC3) is also level-sensitive
-            if (cartridgeCanAssertIrq && cartridge->irqState()) {
+            if ((cartridgeCanAssertIrq && cartridge->irqState()) ||
+                (vsDualLink && vsDualLink->irqAsserted(vsDualSide))) {
                 CN_TRACE("IRQ_CART_REQUEST", cpu->PC);
                 cpu->irq();
             }
             ppuCtrlNmiWritesThisCpuClock = 0;
+            if (ffe4mTrainerPending && cpu->complete() && cpu->PC == 0x5FF0u && cpu->SP == 0xFDu) {
+                // Firmware-free initialization boundary (not full BIOS timing).
+                const uint8_t lo = cpuRead(0xFFFCu, true);
+                const uint8_t hi = cpuRead(0xFFFDu, true);
+                cpu->PC = uint16_t(lo | (uint16_t(hi) << 8));
+                ffe4mTrainerPending=false;
+            }
             cpu->clock();
             if (ppuCtrlNmiDelay > 0) {
                 ppuCtrlNmiDelay--;
@@ -531,6 +556,18 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
         if (!readOnly) cpuOpenBus=data;
         return finishRead(data);
     }
+    // The motherboard latch is independent of cartridge decoding. Reads
+    // clock in the previous open-bus bit, and debugger peeks never clock it.
+    if (!readOnly && VsDualLink::coinAddress(addr)) {
+        if (vsDualLink) vsDualLink->writeCoinLine(vsDualSide,cpuOpenBus);
+        else if (!genieMenu && cartridge && (cartridge->isVsUniSystem() || cartridge->usesVsZapper()))
+            vsUniCoinOutput=(cpuOpenBus&1u)!=0;
+    }
+    if (vsDualLink && addr >= 0x6000u && addr < 0x8000u) {
+        data=vsDualLink->readRam(vsDualSide,addr,cpuOpenBus);
+        if (!readOnly) cpuOpenBus=data;
+        return finishRead(data);
+    }
     // Cartridge address space (Mapper decides if it handles this address)
     if (cartridge && cartridge->cpuRead(addr, data, readOnly, cpuOpenBus)) {
         // Apply patches on PRG-ROM space reads
@@ -608,6 +645,7 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
     }
 
     if (addr == 0x4016 || addr == 0x4017) {
+        if (vsDualLink && !readOnly) vsDualLink->controllerRead(vsDualSide,addr&1u);
         // NES controller reads:
         //  - While strobe is high, reads return the current state of the A button (no shifting)
         //  - While strobe is low, reads shift out latched button states in the order A,B,Select,Start,Up,Down,Left,Right
@@ -649,6 +687,7 @@ void Bus::cpuWrite(uint16_t addr, uint8_t data) {
     cpuInternalBus = data;
     lastControllerRead = false;
     if (addr == 0x4016) {
+        if (vsDualLink) vsDualLink->write4016(vsDualSide,data);
         // Latch on the falling strobe. Existing serialized controllerState
         // stores the report MSB-first (inverse bit order of the cabinet byte).
         if (!genieMenu && cartridge && cartridge->usesVsZapper() && controllerStrobe && !(data&1u)) {
@@ -665,6 +704,16 @@ void Bus::cpuWrite(uint16_t addr, uint8_t data) {
     }
     if (nsfMemory && (addr >= 0x4020 || (nsfMemory->irqFeatures()&&addr>=0x401b&&addr<=0x401d))) { nsfMemory->recordWrite(systemClockCounter,addr,data); nsfMemory->write(addr,data); dmcDmaHaltedLastRead=false; return; }
     if (genieMenu && addr>=0x8000) { genieWrite(addr,data); dmcDmaHaltedLastRead=false; return; }
+    if (VsDualLink::coinAddress(addr)) {
+        if (vsDualLink) vsDualLink->writeCoinLine(vsDualSide,data);
+        else if (!genieMenu && cartridge && (cartridge->isVsUniSystem() || cartridge->usesVsZapper()))
+            vsUniCoinOutput=(data&1u)!=0;
+    }
+    if (vsDualLink && addr >= 0x6000u && addr < 0x8000u) {
+        vsDualLink->writeRam(vsDualSide,addr,data);
+        dmcDmaHaltedLastRead=false;
+        return;
+    }
     // Cartridge address space
     if (cartridge && cartridge->cpuWrite(addr, data)) {
         // Vs. System mapper 99 observes the $4016 write for CHR banking.
@@ -840,9 +889,18 @@ void Bus::saveState(std::vector<uint8_t>& out) const {
     for(const auto& pad:powerPads) pad.save(out);
     familyTrainer.save(out);
     familyTape.save(out);
+    if (cartridge && (cartridge->isFfeMagicCard4m() ||
+        ((cartridge->mapperId() == 6u || cartridge->mapperId() == 8u) && cartridge->trainerBootAddress())))
+        write_bool(out, ffe4mTrainerPending);
+    // v27 only for a standalone arcade board; paired VDS1 already stores
+    // the two motherboard latches and retains its old nested payload.
+    if (!vsDualLink && cartridge && (cartridge->isVsUniSystem() || cartridge->usesVsZapper()))
+        write_bool(out,vsUniCoinOutput);
 }
 
 bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion) {
+    // A single-machine state cannot restore a shared motherboard.
+    if (vsDualLink) return false;
     using namespace ciphernes_state;
     if (!read_bytes(p,end,ram.data(),ram.size())) return false;
 
@@ -902,6 +960,7 @@ bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion
 
     uint32_t patchCount=0; if(!read_u32(p,end,patchCount)) return false;
     patches.clear();
+    if (patchCount > size_t(end-p)/5u) return false;
     patches.reserve(patchCount);
     for (uint32_t i=0;i<patchCount;i++) {
         Patch pa;
@@ -964,5 +1023,14 @@ bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion
         if(familyTrainer.connected && (familyKeyboard.connected||vaus[2].connected||powerPads[1].connected||zappers[1].connected||vaus[1].connected)) return false;
     } else {powerPads={};familyTrainer={};}
     if(stateVersion>=22u){if(!familyTape.load(p,end,timingRegion()))return false;}else familyTape=FamilyBasicTape();
+    ffe4mTrainerPending=false;
+    if (cartridge && (cartridge->isFfeMagicCard4m() ||
+        (stateVersion >= 24u && (cartridge->mapperId() == 6u || cartridge->mapperId() == 8u) && cartridge->trainerBootAddress())) &&
+        !read_bool(p,end,ffe4mTrainerPending)) return false;
+    vsUniCoinOutput=false;
+    if (stateVersion>=27u && cartridge && (cartridge->isVsUniSystem() || cartridge->usesVsZapper())) {
+        uint8_t level=0; if(!read_u8(p,end,level)||level>1) return false;
+        vsUniCoinOutput=level!=0;
+    }
     return true;
 }

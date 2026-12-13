@@ -1,6 +1,6 @@
 # User guide
 
-CipherNES v1.3 provides a native SDL2 desktop frontend for Linux, with the redesigned compact desktop interface.
+CipherNES v1.3.1 provides a native SDL2 desktop frontend for Linux, with the redesigned compact desktop interface.
 
 For release verification and the scope of startup compatibility, see [release notes](CHANGELOG.md#v13) and [compatibility](COMPATIBILITY.md). A bad-dump filename label alone is not a reason to reject an image.
 
@@ -38,12 +38,37 @@ The session-wide launch option applies to normal desktop loads (including ZIP) a
 
 | Menu | Functions |
 | --- | --- |
-| File | Open ROM or NSF, import FDS BIOS or Game Genie ROM, quit |
+| File | Open ROM, verified Vs. DualSystem pair or NSF; import FDS BIOS or Game Genie ROM; quit |
 | Emulation | Pause/resume, reset, save/load state, slots 1–5, speed, FDS disk controls |
 | View | Windowed, fullscreen, stretched fullscreen, status bar, screenshot |
 | Settings | Preferences, controller configuration, per-port devices, Family BASIC, mute and APU channels |
 | Tools | Video recording, TAS recording/playback, Game Genie (cheats, encoder/decoder and firmware boot), Data Recorder |
 | Help | Keyboard shortcuts, About CipherNES |
+
+### Vs. System arcade controls (recognized single-cabinet ROMs only)
+
+An **Arcade** menu appears automatically when the core identifies an active supported Vs. UniSystem cabinet. Ordinary NES/Famicom/NSF sessions retain their existing six menus. Use **Insert Coin 1 (F3)**, **Insert Coin 2 (F4)** or **Service pulse (F7)**. Existing F5 save-state, F6 slot and other reserved shortcuts remain unchanged. One key press sends one frame-timed contact pulse (about 65 ms); held inputs do not repeat, consecutive same-contact pulses are separated by two inactive emulated frames. While paused, menu actions queue a pulse until resume. Focus loss or reset cancels pending contacts.
+
+**Arcade → Cabinet settings** pauses gameplay, shows all eight raw DIP positions, and permits separate keyboard and gamepad-button remapping. Click a key or button field to capture a binding; Backspace clears a keyboard binding and Clear Pad clears the selected gamepad field. Escape cancels capture or closes the panel. Reserved or already bound inputs are rejected; a binding conflicting with later controller changes is ignored while that conflict exists. Gamepad buttons are read from the currently assigned controller ports. All changes save immediately. Raw switch meanings vary by game; all-off is an unverified baseline, not a universal factory default. Reset if a title samples the switches only at boot.
+
+DIP settings and the two software counts of emitted coin pulses are stored in `Arcade/<original SHA-256>.cfg` below the per-user runtime root. A renamed or ZIP-contained identical original shares its settings; different bytes have separate settings. Counts are not physical electromechanical meter emulation or guaranteed game credits. Reset counts only affects the host record. Keyboard/gamepad bindings are global in `CipherNES.cfg`. TAS recording/playback and rewind are unavailable only in recognized arcade sessions because the existing recording/state history format omits cabinet contacts. Manual save states remain available, and loading a state cancels pending pulses; host settings/counters do not rewind. Unrecognized or dual-system images are not forced into cabinet mode. Dual-system cartridges have a separate explicit paired session; cabinet electrical timing remains an open task.
+
+### Vs. DualSystem paired cabinet (experimental)
+
+Open either recognized split-ROM half through File → Open ROM; the other exact SHA-256 companion is discovered in the same directory regardless of filename or extension. Otherwise choose File → Open Vs. DualSystem and select both originals manually, or launch `./run_ciphernes.sh --vs-dual first.nes second.nes`. Balloon Fight, two Baseball revisions, Wrecking Crew and Mahjong are verified. Combined NES 2.0 mapper 99 type 5 images are supported through Open ROM or `--vs-dual-combined path.nes`; asymmetric type 6 is synthetic-tested only. Mixed or altered legacy pairs are rejected. ZIP-member pairing and unverified legacy pairs are not supported.
+
+Both displays retain their original aspect ratio. Each side has two independent controller ports and three cabinet contacts; standard mapped gamepads are assigned in device order to ports 1–4. The keyboard defaults in this session are:
+
+| Port | Directions (up/down/left/right) | A / B / Start / Select |
+| --- | --- | --- |
+| Primary 1 | Arrow keys | Z / X / Enter / Right Shift |
+| Primary 2 | W/S/A/D | Q / E / R / T |
+| Secondary 1 | I/K/J/L | U / O / P / H |
+| Secondary 2 | 8/5/4/6 (number row) | 7 / 9 / 0 / 1 |
+
+Primary coin 1/coin 2/service use F3/F4/F7; secondary uses F9/F10/F11. F1 opens or closes the DIP panel (click a switch; both screens pause), F2 resets both consoles (Shift+F2 for hard reset), Space pauses, M toggles sound, F5 saves and F6 loads the paired state, and Escape returns to the previous session or exits a command-line paired session. The normal single-console shortcuts remain unchanged outside the paired session. Shared RAM and each cabinet's DIP values and software pulse counters are saved on orderly exit under `Arcade/DualSystem/<primary SHA-256>_<secondary SHA-256>/`. A malformed saved RAM or settings file is rejected without overwriting it. Coin counts are host pulse counts, not mechanical meter emulation. DIP defaults are raw all-off, not verified factory defaults.
+
+F5/F6 use a separate frame-boundary `paired.vds` file in the per-pair directory. Restoration uses the active immutable ROM copies and validates the complete snapshot before replacing the session. DIP/counter settings remain live; pending contacts and queued audio are cleared. Tab opens four-port keyboard/gamepad/raw joystick remapping. F8 records, F12 plays/stops the paired movie and Backspace rewinds one paired frame. See [paired controls](VS_DUAL_INPUT.md) and [timeline](VS_DUAL_TIMELINE.md). Additional cabinet revisions, exact watchdog/arbitration and physical controller/audio validation remain pending. Single-console save states and TAS files are never used for a paired cabinet.
 
 The desktop interface uses system sans-serif fonts when the optional Cairo runtime is present. Appearance defaults to System (launch-time GNOME color-scheme or an environment hint); Settings → Preferences → General permits explicit Light or Dark selection. Theme and status bar settings are saved in `CipherNES.cfg`, without changing existing input or NSF settings. The game viewport remains aspect-preserving except in explicitly stretched mode. Ctrl+F1 opens keyboard menu navigation; arrows select menus/items, Enter activates and Escape dismisses. Ctrl+O opens the ROM chooser. Existing game shortcuts are unchanged. Preferences and configuration panels pause emulation; changes in Preferences apply immediately, while controller mappings retain explicit Save/Return semantics.
 
@@ -155,10 +180,9 @@ Load a compatible Family BASIC cartridge (not supplied). Settings → Family BAS
 
 See [Peripheral acceptance and manual testing](PERIPHERAL_ACCEPTANCE.md) for exact ROM hashes, verified BASIC tape round trips, mat race input sequences and remaining checks. In older Family BASIC V2.x, hold T during the startup prompt, then select 1. For SAVE, wait until WRITING finishes and OK appears before stopping the recorder. In World Class Track Meet, wait for the race screen and hold the left pair of sensors until the race starts, then alternate them.
 
-## VS System (partial)
+## Vs. System hardware scope
 
- Documented RGB PPU variants and selected mapper 99, Sunsoft-3, UNROM and scoped Namco 108 single-system boards are supported. Exact identified VS Super Mario Bros., Ninja Jajamaru Kun, VS Platoon and VS Top Gun and VS Freedom Force images have verified startup evidence. Coin/service switches, DIP switches, protection, dual-system hardware and full cabinet peripherals remain incomplete. INSERT COIN does not imply playable arcade operation. Back up old VS save states: corrected mapper identification can make old states incompatible, and cross-version real states have not been certified.
-
+Documented RGB PPU variants, selected single-system boards, cabinet coin/service/DIP inputs and separate paired DualSystem are implemented. Namco 126/127 response streams remain partial, Raid on Bungeling Bay is synthetic-tested, and exact electrical timing is not certified. Back up older arcade states before upgrading. See [paired API](VS_DUAL_API.md) and [compatibility](COMPATIBILITY.md).
 
 ## Experimental composite video
 

@@ -4,7 +4,7 @@
 
 ## Run a published binary
 
-Download the [Linux x86-64 release](https://github.com/HodgkinsStudios/CipherNES/releases/latest) and its `SHA256SUMS.txt`. To verify a downloaded archive, run `sha256sum CipherNES-v1.3-linux-x86_64.zip` (substitute the actual downloaded version) and compare the result with the corresponding checksum. Extract the verified archive, enter its directory and run `./run_ciphernes.sh`. No compiler is required. On Ubuntu 24.04 install `libsdl2-2.0-0`, `zlib1g` and optionally `libcairo2` for antialiased interface text and `libgtk-3-0t64` for the native chooser. For older distributions with incompatible system libraries, build locally.
+Download the [Linux x86-64 release](https://github.com/HodgkinsStudios/CipherNES/releases/latest) and its `SHA256SUMS.txt`. To verify a downloaded archive, run `sha256sum CipherNES-v1.3.1-linux-x86_64.zip` (substitute the actual downloaded version) and compare the result with the corresponding checksum. Extract the verified archive, enter its directory and run `./run_ciphernes.sh`. No compiler is required. On Ubuntu 24.04 install `libsdl2-2.0-0`, `zlib1g` and optionally `libcairo2` for antialiased interface text and `libgtk-3-0t64` for the native chooser. For older distributions with incompatible system libraries, build locally.
 
 ## Build from source
 
@@ -23,7 +23,7 @@ CIPHERNES_LTO=0 CIPHERNES_JOBS=4 ./build_ubuntu.sh
 
 The command targets Ubuntu 24.04; older distributions may use `libgtk-3-0` instead of `libgtk-3-0t64`. GTK3 is dynamically loaded for the native desktop chooser; `zenity` or `kdialog` is a fallback. `./run_ciphernes.sh` launches an existing build. The Linux executable uses host SDL2/zlib runtime libraries. The desktop frontend dynamically loads Cairo for system sans-serif text; if unavailable, the existing bitmap font fallback remains usable. GIO is optional for reading the GNOME desktop color-scheme at launch; Light and Dark can be selected explicitly. No font assets or Cairo/GIO development headers are bundled or required.
 
-Code::Blocks users can open `CipherNES_Ubuntu.cbp` and build Release. Its output is `build/codeblocks/CipherNES`. The shell build enables portable link-time optimization (LTO) by default; set `CIPHERNES_LTO=0` for faster local compilation. Controlled performance testing compared both configurations with exact-output probes and headless benchmarks; see [Mapper PRG optimization and LTO report](CP072_REPORT.md). No CPU-specific instructions or fast-math are required.
+Code::Blocks users can open `CipherNES_Ubuntu.cbp` and build Release. Its output is `build/codeblocks/CipherNES`. The shell build enables portable link-time optimization (LTO) by default; set `CIPHERNES_LTO=0` for faster local compilation. Controlled performance testing compared both configurations with exact-output probes and headless benchmarks; see the release verification history. No CPU-specific instructions or fast-math are required.
 
 ## Per-user data paths
 
@@ -39,11 +39,11 @@ For FDS, place an owner-supplied, legally obtained **8192-byte** `disksys.rom` i
 
 Run `python3 tests/runtime_storage_check.py build/ubuntu/bin/CipherNES` to check the fixed default data root, existing data preservation, battery saves, ZIP extraction cleanup, and relative CLI output/override paths in a disposable home directory.
 
-Run `CIPHERNES_JOBS=4 bash tests/build_all_regressions.sh` for all 65 ROM-free hardware/runtime tests. Each executable runs in a fresh working directory. Run `bash tests/build_zapper_test.sh` for the focused Zapper regression. These use a non-LTO build. See [accuracy](ACCURACY.md) for exact-hash external test-ROM evidence and [diagnostic harnesses](../tests/accuracy/README.md) for reproduction.
+Run `CIPHERNES_JOBS=4 bash tests/build_all_regressions.sh` for all 92 ROM-free hardware/runtime tests. Each executable runs in a fresh working directory. Run `bash tests/build_zapper_test.sh` for the focused Zapper regression. These use a non-LTO build. See [accuracy](ACCURACY.md) for exact-hash external test-ROM evidence and [diagnostic harnesses](../tests/accuracy/README.md) for reproduction.
 
 ## Release automation
 
-The `.github/workflows/release-v1.3.yml` workflow is supports confirmed manual dispatch on the main branch and the explicit release-commit trigger. It validates the version and documentation, runs the ROM-free regressions, builds and packages the selected commit on Ubuntu 24.04 x86-64, and publishes Linux and source ZIPs with SHA-256 checksums. An explicit confirmation input is required; existing releases or tags are not overwritten. External ROM fixtures are not bundled or executed by public CI. No remote workflow was run during local preparation. See [v1.3 release verification](CP078_REPORT.md) for the final candidate checks. Local builds are not a substitute for the Ubuntu 24.04 CI package.
+The `.github/workflows/release-v1.3.1.yml` workflow supports confirmed manual dispatch on the main branch. It validates the version and documentation, runs the ROM-free regressions, builds and packages the selected commit on Ubuntu 24.04 x86-64, and publishes Linux and source ZIPs with SHA-256 checksums. An explicit confirmation input is required; existing releases or tags are not overwritten. External ROM fixtures are not bundled or executed by public CI. No remote workflow was run during local preparation. See [verification history](VERIFICATION_HISTORY.md) for release checks. Local builds are not a substitute for the Ubuntu 24.04 CI package.
 
 ## Source hygiene
 
@@ -56,3 +56,7 @@ Power Pad frontend regression (requires SDL 2.0.14+ virtual joystick support): `
 ### Desktop redesign regression
 
 Use a new isolated runtime directory: `CIPHERNES_RUNTIME_DIR=/tmp/ciphernes-desktop-test SDL_AUDIODRIVER=dummy xvfb-run -a build/ubuntu/bin/CipherNES --desktop-ui-test`. This verifies all 77 previous menu commands, keyboard navigation, preference persistence, hardware selection and both controller ports. Existing specialist UI tests remain available. `CIPHERNES_UI_PREVIEW_SCREEN=controller CIPHERNES_UI_PREVIEW_SIZE=1100x760 CIPHERNES_RUNTIME_DIR=/tmp/ciphernes-preview SDL_AUDIODRIVER=dummy xvfb-run -a build/ubuntu/bin/CipherNES --ui-preview controller.png` writes an actual rendered framebuffer capture before SDL presents the frame. Preview modes include `idle`, `controller`, `preferences`, the six `preferences-*` categories, `shortcuts`, `tools`, `tas`, `cheats`, `genie`, `info` and the six `nsf-*` views (NSF file required). The PNG excludes OS title-bar decorations.
+
+### Arcade frontend verification
+
+No SDL2 or GTK development headers are required by the runtime-loaded frontend. Run `CIPHERNES_RUNTIME_DIR=/tmp/ciphernes-arcade-test SDL_AUDIODRIVER=dummy xvfb-run -a build/ubuntu/bin/CipherNES --arcade-ui-test` with a fresh isolated runtime. This creates synthetic fixtures internally. Optionally set `CIPHERNES_ARCADE_TEST_ROM=/absolute/path/to/owned-vs.nes` for an additional 600-frame original-ROM trial, with private raw captures in the runtime directory. `CIPHERNES_UI_PREVIEW_SCREEN=arcade-settings` renders the panel when a recognized cabinet ROM is loaded. 

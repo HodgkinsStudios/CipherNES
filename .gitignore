@@ -46,7 +46,6 @@
 *.ci
 *.avi
 *.log
-!docs/CP*_*.log
 __pycache__/
 
 # NSF and local audio outputs (user data only)
@@ -61,13 +60,8 @@ __pycache__/
 /Cassettes/
 *.cnt
 
-# Private development checkpoint material (public retest CSVs are retained)
-/checkpoint_evidence/
-/CONTINUATION_PROMPT.md
-/docs/CHECKPOINT_RULES.md
-/docs/CP*_UNRESOLVED.csv
-/cp*_*.jsonl
-
+# Local development evidence
+/evidence/
 # Runtime-only cache (never package extracted ROMs)
 /cache/
 /roms/

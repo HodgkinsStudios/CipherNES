@@ -1,3 +1,0 @@
-PASS 1: exact file, warm/cold reset, manual override, renamed file, memory load, one-byte mutation, NES2 standard/alternate
-PASS 2: exact file, warm/cold reset, manual override, renamed file, memory load, one-byte mutation, NES2 standard/alternate
-PASS 3: exact file, warm/cold reset, manual override, renamed file, memory load, one-byte mutation, NES2 standard/alternate

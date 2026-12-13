@@ -14,7 +14,7 @@ static std::shared_ptr<Cartridge> image(const char* name, bool vs, unsigned prof
 }
 int main(){
     auto vs=image("vs.nes",true), home=image("home.nes",false), dual=image("dual.nes",true,5);
-    assert(vs->imageValid()&&home->imageValid()&&dual->imageValid());
+    assert(vs->imageValid()&&home->imageValid()&&!dual->imageValid());
     assert(vs->isVsUniSystem()&&vs->vsPpuModel()==2);
     assert(!home->isVsUniSystem()&&!dual->isVsUniSystem());
     assert(vs->mirroring()==Cartridge::Mirror::FOUR_SCREEN);

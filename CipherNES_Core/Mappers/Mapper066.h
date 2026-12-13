@@ -6,9 +6,10 @@
 // Mapper 66 (GxROM / GNROM)
 class Mapper066 final : public Mapper {
 public:
-    Mapper066(uint8_t prgBanks, uint8_t chrBanks) : Mapper(prgBanks, chrBanks) { reset(); }
+    Mapper066(uint8_t prgBanks, uint8_t chrBanks, bool busConflicts = true)
+        : Mapper(prgBanks, chrBanks), busConflicts(busConflicts) { reset(); }
 
-    uint32_t capabilities() const override { return MAPPER_CAP_BUS_CONFLICT; }
+    uint32_t capabilities() const override { return busConflicts ? MAPPER_CAP_BUS_CONFLICT : 0u; }
     void reset() override;
 
     bool cpuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
@@ -22,6 +23,7 @@ public:
     bool loadState(const uint8_t*& p, const uint8_t* end) override;
 
 private:
+    const bool busConflicts; // Immutable board/profile selection, not state.
     uint8_t prgBankSelect = 0; // 32KB units
     uint8_t chrBankSelect = 0; // 8KB units
 };

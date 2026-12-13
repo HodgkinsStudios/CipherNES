@@ -1,32 +1,6 @@
-# CipherNES — dump-label index
+# CipherNES — Dump-label index
 
-All 4,930 labeled ROMs are included in the full compatibility denominator following expansion of the ROM inventory; the loader integrity investigations preserve all labels and reclassify 69 confirmed broken files as BAD_ROM; filename labels alone still never prove corruption. This optional index preserves original hashes and startup verdicts for each label category; a filename label is not evidence of corruption. See the [unified register](COMPATIBILITY.md#unified-rom-compatibility-table).
-
-**MMC1 interactive retests:** four labeled MMC1 startup passes and one labeled damaged original; 81 cumulative BAD_ROM. [Evidence](CP064_VERDICTS.csv).
-
-**MMC1 paired startup and CHR integrity:** three labeled MMC1 startup passes, eight labeled originals confirmed damaged; 80 cumulative BAD_ROM. [Evidence](CP063_VERDICTS.csv).
-
-verification record 62 confirms one labeled and one unflagged original with missing used data; 72 cumulative BAD_ROM (71 labeled, one unflagged). [Evidence](CP062_VERDICTS.csv).
-
-verification record 61 repaired two labeled originals; one additional labeled original has confirmed missing/replaced CHR data (70 cumulative BAD_ROM). [Verdicts](CP061_VERDICTS.csv).
-
-verification record 60 verified 10 additional labeled originals as PASS. [Evidence](CP060_STARTUP.csv).
-
-verification record 59 verified four additional labeled originals as PASS. [Evidence](CP059_STARTUP.csv).
-
-verification record 57 verified 165 additional labeled originals as PASS. [Evidence](CP057_SWEEP_STARTUP.csv).
-
-verification record 56 verified 12 additional labeled originals as PASS. [Evidence](CP056_SWEEP_STARTUP.csv).
-
-verification record 55 verified 67 additional labeled originals as PASS. [Paired evidence](CP055_PAIRED_STARTUP.csv) · [direct evidence](CP055_DIRECT_STARTUP.csv).
-
-verification record 54 verified 36 additional labeled originals as PASS. [Evidence](CP054_PAIRED_STARTUP.csv).
-
-verification record 53 verified 17 additional labeled originals as PASS. [Evidence](CP053_PAIRED_STARTUP.csv).
-
-verification record 52 verified 18 additional labeled originals as PASS. [Evidence](CP052_PAIRED_STARTUP.csv).
-
-verification record 51 verified 20 previously inconclusive labeled originals as PASS (19 overdumps and one bad-dump-labeled image); all labels unchanged. [Evidence](CP051_PAIRED_STARTUP.csv).
+Original filename labels are preserved independently of compatibility status. The complete denominator includes all 10,783 ROMs; a bad-dump label is not proof of corruption. See [compatibility](COMPATIBILITY.md) for current totals and methodology.
 
 ## Bad dump (2,579)
 
@@ -40,7 +14,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0000-000034 | 6-in-1 (Game Star - GK-L01A) [p1][b1].nes | `9c884af9e649be551b1fa8cd45d6a30d87fbfb81854569076533e19ec0307d50` | PASS |
 | M0000-000035 | 76-in-1 [p1][b3].nes | `5772425e0d23a18f8c7ec853be024d5a4fb51c9aa308127c608ba5222f225058` | PASS |
 | M0000-000036 | 76-in-1 [p1][b4].nes | `190f6f3401fb5e4669cc6fdde22c5547dc93148c38463650d3b18b3dc71f9c8f` | PASS |
-| M0000-000039 | AV Poker (Hacker) [b1].nes | `6b24f9bf41810bf9876c8b8dfd27106fdacbcef708ed84837659e8b9ff5404e8` | INCONCLUSIVE |
+| M0000-000039 | AV Poker (Hacker) [b1].nes | `6b24f9bf41810bf9876c8b8dfd27106fdacbcef708ed84837659e8b9ff5404e8` | PASS |
 | M0000-000040 | AV Poker (Hacker) [b2].nes | `4dad1570534877dd39ed47918aca3a7a08cbeae6ce4651187103d8941ff11677` | INCONCLUSIVE |
 | M0000-000045 | Adventures of Lolo (J) [b1].nes | `b0692c8b3c8d825ac86a7b207c71d972952dc6171aa6cbcae64dc7d657a82659` | INCONCLUSIVE |
 | M0000-000048 | Afro Mario Bros (SMB1 Hack) [b1].nes | `a2c7d40dfbafa16b8d88539c17a7985a5e0fc325b28f979bfa3ec49fdfdfd33b` | PASS |
@@ -81,11 +55,11 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0000-000296 | Chiller (U) [b4].nes | `f1604ef0c4582e5c335429725b547566552a8629110347f6f676a7962ed056dd` | PASS |
 | M0000-000300 | Choujikuu Yousai - Macross (J) [b1].nes | `d01226d62ccd8548e1b2e8c156323f3fd38af5938f44a47e084f164e73a56f17` | PASS |
 | M0000-000312 | Chu Han Zheng Ba - The War Between Chu & Han (As) [b1].nes | `dd65bd4299daf8281ab796ee440858c5c1747d64aad1e8c1639496c676e389f0` | INCONCLUSIVE |
-| M0000-000319 | Chuugoku Janshi Story - Tonpuu (J) [hFFE][b1].nes | `97f18007c6de9878c0a1afd4ef793aeab12eee503a5997574059bf64137c31a6` | INCONCLUSIVE |
+| M0000-000319 | Chuugoku Janshi Story - Tonpuu (J) [hFFE][b1].nes | `97f18007c6de9878c0a1afd4ef793aeab12eee503a5997574059bf64137c31a6` | PASS |
 | M0000-000325 | Circus Charlie (J) [b1].nes | `768e15d5e673dafc17d4fefa8c97cac6eeda178ba1833edba27a785988db3323` | PASS |
 | M0000-000340 | Clu Clu Land (JU) [b1].nes | `ccb6cbdb2ef39b1fabc4e499540e691140b40569826ec6a5f7c2eab791b85631` | PASS |
 | M0000-000355 | Cosmic Wars (J) [b3].nes | `e59d5103178e6641ccd42e880ee8eadc8b967069f90924cc7cbd502a417f9f2a` | INCONCLUSIVE |
-| M0000-000364 | Datsugoku (J) [hFFE][b2].nes | `dc3e206b80b5145201789553e81f7415218371bbf6ecd6c25645a0583fc2e545` | INCONCLUSIVE |
+| M0000-000364 | Datsugoku (J) [hFFE][b2].nes | `dc3e206b80b5145201789553e81f7415218371bbf6ecd6c25645a0583fc2e545` | PASS |
 | M0000-000365 | Defender II (U) [b1].nes | `927a7adc9c311f4c4ef1065fd0b7dd34c33dc646240937c533aff00e3f4acbe9` | PASS |
 | M0000-000393 | Dig Dug (J) [b2].nes | `eb5e84010dd179713001866b7d6c28515cd50c9d6c047e6cdc960c89e6ddbafd` | PASS |
 | M0000-000394 | Dig Dug (J) [b2][T+Spa_PaladinKnights].nes | `fda2cdaca249f814ab29b6bad51ba6e59441233cce94659b1de031bd136baad2` | PASS |
@@ -166,12 +140,12 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0000-001024 | Mario W-256 (SMB1 Hack) [b1].nes | `8be7504ae97d3c8f062561530a8fa31669b5cc96f2fc7efe918e21b274031051` | INCONCLUSIVE |
 | M0000-001025 | Mario W-256 (SMB1 Hack) [b2].nes | `28aced60d57b7288ddf67a2a7c23101cfea908d22cb9f868b79fcafffcef6a6c` | PASS |
 | M0000-001026 | Mario W-256 (SMB1 Hack) [b3].nes | `c8073aec9ecee9d207af95cc50fda7f7c4b4fad97d4231e6b0007246d304435c` | INCONCLUSIVE |
-| M0000-001058 | Matendouji (J) [hFFE][b1].nes | `89b94749dfd9d3102699b4b77244fc32a35cedeada8aaff7c9625fcd72ad339b` | INCONCLUSIVE |
+| M0000-001058 | Matendouji (J) [hFFE][b1].nes | `89b94749dfd9d3102699b4b77244fc32a35cedeada8aaff7c9625fcd72ad339b` | PASS |
 | M0000-001068 | Mighty Bomb Jack (J) [hM00][b1].nes | `888f721a9c253b4295ec78d2ba55570a7a18fd3e231b893bcd61be89b22b9607` | PASS |
 | M0000-001069 | Mighty Bomb Jack (J) [hM00][b2].nes | `a88eb07604ee07aa416b35e5296c0734c3e291a19a43640b19aa81055c01750e` | PASS |
 | M0000-001086 | Milon's Secret Castle (J) [b1].NES | `d9b885b5afaca8ef67eb47b3e654adf6dfec9304264ba19c20c2bb53d47b62e7` | PASS |
-| M0000-001090 | Moero!! Juudou Warriors (J) [hFFE][b1].nes | `16755f5877f9c47f02febbd1fc7404ffad3e20f96da5bb236325db5c4a54a781` | INCONCLUSIVE |
-| M0000-001091 | Money Game, The (J) [b1].nes | `992f978570d2d969aa93f8341251bf4744e3781f6d18f800b6c17f8c5cb3f08c` | INCONCLUSIVE |
+| M0000-001090 | Moero!! Juudou Warriors (J) [hFFE][b1].nes | `16755f5877f9c47f02febbd1fc7404ffad3e20f96da5bb236325db5c4a54a781` | PASS |
+| M0000-001091 | Money Game, The (J) [b1].nes | `992f978570d2d969aa93f8341251bf4744e3781f6d18f800b6c17f8c5cb3f08c` | PASS |
 | M0000-001098 | Mother Fucker Bros (SMB1 Hack) [b1].nes | `1d8dad3b6d55b299a2ea2e99247c40812d81a6a6ce1eb3ce37499d8c666e4361` | PASS |
 | M0000-001142 | Ninja Hattori Kun (J) [b1].nes | `01168f9c29bfc8b99f6e91057c6af85701adb187aae9d943b89e69c59581c91d` | PASS |
 | M0000-001148 | Ninja Kun (J) [b1].nes | `1d2b0cf7a6cf4f09a50bae6090191f1867c389ff36f5c68a751fb61c198e0488` | PASS |
@@ -195,7 +169,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0000-001318 | Raid on Bungeling Bay (U) [b1].nes | `baaf772d6e271269a3886f3523875b587a068cb6a51fa377d3d0d044434e0dcc` | PASS |
 | M0000-001322 | Rambo (J) [b2].nes | `8a6a89279012acb5d92d2a3a2c0ee149425e852f61897a3d7b344b3298fe1092` | INCONCLUSIVE |
 | M0000-001356 | Rockman 3 - Dr. Wily no Saigo! (J) [hFFE][b1].nes | `82dc8fa876264ab2ec47c1a568f8455a913a56062218393efc883ec3b92d5f9b` | INCONCLUSIVE |
-| M0000-001357 | Rollerball (J) [b1].nes | `0b757dfa68f07aab31e326b2a2184d558af4aae3ee5bb713d3de9875e9fc37df` | INCONCLUSIVE |
+| M0000-001357 | Rollerball (J) [b1].nes | `0b757dfa68f07aab31e326b2a2184d558af4aae3ee5bb713d3de9875e9fc37df` | PASS |
 | M0000-001358 | Rolling Thunder (J) [b3].nes | `2d9965d9fc0bfc4d9276dfd88d026a22487c789bb903aa80142723e1d8e2bf12` | INCONCLUSIVE |
 | M0000-001359 | Romancia (J) [p1][b1].nes | `1f057dafd6a5b2460fba8697c38ef985bc5b8053e03d5fd5e55614f9bca0fe45` | INCONCLUSIVE |
 | M0000-001386 | Seicross (J) [b1].nes | `863c3059509b702efc965af31f2483f3f03374a93ff3651dfcbefdb0b1db34be` | PASS |
@@ -258,11 +232,11 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0001-000049 | Addams Family, The - Pugsley's Scavenger Hunt (U) [b2].nes | `c9a9bed62307d0645a4d3a4c78f70503fb8ca96046e56918310df9c631849226` | PASS |
 | M0001-000050 | Addams Family, The - Pugsley's Scavenger Hunt (U) [b3].nes | `ddab8da65280af51be3f71f2f5b246c8f5d7744853213e3136ff34d271716fa6` | PASS |
 | M0001-000051 | Addams Family, The - Pugsley's Scavenger Hunt (U) [b4].nes | `ead24dba6fb0b0960e0af43b3b52ac340f7e27e9aa7223ec87fc825528eeb445` | PASS |
-| M0001-000055 | Advanced Dungeons & Dragons - Dragons of Flame (J) [b1].nes | `6bc0c1e1c5dae0f205749ce1aefc816c1b7a328ffa55371d08b40570d4d69834` | INCONCLUSIVE |
-| M0001-000059 | Advanced Dungeons & Dragons - Heroes of the Lance (U) [b1].nes | `36d504b241db00d9061b7169e000b41e656de15423e88296e3acc78fd877781f` | INCONCLUSIVE |
-| M0001-000060 | Advanced Dungeons & Dragons - Heroes of the Lance (U) [b2].nes | `b445588e55d865e6451c38c0a2a991128aa88f1e45348d3ce8077a40fb55297b` | INCONCLUSIVE |
-| M0001-000061 | Advanced Dungeons & Dragons - Heroes of the Lance (U) [b3].nes | `e5aaca4db9e35405e3c1a1479e1631464c81ad23b844f9257ebeb67f13a91fdf` | INCONCLUSIVE |
-| M0001-000062 | Advanced Dungeons & Dragons - Heroes of the Lance (U) [b4].nes | `f76f7f8d31384d4d52b73dcd2f41b0a909bca3b94067b5920068df583857038a` | INCONCLUSIVE |
+| M0001-000055 | Advanced Dungeons & Dragons - Dragons of Flame (J) [b1].nes | `6bc0c1e1c5dae0f205749ce1aefc816c1b7a328ffa55371d08b40570d4d69834` | PASS |
+| M0001-000059 | Advanced Dungeons & Dragons - Heroes of the Lance (U) [b1].nes | `36d504b241db00d9061b7169e000b41e656de15423e88296e3acc78fd877781f` | PASS |
+| M0001-000060 | Advanced Dungeons & Dragons - Heroes of the Lance (U) [b2].nes | `b445588e55d865e6451c38c0a2a991128aa88f1e45348d3ce8077a40fb55297b` | PASS |
+| M0001-000061 | Advanced Dungeons & Dragons - Heroes of the Lance (U) [b3].nes | `e5aaca4db9e35405e3c1a1479e1631464c81ad23b844f9257ebeb67f13a91fdf` | PASS |
+| M0001-000062 | Advanced Dungeons & Dragons - Heroes of the Lance (U) [b4].nes | `f76f7f8d31384d4d52b73dcd2f41b0a909bca3b94067b5920068df583857038a` | PASS |
 | M0001-000065 | Advanced Dungeons & Dragons - Hillsfar (J) [b1].nes | `ca905d82fb542424ed0b09356cd3f4e0a72a0e3bd2cb903be5a9ccf690c578e7` | PASS |
 | M0001-000071 | Adventures in the Magic Kingdom (U) [b1].nes | `73e4b53ebf33d089ce5287224572d7680c1773042410c71d5d7e97f94c4114fc` | PASS |
 | M0001-000072 | Adventures in the Magic Kingdom (U) [b2].nes | `39ba9b7fa2ecde36e4c1cf934a09d39ccd1f8d9a0615b1095bbea0d15ae4e89d` | PASS |
@@ -325,7 +299,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0001-000190 | American Dream (J) [b3].nes | `dcd57281ab00c31c91ed7d654603a5c6e45f9d4f6c547417d6718f07217c4b79` | PASS |
 | M0001-000193 | American Gladiators (U) [b1].nes | `519d47451f1ef6b7156a27e71489147e25e0ef2edf04c03fc8eab5c07aada87c` | PASS |
 | M0001-000194 | American Gladiators (U) [b2].nes | `9f5fcf16503aed0cb382d312e0d594e673e4b92e4157a553377111ff1daf5ca6` | PASS |
-| M0001-000197 | Ankoku Shinwa - Yamato Takeru Densetsu (J) [b1].nes | `4240a918903e92dc6974d49154ed215874be5d4db5247a90076841297dd106ef` | INCONCLUSIVE |
+| M0001-000197 | Ankoku Shinwa - Yamato Takeru Densetsu (J) [b1].nes | `4240a918903e92dc6974d49154ed215874be5d4db5247a90076841297dd106ef` | PASS |
 | M0001-000200 | Antarctic Adventure (J) [b4].nes | `277b8a3ec2a4b8da44badbbd704e8549b2693ea4acdbb1b5717086abdeb57a1a` | PASS |
 | M0001-000201 | Antarctic Adventure (J) [b5].nes | `e48f5af1f25866d230b0151adf8f233c61486341e16714cb36d4e2ecb5db1a97` | PASS |
 | M0001-000202 | Antarctic Adventure (J) [b6].nes | `193fff8c601a60aee5a96e448cfaeab3df5e3217eea9539cbb3e1bbac7564fab` | PASS |
@@ -338,10 +312,10 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0001-000220 | Artelius (J) [b1].nes | `74f57787e9e2c3c0219c26b718d565b47f938900338c467be12bbd0f97b95e0a` | PASS |
 | M0001-000226 | Attack of the Killer Tomatoes (U) [b1].nes | `ba6505c5c65cf78a8d07819695d5a518fd2d01a2a897992694c971cba6bbccd7` | BAD_ROM |
 | M0001-000227 | Attack of the Killer Tomatoes (U) [b2].nes | `db1d6a4df6c4b500a682d9b3e1a99ed6767ab1d9a4791b12076170b1a9c25bb1` | BAD_ROM |
-| M0001-000228 | Attack of the Killer Tomatoes (U) [b3].nes | `03842edc4e3840d95fa8b41d72110c89cf2b1cd0e91c2f9296459b74f4874ffd` | INCONCLUSIVE |
-| M0001-000229 | Attack of the Killer Tomatoes (U) [b4].nes | `f8159ba5f745e4f793005226113589ac46ccf6b2fa58dd15fe914f0fbce2c469` | INCONCLUSIVE |
-| M0001-000230 | Attack of the Killer Tomatoes (U) [b5].nes | `006470056df71d339034e25ae63fd7b03b1dc82c312196518666eff939558aa5` | INCONCLUSIVE |
-| M0001-000231 | Attack of the Killer Tomatoes (U) [b6].nes | `1f800d8147e906c3f571a661557229942e78e3102306bee52a38ab9656233730` | INCONCLUSIVE |
+| M0001-000228 | Attack of the Killer Tomatoes (U) [b3].nes | `03842edc4e3840d95fa8b41d72110c89cf2b1cd0e91c2f9296459b74f4874ffd` | PASS |
+| M0001-000229 | Attack of the Killer Tomatoes (U) [b4].nes | `f8159ba5f745e4f793005226113589ac46ccf6b2fa58dd15fe914f0fbce2c469` | PASS |
+| M0001-000230 | Attack of the Killer Tomatoes (U) [b5].nes | `006470056df71d339034e25ae63fd7b03b1dc82c312196518666eff939558aa5` | PASS |
+| M0001-000231 | Attack of the Killer Tomatoes (U) [b6].nes | `1f800d8147e906c3f571a661557229942e78e3102306bee52a38ab9656233730` | PASS |
 | M0001-000237 | Back to the Future II & III (U) [b1].nes | `4283decee7e1f1d8ed356986853bea541c2ad7ba243f8d125418af1c378fdcef` | PASS |
 | M0001-000238 | Back to the Future II & III (U) [b2].nes | `555cd4b8904dc3203118298b03b55ad4a16d78a1f54e13fcd55f28c8657f5c8f` | PASS |
 | M0001-000241 | Bad News Baseball (U) [b1].nes | `44ffa2e8bedaf224e646dc6f6799eec5b302f675efc2921ebffa6ac6ca354f83` | PASS |
@@ -552,10 +526,10 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0001-000857 | Dr. Mario (PC10) [b1].nes | `1b21ac5eb7632baeeb8f3d5aa8668f870a4a8f0c2dc3b6c901cbe38ca26e8dcb` | GRAPHICS_FAIL |
 | M0001-000864 | Dragon Ball Z II - Gekishin Freeza!! (J) [b2].nes | `b18d0c3bad600bb8bde141413e6afcdbe1a43297c9d05b980ec0739f347fb7b6` | INCONCLUSIVE |
 | M0001-000868 | Dragon Fighter (U) [b1].nes | `bfb2f7388734ccb7db625b9debcc72c9fcbd007eddf7de9eeffdd5aaa79fc3f2` | PASS |
-| M0001-000877 | Dragon Quest III (J) [b1].nes | `66bf84e9704e40104a14a66f9c14e1bd1566dec6405ae80178f615d8d2395bf2` | INCONCLUSIVE |
+| M0001-000877 | Dragon Quest III (J) [b1].nes | `66bf84e9704e40104a14a66f9c14e1bd1566dec6405ae80178f615d8d2395bf2` | PASS |
 | M0001-000879 | Dragon Quest IV (J) [b1].nes | `f7f2755b3255756fd55938e6c983b2e2cf943075dca62f0fa1e690c07c065986` | INCONCLUSIVE |
 | M0001-000880 | Dragon Quest IV (J) [b2].nes | `962699d92a3eb52e9c904613e781f12e311ba78f634e7931338ce5da539deec4` | PASS |
-| M0001-000881 | Dragon Quest IV (J) [b3].nes | `d97ce43cc7c98d7b4b58d1f59984fc438914fa97384efd56532b63f0b9a3cad0` | INCONCLUSIVE |
+| M0001-000881 | Dragon Quest IV (J) [b3].nes | `d97ce43cc7c98d7b4b58d1f59984fc438914fa97384efd56532b63f0b9a3cad0` | PASS |
 | M0001-000895 | Dragon Warrior (U) (PRG0) [b1].nes | `d4f97c43ad3dc6777efc964c888dfe860b2637e136884a734724e999c795ded1` | PASS |
 | M0001-000896 | Dragon Warrior (U) (PRG0) [b2].nes | `db57325779df47efe7dd4a07c6ec34480bb1a552cde2050779b8c985eead5071` | PASS |
 | M0001-000897 | Dragon Warrior (U) (PRG0) [b3].nes | `d3b3c97aaf033b83aaa34d4063b9aefb058fa9f37307e6e100c43c83a82846b7` | PASS |
@@ -595,14 +569,14 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0001-001054 | Final Fantasy (J) [b1].nes | `a51712c6d618698b184e95d2b4ff6114430d0287f3680bac663a904a4d4f04aa` | PASS |
 | M0001-001055 | Final Fantasy (J) [b2].nes | `caa5fca4c9820cf1bdf6363dccf108dfa22b376f7349919e4b150c442de5b709` | INCONCLUSIVE |
 | M0001-001056 | Final Fantasy (J) [b3].nes | `e011c85dc7c8066cb450df885eb5864dfae463844fc09c4a79f36d1adc6f9faf` | PASS |
-| M0001-001057 | Final Fantasy (J) [b4].nes | `8ae01cacee40ea1d26eaa1d596df36d6905f96bd53620ef652bef4dc107fb58f` | INCONCLUSIVE |
+| M0001-001057 | Final Fantasy (J) [b4].nes | `8ae01cacee40ea1d26eaa1d596df36d6905f96bd53620ef652bef4dc107fb58f` | PASS |
 | M0001-001058 | Final Fantasy (J) [b5].nes | `b3b523b28eee65277a552bf26d055816d9207a045de934cb6a732eccef775fb7` | INCONCLUSIVE |
 | M0001-001083 | Final Fantasy (U) [b1].nes | `a22718e4470c3bd7816e5b8273ded46576a02acf87cc12b57913ee9f6c0a09b8` | PASS |
 | M0001-001113 | Final Fantasy I & II (J) [b1].nes | `af6d126fb3cef8d73b2f028a85d1026d023881355614e4daed62711bc324a2a4` | PASS |
 | M0001-001114 | Final Fantasy I & II (J) [b2].nes | `c30d744ce573c4dd5401d7bd9bd955cad46f2c37c0f3f05acfeec720ce4ea75f` | PASS |
 | M0001-001144 | Flying Warriors (U) [b1].nes | `56ded4def7937337eca4cf0d902ed45ea8504e5e3938fa42344c0a3820b89866` | INCONCLUSIVE |
 | M0001-001157 | Galg (J) [b2].NES | `929eeb294661b6b1af6efb781dd1b7712e2e7118b89905021e714f26c952b363` | INCONCLUSIVE |
-| M0001-001159 | Gambler Jiko Chuushin Ha 2 (J) [b1].nes | `8d20eaceef49af011def902e17a89717193290c6b479b8c2adf9b109e832e7cd` | INCONCLUSIVE |
+| M0001-001159 | Gambler Jiko Chuushin Ha 2 (J) [b1].nes | `8d20eaceef49af011def902e17a89717193290c6b479b8c2adf9b109e832e7cd` | PASS |
 | M0001-001161 | Game Party (J) [b1].nes | `66aa4081d566c86bd4e7ad1737c478d2f0f28a6ad0a157fca95476f795c9b6a1` | PASS |
 | M0001-001171 | Gekikame Ninja Den (J) [b1].nes | `d04c08bd6165293f9c5e1ee5e317f6aa5e8acabfd18f9f34f0dcfd1261ebff23` | PASS |
 | M0001-001173 | Gekitou Pro Wrestling!! - Toukon Densetsu (J) [b1].nes | `2c1613fd9b275a8a26a87e89a863c4dc0492fa77172801fa83c626baf77097b5` | PASS |
@@ -643,7 +617,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0001-001266 | Harlem Globetrotters (U) [b1].nes | `ceb85fcef27f9df61f47e8d1afb5bad0ddc02cea6c1c9d834b6a523f572c4504` | INCONCLUSIVE |
 | M0001-001267 | Harlem Globetrotters (U) [b2].nes | `83caedec29f5d52034a808bef3a95434c422ae22ecd42792b25a780c9f4a6445` | INCONCLUSIVE |
 | M0001-001268 | Harlem Globetrotters (U) [b3].nes | `ca97411f48c633c78c8571c1a6ae7dde4834f1750db9ce0e3d93efc7ce6499ba` | PASS |
-| M0001-001272 | Hatris (U) [b1].nes | `7f05cb20812d4c602f134fc0c2688e352042e0bdc6480aefe72284e04c93401b` | INCONCLUSIVE |
+| M0001-001272 | Hatris (U) [b1].nes | `7f05cb20812d4c602f134fc0c2688e352042e0bdc6480aefe72284e04c93401b` | PASS |
 | M0001-001275 | Heavy Shreddin' (U) [b1].nes | `e6f94ec340317ece94802b617b1a67e0b6311da15c700ddcbff70ef0f0b8315f` | PASS |
 | M0001-001276 | Heavy Shreddin' (U) [b2].nes | `7016ad392a59389f54978014cc760a0c0b2cb58005627ff7d0708f6560de94da` | PASS |
 | M0001-001277 | Heavy Shreddin' (U) [b3].nes | `dfd0631f86a9b75bf91f15938c4b9957ec4ec9d436ec51ca487f94dbe4d49457` | LOAD_FAIL |
@@ -665,12 +639,12 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0001-001379 | Igo Shinan '92 (J) [b2].nes | `9b4e4591e7b9d20f085545e6bf8ff89edf3ba16d78e56973adc8baf7fcd53914` | BAD_ROM |
 | M0001-001380 | Igo Shinan '92 (J) [b3].nes | `61c0590cba8dd829bd9df1d7cf11e750d232149e72daaa61d93a338aa2429be1` | LOAD_FAIL |
 | M0001-001389 | Ikari III (J) [b1].nes | `075be4b0dc8cec785d65d307b053241ab94beb5404987aa1fd95cac8a4818b80` | INCONCLUSIVE |
-| M0001-001390 | Ikari III (J) [b2].nes | `178aed050a9da5febc203ec1729148092ab09534e25abfd4359e5dd75f432099` | INCONCLUSIVE |
+| M0001-001390 | Ikari III (J) [b2].nes | `178aed050a9da5febc203ec1729148092ab09534e25abfd4359e5dd75f432099` | PASS |
 | M0001-001391 | Ikari III (J) [b3].nes | `d1b4a77913c7030a9d703cdc19ecb52ee2866f4154cf14038ff35e2cf3cea2e3` | PASS |
-| M0001-001392 | Ikari III (J) [b4].nes | `819aad93cc8e3840cf25c9693d2e48d7ec4d5aa3fbbb3fedf2c742db3b7e4466` | INCONCLUSIVE |
+| M0001-001392 | Ikari III (J) [b4].nes | `819aad93cc8e3840cf25c9693d2e48d7ec4d5aa3fbbb3fedf2c742db3b7e4466` | PASS |
 | M0001-001395 | Ikari III - The Rescue (U) [b1].nes | `e647afed9c5c0766279864e4862f2bc305da45b586b5a2f519a2002393740d22` | INCONCLUSIVE |
-| M0001-001396 | Ikari III - The Rescue (U) [b2].nes | `ef8386558830df47742112e3cfe403d08b390e52f6e87ed1f83ed414c5188fee` | INCONCLUSIVE |
-| M0001-001397 | Ikari III - The Rescue (U) [b3].nes | `bacbe2a91357df16bdffdfc46347b0192ebf081e909b635222219bbe4144626a` | INCONCLUSIVE |
+| M0001-001396 | Ikari III - The Rescue (U) [b2].nes | `ef8386558830df47742112e3cfe403d08b390e52f6e87ed1f83ed414c5188fee` | PASS |
+| M0001-001397 | Ikari III - The Rescue (U) [b3].nes | `bacbe2a91357df16bdffdfc46347b0192ebf081e909b635222219bbe4144626a` | PASS |
 | M0001-001402 | Ikari Warriors II - Victory Road (U) [b1].nes | `c3afb2a8f2bdde81e92f49ba5edcf54c90c00af182cf610e2560ed80d9b94935` | BAD_ROM |
 | M0001-001408 | Indiana Jones and the Last Crusade (U) (Taito) [b1].nes | `a313465ed56b5540e22c9e10d437b74ab8fb53a04012df006c15a3a0827c7240` | PASS |
 | M0001-001413 | Insector X (J) [hM01][b1].nes | `fd668396e46f8a259b1fcc23331670446385b962298bac01dc490f1f1ce5b07e` | INCONCLUSIVE |
@@ -910,9 +884,9 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0001-002247 | Snake's Revenge (U) [b3].nes | `6094fd3bd7038d6be1ca0598494bf27a21b751c10d7bb1800933811ae2ea02a6` | PASS |
 | M0001-002248 | Snake's Revenge (U) [b4].nes | `263f0342efe90a980aa0f0efca0ca988739a6c57aadad572c15adf609064ed7e` | PASS |
 | M0001-002249 | Snake's Revenge (U) [b5].nes | `37796edff44718ed64edf3d2268a4acc9489bfc091d2993b8824dd9a665e67e2` | PASS |
-| M0001-002255 | Snoopy's Silly Sports Spectacular (U) [b2].nes | `7082668537085da594f678d0d80e972ffc6aa1039546dc450dce810972d1c8b3` | INCONCLUSIVE |
-| M0001-002256 | Snoopy's Silly Sports Spectacular (U) [b3].nes | `55469922b37c44e310fd31e7feceb9cecf957f280e197fa0939ca8b8f88c2ec7` | INCONCLUSIVE |
-| M0001-002257 | Snoopy's Silly Sports Spectacular (U) [b4].nes | `ca5fd4e14e05a5f978e3ff628695a3cdbd66b4f9ff7ec597db008f0ff79275da` | INCONCLUSIVE |
+| M0001-002255 | Snoopy's Silly Sports Spectacular (U) [b2].nes | `7082668537085da594f678d0d80e972ffc6aa1039546dc450dce810972d1c8b3` | PASS |
+| M0001-002256 | Snoopy's Silly Sports Spectacular (U) [b3].nes | `55469922b37c44e310fd31e7feceb9cecf957f280e197fa0939ca8b8f88c2ec7` | PASS |
+| M0001-002257 | Snoopy's Silly Sports Spectacular (U) [b4].nes | `ca5fd4e14e05a5f978e3ff628695a3cdbd66b4f9ff7ec597db008f0ff79275da` | PASS |
 | M0001-002258 | Snoopy's Silly Sports Spectacular (U) [b5].nes | `6d2e275de31bef065618dbe534a7236549739f152128a4fb796c5a561ba88fe4` | LOAD_FAIL |
 | M0001-002259 | Snoopy's Silly Sports Spectacular (U) [b6].nes | `073f6a306151a7b6d48fdaa8488f78627fe1502c90f578ad769a2bb3a4813ed5` | GRAPHICS_FAIL |
 | M0001-002265 | Snow Bros (U) [b1].nes | `fb5ac27c1b122d6b33a0d2b82b468da60294f7855695a9e986ae11ca9283bc2b` | PASS |
@@ -921,7 +895,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0001-002274 | Softball Tengoku (J) [b1].nes | `2c789f58a7c194f37fe65cf8abdf3e2b561907bf9c6c39befe799a96df646bb6` | PASS |
 | M0001-002283 | Space Shuttle Project (U) [b1].nes | `2d2b94e891c8ca83c504e998e0f8834b2a44dc740e4a2f0c2ca28a74a51cbe7a` | PASS |
 | M0001-002284 | Space Shuttle Project (U) [b2].nes | `cc152a07457ce8f2a49ed14c418637e4b21589fe0cfddcdc4425f23bddd7f9b2` | PASS |
-| M0001-002291 | Square no Tom Sawyer (J) [b1].nes | `68ad25b2fb1be92bf12b351b1de10111217eb6c04e992c06196141b4bbd4ea67` | INCONCLUSIVE |
+| M0001-002291 | Square no Tom Sawyer (J) [b1].nes | `68ad25b2fb1be92bf12b351b1de10111217eb6c04e992c06196141b4bbd4ea67` | PASS |
 | M0001-002295 | Stealth ATF (U) [b1].nes | `ea0b8b04f3fabb76e9b14f1d42f45d25c1355c2d422b4ed2d6a4606c467bf961` | PASS |
 | M0001-002296 | Stealth ATF (U) [b2].nes | `5a5261b434805ae35b7ebd9fad955b60cfd6b4ac77e797eb3e4b3fff46588b03` | INCONCLUSIVE |
 | M0001-002297 | Stealth ATF (U) [b3].nes | `dd2aa2826a01d275c7de3271c6da9eefeade25bd8aa853b7bd577d2c3eb63772` | INCONCLUSIVE |
@@ -961,7 +935,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0001-002413 | Tao (J) [b1].nes | `6fdc420b1bc90b94797684dcc587996014430390b24fbba966464c8bb600c3ad` | PASS |
 | M0001-002414 | Tao (J) [b2].nes | `498face8366a8d8977fe8c6c426b07717d02dda7ae3622f4e435b338ae62220b` | PASS |
 | M0001-002415 | Tao (J) [b3].nes | `5317b26bf0e4dccc597493a65a0a9ce312ec2ce835d4c8666565f864a24c690c` | PASS |
-| M0001-002419 | Target Renegade (U) [b1].nes | `933b75b55248904ed0b9fbbefa38248a950b686fe22d3a874987b0cb404a60f9` | INCONCLUSIVE |
+| M0001-002419 | Target Renegade (U) [b1].nes | `933b75b55248904ed0b9fbbefa38248a950b686fe22d3a874987b0cb404a60f9` | PASS |
 | M0001-002427 | Tatakae!! Rahmen Man - Sakuretsu Choujin 102 Gei (J) [b1].nes | `b91ac2e58077684f68bd5f9446791d7ab3f5d8304620e6a403f2e4109acc5834` | INCONCLUSIVE |
 | M0001-002428 | Tatakae!! Rahmen Man - Sakuretsu Choujin 102 Gei (J) [b2].nes | `37ec7e7b50b1e22c9a2a8e93c968f873a50ddd35cf07b00391cf04f70686ade2` | INCONCLUSIVE |
 | M0001-002436 | Tecmo Bowl (U) (PRG0) [b1].nes | `6be4ffd1814ab041d81b28524a6ec36420edc047e20ff7ea7779ed8788f83d08` | PASS |
@@ -1022,7 +996,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0001-002576 | Ultima - Kyoufu no Exodus (J) [b3].nes | `978e2deb16a0ad81119352d76e188678fabf37c8268e2a7968dd9fa5f15c042f` | PASS |
 | M0001-002577 | Ultima - Kyoufu no Exodus (J) [b4].nes | `d712a9466db6ef506770da8231fd2c2673e5a83035c95b5ed845d092b02efb22` | INCONCLUSIVE |
 | M0001-002579 | Ultima - Quest of the Avatar (U) [b1].nes | `21d6bf838a9b409ced430e009a073e419770a93853e8a4a8f2f560f2fdf46317` | PASS |
-| M0001-002583 | Ultima - Warriors of Destiny (U) [b1].nes | `5df54ff6164e88abaac31db64caebe0fb126dce55af669fa799237f507914938` | INCONCLUSIVE |
+| M0001-002583 | Ultima - Warriors of Destiny (U) [b1].nes | `5df54ff6164e88abaac31db64caebe0fb126dce55af669fa799237f507914938` | PASS |
 | M0001-002590 | Untouchables, The (U) [b1].nes | `d071bff14717a97d739aa49de2cfa480198aaa466b848ef7a4f05f164b5e3662` | PASS |
 | M0001-002591 | Untouchables, The (U) [b2].nes | `b4239c264ef2eb703a38b0e8d9f50f79bb00f9be8f4a7d99aa46c65c8e112e6f` | LOAD_FAIL |
 | M0001-002592 | Untouchables, The (U) [b3].nes | `0babebd262796993ae2062046c463d565d82c6dfff4ac7fb6a50989c1173e652` | PASS |
@@ -1415,7 +1389,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0003-000601 | Stadium Events (U) [b2].nes | `fdbcd4ee6d90bf977173e15757378a65606c85f994a4f68a825e10fea562a7a9` | PASS |
 | M0003-000608 | Star Soldier (J) [b1].nes | `16eddf42cdbe8902ab2c8346e2decd189bdf2e008177a951ab0e78def8eb96a9` | PASS |
 | M0003-000621 | Super Chinese (J) [hM03][b1].nes | `89967d4911c397f0f6f657333997eac9fcf9f4dba37619d234e8e04efbc47164` | GRAPHICS_FAIL |
-| M0003-000624 | Super Fighter Demo (PD) [b1].nes | `735a7c69a12d3b845e5375dc5a7f25d013c9c5297e0ce5bbfc416d33ed3152df` | INCONCLUSIVE |
+| M0003-000624 | Super Fighter Demo (PD) [b1].nes | `735a7c69a12d3b845e5375dc5a7f25d013c9c5297e0ce5bbfc416d33ed3152df` | GRAPHICS_FAIL |
 | M0003-000628 | Super Team Games (U) [b1].nes | `135b21b4d25c3468dbff92b3aeac9192d380e29a98f091b1e540d6484dc47b68` | PASS |
 | M0003-000632 | T&C Surf Design (U) [b1].nes | `e02e038aa9af1c1940c5d971f0102ffb834930d2799a04dfab81956e967a6616` | PASS |
 | M0003-000633 | T&C Surf Design (U) [b2].nes | `16a5ba322f27f3511a58dc9d7bd5801d9653e69f926052eb451301974f0e03c2` | PASS |
@@ -1442,7 +1416,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0003-000711 | Urusei Yatsura - Lum no Wedding Bell (J) [hM03][b4].nes | `f23154c8a404ccf1d2e494aa61818abfc949f1c72a51c1cc59be430cb5893db7` | PASS |
 | M0003-000713 | VS Super Mario Bros. (VS) [b3].nes | `265ba0308f1e87ee583466843477aa84648983ebaa998427a282e7457b115c17` | PASS |
 | M0003-000720 | Yie Ar Kung-Fu (J) (V1.4) [b3].nes | `8929e5a848610bd501cfe9ee92e9930b78a7521de2561919a680e30aeeeff063` | PASS |
-| M0004-000001 | 1999 - Hore, Mitakotoka! Seikimatsu (J) [b1].nes | `b233794a91fc4aa2ff13d227a06e96d21a83ea06c1950104492cd36901166c7b` | INCONCLUSIVE |
+| M0004-000001 | 1999 - Hore, Mitakotoka! Seikimatsu (J) [b1].nes | `b233794a91fc4aa2ff13d227a06e96d21a83ea06c1950104492cd36901166c7b` | PASS |
 | M0004-000009 | 8 Eyes (U) [b1].nes | `12f3254550883c0f5342a2fb8996b5ae2906243580e0fc41f6c3fbbc75a93caf` | PASS |
 | M0004-000010 | 8 Eyes (U) [b2].nes | `a483323b5f77101458000d7165ed3c58c6240ea37589331ca0c437d90b1a07fa` | PASS |
 | M0004-000027 | Advanced Dungeons & Dragons - Hillsfar (J) [b2].nes | `bc51b6f9ff2be71f97f14d39de60b1ff0da7071f57c006369afd2dd268b4f6f1` | INCONCLUSIVE |
@@ -1464,9 +1438,9 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-000057 | Akira (J) [hM04][b1].nes | `3a3749eb341f356d19ff916375567f480ab3d2be26141e37a06bfe5fd921abf1` | BAD_ROM |
 | M0004-000058 | Akira (J) [hM04][b2].nes | `a23b74962fea45b192b0c72ba26d40918f8452a5905b7fd46bae9e4b1060c610` | PASS |
 | M0004-000059 | Akuma no Shoutaijou (J) [b1].nes | `a7365e2378cc5cb40aa0df8bbf365bb91c7abf37d1af6917a64855e6b0e57dff` | PASS |
-| M0004-000066 | Alien 3 (U) [b1].nes | `e4777c574fc99325c3bb0b62c04d78875a51662b595731724ec04469ea3893ac` | INCONCLUSIVE |
-| M0004-000067 | Alien 3 (U) [b2].nes | `fe1a912f50e703641b043069660a8a4f25ef621dcbd13f65598cfcaca9d2838f` | INCONCLUSIVE |
-| M0004-000068 | Alien 3 (U) [b3].nes | `40cd2cbcf334473e702ebeb11077426c178b9700153bdb44748d8392313f05aa` | INCONCLUSIVE |
+| M0004-000066 | Alien 3 (U) [b1].nes | `e4777c574fc99325c3bb0b62c04d78875a51662b595731724ec04469ea3893ac` | PASS |
+| M0004-000067 | Alien 3 (U) [b2].nes | `fe1a912f50e703641b043069660a8a4f25ef621dcbd13f65598cfcaca9d2838f` | PASS |
+| M0004-000068 | Alien 3 (U) [b3].nes | `40cd2cbcf334473e702ebeb11077426c178b9700153bdb44748d8392313f05aa` | PASS |
 | M0004-000072 | America Oudan Ultra Quiz - Shijou Saidai no Tatakai (J) [b1].nes | `eb8ee6c577f185e6b07d3aea1644f51fe8f6dc55ccc439da44a42e1aff99eb89` | PASS |
 | M0004-000076 | Asmik-kun Land (J) [b1].nes | `138c3ac51cef63616c5ce9a0b56e02a25f205c2228efe9cce09420e9a78ca2e1` | PASS |
 | M0004-000077 | Asmik-kun Land (J) [b2].nes | `9665716b9fcbe9ee87ed1a07a8c5e0f045289960b999e1fdf2b78d5d2d5af417` | PASS |
@@ -1478,10 +1452,10 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-000090 | Astyanax (U) [b2].nes | `4fa7a8d67c7afdac00d63bd97a63a204c14d4402e548895b8d4696d24ad09d62` | PASS |
 | M0004-000091 | Astyanax (U) [b3].nes | `ac8f7de62b55a4113dcaf1055eab4cd939c30d316474af8a2fe566d265a9083d` | PASS |
 | M0004-000094 | Atari RBI Baseball (VS) [b1].nes | `740cb66b2f9f4639374a36ff2c791450d166cceba5b58d4ebf71067f9052845b` | PASS |
-| M0004-000097 | Bad Dudes (U) [b1].nes | `b229e44fcd92b4425086485e8dd1375f7fa3a649d5ca7d36144b9d97164d63f3` | INCONCLUSIVE |
-| M0004-000098 | Bad Dudes (U) [b2].nes | `0f078084cb06c8c05a3b9696fbd511157e4668162e244eb8600c1561883b0ee7` | INCONCLUSIVE |
-| M0004-000099 | Bad Dudes (U) [b3].nes | `f2954afca08daf99a695ac2c236d314f684a023c92bf9c1b1e329a03bac6954b` | INCONCLUSIVE |
-| M0004-000100 | Bad Dudes (U) [b4].nes | `1ffb162e086870d1ebf8dfc01d1e7d042587f84cb5bae25475b835b2e0120b51` | INCONCLUSIVE |
+| M0004-000097 | Bad Dudes (U) [b1].nes | `b229e44fcd92b4425086485e8dd1375f7fa3a649d5ca7d36144b9d97164d63f3` | PASS |
+| M0004-000098 | Bad Dudes (U) [b2].nes | `0f078084cb06c8c05a3b9696fbd511157e4668162e244eb8600c1561883b0ee7` | PASS |
+| M0004-000099 | Bad Dudes (U) [b3].nes | `f2954afca08daf99a695ac2c236d314f684a023c92bf9c1b1e329a03bac6954b` | PASS |
+| M0004-000100 | Bad Dudes (U) [b4].nes | `1ffb162e086870d1ebf8dfc01d1e7d042587f84cb5bae25475b835b2e0120b51` | PASS |
 | M0004-000105 | Bakushou!! Ai no Gekijou (J) [b1].nes | `c2299ae86199d8457224bbae85399ae8f93ce674e47e2f97c3ab90a79e6fb0f3` | PASS |
 | M0004-000108 | Bakushou!! Jinsei Gekijou 3 (J) [p1][hM04][b1].nes | `b40119da80cd87179e7c481555ee4f0d97e7f5c081201c734b2496541ed6c72d` | GRAPHICS_FAIL |
 | M0004-000109 | Bakushou!! Jinsei Gekijou 3 (J) [p1][hM04][b2].nes | `89fc3102d9ed75e82e1c5c308622317a350227fc0f3ddc61059e5c4490917e69` | LOAD_FAIL |
@@ -1514,9 +1488,9 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-000177 | Blackman 2 (SMB2 Hack) [b1].nes | `40b6461e3772a66ec654dc4dc35ea700fb2428984d1b47d4e45e32c593376022` | PASS |
 | M0004-000178 | Blackman 2 (SMB2 Hack) [b2].nes | `67b8a82617bcdfadae4e36738e5549a693089f650dba3317d2c2deb71ec6590a` | PASS |
 | M0004-000181 | Blob Bros 2 (SMB3 Hack) [b1].nes | `b8f5ba983d64c53e61cf3461768055b24a6565789379a5d1179336a6dbd1e2ff` | PASS |
-| M0004-000183 | Bloody City (River City Ransom Hack) [b1].nes | `f8628be70c953c91de0dd4d1f25072a94b39192aedf8392c0d6012121421df65` | INCONCLUSIVE |
+| M0004-000183 | Bloody City (River City Ransom Hack) [b1].nes | `f8628be70c953c91de0dd4d1f25072a94b39192aedf8392c0d6012121421df65` | PASS |
 | M0004-000187 | Blue Marlin, The (U) [b1].nes | `859f4be7185028d8be29585c518bfc49613464a2705039d7f9ae36f86d0d09c8` | INCONCLUSIVE |
-| M0004-000188 | Blue Marlin, The (U) [b2].nes | `f9c827be7f273c7a1a03249ac16b7a8ee20df7719b02d3566f7cd0286ef055d9` | INCONCLUSIVE |
+| M0004-000188 | Blue Marlin, The (U) [b2].nes | `f9c827be7f273c7a1a03249ac16b7a8ee20df7719b02d3566f7cd0286ef055d9` | PASS |
 | M0004-000196 | Blue Shadow (E) [b1].nes | `b1169274038cdb922f210058bfa40cf1b7925b0826582e9e91e4e574b7eab38c` | PASS |
 | M0004-000199 | Bo Jackson Baseball (U) [b1].nes | `6c203b23e4e30040730f59d4a1400d0521abbfdeeb272fa3ed580b001de16c6c` | PASS |
 | M0004-000200 | Bo Jackson Baseball (U) [b2].nes | `94e6dcad1a2019e43fef04b76eccefddbc9a8cbc4111dce063d823161c5da13d` | PASS |
@@ -1555,12 +1529,12 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-000300 | Chibi Maruko-Chan - Uki Uki Shopping (J) [hM04][b3].nes | `c162937f2c4ddb017eb9a689b8512dfc1ab42ce926b18e0e28e68d95505d502d` | GRAPHICS_FAIL |
 | M0004-000302 | Chitei Senkuu Vazorudaa (J) [b1].nes | `3e0392e89ae69dda94beb1f9e35f7cd10b8e9f51806804da441a9966f4f2f49a` | PASS |
 | M0004-000303 | Chitei Senkuu Vazorudaa (J) [b2].nes | `d16ec9b5bda095f613c77516df459e3a01262eee5aff6ecc33bd364fa452b9ca` | PASS |
-| M0004-000307 | Cliffhanger (U) [b1].nes | `e5ae05e93c1c5de347c79ad319d4359cf9272c2e4f7b3ecc8fe5ba6755d71569` | INCONCLUSIVE |
+| M0004-000307 | Cliffhanger (U) [b1].nes | `e5ae05e93c1c5de347c79ad319d4359cf9272c2e4f7b3ecc8fe5ba6755d71569` | PASS |
 | M0004-000313 | Code Name - Viper (U) [b1].nes | `7411adbc72ae59cb756bf63b5e3e2b8d7ff68032bf3fdfde99adf15189b84908` | PASS |
 | M0004-000314 | Code Name - Viper (U) [b2].nes | `a5453e1276b7053814993dd758a77dd39a21969e10cf4fd9841a0b0212652107` | PASS |
 | M0004-000323 | Conquest of the Crystal Palace (U) [b1].nes | `6115b9affbc6693f48d8a9bec014a7450978287c3a93d8e6cc856be771e6d035` | PASS |
 | M0004-000330 | Contra Force (U) [p1][b1].nes | `95d4f74c3bd8366bafa2706dbdead2dc6b0e4bd3f81a176df23ea4b0bdecb216` | PASS |
-| M0004-000335 | Cosmic Epsilon (J) [b1].nes | `9a97709a5c2fdc13d12cf99ce42a3193e7c0f8ac0ed5db83a16fc767b9654b3d` | INCONCLUSIVE |
+| M0004-000335 | Cosmic Epsilon (J) [b1].nes | `9a97709a5c2fdc13d12cf99ce42a3193e7c0f8ac0ed5db83a16fc767b9654b3d` | PASS |
 | M0004-000340 | Crash 'n the Boys - Street Challenge (U) [b1].nes | `c5819cb872f86a0bfa33535521a235b1725e3824b8376b29d5fe64aaf3ac0520` | PASS |
 | M0004-000344 | Crisis Force (J) [hM04][b1].nes | `efac1095fcfccf8e9e45b649df8426c66e9f4d2ff1dbc96a53a75123298d8a48` | BAD_ROM |
 | M0004-000345 | Crisis Force (J) [hM04][b2].nes | `a72858c604a6acb2bebbf2c8152f59af6d2070538de6b2ed4f34bff328b80735` | PASS |
@@ -1578,8 +1552,8 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-000373 | Daikaijuu Deburas (J) [b1].nes | `8ca65f7f4206a038ab29559c8732bc03cad42f47a3791321ea75d4b332ce33b6` | PASS |
 | M0004-000374 | Daikaijuu Deburas (J) [b2].nes | `023ea6b147e98c8dcf6bf1ac3261fce5e6210dc2dc7c4beec03d66983ee10c8c` | PASS |
 | M0004-000377 | Daiku no Gen San (J) [b1].nes | `83aa2c8dc3b7087b67e073e68e672ab510b8888c13d14ea4f0a64edf74595c6d` | PASS |
-| M0004-000387 | Defenders of Dynatron City (U) [b1].nes | `ebf4e5c88cde54cbe672bf81895e488c3bd148cedde7a4fb709e0d4aeea18b16` | INCONCLUSIVE |
-| M0004-000388 | Defenders of Dynatron City (U) [b2].nes | `acece6d9c1d0c57d0d15eea3a25fe7b9b8af99dba816c7d69a300d16cf4b9b80` | INCONCLUSIVE |
+| M0004-000387 | Defenders of Dynatron City (U) [b1].nes | `ebf4e5c88cde54cbe672bf81895e488c3bd148cedde7a4fb709e0d4aeea18b16` | PASS |
+| M0004-000388 | Defenders of Dynatron City (U) [b2].nes | `acece6d9c1d0c57d0d15eea3a25fe7b9b8af99dba816c7d69a300d16cf4b9b80` | PASS |
 | M0004-000392 | Deja Vu (SW) [b1].nes | `8ce5471cd73595ed263dced5cee42a85caaed7086dbf0ddb2ec5e23cf0bb3822` | GRAPHICS_FAIL |
 | M0004-000393 | Deja Vu (SW) [b2].nes | `07565cf6a4b0429b39c71d4aee01948363adbdf322b5a8e0d99c73e41afa4e95` | PASS |
 | M0004-000395 | Deja Vu (U) [b1].nes | `4a2831896578a1f0c0cc524908c020a0cc750221369d606db624257927b3d86d` | PASS |
@@ -1591,22 +1565,22 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-000412 | Dirty Harry (U) [b2].nes | `81c14e272f995368f76b72c32ddcc5dea603118f77583af8aeaf012a7088c7b1` | LOAD_FAIL |
 | M0004-000413 | Dirty Harry (U) [b3].nes | `9574404a73b21a3685233f2dd0318afbf97f014d7ddc6423324ef4776f4938e9` | PASS |
 | M0004-000414 | Dirty Harry (U) [b4].nes | `0458f6cd6c603dc1cfe37fb996772ab235ea40f935c84123ddbef298c67c92e9` | LOAD_FAIL |
-| M0004-000422 | Doki! Doki! Yuuenchi (J) [b1].nes | `3f49c47886de6e82e4fbfdd94146dfec194fc9f0ac16a548b05ecacc4f14603c` | INCONCLUSIVE |
-| M0004-000423 | Doki! Doki! Yuuenchi (J) [b1][T+Eng1.1_NoTalent].nes | `ff3e996a5dad7079dcc9502ea95400ab91fd1b1b2e5a7dade72c1fb952cd7adf` | INCONCLUSIVE |
-| M0004-000424 | Doki! Doki! Yuuenchi (J) [b1][T-Eng1.0_NoTalent].nes | `8dd15202bbb11dc21f21859c91d8a7e51e67479e5b3c51a669ca0d24cd6255cf` | INCONCLUSIVE |
-| M0004-000427 | Doki! Doki! Yuuenchi (J) [b2].nes | `ce9b3be4beb615f5674ee39dc97ee288d1496f3b3f852bb866adafd0e84cb669` | INCONCLUSIVE |
+| M0004-000422 | Doki! Doki! Yuuenchi (J) [b1].nes | `3f49c47886de6e82e4fbfdd94146dfec194fc9f0ac16a548b05ecacc4f14603c` | PASS |
+| M0004-000423 | Doki! Doki! Yuuenchi (J) [b1][T+Eng1.1_NoTalent].nes | `ff3e996a5dad7079dcc9502ea95400ab91fd1b1b2e5a7dade72c1fb952cd7adf` | PASS |
+| M0004-000424 | Doki! Doki! Yuuenchi (J) [b1][T-Eng1.0_NoTalent].nes | `8dd15202bbb11dc21f21859c91d8a7e51e67479e5b3c51a669ca0d24cd6255cf` | PASS |
+| M0004-000427 | Doki! Doki! Yuuenchi (J) [b2].nes | `ce9b3be4beb615f5674ee39dc97ee288d1496f3b3f852bb866adafd0e84cb669` | PASS |
 | M0004-000435 | Double Dragon II - The Revenge (U) [b1].nes | `f5b42ed148fb328133f947afcc0947cb6e4da30a0c95c24c3cc2bb4ed6a6e10d` | PASS |
 | M0004-000436 | Double Dragon II - The Revenge (U) [b2].nes | `14db41abf0a17ac176e09136502f11851cb0e4866d3d0e1507255183c2964889` | PASS |
 | M0004-000439 | Double Dragon II - The Revenge (U) [p1][b1].nes | `58720c716c99d8504fb4b65548b422066af407d5067527d95827a32c6d26257a` | LOAD_FAIL |
-| M0004-000447 | Double Dragon III - The Sacred Stones (U) [b1].nes | `582b567382cc203df11f4012101a70598635e1665106ee2f8c1a3d6dc1441750` | INCONCLUSIVE |
+| M0004-000447 | Double Dragon III - The Sacred Stones (U) [b1].nes | `582b567382cc203df11f4012101a70598635e1665106ee2f8c1a3d6dc1441750` | PASS |
 | M0004-000448 | Double Dragon III - The Sacred Stones (U) [b2].nes | `42933b4eeac0af0b348042c8f4c9b51be286f80d540058d80d13142ef6d6ce52` | BAD_ROM |
 | M0004-000449 | Double Dragon III - The Sacred Stones (U) [b3].nes | `9db2851b7d17745d84f9ae67ef101be2489b1f3c90b7f575d908399ab2354167` | BAD_ROM |
 | M0004-000450 | Double Dragon III - The Sacred Stones (U) [b4].nes | `cd5f862773b16190964bff369d4f58c918b35139dad15f49f51250acc68ed78a` | LOAD_FAIL |
-| M0004-000451 | Double Dragon III - The Sacred Stones (U) [b5].nes | `81179d472b943bb5a84b50dea9df169d03d627b575a6ec8e09260a1116dce0f8` | INCONCLUSIVE |
-| M0004-000469 | Downtown Special - Kunio-kun no Jidaigeki Dayo Zenin Shuugou! (J) [b1].nes | `da313953499c47dfa011f1dc3165447ba0c0c8182f24c1a366827ab229830727` | INCONCLUSIVE |
+| M0004-000451 | Double Dragon III - The Sacred Stones (U) [b5].nes | `81179d472b943bb5a84b50dea9df169d03d627b575a6ec8e09260a1116dce0f8` | PASS |
+| M0004-000469 | Downtown Special - Kunio-kun no Jidaigeki Dayo Zenin Shuugou! (J) [b1].nes | `da313953499c47dfa011f1dc3165447ba0c0c8182f24c1a366827ab229830727` | PASS |
 | M0004-000475 | Dragon Buster II - Yami no Fuuin (J) [b1].nes | `fdd0d7cc5a03a0ac760940152cd1889bdc3b15d97603ce44e3c54bdce11e35fb` | PASS |
 | M0004-000479 | Dragon Slayer 4 - Drasle Family (J) [b1].nes | `76a8f2c60d1afa66e27ac54c8ade740070fdf9e7bf75cda1a1a84438bd45d6ae` | PASS |
-| M0004-000480 | Dragon Slayer 4 - Drasle Family (J) [b2].nes | `eecd38abded96728eee8cfbd86a9b2dd12cef7b28ad66f3862757d947b72c8cf` | INCONCLUSIVE |
+| M0004-000480 | Dragon Slayer 4 - Drasle Family (J) [b2].nes | `eecd38abded96728eee8cfbd86a9b2dd12cef7b28ad66f3862757d947b72c8cf` | PASS |
 | M0004-000487 | Dragon's Lair (J) [b1].nes | `76c2b1d5b00953e453b25a32b78c67fc0a1873000257c4c288aa4a54f39083b0` | PASS |
 | M0004-000494 | Earthbound (U) (Prototype) [b1].nes | `f0d8b654689ab6307758c3ffd5c8284efdff143c7f6cf4a5cfc7752d4d166a52` | PASS |
 | M0004-000502 | Earthbound Zero (Demiforce v1.01 Hack-1) (U) [b1].nes | `0eaebafd5cecee5d779da59896955003570a7d6eed8b8db416f3d70c8458b899` | BAD_ROM |
@@ -1634,8 +1608,8 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-000641 | Fuzzical Fighter (J) [b1][T+Eng1.00b_WakdHacks].nes | `f79e84bd3ea73fe6f31c5adcf1e8bf1b2c82dd7f3243b9066aab64c737fe6f12` | PASS |
 | M0004-000642 | Fuzzical Fighter (J) [b2].nes | `78c0b59917654c50164e32eeca459c290b8e3e5f7ba6dffe7124141e4efce236` | PASS |
 | M0004-000647 | G.I. Joe (U) [T+Spa_Chilensis][b1].nes | `61aaa826ec1fc61fa1d7cffcf08ca6c31513bed177fe50ab4a3034a6de9c31b4` | INCONCLUSIVE |
-| M0004-000650 | G.I. Joe - The Atlantis Factor (U) [b1].nes | `d330ce8d1d34e082de7e6bb8a2ef05d49bd20565fa8b448218cbb44b4450da09` | INCONCLUSIVE |
-| M0004-000651 | G.I. Joe - The Atlantis Factor (U) [b2].nes | `42601885da38caf3bf51809ced686f1cf1718708e3d8b46162eabbe558d26c3a` | INCONCLUSIVE |
+| M0004-000650 | G.I. Joe - The Atlantis Factor (U) [b1].nes | `d330ce8d1d34e082de7e6bb8a2ef05d49bd20565fa8b448218cbb44b4450da09` | PASS |
+| M0004-000651 | G.I. Joe - The Atlantis Factor (U) [b2].nes | `42601885da38caf3bf51809ced686f1cf1718708e3d8b46162eabbe558d26c3a` | PASS |
 | M0004-000654 | Galaxy 5000 (U) [b1].nes | `09cb8e7b3045a9031c987526818171110f30030a67c80334afbb4345c262e101` | PASS |
 | M0004-000655 | Galaxy 5000 (U) [b2].nes | `bfe189d5ef6b003b9187786b0cbe665cfebbb5c12976fc5735f6b2cbc33046cf` | INCONCLUSIVE |
 | M0004-000656 | Galaxy 5000 (U) [b3].nes | `ffa999b67e154b25ebd25609c57422f85bb93efa3e8d8ff5773f4930282df9e4` | PASS |
@@ -1717,10 +1691,10 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-000892 | Jungle Book, The (U) [b1].nes | `15ed664a18b9dc945d23baf2e0d3edd9763b78d8d7bf8f6ff2adf5be11954ea5` | PASS |
 | M0004-000893 | Jungle Book, The (U) [b2].nes | `a4194fe977a200bf98a4c3b83200035ac33b4b4cd9a08b352fd5299f7001b8a9` | PASS |
 | M0004-000894 | Jungle Book, The (U) [b3].nes | `70362a6984120e988db1326df38ae7a1336bb556856643ac520a5e4bcc83b39b` | PASS |
-| M0004-000899 | Jurassic Park (U) [b1].nes | `3184b150c6e5b2f12d2ba0ffb333d4a92492dd323359d9c12db572eee3c862b0` | INCONCLUSIVE |
+| M0004-000899 | Jurassic Park (U) [b1].nes | `3184b150c6e5b2f12d2ba0ffb333d4a92492dd323359d9c12db572eee3c862b0` | PASS |
 | M0004-000903 | Juuouki (J) [b1].nes | `a817d830ef871ab9099e162da52762d9885ac75d644f8492661ba3c875117098` | PASS |
 | M0004-000904 | Juuouki (J) [b2].nes | `87357d15b29ce6bdc3d86cbc3639fa0be5652677be4fddb59ba990571cbfc46f` | INCONCLUSIVE |
-| M0004-000906 | Juuryoku Soukou Metal Storm (J) [b1].nes | `9faf96a264fa3103d25049f83065755c7d50a9488858d7cbe0511cc6782159b9` | INCONCLUSIVE |
+| M0004-000906 | Juuryoku Soukou Metal Storm (J) [b1].nes | `9faf96a264fa3103d25049f83065755c7d50a9488858d7cbe0511cc6782159b9` | PASS |
 | M0004-000921 | Kage (J) [b1].nes | `3ede04a9145cc9dbb5613e2afdf05c6c8ab77ecc2cc286a708153dfe8b3cae9d` | PASS |
 | M0004-000924 | Kagerou Densetsu (J) [b1].nes | `1800f2f9ad645fe2fc8e14b3b73fd24dfbe6c4030933d4dd307b46a31552061f` | PASS |
 | M0004-000927 | Kaijuu Monogatari (J) [hM04][b1].nes | `699463a269aaccf08a66e6cc3bd681de7625641e5038607acbce9f1d57ead90e` | LOAD_FAIL |
@@ -1786,7 +1760,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-001144 | Mario is Missing! (U) [b1].nes | `f77e495e9512111f294218085034d6665afeb661123ffb2a493a5da9b93e7839` | PASS |
 | M0004-001145 | Mario is Missing! (U) [b2].nes | `f6a30a60d834af3e03bd758a9e811cf7b407facc99c40fb3aff6a3a338b2379b` | PASS |
 | M0004-001149 | Mario's Time Machine! (U) [b1].nes | `e9875e46fdf5e24f8b937c7019760b68111116cd03038b6adfa6491618bd3b98` | PASS |
-| M0004-001152 | Masuzoe Youichi - Icchou Made Famicom (J) [b1].nes | `27f4b0bc530d794899ed5b59abe48ab10ec6bcca7d9d0310250a8ee853750c42` | INCONCLUSIVE |
+| M0004-001152 | Masuzoe Youichi - Icchou Made Famicom (J) [b1].nes | `27f4b0bc530d794899ed5b59abe48ab10ec6bcca7d9d0310250a8ee853750c42` | PASS |
 | M0004-001153 | Masuzoe Youichi - Icchou Made Famicom (J) [b2].nes | `da178207f6b4543b57ae004b7cdf74f62882010c5046245aa7df7f307e173719` | LOAD_FAIL |
 | M0004-001160 | Max Warrior - Wakusei Kaigenrei (J) [b1].nes | `f9504fde06884270076182c48d7f092245a18d3dd61ce7ed2496e2a831309865` | PASS |
 | M0004-001174 | Mega Man 3 (U) [b1].nes | `978a8917a7c890689e173c7b160712014f063ae5dacb4da91cc0182b2d07d09c` | PASS |
@@ -1858,7 +1832,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-001450 | Noah's Ark (E) [b2].nes | `37cd9c02abbcb25ec53572165b92fbbe67a1a96bd6e9b9c675c324e3e9f325c4` | INCONCLUSIVE |
 | M0004-001454 | North & South (U) [b1].nes | `a53f8ca265a600e6db188710764669afcf65a93619fb71148ca95c3ea65e50ee` | INCONCLUSIVE |
 | M0004-001455 | North & South (U) [b2].nes | `4b028f1238bbfa03860ad5e25dea34dbd53cc8931d0328f3fb1774309f2d5afb` | INCONCLUSIVE |
-| M0004-001456 | North & South (U) [b3].nes | `ae992bcd1e48d1557902417c9cc60c1fcad313d15f19347ff4e7a85bfac2b20d` | INCONCLUSIVE |
+| M0004-001456 | North & South (U) [b3].nes | `ae992bcd1e48d1557902417c9cc60c1fcad313d15f19347ff4e7a85bfac2b20d` | PASS |
 | M0004-001457 | North & South (U) [b4].nes | `2592af48867a4127da05d8d62a9be91fbf464268d34965ff64f4393820994670` | BAD_ROM |
 | M0004-001467 | Pac-Mania (U) [b1].nes | `e0674b948e4dfba7ac29ac11cb05a46e8f0db29f5d7c78f65d7ad18518175ec8` | PASS |
 | M0004-001471 | Pachi-Slot Adventure 2 - Sorotta Kun no Pachi Slot Tanteidan (J) [b1].nes | `f1e6987822af5e9f88d29370d375ef2970d18f1869e42adae29df14194ad1c67` | PASS |
@@ -1898,7 +1872,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-001583 | R.B.I. Baseball 3 (U) [b1].nes | `6234715f8133d6dde33f0a04a5925712c4795f6a7d2982f1a2d2cacdc6f35165` | PASS |
 | M0004-001584 | R.B.I. Baseball 3 (U) [b2].nes | `8f9d7ea1b7e70d3b668c868e8eb3cf9163b81f808ae892c4039bd07f061cabd6` | PASS |
 | M0004-001585 | R.B.I. Baseball 3 (U) [b3].nes | `8390cc0de6215a8176f4890568edd5469f35600ac250a42b967830053f4c9f40` | PASS |
-| M0004-001588 | RPG Jinsei Game (J) [b1].nes | `b63f819f2e01bf2c122bdaf465eaab1d12328cf16c223840868eddf088e848d9` | INCONCLUSIVE |
+| M0004-001588 | RPG Jinsei Game (J) [b1].nes | `b63f819f2e01bf2c122bdaf465eaab1d12328cf16c223840868eddf088e848d9` | PASS |
 | M0004-001593 | Rad Racer 2 (U) [b1].nes | `b7eba9f1a8fa8d3d7085135ef50054104f75b8e50d5413ffe8fe5a3ca7785480` | PASS |
 | M0004-001594 | Rad Racer 2 (U) [b2].nes | `fc6321fea96db3395cf2dbd7187124c89b0da513184f0fcc8bf0015d4a6dcf88` | PASS |
 | M0004-001595 | Rad Racer 2 (U) [b3].nes | `2704869c8a9fb48c42bccdee40e163509ab8af326ab19ba5b49bb3b27dad170f` | PASS |
@@ -1966,7 +1940,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-001796 | Shatterhand (U) [b2].nes | `d9bb864a80838d4ce65f8e39c024d52e482544e0dce139ddaac5a855b8bd2fae` | PASS |
 | M0004-001807 | Silver Surfer (U) [b1].nes | `2b92b018e1559fb26f3267d739d3d45f6b060f97a55e3c71cd287f093ee6cbed` | PASS |
 | M0004-001811 | Simpsons, The - Bart Vs. the World (U) [b1].nes | `4167d6e2c6aab835c2d080f1d2abc16f873016b209066b763e36fe6d092c209c` | PASS |
-| M0004-001815 | Simpsons, The - Bartman Meets Radioactive Man (U) [b1].nes | `75b73ecfc37c3f2dc2e2e57f4e8c9e74c3e58fcaf97947bd4c2ce2d08a60ef68` | INCONCLUSIVE |
+| M0004-001815 | Simpsons, The - Bartman Meets Radioactive Man (U) [b1].nes | `75b73ecfc37c3f2dc2e2e57f4e8c9e74c3e58fcaf97947bd4c2ce2d08a60ef68` | PASS |
 | M0004-001816 | Simpsons, The - Bartman Meets Radioactive Man (U) [b2].nes | `671b5527cf45159a9982739ef761d90fcbc34add25513e6e9c2e5fee6473a9df` | BAD_ROM |
 | M0004-001827 | Smash T.V. (U) [b1].nes | `730550d9959535e68b6516b54bbc5245cd66b9e0a591ad6b16fe3d4cc31ad950` | PASS |
 | M0004-001828 | Smash T.V. (U) [b2].nes | `ceb2d8cf2c69ff9615bb6f56f7ad44e1212513e12d980d3185b5abe105cdf4ab` | PASS |
@@ -1984,13 +1958,13 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-001854 | Stanley - The Search for Dr. Livingston (U) [b1].nes | `5c2bad0036ba0d1c9b71991ab86ca2b608fd140ea09e96bfffa0f37efebdebb9` | PASS |
 | M0004-001857 | Star Trek - 25th Anniversary (U) [b1].nes | `1061381dd02aba7d5e04dc02e78171e30d9e11eaf63bf61f94615d1bb315643c` | PASS |
 | M0004-001858 | Star Trek - 25th Anniversary (U) [b2].nes | `f202be5512f9a97f6c093b29b2b98f26dd3b90d6685c3f286a564ecfaca6c2b4` | PASS |
-| M0004-001866 | Star Wars (U) [b1].nes | `9ba0e4c36d5acc1d860d480de2267c4b8a90cc94203dbc941b7beedb18885dc6` | INCONCLUSIVE |
-| M0004-001872 | Star Wars - The Empire Strikes Back (U) [b1].nes | `826707603d6d2fe0a8fe000800aefb57682558281d4de53f6b7da98a0ecc4823` | INCONCLUSIVE |
-| M0004-001873 | Star Wars - The Empire Strikes Back (U) [b2].nes | `b9b2881e1041bf17d9414cef5f95e94e343dae622791043e6c478f685e3b347b` | INCONCLUSIVE |
+| M0004-001866 | Star Wars (U) [b1].nes | `9ba0e4c36d5acc1d860d480de2267c4b8a90cc94203dbc941b7beedb18885dc6` | PASS |
+| M0004-001872 | Star Wars - The Empire Strikes Back (U) [b1].nes | `826707603d6d2fe0a8fe000800aefb57682558281d4de53f6b7da98a0ecc4823` | PASS |
+| M0004-001873 | Star Wars - The Empire Strikes Back (U) [b2].nes | `b9b2881e1041bf17d9414cef5f95e94e343dae622791043e6c478f685e3b347b` | PASS |
 | M0004-001874 | Star Wars - The Empire Strikes Back (U) [b3].nes | `e0db4176c247182638ddbd7a7ba9cb7110cabfffca184961d58dd7f1a3a061e7` | INCONCLUSIVE |
 | M0004-001875 | Star Wars - The Empire Strikes Back (U) [b4].nes | `ac870b31ed4eedc34bf2b7881b96eb108d26134a79194f5f56ea2ce59fbee1e1` | INCONCLUSIVE |
-| M0004-001880 | Startropics (U) [b1].nes | `c05b17e13229cce4e4a6b8fe268a3b12c7a2edffaedcd1ed3e729fc4e286e681` | INCONCLUSIVE |
-| M0004-001881 | Startropics (U) [b2].nes | `bd8f106336e579782efce7ceb6f43f6cefe8fb63d3be1b6d849b0c8ef767001b` | INCONCLUSIVE |
+| M0004-001880 | Startropics (U) [b1].nes | `c05b17e13229cce4e4a6b8fe268a3b12c7a2edffaedcd1ed3e729fc4e286e681` | PASS |
+| M0004-001881 | Startropics (U) [b2].nes | `bd8f106336e579782efce7ceb6f43f6cefe8fb63d3be1b6d849b0c8ef767001b` | PASS |
 | M0004-001887 | Startropics 2 - Zoda's Revenge (U) [b1].nes | `62e2702e82ecbe3292ffe79160f737cd794fdaf96fe75755c70595a34da2ad54` | PASS |
 | M0004-001888 | Startropics 2 - Zoda's Revenge (U) [b2].nes | `f43acc9fd0cdd7097516935a1b50e75666696b8aae262f5ec4f1052a73ca322d` | PASS |
 | M0004-001889 | Startropics 2 - Zoda's Revenge (U) [b3].nes | `65bedbe8bd64e3ca903e77fc161d442c10f5eb3260c16ff0f34e076a8fc6cec1` | PASS |
@@ -2090,7 +2064,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-002288 | Tenchi o Kurau II - Shokatsu Koumei Den (J) [b1].nes | `523f13fb4c66a7ffd2593ff8898461c4cd1ff975d95d05262c4830afccd335f4` | PASS |
 | M0004-002295 | Tenkaichi Bushi - Keru Naguuru (J) [b1].nes | `fd54cd1f484aec70d127ef2cf7b0a52a2309644946767ce7a79fcf25b3b8f995` | PASS |
 | M0004-002296 | Tenkaichi Bushi - Keru Naguuru (J) [b2].nes | `b075d719eb1428011a4abd819703e0dfff44fd2393f121c059226a4d6953f94a` | PASS |
-| M0004-002304 | Terminator 2 - Judgment Day (U) [b1].nes | `6899da441571e46ec4320afe98dfdb831051a6792ebeb7ae75fb3c138c91f700` | INCONCLUSIVE |
+| M0004-002304 | Terminator 2 - Judgment Day (U) [b1].nes | `6899da441571e46ec4320afe98dfdb831051a6792ebeb7ae75fb3c138c91f700` | PASS |
 | M0004-002305 | Terminator 2 - Judgment Day (U) [b2].nes | `f6e082837f1815aadb6657cb1d9db6f67e3e988e39b2d4fc0c4bf2b6eeaab99d` | LOAD_FAIL |
 | M0004-002306 | Terminator 2 - Judgment Day (U) [b3].nes | `e6b5fee1563885419029236e898a246f3fa52284518728c2143d9f94e8034d99` | INCONCLUSIVE |
 | M0004-002314 | Tetrastar - The Fighter (J) [b1].nes | `05b42d89aca4b57a0c197f86f1ddc82336130cb52fb0339a7b4d19a86654812a` | PASS |
@@ -2121,7 +2095,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-002427 | Uninvited (U) [b1].nes | `ee56077f853eb013466cc683411adb21805f732d28d5ba150676126ccf630bbb` | PASS |
 | M0004-002428 | Uninvited (U) [b2].nes | `06576625a78a794f821963643a7bf7cbb6d89a96ddeaac960e4cc2f2b1cdd6c9` | PASS |
 | M0004-002438 | Valkyrie no Bouken - Toki no Kagi Densetsu (J) [b1].nes | `bed6dc6d9b78c971c7e20e65a9acdd5b5abf45d4b3fbddf30a88ed8e52681e21` | PASS |
-| M0004-002440 | Vice - Project Doom (U) [b1].nes | `487e18b38141b0db06cb83c807e95b4404267fd945ac6e2cd136c61fd2a4af99` | INCONCLUSIVE |
+| M0004-002440 | Vice - Project Doom (U) [b1].nes | `487e18b38141b0db06cb83c807e95b4404267fd945ac6e2cd136c61fd2a4af99` | PASS |
 | M0004-002443 | Vindicators (U) [b1].nes | `393f454ea94c6d59c99bea285f527ad901dd8d7168b1689209873d3fd2a6efed` | PASS |
 | M0004-002444 | Vindicators (U) [b3].nes | `56cba1c17ff44ad6e364d49dfe9993310d5cff12cdc0f5edd497f74df669e349` | PASS |
 | M0004-002445 | Vindicators (U) [b4].nes | `064b20de13cb99456a140f7eac7344a0d1482efff391cfa590384c950f53790b` | PASS |
@@ -2163,9 +2137,9 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-002546 | Yoshi no Cookie (J) [b1].nes | `481ba792e5fb405460a3f7bc74c9663396d0eca9255e0ee2a2a973f718454971` | PASS |
 | M0004-002547 | Yoshi no Cookie (J) [b2].nes | `16d3e59a21ae9492d0e0b831b752cae1c774404d7157e0d89323d79e691bec28` | PASS |
 | M0004-002550 | Yoshi's Cookie (U) [b1].nes | `0cba90d162e56366ea363a7f5e88bb50634c1ee80f650efb0d8802252ad4d5a1` | PASS |
-| M0004-002553 | Young Indiana Jones Chronicles, The (U) [b1].nes | `cbecf40a61f57533c057ff60faa6f7e0a5c8624e94c7936914745b6af670716b` | INCONCLUSIVE |
-| M0004-002554 | Young Indiana Jones Chronicles, The (U) [b2].nes | `97c29919f0e6f4177f85b80653ba039fe8dff8f56c1d9694f1110c22c83dbf27` | INCONCLUSIVE |
-| M0004-002555 | Young Indiana Jones Chronicles, The (U) [b3].nes | `61cec185aced60880925e176448f7cd47f95fc26febf63949f32d0b40cae7468` | INCONCLUSIVE |
+| M0004-002553 | Young Indiana Jones Chronicles, The (U) [b1].nes | `cbecf40a61f57533c057ff60faa6f7e0a5c8624e94c7936914745b6af670716b` | PASS |
+| M0004-002554 | Young Indiana Jones Chronicles, The (U) [b2].nes | `97c29919f0e6f4177f85b80653ba039fe8dff8f56c1d9694f1110c22c83dbf27` | PASS |
+| M0004-002555 | Young Indiana Jones Chronicles, The (U) [b3].nes | `61cec185aced60880925e176448f7cd47f95fc26febf63949f32d0b40cae7468` | PASS |
 | M0004-002561 | Ys II - Ancient Ys Vanished - The Final Chapter (J) [b1].nes | `b217d93c52db06f77df33d249805d23bcd33637ef4d5ad0373f3cd72de686213` | PASS |
 | M0004-002567 | Ys III - Wanderers From Ys (J) [b1].nes | `70ff2658c389d9fdb38917f5a557292effaf3ffa651b35aa07ef124e2755ccb6` | PASS |
 | M0004-002573 | Yume Penguin Monogatari (J) [b1].nes | `ba15af8b450c17b37616abc66c67a8c7258210834fef741f23ed73e8b991a424` | LOAD_FAIL |
@@ -2175,7 +2149,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-002579 | Yume Penguin Monogatari (J) [p1][b1].nes | `2c3a26ab1e1ac672a839c673adc4c8bbe2d81d7d46321da66594ab8866a4ec9e` | BAD_ROM |
 | M0004-002580 | Yume Penguin Monogatari (J) [p1][b2].nes | `d8624792395ed3e2c2587263bf4af9ef00ea65c1abc951dcd6ff7e8f1ca2b4e1` | PASS |
 | M0004-002584 | Zen Intergalactic Ninja (U) [b1].nes | `6f7f9351ad6bc340f5bd9fa31b5c393e1634974648a6ddcca5c14ff66daedb1d` | PASS |
-| M0004-002592 | Zombie Nation (U) [b1].nes | `e7bb519ecb8236e81b4a54ad3ec3cf032f99136c0ea1ab7520633d7a01a0de64` | INCONCLUSIVE |
+| M0004-002592 | Zombie Nation (U) [b1].nes | `e7bb519ecb8236e81b4a54ad3ec3cf032f99136c0ea1ab7520633d7a01a0de64` | PASS |
 | M0004-002593 | Zombie Nation (U) [b2].nes | `ad1de3e0590494abe470b72ff8ea98bdb97ee0a8c74108815001c0fa3a99306d` | INCONCLUSIVE |
 | M0004-002594 | Zombie Nation (U) [b3].nes | `675f3b0845ef28e1d9696db9297eb77b19bd0b1fa03c2a068b9b8f8d784ca752` | GRAPHICS_FAIL |
 | M0004-002595 | Zombie Nation (U) [b4].nes | `b7640930d1eee531a104838375f4486b44c9631c6b3d84813fd06073090b696c` | INCONCLUSIVE |
@@ -2205,16 +2179,16 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0006-000017 | Datsugoku (J) [hFFE][p1][b1].nes | `d3bb4e33ccdf277e80aa51ec02d8001c299e4f25142c70bea5f87afa83833f0a` | PASS |
 | M0006-000019 | Dokuganryuu Masamune (J) [hFFE][b1].nes | `9da98da9aff1e27ee289c4fef00b30ef3b2de092014f8ffd087b53b72142dfea` | LOAD_FAIL |
 | M0006-000025 | Dragon Scroll - Yomigaerishi Maryuu (J) [hFFE][b1].nes | `742eb37ceb66816065904135bdf5fed41bcc55f6f417a7dd03ac0d2ed7259066` | LOAD_FAIL |
-| M0006-000033 | Ganbare Goemon! - Karakuri Douchuu (J) [hFFE][b1].nes | `7af7fd4756bca3e5a9e145b09b737745ce4d9dbb6d0f36e9bfb247c125b7d4bd` | LOAD_FAIL |
+| M0006-000033 | Ganbare Goemon! - Karakuri Douchuu (J) [hFFE][b1].nes | `7af7fd4756bca3e5a9e145b09b737745ce4d9dbb6d0f36e9bfb247c125b7d4bd` | BAD_ROM |
 | M0006-000034 | Ganbare Goemon! - Karakuri Douchuu (J) [hFFE][b2].nes | `43077ffa967f946a8149d61b0aca2827eae6b42f7294a9ffac11b078bd17909e` | PASS |
 | M0006-000035 | Ganbare Goemon! - Karakuri Douchuu (J) [hFFE][b3].nes | `c2c9914b64252c1002dc63fb1a66cbc9c2e22788f80b709cd9f9f3cb5b8e0986` | PASS |
 | M0006-000036 | Ganbare Goemon! - Karakuri Douchuu (J) [hFFE][b4].nes | `e2ff28d198ceaeedd10f7c33f837369dba0574ab628d5a81ada75f3a1be1f361` | INCONCLUSIVE |
-| M0006-000040 | Gegege no Kitarou 2 - Youkai Gundan no Chousen (J) [hFFE][b1].nes | `6ec407a25762f3ae7e1431cf21016f0d0fa1877e0febbe384a29945ef3d933b9` | LOAD_FAIL |
+| M0006-000040 | Gegege no Kitarou 2 - Youkai Gundan no Chousen (J) [hFFE][b1].nes | `6ec407a25762f3ae7e1431cf21016f0d0fa1877e0febbe384a29945ef3d933b9` | BAD_ROM |
 | M0006-000042 | Gekikame Ninja Den (J) [hFFE][p1][b1].nes | `bbba9c016874cebbc640099150798e31dd636c57173a5ccce225d3adacd4ca0b` | PASS |
 | M0006-000049 | Gryzor (J) [hFFE][b1].nes | `0f617a3d5bfde3d34087a6b34dde19c89655b4927dc1cbe514645082816601bc` | PASS |
 | M0006-000054 | Holy Diver (J) [hFFE][p1][b1].nes | `b7f3199cff59787dd6cab8b31e8defcf0f71a74c09ba10c112e22727afeecc4a` | PASS |
 | M0006-000058 | Jackie Chan (J) [hFFE][b1].nes | `67bf104dad185bd9adaf63c3ea8b3fa85bdf97b91144de07bb2e1aabdc4d6c07` | INCONCLUSIVE |
-| M0006-000063 | Kamen Rider Club (J) [hFFE][b1].nes | `e7d4fa2718a955ec6932fd4872ab62b829e81c68df7675d1b4a0fa79375bc192` | LOAD_FAIL |
+| M0006-000063 | Kamen Rider Club (J) [hFFE][b1].nes | `e7d4fa2718a955ec6932fd4872ab62b829e81c68df7675d1b4a0fa79375bc192` | BAD_ROM |
 | M0006-000067 | Mito Koumon (J) [hFFE][b1].nes | `1b876cdc0c7f1ca7b2605659df787d0c6a403a55822f2a6ade07f631e68b58ed` | LOAD_FAIL |
 | M0006-000068 | Mito Koumon (J) [hFFE][b2].nes | `ccdcaa0db142f145de017ae4b0ecaace6533f399faa3c7cdb51ca67771d7b270` | PASS |
 | M0006-000077 | New Ghostbusters II (J) [hFFE][b1].nes | `c93c09b85723fe438c4666da5e47d31e5077ffddcf021ecfddb6caf0694ccf9c` | LOAD_FAIL |
@@ -2228,8 +2202,8 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0006-000103 | Wai Wai World (J) [hFFE][b1].nes | `31dd565042726e9ff48192d3dd720827d8ed0d17a4f3f3389c290ed186095bca` | LOAD_FAIL |
 | M0006-000104 | Wai Wai World (J) [hFFE][b2].nes | `92fe7dc10a65d97f1d61676b275d915147760bdbdfef8ce15801e61d4b3687a0` | LOAD_FAIL |
 | M0006-000105 | Wai Wai World (J) [hFFE][b3].nes | `4c3f6a7928920a3278e3d0ac8ed5a6a6121f2d4983d3d30eefcdceded0baf1b3` | PASS |
-| M0007-000011 | Battletoads (U) [b1].nes | `d9a71fa7febd680e3129e4a16f81f5b277e36489affba57a221cfcd058887b43` | INCONCLUSIVE |
-| M0007-000012 | Battletoads (U) [b2].nes | `faa4fd1df1ec2fa75625a4f59e8da71e47ff33cf93a61e38298204801a112325` | INCONCLUSIVE |
+| M0007-000011 | Battletoads (U) [b1].nes | `d9a71fa7febd680e3129e4a16f81f5b277e36489affba57a221cfcd058887b43` | PASS |
+| M0007-000012 | Battletoads (U) [b2].nes | `faa4fd1df1ec2fa75625a4f59e8da71e47ff33cf93a61e38298204801a112325` | PASS |
 | M0007-000017 | Beetlejuice (U) [b1].nes | `f43e353098a2b1e8ae8bb00f49194b3a983b8d03fe90c4e09797364e50266024` | PASS |
 | M0007-000020 | Cabal (U) [b1].nes | `f4cdd6bb275a169df24b03678c8afeee28ad50b9525ed34ecf8969130ad82bec` | LOAD_FAIL |
 | M0007-000021 | Cabal (U) [b2].nes | `03c7dba32622533459a7660cdc1d28d296be7b16a04ccfecc2bc06d00bbc226a` | LOAD_FAIL |
@@ -2324,7 +2298,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0016-000034 | Dragon Ball Z - Kyoushuu! Saiya Jin (J) [b1].nes | `46f439ae58d2558abb8e61670522a3aad008b3791d44b24cbfa200e548319e13` | PASS |
 | M0016-000035 | Dragon Ball Z - Kyoushuu! Saiya Jin (J) [b2].nes | `de4357d89371ad7688ff8ef618fa1c240f378e0b7e11ff1fbdf330a3a9b5d69a` | PASS |
 | M0016-000040 | Dragon Ball Z Gaiden - Saiya Jin Zetsumetsu Keikaku (J) [b1].nes | `8968dec4d18066e7aee85cb5206ef9ee07ef8bb6794f057efa50aed9e9e04ccc` | PASS |
-| M0016-000046 | Dragon Ball Z II - Gekishin Freeza!! (J) [b1].nes | `33fab1ea295e95b88f52a566c19818eee58414ddb56940c7c717dca0797b9c8f` | INCONCLUSIVE |
+| M0016-000046 | Dragon Ball Z II - Gekishin Freeza!! (J) [b1].nes | `33fab1ea295e95b88f52a566c19818eee58414ddb56940c7c717dca0797b9c8f` | PASS |
 | M0016-000068 | SD Gundam Gaiden - Knight Gundam Monogatari (J) [b1].nes | `3c779b76a942562cd2906bdb5ead37824cea0877d6326917231cb4ed399f39e7` | INCONCLUSIVE |
 | M0016-000074 | Sakigake!! Otoko Juku - Shippuu Ichi Gou Sei (J) [b1].nes | `572bf0934d9b4ff3afdd9355b0ff7b462831e19fb57df2156b6e624997709bb8` | PASS |
 | M0017-000003 | Battle Fleet (J) [hFFE][b1].nes | `55d93ffc6e866edc76ce934853d712eeaf3cd9735ba7157b5981ef02577cce99` | INCONCLUSIVE |
@@ -2356,7 +2330,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0018-000018 | Ninja Jajamaru - Ginga Daisakusen (J) [b1].nes | `33f744f065eddf045a6193b9b8c5a8570a601e6f04c8911241567a23f9a2b9ed` | PASS |
 | M0018-000020 | Ninja Jajamaru - Ginga Daisakusen (J) [b2].nes | `f0728dd336b2af7698f92c33e484a006c2c775af0defcc6c32414a20acb27848` | INCONCLUSIVE |
 | M0019-000001 | Battle Fleet (J) [b1].nes | `ef5705352bdf5f6fea68647ed002a956100803b3900205f37e766d3ddd5b7505` | PASS |
-| M0019-000005 | Digital Devil Monogatari - Megami Tensei II (J) [b1].nes | `ba2b6fdafcda0c0abdf250ca3cef10dbab2b8f6a6a65f06b4088fbec9dfe5378` | INCONCLUSIVE |
+| M0019-000005 | Digital Devil Monogatari - Megami Tensei II (J) [b1].nes | `ba2b6fdafcda0c0abdf250ca3cef10dbab2b8f6a6a65f06b4088fbec9dfe5378` | PASS |
 | M0019-000010 | Dokuganryuu Masamune (J) [b1].nes | `8fbdd8e4c0a3dbb5c719991193244c9bbdbd16f0ba15b3847add868a1d8fc09d` | PASS |
 | M0019-000015 | Dream Master (J) [b1].nes | `7942941b5dc674ae01ae79be2a8eedd8879be275e2c2169678e6ca04ce0e145a` | PASS |
 | M0019-000016 | Dream Master (J) [b2].nes | `ececa65ea606282f7b83209870c5ecd4e53526aa3addb9e493f13706e063233a` | PASS |
@@ -2416,7 +2390,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0025-000010 | Ganbare Goemon Gaiden - Kieta Ougon Kiseru (J) [b8].nes | `ce97006c1e5884df17b79245836bc0218da891779d22ead16202d126d40b082d` | PASS |
 | M0025-000016 | Goal!! (J) [p1][b1].nes | `82342bcc0e48a697c0ef9091d927d29136a7d906c385c2ab86d2ae145d198980` | PASS |
 | M0025-000018 | Gradius II (J) [b1].nes | `0d5b42c03b0af83fabc3b5fb2c38a5964ce996eacbe6ae8dd515996c10d8245f` | PASS |
-| M0032-000001 | Image Fight (J) [b1].nes | `a94018991f91d619ca50560c2a18dc1fb1f059605fc68cea915af1ba01941c9e` | INCONCLUSIVE |
+| M0032-000001 | Image Fight (J) [b1].nes | `a94018991f91d619ca50560c2a18dc1fb1f059605fc68cea915af1ba01941c9e` | PASS |
 | M0033-000001 | Akira (J) [T-Eng_Chocoman][b1].nes | `a34b28b846884a0021bc78f55ef3c70bf5818cd1d1bf78ce17c43fa932cb6855` | PASS |
 | M0033-000006 | Bakushou!! Jinsei Gekijou (J) [b1].nes | `ce8e7820e88549966d15f8839f07146a12f8f3442b092c91bb39e647d8347211` | PASS |
 | M0033-000007 | Bakushou!! Jinsei Gekijou (J) [b2].nes | `7d0d3de329b4f4402ca2e969d0ec0d366887227b3f837f11087577d70cf97c23` | INCONCLUSIVE |
@@ -2442,7 +2416,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0064-000002 | Darkwing Duck (U) [b2].nes | `c2edcc379e40b6ff998805ffb0880cd9d284907145665af0a58db18f8ab30ed0` | INCONCLUSIVE |
 | M0064-000003 | Darkwing Duck (U) [b4].nes | `c5639eb77d10318c7b71282854e8580d49844c90d641e1ea7c1de97248167c6e` | INCONCLUSIVE |
 | M0064-000005 | Golf (VS) [b1].nes | `abd6da0ff5890c541761ed360def348d8bc997eaf016dc2e6fef4640800855da` | INCONCLUSIVE |
-| M0064-000008 | M.U.S.C.L.E. (U) [b2].nes | `43d16eab83ad4c39b941747834f02f65aad7dabdfa43b84fed78a0a6e273831c` | LOAD_FAIL |
+| M0064-000008 | M.U.S.C.L.E. (U) [b2].nes | `43d16eab83ad4c39b941747834f02f65aad7dabdfa43b84fed78a0a6e273831c` | PASS |
 | M0064-000013 | Mario Open Golf (J) [b2].nes | `2e3bc70863c412214347313be047d6d335eece681a60ae0efa6859cf2ff7827f` | LOAD_FAIL |
 | M0064-000015 | Ninja Hattori Kun (J) [b2].nes | `b969b84e8cf843eb8bbfd393c331bab1a9e101b8dd0a0ac13c2dc2c535f8c162` | LOAD_FAIL |
 | M0064-000019 | Shinobi (U) [b1].nes | `ed8d2fb23aa6daae877d80f08854d4bc21bcb85b89cacd3e10781f85c1846e86` | PASS |
@@ -2590,7 +2564,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0225-000005 | 72-in-1 [p1][b2].nes | `b2095520b963388096101c8e489c30e0e4b4eef00213da1689f3ac581b9341e5` | PASS |
 | M0225-000006 | Takahashi Meijin no Bouken Shima (J) [b5].nes | `6b510eaf23d8016449f0c5ca118f3075c92e3fa2a4d7cbbecd9cf516a42cdd80` | LOAD_FAIL |
 | M0226-000002 | 76-in-1 [p1][b1].nes | `fcea99f5c3ec0b6f317a1f28880b800589ffd273b613bbd30fec975010305e3e` | PASS |
-| M0228-000001 | Action 52 (E) [b1].nes | `743c57c2d589ca06fa8aef61f00752983515b129e0f90b0a26324137dd63ec65` | INCONCLUSIVE |
+| M0228-000001 | Action 52 (E) [b1].nes | `743c57c2d589ca06fa8aef61f00752983515b129e0f90b0a26324137dd63ec65` | PASS |
 | M0228-000005 | Action 52 (U) [b1].nes | `b58bc9d3f99b9e296c113f6b0a8ecb0fc7b7cffd8b4e693d56eb6433bba62407` | LOAD_FAIL |
 | M0228-000006 | Cheetah Men II (U) [b2].nes | `e5dddfe48f0b7a4cb5fb9e8526d8d5e99b3d8bf8615af76c35a0a8e3a1235164` | PASS |
 | M0232-000004 | Quattro Arcade (U) [b1].nes | `be6b2be5b686630dc04372199f7d5a3f68b3bd88d968ca1578fa6a1cc1cd7d60` | INCONCLUSIVE |
@@ -2631,7 +2605,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0000-000046 | Afro Mario Bros (Mario Bros Hack) [o1].nes | `55bbeb5ed64d8f97dc400748060c639708e45c12ab2ad20be8ed6d1e8986f3f9` | PASS |
 | M0000-000055 | Alien Pinball (Pinball Hack) [o1].nes | `4ab3ef7bfa4c5393d2b65ef18cd0b58434e0c2a8f493e23a8c89979594b7d512` | PASS |
 | M0000-000067 | Antarctic Adventure (J) [o1].nes | `92c77320b1b1dd8327e9adfeebbd184886a0d0e624ac184ef6a26042fb0fb498` | PASS |
-| M0000-000071 | Argus (J) [hM03][o2].nes | `82aa11125ffc6cb2822c9222f72ec9214c75be99c57170c70a5c8531342f6c7c` | INCONCLUSIVE |
+| M0000-000071 | Argus (J) [hM03][o2].nes | `82aa11125ffc6cb2822c9222f72ec9214c75be99c57170c70a5c8531342f6c7c` | PASS |
 | M0000-000078 | Arkanoid (J) [h1][o2].nes | `c64a592713511cc284722ce3380b8d8fae80981b4e4e83430315fb5aefa3eda9` | PASS |
 | M0000-000081 | Arkanoid 98 (Hack) [o1].nes | `fa8cb8c9affe9d22bdc3ac3c87d3aff4e4860b8b60de5d245c634af9cbf2679f` | PASS |
 | M0000-000083 | Ass Climber (Ice Climber Hack) [o1].nes | `957be683f73249d9d4d156c4edaf864c64228bca456f7005c719c22c1cba6216` | PASS |
@@ -2677,7 +2651,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0000-000250 | Bomberman 97 (Bomberman Collection Hack) [o1].nes | `093ce4b82637b8f39e198f3a7894e52a526c46cff92abd6e7de5dee03db577cf` | PASS |
 | M0000-000255 | Bomberman Collection (U) [p1][o1].nes | `f9e1c791c69030d97517c91e2b22162ed0b827f35f7194ff3235a1265c1a5415` | PASS |
 | M0000-000256 | Bomberman Collection (U) [p1][o2].nes | `4fe92101415b1efc1dadca8bea92a7ad50b257bf4bde11df16bbec063a21e058` | PASS |
-| M0000-000257 | Boy and His Blob, A - Trouble on Blobolonia (U) [o2].nes | `84250e45dcb580a6b064c0ff338aa4bf494284b1339d89053bfc2b534e70ab6f` | INCONCLUSIVE |
+| M0000-000257 | Boy and His Blob, A - Trouble on Blobolonia (U) [o2].nes | `84250e45dcb580a6b064c0ff338aa4bf494284b1339d89053bfc2b534e70ab6f` | PASS |
 | M0000-000259 | Brush Roller (As) [o1].nes | `a29183bd59624777404fa56da554b7c7fd364f74b4a7f794429a059695eec9d2` | PASS |
 | M0000-000264 | Bump'n'Jump (U) [o4].nes | `25b0ea404cc23548c1cf3a246b6e7c0fd049816260c97577f8f41b4abbb23486` | PASS |
 | M0000-000265 | Burger Time (J) [o5].nes | `f8410bde2a36eb7fee21aef797e994d14d976e954c9c662ad892cfcb8a8b9d8f` | PASS |
@@ -2742,7 +2716,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0000-000449 | Donkey Kong Jr. Math (U) [o1].nes | `6183e6124e181a4b91576a9d6dd2062c4f27cf5c892d71a4e14c5fb5adfc34c1` | PASS |
 | M0000-000450 | Donkey Kong Jr. Math (U) [o2].nes | `a83442f73e6fbe14b3c9357727b61009575442f2c03d7886d8226c07c4571b06` | PASS |
 | M0000-000452 | Donkey Kong Jr. no Sansuu Asobi (J) [o1].nes | `e11ca2fe883bc9754bced23356ac4e86edb4ed8ccd9dd507abb0dfed6fb9a99d` | PASS |
-| M0000-000463 | Doraemon (J) [o2].nes | `3638f90c0fcb364bc66572019f9332f6157a4b8d2aa7c19b38c2ede5e4096272` | INCONCLUSIVE |
+| M0000-000463 | Doraemon (J) [o2].nes | `3638f90c0fcb364bc66572019f9332f6157a4b8d2aa7c19b38c2ede5e4096272` | PASS |
 | M0000-000468 | Dr. Mario (JU) [o6].nes | `a2ee5a1c6a291572cc0a184d1ac807e6cdf1b8a428ef324a1cd79fa11d12cf16` | PASS |
 | M0000-000480 | Duck Hunt (JUE) [h1][o1].nes | `da2255a8959ec67acb9879b35043f4298558288401031a6abe600313325f8c32` | PASS |
 | M0000-000483 | Duck Hunt (JUE) [o1].nes | `9d59fab08f6923ee6a335d25fbeb52ca01f18ebc2701a1f647d9d9b31e6d0044` | PASS |
@@ -2790,11 +2764,11 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0000-000662 | Gothic Mario Bros (SMB1 Hack) [o2].nes | `79a050fafb94792a6addbe1bd08e5eee38533db2073d84ffe3546ae566b17170` | PASS |
 | M0000-000663 | Gothic Mario Bros (SMB1 Hack) [o3].nes | `f5157ac0aecddd5962048c9cfab687c4ff3eefd7fbcfd73c892b39c2d3276008` | PASS |
 | M0000-000666 | Gradius (J) [o5].nes | `990820c61b405acbbc028d5a0bb0c1d3e38940966bb08dc27d90338746ae5b50` | PASS |
-| M0000-000670 | Gyrodine (J) [o1].nes | `0dfade5d8fb0a0b10c70e851a62ac7d246665aa875f714688a9b44edf4215f4f` | INCONCLUSIVE |
+| M0000-000670 | Gyrodine (J) [o1].nes | `0dfade5d8fb0a0b10c70e851a62ac7d246665aa875f714688a9b44edf4215f4f` | GRAPHICS_FAIL |
 | M0000-000671 | Gyrodine (J) [o2].nes | `b6c138116958df5afae2d4551a3214c67df4c367c6a67a8e6d5c8ea35512ca20` | PASS |
 | M0000-000677 | Gyromite (JUE) [o1].nes | `71a88519088230b773f53ba899b6e757103c5b6653f1ccf46f6a261d462cee67` | PASS |
 | M0000-000679 | Gyruss (U) [o2].nes | `478c5379bcdcfa90e3e3946db84e0cf83dc829c7069bfb681d18186d3f86aec4` | PASS |
-| M0000-000693 | Hector 87 (J) [o2].nes | `f9d08f5f625d42d3ab23a48b16fc99844ce505fefbf8aff19a7ee9ea40325f79` | INCONCLUSIVE |
+| M0000-000693 | Hector 87 (J) [o2].nes | `f9d08f5f625d42d3ab23a48b16fc99844ce505fefbf8aff19a7ee9ea40325f79` | PASS |
 | M0000-000699 | Hogan's Alley (JU) [o1].nes | `f371c854cda13ea3d96dc414fc936f966ce1a09702be060ba5ed78ed84b9b0a2` | PASS |
 | M0000-000700 | Hogan's Alley (JU) [o2].nes | `ee66c160699c85043ec48614f56a0d391829b18daa58268bf7dc2e508d84e2b3` | PASS |
 | M0000-000702 | Hogan's Alley (JU) [p1][o1].nes | `55be1a5a406076fb3ae2526ae6f4171c66fab0646088430af69164cb80c81d48` | PASS |
@@ -2820,20 +2794,20 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0000-000778 | Jetfire (Macross Hack) [o1].nes | `5f8fd4901fc13532bf919a5e729564b7ef49010c3261ace0faabdb86257292c6` | PASS |
 | M0000-000781 | John Elway's Quarterback (U) [o1].nes | `5d351bb8b9b47a1a5fdea79d29e8b641d2d24ccc4c54bfd8e47a79c166d95924` | PASS |
 | M0000-000782 | John Elway's Quarterback (U) [o2].nes | `371759b95c3c1df099d24215dc04951a4ca89e0caf8712dc154aacebf388fff8` | PASS |
-| M0000-000783 | Jongbou (J) [o2].nes | `05490342ab53d77fe114568386cfcc76de8f84d6719bf9a76e604c1887ec3dcb` | INCONCLUSIVE |
+| M0000-000783 | Jongbou (J) [o2].nes | `05490342ab53d77fe114568386cfcc76de8f84d6719bf9a76e604c1887ec3dcb` | PASS |
 | M0000-000785 | Joust (J) [o1].nes | `514a689d4c58f2f0b2482dd70ec4220117b3a6f9a38eb43eb5d18287b3907ffa` | PASS |
-| M0000-000796 | Kanshakudama Nage Kantarou no Toukaidou Gojuusan Tsugi (J) [hM03][o1].nes | `5d9b8d6cfb11b6a8748516bd9e92c220458ecbe51bc4ac14b3da8d4f2fcbaeb6` | INCONCLUSIVE |
+| M0000-000796 | Kanshakudama Nage Kantarou no Toukaidou Gojuusan Tsugi (J) [hM03][o1].nes | `5d9b8d6cfb11b6a8748516bd9e92c220458ecbe51bc4ac14b3da8d4f2fcbaeb6` | PASS |
 | M0000-000797 | Karate Champ (U) [o1].nes | `67a933cb54725d82da05733bc58d62067eb1da0bef4810643072524a74bc20df` | PASS |
 | M0000-000798 | Karate Kid, The (U) [o2].nes | `6d8efa883a4bd293b8be2e12c5e73dec0f9f9b28c810d2d9ff9225497372fe51` | PASS |
 | M0000-000799 | Karateka (J) [o1].nes | `115ed4cb713bf38e24bcbccb2e6dcd8ad6849675b48a473e9f656d19a128eb0c` | PASS |
 | M0000-000803 | Killerman (Bomberman Collection Hack) [o1].nes | `34558aa981c22448bae08dbe233d61aaf8dd3bb3b2ac89a2cc383e5960da8368` | PASS |
-| M0000-000808 | King's Knight (J) [o1].nes | `8a185924211bb7c1b73a6558263fa2f54eaf8a379e2c26792dd2e91140a00755` | INCONCLUSIVE |
+| M0000-000808 | King's Knight (J) [o1].nes | `8a185924211bb7c1b73a6558263fa2f54eaf8a379e2c26792dd2e91140a00755` | PASS |
 | M0000-000814 | Kinnikuman - Muscle Tag Match (J) [o1].nes | `1b8948aff9bb4c81f0e4e180fbf75f842a10cf9c66c2d16421f1d9076c30752f` | PASS |
 | M0000-000824 | KoRn Fu (Kung Fu Hack) [o1].nes | `5416aa28144d3876dc48cf0894655fd6ef534f45d9e2d079681b2045e1296b25` | PASS |
 | M0000-000832 | Kung Fu (U) [o1].nes | `05c65c86a1eec7d7a478defc4824bb252e568f38e78a8fbb863446cc8093b6ff` | PASS |
 | M0000-000833 | Kung Fu (U) [o2].nes | `7c7b6c6633d102976637e8eaac644337dd9c4fd0364fe7c067599da39052a67c` | PASS |
 | M0000-000834 | Kung Fu (U) [o3].nes | `2602f3f9bdf84ba2d276f3a49912a77854699065b49139387f5bdd7974c02d63` | PASS |
-| M0000-000838 | Layla (J) [o2].nes | `88d20d7a3b078806db8c2ee56723f06903eac73c9867149b2275d1b7dc5ce512` | INCONCLUSIVE |
+| M0000-000838 | Layla (J) [o2].nes | `88d20d7a3b078806db8c2ee56723f06903eac73c9867149b2275d1b7dc5ce512` | PASS |
 | M0000-000852 | Lode Runner (J) [o1].nes | `45d205d79126a3693b7f5c48605529d2a24e338203b319ba8a9a4bc3d1db06a5` | PASS |
 | M0000-000853 | Lode Runner (J) [o2].nes | `e85854232108af1579720a4faf679638a06df7b8fc831e36ab86b43a2aaa2167` | PASS |
 | M0000-000857 | Lode Runner (U) [o1].nes | `9c0b6ef334fa2b9a99a9b1c1319a0ad61ddda2537d31150056a2b283aa9fc1e2` | PASS |
@@ -2860,7 +2834,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0000-000929 | Magmax (U) [o8].nes | `8f52a9a878bdc801c3990390566a83060ee43065374d89e5fe1ca738c0e9c266` | PASS |
 | M0000-000932 | Mahjong (J) (FMD Pirate) [p1][o1].nes | `3e98c42fb8d3230b0e7ebb6529e7c35a97dbe0b81dd93aaba1970af2759fc8b3` | PASS |
 | M0000-000933 | Mahjong (J) [o1].nes | `21567dc28873431cb3e0f443a87ecccbcb046dd55b6c39c89139f1f2e23c63a8` | PASS |
-| M0000-000938 | Majou Densetsu 2 - Daimashikyou Galious (J) [o3].nes | `af7fdbf8386397530dadbc496a61a576f02a5e38275fea4ff07d972899500aa4` | INCONCLUSIVE |
+| M0000-000938 | Majou Densetsu 2 - Daimashikyou Galious (J) [o3].nes | `af7fdbf8386397530dadbc496a61a576f02a5e38275fea4ff07d972899500aa4` | PASS |
 | M0000-000939 | Making Love (Battle City Hack) [o1].nes | `fa6cdddc86f17172519ef9241387a99cfadb3f82cbf908d7fce34bc3f63d0049` | PASS |
 | M0000-000942 | Maluex (Nuts & Milk Hack) [o1].nes | `75e03142cbd3e9c5cd142e3a6f243473a45c8fcd541342c1307fc1d90dce9905` | PASS |
 | M0000-000947 | Mappy (J) [o1].nes | `c02eddbb0c83d130d30b9796c2591a60dbbbb91d91251745976d02d64be40c70` | PASS |
@@ -2904,7 +2878,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0000-001143 | Ninja Hattori Kun (J) [o1].nes | `58656e08d044483eac1e53d3c80cfd5fefc485b46c5439cdf67353e5387e777e` | PASS |
 | M0000-001149 | Ninja Kun (J) [o1].nes | `345b05a27ff78f6934e661f48500ea247bd83623bff71fda4af6911e16c7f944` | PASS |
 | M0000-001151 | Ninja Kun (J) [p1][o1].nes | `a36aad349cc8823386537a5568fc55b3d8e60be0ad8a0f202696e262039522cc` | PASS |
-| M0000-001154 | Ninja Kun - Ashura no Shou (J) [o3].nes | `9e3a2accd0554c8931871fed3ca04e55ff058034e7def1289071a93603c8e8f9` | INCONCLUSIVE |
+| M0000-001154 | Ninja Kun - Ashura no Shou (J) [o3].nes | `9e3a2accd0554c8931871fed3ca04e55ff058034e7def1289071a93603c8e8f9` | PASS |
 | M0000-001159 | Nuts & Milk (J) [o1].nes | `dbfc00ea88f01ff87bd2f08243b7ef9aacff0877b08abf1c1b4257f4595a679f` | PASS |
 | M0000-001160 | Nuts & Milk (J) [o2].nes | `7ebb85103ac63ed8d220457342193e107a76ea102f0589fec25db650776f604c` | PASS |
 | M0000-001168 | Odd Mario (SMB1 Hack) [o1].nes | `e501e1f67f6c53df4bae4ccf674fac04a45d1b0120a08cd950d126aed07cca9d` | INCONCLUSIVE |
@@ -2939,7 +2913,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0000-001315 | Raid on Bungeling Bay (J) [p1][o1].nes | `4d64f24d98207418538295115bb4890f22c44bfc4715a2cce8a5ad67c2e4f6d0` | PASS |
 | M0000-001319 | Raid on Bungeling Bay (U) [o2].nes | `77da264f14a27c8f55ff866eb22298d097c2ac6773901945d888f54f54716062` | PASS |
 | M0000-001320 | Raid on Bungeling Bay (U) [o4].nes | `267721b6bf93c76ef870749038db3284f2405056ded50289c6224d4c50975a51` | PASS |
-| M0000-001323 | Rambo (J) [o2].nes | `a0260331537938810bb321b742730d8e47a85d2d69f889daca2d81f13d4b100c` | INCONCLUSIVE |
+| M0000-001323 | Rambo (J) [o2].nes | `a0260331537938810bb321b742730d8e47a85d2d69f889daca2d81f13d4b100c` | PASS |
 | M0000-001337 | Rikers Quest (SMB1 Hack) [o1].nes | `a1cd321fdf7083469105de382f71cbacc0bfb31111c3e6d82ffff6362d64433d` | PASS |
 | M0000-001338 | Rikers Quest (SMB1 Hack) [o2].nes | `89ce0b1a8833a310881f241d853299ae5f8e53f06c5f5812859a7d777007cf07` | PASS |
 | M0000-001344 | Road Fighter (J) (CCE) [p1][o1].nes | `a0df06e723d8a4a3d02dbcb872afc12270d83f1492afb1638e6945e1dbab3de3` | PASS |
@@ -2950,12 +2924,12 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0000-001364 | Rumble and Frenzy (Mario Bros Hack) [o2].nes | `a307f6106944fc76dad6d10758655b00c0c916a78628e910b5b3a318a4a5fa48` | PASS |
 | M0000-001367 | SE Super Mario Bros (SMB1 Hack) [o1].nes | `c406ba78cd4643b11e75c3e8b94891b64a4e7b0c76b2c8e1cf6081977bfbeea6` | PASS |
 | M0000-001374 | SUP-Noid (Arkanoid Hack) [o1].nes | `d1ce442d94e858992eb1a279fbf78c32650fdd01dcbd35d6b8b1f49cf926c40e` | PASS |
-| M0000-001379 | Sansuu 3 Nen - Keisan Game (J) [hM03][o1].nes | `b3b385d7962b703bc61b2cac5594229822522252f3598bc7ea391dd35b16c8e9` | INCONCLUSIVE |
+| M0000-001379 | Sansuu 3 Nen - Keisan Game (J) [hM03][o1].nes | `b3b385d7962b703bc61b2cac5594229822522252f3598bc7ea391dd35b16c8e9` | PASS |
 | M0000-001380 | Satanic Freak Bros (SMB1 Hack) [o1].nes | `ef2801e595318063fd7347cbb2d215d3d3673f5dce4552a7e9ac8eea8e6c4d10` | PASS |
 | M0000-001389 | Seicross (U) [o1].nes | `e991ba4f1641ed0d1bc942c53dc06a9e7483c91f85220d528f6b12ffb82bd00b` | PASS |
 | M0000-001390 | Seicross (U) [o2].nes | `3d264ddfe7c8b7dd5e22f69b9421418379ca94e5c2febaba30f505721d5d1cf7` | PASS |
 | M0000-001391 | Seicross (U) [o4].nes | `ed5b93af65238aaa776572163ecb01a570913a338898fe2021ac1d635444b607` | PASS |
-| M0000-001393 | Seikima II - Akuma no Gyakushuu (J) [o2].nes | `b6c7fc4b8174a14c510b13c474c038bcf61862a7bc635f7c7e0fd88bacc00e1c` | INCONCLUSIVE |
+| M0000-001393 | Seikima II - Akuma no Gyakushuu (J) [o2].nes | `b6c7fc4b8174a14c510b13c474c038bcf61862a7bc635f7c7e0fd88bacc00e1c` | PASS |
 | M0000-001407 | Sky Destroyer (J) [o1].nes | `4d259322b5ea569576e0b2320a9e578121648d8f4b47c31213f66acf9d474424` | PASS |
 | M0000-001409 | Sky Destroyer (J) [p1][o2].nes | `dd122a7854b7e1698ed7cc112b63bcac2e999ef611a28f0f804bb52280e3b824` | PASS |
 | M0000-001410 | Sky Destroyer (J) [p1][o3].nes | `15c05291ef51cb1c04fc4906f5f848de27466da822bf0d7c09b455baab81c096` | PASS |
@@ -3095,7 +3069,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0001-000221 | Artelius (J) [o1].nes | `1c9d7862700074bd76ff597388007612c8663db4fcd7835f884b961c6a320018` | PASS |
 | M0001-000222 | Artelius (J) [o2].nes | `9a46db3d813bf38b92df7cf6b8e19e41c8c17275cee8041cb5762d25111391cb` | PASS |
 | M0001-000232 | Attack of the Killer Tomatoes (U) [o1].nes | `59501b5c7b17b8e433a6ef9f3a8f76aaa20793b2eb50b8c178f65348ee639a5b` | PASS |
-| M0001-000233 | Attack of the Killer Tomatoes (U) [o2].nes | `9535ba852cfa3b412fb4e30825ebf8989cf215864d402f632288f236556d3b12` | INCONCLUSIVE |
+| M0001-000233 | Attack of the Killer Tomatoes (U) [o2].nes | `9535ba852cfa3b412fb4e30825ebf8989cf215864d402f632288f236556d3b12` | PASS |
 | M0001-000239 | Back to the Future II & III (U) [o1].nes | `7fd2df5e526ff15fa3554991ad76c2b0dc4bd0c27c30a9fa3f32ba4ed13bbb32` | PASS |
 | M0001-000243 | Bad News Baseball (U) [o1].nes | `9a60d395a8e98e0172b012d5138ec93a873d66424a0718eff009264de48fa6df` | PASS |
 | M0001-000244 | Bad News Baseball (U) [o2].nes | `00e75a8f45262673ef1eba18d12792335b993bc43594356447a4e30926b34c0c` | PASS |
@@ -3230,7 +3204,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0001-000777 | Dezaemon (J) [o1][T+Eng1.1_AGTP].nes | `67c2c6888a31baf9a364ecb5b82409becb1bf3d859b4f94efb8d5e9019b00368` | PASS |
 | M0001-000781 | Die Hard (J) [o1].nes | `7a420d18d98e55fb657f222706e9ea17ca57f5ef043b896f8f6a163e49f5309d` | PASS |
 | M0001-000783 | Die Hard (U) [o1].nes | `f58d645387e008c664029c3dc040c32559e83e474c6736f79532a72d4bca552c` | PASS |
-| M0001-000786 | Dig Dug II (J) [o2].nes | `1b8953d1115eb0b16b02ed5e813808ff343a792f9bc4275dd7bd8f77e6dc3344` | INCONCLUSIVE |
+| M0001-000786 | Dig Dug II (J) [o2].nes | `1b8953d1115eb0b16b02ed5e813808ff343a792f9bc4275dd7bd8f77e6dc3344` | PASS |
 | M0001-000791 | Donald Duck (J) [o1].nes | `6b5191dc3f82c7d0bbd1c8f38fee1e04b7eb193fc1dfe68b5d69542e61734b51` | PASS |
 | M0001-000794 | Donald Land (J) [o1].nes | `f4f15ba7ef0b0bdb7cbca691dd51c240ea8f410ea7aae715f56f4ce2f3fe450e` | PASS |
 | M0001-000798 | Doraemon - Giga Zombie no Gyakushuu (J) [o1].nes | `3116e511dff931df669b259af88545aeedd1a7d082a5f48a45db415b5d8c54bd` | PASS |
@@ -3371,15 +3345,15 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0001-001365 | Ice Hockey (U) [o4].nes | `46f492f6d97279cc404230c8fee80d5ef601904221190084ecfd7c9ad85baaa3` | PASS |
 | M0001-001367 | Ide Yousuke Meijin no Jissen Mahjong 2 (J) [o1].nes | `e283a962b458ecc242d94c62b7840d9a0589c0cc39df7fd531c55f07f6b85348` | PASS |
 | M0001-001372 | Idol Hakkenden (J) [o1].nes | `3951a59cff10cc99d603cd317f0d0ce32cfbc46d252664b50fb9ec913343b0e2` | PASS |
-| M0001-001374 | Igo - Kyuu Roban Taikyoku (J) [o1].nes | `03db2f9012f705fcf593ad2a030d8e8788989d10225b63e88a9f28b6971fd619` | INCONCLUSIVE |
+| M0001-001374 | Igo - Kyuu Roban Taikyoku (J) [o1].nes | `03db2f9012f705fcf593ad2a030d8e8788989d10225b63e88a9f28b6971fd619` | PASS |
 | M0001-001376 | Igo Shinan '91 (J) [o1].nes | `de4d2860f39a499b3476182ca65361f57941916216b53260e92a2a9d1623a596` | PASS |
 | M0001-001382 | Igo Shinan '93 (J) [o1].nes | `e666f240a67071c98806b8d5ec2b0304252bf3bc2a592e3fd352f0426ff5dc23` | PASS |
 | M0001-001383 | Igo Shinan '93 (J) [o2].nes | `04c9ea900d8b2f760bbfd6e2d8980babefa1b798607ae41301ef58b59e0127ac` | PASS |
 | M0001-001385 | Igo Shinan '94 (J) [o1].nes | `f64ab5eb47b34ac9b77fa9c573884d4006591eec6eb22270fbbec26b6a787e99` | PASS |
 | M0001-001387 | Ikari II - Dogosoken (J) [o1].nes | `444318b5d863394d512b358dc1310a5c5552825d0a006b50aa0cf49146d3d5d1` | PASS |
 | M0001-001393 | Ikari III (J) [o1].nes | `0514103b3a4bbf76fcd94fc3b58a36f512934d55481b5fb96c1ed55dc9e51aa1` | PASS |
-| M0001-001398 | Ikari III - The Rescue (U) [o1].nes | `16cc1e7d83da0442f8a1f4647a66a4280fa4dbf5128055f76e9a86c857ef4223` | INCONCLUSIVE |
-| M0001-001399 | Ikari III - The Rescue (U) [o2].nes | `a0e87540231e8dfd3868907ce58bafbea995a4d9b221603137f9aae918628054` | INCONCLUSIVE |
+| M0001-001398 | Ikari III - The Rescue (U) [o1].nes | `16cc1e7d83da0442f8a1f4647a66a4280fa4dbf5128055f76e9a86c857ef4223` | PASS |
+| M0001-001399 | Ikari III - The Rescue (U) [o2].nes | `a0e87540231e8dfd3868907ce58bafbea995a4d9b221603137f9aae918628054` | PASS |
 | M0001-001400 | Ikari III - The Rescue (U) [o3].nes | `9aead7fceeb2eee0015a4987802e5e911c6c26fc21a91aa867649e7732df30ab` | PASS |
 | M0001-001403 | Ikari Warriors II - Victory Road (U) [o1].nes | `3d04989d07f104eb7bd7bbac901d44cfce49329ed6c309deaf36ea4cc5aa51c2` | PASS |
 | M0001-001404 | Ikari Warriors II - Victory Road (U) [o2].nes | `271539492249614acb8d693b9e3e1e895b9e1d5aef984e4eb65555d4264974e5` | PASS |
@@ -3581,7 +3555,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0001-002251 | Snake's Revenge (U) [o2].nes | `45caa73cb349dd5c0b90914ad371c6ec86a43c18a1147613dc6e619754ff51ea` | PASS |
 | M0001-002252 | Snake's Revenge (U) [o3].nes | `30262cefa6cf5d362669aecc97099a4057688972c05e9399d8e115086c584b0d` | PASS |
 | M0001-002253 | Snake's Revenge (U) [o4].nes | `dd15580eade0220a7005f50aee353e5d5ab9e1184bb7e0ab83b3d3055f4d5ed9` | PASS |
-| M0001-002260 | Snoopy's Silly Sports Spectacular (U) [o1].nes | `df4506c5a57ee263f994fe6f9ebde050244a488a27119c0fc08470853b83dae2` | INCONCLUSIVE |
+| M0001-002260 | Snoopy's Silly Sports Spectacular (U) [o1].nes | `df4506c5a57ee263f994fe6f9ebde050244a488a27119c0fc08470853b83dae2` | PASS |
 | M0001-002261 | Snoopy's Silly Sports Spectacular (U) [o2].nes | `b7c05abc7e24a487a671bd1d9114ab329fb9e91cf9fc475b31b2b6ef9eb490db` | PASS |
 | M0001-002268 | Snow Bros (U) [o1].nes | `203aa7a00195d8d01de1dd9cd0088fa21465aaae9d0a783847f101ce0dcab924` | PASS |
 | M0001-002275 | Softball Tengoku (J) [o1].nes | `3ab9fb62c206d86f8d8dba500980e1aa51fbfda0b5d920a9f7f9f76f9b0dd48c` | PASS |
@@ -3912,7 +3886,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0002-000878 | Senjou no Ookami (J) [hM02][o2].nes | `fcf5840093bd8812967964ad77490d72a2b0b3f2431a1e82094efd5a4bcb91ec` | PASS |
 | M0002-000887 | Shufflepuck Cafe (J) [o1][T+Eng1.0_MadHacker].nes | `b601e3b378aca63d2df01449b58f525f7b9bf96508631319e7986a4f15d8a54c` | PASS |
 | M0002-000891 | Side Pocket (U) [o1].nes | `f9722fdabcc32f6769bd2f02f848bda6b31458e43dbb4a322bf80c83442c8e59` | PASS |
-| M0002-000892 | Side Pocket (U) [o2].nes | `6a97827305cb8a4b781ca5021b0cc5ec2b9464a192dfcbf6949edecbea4d8f04` | INCONCLUSIVE |
+| M0002-000892 | Side Pocket (U) [o2].nes | `6a97827305cb8a4b781ca5021b0cc5ec2b9464a192dfcbf6949edecbea4d8f04` | PASS |
 | M0002-000893 | Side Pocket (U) [o3].nes | `298af2ab639779bad0cb47fe9727ddc31833a11bf4196e91632e2c9b9cc761b0` | PASS |
 | M0002-000898 | Silent Service (U) [o1].nes | `3f9f5549e007b85594dc260802afd41801c4f44bf033cb770224c6acf2d338d1` | PASS |
 | M0002-000902 | Skate or Die! (U) [o1].nes | `1654afc79c586b9fb59f070cdf1a787d10f6e60b60166b445dcad5c7b412c984` | PASS |
@@ -4171,23 +4145,23 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-000034 | Advanced Dungeons & Dragons - Pool of Radiance (U) [o1].nes | `e68610984c1c330809f7eac09927f0718127ed679ef70c0eec928e2cf181afd8` | PASS |
 | M0004-000041 | Adventures of Lolo 2 (U) [o1].nes | `ca5130627262d10d72f5d33ad240d2a0b546ca6ca4473f1f02ae6a15ec27a675` | PASS |
 | M0004-000051 | Adventures of Rocky and Bullwinkle and Friends, The (U) [o1].nes | `8a0591be1a465b9e550ac2a0d9da2f439a551e30221ce4c2dbfa990a0db7361b` | PASS |
-| M0004-000069 | Alien 3 (U) [o1].nes | `3d051ed972ad75ed6a5b1d3dba6bc524353a0c8757a7c8dd46c7f19718ce2c6c` | INCONCLUSIVE |
+| M0004-000069 | Alien 3 (U) [o1].nes | `3d051ed972ad75ed6a5b1d3dba6bc524353a0c8757a7c8dd46c7f19718ce2c6c` | PASS |
 | M0004-000073 | America Oudan Ultra Quiz - Shijou Saidai no Tatakai (J) [o1].nes | `333803082eff0f6dd08dbb5b2c8cd5818737384573b48d99213eb5ddf43729a8` | PASS |
 | M0004-000092 | Astyanax (U) [o1].nes | `af6cda5d8a823fa99d65be2557ef370826a06487f205082b20266c85781f33a1` | PASS |
-| M0004-000101 | Bad Dudes (U) [o1].nes | `201a5497bb57157873573b7dcddfcea277592a403bc0b891ee19a1de466cf9d4` | INCONCLUSIVE |
-| M0004-000102 | Bad Dudes (U) [o2].nes | `b96cb0bdaf7b206ed3431404b41297c5dc0881bd88d76ba001aed049f3b87c13` | INCONCLUSIVE |
+| M0004-000101 | Bad Dudes (U) [o1].nes | `201a5497bb57157873573b7dcddfcea277592a403bc0b891ee19a1de466cf9d4` | PASS |
+| M0004-000102 | Bad Dudes (U) [o2].nes | `b96cb0bdaf7b206ed3431404b41297c5dc0881bd88d76ba001aed049f3b87c13` | PASS |
 | M0004-000121 | Base Wars (U) [o1].nes | `2c5d96da4107a4cfabb085d2dfa7e0f371de104d3f67060a3a8c4e0c54b2a278` | PASS |
 | M0004-000127 | Baseball Stars II (U) [o1].nes | `d5c13acc65f5971b42724d7dd28b5b5f46f1ed2c5b49441fc11ff3fdc6dc82e8` | PASS |
 | M0004-000131 | Bases Loaded 3 (U) [o1].nes | `95afc52b040f867497480fc89f1c168df17688c800ce3ca9fb600cf3f86fe306` | PASS |
 | M0004-000135 | Bases Loaded 4 (U) [o1].nes | `3c3515059cded478c90b7f9a0fc448c8c1370ce14776cc7623fb933151e4c06e` | PASS |
 | M0004-000146 | Batman (U) [o1].nes | `4d7410e0297faf73e59f08a0160c55da67c6c94c1fa5bcc618d8104618e25e0a` | PASS |
-| M0004-000152 | Batman 3 [p1][o1].nes | `a4ccfa60ecc24f54fdf2df6773c584891ed9cafa0b720c0c3a70de8916c54f41` | INCONCLUSIVE |
+| M0004-000152 | Batman 3 [p1][o1].nes | `a4ccfa60ecc24f54fdf2df6773c584891ed9cafa0b720c0c3a70de8916c54f41` | PASS |
 | M0004-000157 | Batman Returns (U) [o1].nes | `b348e174f0b30158fa31c5f46065be32b99ae2eacfe920be14aee986f11af4f3` | PASS |
 | M0004-000166 | Bikkuri Nekketsu Shin Kiroku! - Harukanaru Kin Medal (J) [p1][o1].nes | `525b3c2eb249d25cf92f0eefe6c2dab40e7b0237b3d50185115f717d3a85f140` | PASS |
 | M0004-000173 | Bill Elliott's NASCAR Challenge (U) [o1].nes | `ad6d353fabfc5fa04e7f246432d27104abbf0a1d2677a98c47910ef1ac461bdd` | PASS |
 | M0004-000174 | Bill Elliott's NASCAR Challenge (U) [o2].nes | `1429d1383f99c172b318fe12354c68ec8c9d1a4426fb4e50980ab7cd26596f08` | PASS |
-| M0004-000185 | Blue Marlin, The (J) [o1].nes | `2cd53a7a88847abb0ea92d6c5ad81a06cadd0dd7178beb805d29592974af1a70` | INCONCLUSIVE |
-| M0004-000189 | Blue Marlin, The (U) [o1].nes | `3b932b541e0b929e1c0e2c2067eb90531801218863a96d91924c82666f76aa90` | INCONCLUSIVE |
+| M0004-000185 | Blue Marlin, The (J) [o1].nes | `2cd53a7a88847abb0ea92d6c5ad81a06cadd0dd7178beb805d29592974af1a70` | PASS |
+| M0004-000189 | Blue Marlin, The (U) [o1].nes | `3b932b541e0b929e1c0e2c2067eb90531801218863a96d91924c82666f76aa90` | PASS |
 | M0004-000197 | Blue Shadow (E) [o1].nes | `73504843d5e51ddf94e6029c8acac6036e61a7525d20e661da2ab688a7ade5f5` | PASS |
 | M0004-000206 | Bo Jackson Baseball (U) [o1].nes | `39e7d38b69e4555978af1061ab95514480ebff99bebcf1528b286ca3f2a97919` | PASS |
 | M0004-000209 | Bonk's Adventure (U) [o1].nes | `ba1a907fc952c3da5d6d4c60034a19c2d6295d495056da5e4129759de1a641af` | PASS |
@@ -4205,7 +4179,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-000275 | Captain Tsubasa Vol. II - Super Striker (J) [o1].nes | `edec389398661ef83c465b1c71d40290afdc65e32d2eeddda36e5b113c697e11` | PASS |
 | M0004-000289 | Castle Quest (J) [o1].nes | `b20fb388bc02878f421e705113eb3df7aed1afca4d45624e5c543d30fc58d3ef` | PASS |
 | M0004-000294 | Cat Ninden Teyandee (J) [o1].nes | `ae7f0fdf55ff0b6b7085e551fa6f057e58d61fad5f7b6500dd042d9caf1c25b9` | PASS |
-| M0004-000308 | Cliffhanger (U) [o1].nes | `706d43127da501162880a8b97f77b691a8682bb120c7e6dfa825d3c7e64df220` | INCONCLUSIVE |
+| M0004-000308 | Cliffhanger (U) [o1].nes | `706d43127da501162880a8b97f77b691a8682bb120c7e6dfa825d3c7e64df220` | PASS |
 | M0004-000315 | Code Name - Viper (U) [o1].nes | `1b18874cca7d19e0fe891b7dbaf58a7325661e7f29233956fd8ba3ba8274016e` | PASS |
 | M0004-000316 | Code Name - Viper (U) [o2].nes | `2e73b5a1bdfae59d79fd38c027ff3259bf44445bdc59edabd349df32363e88d6` | PASS |
 | M0004-000324 | Conquest of the Crystal Palace (U) [o1].nes | `6ca8395c9b1c5bcb8ce73e224182ec50a95cd166f63e4e995e97a8dd759041e8` | PASS |
@@ -4235,7 +4209,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-000441 | Double Dragon III - The Rosetta Stone (J) [o1].nes | `f10c29bae43e4fb611bd25ecfb53fbc786a2cd3ae98810dc63f704ffd1ad8072` | PASS |
 | M0004-000452 | Double Dragon III - The Sacred Stones (U) [o1].nes | `33dd1a7fafc210a24d8ae6d1abd7cc28aae253b4b3dae5306bd44d6fa50b0f52` | PASS |
 | M0004-000453 | Double Dragon III - The Sacred Stones (U) [o2].nes | `869490b0a622501b37e31dd33e1625253494198162b63b570cf059570cfc010a` | PASS |
-| M0004-000454 | Double Dragon III - The Sacred Stones (U) [o3].nes | `668b8e3aabb11175e9eff3ecd75b3b10f5715de97c98fd78371170ddb4fee447` | INCONCLUSIVE |
+| M0004-000454 | Double Dragon III - The Sacred Stones (U) [o3].nes | `668b8e3aabb11175e9eff3ecd75b3b10f5715de97c98fd78371170ddb4fee447` | PASS |
 | M0004-000458 | Double Moon Densetsu (J) [o1].nes | `6de303633ec54017851809e5e1ba626327de36a5e791872a0babca93834527b1` | PASS |
 | M0004-000462 | Downtown - Nekketsu Koushin Kyoku - Soreyuke Daiundoukai (J) [o1].nes | `bf37e2fd9fd72af9cab173390570e37967687fc1d2b997dc6f70056de16c120f` | PASS |
 | M0004-000465 | Downtown - Nekketsu Monogatari (J) [o1].nes | `24bf93d33dbdc60866623fdc8e686d45a08b27408a88428953dd51937882372f` | PASS |
@@ -4271,7 +4245,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-000689 | Genpei Touma Den - Computer Boardgame (J) [o1].nes | `9feaead6ae76cb73d6b6a279ea6a4bd48eb90896bc0cd0d4ccfc2260e054327d` | PASS |
 | M0004-000690 | Genpei Touma Den - Computer Boardgame (J) [o2].nes | `35e7b1d572621f98617f26a35ee4c036d6b7f71e6a95d96c63d21bdbab2ea504` | PASS |
 | M0004-000698 | Goal! Two (U) [o1].nes | `0f852446c6b519466a9b3c0f4d1d72b740b9c6394ca74680f77dd7d7f131fb74` | PASS |
-| M0004-000709 | Golgo 13 - The Riddle of Icarus (J) [o1].nes | `362ab2a658c878d076be6ba68d6b365467a7fe04a3143160927474ca1842eb1c` | INCONCLUSIVE |
+| M0004-000709 | Golgo 13 - The Riddle of Icarus (J) [o1].nes | `362ab2a658c878d076be6ba68d6b365467a7fe04a3143160927474ca1842eb1c` | PASS |
 | M0004-000713 | Gorilla Man, The (J) [o1].nes | `4cf9efa179585c35816c06d3937146828c0ea6080c04d40cde9cbfdcb499d62b` | PASS |
 | M0004-000733 | Gun Nac (U) [o1].nes | `37f4d0063bb0faa133a9ed5bb5c6693256d4fa427da32df0015d78684f04851c` | PASS |
 | M0004-000740 | Hash Cookie (Yoshi's Cookie Hack) [o1].nes | `2631f461c1909a69b6b128317988a36df80d0f0689479534c9dc04c5df972a5e` | PASS |
@@ -4382,7 +4356,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-001307 | Mitsume ga Tooru (J) [o1][T+Chi].nes | `915dc3cb368b6d00c48647277bb35445714e952692a4c802bcb2a3fbdd6a3c83` | PASS |
 | M0004-001308 | Mitsume ga Tooru (J) [o1][T+Eng1.01_Toma].nes | `76831cf30eab43a9179ff796281a21188ec3995997c029c474e5e8937a81e224` | PASS |
 | M0004-001309 | Mitsume ga Tooru (J) [o2].nes | `c6c9655009977e309456368bdecdc54a0de084f7b206d0632f8fe02cf6a84073` | PASS |
-| M0004-001313 | Momotarou Densetsu Gaiden (J) [o1].nes | `ebe59fb5304fe03f69cbe6a98c4ffd59700b970eb6b8f0741c1a68612519f525` | INCONCLUSIVE |
+| M0004-001313 | Momotarou Densetsu Gaiden (J) [o1].nes | `ebe59fb5304fe03f69cbe6a98c4ffd59700b970eb6b8f0741c1a68612519f525` | PASS |
 | M0004-001318 | Monster In My Pocket (U) [o1].nes | `de42ef8745ff6f323f581fd84268c52ab09b4ef51a571c6d386dc48096e3d3c0` | PASS |
 | M0004-001327 | Moon Crystal (J) [o1].nes | `72ea3a7e565041cc8be1758df6c0ad645e6118e87fea00fd23166e10ab7fcca9` | PASS |
 | M0004-001328 | Moon Crystal (J) [o1][T+Eng1.0_AWJ].nes | `7aa8313156cde958f691035f75f685de586870d344a3b0fe52d02f0d76fb159b` | PASS |
@@ -4421,7 +4395,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-001468 | Pac-Mania (U) [o1].nes | `6d1242ef6f97a8a752310707bad6f2c404910ba28dc67d9b7d8293c934fae929` | PASS |
 | M0004-001472 | Pachi-Slot Adventure 2 - Sorotta Kun no Pachi Slot Tanteidan (J) [o1].nes | `4badb66c8f5f4d4dd576b5eda80702b0e0d6223332545ba6594bcf319034d63f` | PASS |
 | M0004-001475 | Pachi-Slot Adventure 3 - Bitaoshii 7 Kenzan! (J) [o1].nes | `f687d627f85bb371392d9f9c9412cb52a992bf9f49722f23f507d8f396bb470c` | PASS |
-| M0004-001477 | Pachio Kun 3 (J) [o1].nes | `27df8ea94ee2b9fefb53cbee1172704c1d8b4ec2cfd983cf5b0fe77cc78b8d50` | INCONCLUSIVE |
+| M0004-001477 | Pachio Kun 3 (J) [o1].nes | `27df8ea94ee2b9fefb53cbee1172704c1d8b4ec2cfd983cf5b0fe77cc78b8d50` | PASS |
 | M0004-001480 | Pachio Kun 4 (J) [o1].nes | `9c62a4825a091b9df57f4980655adfa4d2148bcab86bd22a189a509b00050023` | INCONCLUSIVE |
 | M0004-001486 | Panic Restaurant (U) [o1].nes | `27db980ce4f4d2a1bc5dff614a39ee0c4e4c4209f6d5960d91a08c9d369ffad1` | PASS |
 | M0004-001488 | Parallel World (J) [o1].nes | `e596631c07a135e623dc375e6d1072adfdfd60b1f513432ed20060843874f906` | PASS |
@@ -4491,18 +4465,18 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-001809 | Silver Surfer (U) [o2].nes | `186a63ef991159f8c83372d299dacf141cc2a4cbced6c57dd8150c47e96455af` | PASS |
 | M0004-001812 | Simpsons, The - Bart Vs. the World (U) [o1].nes | `1d5f4574dfd2882287cac07fa858c7860695ef5d4b03b22cc7941ed7b9858f0d` | PASS |
 | M0004-001817 | Simpsons, The - Bartman Meets Radioactive Man (U) [o1].nes | `b0d3ff0a98b66f32152b9e84141c99fcb3814a1e449392ddbd7048e9d0a5a164` | PASS |
-| M0004-001820 | Skinhead Fight (Hack) [o1].nes | `9dfe2fb5e9973b9534549dad48d323e0c2c1c43b586e43c61bc2482cb38c86d6` | INCONCLUSIVE |
+| M0004-001820 | Skinhead Fight (Hack) [o1].nes | `9dfe2fb5e9973b9534549dad48d323e0c2c1c43b586e43c61bc2482cb38c86d6` | PASS |
 | M0004-001830 | Smash T.V. (U) [o1].nes | `7ecdfbb655adc74bfd700ea8b34d5451b0eef14136a764e87ec157aa137edf43` | PASS |
 | M0004-001832 | Solomon no Kagi 2 - Coolmin Tou Kyuushutsu Sakusen (J) [o1].nes | `b2fd0cf47cde12ef4a03ac62e9514c8e98e733bfe8eeb450d9a02a75e1514cce` | PASS |
 | M0004-001846 | Sore Ike! Anapanman - Minna de Hiking Game! (J) [o1].nes | `dd2ccb7a8b3e209cd22badaba48bf1759a7fa14b6f1e8e3de3b860ec4a39e3f2` | PASS |
 | M0004-001853 | Spider-Man - Return of the Sinister Six (U) [o1].nes | `189552cb75e395c032feb3cf6c81362a77125e907e8e654b8bff0b9ca4790612` | PASS |
 | M0004-001855 | Stanley - The Search for Dr. Livingston (U) [o1].nes | `192e7cf5397f31b7eaa7b3b3a757b80246230e679baf37910b283bf3bb04584e` | PASS |
 | M0004-001859 | Star Trek - 25th Anniversary (U) [o1].nes | `644cbb64ec4f68e924293b3790b69c4bdef675a2ee3c10a85c480947f8ae9727` | PASS |
-| M0004-001863 | Star Wars (J) (Victor) [o1].nes | `112588addf1779fe280c376b48e1a7e9b3cc99c0c420ea423b6b21cbd482dcef` | INCONCLUSIVE |
+| M0004-001863 | Star Wars (J) (Victor) [o1].nes | `112588addf1779fe280c376b48e1a7e9b3cc99c0c420ea423b6b21cbd482dcef` | PASS |
 | M0004-001867 | Star Wars (U) [o1].nes | `ed32de90ce0b6e0e11063a91375533418547be3293953da3eaec941d283b6d0e` | PASS |
-| M0004-001869 | Star Wars - The Empire Strikes Back (J) [o1].nes | `e7aa7010f78fe3c48c6b3f5924dada2cfffd98d94f20585da417f9fd9a896b92` | INCONCLUSIVE |
+| M0004-001869 | Star Wars - The Empire Strikes Back (J) [o1].nes | `e7aa7010f78fe3c48c6b3f5924dada2cfffd98d94f20585da417f9fd9a896b92` | PASS |
 | M0004-001876 | Star Wars - The Empire Strikes Back (U) [o1].nes | `4a468adccf23c955fc7e469a452706b212a0dfebdf7db8485d3e768ceca393b6` | PASS |
-| M0004-001882 | Startropics (U) [o1].nes | `c68e2b828bfc1d7e88d17e49ef9d3e03dea92592177e56de94626768ded3f9ad` | INCONCLUSIVE |
+| M0004-001882 | Startropics (U) [o1].nes | `c68e2b828bfc1d7e88d17e49ef9d3e03dea92592177e56de94626768ded3f9ad` | PASS |
 | M0004-001883 | Startropics (U) [o2].nes | `3798f6d29f8b4e35fb9a5e4a1716f5481dad7879b833ad65da0b7d869aae9b5a` | PASS |
 | M0004-001884 | Startropics (U) [o3].nes | `4a5e4dac08a322a52e88301ef8e336360694874811eea000af285823de188aaa` | PASS |
 | M0004-001890 | Startropics 2 - Zoda's Revenge (U) [o1].nes | `91a4d049721bf4ef8ab7ff65abf4349cc1e35ea803047ebaef20ee123ddff313` | PASS |
@@ -4610,7 +4584,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0005-000029 | Castlevania III - Dracula's Curse (U) [o7].nes | `7b389f5d5125c30b69d0f93ac250ffd933b941377d5ddf087b8289fa36ba634d` | PASS |
 | M0005-000034 | Gemfire (U) [o1].nes | `d23cbba0ebf7ab98d953f13eaffb2bffb43042f72c776b6d9ec11fd5a77f1666` | PASS |
 | M0005-000037 | Gun Sight (J) [o1].nes | `c623a3ae5f22561cfbd21e911643a083021ecd9a14d3e3fa9d9bd009d28c5359` | PASS |
-| M0005-000047 | L'Empereur (U) [o1].nes | `276790d855526de5ba0121aa89cf0e195ef83ee09d619814c3d40c6281ece70c` | INCONCLUSIVE |
+| M0005-000047 | L'Empereur (U) [o1].nes | `276790d855526de5ba0121aa89cf0e195ef83ee09d619814c3d40c6281ece70c` | PASS |
 | M0005-000048 | L'Empereur (U) [o2].nes | `dd7470eb7df2fa85fd65bea163a731511f491194ec4dcbb15d2f7f233da1840e` | PASS |
 | M0005-000050 | Laser Invasion (U) [o1].nes | `ca0d94a993ca6bfb8d8fc441bcdbd99dd29601cf62a1c5c00d5120c410acc8ce` | PASS |
 | M0005-000054 | Metal Slader Glory (J) [o1].nes | `35c873243dee83a49d9a36f8cf61359264feb55881a7534591e53bdb87b86804` | PASS |
@@ -4660,7 +4634,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0007-000141 | Wizards & Warriors (U) [o1].nes | `6a3d06b4ecb04446e129ec913487a95f9664c0d7b08508813ced157d5f53df32` | PASS |
 | M0007-000145 | Wizards & Warriors 3 (U) [o1].nes | `ad892a233692bf0a4a9b851002cc4d8cb4df0f63241c9ee3f60af2011b927d64` | PASS |
 | M0007-000147 | World Games (U) [o1].nes | `622574dec7d2d23cbddfa4498aa9be61fbc697175126b1eec0da4db0312e0ae0` | PASS |
-| M0008-000002 | Doraemon (J) [o1].nes | `6a065a5047e848d59406deabc430cfa4005c8e19dfd42876d402b40e565addbb` | INCONCLUSIVE |
+| M0008-000002 | Doraemon (J) [o1].nes | `6a065a5047e848d59406deabc430cfa4005c8e19dfd42876d402b40e565addbb` | PASS |
 | M0009-000013 | Mike Tyson's Punch-Out!! (U) (PRG1) [o1].nes | `a155191902bad5884590639a87fd8600b039957ac90783f3a91ba76be853f890` | PASS |
 | M0009-000020 | Punch-Out!! (U) [o1].nes | `68777c762b122a99eeb7c9adeea77f64b40a53a710f002c0e8e4e666db1481c5` | PASS |
 | M0010-000005 | Famicom Wars (J) [o1].nes | `a11f28ee090225e63d0a7a4a35046d88c77c2661fa15fbd990c16bbb65fe15bf` | PASS |
@@ -4698,7 +4672,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0011-000072 | Metal Fighter (U) [o1].nes | `3f1071941b80703aa8ecd41b0d1f5bb240d7fd7f8c1196aa418e235c379fae6a` | PASS |
 | M0011-000074 | Mission Cobra (U) [o1].nes | `49609c3e1e5125362f70012da962d36be7173164f05bf348ac8ac6488c184315` | PASS |
 | M0011-000075 | Mission Cobra (U) [o2].nes | `ec69d314d2b325a16c921bc9e16399b7ea64a0f6e36c7ee743c889c08f1b182a` | PASS |
-| M0011-000077 | Moon Ranger (U) [o1].nes | `5f7397476883a409f721073f089a309ef428998291ad1ec8bdb414a58517ab37` | INCONCLUSIVE |
+| M0011-000077 | Moon Ranger (U) [o1].nes | `5f7397476883a409f721073f089a309ef428998291ad1ec8bdb414a58517ab37` | PASS |
 | M0011-000079 | Operation Secret Storm (U) [o1].nes | `a89c0e79c594e3d9e13cb2b7f51fdb4e4c28c7733ca2c95b05630778fcad43c3` | PASS |
 | M0011-000081 | P'radikus Conflict, The (U) [o1].nes | `8b17bd2f0fff73361b20656f0930358b7f006ba686d2a211b502cf975bfdfa96` | PASS |
 | M0011-000083 | Pesterminator - The Western Exterminator (U) [o1].nes | `09489cd6eca30116b77bb5717ad3fe80670d41b8e7a76859ff99ba7d88ffdb55` | PASS |
@@ -4712,7 +4686,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0011-000103 | Spiritual Warfare (U) (V6.0) [o1].nes | `aedaa07c49356dc90d4410c61d647aaea8c24ef5a31640f635384a6e32c75ccf` | PASS |
 | M0011-000107 | Spiritual Warfare (U) (V6.1) [o1].nes | `7ff22a278170238475b347dafd43712c83f3a8368e593ea7758cb236227ed844` | PASS |
 | M0011-000109 | Sunday Funday (U) [o1].nes | `6a1c5c3d5f167bc936866a35a9897d12d9bc119ee98ca0a648effb24ecfd4985` | PASS |
-| M0011-000112 | Tagin' Dragon (U) [o1].nes | `51dd9ccd403fc7980cff215fc7979c40349b2db6e169950a0f363c8ad2b136af` | INCONCLUSIVE |
+| M0011-000112 | Tagin' Dragon (U) [o1].nes | `51dd9ccd403fc7980cff215fc7979c40349b2db6e169950a0f363c8ad2b136af` | PASS |
 | M0011-000113 | Tagin' Dragon (U) [o2].nes | `6f0fe0b6a6b6a4ae2bd8e75ce36b9415f0b61d69d84dd5fba4de03a1a954f535` | PASS |
 | M0011-000114 | Tagin' Dragon (U) [o3].nes | `9f8f88c96de5040f136c085f08b8a3a894d27da2e9e7ec4f620d8e243186d915` | PASS |
 | M0011-000118 | Wally Bear and the No Gang (U) [o1].nes | `cc20df8dbe91ce607d4a8de73eef5bf217ed57cb5afef25a6297e3e336fd8bd3` | PASS |
@@ -4787,7 +4761,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0025-000026 | Teenage Mutant Ninja Turtles III - The Manhattan Project (U) [o1][T+Chi].nes | `ac41d6e08096a84a7cc1c4ea5d2ed54ccc15074cb45381676cd7dff143dbf3f2` | PASS |
 | M0026-000001 | Esper Dream 2 - Aratanaru Tatakai (J) [o1].nes | `4dd4caeac8613be79c976a4383593041c2d23fbe3a1efec72729b341a861f53e` | PASS |
 | M0026-000005 | Mouryou Senki Madara (J) [o1].nes | `ce7da8562ebb6ff664818e5a786d8c82e49c1c9df45b892e06f022f2a8ab7a90` | PASS |
-| M0032-000002 | Image Fight (J) [o1].nes | `a7322a9b4c61dc5c3826b2048f379e5c6cc7691c9fb8f32c1e626e75577356e9` | INCONCLUSIVE |
+| M0032-000002 | Image Fight (J) [o1].nes | `a7322a9b4c61dc5c3826b2048f379e5c6cc7691c9fb8f32c1e626e75577356e9` | PASS |
 | M0032-000005 | Kaiketsu Yanchamaru 2 - Karakuri Land (J) [o1][T+Eng1.01_Shadow].nes | `200eb99b18500ed87afe6163a4fccebc846f2412851539daa61270a5661bb9e1` | PASS |
 | M0032-000008 | Meikyuu Shima (J) [o1].nes | `de7426aafc128686064a07705fd0551c1618d6cf6f4e44f803401b96c91cc229` | PASS |
 | M0032-000010 | Paaman - Enban wo Torikaese!! (J) [o1].nes | `4ee8e19516fa952add8634f154335c4f119e03e62c19e13dc375e8f59f6b8d61` | INCONCLUSIVE |
@@ -4809,13 +4783,13 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0041-000002 | Caltron 6-in-1 (U) [o1].nes | `82457bbfdbc4b75c27430a62694b5bc8b85be4265a71b11f2e16b03e87beaa90` | PASS |
 | M0064-000006 | Klax (U) [o1].nes | `85051b9a0988d290dfc82d09133044689452e61063972ef4792a766347c4631f` | PASS |
 | M0064-000009 | Mahjong (J) [o2].nes | `c49dff1497115eb71984262c03664ce413e810aa888ae8543d99b625da8b8e0d` | PASS |
-| M0064-000017 | Punch-Out!! (U) [o2].nes | `b6db624ed168c9f46191066dfb2925a90e088abf3ead53ab64cfbcb7734b4cf3` | INCONCLUSIVE |
+| M0064-000017 | Punch-Out!! (U) [o2].nes | `b6db624ed168c9f46191066dfb2925a90e088abf3ead53ab64cfbcb7734b4cf3` | PASS |
 | M0064-000018 | Rumble and Frenzy (Mario Bros Hack) [o1].nes | `232f41bde6ae6a64f4ae585ace0609356846b9be13a2d365084b793df652afaf` | PASS |
 | M0064-000022 | Shinobi (U) [o1].nes | `bc64aa445dbce8d9b32d77d35b96f57425967c48d689efbf86acfa78f0a53156` | PASS |
 | M0064-000024 | Skull & Crossbones (U) [o1].nes | `c0dc2e4c4ed996698f0e2b3a72b5c3436d75cfc3cbd00873c47eae9814895d78` | PASS |
 | M0065-000005 | Bugs Bunny Crazy Castle, The (U) [o2].nes | `9e8e7821b92605356efaaac5b90c6594fb1081ae130f4424ee3d2e654d2de873` | INCONCLUSIVE |
 | M0065-000007 | Daiku no Gen San 2 - Akage no Dan no Gyakushuu (J) [o1].nes | `e158374b633ceb9a7dfc335c95e76c2c18e5225615d062417fe083e94df30062` | PASS |
-| M0065-000016 | Nazi Dr. Mario (Dr. Mario Hack) [o1].nes | `bc32c74871a18f3f8a883158c4aa57ab06331f7099eef0f20239fc211d6b1246` | GRAPHICS_FAIL |
+| M0065-000016 | Nazi Dr. Mario (Dr. Mario Hack) [o1].nes | `bc32c74871a18f3f8a883158c4aa57ab06331f7099eef0f20239fc211d6b1246` | PASS |
 | M0066-000008 | Bio Senshi Dan - Increaser Tono Tatakai (J) [hM66][o1].nes | `7a4a477333f814221d3ca4ed90a130284e261e753cd81886023bf824427a3d2e` | INCONCLUSIVE |
 | M0066-000010 | Doraemon (J) [o3].nes | `94ed732d4e39d6fac55eb49e27e8125f483ccececf9fea400aa15cb2b6c53f5c` | PASS |
 | M0066-000018 | Dragon Ball - Shen Long no Nazo (J) [o1].nes | `cc2a4d4dbea9f6e79685b60ad18ed0a4fa23fec26a3ee226e8118a60df5b6840` | PASS |
@@ -4823,7 +4797,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0066-000024 | Dragon Power (U) [o1].nes | `54a2f964138caa9304683fd4f57be053a30d48f7e235449a898b729720620c1a` | PASS |
 | M0066-000030 | Gumshoe (UE) [o1].nes | `0f9659e1e8b90e1709173d24ac0e280764b0ffcea7e75adbc25cf50ecb3c7466` | PASS |
 | M0066-000033 | Jajamaru no Daibouken (J) [o1].nes | `f32d6707703fcfd74cd2ce48177c2a3e5c590114ce5c790b24dfddd463d84e8d` | INCONCLUSIVE |
-| M0066-000038 | Mississippi Satsujin Jiken (J) [a1][o1].nes | `f441c4b254a6f9120d31e49a863ce234f15e49fc2537dea8aee33161c7a662ad` | GRAPHICS_FAIL |
+| M0066-000038 | Mississippi Satsujin Jiken (J) [a1][o1].nes | `f441c4b254a6f9120d31e49a863ce234f15e49fc2537dea8aee33161c7a662ad` | PASS |
 | M0066-000041 | Mobile Suit Z Gundam - Hot Scramble (J) [o1].nes | `e6aa51079b7d44729e965f516bfd5f53624149ab66df7c9619cbc40df5743d18` | INCONCLUSIVE |
 | M0066-000046 | Paris-Dakar Rally Special (J) [o1].nes | `5dae1579e45ceb254c83625e56e4734cf398a79d98752728a7878391955ecea9` | PASS |
 | M0066-000053 | Super Mario Bros. + Duck Hunt (U) [o1].nes | `302f4a2b8090b732ce47e493ed4f6eb495a14f6cddd447e2fda30884dade7ce3` | PASS |
@@ -4897,16 +4871,16 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0119-000005 | High Speed (U) [o1].nes | `44ec71adcbde58f552618e04084c35060e34969ec17c7d7efd8de3eb2e981a9b` | PASS |
 | M0119-000006 | High Speed (U) [o2].nes | `81c95cf93d2ec544f5f2e535ebf75601ea459574a4f9387cc2117a19d5081a69` | PASS |
 | M0119-000014 | Pinbot (U) [o1].nes | `70bec7432f7996247c1326a3d80b286ed4d189e4238e804fe02c5aa97a3c40b4` | PASS |
-| M0140-000004 | Bio Senshi Dan - Increaser Tono Tatakai (J) [hM66][o1][T+Eng1.5_Abstract_Crouton_Productions].nes | `2748452d053db5e30ea212a0b157c88f0652f624ba055b3a984706ce7360b17a` | INCONCLUSIVE |
-| M0140-000005 | Bio Senshi Dan - Increaser Tono Tatakai (J) [o1][T+Eng_Abstract_Crouton].nes | `be56c972970205461705f2834378d5ae58129c48dbd71c9feecc7caae0221e92` | INCONCLUSIVE |
+| M0140-000004 | Bio Senshi Dan - Increaser Tono Tatakai (J) [hM66][o1][T+Eng1.5_Abstract_Crouton_Productions].nes | `2748452d053db5e30ea212a0b157c88f0652f624ba055b3a984706ce7360b17a` | PASS |
+| M0140-000005 | Bio Senshi Dan - Increaser Tono Tatakai (J) [o1][T+Eng_Abstract_Crouton].nes | `be56c972970205461705f2834378d5ae58129c48dbd71c9feecc7caae0221e92` | PASS |
 | M0151-000002 | Goonies, The (VS) [o1].nes | `712bbfaad88216f05852d6f452955b3365e8b8997d537dc373eb9f07b4070fe4` | INCONCLUSIVE |
 | M0151-000003 | Goonies, The (VS) [o2].nes | `77dc30aaf79f60f794717d55fc48755162d67744406d8a3cad7e63e713c1ac6e` | INCONCLUSIVE |
 | M0161-000002 | Hanjuku Eiyuu (J) [a1][o1].nes | `d34aa7508449decaf585eea3a4b3bbc90c5ca633329abd96241b20ced4820ec8` | PASS |
 | M0182-000004 | Super Donkey Kong [p1][o1].nes | `34cd62a46bf8506d3556fe928c9c8dd17fd4c81683fff32df477c60c17b075eb` | PASS |
 | M0185-000004 | Banana (J) [o1].nes | `437a760bf3238ff42eb6b22d08cf102660e6474ca62e6bb9a69c5c2b6ae62995` | PASS |
 | M0185-000008 | Mighty Bomb Jack (J) [o1].nes | `e3609b0c3019446e9a2a998579c144f44f383ab28401ca8a5b6aaf8bd4495410` | PASS |
-| M0195-000001 | Choplifter (J) [hM03][o3].nes | `90e0636bec3417ba5a362428acb4846681536ec418b31ae4697c530779560ae3` | INCONCLUSIVE |
-| M0228-000002 | Action 52 (E) [o1].nes | `3f0a111caa012a3b52aced48687e00c7ce32e5821bdfaa7ead08bd1ca391a146` | INCONCLUSIVE |
+| M0195-000001 | Choplifter (J) [hM03][o3].nes | `90e0636bec3417ba5a362428acb4846681536ec418b31ae4697c530779560ae3` | PASS |
+| M0228-000002 | Action 52 (E) [o1].nes | `3f0a111caa012a3b52aced48687e00c7ce32e5821bdfaa7ead08bd1ca391a146` | PASS |
 | M0228-000007 | Cheetah Men II (U) [o1].nes | `8b612a2ae04e813d4eb5f30263b4061481d61e34be529b20871ee8d6f9a77a39` | PASS |
 | M0232-000002 | Quattro Adventure (U) [o1].nes | `3696dcff7dba97180841d7a714baca97d68e19c69d52b5f02f22d22e409a8aa2` | PASS |
 | M0232-000005 | Quattro Arcade (U) [o1].nes | `2c83ec4ba352600871a5582270c28f8e3aaf21690369e5911e794a7143baeee4` | PASS |
@@ -4950,9 +4924,9 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-000232 | Bucky O'Hare (U) [b2][o1].nes | `cea8c2c01e30d50d462e3d2fa783ee6c7dfd23f7f0439220fc092c1996ceda8f` | PASS |
 | M0004-000270 | Captain Tsubasa Vol. II - Super Striker (J) [b1][o1].nes | `9fad869a90ac5c58670118421038ef0d6fb45d0b32545540546d16217c6a13fc` | PASS |
 | M0004-000272 | Captain Tsubasa Vol. II - Super Striker (J) [b2][o1].nes | `1c348391f0998abff9519d317a9ba0bb10ec48e3a880bdf4b66728fe9fd04da1` | PASS |
-| M0004-000389 | Defenders of Dynatron City (U) [b2][o1].nes | `960ed80575dab693e620679d2f7ef7c938f87b58be768693f50d2f76d3deee64` | INCONCLUSIVE |
-| M0004-000425 | Doki! Doki! Yuuenchi (J) [b1][o1].nes | `f08f5564190e49621f812d1f067992fe44f9ffe88c6a267fda3611104c1b8d7a` | INCONCLUSIVE |
-| M0004-000426 | Doki! Doki! Yuuenchi (J) [b1][o1][T+Eng1.1_NoTalent].nes | `ed14eb29790045564addf103322e2d7f8c3cfd510a094f60836fcd9c90c1dab3` | INCONCLUSIVE |
+| M0004-000389 | Defenders of Dynatron City (U) [b2][o1].nes | `960ed80575dab693e620679d2f7ef7c938f87b58be768693f50d2f76d3deee64` | PASS |
+| M0004-000425 | Doki! Doki! Yuuenchi (J) [b1][o1].nes | `f08f5564190e49621f812d1f067992fe44f9ffe88c6a267fda3611104c1b8d7a` | PASS |
+| M0004-000426 | Doki! Doki! Yuuenchi (J) [b1][o1][T+Eng1.1_NoTalent].nes | `ed14eb29790045564addf103322e2d7f8c3cfd510a094f60836fcd9c90c1dab3` | PASS |
 | M0004-000657 | Galaxy 5000 (U) [b3][o1].nes | `dbd12e0939033613d33b13e5b2d900d07a407e04d276907b8b8617890fcb5811` | INCONCLUSIVE |
 | M0004-000997 | Klax (J) [b2][o1].nes | `27bf4e307d64ccf7a94f814bc534a2002f1152f76a006c0c9122ef6286e339d7` | PASS |
 | M0004-001630 | Ring King (U) [b3][o1].nes | `e6cf953661b132c117c7b0c70d294b3ca900ddf765b47a99e39efce2cb96d434` | PASS |
@@ -4961,7 +4935,7 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0004-002035 | Super Mario Bros. 2 (U) (PRG0) [o1][T+Gre1.0_Giama][b1].nes | `565698b116894cca865bf36274cd7918aacda0dac77aaf3729eb1a847394d0c9` | INCONCLUSIVE |
 | M0004-002106 | Super Spike V'Ball + Nintendo World Cup (U) [b1][o1].nes | `f055f60e17a1ce820800c6229425db4375647933dec701d692f2b32dd8214b1c` | PASS |
 | M0004-002129 | Super Xevious - Gump no Nazo (J) [b1][o1].nes | `d6c08b68d4ebf1812e1e1baf4a6ab9cac0f230adba44b83b1b3afc91d14436b5` | PASS |
-| M0004-002530 | Wolverine (U) [b1][o1].nes | `40c0f0bd24526531235ab8d6fdd3079c930496abb8753301f9940d0d3e275df8` | INCONCLUSIVE |
+| M0004-002530 | Wolverine (U) [b1][o1].nes | `40c0f0bd24526531235ab8d6fdd3079c930496abb8753301f9940d0d3e275df8` | PASS |
 | M0004-002577 | Yume Penguin Monogatari (J) [o1][b2].nes | `0b1b7d65b96a0a25f1d7d712b0484f6bbc8ad27f59cba7c603b922c5732ceb92` | PASS |
 | M0010-000018 | Mortal Kombat 3 - Special 56 Peoples [p1][b1][o1].nes | `16a32c4d5242a71b804a7d1abac53562d4e5f4fccaa1e6163f7a4fc4313731f5` | INCONCLUSIVE |
 | M0018-000019 | Ninja Jajamaru - Ginga Daisakusen (J) [b1][o1].nes | `f6add1c69b88171a4903f8bee034a73ebc6c3c4433dcd6b047b8016477f910bc` | PASS |
@@ -4972,4 +4946,3 @@ verification record 51 verified 20 previously inconclusive labeled originals as 
 | M0072-000003 | Moero!! Pro Tennis (J) [b1][o1].nes | `a0d9dba27b50317d7062a42bfca448d7ca7b6aa282903f22de95843f02c8c323` | PASS |
 | M0075-000008 | Ganbare Goemon! - Karakuri Douchuu (J) [b1][o1][T-Eng1.01_NeoDemiforce].nes | `965f8ad7788387a2832e8eca12dfe23429caec309da1785b2b8a0ffd5ada7a43` | INCONCLUSIVE |
 | M0082-000002 | Kyuukyoku Harikiri Koushien (J) [b1][o1].nes | `1de059d61cfa3c531cc5cdceae19a9c90adf029bf1576f8673b77e5723fed4f8` | INCONCLUSIVE |
-

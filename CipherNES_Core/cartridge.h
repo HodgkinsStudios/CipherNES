@@ -6,6 +6,7 @@
 #include <vector>
 
 class Mapper;
+class VsDualMachine;
 
 class Cartridge {
 public:
@@ -22,12 +23,16 @@ public:
     ~Cartridge();
 
     bool imageValid() const { return valid; }
+    bool defaultsToZeroPowerOnRam() const { return zeroPowerOnRamDefault; }
     uint16_t mapperId() const { return mapper; }
     uint16_t prgBanks() const { return prgBankCount; }
     uint16_t chrBanks() const { return chrBankCount; }
     bool isVsUniSystem() const { return vsUniSystem; }
     bool usesVsZapper() const { return vsZapper; }
+    bool vsControllerD3High() const { return vsD3High; }
+    const std::string& vsImageSha256() const { return vsSha256; }
     uint8_t vsPpuModel() const { return vsPpu; }
+    bool isFfeMagicCard4m() const { return ffeMagicCard4m; }
     bool defaultsToFamilyKeyboard() const { return familyKeyboardDefault; }
 
     Mirror mirroring() const;
@@ -69,7 +74,7 @@ public:
 
     // Save-state support
     void saveState(std::vector<uint8_t>& out) const;
-    bool loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion = 16u);
+    bool loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion = 26u);
 
     // Reset/persistence hooks used by the core/frontend.
     // Mapper capability flags are cached for hot paths.
@@ -102,10 +107,18 @@ public:
     std::string mapperDebugText() const;
 
 private:
+    friend class VsDualMachine;
+    Cartridge(const Cartridge&) = default;
+    bool loadStateInternal(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion);
+    Cartridge(const std::string& nesFilePath, const std::string& saveIdentityPath, bool pairedMode,
+              const std::vector<uint8_t>* suppliedImage = nullptr, uint8_t absentPrgMask = 0, bool absentChr = false, bool raidPrimary = false);
     bool valid = false;
+    bool zeroPowerOnRamDefault = false;
     bool familyKeyboardDefault = false;
+    std::string vsSha256;
     bool vsUniSystem = false;
     bool vsZapper = false;
+    bool vsD3High = false;
     uint8_t vsPpu = 0xff;
 
     uint16_t mapper = 0;
@@ -117,6 +130,8 @@ private:
     std::vector<uint8_t> prgMemory;
     std::vector<uint8_t> chrMemory;
     std::vector<uint8_t> ffeInitialChr;
+    bool ffeMagicCard4m = false;
+    std::vector<uint8_t> ffe4mChrPayload;
     bool ffeLegacyPrgPreload = false;
     void restoreFfePrgDram();
     std::vector<uint8_t> chrRam;

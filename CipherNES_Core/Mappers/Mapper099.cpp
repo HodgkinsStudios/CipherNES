@@ -1,8 +1,8 @@
 #include "../state_io.h"
 #include "Mapper099.h"
 
-Mapper099::Mapper099(uint16_t prgBanks16k, uint16_t chrBanks8k, bool arcade)
-    : Mapper(prgBanks16k, chrBanks8k), arcadeRam(arcade) {
+Mapper099::Mapper099(uint16_t prgBanks16k, uint16_t chrBanks8k, bool arcade, uint8_t emptyMask, bool noChr)
+    : Mapper(prgBanks16k, chrBanks8k), arcadeRam(arcade), absentPrgMask(emptyMask), absentChr(noChr) {
     prgBanks8k = uint32_t(prgBanks16k) * 2u;
 }
 
@@ -23,7 +23,7 @@ bool Mapper099::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
         // The padded iNES 48 KiB image stores Gumshoe's alternate first
         // socket at bank 4; banks 1,2,3 never move. Empty sockets are open bus.
         if (bank == 0 && bankSel && prgBanks8k >= 5u) bank = 4;
-        if (bank >= prgBanks8k) return false;
+        if (bank >= prgBanks8k || (bank<4 && (absentPrgMask&(1u<<bank)))) return false;
         mappedAddr = bank * 0x2000u + (addr & 0x1FFFu);
         return true;
     }
@@ -44,6 +44,7 @@ bool Mapper099::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
 
 bool Mapper099::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (addr <= 0x1FFF) {
+        if (absentChr) { mappedAddr=CHR_OPEN_BUS; return true; }
         if (chrBanks == 0) {
             mappedAddr = addr;
             return true;
@@ -62,7 +63,7 @@ bool Mapper099::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 }
 
 bool Mapper099::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t /*data*/) {
-    if (addr <= 0x1FFF && chrBanks == 0) {
+    if (addr <= 0x1FFF && chrBanks == 0 && !absentChr) {
         mappedAddr = addr;
         return true;
     }

@@ -7,8 +7,9 @@
 class Mapper017 : public Mapper {
 public:
     uint32_t capabilities() const override { return MAPPER_CAP_MIRRORING | MAPPER_CAP_IRQ | MAPPER_CAP_PPU_ADDRESS_BUS | MAPPER_CAP_NAMETABLE | MAPPER_CAP_CPU_DIRECT | MAPPER_CAP_PPU_OBSERVE; }
-    Mapper017(uint16_t prgBanks16k, uint16_t chrBanks8k, bool vertical = false);
+    Mapper017(uint16_t prgBanks16k, uint16_t chrBanks8k, bool vertical = false, bool magicCard4m = false);
     bool cpuReadDirect(uint16_t addr, uint8_t& data) override;
+    bool cpuPeekDirect(uint16_t addr, uint8_t& data) const override;
     bool nametableMapRead(uint16_t addr, uint32_t& mappedAddr) override;
     bool nametableMapWrite(uint16_t addr, uint32_t& mappedAddr) override;
     void afterPpuRead(uint16_t addr, uint8_t data) override;
@@ -36,6 +37,7 @@ public:
 private:
     FfeFdsByteIrq fdsByteIrq;
     const bool initialVertical;
+    const bool magicCard4m;
     uint8_t latchMode = 1, latchValue = 0, wramBank = 0;
     bool prgWriteProtected = true, ciram = true, mmc4Mode = false;
     uint8_t ntBanks[4] = {0,1,2,3};

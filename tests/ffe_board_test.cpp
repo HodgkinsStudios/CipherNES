@@ -105,7 +105,7 @@ int main(){
         state.erase(state.begin()+12+0x2000,state.begin()+12+c->prgRamMem().size());
         uint32_t old=0x2000;std::memcpy(state.data()+8,&old,4);
         c->resetMapper(true);p=state.data();
-        assert(c->loadState(p,p+state.size())&&p==state.data()+state.size());
+        assert(c->loadState(p,p+state.size(),25)&&p==state.data()+state.size());
         assert(read(*c,0x8000)==original&&read(*c,0x6000)==0xB4);
     }
     // FDS byte IRQ: 150,149,149 CPU-cycle intervals, acknowledgement

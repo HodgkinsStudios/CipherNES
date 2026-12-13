@@ -16,6 +16,7 @@ void Mapper006::reset() {
     latchValue = 0;
     prgWriteProtected = true;
     applyLatch();
+    init2mFromLatch();
     irqCounter = 0;
     mirrorMode = 0xFF;
     irqEnabled = false;
@@ -29,10 +30,22 @@ void Mapper006::applyLatch() {
     chr8 = banks.chr;
 }
 
+void Mapper006::init2mFromLatch() {
+    banking2m = false;
+    for (unsigned slot=0; slot<4; ++slot)
+        prg2m[slot] = uint8_t(prg16[slot >> 1] * 2u + (slot & 1u));
+}
+
 bool Mapper006::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (addr >= 0x6000 && addr < 0x8000) { mappedAddr = PRG_RAM_FLAG | (addr - 0x6000u); return true; }
     if (addr < 0x8000) return false;
     const uint16_t count = prgBanks ? prgBanks : 1u;
+    if (banking2m) {
+        const unsigned slot = (addr - 0x8000u) >> 13;
+        const uint32_t page = prg2m[slot] % (uint32_t(count) * 2u);
+        mappedAddr = PRG_RAM_FLAG | (0x2000u + page * 0x2000u + (addr & 0x1FFFu));
+        return true;
+    }
     const uint8_t slot = uint8_t((addr - 0x8000) >> 14);
     mappedAddr = PRG_RAM_FLAG | (0x2000u + uint32_t(prg16[slot] % count) * 0x4000u
                + uint32_t(addr & 0x3FFFu));
@@ -54,6 +67,15 @@ bool Mapper006::cpuMapWrite(uint16_t addr,
             mappedAddr = 0;
             return true;
         }
+        // The older Magic Card 2M selects the four 8 KiB slots at $43FE.
+        // $43FF restores the latch map; $43FD also disables the bank mode.
+        // Do not claim the later 4M-only enable/register aperture.
+        case 0x43FD: case 0x43FE: case 0x43FF:
+            banking2m = addr == 0x43FE;
+            latchValue = uint8_t((latchValue & 0xFCu) | (data & 3u));
+            applyLatch();
+            mappedAddr = 0;
+            return true;
         case 0x4501:
             irqEnabled = false;
             irqActive = false;
@@ -80,6 +102,7 @@ bool Mapper006::cpuMapWrite(uint16_t addr,
 
     if (prgWriteProtected) {
         latchValue = data;
+        prg2m[(addr - 0x8000u) >> 13] = uint8_t(data >> 2);
         applyLatch();
     }
 
@@ -96,7 +119,7 @@ bool Mapper006::cpuMapWrite(uint16_t addr,
 bool Mapper006::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (addr > 0x1FFF) return false;
     const uint16_t count = chrBanks ? chrBanks : 4u; // FFE boards expose 32 KiB CHR RAM.
-    mappedAddr = uint32_t(chr8 % count) * 0x2000u + addr;
+    mappedAddr = uint32_t((banking2m ? (latchValue & 3u) : chr8) % count) * 0x2000u + addr;
     return true;
 }
 
@@ -128,15 +151,26 @@ void Mapper006::saveState(std::vector<uint8_t>& out) const {
     write_u8(out, latchValue);
     write_bool(out, prgWriteProtected);
     fdsByteIrq.save(out);
+    write_bool(out, banking2m);
+    for (auto b : prg2m) write_u8(out,b);
 }
 
 bool Mapper006::loadState(const uint8_t*& p, const uint8_t* end) {
+    if (!loadStateV24(p,end) || !ciphernes_state::read_bool(p,end,banking2m)) return false;
+    // Modern states serialize electrical bank numbers, not arbitrary
+    // offsets. Reject out-of-range registers rather than silently wrapping.
+    if (prg16[0] > 15u || prg16[1] > 15u || chr8 > 3u ||
+        (mirrorMode > 4u && mirrorMode != 0xFFu)) return false;
+    for (auto& b : prg2m) if (!ciphernes_state::read_u8(p,end,b) || b > 63u) return false;
+    return true;
+}
+bool Mapper006::loadStateV24(const uint8_t*& p, const uint8_t* end) {
     return loadStateV15(p,end) && fdsByteIrq.load(p,end);
 }
 bool Mapper006::loadStateV15(const uint8_t*& p, const uint8_t* end) {
     fdsByteIrq.reset();
     using namespace ciphernes_state;
-    return read_u16(p, end, prg16[0])
+    const bool ok = read_u16(p, end, prg16[0])
         && read_u16(p, end, prg16[1])
         && read_u16(p, end, chr8)
         && read_u16(p, end, irqCounter)
@@ -146,6 +180,8 @@ bool Mapper006::loadStateV15(const uint8_t*& p, const uint8_t* end) {
         && read_u8(p, end, latchMode) && latchMode < 8u
         && read_u8(p, end, latchValue)
         && read_bool(p, end, prgWriteProtected);
+    if (ok) init2mFromLatch();
+    return ok;
 }
 
 bool Mapper006::loadLegacyState(const uint8_t*& p, const uint8_t* end) {
@@ -160,5 +196,6 @@ bool Mapper006::loadLegacyState(const uint8_t*& p, const uint8_t* end) {
     latchValue = latchMode == 4 ? uint8_t((prg16[0] / 2u) << 4 | (chr8 & 3u)) :
         uint8_t((prg16[0] << 2) | (chr8 & 3u));
     prgWriteProtected = true;
+    init2mFromLatch();
     return true;
 }

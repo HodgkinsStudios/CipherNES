@@ -18,7 +18,7 @@ The 34 extracted ROM identities match the ROMDUMP manifest. Not all were execute
 
 ## Manual checklist (Ubuntu)
 
-1. Extract the manual test ZIP; launch `./run_ciphernes.sh`. Optionally use an isolated runtime with `CIPHERNES_RUNTIME_DIR="$HOME/.local/share/CipherNES-CP023-test" ./run_ciphernes.sh`.
+1. Extract the manual test ZIP; launch `./run_ciphernes.sh`. Optionally use an isolated runtime with `CIPHERNES_RUNTIME_DIR="$HOME/.local/share/CipherNES-verification record 23-test" ./run_ciphernes.sh`.
 2. Open Family BASIC V3.0. Check Input > Family BASIC Keyboard connection, press F12 to capture if needed. Enter `10 PRINT 123`, Return, `RUN`, Return. Expect `123`. Test virtual keys, simultaneous modifiers and host remapping. On V2.0a/V2.1a, hold T at the initial screen, release and choose 1 for BASIC.
 3. Input > Data Recorder > New cassette, Record. Type `SAVE` then Return. Wait for WRITING to finish and OK to appear (allow roughly 70 seconds of emulated time; do not stop prematurely). Stop, confirm numbered CNT in Cassettes. Export WAV if desired.
 4. Start fresh, type `NEW` and `LIST`; confirm the program is empty. Open the CNT, rewind, type `LOAD` and Return, then start Play. Wait for OK. `LIST` should restore the line and `RUN` should print 123. Repeat with WAV. Test save states/rewind at a nonzero tape position. Menus pause emulation while open.

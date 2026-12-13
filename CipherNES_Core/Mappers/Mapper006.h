@@ -43,8 +43,12 @@ private:
     const uint8_t initialMode;
     uint8_t latchMode = 1, latchValue = 0;
     bool prgWriteProtected = true;
+    bool banking2m = false;
+    uint8_t prg2m[4]{};
+    void init2mFromLatch();
     void applyLatch();
 public:
+    bool loadStateV24(const uint8_t*& p, const uint8_t* end);
     bool loadStateV15(const uint8_t*& p, const uint8_t* end);
     bool loadLegacyState(const uint8_t*& p, const uint8_t* end);
 };

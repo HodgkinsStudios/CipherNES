@@ -20,9 +20,6 @@ cp -a "$ROOT/assets/." "$PKG/assets/"
 # Retain the diagnostic guide for local reproduction.
 mkdir -p "$PKG/tests/accuracy"
 cp "$ROOT/tests/accuracy/README.md" "$PKG/tests/accuracy/README.md"
-# Preserve the local historical documentation link to this read-only audit tool.
-mkdir -p "$PKG/scripts"
-cp "$ROOT/scripts/cp042_loader_payload_audit.py" "$PKG/scripts/"
 cat > "$PKG/run_ciphernes.sh" <<'LAUNCH'
 #!/usr/bin/env bash
 set -euo pipefail
@@ -34,7 +31,7 @@ cat > "$PKG/START_HERE.txt" <<INFO
 CipherNES v${VERSION} — Linux x86-64
 
 Install SDL2 and the optional GTK3 chooser runtime using your distribution's package manager.
-On Ubuntu 24.04: sudo apt install libsdl2-2.0-0 zlib1g libgtk-3-0t64
+On Ubuntu 24.04: sudo apt install libsdl2-2.0-0 zlib1g libcairo2 libgtk-3-0t64
 Extract the archive, then run ./run_ciphernes.sh or ./CipherNES.
 File > Open ROM opens games; File > Open NSF opens NSF/NSFe/NSF2 music.
 Default user data: ~/.local/share/HodgkinsStudios/CipherNES/

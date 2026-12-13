@@ -1,8 +1,0 @@
-stars-inhibit.txt
-mode=inhibit IRQ handler entries=0 music CLI=1 initial music call=1 frame IRQ flag samples=66 PC=C351
-scroll=240/240 OAM changed=120/240 changed frames=199/240 max colors=14 audio nonzero=180018 PC=C34D
-
-stars-normal.txt
-mode=normal IRQ handler entries=15904 music CLI=1 initial music call=1 frame IRQ flag samples=910518 PC=800A
-scroll=0/240 OAM changed=0/240 changed frames=1/240 max colors=1 audio nonzero=0 PC=800A
-

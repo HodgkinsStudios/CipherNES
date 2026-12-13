@@ -20,6 +20,9 @@ int main(){
     assert(m.ppuMapRead(0x123,a)&&a==0x2123);m.reset();assert(m.ppuMapRead(0x123,a)&&a==0x123);
     Mapper099 sparse(1,1);assert(sparse.cpuMapRead(0xa000,a)&&a==0x2000);assert(!sparse.cpuMapRead(0xc000,a));assert(!sparse.cpuMapRead(0xe000,a));
     assert(sparse.cpuMapWrite(0x4016,a,4));assert(sparse.ppuMapRead(0x123,a)&&a==Mapper::CHR_OPEN_BUS);
+    Mapper099 missingFirst(2,1,true,true); assert(!missingFirst.cpuMapRead(0x8000,a)); assert(!missingFirst.cpuMapRead(0x9fff,a));
+    assert(missingFirst.cpuMapRead(0xa000,a)&&a==0x2000);assert(missingFirst.cpuMapRead(0xffff,a)&&a==0x7fff);
+    Mapper099 normalFirst(2,1,true);assert(normalFirst.cpuMapRead(0x8000,a)&&a==0);
     puts("PASS fixed PRG sockets, padded alternate bank, absent sockets and CHR latch");
     image("vs.nes",true);image("home.nes",false);
     auto vs=std::make_shared<Cartridge>("vs.nes");auto home=std::make_shared<Cartridge>("home.nes");

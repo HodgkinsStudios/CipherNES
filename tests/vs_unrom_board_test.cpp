@@ -11,7 +11,7 @@ static std::shared_ptr<Cartridge> fixture(const char* path, bool vs, unsigned hw
     b[7]=(nes2?8:0)|(vs?1:0);b[11]=7;b[13]=uint8_t((hw<<4)|11);
     for(unsigned i=0;i<8;i++) b[16+i*16384]=i;
     {std::ofstream f(path,std::ios::binary);f.write((const char*)b.data(),b.size());}
-    auto c=std::make_shared<Cartridge>(path);assert(c->imageValid());return c;
+    auto c=std::make_shared<Cartridge>(path);assert(c->imageValid()==!(vs&&nes2&&hw>=5));return c;
 }
 // Explicit VRC1 Vs board: cartridge PRG/CHR banking plus dedicated 2 KiB
 // motherboard RAM, RGB PPU and four independent nametables. No commercial data.
@@ -23,7 +23,7 @@ static std::shared_ptr<Cartridge> vrc1(const char* path,unsigned mapper,bool vs,
     for(unsigned i=0;i<8;i++) b[16+i*8192]=uint8_t(i);
     for(unsigned i=0;i<16;i++) b[16+65536+i*4096]=uint8_t(0x40+i);
     {std::ofstream f(path,std::ios::binary);f.write((const char*)b.data(),b.size());}
-    auto c=std::make_shared<Cartridge>(path);assert(c->imageValid());return c;
+    auto c=std::make_shared<Cartridge>(path);assert(c->imageValid()==!(vs&&nes2&&hw>=5));return c;
 }
 static void checkVrc1(){
     for(unsigned mapper:{75u,151u}){

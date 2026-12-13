@@ -1,7 +1,0 @@
-rom,writer,reader,writer_exit,reader_exit,result
-ppu_open_bus/ppu_open_bus.nes,before,after,0,0,"PASS exact post-restore framebuffer, 23383 serialized bytes"
-ppu_open_bus/ppu_open_bus.nes,after,before,0,0,"PASS exact post-restore framebuffer, 23383 serialized bytes"
-mmc3_test/4-scanline_timing.nes,before,after,0,0,"PASS exact post-restore framebuffer, 23425 serialized bytes"
-mmc3_test/4-scanline_timing.nes,after,before,0,0,"PASS exact post-restore framebuffer, 23425 serialized bytes"
-mmc5test_v2/mmc5test.nes,before,after,0,0,"PASS exact post-restore framebuffer, 34795 serialized bytes"
-mmc5test_v2/mmc5test.nes,after,before,0,0,"PASS exact post-restore framebuffer, 34795 serialized bytes"

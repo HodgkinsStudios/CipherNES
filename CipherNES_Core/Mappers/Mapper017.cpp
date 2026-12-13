@@ -2,8 +2,8 @@
 #include "Mapper017.h"
 #include "FfeLatch.h"
 
-Mapper017::Mapper017(uint16_t prgBanks16k, uint16_t chrBanks8k, bool vertical)
-    : Mapper(prgBanks16k, chrBanks8k), initialVertical(vertical) {
+Mapper017::Mapper017(uint16_t prgBanks16k, uint16_t chrBanks8k, bool vertical, bool magic4m)
+    : Mapper(prgBanks16k, chrBanks8k), initialVertical(vertical), magicCard4m(magic4m) {
     prgBanks8k = uint32_t(prgBanks16k) * 2u;
 }
 
@@ -14,7 +14,7 @@ void Mapper017::reset() {
     mode42 = 3; mode43 = 0;
     for (int i = 0; i < 4; ++i) ntBanks[i] = uint8_t(i);
     latchFE[0] = latchFE[1] = true;
-    chr1kMode = true;
+    chr1kMode = !magicCard4m;
     irqSourcePA12 = false;
 
     bankingEnabled = true;
@@ -188,7 +188,7 @@ bool Mapper017::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
                 const unsigned reg = half * 4u + (latchFE[half] ? 2u : 0u) + ((addr >> 10) & 1u);
                 bank = uint8_t((chr1k[reg] & 0xFCu) | ((addr >> 10) & 3u));
             }
-            mappedAddr = uint32_t(bank) * 0x0400u + (addr & 0x03FF);
+            mappedAddr = uint32_t(magicCard4m ? (bank & 31u) : bank) * 0x0400u + (addr & 0x03FF);
             return true;
         }
 
@@ -207,6 +207,10 @@ bool Mapper017::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t /*data*
 }
 
 bool Mapper017::cpuReadDirect(uint16_t addr, uint8_t& data) {
+    return cpuPeekDirect(addr,data);
+}
+
+bool Mapper017::cpuPeekDirect(uint16_t addr, uint8_t& data) const {
     if (addr == 0x4500) {
         // No remote byte pending; physical save button released.
         const bool mirrorData = mirrorMode == 0 || mirrorMode == 4;
@@ -219,7 +223,8 @@ bool Mapper017::cpuReadDirect(uint16_t addr, uint8_t& data) {
 
 bool Mapper017::nametableMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (ciram || addr < 0x2000 || addr >= 0x3F00) return false;
-    mappedAddr = uint32_t(ntBanks[(addr >> 10) & 3u]) * 0x400u + (addr & 0x3FFu);
+    const uint8_t bank = ntBanks[(addr >> 10) & 3u];
+    mappedAddr = uint32_t(magicCard4m ? (bank & 31u) : bank) * 0x400u + (addr & 0x3FFu);
     return true;
 }
 
@@ -276,7 +281,13 @@ bool Mapper017::loadLegacyState(const uint8_t*& p, const uint8_t* end) {
 }
 
 bool Mapper017::loadState(const uint8_t*& p, const uint8_t* end) {
-    return loadStateV15(p,end) && fdsByteIrq.load(p,end);
+    if (!loadStateV15(p,end) || !fdsByteIrq.load(p,end)) return false;
+    // All current states store six-bit PRG registers and a two-bit CHR
+    // selector. A damaged register must not become a silently aliased page.
+    if (chr8kBank > 3u || (mirrorMode > 4u && mirrorMode != 0xFFu)) return false;
+    for (auto value : prg4m) if (value > 63u) return false;
+    for (auto value : prg2m) if (value > 63u) return false;
+    return true;
 }
 bool Mapper017::loadStateV15(const uint8_t*& p, const uint8_t* end) {
     using namespace ciphernes_state;

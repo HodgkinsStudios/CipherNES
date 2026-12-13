@@ -1,2 +1,0 @@
-raster_test: tests/mmc5_raster_test.cpp:15: int main(): Assertion `rd(m,0x5204)==0x40' failed.
-candidate raster exit=134

@@ -36,11 +36,12 @@ public:
     // Frame output (ARGB)
     bool frame_complete = false;
     const std::array<uint32_t, 256 * 240>& getFrame() const { return frame; }
+    friend class VsDualMachine;
 
 
     void setCompositeCapture(bool enabled) { compositeCapture = enabled; compositeFrameValid = false; compositePixelsWritten = 0; }
     void restoreCompositePhase(uint64_t ppuTicks) { compositePhase = unsigned(ppuTicks % 3)*8 % 12; compositeFrameValid = false; compositePixelsWritten = 0; }
-    bool compositeAvailable() const { return compositeCapture && compositeFrameValid && !palTiming && !dendyTiming && vsPpuModel == 0xff; }
+    bool compositeAvailable() const { return compositeCapture && compositeFrameValid && !palTiming && !dendyTiming && !vsRgbTiming; }
     const std::array<uint16_t, 256 * 240>& getCompositeCodes() const { return compositeCodes; }
 
     // Latched high when PPU triggers an NMI (vblank start + enabled)
@@ -55,13 +56,14 @@ public:
     bool loadState(const uint8_t*& p, const uint8_t* end);
     // Captures the pre-render odd-frame dot-skip decision at frame boundaries.
     bool pendingOddFrameSkip() const { return odd_frame_skip_pending; }
-    void restorePendingOddFrameSkip(bool pending) { odd_frame_skip_pending = pending; }
+    void restorePendingOddFrameSkip(bool pending) { odd_frame_skip_pending = pending && !vsRgbTiming; }
     void saveVideoPipeline(std::vector<uint8_t>& out) const;
     bool loadVideoPipeline(const uint8_t*& p, const uint8_t* end, bool present);
 
 private:
     bool palTiming = false;
     bool dendyTiming = false;
+    bool vsRgbTiming = false;
     uint8_t vsPpuModel = 0xff; // immutable cartridge-derived hardware profile
     bool genieMenu = false;
     std::shared_ptr<Cartridge> cartridge;

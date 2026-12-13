@@ -12,6 +12,7 @@
 #include "Zapper.h"
 #include "Vaus.h"
 #include "PowerPad.h"
+#include "vs_dual_link.h"
 
 class Cartridge;
 struct NsfMemory;
@@ -52,6 +53,24 @@ struct Bus {
     std::array<uint8_t, 2> controllerShiftDelay{};
     bool controllerStrobe = false;
     bool controllerStrobed = false;
+    // External Vs. cabinet input levels, supplied by the host. Like physical
+    // switches, they survive console reset/state restoration, but a new
+    // cartridge session starts with all lines inactive.
+    uint8_t vsDipSwitches = 0;
+    uint8_t vsCoinContacts = 0; // bit 0 = coin 1, bit 1 = coin 2
+    bool vsServiceContact = false;
+    // Motherboard coin output latch, distinct from host coin insert counts.
+    bool vsUniCoinOutput = false;
+    bool vsCoinOutputLine() const { return vsDualLink ? vsDualLink->coinLine(vsDualSide) : vsUniCoinOutput; }
+    bool ffe4mTrainerPending = false;
+    // Experimental paired-bus foundation only. No public loader attaches it;
+    // the existing single-machine state format does not serialize the link.
+    bool attachVsDualLink(std::shared_ptr<VsDualLink> link, VsDualLink::Side side);
+    void detachVsDualLink() { vsDualLink.reset(); }
+private:
+    std::shared_ptr<VsDualLink> vsDualLink;
+    VsDualLink::Side vsDualSide = VsDualLink::Side::Primary;
+public:
     bool lastControllerRead = false;
     uint8_t lastControllerReadIndex = 0;
 

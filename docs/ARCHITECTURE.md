@@ -1,8 +1,10 @@
 # Core architecture and mapper support
 
+**Cold-start profile:** default AUTO selects zero-initialized CPU RAM only for verified exact SHA-256 and size profiles, otherwise the prior Famicom pattern. Explicit manual API values 0 and 1 take precedence; -1 restores auto. No ROM mutation, state format change, or hardware algorithm change. Report.
+
 [Documentation index](README.md) · [Build guide](BUILDING.md) · [Accuracy](ACCURACY.md)
 
-This reference describes the native core, desktop boundary and supported hardware behavior in v1.3. Board registration is not equivalent to full compatibility.
+This reference describes the native core, desktop boundary and supported hardware behavior in v1.3.1. Board registration is not equivalent to full compatibility.
 
 | Component | Location | Responsibility |
 | --- | --- | --- |
@@ -12,6 +14,8 @@ This reference describes the native core, desktop boundary and supported hardwar
 | Desktop | `CipherNES_Ubuntu/` | SDL2 frontend and host services |
 | Verification | `tests/` | ROM-free tests and external diagnostic harnesses |
 
+**Cabinet input:** `ciphernes_set_vs_cabinet_inputs(handle,dips,coin_contacts,service)` accepts recognized single-system sessions only. The eight DIP bits, independent coin contacts and service line are externally driven and not serialized; new cartridge sessions clear them. Host supplies the coin pulse duration (40–70 ms typical). Current single-console state format is 27. Desktop cabinet controls are implemented; the separate paired API supports two consoles.
+
 ## Boundaries
 
 ```text
@@ -19,7 +23,7 @@ Linux (SDL2) ───► CipherNES_Core (native C++) ───► frame/audio/s
                       └─ CPU · PPU · APU · bus · DMA · cartridge · FDS
 ```
 
-`CipherNES_Core/ciphernes_core.h` declares the C-compatible public interface; `ciphernes_get_api_version()` should match the header's `CIPHERNES_API_VERSION` (currently **20**, unchanged in v1.3). The ABI exposes create/destroy, cartridge and disk loading, frame and clock stepping with controller bytes and per-port Zapper, Vaus and Power Pad/Family Trainer input, framebuffer/PCM access, audio settings, resets and state serialization. The core is compiled into the Linux executable. A dynamic shared-library distribution is not implied by this structure.
+`CipherNES_Core/ciphernes_core.h` declares the C-compatible public interface; `ciphernes_get_api_version()` should match the header's `CIPHERNES_API_VERSION` (currently **23**). The ABI exposes create/destroy, cartridge and disk loading, frame and clock stepping with controller bytes and per-port Zapper, Vaus and Power Pad/Family Trainer input, framebuffer/PCM access, audio settings, resets and state serialization. The core is compiled into the Linux executable. A dynamic shared-library distribution is not implied by this structure.
 
 The frontend owns SDL2 display/audio devices, frame pacing, file dialogs, user controllers, configuration, screenshots, rewind/fast-forward, TAS management, capture and save-file UI. It must not duplicate hardware timing rules.
 
@@ -32,7 +36,7 @@ API20 adds `ciphernes_set_timing_region` / `ciphernes_get_timing_region` (0 NTSC
 
 ## NSF playback boundary
 
-`nsf_memory.h` validates NTSC NSF v1, NSF2 and NSFe, linear and 4 KiB banked memory, timing and metadata. `nsf_player.h` owns a separate CPU/bus/APU machine; a reserved driver ($5000, or $4100 with MMC5) executes real INIT/PLAY calls. NSF2 IRQ timing and writable IRQ vectors are modeled; a two-stage INIT can run continuously while PLAY is invoked through an NMI wrapper preserving registers. NSF2 PLAY suppression is honored. Legacy nonreturning diagnostics are not recursively interrupted. `nsf_expansion.h` routes VRC6, VRC7, FDS, MMC5, Namco 163 and Sunsoft 5B audio registers to separate instances of existing mapper synthesis models, never to the game's active cartridge. Expansion signal calibration is not claimed. The shared N163 waveform product is now signed. `nsf_mix.h` supplies optional artistic stereo/gain/solo, raw sample-synchronous scopes and isolated channel/chip PCM. Default base-APU mono keeps the original nonlinear mixer. NSF-specific API functions are unchanged from v1.2; the shared API version is now 20 and game state format 23 in local CP023. Seeking re-executes at current timing with bounded cooperative frame budgets; a backward seek restarts the current track and replays to the target. Offline export uses a cloned NSF machine, configured clock/rate, original mono mix, and per-track time/fade or fallback settings; optional stems are isolated outputs, not a summation-exact decomposition of the nonlinear mixer. NSF custom timing does not change game timing; File → Load NSF is the only NSF-specific menubar entry. PAL-only NSF, VT02+/extra audio flags, nonstandard VRC7 patches and unrecognized mandatory chunks are not supported; optional metadata unrelated to the player is ignored. No music-library or playlist management.
+`nsf_memory.h` validates NTSC NSF v1, NSF2 and NSFe, linear and 4 KiB banked memory, timing and metadata. `nsf_player.h` owns a separate CPU/bus/APU machine; a reserved driver ($5000, or $4100 with MMC5) executes real INIT/PLAY calls. NSF2 IRQ timing and writable IRQ vectors are modeled; a two-stage INIT can run continuously while PLAY is invoked through an NMI wrapper preserving registers. NSF2 PLAY suppression is honored. Legacy nonreturning diagnostics are not recursively interrupted. `nsf_expansion.h` routes VRC6, VRC7, FDS, MMC5, Namco 163 and Sunsoft 5B audio registers to separate instances of existing mapper synthesis models, never to the game's active cartridge. Expansion signal calibration is not claimed. The shared N163 waveform product is now signed. `nsf_mix.h` supplies optional artistic stereo/gain/solo, raw sample-synchronous scopes and isolated channel/chip PCM. Default base-APU mono keeps the original nonlinear mixer. NSF-specific API functions are unchanged from v1.2; the shared API version is now 20 and game state format 23 in local verification record 23. Seeking re-executes at current timing with bounded cooperative frame budgets; a backward seek restarts the current track and replays to the target. Offline export uses a cloned NSF machine, configured clock/rate, original mono mix, and per-track time/fade or fallback settings; optional stems are isolated outputs, not a summation-exact decomposition of the nonlinear mixer. NSF custom timing does not change game timing; File → Load NSF is the only NSF-specific menubar entry. PAL-only NSF, VT02+/extra audio flags, nonstandard VRC7 patches and unrecognized mandatory chunks are not supported; optional metadata unrelated to the player is ignored. No music-library or playlist management.
 
 ## Hardware components
 
@@ -60,7 +64,7 @@ Examples include NROM (0), MMC1/SxROM (1), UxROM (2), CNROM (3), MMC3/MMC6 (4), 
 
 ### MMC5 implementation and accuracy boundaries
 
-- **NROM metadata repairs:** exact legacy NROM metadata recognition covers a verified duplicated 16 KiB PRG plus 8 KiB CHR image and a verified hardwired-mirroring mismatch. Stored payload and original ROM are unchanged; unrelated images and explicit valid NES 2.0 metadata remain authoritative. [Evidence](CP061_NROM_GEOMETRY.csv).
+- **NROM metadata repairs:** exact legacy NROM metadata recognition covers a verified duplicated 16 KiB PRG plus 8 KiB CHR image and a verified hardwired-mirroring mismatch. Stored payload and original ROM are unchanged; unrelated images and explicit valid NES 2.0 metadata remain authoritative. Evidence.
 - Legacy DiskDude! headers are normalized and documented MMC5 board geometry is selected using the legacy PRG+CHR CRC database; explicit NES 2.0 metadata takes precedence. Battery persistence preserves the configured physical RAM layout.
 - Raster IRQ logic detects repeated nametable reads and observes M2 inactivity and relevant CPU bus transactions. Pending and enable are independent. Extended attributes, ExRAM modes 0/1 PPU writes, CHR-bank selection and vertical split substitution are modeled; split timing still relies partly on PPU fetch position.
 - Expansion pulse envelope/length clocks use an M2/7424 divider inferred from die analysis. The length reload table, PCM and multiplier have focused synthetic coverage. Audio phase and amplitude are not calibrated against physical hardware.
@@ -108,7 +112,7 @@ Mapper019 uses a const `cpuPeekDirect` path for host-only inspection. Actual CPU
 
 ### VS UniSystem (v1.2.2 verification record 2, partial)
 
-Explicit mapper 99 VS flags activate a dedicated single-system board profile; cartridge controls fixed four-screen mirroring and 2 KiB RAM, Mapper099 handles PRG socket/CHR latch decode, and the bus drives idle cabinet input bits. Dual systems and other arcade mappers are outside this profile. Security and full coin/service/DIP support remain open; see [verification record 2 report](CP002_REPORT.md).
+Explicit mapper 99 VS flags activate a dedicated single-system board profile; cartridge controls fixed four-screen mirroring and 2 KiB RAM, Mapper099 handles PRG socket/CHR latch decode, and the bus drives the cabinet input bits (verification record 91 host-controlled levels, inactive by default). Dual systems and other arcade mappers are outside this profile. Security, coin counter and desktop cabinet controls remain open; see verification record 2 report.
 
 verification record 2 adds RGB DAC palettes, fixed RGB frame timing and 2C05 register routing/signatures for the scoped mapper 99 single-system profile. NES 2.0 PPU metadata takes precedence over a small exact legacy stored-image CRC32/size board metadata table; unknown legacy images retain prior composite behavior. No dual system, full cabinet/security, or early RGB PPU quirks are claimed.
 
@@ -154,16 +158,16 @@ Explicit NES 2.0 mapper 4:5 enables the Waixing T9552 register throughout $5000-
 
 ### v1.2.2.1 verification record 22–verification record 25 additions
 
-Scoped Mapper 198 Waixing-F supports the tested 640 KiB geometry, scratch/save RAM and CHR RAM. verification record 23 adds explicit experimental Dendy timing (312 scanlines, three PPU dots per CPU cycle, vblank line 291), state format 23 and contiguous initial standard 8 KiB MMC3 CHR-RAM mapping. verification record 25 adds scoped Mapper 206 Namco 108 arcade banking, four-screen nametables, mirrored 2 KiB RAM, RGB PPU and serial VS Zapper. See [verification record 22](CP022_REPORT.md), [verification record 23](CP023_REPORT.md), [verification record 24](CP024_REPORT.md) and [verification record 25](CP025_REPORT.md). Full mapper coverage, physical hardware and cabinet gameplay are not certified.
+Scoped Mapper 198 Waixing-F supports the tested 640 KiB geometry, scratch/save RAM and CHR RAM. verification record 23 adds explicit experimental Dendy timing (312 scanlines, three PPU dots per CPU cycle, vblank line 291), state format 23 and contiguous initial standard 8 KiB MMC3 CHR-RAM mapping. verification record 25 adds scoped Mapper 206 Namco 108 arcade banking, four-screen nametables, mirrored 2 KiB RAM, RGB PPU and serial VS Zapper. See verification record 22, verification record 23, verification record 24 and verification record 25. Full mapper coverage, physical hardware and cabinet gameplay are not certified.
 
 
 ### cartridge identification
 
-An exact legacy 40 KiB NROM payload was independently matched to a mapper-64-labelled original. The loader recognizes its complete header, length, payload CRC32 and whole-image CRC32 and uses ordinary mapper 0 handling. No ROM bytes, genuine RAMBO-1 behavior, or NES 2.0 declarations are changed. See [verification record 29 evidence](CP029_REPORT.md).
+An exact legacy 40 KiB NROM payload was independently matched to a mapper-64-labelled original. The loader recognizes its complete header, length, payload CRC32 and whole-image CRC32 and uses ordinary mapper 0 handling. No ROM bytes, genuine RAMBO-1 behavior, or NES 2.0 declarations are changed. See verification record 29 evidence.
 
 ### explicit VS VRC1 motherboard
 
-Explicit NES 2.0 mapper 75/151 submapper zero, VS single-system hardware type zero, known supported PPU, 2 KiB volatile PRG RAM and no battery/trainer activate the existing four-screen motherboard/RGB/idle-input path and mirrored 2 KiB RAM at $6000–$7FFF. Home/legacy/dual/protected configurations do not select the new profile. No automatic correction for legacy Goonies dumps. Cabinet coin/DIP/service, physical hardware and state migration remain unverified. See [verification record 39 report](CP039_REPORT.md).
+Explicit NES 2.0 mapper 75/151 submapper zero, VS single-system hardware type zero, known supported PPU, 2 KiB volatile PRG RAM and no battery/trainer activate the existing four-screen motherboard/RGB/idle-input path and mirrored 2 KiB RAM at $6000–$7FFF. Home/legacy/dual/protected configurations do not select the new profile. No automatic correction for legacy Goonies dumps. Cabinet coin/DIP/service, physical hardware and state migration remain unverified. See verification record 39 report.
 
 ### Sunsoft-1 (iNES mapper 184)
 
@@ -171,13 +175,21 @@ The lower 4 KiB CHR window selects banks 0–7 from D0–D2. The upper window se
 
 ### exact VS derivative metadata
 
-Two legacy mapper-99 UniSystem images use the RP2C04-0004 RGB PPU: exact original Super Skater and the incomplete VS Super Mario Bros. [b2]. The profile requires exact header, size and full SHA-256; no filename lookup, no payload modification, no new CHR socket. Existing explicit NES 2.0 and prior legacy profiles unchanged. Shared `image_identity.h` retains the existing Game Genie SHA-256 algorithm. Both originals retain GRAPHICS_FAIL; the visual palette correction does not make damaged or modified tiles valid. [Report](CP043_REPORT.md).
+Two legacy mapper-99 UniSystem images use the RP2C04-0004 RGB PPU: exact original Super Skater and the incomplete VS Super Mario Bros. [b2]. The profile requires exact header, size and full SHA-256; no filename lookup, no payload modification, no new CHR socket. Existing explicit NES 2.0 and prior legacy profiles unchanged. Shared `image_identity.h` retains the existing Game Genie SHA-256 algorithm. Both originals retain GRAPHICS_FAIL; the visual palette correction does not make damaged or modified tiles valid. Report.
 
 ### v1.2.3 release candidate (verification record 58)
 
-Production core and SDL2 frontend are unchanged from CP057. The verification record 45–verification record 57 integrity and startup verification work changes evidence and verdicts, not modeled hardware. See [current verification](CP058_REPORT.md) and [compatibility](COMPATIBILITY.md).
+Production core and SDL2 frontend are unchanged from verification record 57. The verification record 45–verification record 57 integrity and startup verification work changes evidence and verdicts, not modeled hardware. See current verification and [compatibility](COMPATIBILITY.md).
 
 
 ## Optional NTSC presentation decoder (verification record 66)
 
 `ciphernes_enable_composite_video` enables opt-in capture of the original PPU palette/emphasis codes and signal phase. `ciphernes_get_composite_framebuffer` exposes separate decoded presentation pixels, with RGB fallback for unsupported or incomplete frames. Existing native framebuffer and timing interfaces are unchanged. Saved master clock reconstructs phase; state layout remains 23. No calibrated analog model is claimed.
+
+### Vs. cabinet frontend bridge
+
+The additive `ciphernes_get_vs_cabinet_sha256` query returns the exact original image digest for an active recognized cabinet and null outside that session. The frontend uses the existing cabinet-level setter with an emulated-frame pulse scheduler; external levels and host counters are not serialized. The public API version and state format remain 20/23. The `vs_arcade.h` storage and scheduler are host-only; no board recognition predicates or cartridge bus rules were changed.
+
+## Current arcade and copier extensions
+
+API 23 exposes combined and split Vs. DualSystem loading, paired frame execution and cabinet coin-output queries. See [paired API](VS_DUAL_API.md), [input configuration](VS_DUAL_INPUT.md) and [timeline](VS_DUAL_TIMELINE.md). Exact Namco 126/127 protection remains partial. [FFE converted-ROM support](FFE_PLAY_MODE_COMPLETENESS.md) includes separate 1M/2M/4M and Super Magic Card memory geometries and trainer execution. Header/payload and RAM profiles match full SHA-256 identities, never filenames.

@@ -9,6 +9,7 @@ void PPU2C02::connectCartridge(const std::shared_ptr<Cartridge>& cart) {
     cartridge = cart;
     cartridgeRaw = cart.get();
     vsPpuModel = cart ? cart->vsPpuModel() : vs_ppu::Unknown;
+    vsRgbTiming = cart && cart->isVsUniSystem();
     rebuildPaletteColorCache();
     cartridgeUsesFetchHooks = cart && cart->usesPpuFetchHooks();
     cartridgeUsesScanlineHook = cart && cart->usesScanlineHook();
@@ -259,7 +260,7 @@ uint8_t PPU2C02::cpuRead(uint16_t addr, bool readOnly) {
             case 0x1: data = mask.reg; break;
             case 0x2: data = uint8_t((status.reg & ~vs_ppu::statusMask(vsPpuModel)) | vs_ppu::statusValue(vsPpuModel)); break;
             case 0x3: data = oam_addr; break;
-            case 0x4: data = oam[oam_addr]; break;
+            case 0x4: data = vsRgbTiming ? currentOpenBus() : oam[oam_addr]; break;
             case 0x5: data = 0x00; break;
             case 0x6: data = 0x00; break;
             case 0x7: data = ppu_data_buffer; break;
@@ -301,7 +302,11 @@ uint8_t PPU2C02::cpuRead(uint16_t addr, bool readOnly) {
             break;
         }
         case 0x4: { // OAMDATA
-            data = cpuReadOAMData();
+            // Vs. RGB PPUs lack the CPU OAM readback path. Like a write-only
+            // register, this leaves the CPU-facing PPU latch undriven.
+            // NESdev PPU variants and physical Vs. characterization.
+            if (vsRgbTiming) { data = currentOpenBus(); refreshOpenBus = false; }
+            else data = cpuReadOAMData();
 #ifdef CIPHERNES_DEBUG_OAMDATA
             std::fprintf(stderr, "R2004 sl=%d cy=%d mask=%02X oam=%02X data=%02X\n",
                          int(scanline), int(cycle), int(mask.reg), int(oam_addr), int(data));
@@ -316,10 +321,10 @@ uint8_t PPU2C02::cpuRead(uint16_t addr, bool readOnly) {
                          unsigned(ppu_address_bus), unsigned(ppu_octal_latch),
                          unsigned(ppu_data_buffer));
 #endif
-            // The CPU sees the old buffer (or palette RAM) now.  Refilling the
+            // The CPU sees the old buffer (or palette RAM on later home PPUs) now.  Refilling the
             // buffer and incrementing v are delayed by the $2007 state machine.
             data = ppu_data_buffer;
-            if (vram >= 0x3F00) {
+            if (vram >= 0x3F00 && !vsRgbTiming) {
                 // Palette RAM drives only D0-D5. D6-D7 retain the previous
                 // CPU-facing PPU bus value and are not refreshed by this read.
                 data = uint8_t((ppuRead(vram) & 0x3F) | (currentOpenBus() & 0xC0));
@@ -1328,7 +1333,7 @@ void PPU2C02::clock() {
         ? ((pending_mask_reg & 0x18) != 0)
         : (mask.render_background || mask.render_sprites);
     if (sl == -1 && cycle == 339) {
-        odd_frame_skip_pending = !palTiming && !dendyTiming && !vs_ppu::valid(vsPpuModel) && odd_frame && oddFrameRenderEnabled;
+        odd_frame_skip_pending = !palTiming && !dendyTiming && !vsRgbTiming && odd_frame && oddFrameRenderEnabled;
     }
     if (sl == 0 && cycle == 0 && odd_frame_skip_pending) {
         cycle = 1;

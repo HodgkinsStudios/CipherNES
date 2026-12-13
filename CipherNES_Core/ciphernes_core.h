@@ -9,8 +9,8 @@ typedef struct CIPHERNES_Handle CIPHERNES_Handle;
 // API versioning
 // Increment CIPHERNES_API_VERSION whenever you change any exported function signature
 // or exported struct layout.
-#define CIPHERNES_API_VERSION 20
-#define CIPHERNES_STATE_VERSION 23
+#define CIPHERNES_API_VERSION 23
+#define CIPHERNES_STATE_VERSION 27
 
 // Buttons bitmask (per controller port)
 enum CIPHERNES_Button : uint8_t {
@@ -46,8 +46,10 @@ CIPHERNES_API void ciphernes_reset_hard(CIPHERNES_Handle* h);
 
 // CPU SRAM contents are undefined at physical power-on. Select a deterministic
 // profile for the next cartridge install or hard reset. Soft reset preserves RAM.
-// The default is the measured Famicom-style approximation, not a ROM-specific fix.
+// Auto selects a verified exact-image cold-start profile, otherwise the
+// measured Famicom-style approximation. Explicit profiles override auto.
 enum CIPHERNES_RamPowerProfile : int {
+    CIPHERNES_RAM_POWER_AUTO = -1,
     CIPHERNES_RAM_POWER_ZERO = 0,
     CIPHERNES_RAM_POWER_FAMICOM_PATTERN = 1
 };
@@ -115,6 +117,20 @@ CIPHERNES_API int ciphernes_get_power_pad_connected(CIPHERNES_Handle* h, int por
 // controller_port: 0 or 1
 // buttons: bitmask using CIPHERNES_Button
 CIPHERNES_API void ciphernes_set_controller(CIPHERNES_Handle* h, int controller_port, uint8_t buttons);
+
+// Vs. UniSystem cabinet inputs: DIP switches 1-8 in bits 0-7, coin contact
+// mask 0..3 (one coin normally mask 1), service contact 0/1. Host supplies
+// contact duration (approximately 40-70 ms for a coin); call again to release.
+// These external levels survive console reset and state loads, but reset on
+// successful new cartridge load/unload. Returns 0 for invalid/non-Vs. sessions.
+CIPHERNES_API int ciphernes_set_vs_cabinet_inputs(CIPHERNES_Handle* h, uint8_t dips, int coin_contacts, int service);
+// Cabinet output latch level (0/1), or -1 when no Vs. cabinet is loaded.
+// This is the electrical output, not a mechanical or host coin count.
+CIPHERNES_API int ciphernes_get_vs_coin_line(CIPHERNES_Handle* h);
+
+// Exact original stored-image SHA-256 for a recognized active Vs. cabinet.
+// Null for other sessions or Game Genie entry; pointer valid until ROM replacement.
+CIPHERNES_API const char* ciphernes_get_vs_cabinet_sha256(CIPHERNES_Handle* h);
 
 // Video
 // Returns pointer to 256*240 ARGB32 pixels owned by the core (valid until destroy).
@@ -214,3 +230,47 @@ CIPHERNES_API int ciphernes_nsf_apu_register(CIPHERNES_Handle* h,int address);
 CIPHERNES_API void ciphernes_nsf_log_writes(CIPHERNES_Handle* h,int enabled);
 CIPHERNES_API int ciphernes_nsf_write_count(CIPHERNES_Handle* h);
 CIPHERNES_API int ciphernes_nsf_write_event(CIPHERNES_Handle* h,int i,uint64_t* tick,uint16_t* addr,uint8_t* val);
+
+// Vs. DualSystem API (v21): separate handle, two synchronized CPUs/PPUs/APUs.
+// Side 0 is the canonical primary, side 1 secondary, regardless of load order.
+// Only verified complete original pairs are accepted. No filename inference.
+// Calls for a handle must be serialized by its owner (as for single consoles).
+typedef struct CIPHERNES_VsDualHandle CIPHERNES_VsDualHandle;
+struct CIPHERNES_VsDualInput {
+    uint8_t port1, port2; // CIPHERNES_Button masks
+    uint8_t dips;        // all eight physical DIP contacts
+    uint8_t coin_contacts; // 0..3, one bit per contact
+    uint8_t service;    // 0 or 1
+};
+static_assert(sizeof(CIPHERNES_VsDualInput)==5,"paired input ABI");
+CIPHERNES_API CIPHERNES_VsDualHandle* ciphernes_vs_dual_create();
+CIPHERNES_API void ciphernes_vs_dual_destroy(CIPHERNES_VsDualHandle* h);
+CIPHERNES_API void ciphernes_vs_dual_unload(CIPHERNES_VsDualHandle* h);
+CIPHERNES_API int ciphernes_vs_dual_is_loaded(CIPHERNES_VsDualHandle* h);
+// Both originals copied into private immutable storage; failure preserves current pair.
+CIPHERNES_API int ciphernes_vs_dual_load_pair(CIPHERNES_VsDualHandle* h,const char* a,const char* b);
+CIPHERNES_API int ciphernes_vs_dual_load_pair_images(CIPHERNES_VsDualHandle* h,const uint8_t* a,uint32_t na,const uint8_t* b,uint32_t nb);
+// Borrowed string/pixel pointers invalidated by successful load/restore/unload/destroy.
+// Explicit combined NES 2.0 type-5 image, or file. Transactional load.
+CIPHERNES_API int ciphernes_vs_dual_load_combined_image(CIPHERNES_VsDualHandle* h,const uint8_t* image,uint32_t size);
+CIPHERNES_API int ciphernes_vs_dual_load_combined(CIPHERNES_VsDualHandle* h,const char* path);
+CIPHERNES_API const char* ciphernes_vs_dual_get_sha256(CIPHERNES_VsDualHandle* h,unsigned side);
+// All contacts sampled for the next synchronized frame. Returns master dots or 0 on failure.
+// Invalid arguments do not mutate either side; a scheduler fault requires reset or restore.
+CIPHERNES_API uint64_t ciphernes_vs_dual_run_frame(CIPHERNES_VsDualHandle* h,const CIPHERNES_VsDualInput* primary,const CIPHERNES_VsDualInput* secondary);
+CIPHERNES_API int ciphernes_vs_dual_reset(CIPHERNES_VsDualHandle* h,int hard);
+CIPHERNES_API int ciphernes_vs_dual_set_audio_rate(CIPHERNES_VsDualHandle* h,double rate);
+CIPHERNES_API const uint32_t* ciphernes_vs_dual_framebuffer(CIPHERNES_VsDualHandle* h,unsigned side); // 256*240 pixels per side
+CIPHERNES_API int ciphernes_vs_dual_take_audio(CIPHERNES_VsDualHandle* h,unsigned side,int16_t* out,int cap);
+CIPHERNES_API uint64_t ciphernes_vs_dual_watchdog_resets(CIPHERNES_VsDualHandle* h);
+// Cabinet output latch level (0/1), or -1 for an invalid session/side.
+CIPHERNES_API int ciphernes_vs_dual_coin_line(CIPHERNES_VsDualHandle* h,unsigned side);
+// VDS1 only, at a completed paired frame boundary; not interchangeable with NES states.
+// Restore stages both sides and preserves the current pair on failure. Drain audio before capture;
+// exact audio replay requires the same host rate. Host DIP/coin/service inputs are reapplied.
+CIPHERNES_API uint32_t ciphernes_vs_dual_state_size(CIPHERNES_VsDualHandle* h);
+CIPHERNES_API uint32_t ciphernes_vs_dual_save_state(CIPHERNES_VsDualHandle* h,uint8_t* out,uint32_t cap);
+CIPHERNES_API int ciphernes_vs_dual_load_state(CIPHERNES_VsDualHandle* h,const uint8_t* in,uint32_t size);
+// Shared motherboard persistence, exactly 2048 bytes; host owns persistence policy.
+CIPHERNES_API uint32_t ciphernes_vs_dual_export_ram(CIPHERNES_VsDualHandle* h,uint8_t* out,uint32_t cap);
+CIPHERNES_API int ciphernes_vs_dual_import_ram(CIPHERNES_VsDualHandle* h,const uint8_t* in,uint32_t size);

@@ -42,15 +42,17 @@ struct CIPHERNES_Handle {
     std::vector<uint32_t> compositeOutput;
     std::vector<uint16_t> compositeInputCache; // exact input identity, not serialized
     uint64_t frameCounter = 0;
-    int powerOnRamProfile = CIPHERNES_RAM_POWER_FAMICOM_PATTERN;
+    int powerOnRamProfile = CIPHERNES_RAM_POWER_AUTO;
 
     void initializePowerOnRam() {
-        if (powerOnRamProfile == CIPHERNES_RAM_POWER_ZERO) {
+        if (powerOnRamProfile == CIPHERNES_RAM_POWER_ZERO ||
+            (powerOnRamProfile == CIPHERNES_RAM_POWER_AUTO && cart &&
+             cart->defaultsToZeroPowerOnRam())) {
             bus.ram.fill(0);
             return;
         }
         // Repeat one observed Famicom SRAM cold-start pattern. Actual chips
-        // vary; deterministic approximation, never selected by ROM identity.
+        // vary; deterministic default for all unknown images.
         // 00 FF 00 FF 00 FF 00 FF FF 00 FF 00 FF 00 FF 00
         for (size_t i = 0; i < bus.ram.size(); ++i)
             bus.ram[i] = ((i ^ (i >> 3)) & 1u) ? 0xFFu : 0x00u;
@@ -85,7 +87,7 @@ CIPHERNES_API int ciphernes_get_api_version() {
 
 CIPHERNES_API const char* ciphernes_get_core_version_string() {
     // Keep stable for UI display and debugging.
-    return "CipherNES Core 1.3 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)";
+    return "CipherNES Core 1.3.1 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)";
 }
 
 static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_ptr<Cartridge>& c) {
@@ -191,7 +193,7 @@ CIPHERNES_API void ciphernes_reset_hard(CIPHERNES_Handle* h) {
 }
 
 CIPHERNES_API int ciphernes_set_power_on_ram_profile(CIPHERNES_Handle* h, int profile) {
-    if (!h || (profile != CIPHERNES_RAM_POWER_ZERO && profile != CIPHERNES_RAM_POWER_FAMICOM_PATTERN)) return 0;
+    if (!h || (profile != CIPHERNES_RAM_POWER_AUTO && profile != CIPHERNES_RAM_POWER_ZERO && profile != CIPHERNES_RAM_POWER_FAMICOM_PATTERN)) return 0;
     h->powerOnRamProfile = profile;
     return 1;
 }
@@ -227,6 +229,27 @@ CIPHERNES_API int ciphernes_set_power_pad_input(CIPHERNES_Handle* h,int port,uin
 }
 CIPHERNES_API int ciphernes_get_power_pad_connected(CIPHERNES_Handle* h,int port) {
     return h && port>=0 && port<=2 && (port==2?h->bus.familyTrainer.connected:h->bus.powerPads[port].connected);
+}
+
+CIPHERNES_API const char* ciphernes_get_vs_cabinet_sha256(CIPHERNES_Handle* h) {
+    if (!h || !h->romLoaded || h->bus.genieMenu || !h->bus.cartridge ||
+        !(h->bus.cartridge->isVsUniSystem() || h->bus.cartridge->usesVsZapper())) return nullptr;
+    const auto& hash=h->bus.cartridge->vsImageSha256();
+    return hash.empty()?nullptr:hash.c_str();
+}
+
+CIPHERNES_API int ciphernes_set_vs_cabinet_inputs(CIPHERNES_Handle* h, uint8_t dips, int coins, int service) {
+    if (!h || !h->romLoaded || h->bus.genieMenu || !h->bus.cartridge ||
+        !(h->bus.cartridge->isVsUniSystem() || h->bus.cartridge->usesVsZapper()) ||
+        coins < 0 || coins > 3 || (service != 0 && service != 1)) return 0;
+    h->bus.vsDipSwitches=dips;
+    h->bus.vsCoinContacts=uint8_t(coins);
+    h->bus.vsServiceContact=service!=0;
+    return 1;
+}
+
+CIPHERNES_API int ciphernes_get_vs_coin_line(CIPHERNES_Handle* h) {
+    return ciphernes_get_vs_cabinet_sha256(h) ? int(h->bus.vsCoinOutputLine()) : -1;
 }
 
 CIPHERNES_API int ciphernes_set_zapper_connected(CIPHERNES_Handle* h, int port, int connected) {
@@ -457,7 +480,7 @@ CIPHERNES_API int ciphernes_load_state(CIPHERNES_Handle* h, const uint8_t* state
     if (!ciphernes_state::read_u32(p,end,ver)) return 0;
     if (magic != 0x53545047u) return 0;
     // Accept earlier formats; v13 records MMC1 consecutive-write latch flags.
-    if (ver != 11u && ver != 12u && ver != 13u && ver != 14u && ver != 15u && ver != 16u && ver != 17u && ver != 18u && ver != 19u && ver != 20u && ver != 21u && ver != 22u && ver != CIPHERNES_STATE_VERSION) return 0;
+    if (ver != 11u && ver != 12u && ver != 13u && ver != 14u && ver != 15u && ver != 16u && ver != 17u && ver != 18u && ver != 19u && ver != 20u && ver != 21u && ver != 22u && ver != 23u && ver != 24u && ver != 25u && ver != 26u && ver != CIPHERNES_STATE_VERSION) return 0;
 
     uint8_t stateRegion = 0;
     if (ver >= 19u && !ciphernes_state::read_u8(p,end,stateRegion)) return 0;
@@ -565,3 +588,5 @@ CIPHERNES_API int ciphernes_nsf_apu_register(CIPHERNES_Handle* h,int address){re
 CIPHERNES_API void ciphernes_nsf_log_writes(CIPHERNES_Handle* h,int enabled){if(ciphernes_is_nsf(h)){h->nsf->memory.logWrites=enabled!=0;h->nsf->memory.writes.clear();}}
 CIPHERNES_API int ciphernes_nsf_write_count(CIPHERNES_Handle* h){return ciphernes_is_nsf(h)?int(h->nsf->memory.writes.size()):0;}
 CIPHERNES_API int ciphernes_nsf_write_event(CIPHERNES_Handle* h,int i,uint64_t* tick,uint16_t* addr,uint8_t* val){if(!ciphernes_is_nsf(h)||i<0||size_t(i)>=h->nsf->memory.writes.size()||!tick||!addr||!val)return 0;auto e=h->nsf->memory.writes[i];*tick=e.tick;*addr=e.address;*val=e.data;return 1;}
+
+#include "vs_dual_api.inl"
