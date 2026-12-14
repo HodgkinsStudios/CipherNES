@@ -27,18 +27,6 @@ CipherNES is an independent NES and Famicom emulator for Linux, with a C++17 har
 | :---: | :---: | :---: |
 | **147 / 147** | **90.39%** (9,747 / 10,783) | **101 / 101** |
 
-## What's new in 1.3.2
-
-This version adds **45 verified startup passes** over v1.3.1, bringing the cumulative total to 9,747 of 10,783 original ROM identities. Improvements focus on cartridge conversion behavior and mapper memory geometry without replacing the independent emulation core.
-
-- Added FDS cartridge conversion mappers 40, 103, 108.1–108.4, 125, 302, 305 and 306, plus a separate experimental legacy mapper 100 implementation and legacy UNIF identifiers.
-- Improved CHR RAM backing for GTROM, mapper 160, JY-family boards, mapper 34 conversions and Karaoke Studio; added mapper 188 virtual digital microphone/button input.
-- Recovered legacy multicart banking and reset behavior (mappers 227 and 233), Namco 19 conversion mirroring, and two archival NROM mirroring profiles.
-- Restored five Bio Senshi Dan conversions using an exact-image dual-range JF latch profile, with four-bit CHR banking; ordinary GNROM is unchanged.
-- Core API 24, single-console save-state format 28; older v27 states are accepted where the board configuration is compatible. Restart states for images whose hardware profile changed.
-
-[Full release notes](docs/CHANGELOG.md#v132) · [Conversion support](docs/CONVERSION_SUPPORT.md) · [Verification history](docs/VERIFICATION_HISTORY.md)
-
 ## Desktop experience
 
 Six compact menus, Light/Dark/System appearance, unified preferences, flexible controller configuration, save states, rewind, screenshots, AVI capture and an integrated NSF player.
