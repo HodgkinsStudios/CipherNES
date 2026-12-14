@@ -82,6 +82,7 @@ public:
     uint16_t trainerBootAddress() const { return trainerAddress; }
     void flushSave();
     bool queueDatachBarcode(const std::string& digits);
+    bool setKaraokeInput(uint8_t pressed, bool level);
 
     // Famicom Disk System controls. Ordinary cartridge mappers report false/0.
     bool isDiskSystem() const;

@@ -1,4 +1,4 @@
-# CipherNES — Dump-label index
+# CipherNES v1.3.2 — Dump-label index
 
 Original filename labels are preserved independently of compatibility status. The complete denominator includes all 10,783 ROMs; a bad-dump label is not proof of corruption. See [compatibility](COMPATIBILITY.md) for current totals and methodology.
 
@@ -1457,9 +1457,9 @@ Original filename labels are preserved independently of compatibility status. Th
 | M0004-000099 | Bad Dudes (U) [b3].nes | `f2954afca08daf99a695ac2c236d314f684a023c92bf9c1b1e329a03bac6954b` | PASS |
 | M0004-000100 | Bad Dudes (U) [b4].nes | `1ffb162e086870d1ebf8dfc01d1e7d042587f84cb5bae25475b835b2e0120b51` | PASS |
 | M0004-000105 | Bakushou!! Ai no Gekijou (J) [b1].nes | `c2299ae86199d8457224bbae85399ae8f93ce674e47e2f97c3ab90a79e6fb0f3` | PASS |
-| M0004-000108 | Bakushou!! Jinsei Gekijou 3 (J) [p1][hM04][b1].nes | `b40119da80cd87179e7c481555ee4f0d97e7f5c081201c734b2496541ed6c72d` | GRAPHICS_FAIL |
+| M0004-000108 | Bakushou!! Jinsei Gekijou 3 (J) [p1][hM04][b1].nes | `b40119da80cd87179e7c481555ee4f0d97e7f5c081201c734b2496541ed6c72d` | PASS |
 | M0004-000109 | Bakushou!! Jinsei Gekijou 3 (J) [p1][hM04][b2].nes | `89fc3102d9ed75e82e1c5c308622317a350227fc0f3ddc61059e5c4490917e69` | LOAD_FAIL |
-| M0004-000110 | Bakushou!! Jinsei Gekijou 3 (J) [p1][hM04][b3].nes | `40af5df2df5b17716c5c917620711f295aa65212a5db359084460894f72cc6f0` | GRAPHICS_FAIL |
+| M0004-000110 | Bakushou!! Jinsei Gekijou 3 (J) [p1][hM04][b3].nes | `40af5df2df5b17716c5c917620711f295aa65212a5db359084460894f72cc6f0` | PASS |
 | M0004-000116 | Bananan Ouji no Daibouken (J) [b1].nes | `b204e0a4db89f5abc147d85a0edfc50dd07e78a3aacb26e4ecd77ea7a92fb9d0` | PASS |
 | M0004-000117 | Bananan Ouji no Daibouken (J) [b2].nes | `2fce58052ef399d46cec034b56eed69390c10a7ecd4676f11894a65c0de37463` | PASS |
 | M0004-000119 | Base Wars (U) [b1].nes | `3daf4676ff92b318f571bc34a71be003a95751fc6b7c596e1b49ba219752ca6e` | PASS |
@@ -1525,8 +1525,8 @@ Original filename labels are preserved independently of compatibility status. Th
 | M0004-000292 | Cat Ninden Teyandee (J) [b1].nes | `3915bb452a7c15bf55f3d349a98a7e53efcd2152add4030e4318b18bf1324b93` | PASS |
 | M0004-000293 | Cat Ninden Teyandee (J) [b2].nes | `062ad67de0cbc8013ba4f4bbda7d970cf4a39c1577cd05707a66b0f0d28fb7d4` | PASS |
 | M0004-000298 | Chibi Maruko-Chan - Uki Uki Shopping (J) [hM04][b1].nes | `f60013178ce842fd19073a4531d2f54f8296557f67c1a503b113dcf38596d85c` | LOAD_FAIL |
-| M0004-000299 | Chibi Maruko-Chan - Uki Uki Shopping (J) [hM04][b2].nes | `2ad8e8ae40cc892082661b58573cdd0726999fba03c8550dde9e0305e277a2b5` | GRAPHICS_FAIL |
-| M0004-000300 | Chibi Maruko-Chan - Uki Uki Shopping (J) [hM04][b3].nes | `c162937f2c4ddb017eb9a689b8512dfc1ab42ce926b18e0e28e68d95505d502d` | GRAPHICS_FAIL |
+| M0004-000299 | Chibi Maruko-Chan - Uki Uki Shopping (J) [hM04][b2].nes | `2ad8e8ae40cc892082661b58573cdd0726999fba03c8550dde9e0305e277a2b5` | PASS |
+| M0004-000300 | Chibi Maruko-Chan - Uki Uki Shopping (J) [hM04][b3].nes | `c162937f2c4ddb017eb9a689b8512dfc1ab42ce926b18e0e28e68d95505d502d` | PASS |
 | M0004-000302 | Chitei Senkuu Vazorudaa (J) [b1].nes | `3e0392e89ae69dda94beb1f9e35f7cd10b8e9f51806804da441a9966f4f2f49a` | PASS |
 | M0004-000303 | Chitei Senkuu Vazorudaa (J) [b2].nes | `d16ec9b5bda095f613c77516df459e3a01262eee5aff6ecc33bd364fa452b9ca` | PASS |
 | M0004-000307 | Cliffhanger (U) [b1].nes | `e5ae05e93c1c5de347c79ad319d4359cf9272c2e4f7b3ecc8fe5ba6755d71569` | PASS |
@@ -2403,11 +2403,11 @@ Original filename labels are preserved independently of compatibility status. Th
 | M0033-000027 | Golf Ko Open (J) [b1].nes | `a38c5cfbf2c215a187c8ff3b768aa75ece8b4392cd4cd58295150409a0817ece` | PASS |
 | M0033-000028 | Golf Ko Open (J) [b2].nes | `25fed514d2f683b7ed2d65a103a521ad447374907b2264d10c648a6422a975cd` | PASS |
 | M0034-000002 | 3-D Battles of World Runner, The (U) [hM34][b1].nes | `c0e554fe5db4102d739f9384cca4348d88ccb41a17dc26e0da55b647469be727` | INCONCLUSIVE |
-| M0034-000013 | Dragon Ball - Shen Long no Nazo (J) [hM34][b1].nes | `7d4e0f78a5bb7a8328b1aa28993a8696ad62c5fe790a767ba317de006911227d` | INCONCLUSIVE |
-| M0034-000014 | Dragon Ball - Shen Long no Nazo (J) [hM34][b2].nes | `1d0b0b0ce532f0cde027bb061b6c8dd092505e6f2859433b716258535699e46e` | INCONCLUSIVE |
-| M0034-000015 | Dragon Ball - Shen Long no Nazo (J) [hM34][b3].nes | `b87c0feb75761ff5e21a4d76b6fe907d1d8d7fac34618b5d09a3aeb68b9b210e` | INCONCLUSIVE |
+| M0034-000013 | Dragon Ball - Shen Long no Nazo (J) [hM34][b1].nes | `7d4e0f78a5bb7a8328b1aa28993a8696ad62c5fe790a767ba317de006911227d` | PASS |
+| M0034-000014 | Dragon Ball - Shen Long no Nazo (J) [hM34][b2].nes | `1d0b0b0ce532f0cde027bb061b6c8dd092505e6f2859433b716258535699e46e` | PASS |
+| M0034-000015 | Dragon Ball - Shen Long no Nazo (J) [hM34][b3].nes | `b87c0feb75761ff5e21a4d76b6fe907d1d8d7fac34618b5d09a3aeb68b9b210e` | PASS |
 | M0034-000016 | Dragon Ball - Shen Long no Nazo (J) [hM34][b4].nes | `a217f716df736254c7adab7662dda217582f3e54b43c70eb8b0b3d0a148e523c` | LOAD_FAIL |
-| M0034-000017 | Dragon Ball - Shen Long no Nazo (J) [hM34][b5].nes | `7fa7e967d941a85b056f8c2065462124199b722b01c25b339eb1aa20492b7436` | INCONCLUSIVE |
+| M0034-000017 | Dragon Ball - Shen Long no Nazo (J) [hM34][b5].nes | `7fa7e967d941a85b056f8c2065462124199b722b01c25b339eb1aa20492b7436` | PASS |
 | M0034-000018 | Dragon Ball - Shen Long no Nazo (J) [hM34][b6].nes | `321bb04fcd616d8a0b9f669740a92ca18160d71f850c1c5f9d02fb5f086521d7` | LOAD_FAIL |
 | M0034-000019 | Dragon Ball - Shen Long no Nazo (J) [hM34][b7].nes | `625f275c3e30f2c9d04e58d58ba9c327afc29d43f858756913b0a44e4c16e12a` | LOAD_FAIL |
 | M0034-000024 | Mashou (J) [b1].nes | `0ccdd013eaadcda9d4bd5ae66cd46cb4b0d96fa74b7dc690ef5df51058ce936d` | PASS |
@@ -2445,10 +2445,10 @@ Original filename labels are preserved independently of compatibility status. Th
 | M0065-000029 | Warpman (J) [b1].nes | `f6ffa1a47ea5d2f8cf30ddc32d397280bd5b702b81cf56b60820e13a23dec7bd` | INCONCLUSIVE |
 | M0065-000030 | Win, Lose or Draw (U) [b1].nes | `ce85a6240bedd6f855ffe04ff78dd01fb76f70ace0c6aa2e2891f6d756ab0ff1` | INCONCLUSIVE |
 | M0065-000031 | Zippy Race (J) [b1].nes | `789df9c4224a7916e3ab8ced012d4dd3d664aec5a115c51d3675516124781509` | INCONCLUSIVE |
-| M0066-000004 | Bio Senshi Dan - Increaser Tono Tatakai (J) [hM66][b1].nes | `92ccf4f89668283a38136c7c4f6b45c502d2357ebfe122963cebbf41414aa6cb` | INCONCLUSIVE |
-| M0066-000005 | Bio Senshi Dan - Increaser Tono Tatakai (J) [hM66][b2].nes | `5ba984b26dd3f0e024b3cd0ce5aa853e438ee87894d98634bebf0dc073f381d0` | INCONCLUSIVE |
-| M0066-000006 | Bio Senshi Dan - Increaser Tono Tatakai (J) [hM66][b3].nes | `2f0411efc62bd834af75d356264f09f551dd5a5aff5ab6a64125dc98150dde74` | INCONCLUSIVE |
-| M0066-000007 | Bio Senshi Dan - Increaser Tono Tatakai (J) [hM66][b4].nes | `8ff148065ee03df06102df62f703588dc384c76fcd3d5348be42c4fcc7aa85ad` | INCONCLUSIVE |
+| M0066-000004 | Bio Senshi Dan - Increaser Tono Tatakai (J) [hM66][b1].nes | `92ccf4f89668283a38136c7c4f6b45c502d2357ebfe122963cebbf41414aa6cb` | PASS |
+| M0066-000005 | Bio Senshi Dan - Increaser Tono Tatakai (J) [hM66][b2].nes | `5ba984b26dd3f0e024b3cd0ce5aa853e438ee87894d98634bebf0dc073f381d0` | PASS |
+| M0066-000006 | Bio Senshi Dan - Increaser Tono Tatakai (J) [hM66][b3].nes | `2f0411efc62bd834af75d356264f09f551dd5a5aff5ab6a64125dc98150dde74` | PASS |
+| M0066-000007 | Bio Senshi Dan - Increaser Tono Tatakai (J) [hM66][b4].nes | `8ff148065ee03df06102df62f703588dc384c76fcd3d5348be42c4fcc7aa85ad` | PASS |
 | M0066-000016 | Dragon Ball - Shen Long no Nazo (J) [b1].nes | `43262f694a50a1eb46ce00e3309578efcfc9e29ff70bb58b43a409f352ed936d` | PASS |
 | M0066-000017 | Dragon Ball - Shen Long no Nazo (J) [b2].nes | `ba6bd8652060e860f080793fedc9aa76a19cc873e506339ccff80a9dca0b531e` | PASS |
 | M0066-000022 | Dragon Power (U) [b1].nes | `d769cf507d5b95f8aca0dfa3b827f42bc639220ee3e55036ca2feb3adcd52dac` | PASS |
@@ -2465,7 +2465,7 @@ Original filename labels are preserved independently of compatibility status. Th
 | M0066-000049 | Skate or Die! (U) [b1].nes | `aa723513fe1ab17a953de41d5a89fc925406318120786479025f009cc5a0679d` | INCONCLUSIVE |
 | M0066-000051 | Super Mario Bros. + Duck Hunt (U) [b1].nes | `c5b2f18735ddb7ccb2e3c075dbc0f0fe1d8bdd0503fcb10580b4e1b8fdd3884f` | PASS |
 | M0066-000052 | Super Mario Bros. + Duck Hunt (U) [b2].nes | `cac4ba338cd0be856fba06fc4e21631e25cc94824ea97b6f18c38a0639850133` | PASS |
-| M0066-000055 | Takahashi Meijin no Bugutte Honey (J) [b1].nes | `10936fcb4600e7f06afd8c0cc46513ad87d2b0ce25ea75b761fa97825fda434e` | INCONCLUSIVE |
+| M0066-000055 | Takahashi Meijin no Bugutte Honey (J) [b1].nes | `10936fcb4600e7f06afd8c0cc46513ad87d2b0ce25ea75b761fa97825fda434e` | PASS |
 | M0066-000058 | Thunder & Lightning (U) [b1].nes | `14a90e625e7b2d9d6cbccda19f72544fdd8ad04d0a2db56469e9d6348f64aa84` | PASS |
 | M0066-000059 | Thunder & Lightning (U) [b4].nes | `18113c59bbed4140d9c33b257d9587ab3aac2e2442326baca4d5f9f9ffa228ec` | PASS |
 | M0066-000060 | Thunder & Lightning (U) [b5].nes | `18a5a04298deaa8af66f2a022bab70382049e5c37e602880064331513b02b724` | PASS |
@@ -2764,7 +2764,7 @@ Original filename labels are preserved independently of compatibility status. Th
 | M0000-000662 | Gothic Mario Bros (SMB1 Hack) [o2].nes | `79a050fafb94792a6addbe1bd08e5eee38533db2073d84ffe3546ae566b17170` | PASS |
 | M0000-000663 | Gothic Mario Bros (SMB1 Hack) [o3].nes | `f5157ac0aecddd5962048c9cfab687c4ff3eefd7fbcfd73c892b39c2d3276008` | PASS |
 | M0000-000666 | Gradius (J) [o5].nes | `990820c61b405acbbc028d5a0bb0c1d3e38940966bb08dc27d90338746ae5b50` | PASS |
-| M0000-000670 | Gyrodine (J) [o1].nes | `0dfade5d8fb0a0b10c70e851a62ac7d246665aa875f714688a9b44edf4215f4f` | GRAPHICS_FAIL |
+| M0000-000670 | Gyrodine (J) [o1].nes | `0dfade5d8fb0a0b10c70e851a62ac7d246665aa875f714688a9b44edf4215f4f` | PASS |
 | M0000-000671 | Gyrodine (J) [o2].nes | `b6c138116958df5afae2d4551a3214c67df4c367c6a67a8e6d5c8ea35512ca20` | PASS |
 | M0000-000677 | Gyromite (JUE) [o1].nes | `71a88519088230b773f53ba899b6e757103c5b6653f1ccf46f6a261d462cee67` | PASS |
 | M0000-000679 | Gyruss (U) [o2].nes | `478c5379bcdcfa90e3e3946db84e0cf83dc829c7069bfb681d18186d3f86aec4` | PASS |
@@ -4720,7 +4720,7 @@ Original filename labels are preserved independently of compatibility status. Th
 | M0019-000008 | Digital Devil Monogatari - Megami Tensei II (J) [o1].nes | `a9a80da84261f9ab090ca0a26a9acdd5a794c043222813a4c435427926f0f20d` | PASS |
 | M0019-000011 | Dokuganryuu Masamune (J) [o1].nes | `fea530acfbd4d6e2dea174f21f1941ec00f551bb39e5c399967ba962a6be1091` | PASS |
 | M0019-000013 | Dragon Ninja (J) [o1].nes | `11d9a3ccc1e87d44ad396ef470614dfc6c314cd8a2512205d2ce7441d5ab3fe0` | PASS |
-| M0019-000022 | Erika to Satoru no Yume Bouken (J) [h1][o1].nes | `920f45136a1474750a043f15b12defa68c409cd457ceeafd06d999ae4972f439` | GRAPHICS_FAIL |
+| M0019-000022 | Erika to Satoru no Yume Bouken (J) [h1][o1].nes | `920f45136a1474750a043f15b12defa68c409cd457ceeafd06d999ae4972f439` | PASS |
 | M0019-000024 | Family Circuit '91 (J) [o1].nes | `da9acbcc4c7de991cb4bcfa8462a12cff312a94e9134826296491fb015a0140d` | PASS |
 | M0019-000025 | Family Circuit '91 (J) [o2].nes | `cdefe5a35543d77670dc42bab498b02bbb9efff2289187765331af9f73eae5fe` | PASS |
 | M0019-000026 | Family Circuit '91 (J) [o3].nes | `87940db9e080169b06346ca01f71fb86af09b1bb4c35711368f1726108cf3e4c` | PASS |
@@ -4776,8 +4776,8 @@ Original filename labels are preserved independently of compatibility status. Th
 | M0033-000034 | Power Blazer (J) [o1].nes | `40fcfe88fc921b34c853f085b11bdc4d35f3f0cf5adb34c451d7458de64f78c7` | PASS |
 | M0033-000037 | Takeshi no Sengoku Fuuunji (J) [o1].nes | `613dbeb2145f7d5696ea76fc01d37cd910285a08fe2b99fd1f65b590c28e78e8` | PASS |
 | M0034-000005 | Deadly Towers (U) [o1].nes | `5385483b5a00e288abe6c497e13adcbc2197d57f1f559049e4356292e6697abc` | PASS |
-| M0034-000020 | Dragon Ball - Shen Long no Nazo (J) [hM34][o1].nes | `d3bd3fab06c4d18f4f6d69932378bf075d7670777de060ab72216b41d9146f3b` | INCONCLUSIVE |
-| M0034-000021 | Dragon Ball - Shen Long no Nazo (J) [hM34][o1][T+Eng1.11_TransBRC].nes | `d614909c0802bac0ff2bb3c7e53a2ac2d0f8770df2d0bc6bc4468048fc7a75f8` | INCONCLUSIVE |
+| M0034-000020 | Dragon Ball - Shen Long no Nazo (J) [hM34][o1].nes | `d3bd3fab06c4d18f4f6d69932378bf075d7670777de060ab72216b41d9146f3b` | PASS |
+| M0034-000021 | Dragon Ball - Shen Long no Nazo (J) [hM34][o1][T+Eng1.11_TransBRC].nes | `d614909c0802bac0ff2bb3c7e53a2ac2d0f8770df2d0bc6bc4468048fc7a75f8` | PASS |
 | M0034-000022 | Impossible Mission II (U) [o1].nes | `26bde842cf685048d411ed564a4464ed7bec7de6a72388526383eff032f42578` | PASS |
 | M0034-000028 | Mashou (J) [o1].nes | `539c7aa261d5fc66228acea92198d26c762032add045e02e89f7e4a4f9584154` | PASS |
 | M0041-000002 | Caltron 6-in-1 (U) [o1].nes | `82457bbfdbc4b75c27430a62694b5bc8b85be4265a71b11f2e16b03e87beaa90` | PASS |
@@ -4790,7 +4790,7 @@ Original filename labels are preserved independently of compatibility status. Th
 | M0065-000005 | Bugs Bunny Crazy Castle, The (U) [o2].nes | `9e8e7821b92605356efaaac5b90c6594fb1081ae130f4424ee3d2e654d2de873` | INCONCLUSIVE |
 | M0065-000007 | Daiku no Gen San 2 - Akage no Dan no Gyakushuu (J) [o1].nes | `e158374b633ceb9a7dfc335c95e76c2c18e5225615d062417fe083e94df30062` | PASS |
 | M0065-000016 | Nazi Dr. Mario (Dr. Mario Hack) [o1].nes | `bc32c74871a18f3f8a883158c4aa57ab06331f7099eef0f20239fc211d6b1246` | PASS |
-| M0066-000008 | Bio Senshi Dan - Increaser Tono Tatakai (J) [hM66][o1].nes | `7a4a477333f814221d3ca4ed90a130284e261e753cd81886023bf824427a3d2e` | INCONCLUSIVE |
+| M0066-000008 | Bio Senshi Dan - Increaser Tono Tatakai (J) [hM66][o1].nes | `7a4a477333f814221d3ca4ed90a130284e261e753cd81886023bf824427a3d2e` | PASS |
 | M0066-000010 | Doraemon (J) [o3].nes | `94ed732d4e39d6fac55eb49e27e8125f483ccececf9fea400aa15cb2b6c53f5c` | PASS |
 | M0066-000018 | Dragon Ball - Shen Long no Nazo (J) [o1].nes | `cc2a4d4dbea9f6e79685b60ad18ed0a4fa23fec26a3ee226e8118a60df5b6840` | PASS |
 | M0066-000019 | Dragon Ball - Shen Long no Nazo (J) [o2].nes | `881d44e2572ff308edb813f059afd7385e00503cc5ff7ab78fdc8d13d4c0005b` | PASS |
@@ -4798,7 +4798,7 @@ Original filename labels are preserved independently of compatibility status. Th
 | M0066-000030 | Gumshoe (UE) [o1].nes | `0f9659e1e8b90e1709173d24ac0e280764b0ffcea7e75adbc25cf50ecb3c7466` | PASS |
 | M0066-000033 | Jajamaru no Daibouken (J) [o1].nes | `f32d6707703fcfd74cd2ce48177c2a3e5c590114ce5c790b24dfddd463d84e8d` | INCONCLUSIVE |
 | M0066-000038 | Mississippi Satsujin Jiken (J) [a1][o1].nes | `f441c4b254a6f9120d31e49a863ce234f15e49fc2537dea8aee33161c7a662ad` | PASS |
-| M0066-000041 | Mobile Suit Z Gundam - Hot Scramble (J) [o1].nes | `e6aa51079b7d44729e965f516bfd5f53624149ab66df7c9619cbc40df5743d18` | INCONCLUSIVE |
+| M0066-000041 | Mobile Suit Z Gundam - Hot Scramble (J) [o1].nes | `e6aa51079b7d44729e965f516bfd5f53624149ab66df7c9619cbc40df5743d18` | PASS |
 | M0066-000046 | Paris-Dakar Rally Special (J) [o1].nes | `5dae1579e45ceb254c83625e56e4734cf398a79d98752728a7878391955ecea9` | PASS |
 | M0066-000053 | Super Mario Bros. + Duck Hunt (U) [o1].nes | `302f4a2b8090b732ce47e493ed4f6eb495a14f6cddd447e2fda30884dade7ce3` | PASS |
 | M0066-000056 | Takahashi Meijin no Bugutte Honey (J) [o1].nes | `f3830292a758dd404ad7c5dc174b996dfd9ef475af28534038f607bae9ad026d` | PASS |

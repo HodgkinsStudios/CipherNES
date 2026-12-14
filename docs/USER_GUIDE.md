@@ -1,8 +1,8 @@
 # User guide
 
-CipherNES v1.3.1 provides a native SDL2 desktop frontend for Linux, with the redesigned compact desktop interface.
+CipherNES v1.3.2 provides a native SDL2 desktop frontend for Linux, with the redesigned compact desktop interface.
 
-For release verification and the scope of startup compatibility, see [release notes](CHANGELOG.md#v13) and [compatibility](COMPATIBILITY.md). A bad-dump filename label alone is not a reason to reject an image.
+For release verification and the scope of startup compatibility, see [release notes](CHANGELOG.md#v132) and [compatibility](COMPATIBILITY.md). A bad-dump filename label alone is not a reason to reject an image.
 
 ## Quick start
 
@@ -187,3 +187,7 @@ Documented RGB PPU variants, selected single-system boards, cabinet coin/service
 ## Experimental composite video
 
 Launch `./CipherNES --video=composite` (then open a ROM), or use `--video=rgb` for the default. Composite display/capture approximates NTSC 2C02 voltage, phase and chroma/luma crosstalk. PAL and VS use RGB fallback. This does not change CPU/PPU timing or native framebuffer hashes; no calibrated analog accuracy is claimed.
+
+## Karaoke Studio cartridge (v1.3.2)
+
+The microphone assembly is automatically present on mapper 188. During focused gameplay, hold keyboard 7 for A, 8 for B, 9 for the virtual ADC level. These are separate from the controller ports. This is a digital test input, not microphone audio capture. Legacy two-controller TAS recording/playback is disabled for this board because it cannot represent the additional input lines.

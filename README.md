@@ -4,7 +4,7 @@
 <h1 align="center">CipherNES</h1>
 <p align="center"><strong>NES and Famicom emulation for Linux</strong><br />Independent C++17 core · SDL2 desktop frontend · Reproducible hardware testing</p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v1.3.1" src="https://img.shields.io/badge/version-v1.3.1-2563eb?style=flat-square" /></a>
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v1.3.2" src="https://img.shields.io/badge/version-v1.3.2-2563eb?style=flat-square" /></a>
   <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-475569?style=flat-square" />
   <img alt="C++17" src="https://img.shields.io/badge/language-C%2B%2B17-00599C?style=flat-square" />
   <a href="docs/ACCURACY.md"><img alt="AccuracyCoin 147 of 147" src="https://img.shields.io/badge/AccuracyCoin-147%2F147-16803c?style=flat-square" /></a>
@@ -25,16 +25,19 @@ CipherNES is an independent NES and Famicom emulator for Linux, with a C++17 har
 
 | AccuracyCoin (NTSC) | Startup compatibility | ROM-free regressions |
 | :---: | :---: | :---: |
-| **147 / 147** | **89.97%** (9,702 / 10,783) | **92 / 92** |
+| **147 / 147** | **90.39%** (9,747 / 10,783) | **101 / 101** |
 
-## What's new in 1.3.1
+## What's new in 1.3.2
 
-- Expanded Nintendo Vs. UniSystem and DualSystem emulation, including automatic exact-hash split-ROM pairing, combined NES 2.0 images, shared memory, paired save states, rewind, movies and four-port input.
-- Expanded Front Fareast (FFE) Magic Card and Super Magic Card converted-ROM support, with documented banking, trainer and IRQ behavior.
-- Exact-hash cartridge header, embedded-payload and power-on RAM profiles; original files remain unchanged.
-- Retested all 1,158 previously problematic ROMs, including all 84 confirmed damaged originals; 77 additional startup passes compared with the pre-resweep baseline.
+This version adds **45 verified startup passes** over v1.3.1, bringing the cumulative total to 9,747 of 10,783 original ROM identities. Improvements focus on cartridge conversion behavior and mapper memory geometry without replacing the independent emulation core.
 
-[Release notes](docs/CHANGELOG.md#v131) · [Verification history](docs/VERIFICATION_HISTORY.md)
+- Added FDS cartridge conversion mappers 40, 103, 108.1–108.4, 125, 302, 305 and 306, plus a separate experimental legacy mapper 100 implementation and legacy UNIF identifiers.
+- Improved CHR RAM backing for GTROM, mapper 160, JY-family boards, mapper 34 conversions and Karaoke Studio; added mapper 188 virtual digital microphone/button input.
+- Recovered legacy multicart banking and reset behavior (mappers 227 and 233), Namco 19 conversion mirroring, and two archival NROM mirroring profiles.
+- Restored five Bio Senshi Dan conversions using an exact-image dual-range JF latch profile, with four-bit CHR banking; ordinary GNROM is unchanged.
+- Core API 24, single-console save-state format 28; older v27 states are accepted where the board configuration is compatible. Restart states for images whose hardware profile changed.
+
+[Full release notes](docs/CHANGELOG.md#v132) · [Conversion support](docs/CONVERSION_SUPPORT.md) · [Verification history](docs/VERIFICATION_HISTORY.md)
 
 ## Desktop experience
 
@@ -44,15 +47,17 @@ Six compact menus, Light/Dark/System appearance, unified preferences, flexible c
 
 [Controller configuration](assets/screenshots/desktop-controller.png) · [Preferences](assets/screenshots/desktop-preferences.png) · [Dark appearance](assets/screenshots/desktop-dark.png)
 
+The interface screenshots illustrate the existing desktop design; they are not new physical-display acceptance captures for this release.
+
 ## Compatibility
 
 | Status | ROMs | Share |
 |---|---:|---:|
-| PASS | 9,702 | 89.97% |
-| GRAPHICS_FAIL | 113 | 1.05% |
+| PASS | 9,747 | 90.39% |
+| GRAPHICS_FAIL | 97 | 0.90% |
 | LOAD_FAIL | 187 | 1.73% |
 | BAD_ROM | 84 | 0.78% |
-| INCONCLUSIVE | 697 | 6.46% |
+| INCONCLUSIVE | 668 | 6.19% |
 | BOOT_FAIL | 0 | 0.00% |
 | CRASH | 0 | 0.00% |
 | TIMEOUT | 0 | 0.00% |
@@ -66,13 +71,13 @@ Filename labels are independent of actual startup status, not proof of corruptio
 
 | Dump classification | Total | PASS | GRAPHICS_FAIL | LOAD_FAIL | BAD_ROM | INCONCLUSIVE | PASS share |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| No bad/overdump label | 5,853 | 5,558 | 39 | 16 | 1 | 239 | 94.96% |
-| Bad dump only | 2,579 | 1,851 | 69 | 169 | 83 | 407 | 71.77% |
-| Overdump only | 2,297 | 2,248 | 4 | 2 | 0 | 43 | 97.87% |
+| No bad/overdump label | 5,853 | 5,584 | 29 | 16 | 1 | 223 | 95.40% |
+| Bad dump only | 2,579 | 1,864 | 65 | 169 | 83 | 398 | 72.28% |
+| Overdump only | 2,297 | 2,254 | 2 | 2 | 0 | 39 | 98.13% |
 | Both labels | 54 | 45 | 1 | 0 | 0 | 8 | 83.33% |
-| **All ROMs** | 10,783 | 9,702 | 113 | 187 | 84 | 697 | 89.97% |
+| **All ROMs** | 10,783 | 9,747 | 97 | 187 | 84 | 668 | 90.39% |
 
-A PASS indicates a recognizable title, menu or equivalent startup milestone, not complete gameplay. The 997 active unresolved entries include 697 inconclusive, 187 load failures and 113 graphics failures. All 84 confirmed damaged files remain in the headline denominator. Previously passing entries are carried forward; the entire collection was not freshly retested for this version.
+A PASS indicates a recognizable title, menu or equivalent startup milestone, not complete gameplay. The 952 active unresolved entries include 668 inconclusive, 187 load failures and 97 graphics failures. All 84 confirmed damaged files remain in the headline denominator; excluding them gives 9,747 / 10,699 (91.10%). The v1.3.1 resweep covered all 1,158 previously non-passing originals. Previously passing entries are carried forward; the entire collection was not freshly retested for this version.
 
 [Complete compatibility register](docs/COMPATIBILITY.md) · [Problem-ROM worklist](docs/PROBLEM_ROMS.md) · [Resweep results](docs/STARTUP_RESWEEP.csv)
 
@@ -129,7 +134,7 @@ Default generated runtime data is stored under `~/.local/share/HodgkinsStudios/C
 - PAL and Dendy timing remain experimental. Physical audio, controllers, high-DPI and electrical timing are not fully verified.
 - Vs. Namco 126/127 protection responses remain partial. Raid on Bungeling Bay is synthetic-tested only; other DualSystem behavior has been verified on five original pairs.
 - FFE converted-ROM play mode is substantially implemented. Magic Card 4M lacks independently verified original-game evidence. Copier BIOS, disk/upload interfaces and FDS cartridge conversion hardware are not fully emulated.
-- Save-state format 27 records hardware configuration; older states may be incompatible when the identified board changes. Back up saves and states before upgrading. Paired states use a separate format.
+- Save-state format 28 records hardware configuration; older states may be incompatible when the identified board changes. Back up saves and states before upgrading. Paired states use a separate format.
 - Commercial compatibility is startup-based, not full-game playability. No commercial ROMs or firmware are included.
 
 ## Documentation
@@ -166,3 +171,4 @@ For full attribution and licensing information, see [Third-Party Notices](THIRD_
 CipherNES is distributed under the [MIT License](LICENSE). Copyright © 2026 Jacob Hodgkins (HodgkinsStudios). See [third-party notices](THIRD_PARTY_NOTICES.md). No commercial game ROMs, external test-ROM binaries, Game Genie firmware, BIOS images or compiled executables are included in the source distribution.
 
 Nintendo, NES and Famicom are trademarks of their respective owners. CipherNES is an independent project and is not affiliated with or endorsed by Nintendo.
+

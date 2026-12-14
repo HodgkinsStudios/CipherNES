@@ -87,7 +87,7 @@ CIPHERNES_API int ciphernes_get_api_version() {
 
 CIPHERNES_API const char* ciphernes_get_core_version_string() {
     // Keep stable for UI display and debugging.
-    return "CipherNES Core 1.3.1 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)";
+    return "CipherNES Core 1.3.2 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)";
 }
 
 static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_ptr<Cartridge>& c) {
@@ -317,6 +317,13 @@ CIPHERNES_API int ciphernes_fds_insert_next_side(CIPHERNES_Handle* h) {
     return h->cart->insertDiskSide(next) ? 1 : 0;
 }
 
+CIPHERNES_API int ciphernes_has_karaoke_input(CIPHERNES_Handle* h) {
+    return h && h->romLoaded && h->cart && !h->bus.genieMenu && h->cart->mapperId()==188u ? 1 : 0;
+}
+CIPHERNES_API int ciphernes_set_karaoke_input(CIPHERNES_Handle* h, uint8_t pressed, int adc_level) {
+    return ciphernes_has_karaoke_input(h) && pressed<=3u && (adc_level==0||adc_level==1) && h->cart->setKaraokeInput(pressed,adc_level!=0) ? 1 : 0;
+}
+
 CIPHERNES_API int ciphernes_queue_datach_barcode(CIPHERNES_Handle* h, const char* digits) {
     return h && h->cart && digits && h->cart->queueDatachBarcode(digits) ? 1 : 0;
 }
@@ -480,7 +487,7 @@ CIPHERNES_API int ciphernes_load_state(CIPHERNES_Handle* h, const uint8_t* state
     if (!ciphernes_state::read_u32(p,end,ver)) return 0;
     if (magic != 0x53545047u) return 0;
     // Accept earlier formats; v13 records MMC1 consecutive-write latch flags.
-    if (ver != 11u && ver != 12u && ver != 13u && ver != 14u && ver != 15u && ver != 16u && ver != 17u && ver != 18u && ver != 19u && ver != 20u && ver != 21u && ver != 22u && ver != 23u && ver != 24u && ver != 25u && ver != 26u && ver != CIPHERNES_STATE_VERSION) return 0;
+    if (ver != 11u && ver != 12u && ver != 13u && ver != 14u && ver != 15u && ver != 16u && ver != 17u && ver != 18u && ver != 19u && ver != 20u && ver != 21u && ver != 22u && ver != 23u && ver != 24u && ver != 25u && ver != 26u && ver != 27u && ver != CIPHERNES_STATE_VERSION) return 0;
 
     uint8_t stateRegion = 0;
     if (ver >= 19u && !ciphernes_state::read_u8(p,end,stateRegion)) return 0;

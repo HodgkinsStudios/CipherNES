@@ -4,7 +4,7 @@
 #include <limits>
 #include <fstream>
 int main(){
-    assert(ciphernes_get_api_version()==23);
+    assert(ciphernes_get_api_version()==CIPHERNES_API_VERSION);
     auto* h=ciphernes_vs_dual_create();assert(h);
     CIPHERNES_VsDualInput in{};std::vector<uint8_t> fake(49168),ram(2048);
     fake[0]='N';fake[1]='E';fake[2]='S';fake[3]=0x1a;

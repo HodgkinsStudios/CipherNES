@@ -1,4 +1,4 @@
-# CipherNES v1.3.1 — Hardware accuracy and diagnostics
+# CipherNES v1.3.2 — Hardware accuracy and diagnostics
 
 [Documentation](README.md) · [Reproduction harnesses](../tests/accuracy/README.md)
 
@@ -13,7 +13,7 @@ All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2.3 rele
 | Scored tests | **147 / 147 (100%)** |
 | Failed / skipped | 0 / 0 |
 | Target | NTSC |
-| Core API / game state format | 23 / 27 (current release) |
+| Core API / game state format | 24 / 28 (current release candidate) |
 | Final native framebuffer SHA-256 | `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1` |
 
 ![Actual CipherNES AccuracyCoin reference results screen](../assets/screenshots/accuracycoin-147-of-147.png)
@@ -36,7 +36,7 @@ AccuracyCoin does not establish complete hardware accuracy. The screenshot is th
 
 ## Verification scope
 
-The current release retains the exact AccuracyCoin reference. The primary diagnostic register is cumulative: 240 PASS, 5 FAIL, 47 UNVERIFIED (240/245 scored); PAL 15 PASS, 1 FAIL; FDS 2 PASS with user-supplied firmware. Two TV diagnostics require experimental composite output. These are scoped results, not a universal hardware-accuracy percentage or a new complete diagnostic resweep. See [verification history](VERIFICATION_HISTORY.md).
+The v1.3.2 release candidate reproduces the exact AccuracyCoin reference at CP130 on both fresh non-LTO and optimized LTO cores. The primary diagnostic register is cumulative: 240 PASS, 5 FAIL, 47 UNVERIFIED (240/245 scored); PAL 15 PASS, 1 FAIL; FDS 2 PASS with user-supplied firmware. Two TV diagnostics require experimental composite output. These are scoped results, not a universal hardware-accuracy percentage or a new complete diagnostic resweep. See [verification history](VERIFICATION_HISTORY.md).
 
 ## Extended test ROM register — NTSC-focused
 
@@ -412,3 +412,15 @@ Both original disk images match their recorded hashes. verification record 80 fr
 | `fdsirqtests/fdsirqtestsV7_patched.fds` | `3ae386ecdf9137c6ba866eb1f2ecbb3d61954f3a2de9441d2b9e60708579a067` | **PASS** | 21/21 displayed IRQ cases; verified BIOS required |
 
 [Machine-readable FDS register](FDS_TEST_ROM_RESULTS.csv).
+
+## CP128 development verification (v1.3.2-dev)
+
+Core API 24, state format 28. Final non-LTO build passed 100/100 ROM-free regression executables and the exact 6,000-frame AccuracyCoin reference framebuffer SHA-256 `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1` (147/147 historical scored reference). Two exact archival NROM mirroring corrections; no new physical mapper implementation or change to diagnostic acceptance. See [CP128 findings](PROBLEM_SWEEP_CP128.md).
+
+## CP129 development verification
+
+CP129: five exact-image partially redirected JF conversions (mapper 66 archival profile) match canonical mapper 140 startup at 20/20 sampled frames each. Standard GNROM unchanged; new synthetic latch/reset/save-state regression; 101/101 ROM-free executables and exact 6,000-frame AccuracyCoin reference preserved. API 24/state 28 unchanged. See [CP129 findings](PROBLEM_SWEEP_CP129.md).
+
+## v1.3.2 final local release verification
+
+The original AccuracyCoin ROM hash was independently checked; both fresh build configurations completed 6,000 frames with the recorded Start input and reproduced SHA-256 `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1`. All 101 ROM-free regressions passed against the fresh non-LTO core. The Markdown primary/PAL/FDS register identities and verdicts reconcile exactly with their CSV records. Other diagnostic results are carried forward, not newly recertified. See [verification history](VERIFICATION_HISTORY.md#v132-release-preparation-cp130-december-13-2026).

@@ -9,7 +9,7 @@
 // preserving each mapper's exact latch equations.
 class MapperMulticart final : public Mapper {
 public:
-    MapperMulticart(uint16_t prgBanks, uint16_t chrBanks, uint16_t mapperNumber, uint32_t workRamBytes = 0);
+    MapperMulticart(uint16_t prgBanks, uint16_t chrBanks, uint16_t mapperNumber, uint32_t workRamBytes = 0, bool legacyResetCollection = false);
     uint32_t capabilities() const override;
     void reset() override;
     void reset(bool hardReset) override;
@@ -26,6 +26,8 @@ public:
 private:
     const uint16_t mapperNumber;
     const uint32_t workRamBytes;
+    const bool legacyResetCollection;
+    void selectLegacyGame(uint8_t game);
     uint16_t prgPage[2]{}; // 16 KiB pages
     uint16_t chrPage = 0;  // 8 KiB page
     uint8_t regs[2]{};

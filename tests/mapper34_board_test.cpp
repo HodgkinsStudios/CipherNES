@@ -41,5 +41,32 @@ int main(){
         assert(restored.loadState(p,p+state.size())&&p==state.data()+state.size());
         assert(restored.cpuMapRead(0xffff,a)&&a==count/2*32768u-1u);
     }
+    // The software-conversion mode must not alter real NINA register decoding.
+    Mapper034 physical(8,4,1,8192), historical(8,4,1,8192,true);
+    for(unsigned v=0;v<256;++v){
+        uint32_t a=0;
+        assert(!physical.cpuMapWrite(0x8000,a,uint8_t(v)));
+        assert(physical.cpuMapRead(0x8000,a)&&a==0);
+        assert(historical.cpuMapWrite(0x8000,a,uint8_t(v)));
+        assert(historical.cpuMapRead(0x8000,a)&&a==(v&3u)*32768u);
+        assert(historical.cpuMapWrite(0x7ffe,a,uint8_t(v))&&a==(Mapper::PRG_RAM_FLAG|0x1ffeu));
+        assert(historical.cpuMapWrite(0x7fff,a,uint8_t(v+1))&&a==(Mapper::PRG_RAM_FLAG|0x1fffu));
+        assert(historical.ppuMapRead(0,a)&&a==(v%8)*4096u);
+        assert(historical.ppuMapRead(0x1000,a)&&a==((v+1)%8)*4096u);
+        assert(!(historical.capabilities()&MAPPER_CAP_BUS_CONFLICT));
+    }
+    std::vector<uint8_t> hybridState;historical.saveState(hybridState);
+    Mapper034 restored(8,4,1,8192,true);const uint8_t* hs=hybridState.data();
+    assert(restored.loadState(hs,hs+hybridState.size())&&hs==hybridState.data()+hybridState.size());
+    uint32_t a=0;assert(restored.cpuMapRead(0x8000,a)&&a==3*32768u);
+    // Unprofiled trainer images, including explicit NES2, retain normal NINA.
+    for(bool nes2:{false,true}) {
+        std::vector<uint8_t> r(16+512+8*16384+4*8192,0);
+        r[0]='N';r[1]='E';r[2]='S';r[3]=26;r[4]=8;r[5]=4;r[6]=0x24;r[7]=nes2?0x28:0x20;r[8]=nes2?0x10:0;r[10]=nes2?7:0;
+        for(unsigned b=0;b<4;b++)r[528+b*32768]=uint8_t(b);
+        {std::ofstream f("m34.nes",std::ios::binary);f.write((const char*)r.data(),r.size());}
+        Cartridge c("m34.nes");assert(c.imageValid());uint8_t d=0;
+        assert(!c.cpuWrite(0x8000,3));assert(c.cpuRead(0x8000,d)&&d==0);
+    }
     std::remove("m34.nes");std::puts("PASS mapper 34: explicit NINA/BNROM RAM population, mirrors, register overlay, bank decode, 1280 oversize latch checks, state roundtrip");
 }

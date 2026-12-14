@@ -37,3 +37,7 @@ Compile `input_sequence_probe.cpp` and `region_music_probe.cpp` against all non-
 ## Early Litewall and FDS
 
 Build the internal `litewall_probe.cpp` with the recipe at the top. Run `probe ORIGINAL 0 STRIDE 1` and `probe ORIGINAL 1 STRIDE 1` in isolated runtime directories, redirecting stdout to `PRIVATE/liteN_0/probe.csv` and `PRIVATE/liteN_1/probe.csv` (N=2, stride=32; N=3, stride=28). Also run `probe ORIGINAL 0 STRIDE 0` for default RGB in `PRIVATE/liteN_rgb/probe.csv`. Run `python3 tests/accuracy/litewall_verify.py ROM_ROOT/nes-test-roms-master/blargg_litewall PRIVATE` to check exact source-defined animation and grid centers. For FDS run `python3 tests/accuracy/fds_verify.py ROM_ROOT /private/disksys.rom /absolute/input_sequence_probe /tmp/fds_retest.csv`. The BIOS must match the historical hash; two valid and four rejection controls are run in separate temporary runtime directories. Never include firmware or raw disk/frame captures in development archives. 
+
+## CP125 legacy multicart verification
+
+Compile `multicart233_probe.cpp` against all core objects (public API). Run with the exact original `M0233-000002` image and private output prefix in a fresh directory. The harness runs 180 frames per entry and advances by soft reset, emitting native frames at 120 and 180. Compare `docs/MULTICART233_LAYOUT_CP125.csv` for original identity, bank ordering, nearest standalone reference and frame digests. The physical reset circuit is not verified. Keep frame captures private.

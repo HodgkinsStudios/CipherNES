@@ -13,8 +13,9 @@ static const uint8_t kChr244[8][8] = {
 };
 }
 
-MapperMulticart::MapperMulticart(uint16_t prgBanks, uint16_t chrBanks, uint16_t mapper, uint32_t ramBytes)
-    : Mapper(prgBanks, chrBanks), mapperNumber(mapper), workRamBytes(ramBytes) {
+MapperMulticart::MapperMulticart(uint16_t prgBanks, uint16_t chrBanks, uint16_t mapper, uint32_t ramBytes, bool resetCollection)
+    : Mapper(prgBanks, chrBanks), mapperNumber(mapper), workRamBytes(ramBytes),
+      legacyResetCollection(resetCollection && (mapper == 233 || mapper == 227) && prgBanks == 32 && chrBanks == 32) {
     reset(true);
 }
 
@@ -36,7 +37,32 @@ void MapperMulticart::set32k(uint16_t page32k) {
 
 void MapperMulticart::reset() { reset(true); }
 
+// Legacy 32-game image layout: each 16 KiB program is mirrored and its
+// matching 8 KiB pattern bank is rotated eight positions. The mirroring
+// table follows matching standalone cartridges, not a measured PCB latch.
+void MapperMulticart::selectLegacyGame(uint8_t game) {
+    static constexpr uint8_t mirror233[32] = {
+        0,0,1,0,0,0,0,0, 0,0,0,1,1,0,0,0,
+        0,0,1,1,1,1,0,1, 0,0,0,0,0,1,1,0
+    };
+    // Prefer the corresponding ordinary standalone board mirroring rather
+    // than the often inconsistent header bits in old pirate variants.
+    static constexpr uint8_t mirror227[32] = {
+        1,1,1,1,1,1,1,0, 0,1,0,0,1,0,0,1,
+        0,0,1,0,1,0,1,1, 1,0,1,1,1,1,1,0
+    };
+    regs[0] = game & 31u; regs[1] = 0;
+    prgPage[0] = prgPage[1] = regs[0];
+    chrPage = (regs[0] + 24u) & 31u;
+    mirrorMode = (mapperNumber == 227 ? mirror227 : mirror233)[regs[0]];
+    resetSeen = true; resetToggle = false; suppressInitialReset = false;
+}
+
 void MapperMulticart::reset(bool hardReset) {
+    if (legacyResetCollection) {
+        selectLegacyGame(hardReset || !resetSeen ? 0 : uint8_t(regs[0] + 1u));
+        return;
+    }
     // The optional 74LS670 register file has no console-reset input.
     // Use deterministic zero on hard power-up, preserve on soft reset.
     if (mapperNumber != 225u || hardReset) regs[0] = regs[1] = 0;
@@ -245,7 +271,7 @@ bool MapperMulticart::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t d
     if (mapperNumber == 240u) handled = addr >= 0x4020u && addr <= 0x5FFFu;
     else handled = addr >= 0x8000u;
     if (!handled) return false;
-    writeLatch(addr, data);
+    if (!legacyResetCollection) writeLatch(addr, data);
     mappedAddr = 0;
     return true;
 }
@@ -271,7 +297,15 @@ void MapperMulticart::saveState(std::vector<uint8_t>& out) const {
 }
 bool MapperMulticart::loadState(const uint8_t*& p, const uint8_t* end) {
     using namespace ciphernes_state;
-    return read_u16(p,end,prgPage[0]) && read_u16(p,end,prgPage[1]) && read_u16(p,end,chrPage) &&
+    const bool ok = read_u16(p,end,prgPage[0]) && read_u16(p,end,prgPage[1]) && read_u16(p,end,chrPage) &&
            read_u8(p,end,regs[0]) && read_u8(p,end,regs[1]) && read_u8(p,end,mirrorMode) &&
            read_bool(p,end,resetToggle) && read_bool(p,end,resetSeen) && read_bool(p,end,suppressInitialReset);
+    if (!ok || !legacyResetCollection) return ok;
+    // Older generic mapper-227/233 states cannot represent this layout. Validate
+    // stored bank relationship and reject inconsistent legacy state data.
+    if (regs[0] >= 32 || regs[1] != 0 || !resetSeen || resetToggle || suppressInitialReset ||
+        prgPage[0] != regs[0] || prgPage[1] != regs[0] || chrPage != ((regs[0] + 24u) & 31u)) return false;
+    const uint8_t savedMirror = mirrorMode;
+    selectLegacyGame(regs[0]);
+    return savedMirror == mirrorMode;
 }

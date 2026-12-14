@@ -6,8 +6,8 @@
 // Mapper 34 combines two unrelated discrete-logic cartridge boards.
 class Mapper034 final : public Mapper {
 public:
-    Mapper034(uint16_t prgBanks, uint16_t chrBanks, uint8_t submapper = 0, uint32_t ramBytes = UINT32_MAX)
-        : Mapper(prgBanks, chrBanks), nina(submapper == 1 || (submapper == 0 && chrBanks > 1)), prgRamBytes(ramBytes == UINT32_MAX ? (nina ? 8192u : 0u) : ramBytes) { reset(); }
+    Mapper034(uint16_t prgBanks, uint16_t chrBanks, uint8_t submapper = 0, uint32_t ramBytes = UINT32_MAX, bool legacyCombined = false)
+        : Mapper(prgBanks, chrBanks), nina(submapper == 1 || (submapper == 0 && chrBanks > 1)), prgRamBytes(ramBytes == UINT32_MAX ? (nina ? 8192u : 0u) : ramBytes), combined(legacyCombined && nina) { reset(); }
 
     uint32_t capabilities() const override { return nina ? 0u : MAPPER_CAP_BUS_CONFLICT; }
 
@@ -25,6 +25,7 @@ public:
 private:
     const bool nina;
     const uint32_t prgRamBytes;
+    const bool combined;
     uint8_t prgBankSelect = 0;
     uint8_t chrBank0 = 0;
     uint8_t chrBank1 = 1;

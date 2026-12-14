@@ -9,6 +9,8 @@ Mapper019::Mapper019(uint16_t p, uint16_t c, uint8_t sub, bool extRam)
 void Mapper019::reset() {
     std::memset(prgBank8k, 0, sizeof(prgBank8k));
     std::memset(chrBank1k, 0, sizeof(chrBank1k));
+    if (submapper == LegacyFixedVerticalNametables)
+        for (unsigned i=8; i<12; ++i) chrBank1k[i] = uint8_t(0xE0u | (i & 1u));
     wramProtect = chrRamDisable = 0;
     irqCounter = 0;
     irqEnabled = irqActive = false;
@@ -92,7 +94,8 @@ bool Mapper019::cpuMapWrite(uint16_t addr, uint32_t& mapped, uint8_t data) {
         return true;
     }
     if (addr >= 0x8000u && addr < 0xE000u) {
-        chrBank1k[(addr - 0x8000u) >> 11u] = data;
+        if (submapper != LegacyFixedVerticalNametables || addr < 0xC000u)
+            chrBank1k[(addr - 0x8000u) >> 11u] = data;
         return true;
     }
     switch (addr & 0xF800u) {
@@ -256,5 +259,7 @@ bool Mapper019::loadState(const uint8_t*& p, const uint8_t* end) {
     uint16_t level=0;
     if (!read_u16(p,end,level)) return false;
     heldOutput = float(int16_t(level));
+    if (submapper == LegacyFixedVerticalNametables)
+        for (unsigned i=8; i<12; ++i) chrBank1k[i] = uint8_t(0xE0u | (i & 1u));
     return chipAddr < 128u && soundDivider < 15u && currentChannel < 8u;
 }

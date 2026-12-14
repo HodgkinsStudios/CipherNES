@@ -1,0 +1,93 @@
+stable_id,sha256,original_filename,prior_status,available,trainer_flag,declared_bytes,actual_bytes,shortfall,bios_equal_bytes,same_payload_control,control_trainer,exit_code,sample_count,disposition,current_status,cp122_original_run,cp122_matching_samples,matching_complete_trainer_ids
+M0000-000338,e50c4f74b1a89257d774453e0697e32bff8b8969041e5b64cad0a5aa6d412a08,Clu Clu Land (J) (FDS Hack).nes,INCONCLUSIVE,1,0,40976,40976,0,8166,,,0,5,unchanged,INCONCLUSIVE,,,
+M0000-000454,204225f04dd5a2ad635508d4e31bba3512f9b5c8a103dc33e44cea14c92f79e3,Door Door (J) (FDS Hack) [f1].nes,PASS,1,0,24592,24592,0,94,,,0,5,unchanged,PASS,,,
+M0000-000637,c752c6bcac75405a0c40600076f07082e65d40a927d6a19b4c96becc03dc1c15,Ganbare Goemon 2 (J) [hM04][b4].nes,GRAPHICS_FAIL,1,0,262160,262672,0,295,,,0,5,unchanged,GRAPHICS_FAIL,,,
+M0000-000638,1afa824db34630b8eef9302672ab183ce02468ce67abb7db2bdc943597a07911,Ganbare Goemon 2 (J) [hM04][b5].nes,GRAPHICS_FAIL,1,0,262160,262160,0,295,,,0,5,unchanged,GRAPHICS_FAIL,,,
+M0000-000733,4d6668821a2fdcafa224585a87a35ddd53ccd44f9ef7090f1888a5cb254e3e70,Ice Climber (J) (FDS Hack).nes,INCONCLUSIVE,1,0,32784,32784,0,8166,,,0,5,unchanged,INCONCLUSIVE,,,
+M0000-000744,34a4eb4ca459f55d213b379af073b5e4cd2e323ce2354d609750b656344a7b36,Ice Hockey (J) (FDS Hack).nes,INCONCLUSIVE,1,0,40976,40976,0,8166,,,0,5,unchanged,INCONCLUSIVE,,,
+M0000-001087,ac8892d8f45bef53bbe7c7f4562a4711cafc0099fd7870f67dfcd11586fbc9e5,Minelvaton Saga (J) [hM04][a1].nes,INCONCLUSIVE,1,0,262160,262672,0,153,,,0,5,unchanged,INCONCLUSIVE,,,
+M0000-001177,24293bf81984dc8c9b501433b98ef359e5777b8b25754a834e0385a2474782b0,Othello (J) (FDS Hack).nes,GRAPHICS_FAIL,1,0,40976,40976,0,8166,,,0,5,unchanged,GRAPHICS_FAIL,,,
+M0000-001423,4ff11337f285ee61dba6879f1baa67994bd09c78daac0b4f758699dbd376e913,Soccer (J) (FDS Hack).nes,GRAPHICS_FAIL,1,0,40976,40976,0,8166,,,0,5,unchanged,GRAPHICS_FAIL,,,
+M0000-001597,66367a875bb31acbcef128ec68e5ce59936af71e68d748a9c21ff91b22d76798,Super Mario Bros. (J) (FDS Hack).nes,GRAPHICS_FAIL,1,0,40976,40976,0,8166,,,0,5,unchanged,GRAPHICS_FAIL,,,
+M0000-001649,7458c17eda715ba0b0d8b278ff91c16c636536fbe4d060bfb6f5153496a29767,Super Mario Bros. 2 (J) (FDS Hack).nes,INCONCLUSIVE,1,0,40976,40976,0,72,,,0,5,unchanged,INCONCLUSIVE,,,
+M0000-001755,758340262a62e48517fccb5f53e6dcfa59947ca2b5ac7126f3884e452ad9a3d1,TwinBee (J) (FDS Hack).nes,INCONCLUSIVE,1,0,32784,32784,0,8166,,,0,5,unchanged,INCONCLUSIVE,,,
+M0000-001790,424fb23e64c96aff70e9fb3d7f27b8c6e023048ae25c07b43fc13800aca75c17,Volleyball (J) (FDS Hack).nes,GRAPHICS_FAIL,1,0,40976,40976,0,8166,,,0,5,unchanged,GRAPHICS_FAIL,,,
+M0003-000569,7f307a53d5704ae3e5291cf665b041767e2f26ef5b325377499ba79f08311254,Smash Ping Pong (J) (FDS Hack).nes,GRAPHICS_FAIL,1,0,49168,49168,0,7991,,,0,5,unchanged,GRAPHICS_FAIL,,,
+M0004-000054,7f93ab72cafe8c686d68475a94f11ae37a2743582fae4521fe45877df50d819b,Ai Sensei no Oshiete - Watashi no Hoshi (J) [hM04].nes,INCONCLUSIVE,1,1,393744,393744,0,141,,,0,5,unchanged,INCONCLUSIVE,,,
+M0004-000055,a2a2c6e36acf591472dd3fbeaaa98dd1a2a40a6df10d63d781093b3fed12ecc6,Ai Sensei no Oshiete - Watashi no Hoshi (J) [hM04][b1].nes,INCONCLUSIVE,1,1,393744,393744,0,141,,,0,5,unchanged,INCONCLUSIVE,,,
+M0004-000056,05e777f8ffb3c98b569667ec99632f32432eb77135f6003709f29e25cdb1c045,Akira (J) [hM04].nes,PASS,1,1,393744,393744,0,277,,,0,5,unchanged,PASS,,,
+M0004-000057,3a3749eb341f356d19ff916375567f480ab3d2be26141e37a06bfe5fd921abf1,Akira (J) [hM04][b1].nes,BAD_ROM,1,1,393744,393232,512,277,,,,,512-byte shortfall; trainer or payload missing; do not auto-repair,BAD_ROM,,,M0004-000056;M0004-000058
+M0004-000058,a23b74962fea45b192b0c72ba26d40918f8452a5905b7fd46bae9e4b1060c610,Akira (J) [hM04][b2].nes,PASS,1,1,393744,393744,0,277,,,0,5,unchanged,PASS,,,
+M0004-000061,8aa98bb5ae6a8678309b6f9c47bd8506651a0cb102f4c8fc0798d5818b9167ed,Aladdin (E) [p1][hM04].nes,PASS,1,0,524304,524304,0,131,,,0,5,unchanged,PASS,,,
+M0004-000071,969b982c7aaa291b4ed689ddeeb5a6d61867c15d521e5a71a31bd8617846bf10,Alien Syndrome (U) [hM04].nes,PASS,1,0,262160,262160,0,211,,,0,5,unchanged,PASS,,,
+M0004-000107,95155e10e8de8f80b5df0dd57fbb8b09c969ddc12753762935705989c024399d,Bakushou!! Jinsei Gekijou 3 (J) [p1][hM04].nes,GRAPHICS_FAIL,1,1,524816,524816,0,99,,,0,5,verified startup PASS,PASS,600 frames (automatic profile),7,
+M0004-000108,b40119da80cd87179e7c481555ee4f0d97e7f5c081201c734b2496541ed6c72d,Bakushou!! Jinsei Gekijou 3 (J) [p1][hM04][b1].nes,GRAPHICS_FAIL,1,1,524816,524816,0,99,,,0,5,verified startup PASS,PASS,600 frames (automatic profile),7,
+M0004-000109,89fc3102d9ed75e82e1c5c308622317a350227fc0f3ddc61059e5c4490917e69,Bakushou!! Jinsei Gekijou 3 (J) [p1][hM04][b2].nes,LOAD_FAIL,1,1,524816,524304,512,99,,,3,0,512-byte shortfall; trainer or payload missing; do not auto-repair,LOAD_FAIL,,,M0004-000107;M0004-000108;M0004-000110
+M0004-000110,40af5df2df5b17716c5c917620711f295aa65212a5db359084460894f72cc6f0,Bakushou!! Jinsei Gekijou 3 (J) [p1][hM04][b3].nes,GRAPHICS_FAIL,1,1,524816,524816,0,99,,,0,5,verified startup PASS,PASS,600 frames (automatic profile),7,
+M0004-000297,b7aceb597a65e5f4acab3d275e664ef4fe5d36565c8fc12be74a9ed9c2c54a7e,Chibi Maruko-Chan - Uki Uki Shopping (J) [hM04].nes,GRAPHICS_FAIL,1,1,262672,262672,0,123,,,0,5,verified startup PASS,PASS,600 frames (automatic profile),7,
+M0004-000298,f60013178ce842fd19073a4531d2f54f8296557f67c1a503b113dcf38596d85c,Chibi Maruko-Chan - Uki Uki Shopping (J) [hM04][b1].nes,LOAD_FAIL,1,1,262672,262160,512,123,,,3,0,512-byte shortfall; trainer or payload missing; do not auto-repair,LOAD_FAIL,,,M0004-000297;M0004-000299;M0004-000300
+M0004-000299,2ad8e8ae40cc892082661b58573cdd0726999fba03c8550dde9e0305e277a2b5,Chibi Maruko-Chan - Uki Uki Shopping (J) [hM04][b2].nes,GRAPHICS_FAIL,1,1,262672,262672,0,123,,,0,5,verified startup PASS,PASS,600 frames (automatic profile),7,
+M0004-000300,c162937f2c4ddb017eb9a689b8512dfc1ab42ce926b18e0e28e68d95505d502d,Chibi Maruko-Chan - Uki Uki Shopping (J) [hM04][b3].nes,GRAPHICS_FAIL,1,1,262672,262672,0,123,,,0,5,verified startup PASS,PASS,600 frames (automatic profile),7,
+M0004-000343,ff2d273da4ad730f888abd3507f6ca417cdccfd07074ec711114f958df11ce3c,Crisis Force (J) [hM04].nes,PASS,1,1,262672,262672,0,91,,,0,5,unchanged,PASS,,,
+M0004-000344,efac1095fcfccf8e9e45b649df8426c66e9f4d2ff1dbc96a53a75123298d8a48,Crisis Force (J) [hM04][b1].nes,BAD_ROM,1,1,262672,262160,512,91,,,,,512-byte shortfall; trainer or payload missing; do not auto-repair,BAD_ROM,,,M0004-000343;M0004-000345
+M0004-000345,a72858c604a6acb2bebbf2c8152f59af6d2070538de6b2ed4f34bff328b80735,Crisis Force (J) [hM04][b2].nes,PASS,1,1,262672,262672,0,91,,,0,5,unchanged,PASS,,,
+M0004-000402,88ecacbcf1341a5af682acef49ff086604d22593ba1619bab8e5aedb8a6414f8,Digital Devil Monogatari - Megami Tensei (J) (J) [hM04][b5].nes,INCONCLUSIVE,1,0,262160,262160,0,131,,,0,5,unchanged,INCONCLUSIVE,,,
+M0004-000403,fc0bababb91628fc1db711b60a03bc233aab6237774d40cbe308b4e4b645f134,Digital Devil Monogatari - Megami Tensei (J) [hM04].nes,INCONCLUSIVE,1,1,262672,262672,0,129,,,0,5,verified startup PASS,PASS,600 frames (automatic profile),7,
+M0004-000404,c554829c10d1d6a84436f6faf3d3598ae64382e7d23caf1d5874f59c6f433540,Digital Devil Monogatari - Megami Tensei (J) [hM04][b1].nes,INCONCLUSIVE,1,1,262672,262672,0,115,,,0,5,unchanged,INCONCLUSIVE,,,
+M0004-000405,c527d1daa5605d0d96fc5b0489317b4c58455f199ed88eb6bda32103f70579c3,Digital Devil Monogatari - Megami Tensei (J) [hM04][b2].nes,LOAD_FAIL,1,1,262672,262160,512,129,,,3,0,512-byte shortfall; trainer or payload missing; do not auto-repair,LOAD_FAIL,,,M0004-000403
+M0004-000406,1903fbfa09d1dd9f53d07402e7c7ef22228f29fd8c445ddc1434b2ce8e60a66e,Digital Devil Monogatari - Megami Tensei (J) [hM04][b4].nes,INCONCLUSIVE,1,0,262160,263355,0,131,,,0,5,unchanged,INCONCLUSIVE,,,
+M0004-000407,31d9b9be6d8adcb2fd61f0af853d37a4b19a3a36543b444155a6d7dfd060fb7e,Digital Devil Monogatari - Megami Tensei II (J) [hM04].nes,INCONCLUSIVE,1,0,524304,524304,0,108,,,0,5,unchanged,INCONCLUSIVE,,,
+M0004-000482,dddfbeb02a208081b726071160e94fc0c87022c41f9af7ad8375383aa7c9611a,Dragon Spirit - Aratanaru Densetsu (J) [hM04].nes,PASS,1,1,262672,262672,0,86,,,0,5,unchanged,PASS,,,
+M0004-000507,c4324ad1922349eaa29d4c407ff66221dc6f7851592b5f35fb6a2d60e56edf98,Erika to Satoru no Yume Bouken (J) [hM04].nes,GRAPHICS_FAIL,1,0,262160,262160,0,451,,,0,5,unchanged,GRAPHICS_FAIL,,,
+M0004-000542,f3965547083a2e6514e4217f1ba1c12956f0243cb9953ee3a7bf4ae93fd92f1a,Famista '91 (J) [hM04].nes,GRAPHICS_FAIL,1,1,262672,262672,0,150,,,0,5,verified startup PASS,PASS,600 frames (automatic profile),7,
+M0004-000543,a9a99328a872953c6936f0cfae000dc73a07688659b9a73634179546783678e2,Famista '92 (J) [hM04].nes,GRAPHICS_FAIL,1,1,262672,262672,0,125,,,0,5,verified startup PASS,PASS,600 frames (automatic profile),7,
+M0004-000544,a8a81b2da7f9b752e08e7596c9e19b213860122d2f7346b1fe10ad942ed8d056,Famista '93 (J) [hM04].nes,GRAPHICS_FAIL,1,1,262672,262672,0,124,,,0,5,verified startup PASS,PASS,600 frames (automatic profile),7,
+M0004-000545,fbf7c9f22e59314ec2a4e3b9711f2b1c505563892660243d0a5d70252c5649a2,Famista '93 (J) [hM04][b1].nes,LOAD_FAIL,1,1,262672,262160,512,124,,,3,0,512-byte shortfall; trainer or payload missing; do not auto-repair,LOAD_FAIL,,,M0004-000544
+M0004-000546,407683653970345673d134a76e1ec8dc77fd1526e6b0578587c3548d2de86086,Famista '94 (J) [hM04].nes,GRAPHICS_FAIL,1,0,262160,262160,0,131,,,0,5,unchanged,GRAPHICS_FAIL,,,
+M0004-000547,390722899a4ea1312ac7e32573c70679a3aea8b87b6cd4cc5c9e4d8ed817eb72,Famista '94 (J) [hM04][b1].nes,LOAD_FAIL,1,1,262672,262160,512,137,,,3,0,512-byte shortfall; trainer or payload missing; do not auto-repair,LOAD_FAIL,,,M0004-000548
+M0004-000548,5014735e8daec18263232a209dafdf70d68b5f5eece28a9d32b8dc720c33b189,Famista '94 (J) [hM04][t1].nes,GRAPHICS_FAIL,1,1,262672,262672,0,137,,,0,5,verified startup PASS,PASS,600 frames (automatic profile),7,
+M0004-000609,977569968c4122ee86a8d6c1fb6fbfe4ea6667fc3c34b24d464e188e2e36db42,Fire Emblem (J) [hM04].nes,INCONCLUSIVE,1,0,393232,393232,0,333,,,0,5,unchanged,INCONCLUSIVE,,,
+M0004-000610,f30f42b68505741950f670f9997cff4a8f20c64296f987784e7b9c64e09f47df,Fire Emblem (J) [hM04][b1].nes,INCONCLUSIVE,1,0,393232,393232,0,333,,,0,5,unchanged,INCONCLUSIVE,,,
+M0004-000611,bd3a88876c4e578685860e1cc2116ba9bd3a92df6df3dc37e421a4e3a93f524e,Fire Emblem Gaiden (J) [hM04].nes,INCONCLUSIVE,1,0,393232,393232,0,115,,,0,5,unchanged,INCONCLUSIVE,,,
+M0004-000612,71436c4008d2278eb6d829af18821be2744a0dfb63ff0d74c6aeaf80a07ee91b,Fire Emblem Gaiden (J) [hM04][T-Eng].nes,INCONCLUSIVE,1,0,393232,393232,0,114,,,0,5,unchanged,INCONCLUSIVE,,,
+M0004-000661,3906171e984c2e5823327a4cde225f7b92e7d80b69c35cd85b30e2cfe3180215,Ganbare Goemon 2 (J) [hM04].nes,PASS,1,1,262672,262672,0,120,,,0,5,unchanged,PASS,,,
+M0004-000662,a1f1e01d0aec022ae5efa127c088067115eea728048465d83c32834e0006762c,Ganbare Goemon 2 (J) [hM04][b1].nes,BAD_ROM,1,1,262672,262160,512,120,,,,,512-byte shortfall; trainer or payload missing; do not auto-repair,BAD_ROM,,,M0004-000661;M0004-000663;M0004-000664
+M0004-000663,a381ff40ee1cbeeb265921918d00405a2e39d2c8af51203d575aacdc32f09c13,Ganbare Goemon 2 (J) [hM04][b2].nes,PASS,1,1,262672,262672,0,120,,,0,5,unchanged,PASS,,,
+M0004-000664,c0fa230fc0baf04a267fcb164dcc149e19959faabaaae9114b87bbf3fe4004db,Ganbare Goemon 2 (J) [hM04][b3].nes,PASS,1,1,262672,262672,0,120,,,0,5,unchanged,PASS,,,
+M0004-000715,ceca4034e0e2dafd53656802b7e53e61e160f4ff6543ce65b166b4c27eb630dc,Gradius II (J) [hM04].nes,PASS,1,1,262672,262672,0,111,,,0,5,unchanged,PASS,,,
+M0004-000716,2d5ccb5c083f6a2f5e3771eec591fd44ab8d9a7fbe4845ad5c4d5f71c93b77b1,Gradius II (J) [hM04][a1].nes,PASS,1,1,262672,262672,0,111,,,0,5,unchanged,PASS,,,
+M0004-000717,0375622d25125079f273f45f92dbd775cf05fbac5eef8ef2734b09d85890b3a7,Gradius II (J) [hM04][b1].nes,INCONCLUSIVE,1,0,262160,262160,0,111,M0004-000716,different or absent,0,5,unchanged,INCONCLUSIVE,,,
+M0004-000718,2bad9db77d72cce60d55198342f3c0d4fe5e6258abac349edac23df6e8118bb4,Gradius II (J) [hM04][b2].nes,LOAD_FAIL,1,1,262672,262160,512,111,,,3,0,512-byte shortfall; trainer or payload missing; do not auto-repair,LOAD_FAIL,,,M0004-000715;M0004-000716;M0004-000719
+M0004-000719,5ec6f7903693a999a57e3bba65a8ab96836e0101acd937d356b232a579bfa8ef,Gradius II (J) [hM04][b3].nes,PASS,1,1,262672,262672,0,111,,,0,5,unchanged,PASS,,,
+M0004-000860,9293506649317ed027eb3f6357fbeafa5915164259ed59651cdf46f6c2ff944b,Jajamaru Ninpou Chou (J) [hM04].nes,PASS,1,1,262672,262672,0,112,,,0,5,unchanged,PASS,,,
+M0004-000861,e22dd938e71edf77ce55f688f67671b72da4b42699e9ffd2a705f1153d6dc49b,Jajamaru Ninpou Chou (J) [hM04][b1].nes,LOAD_FAIL,1,1,262672,262160,512,112,,,3,0,512-byte shortfall; trainer or payload missing; do not auto-repair,LOAD_FAIL,,,M0004-000860
+M0004-000866,7c2c2c808f143fec35cefc88b54481304ac7a466d7e20e28d40361c1130a63c8,Jarinko Chie - Bakudan Musume no Shiawase Sagashi (J) [hM04].nes,INCONCLUSIVE,1,1,393744,393744,0,119,,,0,5,unchanged,INCONCLUSIVE,,,
+M0004-000926,668368c01bd5b32419edd81cd7a21ec7e2d3d576fb294b3f901ddd0652077238,Kaijuu Monogatari (J) [hM04].nes,INCONCLUSIVE,1,1,262672,262672,0,109,,,0,5,verified startup PASS,PASS,600 frames (automatic profile),7,
+M0004-000927,699463a269aaccf08a66e6cc3bd681de7625641e5038607acbce9f1d57ead90e,Kaijuu Monogatari (J) [hM04][b1].nes,LOAD_FAIL,1,1,262672,262160,512,109,,,3,0,512-byte shortfall; trainer or payload missing; do not auto-repair,LOAD_FAIL,,,M0004-000926
+M0004-000965,ffed7374f528b2797f9a5db1af9c08c0a2b746e932d3bb98454392fd6b8362da,King Kong 2 - Ikari no Megaton Punch (J) [hM04].nes,GRAPHICS_FAIL,1,1,262672,262672,0,135,,,0,5,verified startup PASS,PASS,600 frames (automatic profile),7,
+M0004-000966,53dc00344f63c2afbba6e97dea53a17d364ebcf34be91b8ca746501934f53838,King Kong 2 - Ikari no Megaton Punch (J) [hM04][b1].nes,GRAPHICS_FAIL,1,1,197136,262160,0,135,,,0,5,unchanged,GRAPHICS_FAIL,,,
+M0004-000967,007d4f2ddca1f52b427c3bea553959a1ca14766bf504fe6c98d14dff71d61354,King Kong 2 - Ikari no Megaton Punch (J) [hM04][b2].nes,LOAD_FAIL,1,1,197136,196624,512,135,,,3,0,512-byte shortfall; trainer or payload missing; do not auto-repair,LOAD_FAIL,,,M0004-000965
+M0004-000969,5901d5cb012a3d33b957e7de5ac209e52d3d0e5b22158121dfebd1d4a11b7eb2,King of Kings (J) [hM04].nes,INCONCLUSIVE,1,0,262160,262160,0,137,,,0,5,unchanged,INCONCLUSIVE,,,
+M0004-001030,5869b77a2ebfba100f99dfa044400e1c7de7b137024ba11540a8a8c268a9b544,Kyouto Zaiteku Satsujin Jiken (J) [hM04].nes,PASS,1,1,262672,262672,0,127,,,0,5,unchanged,PASS,,,
+M0004-001031,512a58dc7c1875e007a1c5dc5c3a0792921d9b1ef1e1d77b7ba21ffb611907d9,Kyouto Zaiteku Satsujin Jiken (J) [hM04][b1].nes,LOAD_FAIL,1,1,262672,262160,512,127,,,3,0,512-byte shortfall; trainer or payload missing; do not auto-repair,LOAD_FAIL,,,M0004-001030
+M0004-001032,ba2df3c9f0405f513fda8094e3d368bb5fd383018ec397246829283a3df0abbe,Kyouto Zaiteku Satsujin Jiken (J) [hM04][b2].nes,PASS,1,0,245776,245776,0,135,,,0,5,unchanged,PASS,,,
+M0004-001033,4b80e8d08cc0fbfb6d4fe7a7ecee9b10bc65916ee8f32edd53fa7ce16e4bed35,Kyuukyoku Harikiri Stadium (J) [hM04].nes,PASS,1,1,262672,262672,0,112,,,0,5,unchanged,PASS,,,
+M0004-001034,54beecd22efb0312adc9a0db119cfdb41aaa96a40717cf4eb70e87ec184b8a5f,Kyuukyoku Harikiri Stadium (J) [hM04][b1].nes,BAD_ROM,1,1,262672,262160,512,112,,,,,512-byte shortfall; trainer or payload missing; do not auto-repair,BAD_ROM,,,M0004-001033
+M0004-001292,b19f383c3720548a847a5bd82b6704fea29708a0f2248f85ad79a60cd5b66fcb,Minelvaton Saga (J) [hM04].nes,GRAPHICS_FAIL,1,1,262672,262672,0,104,,,0,5,unchanged,GRAPHICS_FAIL,,,
+M0004-001293,07df1aac326c85bd2d2e4257c0f9bb45d588b548021b1897cc38ad6a74888dfc,Minelvaton Saga (J) [hM04][b1].nes,LOAD_FAIL,1,1,262672,262160,512,104,,,3,0,512-byte shortfall; trainer or payload missing; do not auto-repair,LOAD_FAIL,,,
+M0004-001294,afe2a64e007e5efd5ab729cf23d011504e363d7e3c27aae0a9e1f091934bf73d,Mirai Shinwa Jarvas (J) [hM04].nes,PASS,1,0,262160,262160,0,121,,,0,5,unchanged,PASS,,,
+M0004-001351,94fa9035cffd53e62e58a9797a935f614d41e8097f285e28bde932acf6448095,Namcot Mahjong 3 - Mahjong Tengoku (J) [hM04].nes,PASS,1,1,262672,262672,0,137,,,0,5,unchanged,PASS,,,
+M0004-001352,38f2cafb2f46e66335c6eef9877500e56957c126cad24d8d7e9d41f72b3aa154,Namcot Mahjong 3 - Mahjong Tengoku (J) [hM04][b1].nes,BAD_ROM,1,1,262672,262160,512,137,,,,,512-byte shortfall; trainer or payload missing; do not auto-repair,BAD_ROM,,,M0004-001351
+M0004-001493,fe230d43e301a90224eb34fb9fcca7ceb3fc2f44bb85b99f89c47bad9971ff67,Parodius da! (J) [p1][hM04].nes,PASS,1,1,262672,262672,0,131,,,0,5,unchanged,PASS,,,
+M0004-001552,0effded42b5e5b06e1406a2b6bebcc0a9bbba58342cf9868192364143512ec39,Quinty (J) [hM04].nes,PASS,1,0,262160,262160,0,115,,,0,5,unchanged,PASS,,,
+M0004-001553,4f191c8c2844d089ce1e418e79bcce7aa8f73b0c17e8a1228d32b6ebcf0054d7,Quinty (J) [hM04][b1].nes,PASS,1,0,262160,262160,0,115,,,0,5,unchanged,PASS,,,
+M0004-001862,5f3e67e71783d1de4b9270c3807a1d5be2708ad6ddec3b089f1b6e90a778ea6d,Star Wars (J) (Namco) [hM04].nes,GRAPHICS_FAIL,1,0,262160,262160,0,144,,,0,5,unchanged,GRAPHICS_FAIL,,,
+M0004-002179,7eb47ecc6888c41cc9f51eff928b0fd1cdfa97aede4b4d1948661e4e11650e8f,Takeshi no Sengoku Fuuunji (J) [hM04].nes,PASS,1,1,262672,262672,0,121,,,0,5,unchanged,PASS,,,
+M0004-002180,60d3c9bd1e33e5629097890da590ea7972ed7d55d19280f60ef59367634eb16f,Takeshi no Sengoku Fuuunji (J) [hM04][b1].nes,BAD_ROM,1,1,262672,262160,512,121,,,,,512-byte shortfall; trainer or payload missing; do not auto-repair,BAD_ROM,,,M0004-002179
+M0004-002326,6ff5bfc28dbad0744cb27beb34491907d930cb1b3d242a1496cdbff891b6cf22,Tetsuwan Atom (J) [hM04].nes,PASS,1,0,262160,262160,0,129,,,0,5,unchanged,PASS,,,
+M0004-002327,f34769ae43113e31e250c513aaa4383a95aa1a4f4a1abcc14081d6905eaafe7d,Tetsuwan Atom (J) [hM04][b1].nes,PASS,1,0,262160,262160,0,129,,,0,5,unchanged,PASS,,,
+M0004-002328,d2fdb9ca20336eb065cb50cb8192f301ffccf6a52d4a37d2090ca027fcba25ec,Tetsuwan Atom (J) [hM04][b2].nes,PASS,1,0,262160,262160,0,129,,,0,5,unchanged,PASS,,,
+M0004-002387,4b20c4c61924f68ef04d9655f759884a1ef22c578f552984f9195c721c65faca,Top Striker (J) [hM04].nes,GRAPHICS_FAIL,1,0,262160,262160,0,134,,,0,5,unchanged,GRAPHICS_FAIL,,,
+M0004-002477,ba2d31ed5bfff326fe8076a8d9ae853079e20a4f1a63667e1247ac3f807b2517,Wagyan Land 2 (J) [hM04].nes,PASS,1,0,393232,393232,0,145,,,0,5,unchanged,PASS,,,
+M0076-000002,84f83f817ff24d229f8da25677796d0ab8296b7f90e6e4be30cd44d03b3fbc8b,Digital Devil Monogatari - Megami Tensei (J) [hM04][b3].nes,GRAPHICS_FAIL,1,0,139280,139280,0,,,,0,7,unchanged,GRAPHICS_FAIL,600 frames (previously unavailable),,
+M0091-000001,fc4c446f59fb037883f4bbdabaf2f506eb9d84565d17dc304ab6dad3f55da35e,Dragon Ball Z - Super Butoden 2 (Unl) [p1][hM04].nes,PASS,1,0,393232,393232,0,,,,0,7,unchanged,PASS,600 frames (previously unavailable),,

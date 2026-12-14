@@ -193,7 +193,7 @@ bool MapperJY::cpuMapWrite(uint16_t a,uint32_t& m,uint8_t d) {
 
 bool MapperJY::ppuMapRead(uint16_t a,uint32_t& m) {
     a&=0x3FFFu;
-    if(a<=0x1FFFu){const uint8_t s=uint8_t(a>>10);m=(uint32_t(chrPage[s])%chrCount1())*0x400u+(a&0x3FFu);if(chrBanks==0u)m|=CHR_RAM_FLAG;return true;}
+    if(a<=0x1FFFu){const uint8_t s=uint8_t(a>>10);m=(uint32_t(chrPage[s])%chrCount1())*0x400u+(a&0x3FFu);return true;}
     if(a>=0x2000u&&a<=0x3EFFu&&advancedNametables()) {
         const uint16_t o=uint16_t((a-0x2000u)&0x0FFFu);const uint8_t t=uint8_t(o>>10);
         const bool chrBacked=romNametable(t);
@@ -201,7 +201,7 @@ bool MapperJY::ppuMapRead(uint16_t a,uint32_t& m) {
     }
     return false;
 }
-bool MapperJY::ppuMapWrite(uint16_t a,uint32_t& m,uint8_t){if(chrBanks!=0u||a>0x1FFFu)return false;const uint8_t s=uint8_t(a>>10);m=CHR_RAM_FLAG|((uint32_t(chrPage[s])%chrCount1())*0x400u+(a&0x3FFu));return true;}
+bool MapperJY::ppuMapWrite(uint16_t a,uint32_t& m,uint8_t){if(chrBanks!=0u||a>0x1FFFu)return false;const uint8_t s=uint8_t(a>>10);m=(uint32_t(chrPage[s])%chrCount1())*0x400u+(a&0x3FFu);return true;}
 
 bool MapperJY::nametableRead(uint16_t a,uint8_t& d) {
     // Own both CIRAM pages in all modes for 209/211, so switching between

@@ -1,0 +1,3 @@
+stable_id,sha256,previous_status,new_status,frames,updated_exit,matching_experimental_samples,experimental_samples,evidence
+M0000-000674,35b6bbfff7e4a373dd825db26b5d4046e767e620dd3b85c8ef3023b19109a242,PASS,PASS,1200,0,6,6,Title/menu and vertical scrolling restored; same-image vertical A/B experiment; passing p1 and unmodified control exact sample matches.
+M0000-001264,7fa30354dcd74cf897fe9832c067542fbff4e14cf1bf16b30a1cb3c7e670c2b2,INCONCLUSIVE,PASS,1200,0,5,5,"Title/menu restored, recognizable gameplay at frame 1200; distinct copyright preserved; 5/5 experiment samples."

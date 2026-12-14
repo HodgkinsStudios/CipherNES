@@ -17,6 +17,8 @@ install -m 755 "$BIN" "$PKG/CipherNES"
 cp "$ROOT/LICENSE" "$ROOT/THIRD_PARTY_NOTICES.md" "$ROOT/VERSION" "$ROOT/README.md" "$PKG/"
 cp -a "$ROOT/docs/." "$PKG/docs/"
 cp -a "$ROOT/assets/." "$PKG/assets/"
+# Compiled-in logo pixels are source, not a runtime asset.
+rm -f "$PKG/assets/brand/ciphernes_logo_pixels.h"
 # Retain the diagnostic guide for local reproduction.
 mkdir -p "$PKG/tests/accuracy"
 cp "$ROOT/tests/accuracy/README.md" "$PKG/tests/accuracy/README.md"

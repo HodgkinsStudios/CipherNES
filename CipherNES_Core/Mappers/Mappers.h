@@ -84,3 +84,5 @@
 #include "MapperVrc6.h"
 
 #include "MapperJY.h"
+
+#include "MapperFdsConversion.h"

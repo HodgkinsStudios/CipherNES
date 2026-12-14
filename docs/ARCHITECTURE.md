@@ -4,7 +4,7 @@
 
 [Documentation index](README.md) · [Build guide](BUILDING.md) · [Accuracy](ACCURACY.md)
 
-This reference describes the native core, desktop boundary and supported hardware behavior in v1.3.1. Board registration is not equivalent to full compatibility.
+This reference describes the native core, desktop boundary and supported hardware behavior in v1.3.2. Board registration is not equivalent to full compatibility.
 
 | Component | Location | Responsibility |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ This reference describes the native core, desktop boundary and supported hardwar
 | Desktop | `CipherNES_Ubuntu/` | SDL2 frontend and host services |
 | Verification | `tests/` | ROM-free tests and external diagnostic harnesses |
 
-**Cabinet input:** `ciphernes_set_vs_cabinet_inputs(handle,dips,coin_contacts,service)` accepts recognized single-system sessions only. The eight DIP bits, independent coin contacts and service line are externally driven and not serialized; new cartridge sessions clear them. Host supplies the coin pulse duration (40–70 ms typical). Current single-console state format is 27. Desktop cabinet controls are implemented; the separate paired API supports two consoles.
+**Cabinet input:** `ciphernes_set_vs_cabinet_inputs(handle,dips,coin_contacts,service)` accepts recognized single-system sessions only. The eight DIP bits, independent coin contacts and service line are externally driven and not serialized; new cartridge sessions clear them. Host supplies the coin pulse duration (40–70 ms typical). Current single-console state format is 28. Desktop cabinet controls are implemented; the separate paired API supports two consoles.
 
 ## Boundaries
 
@@ -23,7 +23,7 @@ Linux (SDL2) ───► CipherNES_Core (native C++) ───► frame/audio/s
                       └─ CPU · PPU · APU · bus · DMA · cartridge · FDS
 ```
 
-`CipherNES_Core/ciphernes_core.h` declares the C-compatible public interface; `ciphernes_get_api_version()` should match the header's `CIPHERNES_API_VERSION` (currently **23**). The ABI exposes create/destroy, cartridge and disk loading, frame and clock stepping with controller bytes and per-port Zapper, Vaus and Power Pad/Family Trainer input, framebuffer/PCM access, audio settings, resets and state serialization. The core is compiled into the Linux executable. A dynamic shared-library distribution is not implied by this structure.
+`CipherNES_Core/ciphernes_core.h` declares the C-compatible public interface; `ciphernes_get_api_version()` should match the header's `CIPHERNES_API_VERSION` (currently **24**). The ABI exposes create/destroy, cartridge and disk loading, frame and clock stepping with controller bytes and per-port Zapper, Vaus and Power Pad/Family Trainer input and mapper 188 microphone input, framebuffer/PCM access, audio settings, resets and state serialization. The core is compiled into the Linux executable. A dynamic shared-library distribution is not implied by this structure.
 
 The frontend owns SDL2 display/audio devices, frame pacing, file dialogs, user controllers, configuration, screenshots, rewind/fast-forward, TAS management, capture and save-file UI. It must not duplicate hardware timing rules.
 
@@ -188,8 +188,14 @@ Production core and SDL2 frontend are unchanged from verification record 57. The
 
 ### Vs. cabinet frontend bridge
 
-The additive `ciphernes_get_vs_cabinet_sha256` query returns the exact original image digest for an active recognized cabinet and null outside that session. The frontend uses the existing cabinet-level setter with an emulated-frame pulse scheduler; external levels and host counters are not serialized. The public API version and state format remain 20/23. The `vs_arcade.h` storage and scheduler are host-only; no board recognition predicates or cartridge bus rules were changed.
+The additive `ciphernes_get_vs_cabinet_sha256` query returns the exact original image digest for an active recognized cabinet and null outside that session. The frontend uses the existing cabinet-level setter with an emulated-frame pulse scheduler; external levels and host counters are not serialized. At that historical verification point the public API/state versions were 20/23; current versions are 24/28. The `vs_arcade.h` storage and scheduler are host-only; no board recognition predicates or cartridge bus rules were changed.
 
 ## Current arcade and copier extensions
 
-API 23 exposes combined and split Vs. DualSystem loading, paired frame execution and cabinet coin-output queries. See [paired API](VS_DUAL_API.md), [input configuration](VS_DUAL_INPUT.md) and [timeline](VS_DUAL_TIMELINE.md). Exact Namco 126/127 protection remains partial. [FFE converted-ROM support](FFE_PLAY_MODE_COMPLETENESS.md) includes separate 1M/2M/4M and Super Magic Card memory geometries and trainer execution. Header/payload and RAM profiles match full SHA-256 identities, never filenames.
+API 23 introduced (retained in API 24) combined and split Vs. DualSystem loading, paired frame execution and cabinet coin-output queries. See [paired API](VS_DUAL_API.md), [input configuration](VS_DUAL_INPUT.md) and [timeline](VS_DUAL_TIMELINE.md). Exact Namco 126/127 protection remains partial. [FFE converted-ROM support](FFE_PLAY_MODE_COMPLETENESS.md) includes separate 1M/2M/4M and Super Magic Card memory geometries and trainer execution. Header/payload and RAM profiles match full SHA-256 identities, never filenames.
+
+Mapper 188 uses ordinary fixed 8 KiB CHR RAM, active-low buttons and a one-bit ADC on CPU D0-D2; D3-D7 retain open bus. API 24 exposes the digital input and state v28 packs it into previously unused bits of the mapper mirror byte. See [Karaoke Studio](KARAOKE_STUDIO.md).
+
+### v1.3.2 cartridge conversions
+
+See [conversion support](CONVERSION_SUPPORT.md) for discrete FDS conversion boards, mapper 100 and CHR RAM fixes; [CP125](PROBLEM_SWEEP_CP125.md), [CP126](PROBLEM_SWEEP_CP126.md), [CP128](PROBLEM_SWEEP_CP128.md) and [CP129](PROBLEM_SWEEP_CP129.md) document exact-image archival profiles. The CP129 legacy JF latch accepts writes in both $6000–$7FFF and $8000–$FFFF and preserves four CHR bank bits; ordinary mapper 66 is unaffected. These profiles are not claims of physically verified cartridge hardware.

@@ -41,7 +41,9 @@ bool Mapper034::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
         if (nina && addr >= 0x7FFD) { mappedAddr = 0; return true; }
         return false;
     }
-    if (!nina && addr >= 0x8000) {
+    // Old emulator-targeted conversions combine the NINA CHR ports with
+    // BNROM-style PRG writes. Genuine NINA boards never decode this window.
+    if ((!nina || combined) && addr >= 0x8000) {
         // Original BNROM uses two address bits. Larger BxROM images
         // describe the documented oversize extension; retain all eight
         // latch bits and let the ROM geometry mirror unused lines.

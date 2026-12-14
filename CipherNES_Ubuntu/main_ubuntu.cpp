@@ -1611,7 +1611,7 @@ void App::buildMenus() {
 
 std::vector<MenuItemDef> App::submenuItemsFor(int submenu) const {
     auto v=submenuItems(submenu);if(submenu==10&&!hasBasic())for(auto& i:v)i.enabled=false;if(submenu==9&&(!romLoaded||isNsf()||tasMode!=TAS_IDLE))for(auto& i:v)i.enabled=false;if(isNsf() && (submenu==1||submenu==2||submenu==3||submenu==6||submenu==7||submenu==8||submenu==5||submenu==11))for(auto& i:v)i.enabled=false;
-    if(submenu==12){const bool idle=romLoaded&&!isNsf()&&tasMode==TAS_IDLE&&!ggSessionActive()&&!hasArcade()&&!hasZapper()&&!hasMat()&&!hasBasic();for(auto& i:v){if(i.command==CMD_TAS_STOP_RECORDING_INPUTS)i.enabled=tasMode==TAS_COUNTDOWN||tasMode==TAS_RECORDING;else if(i.command==CMD_TAS_STOP_VIEWING_INPUTS)i.enabled=tasMode==TAS_PLAYBACK;else i.enabled=idle;}}
+    if(submenu==12){const bool idle=romLoaded&&!isNsf()&&tasMode==TAS_IDLE&&!ggSessionActive()&&!hasArcade()&&!hasZapper()&&!hasMat()&&!hasBasic()&&!ciphernes_has_karaoke_input(core);for(auto& i:v){if(i.command==CMD_TAS_STOP_RECORDING_INPUTS)i.enabled=tasMode==TAS_COUNTDOWN||tasMode==TAS_RECORDING;else if(i.command==CMD_TAS_STOP_VIEWING_INPUTS)i.enabled=tasMode==TAS_PLAYBACK;else i.enabled=idle;}}
     if(submenu==13)for(auto& i:v)i.enabled=i.command==CMD_BOOT_GG?ggRomAvailable:!isNsf();
     return v;
 }
@@ -1644,7 +1644,7 @@ void App::updateTitle() {
 }
 
 void App::updateTasMenuState() {
-    const bool idleWithRom = romLoaded && !isNsf() && tasMode == TAS_IDLE && !ggSessionActive() && !hasArcade() && !hasZapper() && !hasMat() && !hasBasic();
+    const bool idleWithRom = romLoaded && !isNsf() && tasMode == TAS_IDLE && !ggSessionActive() && !hasArcade() && !hasZapper() && !hasMat() && !hasBasic() && !ciphernes_has_karaoke_input(core);
     for (size_t r = 0; r < menus.size(); ++r) {
         for (size_t i = 0; i < menus[r].items.size(); ++i) {
             MenuItemDef& item = menus[r].items[i];
@@ -1709,7 +1709,7 @@ void App::updateTasTimers() {
 void App::startTasRecording() {
     if(hasArcade()){toast("ARCADE INPUTS NOT SUPPORTED BY TAS");return;}
     if (ggSessionActive()) { toast("TAS UNAVAILABLE DURING GAME GENIE BOOT SESSION"); return; }
-    if (hasZapper() || hasMat() || hasBasic()) { toast("TAS REQUIRES STANDARD CONTROLLERS"); return; }
+    if (hasZapper() || hasMat() || hasBasic() || ciphernes_has_karaoke_input(core)) { toast("TAS REQUIRES STANDARD CONTROLLERS"); return; }
     if (!romLoaded || tasMode != TAS_IDLE) return;
     clearRewindHistory();
     tasFrames.clear();
@@ -1815,7 +1815,7 @@ void App::stopTasRecording() {
 void App::startTasPlayback(const std::string& path) {
     if(hasArcade()){toast("ARCADE INPUTS NOT SUPPORTED BY TAS");return;}
     if (ggSessionActive()) { toast("TAS UNAVAILABLE DURING GAME GENIE BOOT SESSION"); return; }
-    if (hasZapper() || hasMat() || hasBasic()) { toast("TAS REQUIRES STANDARD CONTROLLERS"); return; }
+    if (hasZapper() || hasMat() || hasBasic() || ciphernes_has_karaoke_input(core)) { toast("TAS REQUIRES STANDARD CONTROLLERS"); return; }
     if (!romLoaded || tasMode != TAS_IDLE) return;
     clearRewindHistory();
     std::vector<TasInputFrame> frames;
@@ -2324,6 +2324,14 @@ void App::runOneFrame(bool unpaced) {
     }
     const bool wasGenieMenu=ggMenuActive();
     if(!wasGenieMenu){updateMats();updateBasic();updateZappers();}
+    // The microphone is cartridge-mounted, independent of controller ports.
+    // These keys expose its two switches and a virtual ADC test level; no
+    // host audio capture is requested or implied.
+    if(ciphernes_has_karaoke_input(core)) {
+        const bool active=matFocus&&screenMode==SCREEN_GAME&&activeMenu<0;
+        auto down=[&](int k){return active&&keyboardState&&k<keyboardStateCount&&keyboardState[k];};
+        ciphernes_set_karaoke_input(core,uint8_t((down(SDL_SCANCODE_7)?1:0)|(down(SDL_SCANCODE_8)?2:0)),down(SDL_SCANCODE_9)?1:0);
+    }
     uint8_t p1 = readPad(0), p2 = readPad(1);
 
     const bool playingTasFrame = tasMode == TAS_PLAYBACK && tasPlaybackPosition < tasFrames.size();
@@ -3108,7 +3116,7 @@ void App::drawGameGenieScreen(int outW, int outH) {
     int by=outH-STATUS_BAR_H-58,bw=std::max(110,(outW-70)/5);const char* buttons[5]={"DECODE","ENCODE","CLEAR","USE IN CHEATS","RETURN"};for(int i=0;i<5;++i){SDL_Rect b={15+i*(bw+8),by,bw,40};drawButton(sdl,renderer,b,buttons[i],pointInRect(mouseX,mouseY,b));}
 }
 
-void App::drawInfoScreen(int outW,int outH){drawPanel(sdl,renderer,{0,MENU_BAR_H,outW,outH-MENU_BAR_H-STATUS_BAR_H},9,15,24);drawText(sdl,renderer,24,MENU_BAR_H+18,"About CipherNES",3,102,196,255);int pw=std::min(820,outW-40),ph=std::min(360,outH-MENU_BAR_H-STATUS_BAR_H-60);SDL_Rect p={(outW-pw)/2,(outH-ph)/2,pw,ph};drawPanel(sdl,renderer,p,12,22,34);int size=std::min(ph-32,pw/2-20);if(logoTexture){SDL_Rect im={p.x+18,p.y+(ph-size)/2,size,size};sdl.RenderCopy(renderer,logoTexture,NULL,&im);}int x=p.x+size+36;drawText(sdl,renderer,x,p.y+55,"CipherNES",3,220,188,255);drawText(sdl,renderer,x,p.y+115,"HodgkinsStudios",2,232,239,245);drawText(sdl,renderer,x,p.y+164,"NES / FAMICOM",2,190,213,229);drawText(sdl,renderer,x,p.y+202,"Version 1.3.1",2,255,204,120);drawText(sdl,renderer,x,p.y+242,"Ubuntu / Linux - MIT",2,174,194,214);SDL_Rect r={20,outH-STATUS_BAR_H-50,outW-40,34};drawButton(sdl,renderer,r,"RETURN",pointInRect(mouseX,mouseY,r));}
+void App::drawInfoScreen(int outW,int outH){drawPanel(sdl,renderer,{0,MENU_BAR_H,outW,outH-MENU_BAR_H-STATUS_BAR_H},9,15,24);drawText(sdl,renderer,24,MENU_BAR_H+18,"About CipherNES",3,102,196,255);int pw=std::min(820,outW-40),ph=std::min(360,outH-MENU_BAR_H-STATUS_BAR_H-60);SDL_Rect p={(outW-pw)/2,(outH-ph)/2,pw,ph};drawPanel(sdl,renderer,p,12,22,34);int size=std::min(ph-32,pw/2-20);if(logoTexture){SDL_Rect im={p.x+18,p.y+(ph-size)/2,size,size};sdl.RenderCopy(renderer,logoTexture,NULL,&im);}int x=p.x+size+36;drawText(sdl,renderer,x,p.y+55,"CipherNES",3,220,188,255);drawText(sdl,renderer,x,p.y+115,"HodgkinsStudios",2,232,239,245);drawText(sdl,renderer,x,p.y+164,"NES / FAMICOM",2,190,213,229);drawText(sdl,renderer,x,p.y+202,"Version 1.3.2",2,255,204,120);drawText(sdl,renderer,x,p.y+242,"Ubuntu / Linux - MIT",2,174,194,214);SDL_Rect r={20,outH-STATUS_BAR_H-50,outW-40,34};drawButton(sdl,renderer,r,"RETURN",pointInRect(mouseX,mouseY,r));}
 
 void App::nsfSelect(int n,bool start){nsfSeekActive=false;if(!isNsf()||!ciphernes_nsf_select_track(core,n))return;paused=!start;nsfInfoDialog=false;resetAudioQueue(!paused&&!muted);nextFrameAt=nowSeconds();updateTitle();}
 void App::nsfAdvance(int delta,bool automatic){int n=ciphernes_nsf_get_track(core)+delta,count=ciphernes_nsf_get_track_count(core);if(automatic&&nsfAutoMode==1)n=ciphernes_nsf_get_track(core);else if(automatic&&nsfAutoMode==2){nsfShuffleState=1664525u*nsfShuffleState+1013904223u;n=count>1?1+int((ciphernes_nsf_get_track(core)-1+1+nsfShuffleState%uint32_t(count-1))%count):1;}if(n<1||n>count){if(!nsfWrap){if(automatic)dispatchCommand(CMD_NSF_STOP);return;}n=n<1?count:1;}nsfSelect(n);}

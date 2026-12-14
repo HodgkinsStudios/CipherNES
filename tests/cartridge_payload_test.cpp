@@ -6,6 +6,8 @@
 #include <cstdio>
 #include <cstring>
 #include <fstream>
+#include <iostream>
+#include <sstream>
 #include <vector>
 static void fixture(const char* name, size_t bytes, bool trainer, bool nes2=false) {
     std::vector<uint8_t> data(bytes,0);
@@ -19,7 +21,15 @@ int main(){
     fixture("payload_ok.nes",size,false);assert(Cartridge("payload_ok.nes").imageValid());
     fixture("payload_tail.nes",size+128,false);assert(Cartridge("payload_tail.nes").imageValid());
     fixture("payload_short.nes",size-1,false);assert(!Cartridge("payload_short.nes").imageValid());
-    fixture("trainer_missing.nes",size,true);assert(!Cartridge("trainer_missing.nes").imageValid());
+    fixture("trainer_missing.nes",size,true);
+    { std::ostringstream diagnostic; auto* previous=std::cerr.rdbuf(diagnostic.rdbuf());
+      const bool valid=Cartridge("trainer_missing.nes").imageValid(); std::cerr.rdbuf(previous);
+      assert(!valid && diagnostic.str().find("exactly 512 bytes short")!=std::string::npos); }
+    fixture("trainer_short.nes",size+511,true);
+    { std::ostringstream diagnostic; auto* previous=std::cerr.rdbuf(diagnostic.rdbuf());
+      const bool valid=Cartridge("trainer_short.nes").imageValid(); std::cerr.rdbuf(previous);
+      assert(!valid && diagnostic.str().find("exactly 512 bytes short")==std::string::npos); }
+    std::remove("trainer_short.nes");
     fixture("trainer_ok.nes",size+512,true);assert(Cartridge("trainer_ok.nes").imageValid());
     fixture("nes2_oversized.nes",size,false,true);assert(!Cartridge("nes2_oversized.nes").imageValid());
     fixture("diskaster.nes",size+127,false);

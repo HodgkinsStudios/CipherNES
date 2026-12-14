@@ -9,8 +9,8 @@ typedef struct CIPHERNES_Handle CIPHERNES_Handle;
 // API versioning
 // Increment CIPHERNES_API_VERSION whenever you change any exported function signature
 // or exported struct layout.
-#define CIPHERNES_API_VERSION 23
-#define CIPHERNES_STATE_VERSION 27
+#define CIPHERNES_API_VERSION 24
+#define CIPHERNES_STATE_VERSION 28
 
 // Buttons bitmask (per controller port)
 enum CIPHERNES_Button : uint8_t {
@@ -81,6 +81,10 @@ CIPHERNES_API int ciphernes_fds_insert_next_side(CIPHERNES_Handle* h);
 // Inject a valid EAN-8 / UPC-A / EAN-13 barcode into a loaded Datach
 // (mapper 157) cartridge. Returns 1 only on successful input acceptance.
 CIPHERNES_API int ciphernes_queue_datach_barcode(CIPHERNES_Handle* h, const char* digits);
+// Mapper 188 microphone assembly: pressed bit 0=A, bit 1=B; adc_level is 0 or 1.
+// The host supplies the digitized signal, not PCM. Returns 0 on other boards.
+CIPHERNES_API int ciphernes_has_karaoke_input(CIPHERNES_Handle* h);
+CIPHERNES_API int ciphernes_set_karaoke_input(CIPHERNES_Handle* h, uint8_t pressed, int adc_level);
 
 // Timing
 // Explicit console timing: 0 = NTSC, 1 = PAL, 2 = Dendy.

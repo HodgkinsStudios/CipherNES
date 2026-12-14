@@ -1,13 +1,13 @@
-name: Publish CipherNES v1.3.1
+name: Publish CipherNES v1.3.2
 
 on:
   push:
     branches: [main]
-    paths: [VERSION]
+    paths: ['.github/workflows/release-v1.3.2.yml']
   workflow_dispatch:
     inputs:
       confirm_release:
-        description: Confirm publication of CipherNES v1.3.1
+        description: Confirm publication of CipherNES v1.3.2
         required: true
         type: boolean
         default: false
@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ciphernes-v1.3.1-release
+  group: ciphernes-v1.3.2-release
   cancel-in-progress: false
 
 jobs:
@@ -36,7 +36,7 @@ jobs:
       - name: Validate source and run ROM-free regressions
         run: |
           set -euo pipefail
-          test "$(cat VERSION)" = "1.3.1"
+          test "$(cat VERSION)" = "1.3.2"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python3 scripts/verify_release_docs.py
           bash tests/build_all_regressions.sh
@@ -51,22 +51,24 @@ jobs:
             rm -rf "$runtime"
           done
           bash scripts/package_linux_release.sh build/ubuntu/bin/CipherNES dist
-          git archive --format=zip --prefix=CipherNES/ HEAD -o dist/CipherNES-v1.3.1-source.zip
-          unzip -tq dist/CipherNES-v1.3.1-source.zip
-          (cd dist && sha256sum CipherNES-v1.3.1-linux-x86_64.zip CipherNES-v1.3.1-source.zip > SHA256SUMS.txt)
-          awk '/^## v1\.3\.1$/{f=1;next} /^## /&&f{exit} f' docs/CHANGELOG.md > dist/release-notes.md
+          git archive --format=zip --prefix=CipherNES/ HEAD -o dist/CipherNES-v1.3.2-source.zip
+          unzip -tq dist/CipherNES-v1.3.2-source.zip
+          (cd dist && sha256sum CipherNES-v1.3.2-linux-x86_64.zip CipherNES-v1.3.2-source.zip > SHA256SUMS.txt)
+          awk '/^## v1\.3\.2$/{f=1;next} /^## /&&f{exit} f' docs/CHANGELOG.md > dist/release-notes.md
+          # Resolve changelog-relative links against the exact release source commit.
+          sed -i -E "s@\]\((PROBLEM_SWEEP_[^)]*)\)@](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/docs/\1)@g" dist/release-notes.md
           test -s dist/release-notes.md
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if gh release view v1.3.1 >/dev/null 2>&1; then
+          if gh release view v1.3.2 >/dev/null 2>&1; then
             echo 'Release already exists; leaving it unchanged.'
             exit 0
           fi
-          if git ls-remote --exit-code --tags origin refs/tags/v1.3.1 >/dev/null 2>&1; then
+          if git ls-remote --exit-code --tags origin refs/tags/v1.3.2 >/dev/null 2>&1; then
             echo 'Tag exists without a visible release; verify manually.'
             exit 1
           fi
-          gh release create v1.3.1 --target "$GITHUB_SHA" --title 'CipherNES v1.3.1' --notes-file dist/release-notes.md dist/CipherNES-v1.3.1-linux-x86_64.zip dist/CipherNES-v1.3.1-source.zip dist/SHA256SUMS.txt
+          gh release create v1.3.2 --target "$GITHUB_SHA" --title 'CipherNES v1.3.2' --notes-file dist/release-notes.md dist/CipherNES-v1.3.2-linux-x86_64.zip dist/CipherNES-v1.3.2-source.zip dist/SHA256SUMS.txt

@@ -8,6 +8,8 @@
 // synthesis. NES 2.0 submappers 1/2 lack expansion audio.
 class Mapper019 final : public Mapper {
 public:
+    // Internal compatibility selector; never a NES 2.0 submapper.
+    static constexpr uint8_t LegacyFixedVerticalNametables = 0x80;
     Mapper019(uint16_t prgBanks, uint16_t chrBanks, uint8_t submapper = 0, bool externalRamPresent = true);
     uint32_t capabilities() const override {
         return MAPPER_CAP_IRQ | MAPPER_CAP_CPU_DIRECT | MAPPER_CAP_PPU_DIRECT |

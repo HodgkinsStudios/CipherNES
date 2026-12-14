@@ -29,7 +29,10 @@ bool Mapper066::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 }
 
 bool Mapper066::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
-    if (addr >= 0x8000) {
+    // These partially converted JF-11/JF-14 images contain both the
+    // original $6000 stores and patched $8000 stores. Both feed the same
+    // extended latch; retail GNROM does not decode the lower range.
+    if (addr >= 0x8000 || (chrMask == 0x0Fu && addr >= 0x6000)) {
         // 7  bit  0
         // ---- ----
         // xxPP xxCC
@@ -37,7 +40,7 @@ bool Mapper066::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
         //   ||   ++- Select 8 KB CHR ROM bank
         //   ++------ Select 32 KB PRG ROM bank
         prgBankSelect = (data >> 4) & 0x03;
-        chrBankSelect = data & 0x03;
+        chrBankSelect = data & chrMask;
         mappedAddr = 0;
         return true;
     }

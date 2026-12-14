@@ -1,0 +1,9 @@
+stable_id,sha256,previous_status,new_status,frames,baseline_exit,updated_exit,samples,matching_reference_samples,reference_stable_id,evidence
+M0066-000004,92ccf4f89668283a38136c7c4f6b45c502d2357ebfe122963cebbf41414aa6cb,INCONCLUSIVE,PASS,1200,0,0,20,20,M0140-000001,Title at frames 840/900; initial gameplay at 1020; exact canonical reference frames
+M0066-000005,5ba984b26dd3f0e024b3cd0ce5aa853e438ee87894d98634bebf0dc073f381d0,INCONCLUSIVE,PASS,1200,0,0,20,20,M0140-000001,Title at frames 840/900; initial gameplay at 1020; exact canonical reference frames
+M0066-000006,2f0411efc62bd834af75d356264f09f551dd5a5aff5ab6a64125dc98150dde74,INCONCLUSIVE,PASS,1200,0,0,20,20,M0140-000001,Title at frames 840/900; initial gameplay at 1020; exact canonical reference frames
+M0066-000007,8ff148065ee03df06102df62f703588dc384c76fcd3d5348be42c4fcc7aa85ad,INCONCLUSIVE,PASS,1200,0,0,20,20,M0140-000001,Title at frames 840/900; initial gameplay at 1020; exact canonical reference frames
+M0066-000008,7a4a477333f814221d3ca4ed90a130284e261e753cd81886023bf824427a3d2e,INCONCLUSIVE,PASS,1200,0,0,20,20,M0140-000001,Title at frames 840/900; initial gameplay at 1020; exact canonical reference frames
+M0066-000021,19975802e595c1432537128efa51b08b0734c3f31fd5a187135985cad6806cc2,PASS,PASS,1200,0,0,20,20,M0066-000021,Unchanged CP128 framebuffer control
+M0066-000034,5d051b6c131d3d61a7d27fc00092748a66991b6279f80c9472b6938f2db72174,PASS,PASS,1200,0,0,20,20,M0066-000034,Unchanged CP128 framebuffer control
+M0140-000001,2f004789bd07bcb4efd091f2f4e14e8814e76456243aa2fac613356e8a0c04ee,PASS,PASS,1200,0,0,20,20,M0140-000001,Unchanged CP128 framebuffer control

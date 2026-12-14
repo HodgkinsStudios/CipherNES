@@ -7,7 +7,8 @@ Mapper111::Mapper111(uint16_t p, uint16_t c)
     : Mapper(p,c), legacyMode(c != 0u) { reset(); }
 
 uint32_t Mapper111::capabilities() const {
-    return legacyMode ? MAPPER_CAP_MIRRORING : MAPPER_CAP_NAMETABLE;
+    return legacyMode ? MAPPER_CAP_MIRRORING :
+        (MAPPER_CAP_NAMETABLE | MAPPER_CAP_CPU_DIRECT | MAPPER_CAP_CPU_PARTIAL_BUS);
 }
 
 void Mapper111::reset() {
@@ -53,6 +54,18 @@ uint32_t Mapper111::legacyChrOffset(uint16_t addr) const {
     return (bank4 % count4) * 0x1000u + uint32_t(addr & 0x0FFFu);
 }
 
+// The GTROM latch is enabled on reads as well as writes. On reads no
+// device drives CPU D0-D7, so the held bus byte becomes the new latch.
+bool Mapper111::cpuReadDirect(uint16_t addr, uint8_t& data) {
+    if (!cpuPeekDirect(addr, data)) return false;
+    gtReg = data;
+    return true;
+}
+
+bool Mapper111::cpuPeekDirect(uint16_t addr, uint8_t&) const {
+    return !legacyMode && (addr & 0xD000u) == 0x5000u;
+}
+
 bool Mapper111::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (addr < 0x8000u) return false;
     if (legacyMode) {
@@ -77,7 +90,7 @@ bool Mapper111::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
         return true;
     }
 
-    if (addr >= 0x5000u && addr <= 0x5FFFu) {
+    if ((addr & 0xD000u) == 0x5000u) {
         gtReg = data;
         return true;
     }
@@ -95,7 +108,7 @@ bool Mapper111::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (legacyMode) {
         mappedAddr = legacyChrOffset(addr);
     } else {
-        mappedAddr = CHR_RAM_FLAG | (uint32_t((gtReg >> 4) & 1u) * 0x2000u + addr);
+        mappedAddr = uint32_t((gtReg >> 4) & 1u) * 0x2000u + addr;
     }
     return true;
 }
@@ -103,7 +116,7 @@ bool Mapper111::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 bool Mapper111::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t) {
     addr &= 0x3FFFu;
     if (addr > 0x1FFFu || legacyMode) return false;
-    mappedAddr = CHR_RAM_FLAG | (uint32_t((gtReg >> 4) & 1u) * 0x2000u + addr);
+    mappedAddr = uint32_t((gtReg >> 4) & 1u) * 0x2000u + addr;
     return true;
 }
 
