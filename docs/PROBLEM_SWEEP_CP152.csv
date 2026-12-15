@@ -1,0 +1,3 @@
+stable_id,original_filename,sha256,previous_status,new_status,evidence
+M0184-000001,Atlantis no Nazo (J) [b1].nes,bd64d6e976bbea8388b5874cf10c9dbb42e3e9c9015737fb6d3cecd0efc2c647,GRAPHICS_FAIL,PASS,CP152: complete PRG and all CHR banks match passing M0184-000003; exact SHA/header/size scoped CHR bank order 1;0;3;2; six matching startup framebuffer samples.
+M0184-000006,"Wing of Madoola, The (J) [b1].nes",b66788e7bd54cd2d8e54001f05748e6ea68522decac9fbf31ce33889f05b91fa,GRAPHICS_FAIL,PASS,CP152: complete PRG and all CHR banks match passing M0184-000008; exact SHA/header/size scoped CHR bank order 0;2;4;6;1;9;17;25; six matching startup framebuffer samples.

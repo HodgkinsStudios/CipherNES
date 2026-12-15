@@ -1,5 +1,33 @@
 # CipherNES release notes
 
+## v0.3.4 — December 15, 2026 (pre-release)
+
+**Compatibility:** 9,805/10,783 original ROM identities pass startup (90.93%), up 23 from v0.3.3 (9,782). Graphics failures declined from 87 to 77, load failures from 116 to 115, and inconclusive entries from 644 to 628. 158 originals are independently confirmed damaged; excluding them gives 92.28% (9,805/10,625). 820 active unresolved entries remain. These are cumulative startup milestones, not full-game certification.
+
+**Cartridge support:** Recover seven previously failing archival CHR layouts across mappers 1, 4, 10 and 184 using byte-exact existing banks, scoped to whole-image hashes. No game execution patches or general timing changes. Reject incompatible pre-normalization cartridge states. Four damaged originals are now independently supported (CP151 and CP159).
+
+**Verification:** All 644 originally inconclusive ROMs completed a 30-second passive startup sweep, with 16 newly verified passes. All 85 CP158 graphics failures received fresh targeted replays in CP159. AccuracyCoin 147/147 and 103/103 ROM-free regressions verified at CP159; [accuracy](ACCURACY.md), [compatibility](COMPATIBILITY.md), [verification history](VERIFICATION_HISTORY.md). Core API 24 and state format 28 are unchanged.
+
+**Packaging:** Ubuntu 24.04 x86-64 pre-release, built and published by the main-branch GitHub Actions workflow with Linux and source ZIP archives and SHA-256 checksums. Earlier releases remain unchanged. The release is not marked latest.
+
+- CP159: five exact archival CHR bank-layout corrections and three proven damaged originals; all 85 prior graphics failures replayed. [Evidence](PROBLEM_SWEEP_CP159.md).
+
+- CP158: 235 additional original inconclusive ROMs completed the 30-second passive startup sweep; 6 new PASS. Cumulative 644/644 tested; 0 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP158.md).
+
+- CP157: 146 additional original inconclusive ROMs completed the 30-second passive startup sweep; nine new PASS (two each of Ultima - Exodus, Batman 3, Batman Returns and Bram Stoker’s Dracula, plus Hissatsu Shigoto Nin; all 17/17 exact reference frames). Cumulative 409/644 tested; 235 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP157.md).
+
+- CP156: 121 additional original inconclusive ROMs completed the 30-second passive startup sweep; one new PASS (Flying Warriors (U) [b1], matching known-good reference). Cumulative 263/644 tested; 381 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP156.md).
+
+- CP155: 12 additional original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. All 514 pending identities were retrieved and hash-matched, but local execution throughput prevented completing the requested full batch. Cumulative 142/644 tested; 502 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP155.md).
+
+- CP154: 100 additional original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. Cumulative 130/644 tested; 514 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP154.md).
+
+- CP153: 30 original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. 614 of the original 644 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP153.md).
+
+- CP152: two exact-hash mapper-184 CHR bank-layout fixes; preserve original data and reject incompatible old cartridge states. [Evidence](PROBLEM_SWEEP_CP152.md).
+
+- CP151: verified one additional 512-byte truncation against a complete same-header passing reference; 16 targeted original loader replays. No new startup passes or core changes. See [CP151 findings](PROBLEM_SWEEP_CP151.md).
+
 ## v0.3.3 — December 14, 2026 (release candidate)
 
 **Versioning:** The next planned version, v1.3.3, is now v0.3.3: only the major release number changes from 1 to 0. This supersedes the unpublished v0.1 proposal. No feature rollback, repository-history rewrite or historical release deletion is intended. All earlier changelog entries remain verbatim. Core API 24 and save-state format 28 are unchanged.

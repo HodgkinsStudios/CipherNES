@@ -4,14 +4,14 @@
 <h1 align="center">CipherNES</h1>
 <p align="center"><strong>NES and Famicom emulation for Linux</strong><br />Independent C++17 core · SDL2 desktop frontend · Reproducible hardware testing</p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v0.3.3" src="https://img.shields.io/badge/version-v0.3.3-2563eb?style=flat-square" /></a>
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v0.3.4" src="https://img.shields.io/badge/version-v0.3.4-2563eb?style=flat-square" /></a>
   <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-475569?style=flat-square" />
   <img alt="C++17" src="https://img.shields.io/badge/language-C%2B%2B17-00599C?style=flat-square" />
   <a href="docs/ACCURACY.md"><img alt="AccuracyCoin 147 of 147" src="https://img.shields.io/badge/AccuracyCoin-147%2F147-16803c?style=flat-square" /></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-64748b?style=flat-square" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.3.3"><strong>Download v0.3.3 pre-release</strong></a> ·
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.3.4"><strong>Download v0.3.4 pre-release</strong></a> ·
   <a href="docs/USER_GUIDE.md">User guide</a> ·
   <a href="docs/BUILDING.md">Build from source</a> ·
   <a href="docs/README.md">Documentation</a> ·
@@ -25,7 +25,7 @@ CipherNES is an independent NES and Famicom emulator for Linux, with a C++17 har
 
 | AccuracyCoin (NTSC) | Startup compatibility | ROM-free regressions |
 | :---: | :---: | :---: |
-| **147 / 147** | **90.72%** (9,782 / 10,783) | **103 / 103** |
+| **147 / 147** | **90.93%** (9,805 / 10,783) | **103 / 103** |
 
 ## Desktop experience
 
@@ -41,11 +41,11 @@ The interface screenshots illustrate the existing desktop design; they are not n
 
 | Status | ROMs | Share |
 |---|---:|---:|
-| PASS | 9,782 | 90.72% |
-| GRAPHICS_FAIL | 87 | 0.81% |
-| LOAD_FAIL | 116 | 1.08% |
-| BAD_ROM | 154 | 1.43% |
-| INCONCLUSIVE | 644 | 5.97% |
+| PASS | 9,805 | 90.93% |
+| GRAPHICS_FAIL | 77 | 0.71% |
+| LOAD_FAIL | 115 | 1.07% |
+| BAD_ROM | 158 | 1.47% |
+| INCONCLUSIVE | 628 | 5.82% |
 | BOOT_FAIL | 0 | 0.00% |
 | CRASH | 0 | 0.00% |
 | TIMEOUT | 0 | 0.00% |
@@ -59,16 +59,16 @@ Filename labels are independent of actual startup status, not proof of corruptio
 
 | Dump classification | Total | PASS | GRAPHICS_FAIL | LOAD_FAIL | BAD_ROM | INCONCLUSIVE | PASS share |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| No bad/overdump label | 5,853 | 5,610 | 21 | 12 | 5 | 205 | 95.85% |
-| Bad dump only | 2,579 | 1,869 | 63 | 103 | 148 | 396 | 72.47% |
-| Overdump only | 2,297 | 2,258 | 2 | 1 | 1 | 35 | 98.30% |
+| No bad/overdump label | 5,853 | 5,610 | 20 | 12 | 6 | 205 | 95.85% |
+| Bad dump only | 2,579 | 1,888 | 54 | 102 | 151 | 384 | 73.21% |
+| Overdump only | 2,297 | 2,262 | 2 | 1 | 1 | 31 | 98.48% |
 | Both labels | 54 | 45 | 1 | 0 | 0 | 8 | 83.33% |
-| **All ROMs** | 10,783 | 9,782 | 87 | 116 | 154 | 644 | 90.72% |
+| **All ROMs** | 10,783 | 9,805 | 77 | 115 | 158 | 628 | 90.93% |
 
-A PASS indicates a recognizable title, menu or equivalent startup milestone, not complete gameplay. The 847 active unresolved entries include 644 inconclusive, 116 load failures and 87 graphics failures. All 154 confirmed damaged files remain in the headline denominator; excluding them gives 9,782 / 10,629 (92.03%). The v1.3.1 resweep covered all 1,158 previously non-passing originals. Previously passing entries are carried forward; the entire collection was not freshly retested for this version.
+A PASS indicates a recognizable title, menu or equivalent startup milestone, not complete gameplay. The 820 active unresolved entries include 628 inconclusive, 115 load failures and 77 graphics failures. All 158 confirmed damaged files remain in the headline denominator; excluding them gives 9,805 / 10,625 (92.28%). The v1.3.1 resweep covered all 1,158 previously non-passing originals. Previously passing entries are carried forward; the entire collection was not freshly retested for this version.
 
 <details>
-<summary>Compatibility development history (CP131–CP147)</summary>
+<summary>Compatibility development history (CP131–CP159)</summary>
 
 CP131 local development: one additional gameplay-equivalent PASS via an exact-image zero-RAM profile; residual title-logo corruption is documented. [CP131 findings](docs/PROBLEM_SWEEP_CP131.md).
 
@@ -103,6 +103,24 @@ CP145: two verified FFE conversion corrections: mapper 17.1 trainer address and 
 CP146: one verified FFE inverted UNROM reset-latch configuration (mapper 6.3); original title and gameplay restored. [Evidence](docs/PROBLEM_SWEEP_CP146.md).
 
 CP147: one verified MMC3 PRG geometry correction (Super Spike V'Ball) and six proven missing-data images; 39 original loader failures freshly compared. [Evidence](docs/PROBLEM_SWEEP_CP147.md).
+
+CP151 local development: one proven 512-byte truncation; no new startup passes. [Evidence](docs/PROBLEM_SWEEP_CP151.md).
+
+CP152: two mapper-184 graphics failures restored by exact original CHR bank-layout selection. [Evidence](docs/PROBLEM_SWEEP_CP152.md).
+
+CP153: 30 original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. 614 of the original 644 remain untested under this protocol. [Evidence](docs/INCONCLUSIVE_SWEEP_CP153.md).
+
+CP154: 100 additional original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. Cumulative 130/644 tested; 514 remain untested under this protocol. [Evidence](docs/INCONCLUSIVE_SWEEP_CP154.md).
+
+CP155: 12 additional original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. All 514 pending identities were retrieved and hash-matched, but local execution throughput prevented completing the requested full batch. Cumulative 142/644 tested; 502 remain untested under this protocol. [Evidence](docs/INCONCLUSIVE_SWEEP_CP155.md).
+
+CP156: 121 additional original inconclusive ROMs completed the 30-second passive startup sweep; one new PASS (Flying Warriors (U) [b1], matching known-good reference). Cumulative 263/644 tested; 381 remain untested under this protocol. [Evidence](docs/INCONCLUSIVE_SWEEP_CP156.md).
+
+CP157: 146 additional original inconclusive ROMs completed the 30-second passive startup sweep; nine new PASS (two each of Ultima - Exodus, Batman 3, Batman Returns and Bram Stoker’s Dracula, plus Hissatsu Shigoto Nin; all 17/17 exact reference frames). Cumulative 409/644 tested; 235 remain untested under this protocol. [Evidence](docs/INCONCLUSIVE_SWEEP_CP157.md).
+
+CP159: five graphics recoveries from exact archival CHR bank layouts and three confirmed damaged files. [Evidence](docs/PROBLEM_SWEEP_CP159.md).
+
+CP158: 235 additional original inconclusive ROMs completed the 30-second passive startup sweep; 6 new PASS. Cumulative 644/644 tested; 0 remain untested under this protocol. [Evidence](docs/INCONCLUSIVE_SWEEP_CP158.md).
 
 </details>
 

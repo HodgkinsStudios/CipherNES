@@ -1,6 +1,6 @@
 # CipherNES documentation
 
-**Version 0.3.3** · [Project home](../README.md) · [Downloads](https://github.com/HodgkinsStudios/CipherNES/releases)
+**Version 0.3.4** · [Project home](../README.md) · [Downloads](https://github.com/HodgkinsStudios/CipherNES/releases)
 
 | Guide | Contents |
 |---|---|
@@ -13,7 +13,7 @@
 | [Architecture](ARCHITECTURE.md) | Core and cartridge implementation |
 | [Accuracy](ACCURACY.md) | Hardware diagnostics and reproduction |
 | [Compatibility](COMPATIBILITY.md) | All 10,783 original identities and methodology |
-| [Unresolved ROMs](PROBLEM_ROMS.md) | 847 active unresolved and 154 confirmed damaged |
+| [Unresolved ROMs](PROBLEM_ROMS.md) | 820 active unresolved and 158 confirmed damaged |
 | [Dump quality](DUMP_QUALITY.md) | Independent filename labels and verdicts |
 | [Verification history](VERIFICATION_HISTORY.md) | Release evidence and scope |
 | [Vs. DualSystem API](VS_DUAL_API.md) | Combined and split loading, paired state, cabinet I/O |
@@ -77,3 +77,15 @@
 [CP147 current load-failure audit](CP147_LOAD_FAIL_AUDIT.csv) · [CP147 confirmed damage evidence](CP147_DAMAGE_EVIDENCE.csv) · [CP147 verdict changes](PROBLEM_SWEEP_CP147.csv)
 
 [CP149 version-only verification](VERIFICATION_HISTORY.md#cp149--v033-release-candidate) · [CP148 release verification](VERIFICATION_HISTORY.md#cp148--release-preparation) · [Fresh ROM-free regression ledger](CP148_REGRESSION_RESULTS.csv)
+
+[CP153 passive sweep batch 1](INCONCLUSIVE_SWEEP_CP153.md) · [CP154 passive sweep batch 2](INCONCLUSIVE_SWEEP_CP154.md) · [CP154 per-ROM ledger](INCONCLUSIVE_SWEEP_CP154.csv)
+
+[CP155 partial full-list sweep](INCONCLUSIVE_SWEEP_CP155.md) · [CP155 per-ROM ledger](INCONCLUSIVE_SWEEP_CP155.csv) · [CP155 full target manifest](CP155_PASSIVE_TARGETS.csv)
+
+[CP156 continued passive sweep](INCONCLUSIVE_SWEEP_CP156.md) · [Per-ROM ledger](INCONCLUSIVE_SWEEP_CP156.csv) · [Target manifest](CP156_PASSIVE_TARGETS.csv)
+
+[CP157 continued passive sweep](INCONCLUSIVE_SWEEP_CP157.md) · [Per-ROM ledger](INCONCLUSIVE_SWEEP_CP157.csv) · [Target manifest](CP157_PASSIVE_TARGETS.csv)
+
+[CP158 continued passive sweep](INCONCLUSIVE_SWEEP_CP158.md) · [Per-ROM ledger](INCONCLUSIVE_SWEEP_CP158.csv) · [Target manifest](CP158_PASSIVE_TARGETS.csv)
+
+[CP159 graphics recovery](PROBLEM_SWEEP_CP159.md) · [Original verdict changes](PROBLEM_SWEEP_CP159.csv) · [Full graphics replay](CP159_GRAPHICS_REPLAY.csv)

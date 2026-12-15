@@ -1,8 +1,8 @@
-# CipherNES v0.3.3 — Unresolved ROMs and damaged images
+# CipherNES v0.3.4 — Unresolved ROMs and damaged images
 
 [Compatibility](COMPATIBILITY.md) · [CSV worklist](ROM_PROBLEMS.csv)
 
-1,001 non-PASS originals: 847 unresolved and 154 confirmed damaged. Inconclusive entries are not confirmed emulator failures. The historical v1.3.1 resweep covered the then-known problem set; subsequent CP131–CP147 targeted replays updated individual verdicts. Remaining entries require further investigation. Use ROM_PROBLEMS.csv as the current worklist; INCONCLUSIVE_ROMS.csv is a frozen historical snapshot.
+978 non-PASS originals: 820 unresolved and 158 confirmed damaged. Inconclusive entries are not confirmed emulator failures. The historical v1.3.1 resweep covered the then-known problem set; subsequent CP131–CP159 targeted replays updated individual verdicts. Remaining entries require further investigation. Use ROM_PROBLEMS.csv as the current worklist; INCONCLUSIVE_ROMS.csv is a frozen historical snapshot.
 
 CP133: all 187 LOAD_FAIL identities were verified and replayed with specific diagnostic reasons. See [loader audit](LOAD_DIAGNOSTICS_CP133.md) and [per-image results](CP133_LOADER_REPLAY.csv). No automatic damage reclassification.
 
@@ -34,18 +34,36 @@ CP146: one verified FFE inverted UNROM reset-latch configuration (mapper 6.3); o
 
 CP147: one MMC3 geometry repair and six exact deletion findings. [Evidence](PROBLEM_SWEEP_CP147.md).
 
+CP151: one same-header 512-byte truncation confirmed. [Evidence](PROBLEM_SWEEP_CP151.md).
+
+CP152: two mapper-184 graphics failures restored. [Evidence](PROBLEM_SWEEP_CP152.md).
+
+CP153: 30 original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. 614 of the original 644 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP153.md).
+
+CP154: 100 additional original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. Cumulative 130/644 tested; 514 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP154.md).
+
+CP155: 12 additional original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. All 514 pending identities were retrieved and hash-matched, but local execution throughput prevented completing the requested full batch. Cumulative 142/644 tested; 502 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP155.md).
+
+CP156: 121 additional original inconclusive ROMs completed the 30-second passive startup sweep; one new PASS (Flying Warriors (U) [b1], matching known-good reference). Cumulative 263/644 tested; 381 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP156.md).
+
+CP157: 146 additional original inconclusive ROMs completed the 30-second passive startup sweep; nine new PASS (two each of Ultima - Exodus, Batman 3, Batman Returns and Bram Stoker’s Dracula, plus Hissatsu Shigoto Nin; all 17/17 exact reference frames). Cumulative 409/644 tested; 235 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP157.md).
+
+CP158: 235 additional original inconclusive ROMs completed the 30-second passive startup sweep; 6 new PASS. Cumulative 644/644 tested; 0 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP158.md).
+
+CP159: five graphics recoveries and three proven damaged originals. [Evidence](PROBLEM_SWEEP_CP159.md).
+
 ## Priority by mapper archive (all ROMs)
 
 Use known-good sibling comparisons, header/payload checks and hardware evidence. Filename labels are not proof of corruption.
 
 | Group | Non-PASS | LOAD_FAIL | BAD_ROM | GRAPHICS_FAIL | INCONCLUSIVE |
 |---|---:|---:|---:|---:|---:|
-| M0004 | 222 | 35 | 46 | 11 | 130 |
-| M0001 | 217 | 32 | 46 | 28 | 111 |
+| M0001 | 211 | 32 | 48 | 23 | 108 |
+| M0004 | 211 | 35 | 47 | 9 | 120 |
 | M0000 | 172 | 4 | 5 | 20 | 143 |
 | M0002 | 64 | 8 | 3 | 7 | 46 |
 | M0003 | 33 | 2 | 9 | 6 | 16 |
-| M0017 | 25 | 6 | 4 | 0 | 15 |
+| M0017 | 25 | 5 | 5 | 0 | 15 |
 | M0006 | 20 | 2 | 10 | 2 | 6 |
 | M0007 | 20 | 7 | 1 | 0 | 12 |
 | M0015 | 19 | 0 | 5 | 0 | 14 |
@@ -54,14 +72,14 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0066 | 14 | 0 | 0 | 1 | 13 |
 | M0019 | 13 | 4 | 2 | 2 | 5 |
 | M0064 | 13 | 5 | 1 | 0 | 7 |
-| M0016 | 12 | 1 | 0 | 1 | 10 |
+| M0016 | 10 | 1 | 0 | 1 | 8 |
 | M0034 | 10 | 0 | 5 | 0 | 5 |
 | M0099 | 10 | 0 | 0 | 2 | 8 |
 | M0090 | 7 | 1 | 3 | 0 | 3 |
-| M0010 | 6 | 1 | 0 | 1 | 4 |
 | M0245 | 6 | 0 | 0 | 0 | 6 |
 | M0011 | 5 | 0 | 1 | 0 | 4 |
 | M0068 | 5 | 0 | 0 | 0 | 5 |
+| M0010 | 4 | 1 | 0 | 0 | 3 |
 | M0018 | 4 | 0 | 0 | 0 | 4 |
 | M0021 | 4 | 0 | 0 | 0 | 4 |
 | M0033 | 4 | 0 | 0 | 0 | 4 |
@@ -70,7 +88,6 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0185 | 4 | 0 | 0 | 0 | 4 |
 | M0022 | 3 | 0 | 1 | 1 | 1 |
 | M0080 | 3 | 0 | 0 | 0 | 3 |
-| M0184 | 3 | 1 | 0 | 2 | 0 |
 | M0032 | 2 | 0 | 0 | 0 | 2 |
 | M0075 | 2 | 0 | 0 | 0 | 2 |
 | M0078 | 2 | 0 | 0 | 0 | 2 |
@@ -98,6 +115,7 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0151 | 1 | 0 | 0 | 0 | 1 |
 | M0166 | 1 | 0 | 0 | 0 | 1 |
 | M0182 | 1 | 0 | 1 | 0 | 0 |
+| M0184 | 1 | 1 | 0 | 0 | 0 |
 | M0187 | 1 | 0 | 0 | 0 | 1 |
 | M0189 | 1 | 0 | 0 | 0 | 1 |
 | M0210 | 1 | 0 | 0 | 0 | 1 |
@@ -109,7 +127,7 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0254 | 1 | 0 | 0 | 0 | 1 |
 | SINVALID | 1 | 1 | 0 | 0 | 0 |
 
-## GRAPHICS_FAIL (87)
+## GRAPHICS_FAIL (77)
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 |---|---|---|---|---|
@@ -133,16 +151,12 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0000-001597 | Super Mario Bros. (J) (FDS Hack).nes | No bad/overdump label | `66367a875bb31acbcef128ec68e5ce59936af71e68d748a9c21ff91b22d76798` | GRAPHICS_FAIL |
 | M0000-001764 | Unknown Multi Cart 2 [p1].nes | No bad/overdump label | `60d7e1d092b9e4415b272cbeb6e045d7714fa123d140851b8be5cfe3a14eb9e3` | GRAPHICS_FAIL |
 | M0000-001790 | Volleyball (J) (FDS Hack).nes | No bad/overdump label | `424fb23e64c96aff70e9fb3d7f27b8c6e023048ae25c07b43fc13800aca75c17` | GRAPHICS_FAIL |
-| M0001-000104 | Adventures of Lolo (U) [bc].nes | Bad dump only | `cc68bdee48de748e65863dc4e7e117a394f0c1c95bb08bb33d646e53e7a8965f` | GRAPHICS_FAIL |
 | M0001-000211 | Anticipation (U) [b6].nes | Bad dump only | `58b75ba55090cb5a208365ef12d9defaf9b9cc7e7402d6fe27093ce9125d0cac` | GRAPHICS_FAIL |
 | M0001-000671 | Cosmic Wars (J) [b1].nes | Bad dump only | `2749da4ed2db9383e090a4b9ea4fb46754a855bc1cd44c2a0e4959271891f748` | GRAPHICS_FAIL |
 | M0001-000841 | Dr. Mario (JU) [b2].nes | Bad dump only | `03f113b8ae68fcad9f404691fd433f163474d7e3bf7911449d8713f4c8dfa5e4` | GRAPHICS_FAIL |
 | M0001-000842 | Dr. Mario (JU) [b3].nes | Bad dump only | `dffb504f028b87158cefb91f4a44f6e4a37b936326cecaa0b9cb7954f8adb25c` | GRAPHICS_FAIL |
 | M0001-000843 | Dr. Mario (JU) [b4].nes | Bad dump only | `bf9aa7c54ad2e69f95875576c3d844672e2db233492890c5667ffbe7bdd649cc` | GRAPHICS_FAIL |
 | M0001-000857 | Dr. Mario (PC10) [b1].nes | Bad dump only | `1b21ac5eb7632baeeb8f3d5aa8668f870a4a8f0c2dc3b6c901cbe38ca26e8dcb` | GRAPHICS_FAIL |
-| M0001-000963 | Dynowarz - Destruction of Spondylus (U) [b4].nes | Bad dump only | `0b343bb81197a4d93e1922b9154649ef6eb59e7277c25f4980e62a1c31d848b0` | GRAPHICS_FAIL |
-| M0001-001634 | Mechanized Attack (U) [b6].nes | Bad dump only | `1c79bca9b54071e7436e729b315c435f16f83d4162dff42b81db18dcbf41ef64` | GRAPHICS_FAIL |
-| M0001-001971 | Predator (U) [b3].nes | Bad dump only | `91553c3983b636565daa63c618bf15854071661a06c0eac871553f9c467a8a2d` | GRAPHICS_FAIL |
 | M0001-001976 | Predator - Schwarzenegger - Soon the Hunt Will Begin (Hack).nes | No bad/overdump label | `a33b7d7762ab8e411c34fdff36cd8ae962dc742780559af4e76606cbe5f2c9b5` | GRAPHICS_FAIL |
 | M0001-002001 | R.C. Pro-Am (U) (PRG1) [b1].nes | Bad dump only | `c28c3d7ce5915fe9192b40f6f0de7a0bd65f74c34ae31eacbe71bebc97706d38` | GRAPHICS_FAIL |
 | M0001-002009 | Racket Attack (U) [b1].nes | Bad dump only | `97e1e3676ccc8f57ce5caa74700e6f7ee130e71c64f5fbc55b66a5b5bdb2e915` | GRAPHICS_FAIL |
@@ -155,7 +169,6 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0001-002226 | Sky Kid (U) [b4].nes | Bad dump only | `26b0dda41efd47dc639ef896fef6644410275b1ea0e3f368fb89d2bd496dfede` | GRAPHICS_FAIL |
 | M0001-002259 | Snoopy's Silly Sports Spectacular (U) [b6].nes | Bad dump only | `073f6a306151a7b6d48fdaa8488f78627fe1502c90f578ad769a2bb3a4813ed5` | GRAPHICS_FAIL |
 | M0001-002312 | Street Cop (U) [b2].nes | Bad dump only | `c926f538ff3bd9ee30a57a13ddcedba780a111fda762f38afc0b580730606205` | GRAPHICS_FAIL |
-| M0001-002345 | Super Jeopardy! (U) [b2].nes | Bad dump only | `3617e8ce19b4e2d3ae10bc9115483a1db99491e5c6c7ec51a0bd833752c30add` | GRAPHICS_FAIL |
 | M0001-002364 | Super Xevious (VS) [b1].nes | Bad dump only | `2ee921b48e1899eed716e8e1a1365ba62c5164d3889b8c5e00034afd9cad7c2a` | GRAPHICS_FAIL |
 | M0001-002365 | Super Xevious (VS) [b2].nes | Bad dump only | `2580fe4401b74aca58fdb55a36697c99d062dc688e039d3010359b9368f77066` | GRAPHICS_FAIL |
 | M0001-002560 | Tsuppari Oozumou (J) [b3].nes | Bad dump only | `47f29254330a5e4342458aceedcaffa27a125a1a05ab69360534a5aacc1bffae` | GRAPHICS_FAIL |
@@ -175,8 +188,6 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0003-000624 | Super Fighter Demo (PD) [b1].nes | Bad dump only | `735a7c69a12d3b845e5375dc5a7f25d013c9c5297e0ce5bbfc416d33ed3152df` | GRAPHICS_FAIL |
 | M0003-000692 | Transformers - Comvoy no Nazo (J) [b1].nes | Bad dump only | `d48859552e10f4f0b9b4c0fef92ec6ca56dd8c3d3eac138ddfe135df9e826c4f` | GRAPHICS_FAIL |
 | M0004-000244 | Bugs Bunny Birthday Blowout, The (U) [b2].nes | Bad dump only | `af007ba8da409929c43041881c6adee802db96fd34c10b15e7609305bee0dff0` | GRAPHICS_FAIL |
-| M0004-000352 | Crystalis (U) (Prototype).nes | No bad/overdump label | `213b6f47e8efde38064f4ecb98e0892874b24f89c36751d6d8cbe2695f4a19e0` | GRAPHICS_FAIL |
-| M0004-000392 | Deja Vu (SW) [b1].nes | Bad dump only | `8ce5471cd73595ed263dced5cee42a85caaed7086dbf0ddb2ec5e23cf0bb3822` | GRAPHICS_FAIL |
 | M0004-000570 | Final Fantasy III (J) [T+Por1.0_Hexagon][b1].nes | Bad dump only | `14f50301d8d1676aa564d8ff1feb59cfd261c6566b7b8511ec82bee4cdfe78f1` | GRAPHICS_FAIL |
 | M0004-000711 | Gorilla Man, The (J) [b1].nes | Bad dump only | `2ce4551bd6f4a9ba1478ad0844cca15da25f73c99dd941d5771fbf9f0bdb0651` | GRAPHICS_FAIL |
 | M0004-001141 | Mario Family 10-in-1 [p1].nes | No bad/overdump label | `e2be32b26d306e1e8f72e87b7b66e3108cfe1a53a05c12a4531a05ed7bfc0ee0` | GRAPHICS_FAIL |
@@ -187,7 +198,6 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0004-002594 | Zombie Nation (U) [b3].nes | Bad dump only | `675f3b0845ef28e1d9696db9297eb77b19bd0b1fa03c2a068b9b8f8d784ca752` | GRAPHICS_FAIL |
 | M0006-000037 | Garfield - A Week of Garfield (J) [h2].nes | No bad/overdump label | `07435474d824019f9aa90a28c8b561316cb6f80d3712b75c2e0eae16deceb1ba` | GRAPHICS_FAIL |
 | M0006-000080 | Quinty (J) [hFFE].nes | No bad/overdump label | `4f6f9f14536626d1adef22a26503a1b5530604013f77f744e1bc88d3fd4e0964` | GRAPHICS_FAIL |
-| M0010-000003 | Famicom Wars (J) [b1].nes | Bad dump only | `53d1fe44b282a78c71b3d62c0e27fbe14cc0c9aff3f79bcfe6ead08ec155b68f` | GRAPHICS_FAIL |
 | M0016-000004 | Chess v0.0 by Matrixz (PD).nes | No bad/overdump label | `716f4ed5ffdb48621c06b64c4c5f0bdf6ac3ec2a93282d05f015ab3cebfbbe44` | GRAPHICS_FAIL |
 | M0019-000037 | Heisei Tensai Bakabon (J) [b1].nes | Bad dump only | `0af80aacb7841f03538436cbaf6d14b41752d699463e9b6f0faf87b01ee74eb4` | GRAPHICS_FAIL |
 | M0019-000087 | Wagyan Land 2 (J) [b1].nes | Bad dump only | `2e855b5477c060f8fcb5ea0c7392215b062ce7af2ad7bdceef23fa2cc9b0194b` | GRAPHICS_FAIL |
@@ -197,11 +207,9 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0088-000001 | Devil Man (J) [b1].nes | Bad dump only | `9439e85f638fb5f8b206c3b6f79ef65d538052e4622d714dd681150667af4e43` | GRAPHICS_FAIL |
 | M0099-000031 | Super Skater (VS).nes | No bad/overdump label | `e89d2a745beab1979e89ff0e47b38530c17cb4810efd6858850661d2280ddcc2` | GRAPHICS_FAIL |
 | M0099-000040 | VS Super Mario Bros. (VS) [b2].nes | Bad dump only | `b020f7f8c31d8292bb9b5279f53ccbe8b0f4a80709128326b3f91f62f74387cb` | GRAPHICS_FAIL |
-| M0184-000001 | Atlantis no Nazo (J) [b1].nes | Bad dump only | `bd64d6e976bbea8388b5874cf10c9dbb42e3e9c9015737fb6d3cecd0efc2c647` | GRAPHICS_FAIL |
-| M0184-000006 | Wing of Madoola, The (J) [b1].nes | Bad dump only | `b66788e7bd54cd2d8e54001f05748e6ea68522decac9fbf31ce33889f05b91fa` | GRAPHICS_FAIL |
 | M0252-000001 | San Guo Zhi (As) [b1].nes | Bad dump only | `d31f8871c458a15a5428967bb7950baeaed9f8f222a312d83ecb7ae9e0e97640` | GRAPHICS_FAIL |
 
-## LOAD_FAIL (116)
+## LOAD_FAIL (115)
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 |---|---|---|---|---|
@@ -302,7 +310,6 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0017-000005 | Crawlin (PD) [b1].nes | Bad dump only | `3d2b711b83e50c4e54b3ca14d23e11e55f3d8296f5675c4310f5a67fb48dec71` | LOAD_FAIL |
 | M0017-000021 | Famicom Jump II - Saikyou no 7 Nin (J) [hFFE][b1].nes | Bad dump only | `f344e692291ec597a2ef91caa3642728e47fc605216ab7802b732fc9682b7453` | LOAD_FAIL |
 | M0017-000035 | Parodius da! (J) [hFFE][p1][b1].nes | Bad dump only | `47df969dd76e605d0c9b63259c64e637f7adafb9db18dc1c0a78792d1ca89fd1` | LOAD_FAIL |
-| M0017-000041 | Sangokushi 2 - Haou no Tairiku (J) [hFFE][p1][b1].nes | Bad dump only | `19088f0f57d3167e62f3cfa26e31c682a208b7a9b0684783fc63b7eb4b19b269` | LOAD_FAIL |
 | M0017-000049 | Top Gun - Dual Fighters (J) [hFFE][p1][b1].nes | Bad dump only | `df81df665123656974cea9b7899ca5535e6c83720e582182a085efc9e60748cc` | LOAD_FAIL |
 | M0019-000056 | Mindseeker (J) [b1].nes | Bad dump only | `13be917a26f3de33e398cef068e7d020b953d409eeec73aec55158d9da451f97` | LOAD_FAIL |
 | M0019-000063 | Rolling Thunder (J) [b1].nes | Bad dump only | `134b808549c21b5dd17548a4346e63400ed8c2e04f653b462861cbd83da81d92` | LOAD_FAIL |
@@ -322,12 +329,16 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0228-000005 | Action 52 (U) [b1].nes | Bad dump only | `b58bc9d3f99b9e296c113f6b0a8ecb0fc7b7cffd8b4e693d56eb6433bba62407` | LOAD_FAIL |
 | SINVALID-000001 | Home Alone 2 - Lost in New York (U) [b3].nes | Bad dump only | `63a71155720ceaec2e4b549b6dd81f18086079e1c3a733dccd0a06137a2cb2b0` | LOAD_FAIL |
 
-## BAD_ROM (154)
+## BAD_ROM (158)
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 |---|---|---|---|---|
+| M0001-000104 | Adventures of Lolo (U) [bc].nes | Bad dump only | `cc68bdee48de748e65863dc4e7e117a394f0c1c95bb08bb33d646e53e7a8965f` | BAD_ROM |
+| M0001-001634 | Mechanized Attack (U) [b6].nes | Bad dump only | `1c79bca9b54071e7436e729b315c435f16f83d4162dff42b81db18dcbf41ef64` | BAD_ROM |
+| M0004-000352 | Crystalis (U) (Prototype).nes | No bad/overdump label | `213b6f47e8efde38064f4ecb98e0892874b24f89c36751d6d8cbe2695f4a19e0` | BAD_ROM |
 | M0000-000458 | Door Door (J) [b5].nes | Bad dump only | `8f07087e537b1cbda419007a1ba43a8b53ad80f201a6e9ed4584de62aa4cad16` | BAD_ROM |
 | M0000-000811 | Kinnikuman - Muscle Tag Match (J) [b5].nes | Bad dump only | `b954efed3b78e0b5f4180908d4bca628d616fa76c6029c01926435abe053e685` | BAD_ROM |
+| M0017-000041 | Sangokushi 2 - Haou no Tairiku (J) [hFFE][p1][b1].nes | Bad dump only | `19088f0f57d3167e62f3cfa26e31c682a208b7a9b0684783fc63b7eb4b19b269` | BAD_ROM |
 | M0000-001262 | Pooyan (J) [b5].nes | Bad dump only | `3a1e0e9e2e23ae19cf73d219c088913e708b6d1da4c56a890bfe90c03b500266` | BAD_ROM |
 | M0000-001313 | Raid on Bungeling Bay (J) [b1].nes | Bad dump only | `ea6bb97d9b211af0b9dc6b7678db6f8d1d5302627cc761099c7b14f70b109984` | BAD_ROM |
 | M0000-001753 | Track & Field (U) [b2].nes | Bad dump only | `b91f8021074eaca5c4f98daba9e8ae5542f5af9ea5e18e8f91221a52de65d8dc` | BAD_ROM |
@@ -481,7 +492,7 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0182-000003 | Super Donkey Kong [p1][b1].nes | Bad dump only | `4d816705872504ca7f5e0de4c8ecc8a49d5b5a48e7ea342d19b18ffa7b033bbf` | BAD_ROM |
 | M0225-000006 | Takahashi Meijin no Bouken Shima (J) [b5].nes | Bad dump only | `6b510eaf23d8016449f0c5ca118f3075c92e3fa2a4d7cbbecd9cf516a42cdd80` | BAD_ROM |
 
-## INCONCLUSIVE (644)
+## INCONCLUSIVE (628)
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 |---|---|---|---|---|
@@ -666,7 +677,6 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0001-001058 | Final Fantasy (J) [b5].nes | Bad dump only | `b3b523b28eee65277a552bf26d055816d9207a045de934cb6a732eccef775fb7` | INCONCLUSIVE |
 | M0001-001074 | Final Fantasy (U) [T+Spa100%_PaladinKnights].nes | No bad/overdump label | `77e7f8d7e7322c272ea8032c3ab0d6ec199afd27ef292e40af183d73dbb08e58` | INCONCLUSIVE |
 | M0001-001118 | Final Fantasy II (J) [T+Eng1.03PasoFami_Demiforce].nes | No bad/overdump label | `eae728d8bb61814b962f48ba63ff9a06a3736d0617bf29a37bbe55c434861525` | INCONCLUSIVE |
-| M0001-001144 | Flying Warriors (U) [b1].nes | Bad dump only | `56ded4def7937337eca4cf0d902ed45ea8504e5e3938fa42344c0a3820b89866` | INCONCLUSIVE |
 | M0001-001157 | Galg (J) [b2].NES | Bad dump only | `929eeb294661b6b1af6efb781dd1b7712e2e7118b89905021e714f26c952b363` | INCONCLUSIVE |
 | M0001-001167 | Garfield - A Week of Garfield (J) [h1].nes | No bad/overdump label | `42328f812d6d46350197a4ec011256f6f2f8f2281d706c77cc0037f9659307e7` | INCONCLUSIVE |
 | M0001-001218 | Golf Grand Slam (U) [b4].nes | Bad dump only | `b5dbd899a4fcf73e607889462f648d3f04aa825e5838ac7aeffc80b0ca962bc0` | INCONCLUSIVE |
@@ -723,8 +733,6 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0001-002528 | Top Rider (J) [p1].nes | No bad/overdump label | `2ba98fe0cc1f583b0ae5dab22d85418dc0b314fbb38a39610c711eb4536c6854` | INCONCLUSIVE |
 | M0001-002529 | Top Rider (J) [t1].nes | No bad/overdump label | `55923ca6b8b3a33e159cd8af49e76ea5f190262081a9e8dd7de7a642a6e93bbf` | INCONCLUSIVE |
 | M0001-002555 | Triathron, The (J) [b2].nes | Bad dump only | `b856af90407018a5fd14c552ecbd086a0898ca73b919b7b11a5a3516a1ed8c21` | INCONCLUSIVE |
-| M0001-002568 | Ultima - Exodus (U) [b1].nes | Bad dump only | `a042a711fee6865af05cc891d730ee31b3c177215c97ff49d920b3068ab2bfd2` | INCONCLUSIVE |
-| M0001-002570 | Ultima - Exodus (U) [b3].nes | Bad dump only | `8e5ea3196f0baa9708a75cb25c279ee33d4b5887d24d4e0f4a0544812c4922ba` | INCONCLUSIVE |
 | M0001-002571 | Ultima - Exodus (U) [b4].nes | Bad dump only | `855a88377a8e16a2a15178832b5cf7461a524095e6184918c2495a4b6869b9ce` | INCONCLUSIVE |
 | M0001-002577 | Ultima - Kyoufu no Exodus (J) [b4].nes | Bad dump only | `d712a9466db6ef506770da8231fd2c2673e5a83035c95b5ed845d092b02efb22` | INCONCLUSIVE |
 | M0001-002587 | Unknown Multi Cart 4 [p1].nes | No bad/overdump label | `f3eff3d6908a842c3c338ca22670baa8e06880f8e37d87d4a993a8aa99749f14` | INCONCLUSIVE |
@@ -805,14 +813,8 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0004-000039 | Adventures of Lolo 2 (U) [b2].nes | Bad dump only | `8d9dd3a9c05eee781653c4c027a184f6cab3bd5c1c21717416864a95d3853239` | INCONCLUSIVE |
 | M0004-000044 | Adventures of Rocky and Bullwinkle and Friends, The (U) [b2].nes | Bad dump only | `d6ace224c919e7195fb879e8b66cc8063384f60bab527a5dc775846be7c5a56d` | INCONCLUSIVE |
 | M0004-000089 | Astyanax (U) [b1].nes | Bad dump only | `3894120a810e3a0d34f5b08c538c54ca49a8550992632680c7dc4ef3c9c622d3` | INCONCLUSIVE |
-| M0004-000149 | Batman 3 [p1][b1].nes | Bad dump only | `c3444a5c48be5aebec25fdbd15975efe4c44b5368440d21a35a943a6dba2d58c` | INCONCLUSIVE |
-| M0004-000151 | Batman 3 [p1][b3].nes | Bad dump only | `ed557b6b5d6475af8651c19300635f3a5984b27a172a53c4771d0ea978a50512` | INCONCLUSIVE |
-| M0004-000155 | Batman Returns (U) [b1].nes | Bad dump only | `02d8eb957d3b1b141cf48bd444f8cd26805c6c82328ede53f583fd039bd3fa95` | INCONCLUSIVE |
-| M0004-000156 | Batman Returns (U) [b2].nes | Bad dump only | `e79a1f6dbe31a08fbf28f98ed3d40f2252b079d87592b1f0d22a518e3bbcebcf` | INCONCLUSIVE |
 | M0004-000187 | Blue Marlin, The (U) [b1].nes | Bad dump only | `859f4be7185028d8be29585c518bfc49613464a2705039d7f9ae36f86d0d09c8` | INCONCLUSIVE |
-| M0004-000214 | Bram Stoker's Dracula (U) [b1].nes | Bad dump only | `f4f2a6e65854d03cc18d2886cc033c2aafd43484607339f4ce96ec44d2a030a3` | INCONCLUSIVE |
 | M0004-000215 | Bram Stoker's Dracula (U) [b2].nes | Bad dump only | `375e6eb5ff5c7bb7b5b6f9e8d3e252844538fa9d4f56ff0e18d1a3a69a210438` | INCONCLUSIVE |
-| M0004-000216 | Bram Stoker's Dracula (U) [o1].nes | Overdump only | `4bb5cde4f9221fd029e0054f370e412fdb4f482165492b384cc6cc235b8492a9` | INCONCLUSIVE |
 | M0004-000237 | Bugs Bunny Birthday Bash (U) (Prototype) [a1].nes | No bad/overdump label | `2aeb4b9ae50f9b04c30f5abf9781d436df7dc7f4d0e7589866f829e1b1cf5c93` | INCONCLUSIVE |
 | M0004-000238 | Bugs Bunny Birthday Bash (U) (Prototype) [o1].nes | Overdump only | `d43d9e8ee38056fd4f4bad7707c3ebf00d66399778f91d38023abef0c59a9aae` | INCONCLUSIVE |
 | M0004-000239 | Bugs Bunny Birthday Bash (U) (Prototype).nes | No bad/overdump label | `df813c29049b422b95c450be84371dc816bda781610bdc968974252d5d447482` | INCONCLUSIVE |
@@ -841,7 +843,6 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0004-000708 | Golgo 13 - The Riddle of Icarus (J) [b2].nes | Bad dump only | `ba70464bf3c4a1b6cc463262c59872f188630d4d3e12222b0e5ac4a7229fbfa1` | INCONCLUSIVE |
 | M0004-000712 | Gorilla Man, The (J) [b2].nes | Bad dump only | `6f10abf48bc3b028029b5fdac37be9cb95eaa609bca430a36a26539d706c4e50` | INCONCLUSIVE |
 | M0004-000717 | Gradius II (J) [hM04][b1].nes | Bad dump only | `0375622d25125079f273f45f92dbd775cf05fbac5eef8ef2734b09d85890b3a7` | INCONCLUSIVE |
-| M0004-000751 | Hissatsu Shigoto Nin (J) [b1].nes | Bad dump only | `f4912ffa8a660c80e65be8fff0bb09d8a392e311f274ba4537b8eb1ada00993a` | INCONCLUSIVE |
 | M0004-000794 | Hunt for Red October, The (U) [b1].nes | Bad dump only | `6658933f23cc1a4ec826cff92a6e091597fc2e34d48a9528fa8736d64c2ff2e5` | INCONCLUSIVE |
 | M0004-000795 | Hunt for Red October, The (U) [b2].nes | Bad dump only | `f3996165e4cf8446f88a97bcd17c442224665ccd94843cfd84598aa27abaf47c` | INCONCLUSIVE |
 | M0004-000806 | Ikinari Musician (J) [b3].nes | Bad dump only | `578af4f31ad31534fd890c3b2e6459387d25d76b76906d98f28cfc1595c57cff` | INCONCLUSIVE |
@@ -883,7 +884,6 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0004-001339 | My Life My Love - Boku no Yume - Watashi no Negai (J) [b1].nes | Bad dump only | `63be63181cf76bc9f8dba42b24959895deab6c14db7a7aaca7da8f4769c94ef5` | INCONCLUSIVE |
 | M0004-001340 | My Life My Love - Boku no Yume - Watashi no Negai (J) [b2].nes | Bad dump only | `37e608686bf984011a9a6625eb0fdafb842c3236b1aceb1593cbedcc6abf5b48` | INCONCLUSIVE |
 | M0004-001341 | My Life My Love - Boku no Yume - Watashi no Negai (J) [o1].nes | Overdump only | `bfca57ab8eeb29d0aba162bcd3ae99b514ecc455078de011c2b1099c8790d6c3` | INCONCLUSIVE |
-| M0004-001377 | Nightshade (U) [b1].nes | Bad dump only | `e8382824ebaa66deda839b9dc0f22c5b0e30f18b58ef342f1ca9228bbc32dd51` | INCONCLUSIVE |
 | M0004-001439 | Nintendo World Cup (U) [b2].nes | Bad dump only | `d3519a9e3c63bd80cc71cece11ee38c5b86bcd95ec42c90373725fad27f16e36` | INCONCLUSIVE |
 | M0004-001440 | Nintendo World Cup (U) [b3].nes | Bad dump only | `636e091eac3018e4470e3ad21861c0f4dea281796058d12b9fe79ff736ab3fec` | INCONCLUSIVE |
 | M0004-001449 | Noah's Ark (E) [b1].nes | Bad dump only | `eb65c82cf173547c51e82bcb5f0481a051865db52389b5cd73cc9c4a5796e372` | INCONCLUSIVE |
@@ -924,8 +924,6 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0004-002330 | Tie Fighter 2 (SMB2 Hack) [a1].nes | No bad/overdump label | `8e03e12c3765ff17116e139237a1482693525eb484628fd15885716aa634b8fa` | INCONCLUSIVE |
 | M0004-002463 | WWF Steel Cage Challenge (U) [b3].nes | Bad dump only | `de62edc3d569bf10a844e6f5f56e87b009dc80add6ed243ca33badd5db3ece21` | INCONCLUSIVE |
 | M0004-002487 | Wario's Woods (U) [b3].nes | Bad dump only | `6cf555027929b0a54e54ee712ea6aa94d600edd9672910c9383bc924d3cc163c` | INCONCLUSIVE |
-| M0004-002489 | Wayne's World (U) [b1].nes | Bad dump only | `f6b9ef08724348812d0af514969b0226dbb34a76edb258c9348498f868d1a141` | INCONCLUSIVE |
-| M0004-002490 | Wayne's World (U) [b3].nes | Bad dump only | `0dcd7965bb0270ccf8199c662cf8324466ce9ff30c4f70ebd3ca6994dab31763` | INCONCLUSIVE |
 | M0004-002495 | Werewolf - The Last Warrior (U) [b2].nes | Bad dump only | `461d4e537de6d7b63786523b08b5329ed7a4e96e0475c7e974912a766fe7d835` | INCONCLUSIVE |
 | M0004-002508 | Where's Waldo (U) [b3].nes | Bad dump only | `0694dedaf3e4d4bf2ea08fd1890028822dea6e8f8589fd9986ba45c11641403e` | INCONCLUSIVE |
 | M0004-002536 | World Games (U) [b1].nes | Bad dump only | `3173508ed7574ca614790f90aae1ca43acdf681b22b9792f5a4c4cf4823f0af1` | INCONCLUSIVE |
@@ -963,7 +961,6 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0009-000006 | Mike Tyson's Punch-Out!! (U) (PRG0) [b1].nes | Bad dump only | `dafed8da805f34eb057bd8fb11a2349d182f7edd3c189a53984b1667cb3acd82` | INCONCLUSIVE |
 | M0010-000010 | Fire Emblem (J) [b1].nes | Bad dump only | `696030a9b98081c7b5553b1143cfb6f29890bad09c4deaec071056961b1f13e7` | INCONCLUSIVE |
 | M0010-000012 | Fire Emblem Gaiden (J) [T+Chi].nes | No bad/overdump label | `f7807d1596d5183ee5e4ec8c650d2c847b5917ee82794ad1a37dde0f3195e8b0` | INCONCLUSIVE |
-| M0010-000015 | Fire Emblem Gaiden (J) [o1][T+Eng97b2_J2e].nes | Overdump only | `c129fa7170073b8bcc591155357f8284ab8223972274fe86bd1de07af870b8c6` | INCONCLUSIVE |
 | M0010-000018 | Mortal Kombat 3 - Special 56 Peoples [p1][b1][o1].nes | Both labels | `16a32c4d5242a71b804a7d1abac53562d4e5f4fccaa1e6163f7a4fc4313731f5` | INCONCLUSIVE |
 | M0011-000014 | Bible Adventures (U) (V1.3) [b2].nes | Bad dump only | `40846120bb5066108ea6b73cf13f5624d4488b903e7217e173ddc77f98051ce8` | INCONCLUSIVE |
 | M0011-000028 | Chiller (U) [b5].nes | Bad dump only | `bcbbe4095568cd1b625fec3a32431472e7079a85ec571fb92390030d1101cf60` | INCONCLUSIVE |
@@ -992,8 +989,6 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0016-000060 | Magical Taruruuto Kun 2 - Mahou Daibouken (J) [o1].nes | Overdump only | `96b70b76f1409989cde950a47293900d27ba931c2e6b6814121197f17bca41eb` | INCONCLUSIVE |
 | M0016-000065 | Rokudenashi Blues (J) [o1].nes | Overdump only | `cff052f460283c1107b4b91296d1b4700a7d1c4986e290cdbd7345e781f1e840` | INCONCLUSIVE |
 | M0016-000068 | SD Gundam Gaiden - Knight Gundam Monogatari (J) [b1].nes | Bad dump only | `3c779b76a942562cd2906bdb5ead37824cea0877d6326917231cb4ed399f39e7` | INCONCLUSIVE |
-| M0016-000070 | SD Gundam Gaiden - Knight Gundam Monogatari 2 - Hikari no Kishi (J) [o1].nes | Overdump only | `c6ef3aeb42c30eba2ac7e38d23438bc281fe29f2abdfff63e55faac01d09350d` | INCONCLUSIVE |
-| M0016-000072 | SD Gundam Gaiden - Knight Gundam Monogatari 3 - Densetsu no Kishi Dan (J) [o1].nes | Overdump only | `46928017565020ccc1d46c10da2193711e28201ac74dc46774cbd95e4c0bfdb2` | INCONCLUSIVE |
 | M0017-000001 | B00DaW's Pokemon Demo (PD).nes | No bad/overdump label | `05cc4623eaf9db0adfa1e11d8f4d7f70cebe6d0776782198c40f0b5b8c58f080` | INCONCLUSIVE |
 | M0017-000002 | Battle Fleet (J) [hFFE].nes | No bad/overdump label | `5869e33e97789c5b4da66163048cf230d8069f3059c54abbaca8b145abaf92fc` | INCONCLUSIVE |
 | M0017-000003 | Battle Fleet (J) [hFFE][b1].nes | Bad dump only | `55d93ffc6e866edc76ce934853d712eeaf3cd9735ba7157b5981ef02577cce99` | INCONCLUSIVE |

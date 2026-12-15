@@ -1,4 +1,4 @@
-# CipherNES v0.3.3 — Hardware accuracy and diagnostics
+# CipherNES v0.3.4 — Hardware accuracy and diagnostics
 
 [Documentation](README.md) · [Reproduction harnesses](../tests/accuracy/README.md)
 
@@ -36,7 +36,7 @@ AccuracyCoin does not establish complete hardware accuracy. The screenshot is th
 
 ## Verification scope
 
-The v0.3.3 release candidate retains the CP147 hardware implementation. CP148 freshly reproduced the exact AccuracyCoin reference (6,000 NTSC frames, both non-LTO and optimized LTO builds) and passed 103/103 assertions-enabled ROM-free regressions. CP149 relinked the optimized version-only build and freshly reproduced the same AccuracyCoin framebuffer; ROM-free regression counts carry forward from CP148. Historical CP130 v1.3.2 verification covered both non-LTO and optimized LTO cores. The primary diagnostic register is cumulative: 240 PASS, 5 FAIL, 47 UNVERIFIED (240/245 scored); PAL 15 PASS, 1 FAIL; FDS 2 PASS with user-supplied firmware. Two TV diagnostics require experimental composite output. These are scoped results, not a universal hardware-accuracy percentage or a new complete diagnostic resweep. See [verification history](VERIFICATION_HISTORY.md).
+The v0.3.4 pre-release candidate includes the CP152 and CP159 archival CHR layout corrections. CP159 freshly reproduced the exact AccuracyCoin 147/147 framebuffer reference and passed 103/103 assertions-enabled ROM-free regressions on a native headless non-LTO build. The earlier v0.3.3 release retained the CP147 hardware implementation. CP148 freshly reproduced the exact AccuracyCoin reference (6,000 NTSC frames, both non-LTO and optimized LTO builds) and passed 103/103 assertions-enabled ROM-free regressions. CP149 relinked the optimized version-only build and freshly reproduced the same AccuracyCoin framebuffer; ROM-free regression counts carry forward from CP148. Historical CP130 v1.3.2 verification covered both non-LTO and optimized LTO cores. The primary diagnostic register is cumulative: 240 PASS, 5 FAIL, 47 UNVERIFIED (240/245 scored); PAL 15 PASS, 1 FAIL; FDS 2 PASS with user-supplied firmware. Two TV diagnostics require experimental composite output. These are scoped results, not a universal hardware-accuracy percentage or a new complete diagnostic resweep. See [verification history](VERIFICATION_HISTORY.md).
 
 ## Extended test ROM register — NTSC-focused
 

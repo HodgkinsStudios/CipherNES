@@ -1,6 +1,6 @@
 # User guide
 
-CipherNES v0.3.3 provides a native SDL2 desktop frontend for Linux, with the redesigned compact desktop interface.
+CipherNES v0.3.4 provides a native SDL2 desktop frontend for Linux, with the redesigned compact desktop interface.
 
 For release verification and the scope of startup compatibility, see [release notes](CHANGELOG.md#v132) and [compatibility](COMPATIBILITY.md). A bad-dump filename label alone is not a reason to reject an image.
 

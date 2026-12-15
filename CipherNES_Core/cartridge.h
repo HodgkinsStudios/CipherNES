@@ -122,6 +122,7 @@ private:
               const std::vector<uint8_t>* suppliedImage = nullptr, uint8_t absentPrgMask = 0, bool absentChr = false, bool raidPrimary = false);
     bool valid = false;
     bool mapperDecoded = false;
+    bool archivalChrLayout = false; // exact normalized archival CHR layout, not serialized
     CIPHERNES_RomLoadDiagnostic diagnostic{CIPHERNES_ROM_LOAD_IO};
     bool zeroPowerOnRamDefault = false;
     bool familyKeyboardDefault = false;

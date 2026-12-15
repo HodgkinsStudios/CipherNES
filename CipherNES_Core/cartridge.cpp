@@ -390,7 +390,7 @@ Cartridge::Cartridge(const std::string& nesFilePath, const std::string& saveIden
     // modifying the source file or changing any program/graphics bytes.
     if (!fromUnif && !pairedMode && !suppliedImage) {
         std::vector<uint8_t> view;
-        if (legacy_embedded_profiles::normalize(wholeImage.data(),wholeImage.size(),view)) {
+        if (legacy_embedded_profiles::normalize(wholeImage.data(),wholeImage.size(),view,&archivalChrLayout)) {
             wholeImage.swap(view);
             normalized.str(std::string(reinterpret_cast<const char*>(wholeImage.data()),wholeImage.size()));
             input = &normalized;
@@ -2725,7 +2725,7 @@ bool Cartridge::loadStateInternal(const uint8_t*& p, const uint8_t* end, uint32_
     valid = savedValid;
     uint16_t savedPrg = 0, savedChr = 0;
     if (!read_u16(p,end,savedPrg) || !read_u16(p,end,savedChr)) return false;
-    if ((ffeRam || mapper==100u || MapperKaiserFds::supported(mapper)) && (savedPrg != prgBankCount || savedChr != chrBankCount)) return false;
+    if ((ffeRam || archivalChrLayout || mapper==100u || mapper==184u || MapperKaiserFds::supported(mapper)) && (savedPrg != prgBankCount || savedChr != chrBankCount)) return false;
     prgBankCount = savedPrg; chrBankCount = savedChr;
     uint8_t mir=0; if (!read_u8(p,end,mir) || (ffeRam && mir > uint8_t(Mirror::ONE_SCREEN_HI))) return false; mirror = vsUniSystem ? Mirror::FOUR_SCREEN : (Mirror)mir;
 
@@ -2774,8 +2774,13 @@ bool Cartridge::loadStateInternal(const uint8_t*& p, const uint8_t* end, uint32_
         prgRam.resize(2048u);
     }
     const size_t configuredChrBytes = chrMemory.size();
-    if (!read_vec(p,end,chrMemory)) return false;
-    if ((MapperKaiserFds::supported(mapper) || mapper==100u) && chrMemory.size()!=configuredChrBytes) return false;
+    if ((mapper==184u || archivalChrLayout) && chrBankCount!=0u) {
+        // The installed CHR ROM is immutable. Reject pre-normalization states
+        // containing a different archival layout instead of replacing it.
+        std::vector<uint8_t> savedChrRom;
+        if (!read_vec(p,end,savedChrRom) || savedChrRom!=chrMemory) return false;
+    } else if (!read_vec(p,end,chrMemory)) return false;
+    if ((MapperKaiserFds::supported(mapper) || archivalChrLayout || mapper==100u || mapper==184u) && chrMemory.size()!=configuredChrBytes) return false;
     if ((mapper == 0u || mapper == 1u || mapper == 155u || mapper == 4u || mapper == 28u) && chrBankCount == 0u) chrMemory.resize(configuredChrBytes, 0);
     if (ffeRam && stateVersion >= 26u && chrMemory.size() != configuredChrBytes) return false;
     if (mapper == 17u || mapper == 6u || mapper == 8u || ffeMagicCard4m) chrMemory.resize(ffeInitialChr.size(),0);

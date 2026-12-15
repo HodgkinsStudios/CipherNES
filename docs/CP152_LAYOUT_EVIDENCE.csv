@@ -1,0 +1,3 @@
+stable_id,original_sha256,reference_id,reference_sha256,stored_chr_bytes,normalized_chr_bytes,bank_bytes,source_bank_order,identical_prg,identical_normalized_file,matching_frames
+M0184-000001,bd64d6e976bbea8388b5874cf10c9dbb42e3e9c9015737fb6d3cecd0efc2c647,M0184-000003,214ba9292d5de52d29a6e2ad3a0162caf95b94caa14b0b167915aa8fb8c3dec6,16384,16384,4096,1;0;3;2,1,1,6
+M0184-000006,b66788e7bd54cd2d8e54001f05748e6ea68522decac9fbf31ce33889f05b91fa,M0184-000008,a7a56f646a5e70a37523ecee619b7431d4c8b9c395a319d95705870f76ba439a,131072,32768,4096,0;2;4;6;1;9;17;25,1,1,6

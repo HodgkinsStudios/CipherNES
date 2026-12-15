@@ -1,4 +1,4 @@
-# Verification history — v0.3.3
+# Verification history — v0.3.4
 
 ## CP149 — v0.3.3 release candidate
 
@@ -162,3 +162,40 @@ One exact FFE mode-3 startup correction. 29 completed isolated replays, 232 fram
 ## CP147 local development verification
 
 One exact MMC3 PRG count correction; six original images with exact same-header nonzero-containing contiguous deletions proven against complete passing references. 115 original loader comparisons (39 problem, 76 references), 114 unchanged; 22 isolated startup replays with 176 framebuffer hashes and 80 unaffected samples. Fresh 103/103 ROM-free regressions, exact AccuracyCoin 147/147, native Linux link, virtual Arcade UI 25/25 and Desktop UI 18/18, resume and documentary validation. [Scope and evidence](PROBLEM_SWEEP_CP147.md).
+
+## CP151 local development verification
+
+Native non-LTO Linux build passed. Sixteen hash-verified original loader replays, one same-header 512-byte deletion proven, three header-mismatched exact payload deletion relations retained unresolved. Documentary and source hygiene validation passed. Prior accuracy and regression scores carried forward, not rerun. [Scope and evidence](PROBLEM_SWEEP_CP151.md).
+
+## CP152 local development verification
+
+38 isolated 600-frame headless runs, two exact original layout recoveries with six of six matching reference framebuffers each, 102 unchanged baseline/final frames for 17 other originals and controls. Fresh exact 147/147 AccuracyCoin, three targeted ROM-free test executables, two original profile and cartridge-state checks. Incremental native core link and documentary validation passed; remaining regression tests and desktop relink not repeated. [Scope and evidence](PROBLEM_SWEEP_CP152.md).
+
+## CP153 local development verification
+
+CP153: 30 original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. 614 of the original 644 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP153.md). 510 framebuffer samples; unchanged core.
+
+## CP154 local development verification
+
+CP154: 100 additional original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. Cumulative 130/644 tested; 514 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP154.md). 1,700 framebuffer samples; unchanged core; fresh headless build.
+
+
+## CP155 local development verification
+
+CP155: 12 additional original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. All 514 pending identities were retrieved and hash-matched, but local execution throughput prevented completing the requested full batch. Cumulative 142/644 tested; 502 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP155.md). 204 framebuffer samples; unchanged core; native headless probe rebuilt. Resumable sweep orchestration regression passed.
+
+## CP156 local development verification
+
+CP156: 121 additional original inconclusive ROMs completed the 30-second passive startup sweep; one new PASS (Flying Warriors (U) [b1], matching known-good reference). Cumulative 263/644 tested; 381 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP156.md). 2057 framebuffer samples; unchanged core; native headless build and resume-tool regression passed.
+
+## CP157 local development verification
+
+CP157: 146 additional original inconclusive ROMs completed the 30-second passive startup sweep; nine new PASS (two each of Ultima - Exodus, Batman 3, Batman Returns and Bram Stoker’s Dracula, plus Hissatsu Shigoto Nin; all 17/17 exact reference frames). Cumulative 409/644 tested; 235 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP157.md). 2482 framebuffer samples; identical headless probe SHA-256 and unchanged core; resume regression passed.
+
+## CP158 local development verification
+
+CP158: 235 additional original inconclusive ROMs completed the 30-second passive startup sweep; 6 new PASS. Cumulative 644/644 tested; 0 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP158.md). 3995 framebuffer samples; unchanged core; identical headless probe and successful resume-tool regression.
+
+## CP159 local development verification
+
+Five exact archival CHR layout recoveries; three confirmed damaged originals. All 85 original graphics failures freshly replayed; five corrected originals match all 40 reference frame hashes; ten controls match all 70 samples. Clean native headless build, 103/103 ROM-free regressions and exact 147/147 AccuracyCoin result. [Evidence](PROBLEM_SWEEP_CP159.md).

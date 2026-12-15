@@ -1,0 +1,2 @@
+stable_id,original_filename,sha256,previous_status,new_status,evidence
+M0017-000041,Sangokushi 2 - Haou no Tairiku (J) [hFFE][p1][b1].nes,19088f0f57d3167e62f3cfa26e31c682a208b7a9b0684783fc63b7eb4b19b269,LOAD_FAIL,BAD_ROM,"CP151: exact same-header passing M0017-000040 prefix, missing final 512 bytes (470 nonzero); fresh loader rejection; no reconstruction."

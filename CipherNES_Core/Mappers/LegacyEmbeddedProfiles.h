@@ -25,8 +25,74 @@ inline constexpr Entry entries[]={
     {50192u,"43d16eab83ad4c39b941747834f02f65aad7dabdfa43b84fed78a0a6e273831c",{0x4e,0x45,0x53,0x1a,0x02,0x04,0x00,0x40,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},{0x4e,0x45,0x53,0x1a,0x01,0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},16400u,24576u}, // CP119 M0064-000008 -> M0000-000903
     {262160u,"bc32c74871a18f3f8a883158c4aa57ab06331f7099eef0f20239fc211d6b1246",{0x4e,0x45,0x53,0x1a,0x08,0x10,0x10,0x40,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},{0x4e,0x45,0x53,0x1a,0x02,0x10,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},98320u,163840u}, // CP119 M0065-000016 -> M0001-001817
 };
-inline bool normalize(const uint8_t* bytes,std::size_t size,std::vector<uint8_t>& out) {
+// Exact archival CHR bank-order profiles. Select complete original banks in
+// verified reference order (including removal of redundant stored copies).
+// No synthesized bytes, no normal mapper behavior changes.
+inline bool selectInterleavedChr184(const uint8_t* bytes,std::size_t size,std::vector<uint8_t>& out) {
+    constexpr std::size_t prgEnd=16u+32768u, bank=4096u;
+    struct Layout { std::size_t storedBanks, usedBanks; const char* sha; unsigned order[8]; };
+    constexpr Layout layouts[]={
+        {32,8,"b66788e7bd54cd2d8e54001f05748e6ea68522decac9fbf31ce33889f05b91fa",{0,2,4,6,1,9,17,25}},
+        {4,4,"bd64d6e976bbea8388b5874cf10c9dbb42e3e9c9015737fb6d3cecd0efc2c647",{1,0,3,2}}
+    };
+    if (!bytes || size<prgEnd) return false;
+    for (const auto& e:layouts) {
+        const uint8_t header[16]={0x4e,0x45,0x53,0x1a,2,uint8_t(e.storedBanks/2),0x81,0xb0,0,0,0,0,0,0,0,0};
+        if (size!=prgEnd+e.storedBanks*bank || std::memcmp(bytes,header,16)!=0) continue;
+        if (ciphernes_image::sha256(bytes,size)!=e.sha) continue;
+        std::vector<uint8_t> view(bytes,bytes+prgEnd);
+        view[5]=uint8_t(e.usedBanks/2);
+        for (std::size_t j=0;j<e.usedBanks;++j) {
+            const auto i=e.order[j]; if(i>=e.storedBanks) return false;
+            view.insert(view.end(),bytes+prgEnd+i*bank,bytes+prgEnd+(i+1u)*bank);
+        }
+        out.swap(view); return true;
+    }
+    return false;
+}
+// Exact archive layouts with a complete set of distinct CHR banks.
+// Repeat only bank bytes already present in the original input, or discard
+// redundant stored copies. The returned view has the independently validated
+// reference geometry. No runtime name checks or mapper behavior overrides.
+inline bool selectArchivalChr(const uint8_t* bytes,std::size_t size,std::vector<uint8_t>& out) {
+    struct Layout {
+        std::size_t size;
+        const char* sha;
+        uint8_t header[16];
+        std::size_t prgEnd, bank, storedBanks, usedBanks;
+        unsigned order[32];
+    };
+    constexpr Layout layouts[]={
+        {204816u, "53d1fe44b282a78c71b3d62c0e27fbe14cc0c9aff3f79bcfe6ead08ec155b68f", {0x4e, 0x45, 0x53, 0x1a, 0x08, 0x09, 0xa0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}, 131088u, 8192u, 9u, 16u, {0, 1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 4, 5, 6, 7}}, // M0010-000003 -> M0010-000006
+        {245776u, "0b343bb81197a4d93e1922b9154649ef6eb59e7277c25f4980e62a1c31d848b0", {0x4e, 0x45, 0x53, 0x1a, 0x08, 0x0e, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}, 131088u, 8192u, 14u, 16u, {0, 1, 2, 3, 4, 5, 2, 3, 6, 7, 8, 9, 10, 11, 12, 13}}, // M0001-000963 -> M0001-000960
+        {245776u, "91553c3983b636565daa63c618bf15854071661a06c0eac871553f9c467a8a2d", {0x4e, 0x45, 0x53, 0x1a, 0x08, 0x0e, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}, 131088u, 8192u, 14u, 16u, {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12, 12, 13}}, // M0001-001971 -> M0001-001975
+        {393232u, "3617e8ce19b4e2d3ae10bc9115483a1db99491e5c6c7ec51a0bd833752c30add", {0x4e, 0x45, 0x53, 0x1a, 0x08, 0x20, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}, 131088u, 4096u, 64u, 32u, {0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62}}, // M0001-002345 -> M0001-002347
+        {376848u, "8ce5471cd73595ed263dced5cee42a85caaed7086dbf0ddb2ec5e23cf0bb3822", {0x4e, 0x45, 0x53, 0x1a, 0x08, 0x1e, 0x43, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}, 131088u, 8192u, 30u, 32u, {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 21, 21, 22, 23, 24, 24, 26, 27, 28, 24}}, // M0004-000392 -> M0004-000394
+    };
     if (!bytes || size<16) return false;
+    for (const auto& e:layouts) {
+        if (size!=e.size || std::memcmp(bytes,e.header,16)!=0) continue;
+        if (e.prgEnd>size || !e.bank || (size-e.prgEnd)%e.bank ||
+            (size-e.prgEnd)/e.bank!=e.storedBanks ||
+            e.usedBanks>sizeof(e.order)/sizeof(e.order[0]) ||
+            (e.usedBanks*e.bank)%8192u || e.usedBanks*e.bank/8192u>255u) continue;
+        if (ciphernes_image::sha256(bytes,size)!=e.sha) continue;
+        std::vector<uint8_t> view(bytes,bytes+e.prgEnd);
+        view[5]=uint8_t(e.usedBanks*e.bank/8192u);
+        view.reserve(e.prgEnd+e.usedBanks*e.bank);
+        for (std::size_t j=0;j<e.usedBanks;++j) {
+            const auto i=e.order[j]; if(i>=e.storedBanks) return false;
+            view.insert(view.end(),bytes+e.prgEnd+i*e.bank,bytes+e.prgEnd+(i+1u)*e.bank);
+        }
+        out.swap(view); return true;
+    }
+    return false;
+}
+inline bool normalize(const uint8_t* bytes,std::size_t size,std::vector<uint8_t>& out,bool* archivalChrLayout=nullptr) {
+    if (archivalChrLayout) *archivalChrLayout=false;
+    if (selectArchivalChr(bytes,size,out)) {if (archivalChrLayout) *archivalChrLayout=true;return true;}
+    if (!bytes || size<16) return false;
+    if (selectInterleavedChr184(bytes,size,out)) return true;
     for (const auto& e:entries) {
         if (size!=e.size || std::memcmp(bytes,e.original,16)!=0) continue;
         if (e.offset<16 || e.offset>size || e.payloadBytes>size-e.offset) continue;
