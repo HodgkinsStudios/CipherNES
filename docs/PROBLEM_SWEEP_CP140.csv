@@ -1,0 +1,2 @@
+stable_id,original_filename,sha256,previous_status,new_status,evidence
+M0017-000022,Ganbare Goemon Gaiden - Kieta Ougon Kiseru (J) [hM17].nes,ed9e9e94c58a8e6f29d039e7dae2b8dd5e2f49a99c69187fb7c0b6b4c1881b62,INCONCLUSIVE,PASS,"Magic Card 4M NES 2.0 mapper 12.1 metadata correction; title, menu and game scene, six original framebuffer samples match explicit-header trial."

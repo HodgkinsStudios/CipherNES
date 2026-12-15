@@ -43,15 +43,15 @@ def csv_rows(name):
 all_roms = unified_rows(read('COMPATIBILITY.md'))
 assert all_roms == csv_rows('ROM_STATUS.csv')
 counts = Counter(r[3] for r in all_roms.values())
-assert counts == Counter(PASS=9747, GRAPHICS_FAIL=97, LOAD_FAIL=187, BAD_ROM=84, INCONCLUSIVE=668)
+assert counts == Counter(PASS=9782, GRAPHICS_FAIL=87, LOAD_FAIL=116, BAD_ROM=154, INCONCLUSIVE=644)
 assert len(all_roms) == 10783
 primary = {h:r[3] for h,r in all_roms.items() if r[2]=='NO_BAD_OR_OVERDUMP_LABEL'}
 flagged = {h:r[3] for h,r in all_roms.items() if r[2]!='NO_BAD_OR_OVERDUMP_LABEL'}
-assert Counter(primary.values()) == Counter(PASS=5584, GRAPHICS_FAIL=29, LOAD_FAIL=16, BAD_ROM=1, INCONCLUSIVE=223)
+assert Counter(primary.values()) == Counter(PASS=5610, GRAPHICS_FAIL=21, LOAD_FAIL=12, BAD_ROM=5, INCONCLUSIVE=205)
 assert rom_rows(read('DUMP_QUALITY.md')) == flagged
 expected_problems = {h:r for h,r in all_roms.items() if r[3]!='PASS'}
 assert unified_rows(read('PROBLEM_ROMS.md')) == csv_rows('ROM_PROBLEMS.csv') == expected_problems
-assert len(expected_problems)==1036
+assert len(expected_problems)==1001
 for name, expected in (
  ('TEST_ROM_RESULTS.csv', Counter(PASS=240, FAIL=5, UNVERIFIED=47)),
  ('PAL_TEST_ROM_RESULTS.csv', Counter(PASS=15, FAIL=1)),
@@ -74,10 +74,17 @@ with (DOCS/'FDS_TEST_ROM_RESULTS.csv').open(encoding='utf-8',newline='') as f:
     fds_expected = Counter((r['path'].removeprefix('nes-test-roms-master/'),r['sha256'],r['status']) for r in csv.DictReader(f))
 assert fds_parsed == fds_expected, 'FDS accuracy table differs from CSV'
 version=(ROOT/'VERSION').read_text().strip()
-assert version == '1.3.2'
-assert len(list((ROOT/'tests').glob('*_test.cpp')))==101
+assert version == '0.3.3'
+assert len(list((ROOT/'tests').glob('*_test.cpp')))==103
+with (DOCS/'CP148_REGRESSION_RESULTS.csv').open(encoding='utf-8', newline='') as f:
+    release_regressions = list(csv.DictReader(f))
+assert len(release_regressions) == 103
+assert {r['test'] for r in release_regressions} == {p.stem for p in (ROOT/'tests').glob('*_test.cpp')}
+assert all(r['result']=='PASS' for r in release_regressions)
+assert not (ROOT/'CHECKPOINT_HANDOFF.txt').exists(), 'Private checkpoint handoff must not be committed'
+assert not (ROOT/'.github/workflows/release-v1.3.2.yml').exists(), 'Retired auto-publishing workflow must be removed'
 readme=(ROOT/'README.md').read_text()
-for token in ('9,747','10,783','90.39%','1,158','952','147 / 147'):
+for token in ('9,782','10,783','90.72%','1,158','847','147 / 147'):
  assert token in readme, token
 from collections import defaultdict
 status_keys = ('PASS', 'GRAPHICS_FAIL', 'LOAD_FAIL', 'BAD_ROM', 'INCONCLUSIVE')
@@ -131,7 +138,214 @@ assert f'All {len(expected_problems)-counts["BAD_ROM"]:,} unresolved ROMs are in
 # Reconcile the entire resweep with current verdicts and changed identities.
 def load(name):
  with (DOCS/name).open(encoding='utf-8',newline='') as f:return list(csv.DictReader(f))
-sweep=load('STARTUP_RESWEEP.csv'); changes=load('STARTUP_VERDICT_CHANGES.csv'); pending=load('INCONCLUSIVE_ROMS.csv')
+# Validate the two newest checkpoint ledgers, then rewind their verdicts for
+# earlier historical assertions. Preserve the final register separately.
+cp147=load('PROBLEM_SWEEP_CP147.csv')
+assert len(cp147)==7 and Counter(r['new_status'] for r in cp147)==Counter(PASS=1,BAD_ROM=6)
+proofs=load('CP147_DAMAGE_EVIDENCE.csv')
+assert len(proofs)==6 and {r['sha256'] for r in proofs}=={r['sha256'] for r in cp147 if r['new_status']=='BAD_ROM'}
+for r in proofs:
+    assert r['same_header']==r['exact_single_deletion']==r['proof']=='1'
+    assert int(r['reference_bytes'])==int(r['required_bytes'])
+    assert int(r['reference_bytes'])-int(r['actual_bytes'])==int(r['deletion_bytes'])>0
+    assert int(r['common_prefix_bytes'])+int(r['common_suffix_bytes'])>=int(r['actual_bytes'])
+    assert int(r['missing_nonzero_bytes'])>0 and all_roms[r['reference_sha256']][3]=='PASS'
+cp147load=load('CP147_LOAD_REPLAY.csv')
+assert len(cp147load)==115 and sum(r['prior_status']=='LOAD_FAIL' for r in cp147load)==39
+assert sum((r['baseline_loaded'],r['baseline_code'])!=(r['post_loaded'],r['post_code']) for r in cp147load)==1
+assert next(r for r in cp147load if r['stable_id']=='M0004-002100')['post_loaded']=='1'
+cp147frames=defaultdict(dict)
+for r in load('CP147_REPLAY_EVIDENCE.csv'):
+    assert all_roms[r['original_sha256']][0]==r['stable_id'] and re.fullmatch(r'[0-9a-f]{64}',r['framebuffer_sha256'])
+    cp147frames[r['run'],r['stable_id']][int(r['frame'])]=r['framebuffer_sha256']
+assert sum(map(len,cp147frames.values()))==176
+assert cp147frames['post','M0004-002100']==cp147frames['explicit','M0004-002100']==cp147frames['post','M0004-002104']
+for run,i in cp147frames:
+    if run=='baseline': assert cp147frames[run,i]==cp147frames['post',i] and len(cp147frames[run,i])==8
+all_roms=dict(all_roms)
+for r in cp147:
+    assert all_roms[r['sha256']][3]==r['new_status'] and r['previous_status']=='LOAD_FAIL'
+    all_roms[r['sha256']]=(*all_roms[r['sha256']][:3],r['previous_status'])
+final_roms = all_roms
+cp146 = load('PROBLEM_SWEEP_CP146.csv')
+assert len(cp146)==1 and cp146[0]['stable_id']=='M0006-000059'
+cp146runs=load('CP146_REPLAY_RESULTS.csv')
+cp146frames=defaultdict(dict)
+assert len(cp146runs)==29 and all(r['exit']=='0' and r['samples']=='8' and r['frame_limit']=='1200' for r in cp146runs)
+for r in load('CP146_REPLAY_EVIDENCE.csv'):
+    assert final_roms[r['original_sha256']][0]==r['stable_id'] and re.fullmatch(r'[0-9a-f]{64}',r['framebuffer_sha256'])
+    k=(r['run'],r['stable_id']); f=int(r['frame']); assert f not in cp146frames[k]; cp146frames[k][f]=r['framebuffer_sha256']
+assert sum(map(len,cp146frames.values()))==232
+for r in cp146runs:
+    i=r['stable_id']; assert final_roms[r['original_sha256']][0]==i and final_roms[r['original_sha256']][3]==r['verdict_after_cp146']
+    if i!='M0006-000059': assert cp146frames['baseline',i]==cp146frames['post',i] and len(cp146frames['post',i])==8
+assert cp146frames['post','M0006-000059']==cp146frames['explicit','M0006-000059'] and len(cp146frames['post','M0006-000059'])==8
+assert cp146frames['baseline','M0006-000059']!=cp146frames['post','M0006-000059']
+cp145 = load('PROBLEM_SWEEP_CP145.csv')
+assert len(cp145)==2
+cp145runs=load('CP145_REPLAY_RESULTS.csv')
+cp145frames=defaultdict(dict)
+assert len(cp145runs)==49 and all(r['exit']=='0' and r['samples']=='8' and r['frame_limit']=='1200' for r in cp145runs)
+for r in load('CP145_REPLAY_EVIDENCE.csv'):
+    assert final_roms[r['original_sha256']][0]==r['stable_id'] and re.fullmatch(r'[0-9a-f]{64}',r['framebuffer_sha256'])
+    k=(r['run'],r['stable_id']); f=int(r['frame']); assert f not in cp145frames[k]; cp145frames[k][f]=r['framebuffer_sha256']
+assert sum(map(len,cp145frames.values()))==392
+cp145ids={r['stable_id'] for r in cp145}
+assert cp145ids=={'M0017-000040','M0017-000042'}
+assert {r['previous_status'] for r in cp145}=={'INCONCLUSIVE','GRAPHICS_FAIL'}
+for r in cp145runs:
+    i=r['stable_id']; assert final_roms[r['original_sha256']][0]==i and final_roms[r['original_sha256']][3]==r['verdict_after_cp145']
+    if i not in cp145ids: assert cp145frames['baseline',i]==cp145frames['post',i] and len(cp145frames['post',i])==8
+for i in cp145ids:
+    assert cp145frames['post',i]==cp145frames['explicit',i] and len(cp145frames['post',i])==8
+    assert cp145frames['baseline',i]!=cp145frames['post',i]
+cp144 = load('PROBLEM_SWEEP_CP144.csv')
+cp143 = load('PROBLEM_SWEEP_CP143.csv')
+assert len(cp144)==1 and len(cp143)==3
+cp144frames=defaultdict(dict)
+cp144runs=load('CP144_REPLAY_RESULTS.csv')
+assert len(cp144runs)==23 and all(r['exit']=='0' and r['samples']=='8' and r['frame_limit']=='1200' for r in cp144runs)
+for r in load('CP144_REPLAY_EVIDENCE.csv'):
+    assert final_roms[r['original_sha256']][0]==r['stable_id'] and re.fullmatch(r'[0-9a-f]{64}',r['framebuffer_sha256'])
+    k=(r['run'],r['stable_id']); f=int(r['frame']); assert f not in cp144frames[k]; cp144frames[k][f]=r['framebuffer_sha256']
+assert sum(map(len,cp144frames.values()))==184
+changed=cp144[0]['stable_id']
+assert changed=='M0245-000006' and cp144[0]['previous_status']=='GRAPHICS_FAIL'
+assert cp144frames['post',changed]==cp144frames['explicit_header_trial',changed]==cp144frames['post','M0245-000017']
+assert len(cp144frames['post',changed])==8
+assert cp144frames['pre',changed]!=cp144frames['post',changed]
+for r in cp144runs:
+    i=r['stable_id']
+    assert final_roms[r['original_sha256']][0]==i and final_roms[r['original_sha256']][3]==r['verdict_after_cp144']
+    if i!=changed: assert cp144frames['pre',i]==cp144frames['post',i] and len(cp144frames['post',i])==8
+cp143frames=defaultdict(dict)
+cp143runs=load('CP143_REPLAY_RESULTS.csv')
+assert len(cp143runs)==35
+for r in load('CP143_REPLAY_EVIDENCE.csv'):
+    assert final_roms[r['original_sha256']][0]==r['stable_id'] and re.fullmatch(r'[0-9a-f]{64}',r['framebuffer_sha256'])
+    k=(r['run'],r['stable_id']); f=int(r['frame']); assert f not in cp143frames[k]; cp143frames[k][f]=r['framebuffer_sha256']
+assert sum(map(len,cp143frames.values()))==304
+assert cp143frames['final2','M0099-000036']==cp143frames['final2','M0099-000037']
+assert cp143frames['final2','M0099-000041']==cp143frames['final2','M0099-000042']
+for r in cp143:
+    assert r['previous_status']=='INCONCLUSIVE' and len(cp143frames['final2',r['stable_id']])==10
+all_roms=dict(final_roms)
+for r in cp146+cp145+cp144+cp143:
+    assert r['new_status']==all_roms[r['sha256']][3]=='PASS' and r['stable_id']==all_roms[r['sha256']][0]
+    all_roms[r['sha256']]=(*all_roms[r['sha256']][:3],r['previous_status'])
+assert Counter(r[3] for r in all_roms.values())==Counter(PASS=9774, GRAPHICS_FAIL=89, LOAD_FAIL=123, BAD_ROM=148, INCONCLUSIVE=649)
+cp142runs=load('CP142_REPLAY_RESULTS.csv')
+cp142frames=load('CP142_REPLAY_EVIDENCE.csv')
+assert len(cp142runs)==39 and len(cp142frames)==266
+assert len({r['stable_id'] for r in cp142runs})==16
+for r in cp142runs:
+    assert all_roms[r['original_sha256']][0]==r['stable_id'] and all_roms[r['original_sha256']][3]==r['verdict']
+    assert int(r['exit'])==0
+for r in cp142frames:
+    assert all_roms[r['original_sha256']][0]==r['stable_id'] and re.fullmatch(r'[0-9a-f]{64}',r['framebuffer_sha256'])
+
+cp141=load('PROBLEM_SWEEP_CP141.csv')
+assert len(cp141)==4
+cp141frames=defaultdict(dict)
+for r in load('CP141_REPLAY_EVIDENCE.csv'):
+    assert all_roms[r['original_sha256']][0]==r['stable_id'] and re.fullmatch(r'[0-9a-f]{64}',r['framebuffer_sha256'])
+    cp141frames[r['run'],r['stable_id']][int(r['frame'])]=r['framebuffer_sha256']
+for r in cp141:
+    i=r['stable_id']; assert r['new_status']==all_roms[r['sha256']][3]=='PASS' and r['previous_status']=='INCONCLUSIVE'
+    assert r['stable_id']==all_roms[r['sha256']][0]
+    assert cp141frames['final',i]==cp141frames['explicit',i] and len(cp141frames['final',i])==14
+
+cp140=load('PROBLEM_SWEEP_CP140.csv')
+assert len(cp140)==1
+cp140frames=defaultdict(dict)
+for r in load('CP140_REPLAY_EVIDENCE.csv'):
+    assert all_roms[r['original_sha256']][0]==r['stable_id'] and re.fullmatch(r'[0-9a-f]{64}',r['framebuffer_sha256'])
+    cp140frames[r['run'],r['stable_id']][int(r['frame'])]=r['framebuffer_sha256']
+for r in cp140:
+    assert r['new_status']==all_roms[r['sha256']][3]=='PASS' and r['previous_status']=='INCONCLUSIVE'
+    assert r['stable_id']==all_roms[r['sha256']][0]
+assert cp140frames['final','M0017-000022']==cp140frames['mapper12_1','M0017-000022'] and len(cp140frames['final','M0017-000022'])==6
+
+cp139=load('PROBLEM_SWEEP_CP139.csv')
+assert len(cp139)==2 and len({r['sha256'] for r in cp139})==2
+cp139frames=defaultdict(dict)
+for r in load('CP139_REPLAY_EVIDENCE.csv'):
+    assert all_roms[r['original_sha256']][0]==r['stable_id'] and re.fullmatch(r'[0-9a-f]{64}',r['framebuffer_sha256'])
+    cp139frames[r['run'],r['stable_id']][int(r['frame'])]=r['framebuffer_sha256']
+for r in cp139:
+    assert r['new_status']==all_roms[r['sha256']][3]=='PASS' and r['previous_status']=='INCONCLUSIVE'
+    assert r['stable_id']==all_roms[r['sha256']][0]
+assert cp139frames['final','M0016-000067']==cp139frames['explicit','M0016-000067'] and len(cp139frames['final','M0016-000067'])==6
+assert 2400 in cp139frames['final','M0015-000013']
+
+cp138=load('PROBLEM_SWEEP_CP138.csv')
+assert len(cp138)==3 and len({r['sha256'] for r in cp138})==3
+cp138frames=defaultdict(dict)
+for r in load('CP138_REPLAY_EVIDENCE.csv'):
+    assert all_roms[r['original_sha256']][0]==r['stable_id'] and re.fullmatch(r'[0-9a-f]{64}',r['framebuffer_sha256'])
+    cp138frames[r['run'],r['stable_id']][int(r['frame'])]=r['framebuffer_sha256']
+for r in cp138:
+    assert r['new_status']==all_roms[r['sha256']][3]=='PASS' and r['previous_status']=='INCONCLUSIVE'
+    assert r['stable_id']==all_roms[r['sha256']][0]
+    i=r['stable_id']; assert cp138frames['final',i]==cp138frames['after',i] and len(cp138frames['final',i])==6
+    assert cp138frames['final',i]!=cp138frames['frames',i]
+
+cp137=load('PROBLEM_SWEEP_CP137.csv')
+assert len(cp137)==2 and len({r['sha256'] for r in cp137})==2
+cp137frames=defaultdict(dict)
+for r in load('CP137_REPLAY_EVIDENCE.csv'):
+    assert all_roms[r['original_sha256']][0]==r['stable_id'] and re.fullmatch(r'[0-9a-f]{64}',r['framebuffer_sha256'])
+    cp137frames[r['run'],r['stable_id']][int(r['frame'])]=r['framebuffer_sha256']
+for r in cp137:
+    assert r['new_status']==all_roms[r['sha256']][3]=='PASS' and r['previous_status']=='INCONCLUSIVE'
+    assert r['stable_id']==all_roms[r['sha256']][0]
+    a=cp137frames['controls_idle',r['stable_id']]; b=cp137frames['controls_input',r['stable_id']]
+    assert set(a)==set(b)==set(range(60,361,60)) and a[60]==b[60] and a[360]!=b[360]
+
+cp136=load('PROBLEM_SWEEP_CP136.csv')
+assert len(cp136)==4 and len({r['sha256'] for r in cp136})==4
+assert all(r['new_status']==all_roms[r['sha256']][3]=='PASS' and r['stable_id']==all_roms[r['sha256']][0] for r in cp136)
+cp136frames=defaultdict(dict)
+for r in load('CP136_REPLAY_EVIDENCE.csv'):
+    assert all_roms[r['original_sha256']][0]==r['stable_id']
+    cp136frames[r['run'],r['stable_id']][int(r['frame'])]=r['framebuffer_sha256']
+for r in cp136:
+    assert cp136frames['final',r['stable_id']]==cp136frames['base' if r['reference_run']=='baseline' else r['reference_run'],r['stable_id']]
+    assert len(cp136frames['final',r['stable_id']])==6
+assert cp136frames['input_a','M0002-000486'][540]!=cp136frames['input_idle','M0002-000486'][540]
+cp131=load('PROBLEM_SWEEP_CP131.csv')
+assert len(cp131)==1
+assert all(r['new_status']==all_roms[r['sha256']][3]=='PASS' and r['stable_id']==all_roms[r['sha256']][0] for r in cp131)
+current_roms=final_roms
+all_roms=dict(all_roms)
+cp132=load('PROBLEM_SWEEP_CP132.csv')
+assert len(cp132)==2 and len({r['sha256'] for r in cp132})==2
+assert all(r['new_status']==all_roms[r['sha256']][3]=='PASS' and r['stable_id']==all_roms[r['sha256']][0] and r['samples']==r['matching_experimental_samples']=='10' for r in cp132)
+cp134=load('PROBLEM_SWEEP_CP134.csv')
+assert len(cp134)==8 and len({r['sha256'] for r in cp134})==8
+assert all(r['new_status']==all_roms[r['sha256']][3]=='PASS' and r['stable_id']==all_roms[r['sha256']][0] and r['samples']==r['matching_experimental_samples']=='10' for r in cp134)
+cp134_frames=defaultdict(dict)
+for r in load('CP134_REPLAY_EVIDENCE.csv'):
+    assert r['original_sha256'] in all_roms and all_roms[r['original_sha256']][0]==r['stable_id']
+    assert re.fullmatch(r'[0-9a-f]{64}',r['framebuffer_sha256'])
+    cp134_frames[r['run'],r['stable_id']][int(r['frame'])]=r['framebuffer_sha256']
+for ident in {i for _,i in cp134_frames}:
+    final=cp134_frames['final',ident]
+    reference=cp134_frames['explicit_mapper100_experiment' if ident in {r['stable_id'] for r in cp134} else 'baseline',ident]
+    assert set(final)==set(range(60,601,60)) and final==reference
+for r in cp131+cp132+cp134+cp136+cp137+cp138+cp139+cp140+cp141: all_roms[r['sha256']]=(*all_roms[r['sha256']][:3],r['previous_status'])
+cp135=load('CP135_DAMAGE_VERDICTS.csv')
+assert len(cp135)==64 and len({r['sha256'] for r in cp135})==64
+for r in cp135:
+    assert all_roms[r['sha256']][3]==r['new_status']=='BAD_ROM' and r['previous_status']=='LOAD_FAIL'
+    assert int(r['actual_bytes'])<int(r['required_bytes']) and r['passing_exact_header_prefix_hashes']
+    assert all(current_roms[h][3]=='PASS' for h in r['passing_exact_header_prefix_hashes'].split(';'))
+    all_roms[r['sha256']]=(*all_roms[r['sha256']][:3],r['previous_status'])
+sweep=load('STARTUP_RESWEEP.csv'); cumulative_changes=load('STARTUP_VERDICT_CHANGES.csv'); pending=load('INCONCLUSIVE_ROMS.csv')
+changes=[r for r in cumulative_changes if r['verification_record'].startswith('verification record ')]
+for name,ledger in [('CP143',cp143),('CP144',cp144),('CP145',cp145),('CP146',cp146),('CP147',cp147)]:
+    assert {(r['sha256'],r['previous_status'],r['new_status']) for r in cumulative_changes if r['verification_record']==name}=={(r['sha256'],r['previous_status'],r['new_status']) for r in ledger}
+assert len(cumulative_changes)==len(changes)+len(cp143)+len(cp144)+len(cp145)+len(cp146)+len(cp147)
 assert len(sweep)==1158 and len({r['sha256'] for r in sweep})==1158
 later=load('CONVERSION_VERDICT_CHANGES_CP122.csv')
 assert len(later)==13 and len({r['sha256'] for r in later})==13
@@ -192,12 +406,15 @@ assert {r['sha256'] for r in pending}=={h for h,r in all_roms.items() if r[3]=='
 assert '\n## v1.3.1\n' in read('CHANGELOG.md')
 assert f'CipherNES Core {version}' in (ROOT/'CipherNES_Core/ciphernes_core.cpp').read_text()
 assert f'Version {version}' in (ROOT/'CipherNES_Ubuntu/main_ubuntu.cpp').read_text()
-workflow = (ROOT/'.github/workflows/release-v1.3.2.yml').read_text()
+workflow = (ROOT/'.github/workflows/release-v0.3.3.yml').read_text()
 assert 'workflow_dispatch:' in workflow and 'inputs.confirm_release == true' in workflow
 assert 'refs/heads/main' in workflow and 'default: false' in workflow
-assert 'gh release create v1.3.2' in workflow and '1.3.1' not in workflow
+assert 'gh release create v0.3.3' in workflow and '--prerelease --latest=false' in workflow and '  push:' in workflow and 'branches: [main]' in workflow
+assert '\n## v0.3.3 — December 14, 2026 (release candidate)\n' in read('CHANGELOG.md')
+assert 'The next planned version, v1.3.3, is now v0.3.3' in read('CHANGELOG.md')
+assert 'v1.3.2' not in workflow and 'v1.3.1' not in workflow
 assert '\n## v1.3.2\n' in read('CHANGELOG.md')
-assert '952 active unresolved' in read('README.md')
+assert '847 active unresolved' in read('README.md')
 assert '24 / 28 (current release candidate)' in accuracy
 assert '1.3.2-dev' not in readme
 
@@ -214,4 +431,15 @@ for path in ROOT.rglob('*'):
   assert f.read(4) != b'\x7fELF',path
  if path.suffix in {'.md','.csv','.tsv'}:
   assert 'https://drive.google.com/' not in path.read_text() and '/mnt/data/' not in path.read_text(),path
-print(f'{version} (CP130 release candidate): 10,783 identities, 1,158 historical resweep entries, 80 historical verdict changes, 45 new passes, 668 inconclusive; documentary and source hygiene checks PASS')
+# CP133: every outstanding load failure has an exact identity and a reproducible rejection.
+with (DOCS/'CP133_LOAD_AUDIT.csv').open(encoding='utf-8') as f: load_audit=list(csv.DictReader(f))
+with (DOCS/'CP133_LOADER_REPLAY.csv').open(encoding='utf-8') as f: load_replay=list(csv.DictReader(f))
+load_set={h for h,r in all_roms.items() if r[3]=='LOAD_FAIL'}
+assert len(load_audit)==len(load_replay)==len(load_set)==187
+assert {r['sha256'] for r in load_audit}=={r['sha256'] for r in load_replay}==load_set
+assert Counter(r['finding'] for r in load_audit)==Counter(DECLARED_PAYLOAD_SHORT=140,TRAINER_OR_PAYLOAD_SHORT=44,RAW_GEOMETRY_COMPLETE=2,INVALID_RAW_HEADER=1)
+assert Counter(r['diagnostic_code'] for r in load_replay)==Counter({'3':140,'4':44,'6':1,'5':1,'2':1})
+assert all(r['loaded']=='0' and all_roms[r['sha256']][0]==r['stable_id'] for r in load_replay)
+assert sum(bool(r['passing_exact_header_prefix_hashes']) for r in load_audit)==64
+assert all(not r['passing_full_stored_payload_hashes'] for r in load_audit)
+print(f'{version} (CP149 release preparation): 10,783 identities, 1,158 historical resweep entries, 80 historical verdict changes, 80 new passes since v1.3.1, 644 inconclusive; documentary and source hygiene checks PASS')

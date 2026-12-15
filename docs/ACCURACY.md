@@ -1,4 +1,4 @@
-# CipherNES v1.3.2 — Hardware accuracy and diagnostics
+# CipherNES v0.3.3 — Hardware accuracy and diagnostics
 
 [Documentation](README.md) · [Reproduction harnesses](../tests/accuracy/README.md)
 
@@ -36,7 +36,7 @@ AccuracyCoin does not establish complete hardware accuracy. The screenshot is th
 
 ## Verification scope
 
-The v1.3.2 release candidate reproduces the exact AccuracyCoin reference at CP130 on both fresh non-LTO and optimized LTO cores. The primary diagnostic register is cumulative: 240 PASS, 5 FAIL, 47 UNVERIFIED (240/245 scored); PAL 15 PASS, 1 FAIL; FDS 2 PASS with user-supplied firmware. Two TV diagnostics require experimental composite output. These are scoped results, not a universal hardware-accuracy percentage or a new complete diagnostic resweep. See [verification history](VERIFICATION_HISTORY.md).
+The v0.3.3 release candidate retains the CP147 hardware implementation. CP148 freshly reproduced the exact AccuracyCoin reference (6,000 NTSC frames, both non-LTO and optimized LTO builds) and passed 103/103 assertions-enabled ROM-free regressions. CP149 relinked the optimized version-only build and freshly reproduced the same AccuracyCoin framebuffer; ROM-free regression counts carry forward from CP148. Historical CP130 v1.3.2 verification covered both non-LTO and optimized LTO cores. The primary diagnostic register is cumulative: 240 PASS, 5 FAIL, 47 UNVERIFIED (240/245 scored); PAL 15 PASS, 1 FAIL; FDS 2 PASS with user-supplied firmware. Two TV diagnostics require experimental composite output. These are scoped results, not a universal hardware-accuracy percentage or a new complete diagnostic resweep. See [verification history](VERIFICATION_HISTORY.md).
 
 ## Extended test ROM register — NTSC-focused
 
@@ -424,3 +424,15 @@ CP129: five exact-image partially redirected JF conversions (mapper 66 archival 
 ## v1.3.2 final local release verification
 
 The original AccuracyCoin ROM hash was independently checked; both fresh build configurations completed 6,000 frames with the recorded Start input and reproduced SHA-256 `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1`. All 101 ROM-free regressions passed against the fresh non-LTO core. The Markdown primary/PAL/FDS register identities and verdicts reconcile exactly with their CSV records. Other diagnostic results are carried forward, not newly recertified. See [verification history](VERIFICATION_HISTORY.md#v132-release-preparation-cp130-december-13-2026).
+
+### CP131 local profile verification
+
+The final non-LTO core reproduced the exact 6,000-frame AccuracyCoin reference framebuffer SHA-256 `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1`. The assertions-enabled power-on RAM identity regression passed, including the exact newly profiled original and negative header/size/payload controls. Historical diagnostic and 101-ROM-free-suite results are carried forward; only the targeted regression and AccuracyCoin were freshly run. See [CP131 findings](PROBLEM_SWEEP_CP131.md).
+
+CP138: Bandai EEPROM acknowledgment correction verified by new C01/C02 register-level test with mid-ACK state restoration, actual write and busy polling. 102/102 ROM-free tests and exact AccuracyCoin 6,000-frame reference; physical EEPROM timing remains unverified. [Evidence](PROBLEM_SWEEP_CP138.md).
+
+CP139: explicit mapper 163 synthetic board and loader regression, 103/103 ROM-free tests, exact 6,000-frame AccuracyCoin reference hash. [Scope](PROBLEM_SWEEP_CP139.md).
+
+CP143: 103/103 ROM-free regressions freshly passed, exact 6000-frame AccuracyCoin reference (147/147), and resumable startup integration passed. Three exact legacy Vs. metadata corrections verified on original images; native desktop link and virtual Arcade UI 25/25 and Desktop UI 18/18 passed; physical testing outstanding. [Evidence](PROBLEM_SWEEP_CP143.md).
+
+CP144: fresh 103/103 ROM-free regressions and exact AccuracyCoin 6000-frame reference (147/147); one verified exact duplicated PRG geometry correction and 80/80 unaffected original framebuffer samples. [Evidence](PROBLEM_SWEEP_CP144.md).

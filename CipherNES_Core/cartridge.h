@@ -4,6 +4,7 @@
 #include <memory>
 #include <string>
 #include <vector>
+#include "rom_load_diagnostic.h"
 
 class Mapper;
 class VsDualMachine;
@@ -23,6 +24,12 @@ public:
     ~Cartridge();
 
     bool imageValid() const { return valid; }
+    CIPHERNES_RomLoadDiagnostic loadDiagnostic() const {
+        if (valid) return {};
+        auto result = diagnostic;
+        if (mapperDecoded) result.mapper = mapper;
+        return result;
+    }
     bool defaultsToZeroPowerOnRam() const { return zeroPowerOnRamDefault; }
     uint16_t mapperId() const { return mapper; }
     uint16_t prgBanks() const { return prgBankCount; }
@@ -114,6 +121,8 @@ private:
     Cartridge(const std::string& nesFilePath, const std::string& saveIdentityPath, bool pairedMode,
               const std::vector<uint8_t>* suppliedImage = nullptr, uint8_t absentPrgMask = 0, bool absentChr = false, bool raidPrimary = false);
     bool valid = false;
+    bool mapperDecoded = false;
+    CIPHERNES_RomLoadDiagnostic diagnostic{CIPHERNES_ROM_LOAD_IO};
     bool zeroPowerOnRamDefault = false;
     bool familyKeyboardDefault = false;
     std::string vsSha256;

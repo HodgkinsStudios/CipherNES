@@ -4,7 +4,7 @@
 
 ## Run a published binary
 
-Download the [Linux x86-64 release](https://github.com/HodgkinsStudios/CipherNES/releases/latest) and its `SHA256SUMS.txt`. To verify a downloaded archive, run `sha256sum CipherNES-v1.3.2-linux-x86_64.zip` (substitute the actual downloaded version) and compare the result with the corresponding checksum. Extract the verified archive, enter its directory and run `./run_ciphernes.sh`. No compiler is required. On Ubuntu 24.04 install `libsdl2-2.0-0`, `zlib1g` and optionally `libcairo2` for antialiased interface text and `libgtk-3-0t64` for the native chooser. For older distributions with incompatible system libraries, build locally.
+Download the [Linux x86-64 release](https://github.com/HodgkinsStudios/CipherNES/releases/latest) and its `SHA256SUMS.txt`. To verify a downloaded archive, run `sha256sum CipherNES-v0.3.3-linux-x86_64.zip` (substitute the actual downloaded version) and compare the result with the corresponding checksum. Extract the verified archive, enter its directory and run `./run_ciphernes.sh`. No compiler is required. On Ubuntu 24.04 install `libsdl2-2.0-0`, `zlib1g` and optionally `libcairo2` for antialiased interface text and `libgtk-3-0t64` for the native chooser. For older distributions with incompatible system libraries, build locally.
 
 ## Build from source
 
@@ -39,11 +39,11 @@ For FDS, place an owner-supplied, legally obtained **8192-byte** `disksys.rom` i
 
 Run `python3 tests/runtime_storage_check.py build/ubuntu/bin/CipherNES` to check the fixed default data root, existing data preservation, battery saves, ZIP extraction cleanup, and relative CLI output/override paths in a disposable home directory.
 
-Run `CIPHERNES_JOBS=4 bash tests/build_all_regressions.sh` for all 101 ROM-free hardware/runtime tests. Each executable runs in a fresh working directory. Run `bash tests/build_zapper_test.sh` for the focused Zapper regression. These use a non-LTO build. See [accuracy](ACCURACY.md) for exact-hash external test-ROM evidence and [diagnostic harnesses](../tests/accuracy/README.md) for reproduction.
+Run `CIPHERNES_JOBS=4 bash tests/build_all_regressions.sh` for all 103 ROM-free hardware/runtime tests. Each executable runs in a fresh working directory. Run `bash tests/build_zapper_test.sh` for the focused Zapper regression. These use a non-LTO build. See [accuracy](ACCURACY.md) for exact-hash external test-ROM evidence and [diagnostic harnesses](../tests/accuracy/README.md) for reproduction.
 
 ## Release automation
 
-The `.github/workflows/release-v1.3.2.yml` workflow runs on main when this version-specific workflow is added or changed, and supports confirmed manual dispatch on main. It validates the version and documentation, runs the ROM-free regressions, builds and packages the selected commit on Ubuntu 24.04 x86-64, and publishes Linux and source ZIPs with SHA-256 checksums. Manual dispatch requires an explicit confirmation input; existing releases or tags are not overwritten. External ROM fixtures are not bundled or executed by public CI. No remote workflow was run during local preparation. See [verification history](VERIFICATION_HISTORY.md) for release checks. Local builds are not a substitute for the Ubuntu 24.04 CI package.
+The `.github/workflows/release-v0.3.3.yml` workflow runs on an authorized main-branch version/workflow push, or on a confirmed manual dispatch on main. It validates the version and documentation, runs the ROM-free regressions, builds and packages the selected commit on Ubuntu 24.04 x86-64, and publishes Linux and source ZIPs with SHA-256 checksums. Existing releases or tags are not overwritten. On successful publication, the workflow marks v0.3.3 as a pre-release (not latest), preserving the previous stable release. If the v0.3.3 tag already exists, publication must be resolved manually without rewriting history. External ROM fixtures are not bundled or executed by public CI. No remote workflow was run during local preparation. See [verification history](VERIFICATION_HISTORY.md) for release checks. Local builds are not a substitute for the Ubuntu 24.04 CI package.
 
 ## Source hygiene
 

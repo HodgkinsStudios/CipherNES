@@ -4,7 +4,7 @@
 
 [Documentation index](README.md) · [Build guide](BUILDING.md) · [Accuracy](ACCURACY.md)
 
-This reference describes the native core, desktop boundary and supported hardware behavior in v1.3.2. Board registration is not equivalent to full compatibility.
+This reference describes the native core, desktop boundary and supported hardware behavior in v0.1. Board registration is not equivalent to full compatibility.
 
 | Component | Location | Responsibility |
 | --- | --- | --- |
@@ -196,6 +196,22 @@ API 23 introduced (retained in API 24) combined and split Vs. DualSystem loading
 
 Mapper 188 uses ordinary fixed 8 KiB CHR RAM, active-low buttons and a one-bit ADC on CPU D0-D2; D3-D7 retain open bus. API 24 exposes the digital input and state v28 packs it into previously unused bits of the mapper mirror byte. See [Karaoke Studio](KARAOKE_STUDIO.md).
 
-### v1.3.2 cartridge conversions
+### Cartridge conversions (introduced during v1.3.2 development)
 
 See [conversion support](CONVERSION_SUPPORT.md) for discrete FDS conversion boards, mapper 100 and CHR RAM fixes; [CP125](PROBLEM_SWEEP_CP125.md), [CP126](PROBLEM_SWEEP_CP126.md), [CP128](PROBLEM_SWEEP_CP128.md) and [CP129](PROBLEM_SWEEP_CP129.md) document exact-image archival profiles. The CP129 legacy JF latch accepts writes in both $6000–$7FFF and $8000–$FFFF and preserves four CHR bank bits; ordinary mapper 66 is unaffected. These profiles are not claims of physically verified cartridge hardware.
+
+## Nanjing FC-001 (mapper 163, submapper 0)
+
+CP139 adds explicit mapper 163 PRG banking, resolved protection bit feedback, PPU address-edge CHR latch, battery work RAM and state, for supported 512 KiB/1 MiB/2 MiB PRG and 8 KiB CHR RAM layouts. The voice variant is unsupported. ROM-free direct and loader tests pass; no archival image is automatically remapped to 163. See [CP139 evidence](PROBLEM_SWEEP_CP139.md).
+
+CP143: exact full-header/size/SHA-256 profiles restore the missing Vs. console flag semantics and RP2C04-0004 RGB PPU for three mapper-99 legacy VS SMB/VS Blink images. Reuses the existing four-screen, mirrored 2 KiB RAM and cabinet IO model; no payload changes, no fallback for unidentified home images. [Evidence](PROBLEM_SWEEP_CP143.md).
+
+CP144: verified full-image mapper-245 legacy profile suppresses the falsely declared CHR-ROM count where both PRG-sized halves exactly match a known passing CHR-RAM original. Original bytes are untouched and existing mapper-245 CHR-RAM wiring is reused. [Evidence](PROBLEM_SWEEP_CP144.md).
+
+### CP145 legacy FFE metadata
+
+Exact size/header/SHA-256 profiles in `LegacyPayloadProfiles.h` select existing mapper 17.1 trainer placement or mapper 6.1 PRG geometry for verified archival conversions. Generic mapper 17/6 defaults and explicit NES 2.0 inputs remain unchanged. [Replay evidence](PROBLEM_SWEEP_CP145.md).
+
+### CP146 FFE inverted UNROM initialization
+
+A size/header/SHA-256 scoped profile selects existing mapper 6 submapper 3 for a verified legacy conversion that uses the inverted UNROM latch mode. No mapper logic, ROM bytes or generic default altered. [Evidence](PROBLEM_SWEEP_CP146.md).

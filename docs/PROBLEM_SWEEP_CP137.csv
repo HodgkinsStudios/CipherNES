@@ -1,0 +1,3 @@
+stable_id,original_filename,sha256,previous_status,new_status,evidence
+M0000-000183,Battletank 2000 (PD).nes,f602158b1657c503651dfadb59f9492532ec064c54e82f0dd02760e7410a7d5b,INCONCLUSIVE,PASS,Stored image displays JOUST title and enters recognizable gameplay after Start; archive name disagrees with contents; exact original SHA rechecked.
+M0000-001061,Maze Demo (PD).nes,04d9108f16e43470d30bae375471e0aa18a178adab3be470d5f3985dc59fc922,INCONCLUSIVE,PASS,Stored image displays Pong-style paddle and ball gameplay; same 60-frame initial sample; directional input changes left-edge paddle relative to idle; archive name disagrees with contents; exact original SHA rechecked.

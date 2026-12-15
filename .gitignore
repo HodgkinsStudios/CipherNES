@@ -71,3 +71,8 @@ __pycache__/
 *.7z.*
 *.zip.*
 *.part[0-9]*
+
+# Private checkpoint handoff and checksum bundles
+/CHECKPOINT_HANDOFF.txt
+/CP*_HANDOFF.txt
+/CP*_SHA256SUMS.txt

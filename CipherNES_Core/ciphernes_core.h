@@ -1,5 +1,6 @@
 #pragma once
 #include <cstdint>
+#include "rom_load_diagnostic.h"
 
   #define CIPHERNES_API extern "C" __attribute__((visibility("default")))
 
@@ -38,6 +39,10 @@ CIPHERNES_API int  ciphernes_load_rom(CIPHERNES_Handle* h, const char* nes_file_
 // copies all required bytes before returning. virtual_path is used only as the
 // display/save identity (for example, an original .gb path); no persistent .nes file is kept.
 CIPHERNES_API int  ciphernes_load_rom_image(CIPHERNES_Handle* h, const uint8_t* image_data, uint32_t image_bytes, const char* virtual_path);
+// Additive API: reports only the last single-image file/memory load attempt.
+// Returns 0 for null arguments, otherwise 1 (including successful loads).
+CIPHERNES_API int ciphernes_get_last_rom_load_diagnostic(const CIPHERNES_Handle* h, CIPHERNES_RomLoadDiagnostic* out);
+CIPHERNES_API const char* ciphernes_rom_load_code_text(uint32_t code);
 CIPHERNES_API void ciphernes_unload_rom(CIPHERNES_Handle* h);
 
 // Soft reset = like pressing reset button; Hard reset = power-cycle-ish

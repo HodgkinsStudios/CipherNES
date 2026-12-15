@@ -1,0 +1,3 @@
+stable_id,original_filename,sha256,previous_status,new_status,evidence
+M0017-000040,Sangokushi 2 - Haou no Tairiku (J) [hFFE][p1].nes,7caa9427325850af323ae47f637f7bee2646c64a90142c029492cf5911aec5df,INCONCLUSIVE,PASS,"CP145: verified mapper 17.1 trainer address $5D00; title, level and ruler selection, strategy map; 8/8 explicit-header framebuffer matches."
+M0017-000042,Satomi Hakkenden (J) [hM17].nes,ee053829de18100456175968967d68878a9c974a536b049f87fdb0a7ffdd96df,GRAPHICS_FAIL,PASS,"CP145: verified mapper 6.1 256 KiB PRG geometry; second 128 KiB is graphics data accessed through 2M PRG banking, not separate CHR-ROM; title, name entry and opening scene; 8/8 explicit-header framebuffer matches."

@@ -7,9 +7,10 @@
 #include <sstream>
 #include <string>
 int main(int argc,char** argv) {
-    if (argc < 2 || argc > 3) {std::cerr << "usage: input_sequence_probe ROM [pal|dendy|ntsc]\n";return 2;}
+    if (argc < 2 || argc > 4) {std::cerr << "usage: input_sequence_probe ROM [pal|dendy|ntsc] [auto|zero|pattern]\n";return 2;}
     auto* h=ciphernes_create(); if(!h)return 2;
-    if(argc==3){std::string region=argv[2]; if(region!="pal" && region!="dendy" && region!="ntsc"){ciphernes_destroy(h);return 2;} ciphernes_set_timing_region(h,region=="dendy"?2:region=="pal"?1:0);}
+    if(argc>=3){std::string region=argv[2]; if(region!="pal" && region!="dendy" && region!="ntsc"){ciphernes_destroy(h);return 2;} ciphernes_set_timing_region(h,region=="dendy"?2:region=="pal"?1:0);}
+    if(argc==4){std::string profile=argv[3];if(profile!="auto" && profile!="zero" && profile!="pattern"){ciphernes_destroy(h);return 2;}if(!ciphernes_set_power_on_ram_profile(h,profile=="zero"?CIPHERNES_RAM_POWER_ZERO:profile=="pattern"?CIPHERNES_RAM_POWER_FAMICOM_PATTERN:CIPHERNES_RAM_POWER_AUTO)){ciphernes_destroy(h);return 2;}}
     if(!ciphernes_load_rom(h,argv[1])){ciphernes_destroy(h);return 3;}
     uint64_t frame=0;int16_t audio[4096];std::string line;int rc=0;
     while(std::getline(std::cin,line)) {

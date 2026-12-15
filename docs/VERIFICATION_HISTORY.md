@@ -1,4 +1,12 @@
-# Verification history — v1.3.2
+# Verification history — v0.3.3
+
+## CP149 — v0.3.3 release candidate
+
+Supersedes the unpublished CP148 version proposal; the planned v1.3.3 is now v0.3.3 (major number only). The only C++ changes are the core and About-screen version strings. Verified unchanged compilation inputs before reusing CP148 optimized core objects, rebuilt the version translation unit and relinked the native frontend. Fresh optimized AccuracyCoin probe: 6,000 NTSC frames, exact SHA-256 `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1` (147/147); virtual desktop 18/18, arcade 25/25, runtime storage and resume integration passed. The 103/103 ROM-free regression ledger is carried forward from CP148, not freshly rerun. All prior CSV registers and historical changelog entries are byte-identical. No full ROM collection resweep, physical desktop or hosted CI verification. No GitHub modification.
+
+## CP148 — Release preparation
+
+CP148 was a release-preparation pass (its proposed public label was subsequently superseded). The release candidate is a version-number reset of the independently verified CP147 source, not an older emulator. Historical release and checkpoint records below remain intact. Core API 24 and save-state format 28 are unchanged. No new ROM verdicts; the entire compatibility and diagnostic CSV archive is byte-identical to CP147 (except the new CP148 regression ledger). The fresh local verification is scoped to a native Linux x86-64 build: 103/103 ROM-free tests, AccuracyCoin 147/147 (6,000 NTSC frames, final framebuffer SHA-256 `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1`), desktop UI 18/18 and arcade UI 25/25 using SDL dummy video/audio, isolated runtime storage checks and resumable startup integration. [Regression ledger](CP148_REGRESSION_RESULTS.csv). No fresh full-collection resweep, physical-display or full-game certification. Both native non-LTO and default optimized LTO builds completed; optimized runtime-storage and virtual desktop/arcade tests also passed. The optimized AccuracyCoin probe reproduced the same exact 6,000-frame framebuffer SHA-256. GitHub publication remains pending authorization.
 
 ## Historical v1.3.1 startup resweep (December 13, 2026)
 
@@ -86,3 +94,71 @@ CP129: five exact-image partially redirected JF conversions (mapper 66 archival 
 | Markdown/CSV register reconciliation and source hygiene | PASS |
 
 The cumulative compatibility register is unchanged from CP129: 9,747 PASS, 97 graphics failures, 187 load failures, 668 inconclusive, 84 confirmed damaged originals (10,783 total). No new ROM verdicts or hardware behavior changes in release preparation. The exact diagnostic ROM SHA-256 and framebuffer reference are in [Accuracy](ACCURACY.md). Physical display/audio/controller testing, a full diagnostic/ROM-collection resweep and official Ubuntu 24.04 CI execution remain outstanding. The source is prepared for publication but no GitHub action, tag or release has been created by this preparation.
+
+## CP131 local development verification
+
+One new startup-equivalent PASS (YY-SMB2 B1 [a1]), automatic exact SHA-256 zero-RAM profile; five exact movement replay matches, five explicit override matches and five unchanged sibling-control matches. Title-logo defect remains. Fresh baseline non-LTO build, final incremental core/desktop link, targeted identity regression and exact AccuracyCoin 6,000-frame reference PASS. Other historical regressions not recertified here. See [CP131 findings](PROBLEM_SWEEP_CP131.md).
+
+## CP132 local development verification
+
+Two new exact-image mapper-100 conversion profiles; 20/20 framebuffer samples match explicit header experiments. Fresh baseline and final 101/101 isolated ROM-free regressions, non-LTO desktop build and exact final AccuracyCoin 6,000-frame hash PASS. See [CP132 findings](PROBLEM_SWEEP_CP132.md).
+
+## CP133 local development verification
+
+All 187 LOAD_FAIL originals replayed with structured reasons; fresh non-LTO native build, all 101 ROM-free regression executables and exact 6,000-frame AccuracyCoin reference PASS. No new startup verdicts. [Audit and limits](LOAD_DIAGNOSTICS_CP133.md).
+
+## CP134 local development verification
+
+Eight new exact-image legacy mapper-100 startup passes, 170 final framebuffer samples checked against experimental or baseline results, 101/101 ROM-free tests, native build and exact AccuracyCoin reference PASS. [CP134 evidence and scope](PROBLEM_SWEEP_CP134.md).
+
+## CP135 local development verification
+
+Native build PASS; 15 default and ten completed alternate RAM replays; 64 existing verified truncation findings reconciled. Core unchanged, historical regression/AccuracyCoin carried forward. [CP135 scope](PROBLEM_SWEEP_CP135.md).
+
+## CP136 local development verification
+
+Native non-LTO build and final desktop relink PASS; 101/101 isolated ROM-free regression executables and exact 6000-frame AccuracyCoin reference reproduced. Four additional startup passes; 15 final problem replays and 90 framebuffer comparisons. [CP136 scope](PROBLEM_SWEEP_CP136.md) · [Regression ledger](CP136_REGRESSION_RESULTS.csv).
+
+## CP137 local development verification
+
+Native non-LTO desktop build and headless probes passed; two new startup passes, 58 completed replays. No hardware changes; prior CP136 AccuracyCoin and regression results carried forward. [CP137 evidence](PROBLEM_SWEEP_CP137.md).
+
+## CP138 local development verification
+
+Fresh native build, 102/102 ROM-free regressions, exact AccuracyCoin 6,000-frame reference. Three new mapper-16 startup passes via resolved SDA acknowledgment correction. [Scope](PROBLEM_SWEEP_CP138.md) · [Regression ledger](CP138_REGRESSION_RESULTS.csv).
+
+## CP139 local development verification
+
+Fresh native build, 103/103 ROM-free tests, exact 6,000-frame AccuracyCoin reference. Two startup passes. Mapper 163 synthetic board/loader verified; no verified original mapper 163 title yet. [Scope](PROBLEM_SWEEP_CP139.md) · [Regression ledger](CP139_REGRESSION_RESULTS.csv).
+
+## CP140 local development verification
+
+Fresh native non-LTO build, 103/103 ROM-free regressions and exact AccuracyCoin 6,000-frame reference PASS. One new mapper-12.1 startup pass; 35 completed replays/210 samples. [Scope](PROBLEM_SWEEP_CP140.md) · [Regression ledger](CP140_REGRESSION_RESULTS.csv).
+
+## CP141 local development verification
+
+Incremental native build/link passed; 103/103 fresh ROM-free regressions and exact AccuracyCoin 6,000-frame reference. Four verified Vs. VRC1 startup corrections; 29 completed replays/258 samples. [Scope](PROBLEM_SWEEP_CP141.md) · [Regression ledger](CP141_REGRESSION_RESULTS.csv).
+
+## CP142 local development verification
+
+Targeted native headless probe link and execution passed. Resumable startup tooling integration test passed. 39 completed replays and 266 framebuffer samples; no verdict changes. Core and frontend source identical to CP141; prior accuracy/regression results carried forward. [Scope](PROBLEM_SWEEP_CP142.md).
+
+## CP143 local development verification
+
+Fresh non-LTO headless core build and final candidate link passed. 103/103 ROM-free regressions and exact 6000-frame AccuracyCoin reference; resumable startup integration test passed. Three verified original Vs. metadata startup corrections, 35 bounded replay attempts and 304 framebuffer samples. Native desktop link, original-ROM UI preview, Arcade UI 25/25 and Desktop UI 18/18 passed under Xvfb/dummy audio; physical tests outstanding. [Scope](PROBLEM_SWEEP_CP143.md) · [Regression ledger](CP143_REGRESSION_RESULTS.csv).
+
+## CP144 local development verification
+
+23 isolated 1200-frame runs and 184 native framebuffer digests. Native Linux link, virtual Arcade UI 25/25, Desktop UI 18/18, original UI preview, resume integration and documentary validator passed. Exact original geometry correction, eight matching reference frames, 80/80 unaffected samples, 103/103 ROM-free regressions and exact 6000-frame AccuracyCoin reference. [Scope](PROBLEM_SWEEP_CP144.md) · [Regression ledger](CP144_REGRESSION_RESULTS.csv).
+
+## CP145 local development verification
+
+Two exact FFE metadata corrections; 49 isolated completed 1200-frame replays/392 digests. 152/152 unaffected pre/post samples, 16/16 explicit-header reference samples. Native non-LTO link, virtual Arcade UI 25/25, Desktop UI 18/18, preview, resumable testing and documentary validation passed. Fresh 103/103 ROM-free regressions and exact AccuracyCoin reference. [Scope](PROBLEM_SWEEP_CP145.md) · [Regression ledger](CP145_REGRESSION_RESULTS.csv).
+
+## CP146 local development verification
+
+One exact FFE mode-3 startup correction. 29 completed isolated replays, 232 framebuffer digests, 104 unaffected matching samples, eight matching explicit-header samples. Fresh 103/103 ROM-free regressions, exact 6000-frame AccuracyCoin reference, native non-LTO link, virtual Arcade UI 25/25, Desktop UI 18/18, resume and documentary validation passed. [Scope](PROBLEM_SWEEP_CP146.md) · [Regression ledger](CP146_REGRESSION_RESULTS.csv).
+
+## CP147 local development verification
+
+One exact MMC3 PRG count correction; six original images with exact same-header nonzero-containing contiguous deletions proven against complete passing references. 115 original loader comparisons (39 problem, 76 references), 114 unchanged; 22 isolated startup replays with 176 framebuffer hashes and 80 unaffected samples. Fresh 103/103 ROM-free regressions, exact AccuracyCoin 147/147, native Linux link, virtual Arcade UI 25/25 and Desktop UI 18/18, resume and documentary validation. [Scope and evidence](PROBLEM_SWEEP_CP147.md).

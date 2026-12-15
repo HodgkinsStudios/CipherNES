@@ -4,14 +4,14 @@
 <h1 align="center">CipherNES</h1>
 <p align="center"><strong>NES and Famicom emulation for Linux</strong><br />Independent C++17 core · SDL2 desktop frontend · Reproducible hardware testing</p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v1.3.2" src="https://img.shields.io/badge/version-v1.3.2-2563eb?style=flat-square" /></a>
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v0.3.3" src="https://img.shields.io/badge/version-v0.3.3-2563eb?style=flat-square" /></a>
   <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-475569?style=flat-square" />
   <img alt="C++17" src="https://img.shields.io/badge/language-C%2B%2B17-00599C?style=flat-square" />
   <a href="docs/ACCURACY.md"><img alt="AccuracyCoin 147 of 147" src="https://img.shields.io/badge/AccuracyCoin-147%2F147-16803c?style=flat-square" /></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-64748b?style=flat-square" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/latest"><strong>Download</strong></a> ·
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.3.3"><strong>Download v0.3.3 pre-release</strong></a> ·
   <a href="docs/USER_GUIDE.md">User guide</a> ·
   <a href="docs/BUILDING.md">Build from source</a> ·
   <a href="docs/README.md">Documentation</a> ·
@@ -21,11 +21,13 @@
 
 ## Overview
 
+**Versioning:** v0.3.3 is the next cumulative release after v1.3.2, incorporating CP131–CP147. The planned v1.3.3 becomes v0.3.3 by changing only the major release number from 1 to 0; this is not a rollback of features, compatibility, core API 24 or save-state format 28. Earlier releases and their history remain recorded in the [changelog](docs/CHANGELOG.md).
+
 CipherNES is an independent NES and Famicom emulator for Linux, with a C++17 hardware core and an SDL2 desktop interface. It emphasizes reproducible hardware testing, accurate timing and compatibility across cartridge board variants.
 
 | AccuracyCoin (NTSC) | Startup compatibility | ROM-free regressions |
 | :---: | :---: | :---: |
-| **147 / 147** | **90.39%** (9,747 / 10,783) | **101 / 101** |
+| **147 / 147** | **90.72%** (9,782 / 10,783) | **103 / 103** |
 
 ## Desktop experience
 
@@ -41,11 +43,11 @@ The interface screenshots illustrate the existing desktop design; they are not n
 
 | Status | ROMs | Share |
 |---|---:|---:|
-| PASS | 9,747 | 90.39% |
-| GRAPHICS_FAIL | 97 | 0.90% |
-| LOAD_FAIL | 187 | 1.73% |
-| BAD_ROM | 84 | 0.78% |
-| INCONCLUSIVE | 668 | 6.19% |
+| PASS | 9,782 | 90.72% |
+| GRAPHICS_FAIL | 87 | 0.81% |
+| LOAD_FAIL | 116 | 1.08% |
+| BAD_ROM | 154 | 1.43% |
+| INCONCLUSIVE | 644 | 5.97% |
 | BOOT_FAIL | 0 | 0.00% |
 | CRASH | 0 | 0.00% |
 | TIMEOUT | 0 | 0.00% |
@@ -59,13 +61,52 @@ Filename labels are independent of actual startup status, not proof of corruptio
 
 | Dump classification | Total | PASS | GRAPHICS_FAIL | LOAD_FAIL | BAD_ROM | INCONCLUSIVE | PASS share |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| No bad/overdump label | 5,853 | 5,584 | 29 | 16 | 1 | 223 | 95.40% |
-| Bad dump only | 2,579 | 1,864 | 65 | 169 | 83 | 398 | 72.28% |
-| Overdump only | 2,297 | 2,254 | 2 | 2 | 0 | 39 | 98.13% |
+| No bad/overdump label | 5,853 | 5,610 | 21 | 12 | 5 | 205 | 95.85% |
+| Bad dump only | 2,579 | 1,869 | 63 | 103 | 148 | 396 | 72.47% |
+| Overdump only | 2,297 | 2,258 | 2 | 1 | 1 | 35 | 98.30% |
 | Both labels | 54 | 45 | 1 | 0 | 0 | 8 | 83.33% |
-| **All ROMs** | 10,783 | 9,747 | 97 | 187 | 84 | 668 | 90.39% |
+| **All ROMs** | 10,783 | 9,782 | 87 | 116 | 154 | 644 | 90.72% |
 
-A PASS indicates a recognizable title, menu or equivalent startup milestone, not complete gameplay. The 952 active unresolved entries include 668 inconclusive, 187 load failures and 97 graphics failures. All 84 confirmed damaged files remain in the headline denominator; excluding them gives 9,747 / 10,699 (91.10%). The v1.3.1 resweep covered all 1,158 previously non-passing originals. Previously passing entries are carried forward; the entire collection was not freshly retested for this version.
+A PASS indicates a recognizable title, menu or equivalent startup milestone, not complete gameplay. The 847 active unresolved entries include 644 inconclusive, 116 load failures and 87 graphics failures. All 154 confirmed damaged files remain in the headline denominator; excluding them gives 9,782 / 10,629 (92.03%). The v1.3.1 resweep covered all 1,158 previously non-passing originals. Previously passing entries are carried forward; the entire collection was not freshly retested for this version.
+
+<details>
+<summary>Compatibility development history (CP131–CP147)</summary>
+
+CP131 local development: one additional gameplay-equivalent PASS via an exact-image zero-RAM profile; residual title-logo corruption is documented. [CP131 findings](docs/PROBLEM_SWEEP_CP131.md).
+
+CP134 local development: eight additional historical MMC3 conversions pass using exact-image mapper-100 profiles, including six trainerless layouts. [CP134 findings](docs/PROBLEM_SWEEP_CP134.md).
+
+CP133 local development: all 187 loader failures hash-verified and replayed; new structured loader diagnostics, 184 size-short, 64 exact passing-prefix matches, no verdict changes. [CP133 findings](docs/LOAD_DIAGNOSTICS_CP133.md).
+
+CP132 local development: two further legacy MMC3 conversions reach startup via exact-image mapper-100 profiles. [CP132 findings](docs/PROBLEM_SWEEP_CP132.md).
+
+CP135 local development: 64 confirmed truncations removed from the active worklist, with no new startup passes. [CP135 findings](docs/PROBLEM_SWEEP_CP135.md).
+
+CP136: four additional startup passes, including two exact-image TwinBee mirroring corrections, a mapper-240 Super Chinese conversion and interactive Hot Seat Harry. [Evidence](docs/PROBLEM_SWEEP_CP136.md).
+
+CP137: two mislabeled homebrew images verified at actual startup/gameplay; no emulator hardware changes. [Evidence](docs/PROBLEM_SWEEP_CP137.md).
+
+CP138: corrected Bandai EEPROM resolved-bus ACK handling; three new startup passes. [Evidence](docs/PROBLEM_SWEEP_CP138.md).
+
+CP139: two additional startup passes, one exact-image mapper-159 correction; new explicit mapper-163 FC-001 implementation with synthetic board verification. [Evidence](docs/PROBLEM_SWEEP_CP139.md).
+
+CP140: one verified Magic Card 4M mapper-12.1 startup correction. [Evidence](docs/PROBLEM_SWEEP_CP140.md).
+
+CP141: four verified Vs. VRC1 arcade configuration corrections. [Evidence](docs/PROBLEM_SWEEP_CP141.md).
+
+CP142: resumable startup batch tooling and targeted triage; no verdict changes. [Evidence](docs/PROBLEM_SWEEP_CP142.md).
+
+CP143: three exact-image Vs. console/RGB metadata corrections verified at startup and gameplay. [Evidence](docs/PROBLEM_SWEEP_CP143.md).
+
+CP144: one verified original mapper-245 CHR-RAM geometry correction; archival Dragon Quest II label actually contains exact doubled Dragon Quest V PRG. [Evidence](docs/PROBLEM_SWEEP_CP144.md).
+
+CP145: two verified FFE conversion corrections: mapper 17.1 trainer address and mapper 6.1 PRG geometry. [Evidence](docs/PROBLEM_SWEEP_CP145.md).
+
+CP146: one verified FFE inverted UNROM reset-latch configuration (mapper 6.3); original title and gameplay restored. [Evidence](docs/PROBLEM_SWEEP_CP146.md).
+
+CP147: one verified MMC3 PRG geometry correction (Super Spike V'Ball) and six proven missing-data images; 39 original loader failures freshly compared. [Evidence](docs/PROBLEM_SWEEP_CP147.md).
+
+</details>
 
 [Complete compatibility register](docs/COMPATIBILITY.md) · [Problem-ROM worklist](docs/PROBLEM_ROMS.md) · [Resweep results](docs/STARTUP_RESWEEP.csv)
 

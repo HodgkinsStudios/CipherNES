@@ -1,6 +1,6 @@
 # CipherNES documentation
 
-**Version 1.3.2** · [Project home](../README.md) · [Downloads](https://github.com/HodgkinsStudios/CipherNES/releases)
+**Version 0.3.3** · [Project home](../README.md) · [Downloads](https://github.com/HodgkinsStudios/CipherNES/releases)
 
 | Guide | Contents |
 |---|---|
@@ -13,7 +13,7 @@
 | [Architecture](ARCHITECTURE.md) | Core and cartridge implementation |
 | [Accuracy](ACCURACY.md) | Hardware diagnostics and reproduction |
 | [Compatibility](COMPATIBILITY.md) | All 10,783 original identities and methodology |
-| [Unresolved ROMs](PROBLEM_ROMS.md) | 952 active unresolved and 84 confirmed damaged |
+| [Unresolved ROMs](PROBLEM_ROMS.md) | 847 active unresolved and 154 confirmed damaged |
 | [Dump quality](DUMP_QUALITY.md) | Independent filename labels and verdicts |
 | [Verification history](VERIFICATION_HISTORY.md) | Release evidence and scope |
 | [Vs. DualSystem API](VS_DUAL_API.md) | Combined and split loading, paired state, cabinet I/O |
@@ -25,7 +25,7 @@
 
 ## Data registers
 
-[ROM status](ROM_STATUS.csv) · [Problem ROMs](ROM_PROBLEMS.csv) · [Complete startup resweep](STARTUP_RESWEEP.csv) · [Historical changed verdicts](STARTUP_VERDICT_CHANGES.csv) · [CP122 conversion verdicts](CONVERSION_VERDICT_CHANGES_CP122.csv) · [Inconclusive ROMs](INCONCLUSIVE_ROMS.csv)
+[ROM status](ROM_STATUS.csv) · [Problem ROMs](ROM_PROBLEMS.csv) · [Complete startup resweep](STARTUP_RESWEEP.csv) · [Historical changed verdicts](STARTUP_VERDICT_CHANGES.csv) · [CP122 conversion verdicts](CONVERSION_VERDICT_CHANGES_CP122.csv) · [Historical inconclusive snapshot](INCONCLUSIVE_ROMS.csv)
 
 [Primary diagnostics](TEST_ROM_RESULTS.csv) · [PAL diagnostics](PAL_TEST_ROM_RESULTS.csv) · [FDS diagnostics](FDS_TEST_ROM_RESULTS.csv) · [Game Genie firmware identities](GAME_GENIE_FIRMWARE.csv)
 
@@ -39,3 +39,41 @@
 [CP128 investigation](PROBLEM_SWEEP_CP128.md) · [CP128 replay ledger](PROBLEM_SWEEP_CP128.csv)
 
 [CP129 investigation](PROBLEM_SWEEP_CP129.md) · [CP129 replay ledger](PROBLEM_SWEEP_CP129.csv) · [CP129 frame hashes](CP129_REPLAY_EVIDENCE.csv)
+
+[CP131 investigation](PROBLEM_SWEEP_CP131.md) · [CP131 replay evidence](CP131_REPLAY_EVIDENCE.csv) · [CP131 verdict](PROBLEM_SWEEP_CP131.csv)
+
+[CP132 investigation](PROBLEM_SWEEP_CP132.md) · [CP132 replay evidence](CP132_REPLAY_EVIDENCE.csv) · [CP132 verdict](PROBLEM_SWEEP_CP132.csv)
+
+[CP133 loader diagnostics](LOAD_DIAGNOSTICS_CP133.md) · [Original loader replay](CP133_LOADER_REPLAY.csv)
+
+[CP134 investigation](PROBLEM_SWEEP_CP134.md) · [CP134 framebuffer evidence](CP134_REPLAY_EVIDENCE.csv)
+
+[CP135 investigation](PROBLEM_SWEEP_CP135.md) · [CP135 framebuffer evidence](CP135_REPLAY_EVIDENCE.csv)
+
+[CP136 investigation](PROBLEM_SWEEP_CP136.md) · [CP136 framebuffer evidence](CP136_REPLAY_EVIDENCE.csv)
+
+[CP137 investigation](PROBLEM_SWEEP_CP137.md) · [CP137 framebuffer evidence](CP137_REPLAY_EVIDENCE.csv)
+
+[CP138 investigation](PROBLEM_SWEEP_CP138.md) · [CP138 framebuffer evidence](CP138_REPLAY_EVIDENCE.csv)
+
+[CP139 investigation](PROBLEM_SWEEP_CP139.md) · [CP139 framebuffer evidence](CP139_REPLAY_EVIDENCE.csv)
+
+[CP140 investigation](PROBLEM_SWEEP_CP140.md) · [CP140 framebuffer evidence](CP140_REPLAY_EVIDENCE.csv)
+
+[CP141 investigation](PROBLEM_SWEEP_CP141.md) · [CP141 framebuffer evidence](CP141_REPLAY_EVIDENCE.csv)
+
+[CP142 investigation](PROBLEM_SWEEP_CP142.md) · [CP142 framebuffer evidence](CP142_REPLAY_EVIDENCE.csv)
+
+[CP143 investigation](PROBLEM_SWEEP_CP143.md) · [CP143 framebuffer evidence](CP143_REPLAY_EVIDENCE.csv)
+
+[CP144 investigation](PROBLEM_SWEEP_CP144.md) · [CP144 framebuffer evidence](CP144_REPLAY_EVIDENCE.csv)
+
+[CP145 investigation](PROBLEM_SWEEP_CP145.md) · [CP145 framebuffer evidence](CP145_REPLAY_EVIDENCE.csv)
+
+[CP146 investigation](PROBLEM_SWEEP_CP146.md) · [CP146 framebuffer evidence](CP146_REPLAY_EVIDENCE.csv)
+
+[CP147 investigation](PROBLEM_SWEEP_CP147.md) · [CP147 framebuffer evidence](CP147_REPLAY_EVIDENCE.csv)
+
+[CP147 current load-failure audit](CP147_LOAD_FAIL_AUDIT.csv) · [CP147 confirmed damage evidence](CP147_DAMAGE_EVIDENCE.csv) · [CP147 verdict changes](PROBLEM_SWEEP_CP147.csv)
+
+[CP149 version-only verification](VERIFICATION_HISTORY.md#cp149--v033-release-candidate) · [CP148 release verification](VERIFICATION_HISTORY.md#cp148--release-preparation) · [Fresh ROM-free regression ledger](CP148_REGRESSION_RESULTS.csv)

@@ -1,0 +1,3 @@
+stable_id,sha256,original_header,corrected_header,reference_stable_id,reference_sha256,payload_byte_differences,finding
+M0006-000059,ba9d01da61df5b2347001b066105dc1d5c07fbd992bc1fd220c079f968956783,4e45531a100060000000000000000000,4e45531a100060083000000900000000,M0097-000001,238cb4c247187cf0ca1b77462a574b2495981307c9701725d8a111cb401d94d1,95,mode 3 latch routine at PRG offset 0x3ffa0; ORA #$60 then EOR #$10; reset vector $8026
+M0006-000050,0cf0ffa761fbec1ba586d80b8bd0843fe62c77ed67fbad46742ab39dbde53095,4e45531a081060000000000000000000,,M0023-000039,6ba53139fa88b8de1ae527c438bda6f1541d1ee7df26d63dec5164a32d166bfe,120916,first 120KiB PRG identical; final 8KiB PRG differs at 52 positions; CHR 8KiB pages rotated by four

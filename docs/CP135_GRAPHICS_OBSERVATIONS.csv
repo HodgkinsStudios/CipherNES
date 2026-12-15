@@ -1,0 +1,6 @@
+stable_id,sha256,finding,observed
+M0000-001177,24293bf81984dc8c9b501433b98ef359e5777b8b25754a834e0385a2474782b0,embedded patched FDS BIOS,8192-byte PRG suffix differs from supplied FDS BIOS in 26 bytes; shared $40FF stores; intended environment unconfirmed
+M0000-001423,4ff11337f285ee61dba6879f1baa67994bd09c78daac0b4f758699dbd376e913,embedded patched FDS BIOS,8192-byte PRG suffix differs from supplied FDS BIOS in 26 bytes; shared $40FF stores; intended environment unconfirmed
+M0000-001597,66367a875bb31acbcef128ec68e5ce59936af71e68d748a9c21ff91b22d76798,embedded patched FDS BIOS,8192-byte PRG suffix differs from supplied FDS BIOS in 26 bytes; shared $40FF stores; intended environment unconfirmed
+M0000-001790,424fb23e64c96aff70e9fb3d7f27b8c6e023048ae25c07b43fc13800aca75c17,embedded patched FDS BIOS,8192-byte PRG suffix differs from supplied FDS BIOS in 26 bytes; shared $40FF stores; intended environment unconfirmed
+M0004-000352,213b6f47e8efde38064f4ecb98e0892874b24f89c36751d6d8cbe2695f4a19e0,constant CHR bit 0,131072/131072 CHR bytes have bit 0 set; possible stuck data line; no automatic repair or reclassification

@@ -1,0 +1,2 @@
+stable_id,original_filename,sha256,previous_status,new_status,evidence
+M0006-000059,Kaiketsu Yanchamaru (J) [hFFE].nes,ba9d01da61df5b2347001b066105dc1d5c07fbd992bc1fd220c079f968956783,INCONCLUSIVE,PASS,CP146: verified mapper 6.3 inverted UNROM reset latch; title and responsive gameplay; exact original/explicit-header matching frames.

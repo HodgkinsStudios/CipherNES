@@ -1,0 +1,5 @@
+stable_id,sha256,original_filename,previous_status,new_status,frames,samples,matching_reference_samples,reference_run,milestone
+M0002-000486,b8594881fbdd7651df0dd1c3c80c1d2003ebaef814eba0fb8138ad6d1d9f053d,Hot Seat Harry by Memblers (PD).nes,INCONCLUSIVE,PASS,360,6,6,baseline,direct gameplay; A-button vs idle control
+M0003-000621,89967d4911c397f0f6f657333997eac9fcf9f4dba37619d234e8e04efbc47164,Super Chinese (J) [hM03][b1].nes,GRAPHICS_FAIL,PASS,360,6,6,mapper240,recognizable title; observed 82 writes to $4810; mapper 240
+M0003-000705,9e6f7c234d4b1278e42ac2307d276efb43db0b2c11eb5f1130ec51ba5c247806,TwinBee (J) [h2].nes,INCONCLUSIVE,PASS,360,6,6,mirror,recognizable title; vertical mirroring
+M0003-000706,a3d73492f7a44c0ec1603db746f9c6a421f7c47a032614c8207c5c80c7f4be0a,TwinBee (J) [h3].nes,INCONCLUSIVE,PASS,360,6,6,mirror,recognizable title; vertical mirroring

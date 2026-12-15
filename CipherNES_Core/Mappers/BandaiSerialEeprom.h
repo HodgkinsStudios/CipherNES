@@ -28,16 +28,14 @@ public:
     }
     void copy(uint8_t* dst,size_t n) const { if(dst && n>=size()) std::memcpy(dst,bytes_.data(),size()); }
     void restore(const uint8_t* src,size_t n) { if(src && n>=size()){std::memcpy(bytes_.data(),src,size());dirty_=false;busy_=0;resetBus();} }
-    bool sdaHigh() const {
-        const uint8_t bit = uint8_t(scl_ && bits_ ? bits_-1u : bits_);
-        bool pulled = (phase_==Ack && ackLow_) ||
-            (phase_==Send && bit<8u && ((bytes_[address_]>>(7-bit))&1u)==0);
-        return sda_ && !pulled;
-    }
+    bool sdaHigh() const { return sda_ && !slavePullsSdaLow(); }
     void lines(bool newClock,bool newSda) {
         // Host's changing SDA with SCL high means START or STOP; a repeated
         // START aborts an uncommitted page without touching the stored bytes.
-        if(newClock && scl_ && newSda!=sda_) {
+        // START/STOP are edges on the resolved open-drain bus, not on
+        // the host output latch. Releasing SDA during a slave ACK (or
+        // while the slave sends zero) cannot create a STOP.
+        if(newClock && scl_ && newSda!=sda_ && !slavePullsSdaLow()) {
             if(!newSda) { pageMask_=0; phase_=Control; bits_=shift_=0; ackClockHigh_=false; }
             else { commit(); phase_=Idle; ackClockHigh_=false; }
         }
@@ -95,6 +93,11 @@ private:
     Phase phase_=Idle,next_=Idle;
     uint8_t shift_=0,bits_=0,address_=0;
     uint8_t page_[4]{},pageMask_=0,pageBase_=0;
+    bool slavePullsSdaLow() const {
+        const uint8_t bit = uint8_t(scl_ && bits_ ? bits_-1u : bits_);
+        return (phase_==Ack && ackLow_) ||
+            (phase_==Send && bit<8u && ((bytes_[address_]>>(7-bit))&1u)==0);
+    }
     void commit() {
         if(pageMask_) {
             for(unsigned i=0;i<4;i++) if(pageMask_&(1u<<i)) {

@@ -1,0 +1,4 @@
+stable_id,original_filename,sha256,previous_status,new_status,evidence
+M0016-000066,Rokudenashi Blues (J).nes,16977d896a3413acccc6807558184a4d75c69672ef61e2c3426404f48974f7a1,INCONCLUSIVE,PASS,Rokudenashi Blues title at frame 420 after real EEPROM ACK bus fix; prior run remained blank.
+M0016-000071,SD Gundam Gaiden - Knight Gundam Monogatari 2 - Hikari no Kishi (J).nes,40f2e9a21f867df73f08b455f5054d57e7a5dd807cfc44b82227d55d099fb40e,INCONCLUSIVE,PASS,"Title at frame 180 and menu at 300, gameplay at 600 after EEPROM ACK fix."
+M0016-000073,SD Gundam Gaiden - Knight Gundam Monogatari 3 - Densetsu no Kishi Dan (J).nes,392239f55a7b47b688d545645100a6f783cca23e40cd53264040dedae2d77d52,INCONCLUSIVE,PASS,Title/menu at frames 180/300 and gameplay at 600 after EEPROM ACK fix.

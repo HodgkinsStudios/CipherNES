@@ -41,3 +41,7 @@ Build the internal `litewall_probe.cpp` with the recipe at the top. Run `probe O
 ## CP125 legacy multicart verification
 
 Compile `multicart233_probe.cpp` against all core objects (public API). Run with the exact original `M0233-000002` image and private output prefix in a fresh directory. The harness runs 180 frames per entry and advances by soft reset, emitting native frames at 120 and 180. Compare `docs/MULTICART233_LAYOUT_CP125.csv` for original identity, bank ordering, nearest standalone reference and frame digests. The physical reset circuit is not verified. Keep frame captures private.
+
+## CP131 cold-start profile investigation
+
+The public `tests/startup_probe.cpp` accepts `--zero-ram` or `--pattern-ram`; `tests/run_startup_probe.py` accepts manifest `ram_profile` values `auto`, `zero`, `pattern`. `input_sequence_probe` accepts an optional fourth argument `auto`, `zero`, or `pattern` after region. Profiles are set before loading the ROM; default remains auto. For the precise sequence, original hash, control and residual defect see [CP131 findings](../../docs/PROBLEM_SWEEP_CP131.md).

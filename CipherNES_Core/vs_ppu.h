@@ -65,4 +65,21 @@ inline uint8_t legacyDerivativeModel(const uint8_t* image, std::size_t bytes) {
     for (unsigned i=0;i<16;++i) if (image[i]!=header[i]) return Unknown;
     return legacyDerivativeDigest(bytes,ciphernes_image::sha256(image,bytes));
 }
+// CP143: exact legacy VS SMB overdump and VS Blink derivatives with a missing
+// VS console flag. The SMB payload matches the verified original byte-for-byte;
+// the two Blink variants have identical declared PRG/CHR and verified arcade
+// credit and controller-driven gameplay. The 64-byte tails are not cartridge sockets.
+constexpr uint8_t legacyMissingVsDigest(std::size_t bytes, std::string_view sha) {
+    if (bytes == 49232u && (sha == "ded9969c877df04c86937a16ac2e959cd3d72bfec05b94f33463442377be6b5a" ||
+                            sha == "d4afc81627d5046cccf0b69c518cd0d6097b25990be6d7291574380795635067")) return 5;
+    if (bytes == 49168u && sha == "4f873bc6a4f398b29807031a399bb9b43e8562d3b1259180c204fc732987a5a3") return 5;
+    return Unknown;
+}
+inline uint8_t legacyMissingVsModel(const uint8_t* image, std::size_t bytes) {
+    if (!image || (bytes != 49232u && bytes != 49168u)) return Unknown;
+    constexpr uint8_t header[16]={0x4e,0x45,0x53,0x1a,2,2,0x31,0x60,0,0,0,0,0,0,0,0};
+    for (unsigned i=0;i<16;++i) if (image[i]!=header[i]) return Unknown;
+    return legacyMissingVsDigest(bytes,ciphernes_image::sha256(image,bytes));
+}
+
 }

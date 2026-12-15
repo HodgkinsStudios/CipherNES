@@ -1,5 +1,6 @@
 // Check payload bounds before allocation; no commercial ROMs required.
 #include "cartridge.h"
+#include "ciphernes_core.h"
 #include "Mappers/LegacyMapperIdentity.h"
 #include "Mappers/LegacyHeaderRepair.h"
 #include <cassert>
@@ -31,6 +32,28 @@ int main(){
       assert(!valid && diagnostic.str().find("exactly 512 bytes short")==std::string::npos); }
     std::remove("trainer_short.nes");
     fixture("trainer_ok.nes",size+512,true);assert(Cartridge("trainer_ok.nes").imageValid());
+    // Diagnostic API must reflect the attempted image, not the active cart.
+    auto* h=ciphernes_create(); auto* otherHandle=ciphernes_create();
+    CIPHERNES_RomLoadDiagnostic d{};
+    auto check=[&](uint32_t code){assert(ciphernes_get_last_rom_load_diagnostic(h,&d));assert(d.code==code);};
+    assert(ciphernes_load_rom(h,"payload_ok.nes"));check(CIPHERNES_ROM_LOAD_NONE);
+    assert(!ciphernes_load_rom(h,"payload_short.nes"));check(CIPHERNES_ROM_LOAD_TRUNCATED_PAYLOAD);
+    assert(d.mapper==0 && d.requiredBytes==size && d.actualBytes==size-1);
+    assert(!ciphernes_load_rom(h,"trainer_missing.nes"));check(CIPHERNES_ROM_LOAD_TRAINER_OR_PAYLOAD_SHORT);
+    assert(d.requiredBytes-d.actualBytes==512);
+    assert(ciphernes_run_frame_with_input(h,0,0)); // failed replacement leaves active image usable
+    assert(ciphernes_get_last_rom_load_diagnostic(otherHandle,&d)&&d.code==CIPHERNES_ROM_LOAD_NONE);
+    assert(!ciphernes_load_rom(h,"nonexistent_diagnostic_file.nes"));check(CIPHERNES_ROM_LOAD_IO);
+    assert(!ciphernes_load_rom(h,nullptr));check(CIPHERNES_ROM_LOAD_INVALID_ARGUMENT);
+    std::vector<uint8_t> data(size,0);assert(!ciphernes_load_rom_image(h,data.data(),data.size(),"invalid.nes"));check(CIPHERNES_ROM_LOAD_INVALID_HEADER);
+    data[0]='N';data[1]='E';data[2]='S';data[3]=26;data[4]=2;data[5]=1;data[6]=0x20;data[7]=0x60;
+    assert(!ciphernes_load_rom_image(h,data.data(),data.size(),"unknown_mapper.nes"));check(CIPHERNES_ROM_LOAD_UNSUPPORTED_MAPPER);assert(d.mapper==98);
+    data[6]=0;data[7]=0;
+    assert(ciphernes_load_rom_image(h,data.data(),data.size(),"valid.nes"));check(CIPHERNES_ROM_LOAD_NONE);
+    assert(!ciphernes_load_rom_image(h,data.data(),8,"short.nes"));check(CIPHERNES_ROM_LOAD_INVALID_HEADER);
+    assert(!ciphernes_get_last_rom_load_diagnostic(nullptr,&d));assert(!ciphernes_get_last_rom_load_diagnostic(h,nullptr));
+    ciphernes_destroy(h);ciphernes_destroy(otherHandle);
+    std::puts("PASS structured diagnostics: short payload, trainer ambiguity, invalid magic, IO, unsupported mapper, memory loads, active-cart and handle isolation");
     fixture("nes2_oversized.nes",size,false,true);assert(!Cartridge("nes2_oversized.nes").imageValid());
     fixture("diskaster.nes",size+127,false);
     { std::fstream f("diskaster.nes",std::ios::in|std::ios::out|std::ios::binary); f.seekp(7);f.write("Diskaster",9); }

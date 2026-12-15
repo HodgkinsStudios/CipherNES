@@ -1,0 +1,9 @@
+stable_id,sha256,original_filename,previous_status,new_status,trainer,frames,samples,matching_experimental_samples,milestone
+M0004-000055,a2a2c6e36acf591472dd3fbeaaa98dd1a2a40a6df10d63d781093b3fed12ecc6,Ai Sensei no Oshiete - Watashi no Hoshi (J) [hM04][b1].nes,INCONCLUSIVE,PASS,True,600,10,10,name entry
+M0004-000407,31d9b9be6d8adcb2fd61f0af853d37a4b19a3a36543b444155a6d7dfd060fb7e,Digital Devil Monogatari - Megami Tensei II (J) [hM04].nes,INCONCLUSIVE,PASS,False,600,10,10,title
+M0004-000507,c4324ad1922349eaa29d4c407ff66221dc6f7851592b5f35fb6a2d60e56edf98,Erika to Satoru no Yume Bouken (J) [hM04].nes,GRAPHICS_FAIL,PASS,False,600,10,10,title
+M0004-000546,407683653970345673d134a76e1ec8dc77fd1526e6b0578587c3548d2de86086,Famista '94 (J) [hM04].nes,GRAPHICS_FAIL,PASS,False,600,10,10,title and menu
+M0004-000966,53dc00344f63c2afbba6e97dea53a17d364ebcf34be91b8ca746501934f53838,King Kong 2 - Ikari no Megaton Punch (J) [hM04][b1].nes,GRAPHICS_FAIL,PASS,True,600,10,10,title and status screen
+M0004-000969,5901d5cb012a3d33b957e7de5ac209e52d3d0e5b22158121dfebd1d4a11b7eb2,King of Kings (J) [hM04].nes,INCONCLUSIVE,PASS,False,600,10,10,title and initial map
+M0004-001862,5f3e67e71783d1de4b9270c3807a1d5be2708ad6ddec3b089f1b6e90a778ea6d,Star Wars (J) (Namco) [hM04].nes,GRAPHICS_FAIL,PASS,False,600,10,10,title and intro
+M0004-002387,4b20c4c61924f68ef04d9655f759884a1ef22c578f552984f9195c721c65faca,Top Striker (J) [hM04].nes,GRAPHICS_FAIL,PASS,False,600,10,10,title and menu

@@ -1,0 +1,26 @@
+stable_id,original_sha256,run,exit,frames,samples,identity_check,verdict
+M0000-001022,6d0d5554b0d3a2f91d753c82866d59fba6c35c158874bb008e901a3c325a2e40,base,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0000-001128,36b3e71d427d61a10d30842b1de8ec09d9696faaf2e56641fce273a4821fbfe0,base,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0000-001177,24293bf81984dc8c9b501433b98ef359e5777b8b25754a834e0385a2474782b0,base,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0000-001423,4ff11337f285ee61dba6879f1baa67994bd09c78daac0b4f758699dbd376e913,base,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0000-001551,9cc559996779a429e91bb8f23c23fe0e60304e38f674ed0762f8b66b313267ee,base,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0000-001574,b4e7f71e59d08d0314515feb450b671a0e05512bf71f5745bbd264ba7f63d004,base,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0000-001597,66367a875bb31acbcef128ec68e5ce59936af71e68d748a9c21ff91b22d76798,base,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0000-001764,60d7e1d092b9e4415b272cbeb6e045d7714fa123d140851b8be5cfe3a14eb9e3,base,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0000-001790,424fb23e64c96aff70e9fb3d7f27b8c6e023048ae25c07b43fc13800aca75c17,base,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0001-001976,a33b7d7762ab8e411c34fdff36cd8ae962dc742780559af4e76606cbe5f2c9b5,base,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0001-002042,abe0bf1639272712bddffee99f75eda7eeb740cbf2a9e5cc6c784173e6520747,base,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0001-002193,ad028f786f5d8ec4a33e3f374e2775c6a1e2aebc63e7c09a6fff0edbfeed512e,base,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0004-000352,213b6f47e8efde38064f4ecb98e0892874b24f89c36751d6d8cbe2695f4a19e0,base,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0004-001141,e2be32b26d306e1e8f72e87b7b66e3108cfe1a53a05c12a4531a05ed7bfc0ee0,base,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0004-002345,69ac604bb670605dba8d3b098a3c7ab0c9c1eb39f138fb8f8386af8e04462cdc,base,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0000-001022,6d0d5554b0d3a2f91d753c82866d59fba6c35c158874bb008e901a3c325a2e40,zero,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0000-001128,36b3e71d427d61a10d30842b1de8ec09d9696faaf2e56641fce273a4821fbfe0,zero,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0000-001177,24293bf81984dc8c9b501433b98ef359e5777b8b25754a834e0385a2474782b0,zero,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0000-001423,4ff11337f285ee61dba6879f1baa67994bd09c78daac0b4f758699dbd376e913,zero,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0000-001551,9cc559996779a429e91bb8f23c23fe0e60304e38f674ed0762f8b66b313267ee,zero,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0000-001574,b4e7f71e59d08d0314515feb450b671a0e05512bf71f5745bbd264ba7f63d004,zero,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0000-001597,66367a875bb31acbcef128ec68e5ce59936af71e68d748a9c21ff91b22d76798,zero,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0000-001764,60d7e1d092b9e4415b272cbeb6e045d7714fa123d140851b8be5cfe3a14eb9e3,zero,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0000-001790,424fb23e64c96aff70e9fb3d7f27b8c6e023048ae25c07b43fc13800aca75c17,zero,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained
+M0001-001976,a33b7d7762ab8e411c34fdff36cd8ae962dc742780559af4e76606cbe5f2c9b5,zero,0,600,10,prior register; selected archive filename and size,GRAPHICS_FAIL retained

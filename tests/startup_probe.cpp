@@ -4,11 +4,12 @@
 #include <cstdlib>
 #include <string>
 int main(int argc, char** argv) {
-    if (argc < 4) { std::fprintf(stderr,"usage: startup_probe ROM FRAMES OUTPUT_PREFIX [--pal] [--start-pulses]\n"); return 2; }
-    bool pal=false, pulses=false;
-    for(int a=4;a<argc;++a) { const std::string flag=argv[a]; if(flag=="--pal")pal=true;else if(flag=="--start-pulses")pulses=true;else return 2; }
+    if (argc < 4) { std::fprintf(stderr,"usage: startup_probe ROM FRAMES OUTPUT_PREFIX [--pal] [--start-pulses] [--zero-ram] [--pattern-ram]\n"); return 2; }
+    bool pal=false, pulses=false; int ram=CIPHERNES_RAM_POWER_AUTO;
+    for(int a=4;a<argc;++a) { const std::string flag=argv[a]; if(flag=="--pal")pal=true;else if(flag=="--start-pulses")pulses=true;else if(flag=="--zero-ram" && ram==CIPHERNES_RAM_POWER_AUTO)ram=CIPHERNES_RAM_POWER_ZERO;else if(flag=="--pattern-ram" && ram==CIPHERNES_RAM_POWER_AUTO)ram=CIPHERNES_RAM_POWER_FAMICOM_PATTERN;else return 2; }
     const int frames = std::atoi(argv[2]); if (frames <= 0) return 2;
     auto* h = ciphernes_create(); if (!h) return 2;
+    if (!ciphernes_set_power_on_ram_profile(h,ram)) { ciphernes_destroy(h); return 2; }
     if (pal && !ciphernes_set_pal_timing(h, 1)) { ciphernes_destroy(h); return 2; }
     if (!ciphernes_load_rom(h,argv[1])) { std::puts("LOAD_FAIL"); ciphernes_destroy(h); return 3; }
     int16_t audio[4096];

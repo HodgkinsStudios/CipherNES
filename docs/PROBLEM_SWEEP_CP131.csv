@@ -1,0 +1,2 @@
+stable_id,sha256,previous_status,new_status,profile,milestone,limitation
+M0000-001851,ee86b4a12169661f9163dc1973cc91c857ed036a08a8adf2c3ee7df8a565dc55,GRAPHICS_FAIL,PASS,zero power-on RAM (auto exact SHA-256),interactive World 1-1; movement jump and score change,title logo remains partially corrupted; not full gameplay certification

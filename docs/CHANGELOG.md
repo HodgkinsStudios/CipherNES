@@ -1,5 +1,101 @@
 # CipherNES release notes
 
+## v0.3.3 — December 14, 2026 (release candidate)
+
+**Versioning:** The next planned version, v1.3.3, is now v0.3.3: only the major release number changes from 1 to 0. This supersedes the unpublished v0.1 proposal. No feature rollback, repository-history rewrite or historical release deletion is intended. All earlier changelog entries remain verbatim. Core API 24 and save-state format 28 are unchanged.
+
+**Compatibility:** 9,782/10,783 original identities pass startup (90.72%), **35 more than v1.3.2**. Excluding 154 confirmed damaged images: 92.03%. Active unresolved: 847 (87 graphics failures, 116 load failures, 644 inconclusive), down from 952. Seventy additional damaged images were classified only on direct byte-comparison evidence (64 in CP135 and 6 in CP147). Startup verification is cumulative; it is not full-game certification or a complete new collection sweep.
+
+### Hardware accuracy and cartridge support
+
+- Correct Bandai serial EEPROM open-drain/resolved-SDA acknowledgement handling and add a ROM-free regression (CP138).
+- Add explicit mapper 163 FC-001 board support and a synthetic regression; commercial mapper-163 validation remains outstanding (CP139).
+- Verify mapper-159 identity, Magic Card 4M mapper-12.1 geometry, and exact-image FFE trainer destination (17.1), Magic Card 2M PRG layout (6.1), and inverted UNROM latch mode (6.3) (CP139–CP140, CP145–CP146).
+- Restore four exact Vs. VRC1 arcade configurations and three legacy mapper-99 Vs. console/RGB PPU configurations, including verified interactive gameplay (CP141, CP143).
+- Correct duplicate PRG misdeclared as CHR ROM on one mapper-245 conversion (actual Dragon Quest V contents), and correct Super Spike V'Ball's overstated PRG count (CP144, CP147).
+- Add verified exact-image legacy mapper-100 conversions, zero-RAM startup profile, cartridge mirroring/mapper configuration corrections, and original-image homebrew/intro verification (CP131–CP137). Unknown images retain strict loader validation; no arbitrary ROM padding or game-specific execution patches.
+
+### Diagnostics and testing
+
+- Add structured cartridge-loader rejection diagnostics and reason-specific desktop errors; investigate all 187 original LOAD_FAIL identities (CP133).
+- Add reusable targeted replay registers, deterministic homebrew input probing, resumable startup batches with isolated per-ROM retries, and bank-aligned payload comparison evidence (CP135, CP137, CP142, CP147).
+- Preserve the frozen historical INCONCLUSIVE_ROMS.csv and startup resweep; maintain ROM_PROBLEMS.csv and ROM_STATUS.csv as the current registers.
+- Preserve the exact 147/147 AccuracyCoin reference and 103/103 ROM-free regression baseline; CP148 verified both non-LTO and optimized LTO Linux builds, virtual desktop 18/18, arcade 25/25, runtime storage and documentation consistency. See [verification history](VERIFICATION_HISTORY.md) and [accuracy](ACCURACY.md) for the scope of each run.
+
+### Release preparation
+
+- Clean the Linux source/package layout; update README, About screen, version identifiers, compatibility and accuracy documentation. Keep historical evidence and private checkpoint handoff separate from public source.
+- Publish v0.3.3 as a pre-release through GitHub Actions after the authorized main-branch version/workflow push passes CI. Preserve the previous stable latest release and never overwrite existing tags. Manual confirmed retries remain available.
+- No additional ROM verdicts or emulation behavior changes during release preparation. Physical desktop and hosted Ubuntu CI verification remain outstanding. See [compatibility](COMPATIBILITY.md) and the individual checkpoint records below.
+
+## Post-v1.3.2 local development (CP147)
+
+- Correct Super Spike V'Ball exact-image PRG count; six independently proven missing-data originals classified BAD_ROM. [Evidence](PROBLEM_SWEEP_CP147.md).
+
+## Post-v1.3.2 local development (CP146)
+
+- Exact original mapper 6.3 inverted UNROM latch profile; one new startup pass. [Evidence](PROBLEM_SWEEP_CP146.md).
+
+## Post-v1.3.2 local development (CP145)
+
+- Correct two exact FFE images: Super Magic Card trainer destination (17.1) and Magic Card 2M PRG layout (6.1). Two verified startup passes. [Evidence](PROBLEM_SWEEP_CP145.md).
+
+## Post-v1.3.2 local development (CP144)
+
+- Correct one exact mapper-245 image with duplicate PRG misdeclared as CHR ROM; actual stored Dragon Quest V title and menu verified. Extend single-original profile testing. [Evidence](PROBLEM_SWEEP_CP144.md).
+
+## Post-v1.3.2 local development (CP143)
+
+- Restore the missing Vs. console/RGB board metadata for three exact legacy mapper-99 identities; verified original startup and gameplay, 103/103 ROM-free regressions and exact AccuracyCoin reference. [Evidence](PROBLEM_SWEEP_CP143.md).
+
+## Post-v1.3.2 local development (CP142)
+
+- Add durable per-ROM startup probe resume and isolated retries; 16 targeted problem originals investigated without new verdict changes. [Evidence](PROBLEM_SWEEP_CP142.md).
+
+## Post-v1.3.2 local development (CP141)
+
+- Four exact-image Vs. VRC1 arcade configurations verified at startup; three Goonies variants enter gameplay. [Evidence](PROBLEM_SWEEP_CP141.md).
+
+## Post-v1.3.2 local development (CP140)
+
+- One exact-image Magic Card 4M mapper-12.1 metadata correction verified at title/menu/game scene. [Evidence](PROBLEM_SWEEP_CP140.md).
+
+## Post-v1.3.2 local development (CP139)
+
+- Two startup passes including verified mapper-159 identity correction and Bio Hazard extended intro; added explicit mapper-163 FC-001 board and ROM-free test. [Evidence](PROBLEM_SWEEP_CP139.md).
+
+## Post-v1.3.2 local development (CP138)
+
+- Fix Bandai serial EEPROM resolved-SDA acknowledgment handling; three new startup passes and a ROM-free regression. [Evidence](PROBLEM_SWEEP_CP138.md).
+
+## Post-v1.3.2 local development (CP137)
+
+- Two original images verified at recognizable actual startup/gameplay despite archival filename mismatches; added deterministic homebrew control probe. [Evidence](PROBLEM_SWEEP_CP137.md).
+
+## Post-v1.3.2 local development (CP136)
+
+- Three exact-image cartridge metadata profiles and one verified homebrew startup; four new passes. [Evidence](PROBLEM_SWEEP_CP136.md).
+
+## Post-v1.3.2 local development (CP135)
+
+- Reclassified 64 exact-prefix truncations based on CP133 verified evidence; 877 active unresolved. Added explicit register reuse for targeted startup replays. No new startup passes or core changes. [CP135 evidence](PROBLEM_SWEEP_CP135.md).
+
+## Post-v1.3.2 local development (CP134)
+
+- Eight exact-image historical mapper-100 conversions pass startup, including six trainerless variants. Strict explicit mapper-100 validation is retained for unknown images. [CP134 evidence](PROBLEM_SWEEP_CP134.md).
+
+## Post-v1.3.2 local development (CP133)
+
+- Added structured per-attempt cartridge loader diagnostics and desktop reason-specific error messages; all 187 LOAD_FAIL originals hash-verified and replayed. No startup verdict or release version change. See [CP133 audit](LOAD_DIAGNOSTICS_CP133.md).
+
+## Post-v1.3.2 local development (CP132)
+
+- Two exact-image legacy mapper-100 conversion profiles for Ai Sensei and Minelvaton Saga; 9,750/10,783 startup PASS (90.42%). No release change.
+
+## Post-v1.3.2 local development (CP131)
+
+- Exact-image zero-RAM startup profile for YY-SMB2 B1 [a1]; interactive World 1-1 verified, residual title-logo corruption documented. 9,748/10,783 startup PASS (90.40%). No release version change.
+
 ## v1.3.2
 
 **Compatibility:** 9,747/10,783 original identities pass startup (90.39%), 45 more than v1.3.1. Excluding 84 confirmed damaged originals: 91.10%. Remaining active unresolved: 952 (97 graphics, 187 load, 668 inconclusive). The registers are cumulative; no full-game or full-collection recertification is claimed.

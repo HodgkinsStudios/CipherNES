@@ -32,6 +32,7 @@ struct CIPHERNES_Handle {
     CPU6502 cpu;
     std::shared_ptr<Cartridge> cart;
     bool romLoaded = false;
+    CIPHERNES_RomLoadDiagnostic lastLoadDiagnostic{};
     std::unique_ptr<NsfPlayer> nsf;
 
     double audioSampleRate = 44100.0;
@@ -87,11 +88,13 @@ CIPHERNES_API int ciphernes_get_api_version() {
 
 CIPHERNES_API const char* ciphernes_get_core_version_string() {
     // Keep stable for UI display and debugging.
-    return "CipherNES Core 1.3.2 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)";
+    return "CipherNES Core 0.3.3 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)";
 }
 
 static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_ptr<Cartridge>& c) {
-    if (!h || !c || !c->imageValid()) return 0;
+    if (!h || !c) return 0;
+    h->lastLoadDiagnostic = c->loadDiagnostic();
+    if (!c->imageValid()) return 0;
     c->setExpansionAudioSampleRate(h->audioSampleRate);
     h->nsf.reset();
     h->cart = c;
@@ -112,15 +115,18 @@ static void ciphernes_flush_replaced_cartridge(CIPHERNES_Handle* h) {
 static int load_nsf_image(CIPHERNES_Handle* h,const uint8_t* p,size_t n){
     auto player=std::make_unique<NsfPlayer>();
     player->sampleRate(h->audioSampleRate);
-    if(!player->load(p,n))return 0;
+    if(!player->load(p,n)){h->lastLoadDiagnostic={CIPHERNES_ROM_LOAD_INVALID_MUSIC,0xffffffffu,n,0};return 0;}
+    h->lastLoadDiagnostic={};
     player->bus.apu.setChannelMask(h->bus.apu.getChannelMask());
     player->bus.apu.setAudioEnabled(h->bus.apu.getAudioEnabled());
     ciphernes_unload_rom(h);h->nsf=std::move(player);return 1;
 }
 CIPHERNES_API int ciphernes_load_rom(CIPHERNES_Handle* h, const char* nes_file_path) {
-    if (!h || !nes_file_path) return 0;
+    if (!h) return 0;
+    h->lastLoadDiagnostic={CIPHERNES_ROM_LOAD_INVALID_ARGUMENT};
+    if (!nes_file_path) return 0;
     { std::ifstream f(nes_file_path,std::ios::binary); char magic[5];
-      if(f.read(magic,5) && NsfMemory::magic(reinterpret_cast<const uint8_t*>(magic),5)){f.seekg(0,std::ios::end);auto size=f.tellg();if(size<4||size>static_cast<std::streamoff>(NsfMemory::maxFile))return 0;f.seekg(0);std::vector<uint8_t> b(static_cast<size_t>(size));if(!f.read(reinterpret_cast<char*>(b.data()),size))return 0;return load_nsf_image(h,b.data(),b.size());} }
+      if(f.read(magic,5) && NsfMemory::magic(reinterpret_cast<const uint8_t*>(magic),5)){f.seekg(0,std::ios::end);auto size=f.tellg();if(size<4||size>static_cast<std::streamoff>(NsfMemory::maxFile)){h->lastLoadDiagnostic={CIPHERNES_ROM_LOAD_INVALID_MUSIC};return 0;}f.seekg(0);std::vector<uint8_t> b(static_cast<size_t>(size));if(!f.read(reinterpret_cast<char*>(b.data()),size)){h->lastLoadDiagnostic={CIPHERNES_ROM_LOAD_IO};return 0;}return load_nsf_image(h,b.data(),b.size());} }
     // Flush the currently loaded battery SRAM before constructing/loading the
     // replacement cartridge. Without this, reloading the same ROM could read
     // the old .SAV before the old cartridge destructor had a chance to write it.
@@ -129,7 +135,10 @@ CIPHERNES_API int ciphernes_load_rom(CIPHERNES_Handle* h, const char* nes_file_p
 }
 
 CIPHERNES_API int ciphernes_load_rom_image(CIPHERNES_Handle* h, const uint8_t* image_data, uint32_t image_bytes, const char* virtual_path) {
-    if (!h || !image_data || image_bytes < 16u) return 0;
+    if (!h) return 0;
+    h->lastLoadDiagnostic={CIPHERNES_ROM_LOAD_INVALID_ARGUMENT,0xffffffffu,image_bytes,0};
+    if (!image_data) return 0;
+    if (image_bytes < 16u) {h->lastLoadDiagnostic.code=CIPHERNES_ROM_LOAD_INVALID_HEADER;return 0;}
     if(NsfMemory::magic(image_data,image_bytes))return load_nsf_image(h,image_data,image_bytes);
     const std::string identity = (virtual_path && *virtual_path) ? std::string(virtual_path) : std::string("InMemoryROM.nes");
 
@@ -138,6 +147,7 @@ CIPHERNES_API int ciphernes_load_rom_image(CIPHERNES_Handle* h, const uint8_t* i
 #else
     int fd = -1;
 #endif
+    h->lastLoadDiagnostic={CIPHERNES_ROM_LOAD_IO,0xffffffffu,image_bytes,0};
     if (fd < 0) return 0;
     uint32_t written = 0;
     while (written < image_bytes) {
@@ -155,6 +165,27 @@ CIPHERNES_API int ciphernes_load_rom_image(CIPHERNES_Handle* h, const uint8_t* i
     return ciphernes_install_cartridge(h, c);
 }
 
+CIPHERNES_API int ciphernes_get_last_rom_load_diagnostic(const CIPHERNES_Handle* h, CIPHERNES_RomLoadDiagnostic* out) {
+    if (!h || !out) return 0;
+    *out=h->lastLoadDiagnostic;
+    return 1;
+}
+CIPHERNES_API const char* ciphernes_rom_load_code_text(uint32_t code) {
+    switch(code) {
+    case CIPHERNES_ROM_LOAD_NONE: return "OK";
+    case CIPHERNES_ROM_LOAD_IO: return "ROM READ FAILED";
+    case CIPHERNES_ROM_LOAD_INVALID_HEADER: return "INVALID ROM HEADER";
+    case CIPHERNES_ROM_LOAD_TRUNCATED_PAYLOAD: return "ROM DATA INCOMPLETE";
+    case CIPHERNES_ROM_LOAD_TRAINER_OR_PAYLOAD_SHORT: return "TRAINER OR ROM DATA MISSING";
+    case CIPHERNES_ROM_LOAD_UNSUPPORTED_MAPPER: return "UNSUPPORTED MAPPER";
+    case CIPHERNES_ROM_LOAD_UNSUPPORTED_BOARD_OR_GEOMETRY: return "UNSUPPORTED BOARD OR ROM SIZE";
+    case CIPHERNES_ROM_LOAD_MISSING_PREREQUISITE: return "REQUIRED BIOS MISSING OR INVALID";
+    case CIPHERNES_ROM_LOAD_UNSUPPORTED_CONTAINER: return "USE DEDICATED ROM LOADER";
+    case CIPHERNES_ROM_LOAD_INVALID_MUSIC: return "INVALID MUSIC IMAGE";
+    case CIPHERNES_ROM_LOAD_INVALID_ARGUMENT: return "INVALID ROM ARGUMENT";
+    default: return "ROM LOAD FAILED";
+    }
+}
 CIPHERNES_API void ciphernes_unload_rom(CIPHERNES_Handle* h) {
     if (!h) return;
     h->nsf.reset();

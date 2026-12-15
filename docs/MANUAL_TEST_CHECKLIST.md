@@ -1,6 +1,6 @@
 # Peripheral acceptance and manual testing
 
-The following peripheral results are historical v1.2.1 development evidence (verification record 22), not fresh v1.3.2 physical acceptance. Real-ROM tests exercise the public core API, not injected RAM or patched ROMs. SDL frontend self-tests use synthetic fixtures. No ROMs are distributed with this build.
+The following peripheral results are historical v1.2.1 development evidence (verification record 22), not fresh v0.3.3 physical acceptance. Real-ROM tests exercise the public core API, not injected RAM or patched ROMs. SDL frontend self-tests use synthetic fixtures. No ROMs are distributed with this build.
 
 ## Real software checks
 

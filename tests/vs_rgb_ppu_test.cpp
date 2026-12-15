@@ -48,6 +48,23 @@ int main(){
         fixture[7]=0x60; assert(vs_ppu::legacyDerivativeModel(fixture.data(),n)==vs_ppu::Unknown);
     }
     assert(vs_ppu::legacyDerivativeModel(nullptr,49168)==vs_ppu::Unknown);
+    constexpr const char* missingVs="ded9969c877df04c86937a16ac2e959cd3d72bfec05b94f33463442377be6b5a";
+    assert(vs_ppu::legacyMissingVsDigest(49232,missingVs)==5);
+    constexpr const char* blink="4f873bc6a4f398b29807031a399bb9b43e8562d3b1259180c204fc732987a5a3";
+    constexpr const char* blinkOver="d4afc81627d5046cccf0b69c518cd0d6097b25990be6d7291574380795635067";
+    assert(vs_ppu::legacyMissingVsDigest(49168,blink)==5);
+    assert(vs_ppu::legacyMissingVsDigest(49232,blinkOver)==5);
+    assert(vs_ppu::legacyMissingVsDigest(49232,blink)==vs_ppu::Unknown);
+    assert(vs_ppu::legacyMissingVsDigest(49168,blinkOver)==vs_ppu::Unknown);
+    assert(vs_ppu::legacyMissingVsDigest(49168,missingVs)==vs_ppu::Unknown);
+    assert(vs_ppu::legacyMissingVsDigest(49232,"ded9969c877df04c86937a16ac2e959cd3d72bfec05b94f33463442377be6b5b")==vs_ppu::Unknown);
+    std::vector<uint8_t> missingFixture(49232,0);
+    const uint8_t missingHeader[]={0x4e,0x45,0x53,0x1a,2,2,0x31,0x60};
+    for(unsigned i=0;i<8;++i)missingFixture[i]=missingHeader[i];
+    assert(vs_ppu::legacyMissingVsModel(missingFixture.data(),missingFixture.size())==vs_ppu::Unknown);
+    missingFixture[7]=0x61;
+    assert(vs_ppu::legacyMissingVsModel(missingFixture.data(),missingFixture.size())==vs_ppu::Unknown);
+    assert(vs_ppu::legacyMissingVsModel(nullptr,49232)==vs_ppu::Unknown);
     puts("PASS exact VS derivative digest matches, negative identity and header checks, shared SHA-256 known vectors");
     puts("PASS all documented VS RGB palette models, emphasis, grayscale, register swap, signatures, fixed frame length, save state and metadata isolation");
 }
