@@ -21,8 +21,6 @@
 
 ## Overview
 
-**Versioning:** v0.3.3 is the next cumulative release after v1.3.2, incorporating CP131–CP147. The planned v1.3.3 becomes v0.3.3 by changing only the major release number from 1 to 0; this is not a rollback of features, compatibility, core API 24 or save-state format 28. Earlier releases and their history remain recorded in the [changelog](docs/CHANGELOG.md).
-
 CipherNES is an independent NES and Famicom emulator for Linux, with a C++17 hardware core and an SDL2 desktop interface. It emphasizes reproducible hardware testing, accurate timing and compatibility across cartridge board variants.
 
 | AccuracyCoin (NTSC) | Startup compatibility | ROM-free regressions |
