@@ -1,4 +1,4 @@
-# Verification history — v0.3.4
+# Verification history — v0.3.5
 
 ## CP149 — v0.3.3 release candidate
 
@@ -199,3 +199,23 @@ CP158: 235 additional original inconclusive ROMs completed the 30-second passive
 ## CP159 local development verification
 
 Five exact archival CHR layout recoveries; three confirmed damaged originals. All 85 original graphics failures freshly replayed; five corrected originals match all 40 reference frame hashes; ten controls match all 70 samples. Clean native headless build, 103/103 ROM-free regressions and exact 147/147 AccuracyCoin result. [Evidence](PROBLEM_SWEEP_CP159.md).
+
+## CP160 local development verification
+
+CP160: all 77 prior graphics failures freshly replayed; six exact-image bank/socket-order recoveries and 16 independently proven damaged originals. [Evidence](PROBLEM_SWEEP_CP160.md). All 462 baseline samples reproduced CP159; 52 post-fix reference samples matched; exact AccuracyCoin 147/147 and 103 ROM-free regression executables passed.
+
+## CP161 local development verification
+
+CP161: one FFE copier-board startup recovery, one long-intro false positive resolved, 17 proven defective originals (including one faulty software conversion); two partially improved copier cases remain open. [Evidence](PROBLEM_SWEEP_CP161.md). Exact AccuracyCoin 147/147 framebuffer reproduced; all four copier originals passed state replay.
+
+## CP162 local development verification
+
+CP162: recovered one archival CHR layout and classified six independently proven damaged originals; graphics failures 36 → 29. [Evidence](PROBLEM_SWEEP_CP162.md). Exact AccuracyCoin 147/147 framebuffer reproduced; Predator state replay matched video and audio.
+
+## CP163 local development verification
+
+CP163: 56 startup recoveries (33 exact archival bank views and 23 input-driven startups) and 18 independently supported damaged originals; inconclusive 628 → 554. [Evidence](PROBLEM_SWEEP_CP163.md). Exact AccuracyCoin 147/147 framebuffer reproduced; All 103 regression tests passed; representative archival-profile state replay matched video and audio.
+
+## CP164 local development verification
+
+CP164: 26 startup recoveries (15 exact metadata/archival profiles and 11 extended interactive starts), one demonstrated graphics failure; inconclusive 554 → 527. [Evidence](PROBLEM_SWEEP_CP164.md). Exact AccuracyCoin 147/147 framebuffer reproduced; All 103 regression tests passed; four representative profile save-state round trips matched post-restore framebuffers.

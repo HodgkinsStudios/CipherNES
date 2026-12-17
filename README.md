@@ -4,14 +4,14 @@
 <h1 align="center">CipherNES</h1>
 <p align="center"><strong>NES and Famicom emulation for Linux</strong><br />Independent C++17 core · SDL2 desktop frontend · Reproducible hardware testing</p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v0.3.4" src="https://img.shields.io/badge/version-v0.3.4-2563eb?style=flat-square" /></a>
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v0.3.5" src="https://img.shields.io/badge/version-v0.3.5-2563eb?style=flat-square" /></a>
   <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-475569?style=flat-square" />
   <img alt="C++17" src="https://img.shields.io/badge/language-C%2B%2B17-00599C?style=flat-square" />
   <a href="docs/ACCURACY.md"><img alt="AccuracyCoin 147 of 147" src="https://img.shields.io/badge/AccuracyCoin-147%2F147-16803c?style=flat-square" /></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-64748b?style=flat-square" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.3.4"><strong>Download v0.3.4 pre-release</strong></a> ·
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.3.5"><strong>Download v0.3.5 pre-release</strong></a> ·
   <a href="docs/USER_GUIDE.md">User guide</a> ·
   <a href="docs/BUILDING.md">Build from source</a> ·
   <a href="docs/README.md">Documentation</a> ·
@@ -25,7 +25,7 @@ CipherNES is an independent NES and Famicom emulator for Linux, with a C++17 har
 
 | AccuracyCoin (NTSC) | Startup compatibility | ROM-free regressions |
 | :---: | :---: | :---: |
-| **147 / 147** | **90.93%** (9,805 / 10,783) | **103 / 103** |
+| **147 / 147** | **91.77%** (9,896 / 10,783) | **103 / 103** |
 
 ## Desktop experience
 
@@ -41,11 +41,11 @@ The interface screenshots illustrate the existing desktop design; they are not n
 
 | Status | ROMs | Share |
 |---|---:|---:|
-| PASS | 9,805 | 90.93% |
-| GRAPHICS_FAIL | 77 | 0.71% |
+| PASS | 9,896 | 91.77% |
+| GRAPHICS_FAIL | 30 | 0.28% |
 | LOAD_FAIL | 115 | 1.07% |
-| BAD_ROM | 158 | 1.47% |
-| INCONCLUSIVE | 628 | 5.82% |
+| BAD_ROM | 215 | 1.99% |
+| INCONCLUSIVE | 527 | 4.89% |
 | BOOT_FAIL | 0 | 0.00% |
 | CRASH | 0 | 0.00% |
 | TIMEOUT | 0 | 0.00% |
@@ -59,16 +59,26 @@ Filename labels are independent of actual startup status, not proof of corruptio
 
 | Dump classification | Total | PASS | GRAPHICS_FAIL | LOAD_FAIL | BAD_ROM | INCONCLUSIVE | PASS share |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| No bad/overdump label | 5,853 | 5,610 | 20 | 12 | 6 | 205 | 95.85% |
-| Bad dump only | 2,579 | 1,888 | 54 | 102 | 151 | 384 | 73.21% |
-| Overdump only | 2,297 | 2,262 | 2 | 1 | 1 | 31 | 98.48% |
-| Both labels | 54 | 45 | 1 | 0 | 0 | 8 | 83.33% |
-| **All ROMs** | 10,783 | 9,805 | 77 | 115 | 158 | 628 | 90.93% |
+| No bad/overdump label | 5,853 | 5,619 | 20 | 12 | 6 | 196 | 96.00% |
+| Bad dump only | 2,579 | 1,950 | 9 | 102 | 205 | 313 | 75.61% |
+| Overdump only | 2,297 | 2,281 | 0 | 1 | 3 | 12 | 99.30% |
+| Both labels | 54 | 46 | 1 | 0 | 1 | 6 | 85.19% |
+| **All ROMs** | 10,783 | 9,896 | 30 | 115 | 215 | 527 | 91.77% |
 
-A PASS indicates a recognizable title, menu or equivalent startup milestone, not complete gameplay. The 820 active unresolved entries include 628 inconclusive, 115 load failures and 77 graphics failures. All 158 confirmed damaged files remain in the headline denominator; excluding them gives 9,805 / 10,625 (92.28%). The v1.3.1 resweep covered all 1,158 previously non-passing originals. Previously passing entries are carried forward; the entire collection was not freshly retested for this version.
+A PASS indicates a recognizable title, menu or equivalent startup milestone, not complete gameplay. The 672 active unresolved entries include 527 inconclusive, 115 load failures and 30 graphics failures. All 215 independently proven defective originals remain in the headline denominator; excluding them gives 9,896 / 10,568 (93.64%). The v1.3.1 resweep covered all 1,158 previously non-passing originals. Previously passing entries are carried forward; the entire collection was not freshly retested for this version.
 
 <details>
-<summary>Compatibility development history (CP131–CP159)</summary>
+<summary>Compatibility development history (CP131–CP164)</summary>
+
+CP164: 26 startup recoveries (15 exact metadata/archival profiles and 11 extended interactive starts), one demonstrated graphics failure; inconclusive 554 → 527. [Evidence](docs/PROBLEM_SWEEP_CP164.md).
+
+CP163: 56 startup recoveries (33 exact archival bank views and 23 input-driven startups) and 18 independently supported damaged originals; inconclusive 628 → 554. [Evidence](docs/PROBLEM_SWEEP_CP163.md).
+
+CP162: recovered one archival CHR layout and classified six independently proven damaged originals; graphics failures 36 → 29. [Evidence](docs/PROBLEM_SWEEP_CP162.md).
+
+CP161: one FFE copier-board startup recovery, one long-intro false positive resolved, 17 proven defective originals (including one faulty software conversion); two partially improved copier cases remain open. [Evidence](docs/PROBLEM_SWEEP_CP161.md).
+
+CP160: all 77 prior graphics failures freshly replayed; six exact-image bank/socket-order recoveries and 16 independently proven damaged originals. [Evidence](docs/PROBLEM_SWEEP_CP160.md).
 
 CP131 local development: one additional gameplay-equivalent PASS via an exact-image zero-RAM profile; residual title-logo corruption is documented. [CP131 findings](docs/PROBLEM_SWEEP_CP131.md).
 
@@ -123,6 +133,8 @@ CP159: five graphics recoveries from exact archival CHR bank layouts and three c
 CP158: 235 additional original inconclusive ROMs completed the 30-second passive startup sweep; 6 new PASS. Cumulative 644/644 tested; 0 remain untested under this protocol. [Evidence](docs/INCONCLUSIVE_SWEEP_CP158.md).
 
 </details>
+
+The v0.3.5 pre-release is based on CP164. Startup results are cumulative; a PASS is not a full-playthrough certification.
 
 [Complete compatibility register](docs/COMPATIBILITY.md) · [Problem-ROM worklist](docs/PROBLEM_ROMS.md) · [Resweep results](docs/STARTUP_RESWEEP.csv)
 

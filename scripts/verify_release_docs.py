@@ -43,15 +43,15 @@ def csv_rows(name):
 all_roms = unified_rows(read('COMPATIBILITY.md'))
 assert all_roms == csv_rows('ROM_STATUS.csv')
 counts = Counter(r[3] for r in all_roms.values())
-assert counts == Counter(PASS=9805, GRAPHICS_FAIL=77, LOAD_FAIL=115, BAD_ROM=158, INCONCLUSIVE=628)
+assert counts == Counter(PASS=9896, GRAPHICS_FAIL=30, LOAD_FAIL=115, BAD_ROM=215, INCONCLUSIVE=527)
 assert len(all_roms) == 10783
 primary = {h:r[3] for h,r in all_roms.items() if r[2]=='NO_BAD_OR_OVERDUMP_LABEL'}
 flagged = {h:r[3] for h,r in all_roms.items() if r[2]!='NO_BAD_OR_OVERDUMP_LABEL'}
-assert Counter(primary.values()) == Counter(PASS=5610, GRAPHICS_FAIL=20, LOAD_FAIL=12, BAD_ROM=6, INCONCLUSIVE=205)
+assert Counter(primary.values()) == Counter(PASS=5619, GRAPHICS_FAIL=20, LOAD_FAIL=12, BAD_ROM=6, INCONCLUSIVE=196)
 assert rom_rows(read('DUMP_QUALITY.md')) == flagged
 expected_problems = {h:r for h,r in all_roms.items() if r[3]!='PASS'}
 assert unified_rows(read('PROBLEM_ROMS.md')) == csv_rows('ROM_PROBLEMS.csv') == expected_problems
-assert len(expected_problems)==978
+assert len(expected_problems)==887
 for name, expected in (
  ('TEST_ROM_RESULTS.csv', Counter(PASS=240, FAIL=5, UNVERIFIED=47)),
  ('PAL_TEST_ROM_RESULTS.csv', Counter(PASS=15, FAIL=1)),
@@ -74,7 +74,7 @@ with (DOCS/'FDS_TEST_ROM_RESULTS.csv').open(encoding='utf-8',newline='') as f:
     fds_expected = Counter((r['path'].removeprefix('nes-test-roms-master/'),r['sha256'],r['status']) for r in csv.DictReader(f))
 assert fds_parsed == fds_expected, 'FDS accuracy table differs from CSV'
 version=(ROOT/'VERSION').read_text().strip()
-assert version == '0.3.4'
+assert version == '0.3.5'
 assert len(list((ROOT/'tests').glob('*_test.cpp')))==103
 with (DOCS/'CP148_REGRESSION_RESULTS.csv').open(encoding='utf-8', newline='') as f:
     release_regressions = list(csv.DictReader(f))
@@ -84,7 +84,7 @@ assert all(r['result']=='PASS' for r in release_regressions)
 assert not (ROOT/'CHECKPOINT_HANDOFF.txt').exists(), 'Private checkpoint handoff must not be committed'
 assert not (ROOT/'.github/workflows/release-v1.3.2.yml').exists(), 'Retired auto-publishing workflow must be removed'
 readme=(ROOT/'README.md').read_text()
-for token in ('9,805','10,783','90.93%','1,158','820','147 / 147'):
+for token in ('9,896','10,783','91.77%','1,158','672','147 / 147'):
  assert token in readme, token
 from collections import defaultdict
 status_keys = ('PASS', 'GRAPHICS_FAIL', 'LOAD_FAIL', 'BAD_ROM', 'INCONCLUSIVE')
@@ -140,6 +140,147 @@ def load(name):
  with (DOCS/name).open(encoding='utf-8',newline='') as f:return list(csv.DictReader(f))
 # Validate the two newest checkpoint ledgers, then rewind their verdicts for
 # earlier historical assertions. Preserve the final register separately.
+# CP164: exact contiguous and independently catalogued boards plus extended startup.
+cp164=load('PROBLEM_SWEEP_CP164.csv')
+assert len(cp164)==27 and Counter(r['new_status'] for r in cp164)==Counter(PASS=26,GRAPHICS_FAIL=1)
+p164=load('CP164_PROFILE_EVIDENCE.csv');assert len(p164)==15
+assert Counter(r['reference_id'] for r in p164 if r['reference_id'].startswith('CATALOG-'))==Counter({'CATALOG-JF11':2,'CATALOG-X1005':2})
+assert all(all_roms[r['reference_sha256']][0]==r['reference_id'] and all_roms[r['reference_sha256']][3]=='PASS' for r in p164 if not r['reference_id'].startswith('CATALOG-'))
+assert all(all_roms[r['sha256']][0]==r['stable_id'] and all_roms[r['sha256']][3]=='PASS' for r in p164)
+f164=load('CP164_PROFILE_REPLAY_HASHES.csv');assert len(f164)==180 and all(r['original_sha256']==r['reference_sha256'] and r['different_pixels']=='0' for r in f164)
+assert Counter(r['stable_id'] for r in f164)==Counter({r['stable_id']:12 for r in p164})
+b164=load('CP164_PROFILE_BASELINE_HASHES.csv');assert len(b164)==180 and {r['stable_id'] for r in b164 if int(r['different_pixels'])>0}=={r['stable_id'] for r in p164}
+e164=load('CP164_EXTENDED_RUNS.csv');assert len(e164)==14 and len(load('CP164_EXTENDED_FRAME_HASHES.csv'))==218
+x164=load('CP164_EXTENDED_PAIRED_HASHES.csv');assert len(x164)==83 and all(r['different_pixels']=='0' for r in x164)
+assert len(load('CP164_GRAPHICS_FAIL_REPLAY.csv'))==12
+assert len(load('CP164_PROFILE_STATE_RESULTS.csv'))==4
+c164=load('CP164_CONTROL_FRAME_HASHES.csv');assert len(c164)==192 and all(r['baseline_sha256']==r['final_sha256'] for r in c164)
+reg164=load('CP164_REGRESSION_RESULTS.csv');assert len(reg164)==103 and {r['test'] for r in reg164}=={p.stem for p in (ROOT/'tests').glob('*_test.cpp')} and all(r['result']=='PASS' for r in reg164)
+all_roms=dict(all_roms)
+for r in cp164:
+    assert all_roms[r['sha256']][3]==r['new_status'] and r['previous_status']=='INCONCLUSIVE'
+    all_roms[r['sha256']]=(*all_roms[r['sha256']][:3],r['previous_status'])
+assert Counter(r[3] for r in all_roms.values())==Counter(PASS=9870,GRAPHICS_FAIL=29,LOAD_FAIL=115,BAD_ROM=215,INCONCLUSIVE=554)
+
+# CP163: exact hash profiles, reviewed interactive starts and structural damage.
+cp163=load('PROBLEM_SWEEP_CP163.csv')
+assert len(cp163)==74 and Counter(r['new_status'] for r in cp163)==Counter(PASS=56,BAD_ROM=18)
+p163=load('CP163_PROFILE_EVIDENCE.csv'); d163=load('CP163_DAMAGE_EVIDENCE.csv')
+assert len(p163)==33 and len(d163)==18
+assert all(all_roms[r['reference_sha256']][0]==r['ref_id'] and all_roms[r['reference_sha256']][3]=='PASS' for r in p163)
+assert all(all_roms[r['reference_sha256']][0]==r['reference_id'] and all_roms[r['reference_sha256']][3]=='PASS' for r in d163)
+assert {r['sha256'] for r in d163}=={r['sha256'] for r in cp163 if r['new_status']=='BAD_ROM'}
+assert all(r['missing_distinct_banks']=='0' for r in p163)
+f163=load('CP163_PROFILE_REPLAY_HASHES.csv'); assert len(f163)==396 and all(r['original_sha256']==r['reference_sha256'] and r['different_pixels']=='0' for r in f163)
+assert Counter(r['stable_id'] for r in f163)==Counter({r['stable_id']:12 for r in p163})
+direct163=load('CP163_DIRECT_REPLAY_HASHES.csv'); assert len(direct163)==276
+assert len(set(r['stable_id'] for r in direct163))==23
+assert {r['stable_id'] for r in direct163+f163}=={r['stable_id'] for r in cp163 if r['new_status']=='PASS'}
+assert len(load('CP163_DAMAGE_REPLAY_HASHES.csv'))==162
+assert len(load('CP163_DAMAGE_WINDOWS.csv'))==3199 and len(load('CP163_DAMAGE_ANCHORS.csv'))==3873
+assert len(load('CP163_INTERACTIVE_RUNS.csv'))==144 and len(load('CP163_INTERACTIVE_FRAME_HASHES.csv'))==1728
+u163=load('CP163_UNIFORM_PROBE_RUNS.csv');assert len(u163)==435 and all(r['return_code']=='0' for r in u163)
+assert len(load('CP163_UNIFORM_FRAME_HASHES.csv'))==4785 and sum(int(r['max_unique_colors'])>1 for r in u163)==7
+c163=load('CP163_CONTROL_FRAME_HASHES.csv');assert len(c163)==192 and all(r['baseline_sha256']==r['final_sha256'] for r in c163)
+reg163=load('CP163_REGRESSION_RESULTS.csv');assert len(reg163)==103 and {r['test'] for r in reg163}=={p.stem for p in (ROOT/'tests').glob('*_test.cpp')} and all(r['result']=='PASS' for r in reg163)
+all_roms=dict(all_roms)
+for r in cp163:
+    assert all_roms[r['sha256']][3]==r['new_status'] and r['previous_status']=='INCONCLUSIVE'
+    all_roms[r['sha256']]=(*all_roms[r['sha256']][:3],r['previous_status'])
+assert Counter(r[3] for r in all_roms.values())==Counter(PASS=9814,GRAPHICS_FAIL=29,LOAD_FAIL=115,BAD_ROM=197,INCONCLUSIVE=628)
+
+# CP162 recovered archival layout and independently proven defects.
+cp162=load('PROBLEM_SWEEP_CP162.csv')
+assert len(cp162)==7 and Counter(r['new_status'] for r in cp162)==Counter(PASS=1,BAD_ROM=6)
+d162=load('CP162_DAMAGE_EVIDENCE.csv')
+assert {r['sha256'] for r in d162}=={r['sha256'] for r in cp162 if r['new_status']=='BAD_ROM'}
+assert all(all_roms[r['reference_sha256']][0]==r['reference_id'] and all_roms[r['reference_sha256']][3]=='PASS' for r in d162)
+assert len(load('CP162_CONSENSUS_WINDOWS.csv'))==446
+assert len(load('CP162_DAMAGE_REPLAY_HASHES.csv'))==60
+p162=load('CP162_PROFILE_EVIDENCE.csv')
+assert len(p162)==1 and all_roms[p162[0]['sha256']][3]=='PASS' and p162[0]['duplicate_trailer_bytes']=='3216'
+f162=load('CP162_PROFILE_REPLAY_HASHES.csv');assert len(f162)==10 and all(r['final_sha256']==r['trial_sha256'] for r in f162)
+c162=load('CP162_CONTROL_FRAME_HASHES.csv');assert len(c162)==192 and all(r['baseline_sha256']==r['final_sha256'] for r in c162)
+reg162=load('CP162_REGRESSION_RESULTS.csv');assert len(reg162)==103 and {r['test'] for r in reg162}=={p.stem for p in (ROOT/'tests').glob('*_test.cpp')} and all(r['result']=='PASS' for r in reg162)
+all_roms=dict(all_roms)
+for r in cp162:
+    assert all_roms[r['sha256']][3]==r['new_status'] and r['previous_status']=='GRAPHICS_FAIL'
+    all_roms[r['sha256']]=(*all_roms[r['sha256']][:3],r['previous_status'])
+assert Counter(r[3] for r in all_roms.values())==Counter(PASS=9813,GRAPHICS_FAIL=36,LOAD_FAIL=115,BAD_ROM=191,INCONCLUSIVE=628)
+
+# CP161: validate exact profile, consensus damage, long-intro and control evidence,
+# then rewind the current verdicts to CP160 for historical validation.
+cp161=load('PROBLEM_SWEEP_CP161.csv')
+assert len(cp161)==19 and Counter(r['new_status'] for r in cp161)==Counter(PASS=2,BAD_ROM=17)
+d161=load('CP161_DAMAGE_EVIDENCE.csv')
+assert {r['sha256'] for r in d161}=={r['sha256'] for r in cp161 if r['new_status']=='BAD_ROM'}
+for r in d161:
+    assert all_roms[r['sha256']][0]==r['stable_id'] and all_roms[r['sha256']][3]=='BAD_ROM'
+    refs=r['reference_ids'].split(';'); hashes=r['reference_sha256'].split(';')
+    assert len(refs)==len(hashes) and all(all_roms[h][0]==i and all_roms[h][3]=='PASS' for i,h in zip(refs,hashes))
+    if r['kind']=='consensus_missing_chr_windows':
+        assert len(refs)>=2 and int(r['missing_distinct_nontrivial_windows'])>8 and r['window_bytes']=='256'
+        assert re.fullmatch(r'[0-9a-f]{64}',r['first_missing_sha256'])
+    elif r['kind']=='exact_truncation':
+        assert int(r['reference_size'])-int(r['original_size'])==512 and r['missing_nonzero_bytes']=='331'
+    else: assert r['kind']=='proven_defective_copier_conversion'
+p161=load('CP161_PROFILE_EVIDENCE.csv')
+assert len(p161)==4 and Counter(r['final_status'] for r in p161)==Counter(PASS=1,BAD_ROM=1,GRAPHICS_FAIL=2)
+assert all(all_roms[r['sha256']][3]==r['final_status'] and all_roms[r['reference_sha256']][3]=='PASS' for r in p161)
+assert len(load('CP161_PROFILE_REPLAY_HASHES.csv'))==40
+lp161=load('CP161_LIPPLE_REPLAY_HASHES.csv')
+assert len(lp161)==18 and all(r['frame_sha256']==r['ref1_sha256'] and (not r['ref2_sha256'] or r['ref2_sha256']==r['frame_sha256']) for r in lp161)
+assert len(load('CP161_DAMAGE_REPLAY_HASHES.csv'))==132
+controls161=load('CP161_CONTROL_FRAME_HASHES.csv')
+assert len(controls161)==192 and all(r['baseline_sha256']==r['final_sha256'] for r in controls161)
+reg161=load('CP161_REGRESSION_RESULTS.csv')
+assert len(reg161)==103 and {r['test'] for r in reg161}=={p.stem for p in (ROOT/'tests').glob('*_test.cpp')} and all(r['result']=='PASS' for r in reg161)
+all_roms=dict(all_roms)
+for r in cp161:
+    assert all_roms[r['sha256']][3]==r['new_status'] and r['previous_status']=='GRAPHICS_FAIL'
+    all_roms[r['sha256']]=(*all_roms[r['sha256']][:3],r['previous_status'])
+assert Counter(r[3] for r in all_roms.values())==Counter(PASS=9811,GRAPHICS_FAIL=55,LOAD_FAIL=115,BAD_ROM=174,INCONCLUSIVE=628)
+
+# CP160 is the preceding local graphics-only checkpoint. Reconcile its evidence,
+# then rewind current verdicts to the immutable published CP159 register.
+cp160=load('PROBLEM_SWEEP_CP160.csv')
+assert len(cp160)==22 and Counter(r['new_status'] for r in cp160)==Counter(PASS=6,BAD_ROM=16)
+p160=load('CP160_PROFILE_EVIDENCE.csv');d160=load('CP160_DAMAGE_EVIDENCE.csv')
+assert {r['sha256'] for r in p160}=={r['sha256'] for r in cp160 if r['new_status']=='PASS'}
+assert {r['sha256'] for r in d160}=={r['sha256'] for r in cp160 if r['new_status']=='BAD_ROM'}
+runs160=load('CP160_GRAPHICS_REPLAY.csv')
+assert len(runs160)==77 and len({r['sha256'] for r in runs160})==77
+assert Counter(r['new_status'] for r in runs160)==Counter(PASS=6,BAD_ROM=16,GRAPHICS_FAIL=55)
+for r in runs160:
+    assert all_roms[r['sha256']][0]==r['stable_id'] and all_roms[r['sha256']][3]==r['new_status']
+    assert r['previous_status']=='GRAPHICS_FAIL' and r['frames']=='600' and r['exit_code']=='0'
+frames160=load('CP160_GRAPHICS_FRAME_HASHES.csv')
+previous160={(r['sha256'],r['frame']):r['framebuffer_sha256'] for r in load('CP159_GRAPHICS_FRAME_HASHES.csv')}
+assert len(frames160)==462 and len({(r['sha256'],r['frame']) for r in frames160})==462
+assert all(previous160[r['sha256'],r['frame']]==r['framebuffer_sha256'] for r in frames160)
+for r in p160:
+    assert all_roms[r['reference_sha256']][0]==r['reference_id'] and all_roms[r['reference_sha256']][3]=='PASS'
+    order=[int(i) for i in r['bank_order'].split()]
+    assert len(order)==int(r['logical_banks']) and all(0<=i<int(r['stored_banks']) for i in order)
+    assert int(r['different_reference_bytes'])==(2 if r['stable_id']=='M0001-002364' else 0)
+    assert re.fullmatch(r'[0-9a-f]{64}',r['normalized_sha256'])
+for r in d160:
+    assert all_roms[r['reference_sha256']][0]==r['reference_id'] and all_roms[r['reference_sha256']][3]=='PASS'
+    assert int(r['missing_bytes'])>0 and int(r['missing_nonzero'])>0 and r['evidence']
+replay160=load('CP160_PROFILE_REPLAY_HASHES.csv')
+assert len(replay160)==52 and all(r['exact_match']=='1' and r['framebuffer_sha256']==r['reference_framebuffer_sha256'] for r in replay160)
+assert set(r['stable_id'] for r in replay160)==set(r['stable_id'] for r in p160)
+assert len(load('CP160_DAMAGE_REPLAY_HASHES.csv'))==96
+controls160=load('CP160_CONTROL_FRAME_HASHES.csv')
+assert len(controls160)==198 and all(r['baseline_sha256']==r['final_sha256'] for r in controls160)
+reg160=load('CP160_REGRESSION_RESULTS.csv')
+assert len(reg160)==103 and {r['test'] for r in reg160}=={p.stem for p in (ROOT/'tests').glob('*_test.cpp')} and all(r['result']=='PASS' for r in reg160)
+all_roms=dict(all_roms)
+for r in cp160:
+    assert all_roms[r['sha256']][3]==r['new_status'] and r['previous_status']=='GRAPHICS_FAIL'
+    all_roms[r['sha256']]=(*all_roms[r['sha256']][:3],r['previous_status'])
+assert Counter(r[3] for r in all_roms.values())==Counter(PASS=9805,GRAPHICS_FAIL=77,LOAD_FAIL=115,BAD_ROM=158,INCONCLUSIVE=628)
+
 # CP159: verify current dispositions and all replay evidence; then rewind
 # before older checkpoint-ledger assertions without changing historical data.
 cp159=load('PROBLEM_SWEEP_CP159.csv')
@@ -653,17 +794,19 @@ assert {r['sha256'] for r in pending}=={h for h,r in all_roms.items() if r[3]=='
 assert '\n## v1.3.1\n' in read('CHANGELOG.md')
 assert f'CipherNES Core {version}' in (ROOT/'CipherNES_Core/ciphernes_core.cpp').read_text()
 assert f'Version {version}' in (ROOT/'CipherNES_Ubuntu/main_ubuntu.cpp').read_text()
-workflow = (ROOT/'.github/workflows/release-v0.3.4.yml').read_text()
+workflow = (ROOT/'.github/workflows/release-v0.3.5.yml').read_text()
 assert 'workflow_dispatch:' in workflow and 'inputs.confirm_release == true' in workflow
 assert 'refs/heads/main' in workflow and 'default: false' in workflow
-assert 'gh release create v0.3.4' in workflow and '--prerelease --latest=false' in workflow and '  push:' in workflow and 'branches: [main]' in workflow
+assert 'gh release create v0.3.5' in workflow and '--prerelease --latest=false' in workflow and '  push:' in workflow and 'branches: [main]' in workflow
+assert '\n## v0.3.5 — December 17, 2026 (pre-release)\n' in read('CHANGELOG.md')
+assert not (ROOT/'.github/workflows/release-v0.3.4.yml').exists()
 assert '\n## v0.3.4 — December 15, 2026 (pre-release)\n' in read('CHANGELOG.md')
 assert '\n## v0.3.3 — December 14, 2026 (release candidate)\n' in read('CHANGELOG.md')
 assert not (ROOT/'.github/workflows/release-v0.3.3.yml').exists()
 assert 'The next planned version, v1.3.3, is now v0.3.3' in read('CHANGELOG.md')
 assert 'v1.3.2' not in workflow and 'v1.3.1' not in workflow
 assert '\n## v1.3.2\n' in read('CHANGELOG.md')
-assert '820 active unresolved' in read('README.md')
+assert '672 active unresolved' in read('README.md')
 assert '24 / 28 (current release candidate)' in accuracy
 assert '1.3.2-dev' not in readme
 
@@ -691,4 +834,4 @@ assert Counter(r['diagnostic_code'] for r in load_replay)==Counter({'3':140,'4':
 assert all(r['loaded']=='0' and all_roms[r['sha256']][0]==r['stable_id'] for r in load_replay)
 assert sum(bool(r['passing_exact_header_prefix_hashes']) for r in load_audit)==64
 assert all(not r['passing_full_stored_payload_hashes'] for r in load_audit)
-print(f'{version} (v0.3.4 release candidate): 10,783 identities, 1,158 historical resweep entries, 80 historical verdict changes, 103 new passes since v1.3.1, 628 inconclusive; documentary and source hygiene checks PASS')
+print(f'{version} (v0.3.5 release candidate): 10,783 identities, 1,158 historical resweep entries, 80 historical verdict changes, 194 new passes since v1.3.1, 527 inconclusive; documentary and source hygiene checks PASS')

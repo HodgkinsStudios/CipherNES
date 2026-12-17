@@ -8,6 +8,37 @@
 #include <vector>
 int main(int argc,char**argv){
  using namespace legacy_embedded_profiles;
+ if(argc==4 && std::string(argv[1])=="--embedded-exact") {
+  std::ifstream in(argv[2],std::ios::binary);
+  std::vector<uint8_t> b((std::istreambuf_iterator<char>(in)),{}),out;
+  bool layout=true;
+  assert(normalize(b.data(),b.size(),out,&layout)&&!layout);
+  assert(ciphernes_image::sha256(out.data(),out.size())==argv[3]);
+  const auto good=out;
+  for(size_t i:{size_t(5),size_t(16),b.size()/2,b.size()-1}) {
+   b[i]^=1; assert(!normalize(b.data(),b.size(),out,&layout)&&!layout&&out==good);b[i]^=1;
+  }
+  assert(!normalize(b.data(),b.size()-1,out,&layout)&&!layout&&out==good);
+  std::cout<<"embedded exact view and mutations PASS\n";return 0;
+ }
+ if(argc==4 && std::string(argv[1])=="--archival-banks") {
+  std::ifstream in(argv[2],std::ios::binary);
+  std::vector<uint8_t> b((std::istreambuf_iterator<char>(in)),{}),out;
+  bool layout=false;
+  assert(normalize(b.data(),b.size(),out,&layout)&&layout);
+  assert(ciphernes_image::sha256(out.data(),out.size())==argv[3]);
+  const auto good=out;
+  for(size_t i:{size_t(5),size_t(16),b.size()/2,b.size()-1}) {
+   b[i]^=1; assert(!normalize(b.data(),b.size(),out,&layout)&&!layout&&out==good);b[i]^=1;
+  }
+  assert(!normalize(b.data(),b.size()-1,out,&layout)&&!layout&&out==good);
+  std::cout<<"archival bank order exact view and mutations PASS\n";return 0;
+ }
+ std::vector<uint8_t> fakeVegas(245776,0),bankGuard{0xA5};
+ const uint8_t hdrVegas[16]={0x4e,0x45,0x53,0x1a,15,0,0x13,0,0,0,0,0,0,0,0,0};
+ std::copy(hdrVegas,hdrVegas+16,fakeVegas.begin());
+ assert(!selectArchivalBankOrder(fakeVegas.data(),fakeVegas.size(),bankGuard));
+ assert(bankGuard==std::vector<uint8_t>{0xA5});
  if(argc==4 && std::string(argv[1])=="--archival-chr") {
   auto read=[](const char* path){std::ifstream in(path,std::ios::binary);return std::vector<uint8_t>((std::istreambuf_iterator<char>(in)),{});};
   auto b=read(argv[2]),ref=read(argv[3]);std::vector<uint8_t> out;

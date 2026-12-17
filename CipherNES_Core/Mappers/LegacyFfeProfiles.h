@@ -17,8 +17,50 @@ inline bool matches(std::string_view sha) {
     return sha=="97f18007c6de9878c0a1afd4ef793aeab12eee503a5997574059bf64137c31a6" ||
            sha=="16755f5877f9c47f02febbd1fc7404ffad3e20f96da5bb236325db5c4a54a781";
 }
+// Additional exact legacy conversions have erased or misleading board metadata.
+// Their executable trainers use the Magic Card register aperture, and the
+// complete stored payload is intended as the initial PRG DRAM contents,
+// including graphics copied into CHR RAM by the original trainer. Keep the
+// original trainer and all payload bytes; correct only the iNES metadata.
+struct HeaderProfile {
+    std::size_t size;
+    const char* sha;
+    uint8_t original[16];
+    uint8_t prg, chr, flags6, flags7, flags8;
+};
+inline constexpr HeaderProfile additionalProfiles[] = {
+    {262672u, "c752c6bcac75405a0c40600076f07082e65d40a927d6a19b4c96becc03dc1c15",
+      {0x4e,0x45,0x53,0x1a,0x10,0,0,0,0,0,0,0,0,0,0,0}, 16,0,0x64u,0,0}, // M0000-000637
+    {131600u, "c6a2f1bbb242eb3ba1e84f7f66baf9bd374de919bcb21091b8253dc9812e0cab",
+      {0x4e,0x45,0x53,0x1a,8,0,0x24,0,0,0,0,0,0,0,0,0}, 8,0,0x64u,0,0}, // M0002-000144
+    {164368u, "07435474d824019f9aa90a28c8b561316cb6f80d3712b75c2e0eae16deceb1ba",
+      {0x4e,0x45,0x53,0x1a,8,4,0x65,0,0,0,0,0,0,0,0,0}, 10,0,0x65u,8,0x10u}, // M0006-000037; 2M DRAM, mode 1
+    {262672u, "4f6f9f14536626d1adef22a26503a1b5530604013f77f744e1bc88d3fd4e0964",
+      {0x4e,0x45,0x53,0x1a,0x10,0,0x64,0,0,0,0,0,0,0,0,0}, 16,0,0x65u,0,0}, // M0006-000080; vertical power-on wiring
+};
+inline const HeaderProfile* additionalProfile(const uint8_t* bytes, std::size_t size) {
+    if (!bytes) return nullptr;
+    for (const auto& e:additionalProfiles)
+        if (size==e.size && std::equal(e.original,e.original+16,bytes) &&
+            ciphernes_image::sha256(bytes,size)==e.sha) return &e;
+    return nullptr;
+}
 inline bool usesMapper6(const uint8_t* bytes,std::size_t size) {
-    return bytes && size==imageSize && std::equal(originalHeader,originalHeader+16,bytes) &&
-           matches(ciphernes_image::sha256(bytes,size));
+    if (!bytes) return false;
+    if (size==imageSize && std::equal(originalHeader,originalHeader+16,bytes) &&
+        matches(ciphernes_image::sha256(bytes,size))) return true;
+    return additionalProfile(bytes,size)!=nullptr;
+}
+inline bool applyHeader(const uint8_t* bytes,std::size_t size,uint8_t* header) {
+    if (const auto* e=additionalProfile(bytes,size)) {
+        header[4]=e->prg; header[5]=e->chr; header[6]=e->flags6;
+        header[7]=e->flags7; header[8]=e->flags8;
+        return true;
+    }
+    if (bytes && size==imageSize && std::equal(originalHeader,originalHeader+16,bytes) &&
+        matches(ciphernes_image::sha256(bytes,size))) {
+        header[6]=0x64u; return true;
+    }
+    return false;
 }
 }

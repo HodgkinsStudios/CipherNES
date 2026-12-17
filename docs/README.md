@@ -1,6 +1,6 @@
 # CipherNES documentation
 
-**Version 0.3.4** · [Project home](../README.md) · [Downloads](https://github.com/HodgkinsStudios/CipherNES/releases)
+**Version 0.3.5** · [Project home](../README.md) · [Downloads](https://github.com/HodgkinsStudios/CipherNES/releases)
 
 | Guide | Contents |
 |---|---|
@@ -13,7 +13,7 @@
 | [Architecture](ARCHITECTURE.md) | Core and cartridge implementation |
 | [Accuracy](ACCURACY.md) | Hardware diagnostics and reproduction |
 | [Compatibility](COMPATIBILITY.md) | All 10,783 original identities and methodology |
-| [Unresolved ROMs](PROBLEM_ROMS.md) | 820 active unresolved and 158 confirmed damaged |
+| [Unresolved ROMs](PROBLEM_ROMS.md) | 672 active unresolved and 215 proven defective |
 | [Dump quality](DUMP_QUALITY.md) | Independent filename labels and verdicts |
 | [Verification history](VERIFICATION_HISTORY.md) | Release evidence and scope |
 | [Vs. DualSystem API](VS_DUAL_API.md) | Combined and split loading, paired state, cabinet I/O |
@@ -89,3 +89,13 @@
 [CP158 continued passive sweep](INCONCLUSIVE_SWEEP_CP158.md) · [Per-ROM ledger](INCONCLUSIVE_SWEEP_CP158.csv) · [Target manifest](CP158_PASSIVE_TARGETS.csv)
 
 [CP159 graphics recovery](PROBLEM_SWEEP_CP159.md) · [Original verdict changes](PROBLEM_SWEEP_CP159.csv) · [Full graphics replay](CP159_GRAPHICS_REPLAY.csv)
+
+[CP160 graphics recovery](PROBLEM_SWEEP_CP160.md) · [Verdict changes](PROBLEM_SWEEP_CP160.csv)
+
+[CP161 graphics recovery](PROBLEM_SWEEP_CP161.md) · [Verdict changes](PROBLEM_SWEEP_CP161.csv)
+
+[CP162 graphics recovery](PROBLEM_SWEEP_CP162.md) · [Verdict changes](PROBLEM_SWEEP_CP162.csv)
+
+[CP163 inconclusive recovery](PROBLEM_SWEEP_CP163.md) · [Verdict changes](PROBLEM_SWEEP_CP163.csv)
+
+[CP164 inconclusive recovery](PROBLEM_SWEEP_CP164.md) · [Verdict changes](PROBLEM_SWEEP_CP164.csv)

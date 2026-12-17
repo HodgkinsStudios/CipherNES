@@ -1,5 +1,15 @@
 # CipherNES release notes
 
+## v0.3.5 — December 17, 2026 (pre-release)
+
+**Startup compatibility:** 9,896 of 10,783 original ROM identities pass (91.77%), up 91 from v0.3.4. Graphics failures fell from 77 to 30 and inconclusive entries from 628 to 527. Load failures remain at 115; 215 independently verified bad dumps stay in the denominator. These figures describe startup, not full-game compatibility.
+
+**Cartridge support:** Exact whole-image board and bank-layout profiles recover archival and copier formats without patching game execution. See [CP160](PROBLEM_SWEEP_CP160.md), [CP161](PROBLEM_SWEEP_CP161.md), [CP162](PROBLEM_SWEEP_CP162.md), [CP163](PROBLEM_SWEEP_CP163.md), and [CP164](PROBLEM_SWEEP_CP164.md) for the reproduction evidence.
+
+**Verification:** The CP164 checkpoint recorded AccuracyCoin 147/147, 103/103 ROM-free regressions, 192 unchanged comparison controls, and four save-state round trips. Core API 24 and state format 28 are unchanged. Physical desktop acceptance was not repeated for this release.
+
+**Packaging:** Ubuntu 24.04 x86-64 pre-release with Linux and source ZIPs and SHA-256 checksums. No ROMs or firmware are distributed.
+
 ## v0.3.4 — December 15, 2026 (pre-release)
 
 **Compatibility:** 9,805/10,783 original ROM identities pass startup (90.93%), up 23 from v0.3.3 (9,782). Graphics failures declined from 87 to 77, load failures from 116 to 115, and inconclusive entries from 644 to 628. 158 originals are independently confirmed damaged; excluding them gives 92.28% (9,805/10,625). 820 active unresolved entries remain. These are cumulative startup milestones, not full-game certification.

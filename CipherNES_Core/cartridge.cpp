@@ -437,8 +437,8 @@ Cartridge::Cartridge(const std::string& nesFilePath, const std::string& saveIden
         legacy_payload_profiles::apply(wholeImage.data(),wholeImage.size(),reinterpret_cast<uint8_t*>(&header));
 
     // Correct only verified full-image FFE metadata; original bytes and trainer remain intact.
-    if (!fromUnif && !pairedMode && legacy_ffe_profiles::usesMapper6(wholeImage.data(),wholeImage.size()))
-        header.flags6=0x64u;
+    if (!fromUnif && !pairedMode)
+        legacy_ffe_profiles::applyHeader(wholeImage.data(),wholeImage.size(),reinterpret_cast<uint8_t*>(&header));
 
     // A verified exact-image signature repair can be applied above, but
     // arbitrary invalid magic remains rejected before geometry decoding.
@@ -635,11 +635,12 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
         vs_ppu::valid(header.padding[2]&15u) && !hasTrainer && prgBankCount==4u && chrBankCount==4u &&
         header.flags10==5u && header.padding[0]==0u && !(header.flags6&2u);
     const bool vs127 = legacy127 || explicit127;
-    // CP100: exact Super Xevious chips in their original socket order.
-    // The two bad-labeled images have different PRG ordering/content.
+    // CP100/CP160: exact Super Xevious chips in their verified socket order.
+    // The second identity preserves the original two differing PRG bytes.
     const bool legacyXevious = !isNes2 && !hasTrainer && mapper==2u &&
         prgBankCount==8u && chrBankCount==4u && wholeImage.size()==163856u &&
-        ciphernes_image::sha256(wholeImage.data(),wholeImage.size())=="0d752afdf8179933c4c7e9be304db64b6af4937bce77a43b600fb20c92a8dc8c";
+        (ciphernes_image::sha256(wholeImage.data(),wholeImage.size())=="0d752afdf8179933c4c7e9be304db64b6af4937bce77a43b600fb20c92a8dc8c" ||
+         ciphernes_image::sha256(wholeImage.data(),wholeImage.size())=="d244e29cc423bb0d197a4a093f927f138825f245036938712e05a5cf9ab4c599");
     const bool explicitXevious = isNes2 && mapper==206u && submapperNumber==0u &&
         (header.flags7 & 3u)==1u && (header.padding[2]>>4)==3u &&
         vs_ppu::valid(header.padding[2]&15u) && !hasTrainer && prgBankCount==8u && chrBankCount==4u &&

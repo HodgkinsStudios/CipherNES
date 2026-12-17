@@ -1,0 +1,5 @@
+stable_id,capture,resume
+M0001-000134,"PASS exact post-restore framebuffer, 146275 serialized bytes","PASS exact post-restore framebuffer, 146275 serialized bytes"
+M0016-000056,"PASS exact post-restore framebuffer, 23425 serialized bytes","PASS exact post-restore framebuffer, 23425 serialized bytes"
+M0066-000066,"PASS exact post-restore framebuffer, 39775 serialized bytes","PASS exact post-restore framebuffer, 39775 serialized bytes"
+M0080-000002,"PASS exact post-restore framebuffer, 140262 serialized bytes","PASS exact post-restore framebuffer, 140262 serialized bytes"

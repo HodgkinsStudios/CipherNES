@@ -1,0 +1,2 @@
+stable_id,sha256,reference_id,reference_sha256,size_bytes,stored_chr_banks,configured_chr_banks,duplicate_trailer_bytes,trailer_prefix_bank,bank_order,state_replay,accuracy_frame_sha256
+M0001-001976,a33b7d7762ab8e411c34fdff36cd8ae962dc742780559af4e76606cbe5f2c9b5,M0001-001975,2813f4b909ce49472f8474931bea5ce809be422044d1bc2c30886fc5703b45bf,248992,14,16,3216,10,0 1 2 3 4 5 6 7 8 9 10 11 12 12 12 13,VIDEO c65ce42838b07805 AUDIO 60897012c8bdd7d9,5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1
