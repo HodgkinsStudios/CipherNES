@@ -2,22 +2,22 @@
 #include "Mapper017.h"
 #include "FfeLatch.h"
 
-Mapper017::Mapper017(uint16_t prgBanks16k, uint16_t chrBanks8k, bool vertical, bool magic4m)
-    : Mapper(prgBanks16k, chrBanks8k), initialVertical(vertical), magicCard4m(magic4m) {
+Mapper017::Mapper017(uint16_t prgBanks16k, uint16_t chrBanks8k, bool vertical, bool magic4m, int latchStart)
+    : Mapper(prgBanks16k, chrBanks8k), initialVertical(vertical), magicCard4m(magic4m),legacyLatchStart(latchStart) {
     prgBanks8k = uint32_t(prgBanks16k) * 2u;
 }
 
 void Mapper017::reset() {
     fdsByteIrq.reset();
-    latchMode = 1; latchValue = 0; wramBank = 0;
+    latchMode = uint8_t(legacyLatchStart<0?1:legacyLatchStart); latchValue = 0; wramBank = 0;
     prgWriteProtected = true; ciram = true; mmc4Mode = false;
-    mode42 = 3; mode43 = 0;
+    mode42 = 3; mode43 = legacyLatchStart<0?0:3;
     for (int i = 0; i < 4; ++i) ntBanks[i] = uint8_t(i);
     latchFE[0] = latchFE[1] = true;
-    chr1kMode = !magicCard4m;
+    chr1kMode = !magicCard4m && legacyLatchStart<0;
     irqSourcePA12 = false;
 
-    bankingEnabled = true;
+    bankingEnabled = legacyLatchStart<0;
     use2m = false;
 
     const uint8_t total8 = uint8_t(prgBanks8k ? prgBanks8k : 1);

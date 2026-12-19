@@ -87,6 +87,8 @@ public:
     // Mapper capability flags are cached for hot paths.
     void resetMapper(bool hardReset);
     uint16_t trainerBootAddress() const { return trainerAddress; }
+    uint16_t bungTrainerInit() const { return bungInit; }
+    void installBungCpuTrainer(uint8_t* cpuRam, size_t size) const;
     void flushSave();
     bool queueDatachBarcode(const std::string& digits);
     bool setKaraokeInput(uint8_t pressed, bool level);
@@ -142,6 +144,7 @@ private:
     std::vector<uint8_t> chrMemory;
     std::vector<uint8_t> ffeInitialChr;
     bool ffeMagicCard4m = false;
+    bool ffeAdvancedLatch = false;
     std::vector<uint8_t> ffe4mChrPayload;
     bool ffeLegacyPrgPreload = false;
     void restoreFfePrgDram();
@@ -172,4 +175,6 @@ private:
     bool mapperHandlesExternalNametables = false;
     std::vector<uint8_t> trainer;
     uint16_t trainerAddress = 0;
+    uint16_t bungInit = 0;
+    std::string bungStateIdentity; // canonical disk bytes, including the entire trainer
 };

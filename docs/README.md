@@ -1,6 +1,6 @@
 # CipherNES documentation
 
-**Version 0.3.5** · [Project home](../README.md) · [Downloads](https://github.com/HodgkinsStudios/CipherNES/releases)
+**Version 0.3.6** · [Project home](../README.md) · [Downloads](https://github.com/HodgkinsStudios/CipherNES/releases)
 
 | Guide | Contents |
 |---|---|

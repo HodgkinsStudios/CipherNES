@@ -1,0 +1,1 @@
+PASS 53 assertions: fixed slot 3, four physical program banks, trainer CPU entry/return, CHR preload+unloaded banks, mode change to four software-selected pages, register observation, independent program identity, hard-vs-soft reset and byte-exact state replay.

@@ -191,19 +191,21 @@ void Bus::reset(bool hardReset) {
     // Ensure the CPU is reset as part of a whole-machine reset so the
     // reset vector ($FFFC/$FFFD) is fetched from the cartridge.
     if (cpu) {
+        if (hardReset && cartridge && cartridge->mapperId()==561u)
+            cartridge->installBungCpuTrainer(ram.data(),ram.size());
         cpu->reset(hardReset);
         // The copier BIOS jumps to the trainer at hard boot, not the game vector.
-        if (hardReset && cartridge && cartridge->trainerBootAddress()) {
+        if (hardReset && cartridge && (cartridge->trainerBootAddress() || cartridge->bungTrainerInit())) {
             if (cartridge->mapperId() == 17u) {
                 cpu->PC = cartridge->trainerBootAddress();
-            } else if (cartridge->isFfeMagicCard4m() || cartridge->mapperId() == 6u || cartridge->mapperId() == 8u) {
+            } else if (cartridge->bungTrainerInit() || cartridge->isFfeMagicCard4m() || cartridge->mapperId() == 6u || cartridge->mapperId() == 8u) {
                 // Magic Card firmware calls trainer+3 and then reads the reset
                 // vector. All latch modes can be changed by the trainer, so
                 // the vector must be read AFTER RTS, not before the call.
                 // $5FF0 is a firmware-free return boundary (not BIOS timing).
                 ram[0x100u | cpu->SP--] = 0x5F;
                 ram[0x100u | cpu->SP--] = 0xEF;
-                cpu->PC = uint16_t(cartridge->trainerBootAddress()+3u);
+                cpu->PC = cartridge->bungTrainerInit() ? cartridge->bungTrainerInit() : uint16_t(cartridge->trainerBootAddress()+3u);
                 ffe4mTrainerPending=true;
             }
         }
@@ -889,7 +891,7 @@ void Bus::saveState(std::vector<uint8_t>& out) const {
     for(const auto& pad:powerPads) pad.save(out);
     familyTrainer.save(out);
     familyTape.save(out);
-    if (cartridge && (cartridge->isFfeMagicCard4m() ||
+    if (cartridge && (cartridge->bungTrainerInit() || cartridge->isFfeMagicCard4m() ||
         ((cartridge->mapperId() == 6u || cartridge->mapperId() == 8u) && cartridge->trainerBootAddress())))
         write_bool(out, ffe4mTrainerPending);
     // v27 only for a standalone arcade board; paired VDS1 already stores
@@ -1024,7 +1026,7 @@ bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion
     } else {powerPads={};familyTrainer={};}
     if(stateVersion>=22u){if(!familyTape.load(p,end,timingRegion()))return false;}else familyTape=FamilyBasicTape();
     ffe4mTrainerPending=false;
-    if (cartridge && (cartridge->isFfeMagicCard4m() ||
+    if (cartridge && (cartridge->bungTrainerInit() || cartridge->isFfeMagicCard4m() ||
         (stateVersion >= 24u && (cartridge->mapperId() == 6u || cartridge->mapperId() == 8u) && cartridge->trainerBootAddress())) &&
         !read_bool(p,end,ffe4mTrainerPending)) return false;
     vsUniCoinOutput=false;

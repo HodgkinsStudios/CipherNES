@@ -88,19 +88,17 @@ uint16_t APU2A03::Pulse::targetPeriod() const {
         return uint16_t(cur + change);
     }
     // Pulse 1 uses one's complement; Pulse 2 uses two's complement.
+    // A negative result clamps to zero, including pulse 1 with shift zero.
     if (channelIndex == 0) {
-        return uint16_t(cur - change - 1);
+        return cur > change ? uint16_t(cur - change - 1) : 0;
     }
     return uint16_t(cur - change);
 }
 
 bool APU2A03::Pulse::sweepMute() const {
-    // Mute if period too small or target over 0x7FF
-    if (timer < 8) return true;
-    if (sweepEnabled() && sweepShift() != 0) {
-        if (targetPeriod() > 0x07FF) return true;
-    }
-    return false;
+    // The sweep adder mutes continuously; enable/shift only gate period
+    // updates. Even a disabled sweep with zero shift can overflow.
+    return timer < 8 || targetPeriod() > 0x07FF;
 }
 
 void APU2A03::Pulse::clockTimer() {

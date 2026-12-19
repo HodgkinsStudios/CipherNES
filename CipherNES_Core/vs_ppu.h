@@ -52,6 +52,18 @@ constexpr uint8_t legacyModel(std::size_t bytes, uint32_t crc) {
         default: return Unknown;
     }
 }
+// The Vs. System MMC1 daughterboard has RP2C04-0003. Compare exact
+// original wrapper/size/SHA-256: stock MAME-matched chips and the archived
+// same-PRG derivative. Never replace derivative CHR pixels or enable VS on
+// home MMC1 games without verified cabinet metadata.
+inline bool legacyVsMmc1(const uint8_t* image, std::size_t bytes) {
+    if (!image || bytes != 98320u) return false;
+    constexpr uint8_t header[16]={0x4e,0x45,0x53,0x1a,4,4,0x10,0x01,0,0,0,0,0,0,0,0};
+    for (unsigned i=0;i<16;++i) if (image[i]!=header[i]) return false;
+    const auto sha=ciphernes_image::sha256(image,bytes);
+    return sha=="7c981cbb4bbec28007f81b4f776895dc274e248f2b78b2910ad5b424e31f4fef" ||
+           sha=="bf9aa7c54ad2e69f95875576c3d844672e2db233492890c5667ffbe7bdd649cc";
+}
 // Exact CP043 derivatives of the verified RP2C04-0004 VS SMB board.
 // A missing CHR socket is not repaired: only the PPU metadata is supplied.
 constexpr uint8_t legacyDerivativeDigest(std::size_t bytes, std::string_view sha) {

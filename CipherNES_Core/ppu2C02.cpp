@@ -1389,12 +1389,61 @@ void PPU2C02::clock() {
         video_palette_pipeline[1] = video_palette_pipeline[2];
         video_palette_pipeline[2] = 0;
     }
-    // Render pixel (visible area)
-    if (sl >= 0 && sl < 240 && cycle >= 1 && cycle <= 256) {
+    const bool visiblePixel = sl >= 0 && sl < 240 && cycle >= 1 && cycle <= 256;
+    const auto pixelMask = mask;
+    if (visiblePixel) {
+        // Sprite zero owns priority over all later OAM slots. Its hit-status
+        // circuit sees the pre-shift inputs, not the post-shift video sample.
+        if (mask.render_sprites && (cycle > 8 || mask.render_sprites_left)) {
+            sprite_zero_being_rendered = sprite_count != 0 && !sprite_counter_counting[0]
+                && ((sprite_shifter_pattern_lo[0] | sprite_shifter_pattern_hi[0]) & 0x80);
+            if (mask.render_background && sprite_zero_hit_possible && sprite_zero_being_rendered
+                && !status.sprite_zero_hit && !sprite_zero_hit_pending && !sprite_zero_hit_pending2
+                && (cycle > 9 || (mask.render_background_left && mask.render_sprites_left))
+                && ((bg_shifter_pattern_lo | bg_shifter_pattern_hi) & (0x8000u >> fine_x))) {
+#ifdef CIPHERNES_DEBUG_SPRITE0
+                if (cycle >= 248) {
+                    const uint16_t bit = uint16_t(0x8000u >> fine_x);
+                    const unsigned bg = ((bg_shifter_pattern_hi & bit) ? 2u : 0u) | ((bg_shifter_pattern_lo & bit) ? 1u : 0u);
+                    const unsigned sp = ((sprite_shifter_pattern_hi[0] & 0x80) ? 2u : 0u) | ((sprite_shifter_pattern_lo[0] & 0x80) ? 1u : 0u);
+                    std::fprintf(stderr, "SPR0 sl=%d cy=%d sprx=%u bg=%u spr=%u status=%02X\n",
+                                 int(sl), int(cycle), unsigned(sprite_scanline[0].x), bg, sp, unsigned(status.reg));
+                }
+#endif
+                // A sprite at X=$FF does not hit on the final dot.
+                if (cycle < 256 || sprite_scanline[0].x != 0xFF)
+                    sprite_zero_hit_pending = true;
+            }
+        }
+        // The forced-blank palette selector still samples before the data bus
+        // advances v. Shifting this path by a dot breaks CPU-timed color bars.
+        if (!(mask.reg & 0x18)) {
+            const bool forcedPalette = (vram_addr.reg & 0x3F00u) == 0x3F00u;
+            video_palette_pipeline[2] = forcedPalette
+                ? uint8_t(mirrorPaletteAddr(vram_addr.reg) & 0x1Fu)
+                : pixelPaletteAddress(0,0);
+        }
+    }
+    applyPendingMask();
+
+    if ((mask.render_background || mask.render_sprites) && sl >= -1 && sl < 240) {
+        if ((cycle >= 2 && cycle < 258) || (cycle >= 321 && cycle < 338)) {
+            updateShifters(cycle < 257);
+        }
+    }
+
+    // Fetch commits follow the shifter edge on a dot. Keeping that ordering
+    // is observable when a hybrid nametable fetch supplies a one-pixel tile.
+    clockPpuDataBus(sl);
+
+    // The video commutator samples the shifted pattern data, independently
+    // of the sprite-zero status circuit. Keep the full three-dot output
+    // pipeline (also used for palette-address forced blanking and grayscale).
+    if (visiblePixel && (pixelMask.reg & 0x18)) {
         uint8_t bg_pixel = 0;
         uint8_t bg_palette = 0;
 
-        if (mask.render_background) {
+        if (pixelMask.render_background) {
             const uint16_t bit_mux = 0x8000 >> fine_x;
             uint8_t p0 = (bg_shifter_pattern_lo & bit_mux) ? 1 : 0;
             uint8_t p1 = (bg_shifter_pattern_hi & bit_mux) ? 1 : 0;
@@ -1405,7 +1454,7 @@ void PPU2C02::clock() {
             bg_palette = (a1 << 1) | a0;
 
             // Left-side masking
-            if (cycle <= 8 && !mask.render_background_left) {
+            if (cycle <= 8 && !pixelMask.render_background_left) {
                 bg_pixel = 0;
                 bg_palette = 0;
             }
@@ -1415,13 +1464,16 @@ void PPU2C02::clock() {
         uint8_t spr_palette = 0;
         uint8_t spr_priority = 0;
 
-        if (mask.render_sprites) {
-            if (cycle <= 8 && !mask.render_sprites_left) {
+        if (pixelMask.render_sprites) {
+            if (cycle <= 8 && !pixelMask.render_sprites_left) {
                 // masked
             } else {
-                sprite_zero_being_rendered = false;
                 const uint8_t activeSprites = std::min<uint8_t>(sprite_count, 8);
                 for (uint8_t i = 0; i < activeSprites; i++) {
+                    // All eight sprite slots still perform their external pattern fetches.
+                    // Cleared/out-of-picture Y entries are not displayed even when
+                    // their dummy pattern is nonzero and their X counter expires.
+                    if (sprite_scanline[i].y >= 240) continue;
                     if (!sprite_counter_counting[i]) {
                         uint8_t p0 = (sprite_shifter_pattern_lo[i] & 0x80) ? 1 : 0;
                         uint8_t p1 = (sprite_shifter_pattern_hi[i] & 0x80) ? 1 : 0;
@@ -1431,7 +1483,6 @@ void PPU2C02::clock() {
                             spr_pixel = p;
                             spr_palette = (sprite_scanline[i].attr & 0x03) + 0x04;
                             spr_priority = (sprite_scanline[i].attr & 0x20) ? 1 : 0;
-                            if (i == 0) sprite_zero_being_rendered = true;
                             break;
                         }
                     }
@@ -1470,61 +1521,9 @@ void PPU2C02::clock() {
                 final_pixel = bg_pixel;
                 final_palette = bg_palette;
             }
-
-            // Sprite 0 hit
-            if (sprite_zero_hit_possible && sprite_zero_being_rendered
-                && !status.sprite_zero_hit
-                && !sprite_zero_hit_pending
-                && !sprite_zero_hit_pending2) {
-                if (mask.render_background && mask.render_sprites) {
-                    // More accurate: honour left masking
-                    // Sprite pattern output in this scheduler reaches the pixel mixer one
-                    // dot after its external X coordinate. Treat dot 9 as part of the
-                    // hardware's left-eight clipping window for hit detection as well.
-                    const bool leftMaskedPixel = cycle <= 9;
-                    if (!(leftMaskedPixel && (!mask.render_background_left || !mask.render_sprites_left))) {
-#ifdef CIPHERNES_DEBUG_SPRITE0
-                        if (cycle >= 248) {
-                            std::fprintf(stderr, "SPR0 sl=%d cy=%d sprx=%u bg=%u spr=%u status=%02X\n",
-                                         int(sl), int(cycle),
-                                         unsigned(sprite_count ? sprite_scanline[0].x : 0),
-                                         unsigned(bg_pixel), unsigned(spr_pixel), unsigned(status.reg));
-                        }
-#endif
-                        // Dot 256 cannot set sprite-zero hit. An X=$FF sprite
-                        // normally becomes active only there, but it may be
-                        // visible earlier when dot 339 left its counter halted.
-                        if (cycle < 256 || sprite_scanline[0].x != 0xFF) {
-                            sprite_zero_hit_pending = true;
-                        }
-                    }
-                }
-            }
         }
-
-        // All frames retain their pixels for smooth reversible playback.
-        // With both rendering enables clear, the PPU exposes the palette
-        // entry addressed by v directly on its video output whenever v
-        // points into $3F00-$3FFF. This is how color-bars and full-palette
-        // hardware test ROMs draw without the background/sprite pipeline.
-        // Otherwise the forced-blanking backdrop is universal background.
-        const bool forcedPalette = !renderingEnabled()
-            && (vram_addr.reg & 0x3F00u) == 0x3F00u;
-        video_palette_pipeline[2] = forcedPalette
-            ? uint8_t(mirrorPaletteAddr(vram_addr.reg) & 0x1Fu)
-            : pixelPaletteAddress(final_palette, final_pixel);
+        video_palette_pipeline[2] = pixelPaletteAddress(final_palette, final_pixel);
     }
-    applyPendingMask();
-
-    if ((mask.render_background || mask.render_sprites) && sl >= -1 && sl < 240) {
-        if ((cycle >= 2 && cycle < 258) || (cycle >= 321 && cycle < 338)) {
-            updateShifters(cycle < 257);
-        }
-    }
-
-    // Fetch commits follow the shifter edge on a dot. Keeping that ordering
-    // is observable when a hybrid nametable fetch supplies a one-pixel tile.
-    clockPpuDataBus(sl);
 
     if ((mask.render_background || mask.render_sprites) && sl >= -1 && sl < 240) {
 

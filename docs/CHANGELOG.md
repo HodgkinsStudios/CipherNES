@@ -1,5 +1,12 @@
 # CipherNES release notes
 
+## v0.3.6 — December 18, 2026 (pre-release)
+
+- Restored startup on 143 additional original ROM identities since v0.3.5. The frozen register now has 10,039 of 10,783 verified starts (93.10%), 350 proven damaged images and 394 active unresolved cases (371 inconclusive, 14 graphics and 9 loader). This is not a full-playthrough certification.
+- Added independently verified archival cartridge and copier-board profiles, expanded Super Magic Card and Bung handling, and corrected right-edge PPU pixel timing. [CP185 notes](PROBLEM_SWEEP_CP185.md).
+- CP185 verified all 147 AccuracyCoin results and 109 configured headless regression checks. The corrected framebuffer differs from the historical reference screenshot. [Verification details](ACCURACY.md).
+- Linux x86-64 prerelease. No game ROMs or firmware are included.
+
 ## v0.3.5 — December 17, 2026 (pre-release)
 
 **Startup compatibility:** 9,896 of 10,783 original ROM identities pass (91.77%), up 91 from v0.3.4. Graphics failures fell from 77 to 30 and inconclusive entries from 628 to 527. Load failures remain at 115; 215 independently verified bad dumps stay in the denominator. These figures describe startup, not full-game compatibility.

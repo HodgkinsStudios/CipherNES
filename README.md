@@ -4,14 +4,14 @@
 <h1 align="center">CipherNES</h1>
 <p align="center"><strong>NES and Famicom emulation for Linux</strong><br />Independent C++17 core · SDL2 desktop frontend · Reproducible hardware testing</p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v0.3.5" src="https://img.shields.io/badge/version-v0.3.5-2563eb?style=flat-square" /></a>
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v0.3.6" src="https://img.shields.io/badge/version-v0.3.6-2563eb?style=flat-square" /></a>
   <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-475569?style=flat-square" />
   <img alt="C++17" src="https://img.shields.io/badge/language-C%2B%2B17-00599C?style=flat-square" />
   <a href="docs/ACCURACY.md"><img alt="AccuracyCoin 147 of 147" src="https://img.shields.io/badge/AccuracyCoin-147%2F147-16803c?style=flat-square" /></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-64748b?style=flat-square" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.3.5"><strong>Download v0.3.5 pre-release</strong></a> ·
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.3.6"><strong>Download v0.3.6 pre-release</strong></a> ·
   <a href="docs/USER_GUIDE.md">User guide</a> ·
   <a href="docs/BUILDING.md">Build from source</a> ·
   <a href="docs/README.md">Documentation</a> ·
@@ -25,7 +25,7 @@ CipherNES is an independent NES and Famicom emulator for Linux, with a C++17 har
 
 | AccuracyCoin (NTSC) | Startup compatibility | ROM-free regressions |
 | :---: | :---: | :---: |
-| **147 / 147** | **91.77%** (9,896 / 10,783) | **103 / 103** |
+| **147 / 147** | **93.10%** (10,039 / 10,783) | **109 / 109** |
 
 ## Desktop experience
 
@@ -41,11 +41,11 @@ The interface screenshots illustrate the existing desktop design; they are not n
 
 | Status | ROMs | Share |
 |---|---:|---:|
-| PASS | 9,896 | 91.77% |
-| GRAPHICS_FAIL | 30 | 0.28% |
-| LOAD_FAIL | 115 | 1.07% |
-| BAD_ROM | 215 | 1.99% |
-| INCONCLUSIVE | 527 | 4.89% |
+| PASS | 10,039 | 93.10% |
+| GRAPHICS_FAIL | 14 | 0.13% |
+| LOAD_FAIL | 9 | 0.08% |
+| BAD_ROM | 350 | 3.25% |
+| INCONCLUSIVE | 371 | 3.44% |
 | BOOT_FAIL | 0 | 0.00% |
 | CRASH | 0 | 0.00% |
 | TIMEOUT | 0 | 0.00% |
@@ -59,16 +59,56 @@ Filename labels are independent of actual startup status, not proof of corruptio
 
 | Dump classification | Total | PASS | GRAPHICS_FAIL | LOAD_FAIL | BAD_ROM | INCONCLUSIVE | PASS share |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| No bad/overdump label | 5,853 | 5,619 | 20 | 12 | 6 | 196 | 96.00% |
-| Bad dump only | 2,579 | 1,950 | 9 | 102 | 205 | 313 | 75.61% |
-| Overdump only | 2,297 | 2,281 | 0 | 1 | 3 | 12 | 99.30% |
-| Both labels | 54 | 46 | 1 | 0 | 1 | 6 | 85.19% |
-| **All ROMs** | 10,783 | 9,896 | 30 | 115 | 215 | 527 | 91.77% |
+| No bad/overdump label | 5,853 | 5,673 | 11 | 2 | 29 | 138 | 96.92% |
+| Bad dump only | 2,579 | 2,032 | 3 | 7 | 315 | 222 | 78.79% |
+| Overdump only | 2,297 | 2,285 | 0 | 0 | 5 | 7 | 99.48% |
+| Both labels | 54 | 49 | 0 | 0 | 1 | 4 | 90.74% |
+| **All ROMs** | 10,783 | 10,039 | 14 | 9 | 350 | 371 | 93.10% |
 
-A PASS indicates a recognizable title, menu or equivalent startup milestone, not complete gameplay. The 672 active unresolved entries include 527 inconclusive, 115 load failures and 30 graphics failures. All 215 independently proven defective originals remain in the headline denominator; excluding them gives 9,896 / 10,568 (93.64%). The v1.3.1 resweep covered all 1,158 previously non-passing originals. Previously passing entries are carried forward; the entire collection was not freshly retested for this version.
+A PASS indicates a recognizable title, menu or equivalent startup milestone, not complete gameplay. The 394 active unresolved entries include 371 inconclusive, 9 load failures and 14 graphics failures. All 350 independently proven defective originals remain in the headline denominator; excluding them gives 10,039 / 10,433 (96.22%). The v1.3.1 resweep covered all 1,158 previously non-passing originals. Previously passing entries are carried forward; the entire collection was not freshly retested for this version.
 
 <details>
-<summary>Compatibility development history (CP131–CP164)</summary>
+<summary>Compatibility development history (CP131–CP185)</summary>
+
+CP185: 2 new verified startup passes and 6 independently supported damaged originals. [Evidence](docs/PROBLEM_SWEEP_CP185.md).
+
+CP184: 11 new verified startup passes and 5 independently supported damaged originals. ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
+
+CP183: 18 new verified startup passes and 6 independently supported damaged originals. ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
+
+CP181: 2 new verified startup passes and 6 independently supported damaged originals. ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
+
+CP180: 4 new verified startup passes and 6 independently supported damaged originals. ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
+
+CP179: 3 new verified startup passes and 4 independently supported damaged originals, and 1 other scoped verdict change(s). ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
+
+CP178: 5 new verified startup passes and 19 independently supported damaged originals. ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
+
+CP177: 9 new verified startup passes and 1 independently supported damaged originals. ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
+
+CP176: 7 new verified startup passes and 8 independently supported damaged originals. ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
+
+CP175: 5 new verified startup passes and 5 independently supported damaged originals. ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
+
+CP174: 2 new verified startup passes and 6 independently supported damaged originals, and 1 other scoped verdict change(s). ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
+
+CP173: 4 new verified startup passes and 1 independently supported damaged originals. ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
+
+CP172: 8 new verified startup passes and 7 independently supported damaged originals, and 1 other scoped verdict change(s). ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
+
+CP171: 13 new verified startup passes and 10 independently supported damaged originals. ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
+
+CP170: 12 new verified startup passes and 13 independently supported damaged originals. ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
+
+CP169: 6 new verified startup passes and 10 independently supported damaged originals. ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
+
+CP168: 5 new verified startup passes and 5 independently supported damaged originals. ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
+
+CP167: 14 new verified startup passes and 5 independently supported damaged originals. ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
+
+CP166: 7 new verified startup passes and 11 independently supported damaged originals. ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
+
+CP165: 6 new verified startup passes and 2 independently supported damaged originals. ([checkpoint summary](docs/PROBLEM_SWEEP_CP185.md)).
 
 CP164: 26 startup recoveries (15 exact metadata/archival profiles and 11 extended interactive starts), one demonstrated graphics failure; inconclusive 554 → 527. [Evidence](docs/PROBLEM_SWEEP_CP164.md).
 
@@ -134,7 +174,7 @@ CP158: 235 additional original inconclusive ROMs completed the 30-second passive
 
 </details>
 
-The v0.3.5 pre-release is based on CP164. Startup results are cumulative; a PASS is not a full-playthrough certification.
+The v0.3.6 prerelease is based on [CP185](docs/PROBLEM_SWEEP_CP185.md), with 143 additional verified starts since v0.3.5. A startup PASS is not a full-playthrough certification.
 
 [Complete compatibility register](docs/COMPATIBILITY.md) · [Problem-ROM worklist](docs/PROBLEM_ROMS.md) · [Resweep results](docs/STARTUP_RESWEEP.csv)
 
@@ -148,7 +188,7 @@ The v0.3.5 pre-release is based on CP164. Startup results are cumulative; a PASS
 | PAL | 15 | 1 | 0 | 16 |
 | FDS | 2 | 0 | 0 | 2 |
 
-AccuracyCoin reproduces the exact 147/147 reference framebuffer. The screenshot is the original reference capture. Primary scored results are 240/245 (97.96%) under intended hardware/display profiles, including two experimental composite diagnostics. Diagnostic registers are cumulative and do not constitute a universal hardware accuracy percentage.
+CP185 verified all 147 AccuracyCoin result bytes. The PPU timing correction changes the final framebuffer; the screenshot above is the historical reference, not a new capture. The broader diagnostic register is cumulative, not a universal accuracy score.
 
 [Accuracy and reproduction](docs/ACCURACY.md)
 

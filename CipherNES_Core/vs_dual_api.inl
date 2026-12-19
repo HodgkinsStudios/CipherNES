@@ -51,11 +51,11 @@ CIPHERNES_API void ciphernes_vs_dual_destroy(CIPHERNES_VsDualHandle* h){delete h
 CIPHERNES_API void ciphernes_vs_dual_unload(CIPHERNES_VsDualHandle* h){if(h)h->session.reset();}
 CIPHERNES_API int ciphernes_vs_dual_is_loaded(CIPHERNES_VsDualHandle* h){return dualMachine(h)!=nullptr;}
 CIPHERNES_API int ciphernes_vs_dual_load_pair_images(CIPHERNES_VsDualHandle* h,const uint8_t* a,uint32_t na,const uint8_t* b,uint32_t nb){
-    if(!h||!a||!b||na!=nb||!dualImageSize(na))return 0;
+    if(!h||!a||!b||!dualImageSize(na)||!dualImageSize(nb))return 0;
     try {
         auto sa=ciphernes_image::sha256(a,na),sb=ciphernes_image::sha256(b,nb);
         auto* p=vs_dual_profiles::match(sa,sb);if(!p)p=vs_dual_profiles::match(sb,sa);
-        if(!p||p->bytes!=na)return 0;
+        if(!p||!p->contains(sa,na)||!p->contains(sb,nb))return 0;
         auto next=std::make_unique<DualSession>();
         next->files[0]=dualSealedImage(a,na);if(next->files[0]<0)return 0;
         next->files[1]=dualSealedImage(b,nb);if(next->files[1]<0)return 0;

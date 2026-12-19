@@ -29,6 +29,15 @@ struct HeaderProfile {
     uint8_t prg, chr, flags6, flags7, flags8;
 };
 inline constexpr HeaderProfile additionalProfiles[] = {
+    // Complete 32 KiB PRG and 16 KiB CHR, no separate trainer. The stored
+    // reset entry itself selects Magic Card CNROM-128 via $42FE, then
+    // selects single-screen banks during play. Do not change the PRG/CHR.
+    {49168u, "641979a2dd88295e741da084e56ef140159ca729835fb623328290ecc1e2a321",
+      {0x4e,0x45,0x53,0x1a,2,2,0x34,0,0,0,0,0,0,0,0,0}, 2,2,0x60u,0,0}, // M0003-000418
+    // Legacy AxROM header on a Magic Card conversion: its $7003 init
+    // selects four separate 8 KiB PRG slots and enables $43FE banking.
+    {131600u, "69b03c01083c8aa13b605a634bdfa254c3dc518be9f22d1d06280495eb1c118a",
+      {0x4e,0x45,0x53,0x1a,8,0,0x75,0,0,0,0,0,0,0,0,0}, 8,0,0x65u,0,0}, // M0007-000123
     {262672u, "c752c6bcac75405a0c40600076f07082e65d40a927d6a19b4c96becc03dc1c15",
       {0x4e,0x45,0x53,0x1a,0x10,0,0,0,0,0,0,0,0,0,0,0}, 16,0,0x64u,0,0}, // M0000-000637
     {131600u, "c6a2f1bbb242eb3ba1e84f7f66baf9bd374de919bcb21091b8253dc9812e0cab",

@@ -61,7 +61,9 @@ void Mapper001::commitRegister(uint16_t addr, uint8_t value) {
 
 
 bool Mapper001::prgRamAccessible() const {
-    if (ramBytes == 0 || (!mmc1a && !prgRamEnabled)) return false;
+    if (ramBytes == 0) return false;
+    if (vsMotherboard) return true;
+    if (!mmc1a && !prgRamEnabled) return false;
     // SNROM routes CHR A16 to the SRAM chip's additional enable input.
     return !snrom() || (activeChrRegister() & 0x10u) == 0;
 }

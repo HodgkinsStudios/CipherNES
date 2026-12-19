@@ -1,4 +1,4 @@
-# Verification history — v0.3.5
+# Verification history — v0.3.6
 
 ## CP149 — v0.3.3 release candidate
 
@@ -219,3 +219,7 @@ CP163: 56 startup recoveries (33 exact archival bank views and 23 input-driven s
 ## CP164 local development verification
 
 CP164: 26 startup recoveries (15 exact metadata/archival profiles and 11 extended interactive starts), one demonstrated graphics failure; inconclusive 554 → 527. [Evidence](PROBLEM_SWEEP_CP164.md). Exact AccuracyCoin 147/147 framebuffer reproduced; All 103 regression tests passed; four representative profile save-state round trips matched post-restore framebuffers.
+
+## CP185 prerelease verification
+
+[Checkpoint report](PROBLEM_SWEEP_CP185.md) · [AccuracyCoin decoded results](CP185_ACCURACY_COUNT.json) · [109 ROM-free and supporting checks](CP185_FULL_REGRESSIONS.csv).

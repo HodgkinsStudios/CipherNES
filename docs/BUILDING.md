@@ -4,7 +4,7 @@
 
 ## Run a published binary
 
-Download the [Linux x86-64 release](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.3.5) and its `SHA256SUMS.txt`. To verify a downloaded archive, run `sha256sum CipherNES-v0.3.5-linux-x86_64.zip` (substitute the actual downloaded version) and compare the result with the corresponding checksum. Extract the verified archive, enter its directory and run `./run_ciphernes.sh`. No compiler is required. On Ubuntu 24.04 install `libsdl2-2.0-0`, `zlib1g` and optionally `libcairo2` for antialiased interface text and `libgtk-3-0t64` for the native chooser. For older distributions with incompatible system libraries, build locally.
+Download the [Linux x86-64 release](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.3.6) and its `SHA256SUMS.txt`. To verify a downloaded archive, run `sha256sum CipherNES-v0.3.6-linux-x86_64.zip` (substitute the actual downloaded version) and compare the result with the corresponding checksum. Extract the verified archive, enter its directory and run `./run_ciphernes.sh`. No compiler is required. On Ubuntu 24.04 install `libsdl2-2.0-0`, `zlib1g` and optionally `libcairo2` for antialiased interface text and `libgtk-3-0t64` for the native chooser. For older distributions with incompatible system libraries, build locally.
 
 ## Build from source
 
@@ -43,7 +43,7 @@ Run `CIPHERNES_JOBS=4 bash tests/build_all_regressions.sh` for all 103 ROM-free 
 
 ## Release automation
 
-The `.github/workflows/release-v0.3.5.yml` workflow runs on an authorized main-branch version/workflow push, or on a confirmed manual dispatch on main. It validates the version and documentation, runs the ROM-free regressions, builds and packages the selected commit on Ubuntu 24.04 x86-64, and publishes Linux and source ZIPs with SHA-256 checksums. Existing releases or tags are not overwritten. On successful publication, the workflow marks v0.3.5 as a pre-release (not latest), preserving the previous stable release. If the v0.3.5 tag already exists, publication must be resolved manually without rewriting history. External ROM fixtures are not bundled or executed by public CI. The workflow itself reports hosted build and publication results; local preparation is not proof of CI success. See [verification history](VERIFICATION_HISTORY.md) for release checks. Local builds are not a substitute for the Ubuntu 24.04 CI package.
+The `.github/workflows/release-v0.3.6.yml` workflow runs on an authorized main-branch version/workflow push, or on a confirmed manual dispatch on main. It validates the version and documentation, runs the ROM-free regressions, builds and packages the selected commit on Ubuntu 24.04 x86-64, and publishes Linux and source ZIPs with SHA-256 checksums. Existing releases or tags are not overwritten. On successful publication, the workflow marks v0.3.6 as a pre-release (not latest), preserving the previous stable release. If the v0.3.6 tag already exists, publication must be resolved manually without rewriting history. External ROM fixtures are not bundled or executed by public CI. The workflow itself reports hosted build and publication results; local preparation is not proof of CI success. See [verification history](VERIFICATION_HISTORY.md) for release checks. Local builds are not a substitute for the Ubuntu 24.04 CI package.
 
 ## Source hygiene
 

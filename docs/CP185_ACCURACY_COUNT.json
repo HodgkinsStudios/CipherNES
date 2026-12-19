@@ -1,0 +1,16 @@
+{
+  "rom_sha256": "76081aeafa8e0df857eb7cace90a826cb562282aabed3b42123d5b8bd9a9d622",
+  "pages": 22,
+  "result_rows": 147,
+  "draw_only": 5,
+  "pass": 147,
+  "fail": 0,
+  "skip": 0,
+  "rom_aggregate_total_pass_skip": [
+    147,
+    147,
+    0
+  ],
+  "result_bytes_sha256": "acab6084b4f10bf30dbbc8256ebc6c4d07c585568bd499edc13f5361c9357c50",
+  "cpu_ram_sha256": "41a199cf8d412de309abaef875f64ea00f1c65a551b235c64673d600f23fd50e"
+}

@@ -11,9 +11,11 @@ public:
             | ((snrom() || ramBytes > 8192u || (chrBanks == 0 && prgBanks > 16)) ? MAPPER_CAP_PPU_ADDRESS_BUS : 0u);
     }
     Mapper001(uint16_t prgBanks, uint16_t chrBanks, uint8_t submapper = 0,
-              bool mmc1a = false, uint32_t ramBytes = 8192u, uint32_t nvramBytes = 0, uint32_t chrRamBytes = 8192u)
+              bool mmc1a = false, uint32_t ramBytes = 8192u, uint32_t nvramBytes = 0,
+              uint32_t chrRamBytes = 8192u, bool vsMotherboard = false)
         : Mapper(prgBanks, chrBanks), fixedPrg(submapper == 5 && prgBanks == 2),
-          mmc1a(mmc1a || submapper == 3), hardwiredMirror(submapper == 7), ramBytes(ramBytes), nvramBytes(nvramBytes), chrRamBytes(chrRamBytes) { reset(); }
+          mmc1a(mmc1a || submapper == 3), hardwiredMirror(submapper == 7 || vsMotherboard),
+          vsMotherboard(vsMotherboard), ramBytes(ramBytes), nvramBytes(nvramBytes), chrRamBytes(chrRamBytes) { reset(); }
 
     void reset() override;
     bool usesCpuClock() const override { return true; }
@@ -37,7 +39,9 @@ public:
 private:
     // KS-7058 disconnects the MMC1 mirroring output from CIRAM.
     // The cartridge header describes the physical nametable wiring.
-    const bool fixedPrg, mmc1a, hardwiredMirror;
+    // Vs. CIRAM and shadowed work RAM are on the motherboard. Their
+    // enables do not come from the MMC1 expansion PCB register outputs.
+    const bool fixedPrg, mmc1a, hardwiredMirror, vsMotherboard;
     const uint32_t ramBytes, nvramBytes, chrRamBytes;
     bool snrom() const { return chrBanks == 0 && chrRamBytes == 8192u && prgBanks <= 16 && ramBytes == 8192u; }
     uint8_t activeChrRegister() const { return (control & 0x10u) && currentPpuA12 ? chrBank1 : chrBank0; }

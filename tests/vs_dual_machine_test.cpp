@@ -24,9 +24,16 @@ int main(){
     assert(!VsDualMachine::openLaboratoryPair("primary.nes","home.nes"));
     assert(!vs_dual_profiles::find(vs_dual_profiles::pairs[0].primary,49167));
     for (auto& p:vs_dual_profiles::pairs) {
-        assert(vs_dual_profiles::find(p.primary,p.bytes)==&p);
-        assert(vs_dual_profiles::find(p.secondary,p.bytes)==&p);
-        assert(!vs_dual_profiles::find(p.primary,p.bytes-1));
+        assert(vs_dual_profiles::find(p.primary,p.sideBytes(true))==&p);
+        // A physically identical companion can belong to a compact archive
+        // or an alternate layout of the same other side. Its electrical
+        // metadata must agree regardless of which profile is returned first.
+        auto* companion=vs_dual_profiles::find(p.secondary,p.sideBytes(false));
+        assert(companion && std::string_view(companion->set)==p.set &&
+               std::string_view(companion->secondary)==p.secondary &&
+               companion->ppu==p.ppu && companion->emptyFirstPrg==p.emptyFirstPrg);
+        assert(!vs_dual_profiles::find(p.primary,p.sideBytes(true)-1));
+        assert(!vs_dual_profiles::find(p.secondary,p.sideBytes(false)-1));
         assert(vs_dual_profiles::match(p.primary,p.secondary)==&p);
         assert(!vs_dual_profiles::match(p.secondary,p.primary));
         assert(!vs_dual_profiles::match(p.primary,p.primary));

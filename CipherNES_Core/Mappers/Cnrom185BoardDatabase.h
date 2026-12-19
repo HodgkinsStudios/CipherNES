@@ -7,12 +7,13 @@
 // No executable ROM patches or per-title execution rules.
 inline uint8_t cnrom185LegacySubmapper(uint32_t crc) {
     switch (crc) {
-        // Legacy variants of the documented Sansuu 1/3 CNROM+SECURITY
-        // boards. NESdev lists CS=2 for both. Sansuu 1 variant has the
-        // identical catalogued PRG, and Sansuu 3 the identical catalogued CHR.
-        // Exact full payload CRCs; no modification of the alternate dump.
+        // Sansuu 1 alternate PRG agrees with the documented chip-select value.
         case 0x02361407u: return 6;
-        case 0x98DC1099u: return 6;
+        // Sansuu 3 with modified PRG CRC B3598CD0: its program selects
+        // both CHR address lines high. Identical program + actual graphics
+        // reproduced on an independently archived two-bank CNROM conversion.
+        // The unmodified 87DA4BD0 cartridge remains on its documented select 2.
+        case 0x98DC1099u: return 7;
         case 0x0F05FF0Au: return 4;
         case 0x5C2E138Eu: return 6;
         case 0x74F0A89Fu: return 7;

@@ -1,4 +1,4 @@
-# CipherNES v0.3.5 — Hardware accuracy and diagnostics
+# CipherNES v0.3.6 — Hardware accuracy and diagnostics
 
 [Documentation](README.md) · [Reproduction harnesses](../tests/accuracy/README.md)
 
@@ -14,7 +14,7 @@ All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2.3 rele
 | Failed / skipped | 0 / 0 |
 | Target | NTSC |
 | Core API / game state format | 24 / 28 (current release candidate) |
-| Final native framebuffer SHA-256 | `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1` |
+| CP185 final native framebuffer SHA-256 | `ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f` |
 
 ![Actual CipherNES AccuracyCoin reference results screen](../assets/screenshots/accuracycoin-147-of-147.png)
 
@@ -35,6 +35,8 @@ AccuracyCoin does not establish complete hardware accuracy. The screenshot is th
 
 
 ## Verification scope
+
+CP185 independently decoded 147/147 result rows from emulated RAM with zero skips or failures. The corrected PPU presentation changes the framebuffer, not the decoded result. See [decoded results](CP185_ACCURACY_COUNT.json) and [109 configured headless regressions](CP185_FULL_REGRESSIONS.csv).
 
 CP164, CP163, CP162, CP161 and CP160 local development reproduced the exact 6,000-frame AccuracyCoin 147/147 result and passed 103 assertion-enabled ROM-free regressions. The published v0.3.4 pre-release includes the CP152 and CP159 archival CHR layout corrections. CP159 freshly reproduced the exact AccuracyCoin 147/147 framebuffer reference and passed 103/103 assertions-enabled ROM-free regressions on a native headless non-LTO build. The earlier v0.3.3 release retained the CP147 hardware implementation. CP148 freshly reproduced the exact AccuracyCoin reference (6,000 NTSC frames, both non-LTO and optimized LTO builds) and passed 103/103 assertions-enabled ROM-free regressions. CP149 relinked the optimized version-only build and freshly reproduced the same AccuracyCoin framebuffer; ROM-free regression counts carry forward from CP148. Historical CP130 v1.3.2 verification covered both non-LTO and optimized LTO cores. The primary diagnostic register is cumulative: 240 PASS, 5 FAIL, 47 UNVERIFIED (240/245 scored); PAL 15 PASS, 1 FAIL; FDS 2 PASS with user-supplied firmware. Two TV diagnostics require experimental composite output. These are scoped results, not a universal hardware-accuracy percentage or a new complete diagnostic resweep. See [verification history](VERIFICATION_HISTORY.md).
 
