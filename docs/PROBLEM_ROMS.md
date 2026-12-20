@@ -1,4 +1,4 @@
-# CipherNES v0.3.6 — Unresolved ROMs and damaged images
+# CipherNES v0.3.7 — Unresolved ROMs and damaged images
 
 [Compatibility](COMPATIBILITY.md) · [CSV worklist](ROM_PROBLEMS.csv)
 

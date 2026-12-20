@@ -4,14 +4,14 @@
 <h1 align="center">CipherNES</h1>
 <p align="center"><strong>NES and Famicom emulation for Linux</strong><br />Independent C++17 core · SDL2 desktop frontend · Reproducible hardware testing</p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v0.3.6" src="https://img.shields.io/badge/version-v0.3.6-2563eb?style=flat-square" /></a>
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v0.3.7" src="https://img.shields.io/badge/version-v0.3.7-2563eb?style=flat-square" /></a>
   <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-475569?style=flat-square" />
   <img alt="C++17" src="https://img.shields.io/badge/language-C%2B%2B17-00599C?style=flat-square" />
   <a href="docs/ACCURACY.md"><img alt="AccuracyCoin 147 of 147" src="https://img.shields.io/badge/AccuracyCoin-147%2F147-16803c?style=flat-square" /></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-64748b?style=flat-square" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.3.6"><strong>Download v0.3.6 pre-release</strong></a> ·
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.3.7"><strong>Download v0.3.7 pre-release</strong></a> ·
   <a href="docs/USER_GUIDE.md">User guide</a> ·
   <a href="docs/BUILDING.md">Build from source</a> ·
   <a href="docs/README.md">Documentation</a> ·
@@ -25,7 +25,7 @@ CipherNES is an independent NES and Famicom emulator for Linux, with a C++17 har
 
 | AccuracyCoin (NTSC) | Startup compatibility | ROM-free regressions |
 | :---: | :---: | :---: |
-| **147 / 147** | **93.10%** (10,039 / 10,783) | **109 / 109** |
+| **147 / 147** | **93.10%** (10,039 / 10,783) | **116 / 116** |
 
 ## Desktop experience
 
@@ -174,7 +174,7 @@ CP158: 235 additional original inconclusive ROMs completed the 30-second passive
 
 </details>
 
-The v0.3.6 prerelease is based on [CP185](docs/PROBLEM_SWEEP_CP185.md), with 143 additional verified starts since v0.3.5. A startup PASS is not a full-playthrough certification.
+The compatibility register is the historical [CP185](docs/PROBLEM_SWEEP_CP185.md) startup sweep; it has not been reswept against this release. A startup PASS is not a full-playthrough certification.
 
 [Complete compatibility register](docs/COMPATIBILITY.md) · [Problem-ROM worklist](docs/PROBLEM_ROMS.md) · [Resweep results](docs/STARTUP_RESWEEP.csv)
 
@@ -184,11 +184,11 @@ The v0.3.6 prerelease is based on [CP185](docs/PROBLEM_SWEEP_CP185.md), with 143
 
 | Diagnostic collection | PASS | FAIL | UNVERIFIED | Total |
 |---|---:|---:|---:|---:|
-| Primary (NTSC-focused) | 240 | 5 | 47 | 292 |
+| Primary (NTSC-focused) | 274 | 4 | 14 | 292 |
 | PAL | 15 | 1 | 0 | 16 |
 | FDS | 2 | 0 | 0 | 2 |
 
-CP185 verified all 147 AccuracyCoin result bytes. The PPU timing correction changes the final framebuffer; the screenshot above is the historical reference, not a new capture. The broader diagnostic register is cumulative, not a universal accuracy score.
+The DIAG019 checkpoint recorded all 147 AccuracyCoin result bytes; DIAG020 retains the same production core. The PPU timing correction changes the final framebuffer; the screenshot above is the historical reference, not a new capture. The broader diagnostic register is cumulative, not a universal accuracy score.
 
 [Accuracy and reproduction](docs/ACCURACY.md)
 

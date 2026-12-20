@@ -655,10 +655,12 @@ bool Mapper005::attributeWrite(uint16_t addr, uint8_t data) {
 }
 
 void Mapper005::detectScanlineStart(uint16_t addr) {
-    // Three identical $2xxx reads arm the following read. Consume the
-    // boundary once, even if the address stays unchanged for more reads.
+    // A triple of equal $2xxx reads arms the following read. AB1 gates
+    // the match history with the read clock, not a one-shot: continued
+    // matches cause further pulses (MMC5 die, sheet 10, AB2/AB1).
+    // Preserve the serialized saturation value 3 used by older states.
     const bool match = addr >= 0x2000u && addr <= 0x2FFFu && addr == lastPpuReadAddr;
-    if (ntReadCounter == 2) {
+    if (ntReadCounter >= 2) {
         if (!inFrame) {
             inFrame = true;
             scanlineCounter = 0;

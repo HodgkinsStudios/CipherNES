@@ -1,5 +1,7 @@
 # CipherNES documentation
 
+Current v0.3.7 notes: [accuracy](ACCURACY.md), [startup compatibility](COMPATIBILITY.md), [release notes](CHANGELOG.md), [sprite fetching](DIAG011_SPRITE_ADDRESS_SOURCE.md), [OAM behavior](DIAG012_OAM_PRERENDER.md), and [tint timing](DIAG013_PPU_TINT_EDGES.md).
+
 **Version 0.3.6** · [Project home](../README.md) · [Downloads](https://github.com/HodgkinsStudios/CipherNES/releases)
 
 | Guide | Contents |

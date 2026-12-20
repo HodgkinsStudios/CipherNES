@@ -12,8 +12,32 @@ static unsigned chr(Mapper005& m, unsigned a) {uint32_t d=0;assert(m.ppuMapRead(
 int main(){
  {Mapper005 m(32,128);wr(m,0x5203,1);fetch(m,0x2000);fetch(m,0x2000);fetch(m,0x2000);assert(rd(m,0x5204)==0);fetch(m,0x23c0);assert(rd(m,0x5204)==0x40);boundary(m);assert(!m.irqState());wr(m,0x5204,0x80);assert(m.irqState());m.irqClear();assert(m.irqState());assert(rd(m,0x5204)==0xc0);assert(!m.irqState());assert(rd(m,0x5204)==0x40);}
  puts("PASS IRQ at fourth read; disabled pending, late enable, level acknowledgement");
- {Mapper005 m(32,128);wr(m,0x5203,1);wr(m,0x5204,0x80);for(int i=0;i<12;i++)fetch(m,0x2000);assert(rd(m,0x5204)==0x40);fetch(m,0x1234);boundary(m);assert(m.irqState());assert(rd(m,0x5204)==0xc0);}
- puts("PASS long repeated address cannot count multiple scanlines");
+ // Independent address-history oracle. A read after three matching $2xxx
+ // reads clocks once. Longer equal runs overlap; a single read does not
+ // free-run the counter. Read at $5204 clears pending but not in-frame.
+ const unsigned alphabet[] = {0x2000,0x2001,0x1000};
+ for(unsigned word=0;word<2187;++word) for(unsigned target=1;target<=4;++target) {
+    Mapper005 m(32,128);wr(m,0x5203,target);wr(m,0x5204,0x80);
+    unsigned w=word,hist[7]{},count=0;
+    for(unsigned i=0;i<7;++i) {
+      hist[i]=alphabet[w%3];w/=3;
+      const bool pulse=i>=3 && hist[i-3]>=0x2000 && hist[i-3]==hist[i-2] && hist[i-2]==hist[i-1];
+      if(pulse)++count;
+      fetch(m,hist[i]);assert(m.irqState()==(pulse && count==target+1));
+      unsigned status=rd(m,0x5204);assert((status&0x40)==(count?0x40:0));assert(!m.irqState());
+    }
+ }
+ for(unsigned target=1;target<=12;++target) {
+    Mapper005 m(32,128);wr(m,0x5203,target);wr(m,0x5204,0x80);
+    for(unsigned i=1;i<=12;++i){fetch(m,0x2000);assert(m.irqState()==(i==target+4));rd(m,0x5204);}
+    // The last triple clocks on the first nonmatching read, but not the next.
+    fetch(m,0x1234);assert(m.irqState()==(target==9));rd(m,0x5204);fetch(m,0x1234);assert(!m.irqState());
+ }
+ {Mapper005 m(32,128);wr(m,0x5203,2);wr(m,0x5204,0x80);for(int i=0;i<4;++i)fetch(m,0x27ff);
+  std::vector<uint8_t> s;m.saveState(s);Mapper005 n(32,128);const uint8_t* p=s.data();
+  assert(n.loadState(p,s.data()+s.size()) && p==s.data()+s.size());
+  for(auto* mapper:{&m,&n}){fetch(*mapper,0x27ff);assert(!mapper->irqState());fetch(*mapper,0x0010);assert(mapper->irqState());}}
+ puts("PASS overlapping MMC5 detector: 2187 seven-read patterns x four IRQ targets; twelve-read lane, edge acknowledgement and saturated state restore");
  {Mapper005 m(32,128);boundary(m);for(int i=0;i<3;i++)m.cpuClock();assert(rd(m,0x5204)==0x40);m.cpuClock();assert(rd(m,0x5204)==0);boundary(m);wr(m,0x5203,1);wr(m,0x5204,0x80);boundary(m);assert(m.irqState());m.beforeCpuRead(0xfffa);assert(!m.irqState());assert(rd(m,0x5204)==0);}
  puts("PASS three idle M2 edges and NMI-vector reset");
  {Mapper005 m(32,128);wr(m,0x5203,1);wr(m,0x5204,0x80);boundary(m);boundary(m);assert(m.irqState());m.afterCpuRead(0x200a,0x80);assert(m.irqState());m.afterCpuRead(0x2002,0);assert(m.irqState());m.afterCpuRead(0x2002,0x80);assert(rd(m,0x5204)==0);boundary(m);boundary(m);m.beforeCpuWrite(0x2009,0x18);assert(m.irqState());m.beforeCpuWrite(0x2001,0x18);assert(!m.irqState());assert(rd(m,0x5204)==0);}

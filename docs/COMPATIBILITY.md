@@ -1,4 +1,4 @@
-# CipherNES v0.3.6 — Startup compatibility
+# CipherNES v0.3.7 — Startup compatibility
 
 [Documentation](README.md) · [Machine-readable register](ROM_STATUS.csv) · [Unresolved ROMs](PROBLEM_ROMS.md)
 
@@ -7,6 +7,8 @@
 | 10,783 | 10,039 (93.10%) | 394 | 350 | 5,673 / 5,853 (96.92%) |
 
 Excluding the 350 independently supported defective originals: 10,039 / 10,433 (96.22%). This is a secondary statistic, not the headline compatibility score. The cumulative increase since v1.3.1 is 337 PASS identities.
+
+These figures are carried forward from CP185; the collection has not been reswept on the DIAG020 core.
 
 ## Methodology
 

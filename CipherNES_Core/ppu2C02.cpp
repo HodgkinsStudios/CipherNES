@@ -401,13 +401,13 @@ void PPU2C02::cpuWrite(uint16_t addr, uint8_t data) {
             break;
         }
         case 0x1: { // PPUMASK
-            // Grayscale is part of the analog palette-output path and responds
-            // directly to the $2001 register write. Keep the separate delayed
-            // rendering-enable path for the background/sprite fetch logic.
-            // This also reflects the documented asynchronous grayscale
-            // behavior during visible scanlines.
-            if ((mask.reg ^ data) & 0x01u) {
-                mask.reg = uint8_t((mask.reg & 0xFEu) | (data & 0x01u));
+            // The monochrome path and (on RP2C02/07) the blue tint pin
+            // follow the register cell while the write strobe is asserted.
+            // The red/green output latches hold until the write is released.
+            // Unmeasured RGB and clone timings retain their old behavior.
+            const uint8_t direct = (!vsRgbTiming && !dendyTiming) ? 0x81u : 0x01u;
+            if ((mask.reg ^ data) & direct) {
+                mask.reg = uint8_t((mask.reg & ~direct) | (data & direct));
                 rebuildPaletteColorCache();
             }
             pending_mask_reg = data;
@@ -1007,7 +1007,21 @@ void PPU2C02::clockRenderingDataBus(int16_t sl) {
     } else if (cycle >= 257 && cycle <= 320) {
         const uint8_t slot = uint8_t((cycle - 257) >> 3);
         const uint8_t phase = uint8_t((cycle - 257) & 7);
-        if (cycle == 257) sprite_size_latched_for_fetch = control.sprite_size;
+        // The RP2C02 gates the input to the object FIFO with the sprite-Y
+        // comparator. A rejected retained OAM2 entry still drives both
+        // pattern fetches and all mapper-visible bus signals. Qualify the
+        // home NTSC path; other chip profiles retain their previous behavior.
+        const bool qualifyRange = !palTiming && !dendyTiming && !vsRgbTiming;
+        if ((qualifyRange && phase == 1) || (!qualifyRange && cycle == 257))
+            sprite_size_latched_for_fetch = control.sprite_size;
+        const auto samplePattern = [&](uint8_t kind) -> uint8_t {
+            const uint8_t data = fetchExternalPpuBus(kind);
+            if (!qualifyRange) return data;
+            const int row = int(uint8_t(sl == -1 ? preRenderLine() : sl))
+                - int(sprite_scanline[slot].y);
+            const int lines = sprite_size_latched_for_fetch ? 16 : 8;
+            return row >= 0 && row < lines ? data : 0;
+        };
         switch (phase) {
             case 0:
             case 2:
@@ -1021,13 +1035,13 @@ void PPU2C02::clockRenderingDataBus(int16_t sl) {
                 ppu_address_bus = spritePatternAddress(slot, sl, false);
                 break;
             case 5:
-                sprite_shifter_pattern_lo[slot] = fetchExternalPpuBus(5);
+                sprite_shifter_pattern_lo[slot] = samplePattern(5);
                 break;
             case 6:
                 ppu_address_bus = spritePatternAddress(slot, sl, true);
                 break;
             case 7:
-                sprite_shifter_pattern_hi[slot] = fetchExternalPpuBus(6);
+                sprite_shifter_pattern_hi[slot] = samplePattern(6);
                 if (sprite_scanline[slot].attr & 0x40) {
                     sprite_shifter_pattern_lo[slot] = reverseByte(sprite_shifter_pattern_lo[slot]);
                     sprite_shifter_pattern_hi[slot] = reverseByte(sprite_shifter_pattern_hi[slot]);
@@ -1133,7 +1147,16 @@ void PPU2C02::clockPpuDataBus(int16_t sl) {
                          unsigned(ppu_address_bus), unsigned(ppu_octal_latch), readLine ? 1 : 0, ale ? 1 : 0);
 #endif
             vram_addr.reg = tram_addr.reg;
-            ppu_address_bus = uint16_t(vram_addr.reg & 0x3FFF);
+            // Pattern fetches drive their own external address. A CPU scroll
+            // reload changes v, but cannot drive v's nametable high bits over
+            // the selected background/sprite pattern-generator pins while
+            // the low byte is held by the board's external address latch.
+            const bool bgFetchWindow = !dendyTiming && !vsRgbTiming
+                && ((cycle >= 1 && cycle <= 256) || (cycle >= 321 && cycle <= 336));
+            const bool spriteFetchWindow = cycle >= 257 && cycle <= 320;
+            const bool patternBus = rendering && renderLine
+                && (bgFetchWindow || spriteFetchWindow) && ((cycle - 1) & 7) >= 4;
+            if (!patternBus) ppu_address_bus = uint16_t(vram_addr.reg & 0x3FFF);
         }
     }
 
@@ -1170,7 +1193,20 @@ void PPU2C02::clockPpuDataBus(int16_t sl) {
     if (!ppu_2007_write_latches[3]) ppu_2007_write_sr = false;
     const bool writeDataPhase = ppu_2007_write_latches[1]
         && !ppu_2007_write_latches[3];
-    if (writeDataPhase) ppuWrite(ppu_address_bus, ppu_2007_write_data);
+    if (writeDataPhase) {
+        // An already sampled CRAM cell cannot be recolored retroactively by
+        // the CPU write port. Snapshot only matching in-flight addresses;
+        // other pixels and grayscale/tint pins keep their normal timing.
+        if (!palTiming && !dendyTiming && !vsRgbTiming &&
+            (ppu_address_bus & 0x3f00u) == 0x3f00u && sl >= 0 && sl < 240) {
+            const uint8_t entry = uint8_t(mirrorPaletteAddr(ppu_address_bus) & 31);
+            const uint8_t old = tbl_palette[entry] & 63;
+            if (old != (ppu_2007_write_data & 63))
+                for (uint8_t &tag : video_palette_pipeline)
+                    if (tag == entry) tag = uint8_t(0x80 | old);
+        }
+        ppuWrite(ppu_address_bus, ppu_2007_write_data);
+    }
 
     if (previousWriteDataPhase || earlyReadBufferClock) {
         if (blank) vram_addr.reg = uint16_t(vram_addr.reg + (control.increment_mode ? 32 : 1));
@@ -1207,13 +1243,10 @@ void PPU2C02::clockPpuDataBus(int16_t sl) {
         || ppu_2007_write_latches[4] != 0;
 }
 
-void PPU2C02::updatePaletteColorCacheEntry(uint8_t addr) {
-    addr &= 0x1F;
-    uint8_t index = uint8_t(tbl_palette[addr] & 0x3F);
-    if (mask.grayscale) index = uint8_t(index & 0x30);
+static uint32_t decodeOutputColor(uint8_t index, uint8_t outputMask, uint8_t vsPpuModel, bool palTiming) {
+    if ((outputMask & 1)) index = uint8_t(index & 0x30);
     if (vs_ppu::valid(vsPpuModel)) {
-        palette_color_cache[addr] = vs_ppu::color(vsPpuModel, index, mask.reg >> 5);
-        return;
+        return vs_ppu::color(vsPpuModel, index, outputMask >> 5);
     }
     // The 2C02 color-emphasis pins attenuate the non-emphasized phases of
     // the composite signal. Decode the output color when PPUMASK or a
@@ -1221,9 +1254,9 @@ void PPU2C02::updatePaletteColorCacheEntry(uint8_t addr) {
     // This RGB approximation preserves the base palette when no emphasis is
     // selected and gives the host a distinct output for emphasis states.
     uint32_t rgb = kNesPalette[index];
-    uint8_t emphasis = uint8_t(mask.reg >> 5);
+    uint8_t emphasis = uint8_t(outputMask >> 5);
     // RP2C07 swaps red/green emphasis pins relative to the 2C02.
-    if (palTiming || dendyTiming) emphasis = uint8_t((emphasis & 4u) | ((emphasis & 1u) << 1) | ((emphasis & 2u) >> 1));
+    if (palTiming) emphasis = uint8_t((emphasis & 4u) | ((emphasis & 1u) << 1) | ((emphasis & 2u) >> 1));
     if (emphasis) {
         uint32_t r = (rgb >> 16) & 0xFFu;
         uint32_t g = (rgb >> 8) & 0xFFu;
@@ -1235,7 +1268,12 @@ void PPU2C02::updatePaletteColorCacheEntry(uint8_t addr) {
         if (emphasis & 4u) { r = (r * 3u + 2u) / 4u; g = (g * 3u + 2u) / 4u; }
         rgb = (r << 16) | (g << 8) | b;
     }
-    palette_color_cache[addr] = 0xFF000000u | rgb;
+    return 0xFF000000u | rgb;
+}
+
+void PPU2C02::updatePaletteColorCacheEntry(uint8_t addr) {
+    addr &= 0x1F;
+    palette_color_cache[addr] = decodeOutputColor(tbl_palette[addr] & 0x3F,mask.reg,vsPpuModel, (palTiming || dendyTiming));
 }
 
 void PPU2C02::rebuildPaletteColorCache() {
@@ -1362,7 +1400,25 @@ void PPU2C02::clock() {
     // RP2C07 refreshes OAM during late vblank even when rendering is disabled.
     // Preserve the RAM contents while advancing its address once per two dots.
     if (palOamRefreshActive() && cycle != 0 && (cycle & 1) == 0) ++oam_addr;
+    // On the NTSC 2C02, the eight pre-render refresh accesses can transfer
+    // the selected OAM row into row zero. This is a different direction
+    // from the forced-blanking row corruption handled later in clock().
+    if (sl == -1 && cycle >= 1 && cycle <= 8 && renderingEnabled()
+        && !palTiming && !dendyTiming && !vsRgbTiming && (oam_addr & 0xF8)) {
+        const unsigned col = unsigned(cycle - 1);
+        oam[col] = oam[(oam_addr & 0xF8u) + col];
+    }
     clockSpriteEvaluation(sl);
+
+    // A register callback follows the PPU sample at M2 rise. The high
+    // interval ends between the first and second subsequent output samples
+    // (~1.875 NTSC / 1.9 PAL dots). Test the saved pending phase before
+    // emitting that second pixel; rendering enables keep their existing edge.
+    if (pending_mask_delay == 2 && !vsRgbTiming && !dendyTiming &&
+        ((mask.reg ^ pending_mask_reg) & 0x60u)) {
+        mask.reg = uint8_t((mask.reg & 0x9Fu) | (pending_mask_reg & 0x60u));
+        rebuildPaletteColorCache();
+    }
 
     // Shift the video-output pipeline independently of the sprite/background
     // logic. Pixel 0 is emitted at dot 4, not dot 1 (2C02 internal pipeline).
@@ -1376,12 +1432,14 @@ void PPU2C02::clock() {
             // This is video output only: the PPU still evaluates sprites,
             // fetches background data and updates status at those positions.
             const bool palBorder = palTiming && (sl == 0 || x < 2 || x >= 254);
-            frame[size_t(sl) * 256 + size_t(x)] = palBorder
-                ? 0xFF000000u : palette_color_cache[video_palette_pipeline[0]];
+            const uint8_t tag = video_palette_pipeline[0];
+            const bool sampled = (tag & 0x80u) != 0;
+            frame[size_t(sl) * 256 + size_t(x)] = palBorder ? 0xFF000000u :
+                (sampled ? decodeOutputColor(tag & 63, mask.reg, vsPpuModel, (palTiming || dendyTiming)) : palette_color_cache[tag]);
             if (compositeCapture) {
                 if (compositePixelsWritten == 0) compositeFrameValid = false;
                 ++compositePixelsWritten;
-                const uint8_t color = tbl_palette[video_palette_pipeline[0]] & (mask.grayscale ? 0x30 : 0x3f);
+                const uint8_t color = (sampled ? tag & 63 : tbl_palette[tag]) & (mask.grayscale ? 0x30 : 0x3f);
                 compositeCodes[size_t(sl)*256+size_t(x)] = uint16_t(color | ((mask.reg >> 5) << 6) | (compositePhase << 9));
             }
         }
@@ -1390,6 +1448,13 @@ void PPU2C02::clock() {
         video_palette_pipeline[2] = 0;
     }
     const bool visiblePixel = sl >= 0 && sl < 240 && cycle >= 1 && cycle <= 256;
+    // On the RP2C02G, the vertical visibility transition after pre-render
+    // reaches the background output latch one dot later than horizontal
+    // visibility on subsequent lines. Only this background sample is
+    // transparent; sprite selection and forced-blank palette output are
+    // independent paths. Do not infer equivalent behavior on other chips.
+    const bool firstLineBgClosed = sl == 0 && cycle == 1
+        && !palTiming && !dendyTiming && !vsRgbTiming;
     const auto pixelMask = mask;
     if (visiblePixel) {
         // Sprite zero owns priority over all later OAM slots. Its hit-status
@@ -1397,7 +1462,7 @@ void PPU2C02::clock() {
         if (mask.render_sprites && (cycle > 8 || mask.render_sprites_left)) {
             sprite_zero_being_rendered = sprite_count != 0 && !sprite_counter_counting[0]
                 && ((sprite_shifter_pattern_lo[0] | sprite_shifter_pattern_hi[0]) & 0x80);
-            if (mask.render_background && sprite_zero_hit_possible && sprite_zero_being_rendered
+            if (mask.render_background && !firstLineBgClosed && sprite_zero_hit_possible && sprite_zero_being_rendered
                 && !status.sprite_zero_hit && !sprite_zero_hit_pending && !sprite_zero_hit_pending2
                 && (cycle > 9 || (mask.render_background_left && mask.render_sprites_left))
                 && ((bg_shifter_pattern_lo | bg_shifter_pattern_hi) & (0x8000u >> fine_x))) {
@@ -1443,7 +1508,7 @@ void PPU2C02::clock() {
         uint8_t bg_pixel = 0;
         uint8_t bg_palette = 0;
 
-        if (pixelMask.render_background) {
+        if (pixelMask.render_background && !firstLineBgClosed) {
             const uint16_t bit_mux = 0x8000 >> fine_x;
             uint8_t p0 = (bg_shifter_pattern_lo & bit_mux) ? 1 : 0;
             uint8_t p1 = (bg_shifter_pattern_hi & bit_mux) ? 1 : 0;
@@ -1731,6 +1796,13 @@ bool PPU2C02::loadState(const uint8_t*& p, const uint8_t* end) {
         pending_mask_reg = mask.reg;
         pending_mask_delay = 0;
     }
+    // Old states have the same mask bytes but may have deferred all three
+    // tint bits. Normalize an in-flight write to the current output phase.
+    if (!vsRgbTiming && !dendyTiming && pending_mask_delay > 0 &&
+        pending_mask_delay <= 3) {
+        const uint8_t applied = pending_mask_delay == 1 ? 0xE0u : 0x80u;
+        mask.reg = uint8_t((mask.reg & ~applied) | (pending_mask_reg & applied));
+    }
     if (!read_u8(p,end,status.reg)) return false;
     if (!read_u8(p,end,oam_addr)) return false;
 
@@ -1853,6 +1925,6 @@ void PPU2C02::saveVideoPipeline(std::vector<uint8_t>& out) const {
 bool PPU2C02::loadVideoPipeline(const uint8_t*& p, const uint8_t* end, bool present) {
     if (!present) { video_palette_pipeline.fill(0); return true; }
     if (!ciphernes_state::read_bytes(p, end, video_palette_pipeline.data(), video_palette_pipeline.size())) return false;
-    for (uint8_t address : video_palette_pipeline) if (address >= 32) return false;
+    for (uint8_t address : video_palette_pipeline) if (address >= 32 && (address & 0xc0u) != 0x80u) return false;
     return true;
 }

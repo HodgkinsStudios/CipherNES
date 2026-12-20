@@ -1,5 +1,12 @@
 # CipherNES release notes
 
+## v0.3.7 — December 19, 2026 (pre-release)
+
+- Improve PPU sprite evaluation, pattern fetching, rendering transitions and output tint timing, and MMC5 raster behavior; add targeted ROM-free regression tests. [Accuracy details](ACCURACY.md).
+- The DIAG019 checkpoint recorded 147/147 AccuracyCoin and 116/116 ROM-free checks; DIAG020 retains the same production core. The historical screenshot is not a capture from this release.
+- Carry forward the CP185 startup register: 10,039 of 10,783 identities passed startup. It has not been reswept against this release; startup is not full-playthrough certification. [Compatibility](COMPATIBILITY.md).
+- Linux x86-64 prerelease. No game ROMs or firmware are included.
+
 ## v0.3.6 — December 18, 2026 (pre-release)
 
 - Restored startup on 143 additional original ROM identities since v0.3.5. The frozen register now has 10,039 of 10,783 verified starts (93.10%), 350 proven damaged images and 394 active unresolved cases (371 inconclusive, 14 graphics and 9 loader). This is not a full-playthrough certification.

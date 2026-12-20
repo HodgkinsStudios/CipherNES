@@ -37,12 +37,15 @@ regressions = load('CP185_FULL_REGRESSIONS.csv')
 assert len({r['test'] for r in regressions}) == len(regressions) == 109
 assert all(r['result'] == 'PASS' and r['exit_code']=='0' for r in regressions)
 available = {p.stem for p in (root/'tests').glob('*_test.cpp')}
-assert available <= {r['test'] for r in regressions}
+historical = {r['test'] for r in regressions}
+new_tests = {'ppu_oam_prerender_region_matrix_test', 'ppu_sprite_pattern_mux_test', 'ppu_mask_tint_edge_test', 'ppu_cram_write_pipeline_test', 'ppu_sprite_range_test', 'ppu_background_pattern_source_test', 'ppu_first_visible_background_test'}
+assert available <= historical | new_tests
+assert new_tests <= available
 version=(root/'VERSION').read_text().strip()
-assert version=='0.3.6'
+assert version=='0.3.7'
 assert f'CipherNES Core {version}' in (root/'CipherNES_Core/ciphernes_core.cpp').read_text()
 assert f'Version {version}' in (root/'CipherNES_Ubuntu/main_ubuntu.cpp').read_text()
-assert re.search(r'^## v0\.3\.6 — .* \(pre-release\)$', (docs/'CHANGELOG.md').read_text(),re.M)
+assert re.search(r'^## v0\.3\.7 — .* \(pre-release\)$', (docs/'CHANGELOG.md').read_text(),re.M)
 for p in [root/'README.md',*docs.glob('*.md'),root/'tests/accuracy/README.md']:
     for target in re.findall(r'\]\(([^)]+)\)',p.read_text()):
         if target.startswith(('http:', 'https:', '#','mailto:')): continue
