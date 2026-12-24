@@ -1,0 +1,50 @@
+{
+  "tag": "STARTUP057",
+  "previous": "STARTUP056",
+  "headline": "Two exact defects: malformed Sky Shark archive envelope and erased MMC3 startup vectors",
+  "last_qualified_production_engine": "STARTUP047",
+  "prior_capsule_sha256": "289b1a38b34f3baf1fa1d8bbd7fb44578548480b670a674c3c625283763cce8d",
+  "prior_source_sha256": "baa5065173d0a739acbafa4f2241a9c5b2c3035cb83bd639b14dcd71e19ce0ef",
+  "expected_prior_counts": {
+    "PASS": 10079,
+    "BAD_ROM": 614,
+    "INCONCLUSIVE": 87,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-001413",
+      "original_filename": "Sky Shark (U) [hFFE].nes",
+      "sha256": "548bd9ab988fb28ae34a9bea8263deed536fff499a8a900fc98cb6035075fd34",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Exact standalone iNES container declares 192 KiB of fixed NROM program, zero graphics ROM and no trainer; the declared reset points at $2215 (mirrored PPU I/O, not program memory). All 18 exact native raster samples are blank and PCM is silent across both cold boots. Independently working 1945 chips match the published NES-SLROM/MMC1 MAME record; the original archived region after an unexplained 256-byte prefix stores 65,535/65,536 identical program bytes and all 131,072 matching graphics bytes. A private native diagnostic reading both unchanged archived chips on that documented board matches all 18 working 1945 raster samples, including title and gameplay, and every recorded PCM digest. That does not make the supplied envelope valid. The flaw demonstrated is that the distributed standalone .nes container misdeclares the board, partition and provenance of the prefix, not that the physical 1945 game itself is defective. No alternate wrapper recognition or runtime game hack is adopted. Documented indexed interop: https://github.com/mamedev/mame/blob/master/hash/nes.xml and https://fms.komkon.org/iNES/iNES.html."
+    },
+    {
+      "stable_id": "M0004-002006",
+      "original_filename": "Super Mario Bros. 2 (J) [b1].nes",
+      "sha256": "4f6325cce85c3e22a92b78196c1ee8184b4e708eeb31d93272fc8e1c05c64d84",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact archived MMC3 program has 7,385 $FF bytes in its fixed final 8 KiB, including 7,373 uninterrupted terminal $FF bytes and all six NMI/reset/IRQ vector bytes. MMC3 fixes this bank at $E000–$FFFF in either PRG mode. Both legitimate cold starts enter $FFFF, immediately wrap into uninitialized CPU RAM and repeatedly return to the same IRQ/BRK vector; no game startup code is reached. Eighteen exact native raster captures are uniform and all 777,823 samples are zero under each profile. An independently pinned Nestopia 1.52 observation confirms the same blank/silent exact file under NTSC. The authorized alternate Japanese cartridge and two separately authenticated USA versions visibly produce their genuine distinct title/equivalent; they are controls, not repair data. The supplied known-byte reset and programmed-space failure is direct evidence, not a verdict from the [b1] tag, the file name, translator, a timeout or an alternate ROM. https://www.nesdev.org/wiki/MMC3 and https://www.nesdev.org/wiki/CPU_interrupts."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/SAFE_1945_MATCHED_BOARD_AND_BOTH_PROGRAM_AFFINITIES.json": "80db6efa029753f854b5a7ee441ef87ea1b56354626094b69320863299021d9d",
+    "qualified-evidence/SAFE_MAME_1945_FULL_ALTERNATE_PAYLOAD_AND_ORIGINAL_NATIVE_ROUTES.json": "70672cfd3574850a93eae260dad493963db38c417d1e0f86c2b39a3fe0c0dc2d",
+    "qualified-evidence/SAFE_MMC3_FIXED_VECTORS_PIN_AND_REFERENCE_ROUTES.json": "4b2138415220c40cf914c358fafe57a9917464e230c869bde6bd638a8047861a",
+    "qualified-evidence/SAFE_ORDINARY_DOCUMENTED_GEOMETRY_NATIVE_RECEIPTS.json": "8a54ea77e9d0912620eada3703ede668400931cba08899a7556dc3f493aa49af",
+    "qualified-evidence/VERIFIED_NATIVE_VISUAL_INTERPRETATION.txt": "54ba28964bc1646c1b132cb5026200bf3c528e7f712e5069748e1e4888f8e985"
+  },
+  "qualified_source_changes": {},
+  "held_summary": "Fudou Myouou Den hFFE: authentic graphics and 176 changed program bytes occur after an unexplained 640-byte archival prefix. The exact archived stock load is blank; its unmodified archived chip components on the authenticated Taito X1-005 geometry hit a literal $72 JAM at $7202. This does not establish an intended archival alternate hardware profile or the supposed old setup, so it remains open. Two Famicom Jump II variants have identical complete 512 KiB archived bodies but differ in their included 512-byte trainers; independently documented 4M geometry alone does not yield title or PCM, and the authentic Bandai and qualified separate 4M controls both do. Both exact archived alternate inputs therefore stay unresolved. Diagnostics paused, no production runtime changes or GitHub writes.",
+  "checkpoint": "STARTUP057",
+  "counts": {
+    "PASS": 10079,
+    "BAD_ROM": 616,
+    "INCONCLUSIVE": 85,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 88,
+    "LOAD_FAIL": 0
+  }
+}

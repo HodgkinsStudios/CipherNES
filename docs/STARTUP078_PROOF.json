@@ -1,0 +1,40 @@
+{
+  "checkpoint": "STARTUP078",
+  "fresh_accuracycoin": {
+    "strict_and_opt_in_unlisted": [
+      [
+        147,
+        147,
+        0
+      ],
+      [
+        147,
+        147,
+        0
+      ]
+    ],
+    "raw_ram_and_frame_sha256": [
+      "41a199cf8d412de309abaef875f64ea00f1c65a551b235c64673d600f23fd50e",
+      "ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f"
+    ]
+  },
+  "strict_counts": {
+    "pass": 10089,
+    "bad": 628,
+    "hardware_incompatible": 2,
+    "inconclusive": 57,
+    "graphics": 7,
+    "load_failure": 0,
+    "actionable": 63,
+    "deferred": 1
+  },
+  "desktop": "23/23 including actual original normal file loader",
+  "regressions": {
+    "passed": 122,
+    "unchecked_unrelated": 2
+  },
+  "positive_and_guard_run": "strict colors=1 tones=1 pixels=2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 PCM=e3b96d49fca3942242d083c84b9bab0da2777871476225409c95f576188cdc9c; assisted colors=14 tones=1546 pixels=74453171a819dc521bae569bd3435a88b6f480699047022de4520ec6a7c7d28e PCM=03bca840102989c23dc27ea4bc902ab07c372b0088f44bb1662d04e07764ed7d\nPASS positive/negative originals, file and memory, filename independence, two byte mutants, length, load/reset/save states, unlisted ON/OFF equality and no leakage\n",
+  "visual_review": "At frame 200 the assisted original visibly shows a rainbow-bordered CMC'99 title, multicolor STARS, Nintendo console illustration and star field. The strict output is one uniform color and one distinct PCM level over 200 frames. Assisted output has 14 colors at frame 200 and 1,546 distinct PCM levels over 200 frames. Audio output is signal-verified, not a subjective listening test.\n\nThe actual standalone SDL Preferences > Advanced screen was captured at 1280×820: unchecked Compatibility Mode, then Supported ROMs, Stars SE, and its initial APU frame IRQ workaround are visibly laid out together.\n",
+  "prior_source_sha256": "5ea8bce783bbeefbad127f734ff77a5ba2cb23fd8e06f758996cf89149699a32",
+  "binary_sha256": "acd23c608e91f4ab3856b8aa0781bef4622698727e85abaaef61b61286926aac"
+}

@@ -1,0 +1,1729 @@
+{
+  "checkpoint": "STARTUP083",
+  "previous": "STARTUP082",
+  "counts": {
+    "strict_pass": 10089,
+    "proven_bad": 629,
+    "hardware_incompatible": 6,
+    "inconclusive": 54,
+    "graphics_fail": 5,
+    "load_fail": 0,
+    "actionable": 58,
+    "user_deferred": 1,
+    "total": 10783
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0001-002515",
+      "sha256": "19e637f77325753b5516caba83e1511cee77ca6a9d3ca026d5307d84e12f520b",
+      "original_filename": "Time Conquest (Hack).nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "GRAPHICS_FAIL",
+      "evidence": "Three independent strict startup routes reached 3,000 frames: normal automatic file loading with no input and repeated Start/A, and zero-RAM memory loading with repeated input. The authored opening text is invisible in all three; input eventually produces scrambled colored bands, not a readable menu. The unchanged guest contains the opening story and Start Quest text. Only an isolated alternate rendering-write test reproduced the authored opening words, confirming a graphics failure in strict emulation rather than a blank game. It is not proven defective or hardware-incompatible, and no workaround ships."
+    }
+  ],
+  "hardware_incompatible_registry_additions": [],
+  "scope": "Documentation and replay evidence only. No emulator code or default behavior changed; no new strict passes.",
+  "Time_Conquest": {
+    "strict": {
+      "M0001-002515_-1_0_0": [
+        {
+          "frame": 1,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+          "samples": 733
+        },
+        {
+          "frame": 60,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "349f7fd7dee3e6214e89261e02514d0477ac78b6a3b37159ea6514d3c148712d",
+          "samples": 44027
+        },
+        {
+          "frame": 180,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "660f9bfba9baea22dc37b86508990bc007d9866949c6257d8c906b18272fbc3a",
+          "samples": 132082
+        },
+        {
+          "frame": 300,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "d3e4d96ae263b052b83eafabddf8c78319ea2c413f02ab07b5c4f40160ba9f88",
+          "samples": 220137
+        },
+        {
+          "frame": 420,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "e24383c4ef044685b95c1d1e9a949c99e5b7423ff3bce9d61dea9ffe2400249d",
+          "samples": 308192
+        },
+        {
+          "frame": 600,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "727448867253299f4367728ff1e5f62b762a13ffaa74702fc27844efd4efcd79",
+          "samples": 440274
+        },
+        {
+          "frame": 780,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "5c25b4a628cbeb6ca8fea687c5d50dd3654cec2a910f435b28b8871f7c2e7b20",
+          "samples": 572357
+        },
+        {
+          "frame": 900,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "0aa93184fbf02ad8d06119b7852cbfd06e4219fb25402d5c53f26b4e27bf1112",
+          "samples": 660412
+        },
+        {
+          "frame": 1050,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "d52f2327e7e604d468d46130d81ccaacf38ac3bbd3055ede04bf9426de1a10d2",
+          "samples": 770481
+        },
+        {
+          "frame": 1200,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "b75d633854d1cc3d0d391eb94498dc9c10ba6b9b0959a61b100627e194adf3da",
+          "samples": 880549
+        },
+        {
+          "frame": 1320,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "42ae949281cdb72f69465a781a6882a95881376c4ecc052bc6cfb43ab42682e5",
+          "samples": 968604
+        },
+        {
+          "frame": 1500,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "6ee51e6c69d07d3c9192b04a81059d3a07f74f5b887e9ad100cdaa7abdb2ad68",
+          "samples": 1100687
+        },
+        {
+          "frame": 1800,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "6af760032032183e9346c86d6ccb9ce5c81797a88bcf9d3dcf4ac20c7526d825",
+          "samples": 1320824
+        },
+        {
+          "frame": 2100,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "ff1cb9a72bf7584fe83335687d56232c2a751de2a94e2b6cfdccba6b0d62df7a",
+          "samples": 1540961
+        },
+        {
+          "frame": 2400,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "8ff40fddc337d15ea648b1536714573c75ea292892891a1c7a952195d2066d82",
+          "samples": 1761099
+        },
+        {
+          "frame": 3000,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "eaeb92a15058600cba015e7ce63bd7a45e66a838ace58dae0f5a896f424795df",
+          "samples": 2201374
+        }
+      ],
+      "M0001-002515_-1_3_0": [
+        {
+          "frame": 1,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+          "samples": 733
+        },
+        {
+          "frame": 60,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "349f7fd7dee3e6214e89261e02514d0477ac78b6a3b37159ea6514d3c148712d",
+          "samples": 44027
+        },
+        {
+          "frame": 180,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "660f9bfba9baea22dc37b86508990bc007d9866949c6257d8c906b18272fbc3a",
+          "samples": 132082
+        },
+        {
+          "frame": 300,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "d3e4d96ae263b052b83eafabddf8c78319ea2c413f02ab07b5c4f40160ba9f88",
+          "samples": 220137
+        },
+        {
+          "frame": 420,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "e24383c4ef044685b95c1d1e9a949c99e5b7423ff3bce9d61dea9ffe2400249d",
+          "samples": 308192
+        },
+        {
+          "frame": 600,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "727448867253299f4367728ff1e5f62b762a13ffaa74702fc27844efd4efcd79",
+          "samples": 440274
+        },
+        {
+          "frame": 780,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "5c25b4a628cbeb6ca8fea687c5d50dd3654cec2a910f435b28b8871f7c2e7b20",
+          "samples": 572357
+        },
+        {
+          "frame": 900,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "0aa93184fbf02ad8d06119b7852cbfd06e4219fb25402d5c53f26b4e27bf1112",
+          "samples": 660412
+        },
+        {
+          "frame": 1050,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "d52f2327e7e604d468d46130d81ccaacf38ac3bbd3055ede04bf9426de1a10d2",
+          "samples": 770481
+        },
+        {
+          "frame": 1200,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "b75d633854d1cc3d0d391eb94498dc9c10ba6b9b0959a61b100627e194adf3da",
+          "samples": 880549
+        },
+        {
+          "frame": 1320,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "42ae949281cdb72f69465a781a6882a95881376c4ecc052bc6cfb43ab42682e5",
+          "samples": 968604
+        },
+        {
+          "frame": 1500,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "6ee51e6c69d07d3c9192b04a81059d3a07f74f5b887e9ad100cdaa7abdb2ad68",
+          "samples": 1100687
+        },
+        {
+          "frame": 1800,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "6af760032032183e9346c86d6ccb9ce5c81797a88bcf9d3dcf4ac20c7526d825",
+          "samples": 1320824
+        },
+        {
+          "frame": 2100,
+          "video": "87d758d3c9e746d0e16c0cf568b7e2328bc0f6e427e3235df1e88a9245163f44",
+          "pcm": "ff1cb9a72bf7584fe83335687d56232c2a751de2a94e2b6cfdccba6b0d62df7a",
+          "samples": 1540961
+        },
+        {
+          "frame": 2400,
+          "video": "3d478ee78173bbb4370e74ccadcbe163a2a4c833fbbec9d85d4de9eb07d908f8",
+          "pcm": "343a0dd46e4e460591d3d5bfe642cf0bebe13f5daa0061470160efc2d791028e",
+          "samples": 1761099
+        },
+        {
+          "frame": 3000,
+          "video": "dc964ae2429acd747314fe86fc80b4bea274ddf63d50951e310c3efeedbd0c40",
+          "pcm": "7b1a7ff00b7202424a1c89f240f7a9e985e3976839ff63407e5166601609e1e4",
+          "samples": 2201374
+        }
+      ],
+      "M0001-002515_0_3_1": [
+        {
+          "frame": 1,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+          "samples": 733
+        },
+        {
+          "frame": 60,
+          "video": "990cd0703961a247e195f4e3e15094f89d3cac7351db34978de130b5386b09a7",
+          "pcm": "800dc3c8307d9212d357cf72254d818b9eead15681fb8439d7d56f9fb46c6abd",
+          "samples": 44027
+        },
+        {
+          "frame": 180,
+          "video": "990cd0703961a247e195f4e3e15094f89d3cac7351db34978de130b5386b09a7",
+          "pcm": "01e6db9d9e3b338390c8a11a591453a6d9177854f251ab03e6d49e16824988c0",
+          "samples": 132082
+        },
+        {
+          "frame": 300,
+          "video": "990cd0703961a247e195f4e3e15094f89d3cac7351db34978de130b5386b09a7",
+          "pcm": "19942c7c387bea126ff0f5ed565596e69fd5fffcc07e86a688227c4f81d2889f",
+          "samples": 220137
+        },
+        {
+          "frame": 420,
+          "video": "990cd0703961a247e195f4e3e15094f89d3cac7351db34978de130b5386b09a7",
+          "pcm": "879374abf379dc912efc24097e4665bc52178ee0e5fa099b43f240f5dc1780de",
+          "samples": 308192
+        },
+        {
+          "frame": 600,
+          "video": "990cd0703961a247e195f4e3e15094f89d3cac7351db34978de130b5386b09a7",
+          "pcm": "63345a0461317f0a7ce2cc91e8732a690f646f232a1132cfa937e50bdb795d62",
+          "samples": 440274
+        },
+        {
+          "frame": 780,
+          "video": "990cd0703961a247e195f4e3e15094f89d3cac7351db34978de130b5386b09a7",
+          "pcm": "cd5fa94aba647f33571819d90c3b0c0046625c5683bb119283d061b12064553d",
+          "samples": 572357
+        },
+        {
+          "frame": 900,
+          "video": "990cd0703961a247e195f4e3e15094f89d3cac7351db34978de130b5386b09a7",
+          "pcm": "18825ab37524acbda1179dc8569011fd8c07012b78db0a855ae9ee8fff7f9ddc",
+          "samples": 660412
+        },
+        {
+          "frame": 1050,
+          "video": "990cd0703961a247e195f4e3e15094f89d3cac7351db34978de130b5386b09a7",
+          "pcm": "cb3c2b3fe19ae1474c3bf1fe1f007f536b8aed7f5beab600adc0a4a126f9cc99",
+          "samples": 770481
+        },
+        {
+          "frame": 1200,
+          "video": "990cd0703961a247e195f4e3e15094f89d3cac7351db34978de130b5386b09a7",
+          "pcm": "4be9471b595400b06e07233d62f1192dc0ae75d8cea584d6f825142a19c872be",
+          "samples": 880549
+        },
+        {
+          "frame": 1320,
+          "video": "990cd0703961a247e195f4e3e15094f89d3cac7351db34978de130b5386b09a7",
+          "pcm": "4f89ef99d69f012e24974862d9666c2e8c62dffac2447126e49759d4fc9301b3",
+          "samples": 968604
+        },
+        {
+          "frame": 1500,
+          "video": "990cd0703961a247e195f4e3e15094f89d3cac7351db34978de130b5386b09a7",
+          "pcm": "d02432aea2f378ea6a07fa35d4246c06e69652f4c1195e427d2bf5d00a4c860d",
+          "samples": 1100687
+        },
+        {
+          "frame": 1800,
+          "video": "990cd0703961a247e195f4e3e15094f89d3cac7351db34978de130b5386b09a7",
+          "pcm": "4a70eb00e9cb9f01090d34465d17939e993fec8e5369e2609d061e1919f04328",
+          "samples": 1320824
+        },
+        {
+          "frame": 2100,
+          "video": "990cd0703961a247e195f4e3e15094f89d3cac7351db34978de130b5386b09a7",
+          "pcm": "12b2c01968db817d4e60f46188beddefba7405fd51f082222e819f5b3cffb3f5",
+          "samples": 1540961
+        },
+        {
+          "frame": 2400,
+          "video": "34cdfe677094398205027a0a07b349481be6f5522f14ad026eee61e123e03176",
+          "pcm": "dd1b872373ec67030c4b30520d6c0d725c90f5e6e25a7bd0c15064d372e8cd33",
+          "samples": 1761099
+        },
+        {
+          "frame": 3000,
+          "video": "134dafce897a4875003c2eb0f1ba97466ccc85a5d39cc2c9322d186599cdddd0",
+          "pcm": "bfe91bbba37e7b7c43b11655b872a8d4a2873c6b2668e2b9d3597ba9378494aa",
+          "samples": 2201374
+        }
+      ]
+    },
+    "isolated_380": {
+      "strict": "990cd0703961a247e195f4e3e15094f89d3cac7351db34978de130b5386b09a7",
+      "direct": "5b4ea8c83319722c32dfe05795ab28573e9016201a030696da06ef212c26966c",
+      "split": "5b4ea8c83319722c32dfe05795ab28573e9016201a030696da06ef212c26966c"
+    },
+    "notes": "An intentionally distinct experimental treatment of PPUDATA while rendering recovers the authored story. Neither this nor the archived title is proof of incompatible physical hardware."
+  },
+  "Scroll_Demo": {
+    "hash": "b64d32acfbb60015a3f9956392bf0ad6e64c8c891f662483eb981c81c5dc82c2",
+    "runs": {
+      "scroll-0-1-1": [
+        {
+          "frame": 1,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+          "samples": 733
+        },
+        {
+          "frame": 60,
+          "video": "729e6b6f494a208e4d8cb1e0b290254dca663f533fc5116314b56ed153069376",
+          "pcm": "84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096",
+          "samples": 44027
+        },
+        {
+          "frame": 180,
+          "video": "92a3e29d99bc681b39e4e612deaff18295c7705953bb3d9e0b1ffeab78024c74",
+          "pcm": "d1a0fedee93bfc10b10c66642aa59734f3c12e0885868ac43b42ae7ecb5873b8",
+          "samples": 132082
+        },
+        {
+          "frame": 300,
+          "video": "e7a09d12821091d82db1783932fd3c627359ba8d78c0b4b292daa9a83a0f22a4",
+          "pcm": "55b2723d15006eb5019ee1168006d4fe89a81ac001f52d3bd481480230f5a507",
+          "samples": 220137
+        },
+        {
+          "frame": 420,
+          "video": "4e4e5e51f0401c9801e7ced4097521a177bea9618086e00d01aad8c42ab58af3",
+          "pcm": "9a6ee6971f52c14ac9952af54d23b92dd43d212d65a21bce56c349fcaac028cd",
+          "samples": 308192
+        },
+        {
+          "frame": 600,
+          "video": "d4cecea0e651c23a3ddc0e35e888e9f4526e1f63cd7c51fb5c65045f56e1b968",
+          "pcm": "13ad60a622fc848d79d4780347dd11c7845de1325b855d319f07b484cf25652f",
+          "samples": 440274
+        },
+        {
+          "frame": 780,
+          "video": "bd205f5e7a6451ba52f99eb914f4d85e696a1f26aa7a7fce805ca511403e90a2",
+          "pcm": "813f649189dd3461fd925534ed336eb120a8dfde15830dd255adf39891eedf27",
+          "samples": 572357
+        },
+        {
+          "frame": 900,
+          "video": "b2d4f1af4273c315a79ff597a063843e347527f29be8e52bac43cad3453362d2",
+          "pcm": "cdf807e44f316d8846db7f92b9d46c2e5b38251320975b7478dce2ab7df1043d",
+          "samples": 660412
+        },
+        {
+          "frame": 1050,
+          "video": "a3f4c64bf250ab1223d326073ff0b4233a086fb8f5162aba4e4845e82dc518dd",
+          "pcm": "7963098409cacf5576a489bda7774a556678904a8c6de03c354eb6156bfd5cb2",
+          "samples": 770481
+        },
+        {
+          "frame": 1200,
+          "video": "e0c3c142f70a4f0142320ade83f3c0dff0a1ab26d24ea71608ab5a53ee57e1fc",
+          "pcm": "1b120e4300fc586b4f04b099a80172352f0166562df68a1f81de207fd01ffed7",
+          "samples": 880549
+        },
+        {
+          "frame": 1320,
+          "video": "e0c3c142f70a4f0142320ade83f3c0dff0a1ab26d24ea71608ab5a53ee57e1fc",
+          "pcm": "eb51d8527d860a3a1e81dcd54c7834914d07b6de7cc7d18c599638ad98ca0ed0",
+          "samples": 968604
+        }
+      ],
+      "scroll-auto-1-1": [
+        {
+          "frame": 1,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+          "samples": 733
+        },
+        {
+          "frame": 60,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096",
+          "samples": 44027
+        },
+        {
+          "frame": 180,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "d1a0fedee93bfc10b10c66642aa59734f3c12e0885868ac43b42ae7ecb5873b8",
+          "samples": 132082
+        },
+        {
+          "frame": 300,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "55b2723d15006eb5019ee1168006d4fe89a81ac001f52d3bd481480230f5a507",
+          "samples": 220137
+        },
+        {
+          "frame": 420,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "9a6ee6971f52c14ac9952af54d23b92dd43d212d65a21bce56c349fcaac028cd",
+          "samples": 308192
+        },
+        {
+          "frame": 600,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "13ad60a622fc848d79d4780347dd11c7845de1325b855d319f07b484cf25652f",
+          "samples": 440274
+        },
+        {
+          "frame": 780,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "813f649189dd3461fd925534ed336eb120a8dfde15830dd255adf39891eedf27",
+          "samples": 572357
+        },
+        {
+          "frame": 900,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "cdf807e44f316d8846db7f92b9d46c2e5b38251320975b7478dce2ab7df1043d",
+          "samples": 660412
+        },
+        {
+          "frame": 1050,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "7963098409cacf5576a489bda7774a556678904a8c6de03c354eb6156bfd5cb2",
+          "samples": 770481
+        },
+        {
+          "frame": 1200,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "1b120e4300fc586b4f04b099a80172352f0166562df68a1f81de207fd01ffed7",
+          "samples": 880549
+        },
+        {
+          "frame": 1320,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "eb51d8527d860a3a1e81dcd54c7834914d07b6de7cc7d18c599638ad98ca0ed0",
+          "samples": 968604
+        }
+      ],
+      "scroll-1-1-1": [
+        {
+          "frame": 1,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+          "samples": 733
+        },
+        {
+          "frame": 60,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096",
+          "samples": 44027
+        },
+        {
+          "frame": 180,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "d1a0fedee93bfc10b10c66642aa59734f3c12e0885868ac43b42ae7ecb5873b8",
+          "samples": 132082
+        },
+        {
+          "frame": 300,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "55b2723d15006eb5019ee1168006d4fe89a81ac001f52d3bd481480230f5a507",
+          "samples": 220137
+        },
+        {
+          "frame": 420,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "9a6ee6971f52c14ac9952af54d23b92dd43d212d65a21bce56c349fcaac028cd",
+          "samples": 308192
+        },
+        {
+          "frame": 600,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "13ad60a622fc848d79d4780347dd11c7845de1325b855d319f07b484cf25652f",
+          "samples": 440274
+        },
+        {
+          "frame": 780,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "813f649189dd3461fd925534ed336eb120a8dfde15830dd255adf39891eedf27",
+          "samples": 572357
+        },
+        {
+          "frame": 900,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "cdf807e44f316d8846db7f92b9d46c2e5b38251320975b7478dce2ab7df1043d",
+          "samples": 660412
+        },
+        {
+          "frame": 1050,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "7963098409cacf5576a489bda7774a556678904a8c6de03c354eb6156bfd5cb2",
+          "samples": 770481
+        },
+        {
+          "frame": 1200,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "1b120e4300fc586b4f04b099a80172352f0166562df68a1f81de207fd01ffed7",
+          "samples": 880549
+        },
+        {
+          "frame": 1320,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "eb51d8527d860a3a1e81dcd54c7834914d07b6de7cc7d18c599638ad98ca0ed0",
+          "samples": 968604
+        }
+      ],
+      "scroll-0-0-0": [
+        {
+          "frame": 1,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+          "samples": 733
+        },
+        {
+          "frame": 60,
+          "video": "729e6b6f494a208e4d8cb1e0b290254dca663f533fc5116314b56ed153069376",
+          "pcm": "84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096",
+          "samples": 44027
+        },
+        {
+          "frame": 180,
+          "video": "729e6b6f494a208e4d8cb1e0b290254dca663f533fc5116314b56ed153069376",
+          "pcm": "d1a0fedee93bfc10b10c66642aa59734f3c12e0885868ac43b42ae7ecb5873b8",
+          "samples": 132082
+        },
+        {
+          "frame": 300,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "55b2723d15006eb5019ee1168006d4fe89a81ac001f52d3bd481480230f5a507",
+          "samples": 220137
+        },
+        {
+          "frame": 420,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "9a6ee6971f52c14ac9952af54d23b92dd43d212d65a21bce56c349fcaac028cd",
+          "samples": 308192
+        },
+        {
+          "frame": 600,
+          "video": "729e6b6f494a208e4d8cb1e0b290254dca663f533fc5116314b56ed153069376",
+          "pcm": "13ad60a622fc848d79d4780347dd11c7845de1325b855d319f07b484cf25652f",
+          "samples": 440274
+        },
+        {
+          "frame": 780,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "813f649189dd3461fd925534ed336eb120a8dfde15830dd255adf39891eedf27",
+          "samples": 572357
+        },
+        {
+          "frame": 900,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "cdf807e44f316d8846db7f92b9d46c2e5b38251320975b7478dce2ab7df1043d",
+          "samples": 660412
+        },
+        {
+          "frame": 1050,
+          "video": "729e6b6f494a208e4d8cb1e0b290254dca663f533fc5116314b56ed153069376",
+          "pcm": "7963098409cacf5576a489bda7774a556678904a8c6de03c354eb6156bfd5cb2",
+          "samples": 770481
+        },
+        {
+          "frame": 1200,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "1b120e4300fc586b4f04b099a80172352f0166562df68a1f81de207fd01ffed7",
+          "samples": 880549
+        },
+        {
+          "frame": 1320,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "eb51d8527d860a3a1e81dcd54c7834914d07b6de7cc7d18c599638ad98ca0ed0",
+          "samples": 968604
+        }
+      ],
+      "scroll-1-1-0": [
+        {
+          "frame": 1,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+          "samples": 733
+        },
+        {
+          "frame": 60,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096",
+          "samples": 44027
+        },
+        {
+          "frame": 180,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "d1a0fedee93bfc10b10c66642aa59734f3c12e0885868ac43b42ae7ecb5873b8",
+          "samples": 132082
+        },
+        {
+          "frame": 300,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "55b2723d15006eb5019ee1168006d4fe89a81ac001f52d3bd481480230f5a507",
+          "samples": 220137
+        },
+        {
+          "frame": 420,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "9a6ee6971f52c14ac9952af54d23b92dd43d212d65a21bce56c349fcaac028cd",
+          "samples": 308192
+        },
+        {
+          "frame": 600,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "13ad60a622fc848d79d4780347dd11c7845de1325b855d319f07b484cf25652f",
+          "samples": 440274
+        },
+        {
+          "frame": 780,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "813f649189dd3461fd925534ed336eb120a8dfde15830dd255adf39891eedf27",
+          "samples": 572357
+        },
+        {
+          "frame": 900,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "cdf807e44f316d8846db7f92b9d46c2e5b38251320975b7478dce2ab7df1043d",
+          "samples": 660412
+        },
+        {
+          "frame": 1050,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "7963098409cacf5576a489bda7774a556678904a8c6de03c354eb6156bfd5cb2",
+          "samples": 770481
+        },
+        {
+          "frame": 1200,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "1b120e4300fc586b4f04b099a80172352f0166562df68a1f81de207fd01ffed7",
+          "samples": 880549
+        },
+        {
+          "frame": 1320,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "eb51d8527d860a3a1e81dcd54c7834914d07b6de7cc7d18c599638ad98ca0ed0",
+          "samples": 968604
+        }
+      ],
+      "scroll-0-1-0": [
+        {
+          "frame": 1,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+          "samples": 733
+        },
+        {
+          "frame": 60,
+          "video": "729e6b6f494a208e4d8cb1e0b290254dca663f533fc5116314b56ed153069376",
+          "pcm": "84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096",
+          "samples": 44027
+        },
+        {
+          "frame": 180,
+          "video": "92a3e29d99bc681b39e4e612deaff18295c7705953bb3d9e0b1ffeab78024c74",
+          "pcm": "d1a0fedee93bfc10b10c66642aa59734f3c12e0885868ac43b42ae7ecb5873b8",
+          "samples": 132082
+        },
+        {
+          "frame": 300,
+          "video": "e7a09d12821091d82db1783932fd3c627359ba8d78c0b4b292daa9a83a0f22a4",
+          "pcm": "55b2723d15006eb5019ee1168006d4fe89a81ac001f52d3bd481480230f5a507",
+          "samples": 220137
+        },
+        {
+          "frame": 420,
+          "video": "4e4e5e51f0401c9801e7ced4097521a177bea9618086e00d01aad8c42ab58af3",
+          "pcm": "9a6ee6971f52c14ac9952af54d23b92dd43d212d65a21bce56c349fcaac028cd",
+          "samples": 308192
+        },
+        {
+          "frame": 600,
+          "video": "d4cecea0e651c23a3ddc0e35e888e9f4526e1f63cd7c51fb5c65045f56e1b968",
+          "pcm": "13ad60a622fc848d79d4780347dd11c7845de1325b855d319f07b484cf25652f",
+          "samples": 440274
+        },
+        {
+          "frame": 780,
+          "video": "bd205f5e7a6451ba52f99eb914f4d85e696a1f26aa7a7fce805ca511403e90a2",
+          "pcm": "813f649189dd3461fd925534ed336eb120a8dfde15830dd255adf39891eedf27",
+          "samples": 572357
+        },
+        {
+          "frame": 900,
+          "video": "b2d4f1af4273c315a79ff597a063843e347527f29be8e52bac43cad3453362d2",
+          "pcm": "cdf807e44f316d8846db7f92b9d46c2e5b38251320975b7478dce2ab7df1043d",
+          "samples": 660412
+        },
+        {
+          "frame": 1050,
+          "video": "a3f4c64bf250ab1223d326073ff0b4233a086fb8f5162aba4e4845e82dc518dd",
+          "pcm": "7963098409cacf5576a489bda7774a556678904a8c6de03c354eb6156bfd5cb2",
+          "samples": 770481
+        },
+        {
+          "frame": 1200,
+          "video": "e0c3c142f70a4f0142320ade83f3c0dff0a1ab26d24ea71608ab5a53ee57e1fc",
+          "pcm": "1b120e4300fc586b4f04b099a80172352f0166562df68a1f81de207fd01ffed7",
+          "samples": 880549
+        },
+        {
+          "frame": 1320,
+          "video": "e0c3c142f70a4f0142320ade83f3c0dff0a1ab26d24ea71608ab5a53ee57e1fc",
+          "pcm": "eb51d8527d860a3a1e81dcd54c7834914d07b6de7cc7d18c599638ad98ca0ed0",
+          "samples": 968604
+        }
+      ],
+      "scroll-auto-1-0": [
+        {
+          "frame": 1,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+          "samples": 733
+        },
+        {
+          "frame": 60,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096",
+          "samples": 44027
+        },
+        {
+          "frame": 180,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "d1a0fedee93bfc10b10c66642aa59734f3c12e0885868ac43b42ae7ecb5873b8",
+          "samples": 132082
+        },
+        {
+          "frame": 300,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "55b2723d15006eb5019ee1168006d4fe89a81ac001f52d3bd481480230f5a507",
+          "samples": 220137
+        },
+        {
+          "frame": 420,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "9a6ee6971f52c14ac9952af54d23b92dd43d212d65a21bce56c349fcaac028cd",
+          "samples": 308192
+        },
+        {
+          "frame": 600,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "13ad60a622fc848d79d4780347dd11c7845de1325b855d319f07b484cf25652f",
+          "samples": 440274
+        },
+        {
+          "frame": 780,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "813f649189dd3461fd925534ed336eb120a8dfde15830dd255adf39891eedf27",
+          "samples": 572357
+        },
+        {
+          "frame": 900,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "cdf807e44f316d8846db7f92b9d46c2e5b38251320975b7478dce2ab7df1043d",
+          "samples": 660412
+        },
+        {
+          "frame": 1050,
+          "video": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+          "pcm": "7963098409cacf5576a489bda7774a556678904a8c6de03c354eb6156bfd5cb2",
+          "samples": 770481
+        },
+        {
+          "frame": 1200,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "1b120e4300fc586b4f04b099a80172352f0166562df68a1f81de207fd01ffed7",
+          "samples": 880549
+        },
+        {
+          "frame": 1320,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "eb51d8527d860a3a1e81dcd54c7834914d07b6de7cc7d18c599638ad98ca0ed0",
+          "samples": 968604
+        }
+      ]
+    },
+    "notes": "Holding Right paints a coherent full map of trees, road, bridge and water on zero-power-on RAM, then Left scrolls back. Exact ordinary file and anonymous memory load agree. Under default auto and explicit Famicom pattern, the same inputs produce no terrain. Neutral zero-RAM control also does not scroll. NOT a default strict PASS; remains inconclusive. Horizontal scroll demonstration independently identified at https://www.nesdev.org/wiki/Projects."
+  },
+  "Bio_Senshi_Dan_hM34": {
+    "hash": "27bdd982d99250f7ec8f46f66b6912368239cfcae8413e5bcb14b594124c7887",
+    "physical_control_hash": "2f004789bd07bcb4efd091f2f4e14e8814e76456243aa2fac613356e8a0c04ee",
+    "runs": {
+      "stock": [
+        {
+          "frame": 1,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+          "samples": 733
+        },
+        {
+          "frame": 60,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096",
+          "samples": 44027
+        },
+        {
+          "frame": 180,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "fffac3ebb067bc250b18085dc3e76343a7772ded762d8f8654cdd0c053b658d3",
+          "samples": 132083
+        },
+        {
+          "frame": 300,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "5c5ad022a306a0db0edb90f2f79b09232259d3d4f63024eb44ad0b63af53ecf7",
+          "samples": 220138
+        },
+        {
+          "frame": 420,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "e7a8b52bbf315f160c46b0d7f360533bef0f09f5e727ab6aac4da35e07181613",
+          "samples": 308194
+        },
+        {
+          "frame": 600,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "f8b3640f47c8c49b59b97a1a39fca403125ed1b42261598646e59ad8f4039fe0",
+          "samples": 440277
+        },
+        {
+          "frame": 780,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "c3b064b127c18296b4d4a418f9d1b00fe79ea7a4c450efd24d34bbfce6961cf0",
+          "samples": 572360
+        },
+        {
+          "frame": 900,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "154a7c59c5494c073ca31f7ec98e88c1f7b41d2a2e386c230c0d2a95ff7e083f",
+          "samples": 660415
+        },
+        {
+          "frame": 1050,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "4671a49a9e56117cc7c53dbc081608ec9668c7032df5d0b02e864787981beb67",
+          "samples": 770485
+        },
+        {
+          "frame": 1200,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "a5b19b853d135a515724461be0ea5f47d31af07db391847b57c73d81bf584c9e",
+          "samples": 880554
+        },
+        {
+          "frame": 1320,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "d838a9350241f85be34457bc0107c3896cd678b3480e9ee62a833fcc94f08224",
+          "samples": 968610
+        }
+      ],
+      "narrow": [
+        {
+          "frame": 1,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+          "samples": 733
+        },
+        {
+          "frame": 60,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "a2e5e51e0e2ec6a86ed4c7f4f7e77b12b02568b19a6d8fc2d6b3e551fe343584",
+          "samples": 44027
+        },
+        {
+          "frame": 180,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "42eb67b6ce39e6efa295afba0b1093e8aff07babb33d29517c9b76e024d7289d",
+          "samples": 132082
+        },
+        {
+          "frame": 300,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "d303ee7e0fe95fd74a9fa380a4888fb10026d3d9cb52e169fdcc8ba11bdf4d0e",
+          "samples": 220137
+        },
+        {
+          "frame": 420,
+          "video": "861f8ea52e6d51743975678e1079fcafa8aca861158aba932186e6f879873f70",
+          "pcm": "6be2449a8ba01ac8cc0c6b79334dddf5f5c9355db289034256013b77bb812e8b",
+          "samples": 308192
+        },
+        {
+          "frame": 600,
+          "video": "23de0fa46707cb9234e99408d0b6a8ec9b46a79576642393de7fd14bf680e120",
+          "pcm": "a5db76738910d1928509b6ea31f230327f578c0b931b2ed44380414b67267090",
+          "samples": 440274
+        },
+        {
+          "frame": 780,
+          "video": "6b374d1765ddae1dad15036bdb2f975bf1a09f4a4443ed2fc3654d36cb785c97",
+          "pcm": "7b5436e7feb95186da35682d1eabb1e74226d6a862b8447d611e9e23a6b51ea7",
+          "samples": 572357
+        },
+        {
+          "frame": 900,
+          "video": "884aa7a8f99d29a3ec0e6ca118cbf37d9cb7ff50c4796aa9e30d87bf55e9451f",
+          "pcm": "a836395cb98c46a569a61b1c573e639ac5e15444bbdc5a76e8333111c3bdd555",
+          "samples": 660412
+        },
+        {
+          "frame": 1050,
+          "video": "818cf1a36b16c938d937e67fffdb55d8c6812183119787fa2af7b85765237bf1",
+          "pcm": "cd4023eba47d754fc405e07d213ac4c3f6ef2f56864ac8e0c79c98e55826e746",
+          "samples": 770481
+        },
+        {
+          "frame": 1200,
+          "video": "7ae0a4e3be7cabbfc56a225805873aea0b0b02a5fa97c9884d81b6d535104bfc",
+          "pcm": "f0f8ddffec53305cfb1242c21764fa1a736105b30780ede15af32ceceff245b2",
+          "samples": 880549
+        },
+        {
+          "frame": 1320,
+          "video": "0bb4a5b7e065f6c403849ec9e72463f8bed86fb31a78635410eb03ed8a6c3168",
+          "pcm": "8b846dc0c8f3b1c224a8ae1958aae38538790e85aba974d9da140d849618de55",
+          "samples": 968604
+        }
+      ],
+      "wide": [
+        {
+          "frame": 1,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+          "samples": 733
+        },
+        {
+          "frame": 60,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "a2e5e51e0e2ec6a86ed4c7f4f7e77b12b02568b19a6d8fc2d6b3e551fe343584",
+          "samples": 44027
+        },
+        {
+          "frame": 180,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "42eb67b6ce39e6efa295afba0b1093e8aff07babb33d29517c9b76e024d7289d",
+          "samples": 132082
+        },
+        {
+          "frame": 300,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "d303ee7e0fe95fd74a9fa380a4888fb10026d3d9cb52e169fdcc8ba11bdf4d0e",
+          "samples": 220137
+        },
+        {
+          "frame": 420,
+          "video": "9c16754f2d680be90804967a319cab28487622dde93fe9bf12b79d07534ccfaf",
+          "pcm": "6be2449a8ba01ac8cc0c6b79334dddf5f5c9355db289034256013b77bb812e8b",
+          "samples": 308192
+        },
+        {
+          "frame": 600,
+          "video": "5c2bd5bd73314f38925119b9b1b8e9a300d6650056bd85a9cb0e5e228e344281",
+          "pcm": "a5db76738910d1928509b6ea31f230327f578c0b931b2ed44380414b67267090",
+          "samples": 440274
+        },
+        {
+          "frame": 780,
+          "video": "37abe11a56ba4071ea832dd1b755e8e5a538eebad3d3387cd6f88afa613abae7",
+          "pcm": "7b5436e7feb95186da35682d1eabb1e74226d6a862b8447d611e9e23a6b51ea7",
+          "samples": 572357
+        },
+        {
+          "frame": 900,
+          "video": "31b5dd79af791302de81ecb4655d1715682e6ddb2f65c8323c9dc1d4a3679035",
+          "pcm": "a836395cb98c46a569a61b1c573e639ac5e15444bbdc5a76e8333111c3bdd555",
+          "samples": 660412
+        },
+        {
+          "frame": 1050,
+          "video": "068b6eb4f6808761e04e25c5fa200e39b8b12d7ba6e97d39a29f48fa093c0d66",
+          "pcm": "cd4023eba47d754fc405e07d213ac4c3f6ef2f56864ac8e0c79c98e55826e746",
+          "samples": 770481
+        },
+        {
+          "frame": 1200,
+          "video": "11c66210ee122a860c5768dad58b0797a52129202ccdc246b0d97f45a238c5a3",
+          "pcm": "f0f8ddffec53305cfb1242c21764fa1a736105b30780ede15af32ceceff245b2",
+          "samples": 880549
+        },
+        {
+          "frame": 1320,
+          "video": "4e962c51d409a14b5233cbe4b5232f8cdd30792e60caceda49f7f2897d495cf0",
+          "pcm": "8b846dc0c8f3b1c224a8ae1958aae38538790e85aba974d9da140d849618de55",
+          "samples": 968604
+        }
+      ],
+      "physical": [
+        {
+          "frame": 1,
+          "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+          "samples": 733
+        },
+        {
+          "frame": 60,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "a2e5e51e0e2ec6a86ed4c7f4f7e77b12b02568b19a6d8fc2d6b3e551fe343584",
+          "samples": 44027
+        },
+        {
+          "frame": 180,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "42eb67b6ce39e6efa295afba0b1093e8aff07babb33d29517c9b76e024d7289d",
+          "samples": 132082
+        },
+        {
+          "frame": 300,
+          "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "pcm": "d303ee7e0fe95fd74a9fa380a4888fb10026d3d9cb52e169fdcc8ba11bdf4d0e",
+          "samples": 220137
+        },
+        {
+          "frame": 420,
+          "video": "9c16754f2d680be90804967a319cab28487622dde93fe9bf12b79d07534ccfaf",
+          "pcm": "6be2449a8ba01ac8cc0c6b79334dddf5f5c9355db289034256013b77bb812e8b",
+          "samples": 308192
+        },
+        {
+          "frame": 600,
+          "video": "5c2bd5bd73314f38925119b9b1b8e9a300d6650056bd85a9cb0e5e228e344281",
+          "pcm": "45e2dcb6e5bb9aeff2a562763a9b09bbc8eb72e36ae7a3cfc3cbfea46d72de22",
+          "samples": 440274
+        },
+        {
+          "frame": 780,
+          "video": "37abe11a56ba4071ea832dd1b755e8e5a538eebad3d3387cd6f88afa613abae7",
+          "pcm": "b26fb90e889633599ea377cb17687f8ef623487c9f553edb5539b6d21f46b225",
+          "samples": 572357
+        },
+        {
+          "frame": 900,
+          "video": "31b5dd79af791302de81ecb4655d1715682e6ddb2f65c8323c9dc1d4a3679035",
+          "pcm": "fe6e4c293e1debf5d4db03baf63ca45496cdf85acd1e08db9b91aec9be22fc49",
+          "samples": 660412
+        },
+        {
+          "frame": 1050,
+          "video": "6bd92005b6e15da1554ab2bd7576fa911f530f4437bc1a3e3047063611407b47",
+          "pcm": "a476e72f7708b8f99d0bf92815da8524943f2b8f990e2416169a528a260c8b6b",
+          "samples": 770481
+        },
+        {
+          "frame": 1200,
+          "video": "11c66210ee122a860c5768dad58b0797a52129202ccdc246b0d97f45a238c5a3",
+          "pcm": "76c440a7f4fc906785e123844d39696d5d18c489381fea0fd5249c008eb65891",
+          "samples": 880549
+        },
+        {
+          "frame": 1320,
+          "video": "4e962c51d409a14b5233cbe4b5232f8cdd30792e60caceda49f7f2897d495cf0",
+          "pcm": "5349f6d76437f0c09e76e028a9318f20d779e1833be32d9313be97745a7399f1",
+          "samples": 968604
+        }
+      ]
+    },
+    "notes": "Historical decoded trainer accesses and all 128 KiB of CHR were checked against the Jaleco physical-board control. Isolated combined decode plus wider CHR addressing restores credit, Japanese title and opening room. Neither change alone yielded the correct title. No default change; intended physical conversion board unconfirmed. No verdict change."
+  },
+  "Top_Secret_Chinese_translations": {
+    "hashes": [
+      "39d25922328d33e322eb3c606914daee70863ee313270d97acd47d1243393db0",
+      "590b632e14eac39f425771a5055739b5ff8d033074f80d828012cde62d5fe665"
+    ],
+    "runs": {
+      "M0001-001306-extra": {
+        "sample": [
+          {
+            "frame": 1,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+            "samples": 733
+          },
+          {
+            "frame": 60,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096",
+            "samples": 44027
+          },
+          {
+            "frame": 180,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "fffac3ebb067bc250b18085dc3e76343a7772ded762d8f8654cdd0c053b658d3",
+            "samples": 132083
+          },
+          {
+            "frame": 300,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "5c5ad022a306a0db0edb90f2f79b09232259d3d4f63024eb44ad0b63af53ecf7",
+            "samples": 220138
+          },
+          {
+            "frame": 420,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "e7a8b52bbf315f160c46b0d7f360533bef0f09f5e727ab6aac4da35e07181613",
+            "samples": 308194
+          },
+          {
+            "frame": 600,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "f8b3640f47c8c49b59b97a1a39fca403125ed1b42261598646e59ad8f4039fe0",
+            "samples": 440277
+          },
+          {
+            "frame": 780,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "c3b064b127c18296b4d4a418f9d1b00fe79ea7a4c450efd24d34bbfce6961cf0",
+            "samples": 572360
+          },
+          {
+            "frame": 900,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "154a7c59c5494c073ca31f7ec98e88c1f7b41d2a2e386c230c0d2a95ff7e083f",
+            "samples": 660415
+          },
+          {
+            "frame": 1050,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "4671a49a9e56117cc7c53dbc081608ec9668c7032df5d0b02e864787981beb67",
+            "samples": 770485
+          },
+          {
+            "frame": 1200,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "a5b19b853d135a515724461be0ea5f47d31af07db391847b57c73d81bf584c9e",
+            "samples": 880554
+          },
+          {
+            "frame": 1320,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "d838a9350241f85be34457bc0107c3896cd678b3480e9ee62a833fcc94f08224",
+            "samples": 968610
+          }
+        ],
+        "registers": []
+      },
+      "M0001-001305-last": {
+        "sample": [
+          {
+            "frame": 1,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+            "samples": 733
+          },
+          {
+            "frame": 60,
+            "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "pcm": "84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096",
+            "samples": 44027
+          },
+          {
+            "frame": 180,
+            "video": "cb683461a3fe47e894f51f043ea7d0c300d1309692a73b417845352110948b55",
+            "pcm": "a50dc2350bebdfb0e0852924cc4ba9786f4c3e5ca7541c688c6634f58998618d",
+            "samples": 132082
+          },
+          {
+            "frame": 300,
+            "video": "28ada30c723ffc9d0c36b7574b05b5cd95cbf962980e0cc36c9c0e59764fe0e7",
+            "pcm": "db38dc6bb6268332e7bc0bbcf57eee9790caf924f04e51946fa101264c9cc037",
+            "samples": 220137
+          },
+          {
+            "frame": 420,
+            "video": "28ada30c723ffc9d0c36b7574b05b5cd95cbf962980e0cc36c9c0e59764fe0e7",
+            "pcm": "3bd2efa2da1ad3fec2f5f8af5a1bbdf1dd0a2058b4f5ea3180fda1e47dfca930",
+            "samples": 308192
+          },
+          {
+            "frame": 600,
+            "video": "05eb5d19bb34a96d8e2a8c3d47351b4631051d26303c8917d30160d197c2cb86",
+            "pcm": "3fb2dad2a68f670bafe6528358bbc448ccf105719d95faaf0663eab23d6d8e49",
+            "samples": 440275
+          },
+          {
+            "frame": 780,
+            "video": "db3cf79cd660722dab243b0da91d17008a981ccac86d86b88e5c3850f1b271ba",
+            "pcm": "721702c82e27a155c747ba7614b996c7181f4e16ff6ce4677bb240757e6b84fc",
+            "samples": 572357
+          },
+          {
+            "frame": 900,
+            "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "pcm": "7ede3734ffd89b55c526c700f8b15c03664efa16deba75a7bcf7bdf7df3f1060",
+            "samples": 660412
+          },
+          {
+            "frame": 1050,
+            "video": "41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3",
+            "pcm": "d04ca66ec258fcc86d2333292cbcca28fd436e4572ea6c4d96a31d6f3c2aa55a",
+            "samples": 770481
+          },
+          {
+            "frame": 1200,
+            "video": "41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3",
+            "pcm": "d61fb59923d68bc24b1f91424a783d9f9ec3fcbb624dc669d9bf2bdc498240fa",
+            "samples": 880550
+          },
+          {
+            "frame": 1320,
+            "video": "41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3",
+            "pcm": "fae13e92ae312badec0a0f41a754c3b57efe78b75f0a734e3baa79b2122fdcb2",
+            "samples": 968605
+          }
+        ],
+        "registers": [
+          "REG 3 0",
+          "REG 0 14",
+          "REG 3 12",
+          "REG 3 1",
+          "REG 3 7",
+          "REG 3 4",
+          "REG 3 6",
+          "REG 3 11",
+          "REG 3 9",
+          "REG 3 8",
+          "REG 3 2",
+          "REG 3 3",
+          "REG 3 15",
+          "REG 3 10"
+        ]
+      },
+      "M0001-001305-stock": {
+        "sample": [
+          {
+            "frame": 1,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+            "samples": 733
+          },
+          {
+            "frame": 60,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096",
+            "samples": 44027
+          },
+          {
+            "frame": 180,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "fffac3ebb067bc250b18085dc3e76343a7772ded762d8f8654cdd0c053b658d3",
+            "samples": 132083
+          },
+          {
+            "frame": 300,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "5c5ad022a306a0db0edb90f2f79b09232259d3d4f63024eb44ad0b63af53ecf7",
+            "samples": 220138
+          },
+          {
+            "frame": 420,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "e7a8b52bbf315f160c46b0d7f360533bef0f09f5e727ab6aac4da35e07181613",
+            "samples": 308194
+          },
+          {
+            "frame": 600,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "f8b3640f47c8c49b59b97a1a39fca403125ed1b42261598646e59ad8f4039fe0",
+            "samples": 440277
+          },
+          {
+            "frame": 780,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "c3b064b127c18296b4d4a418f9d1b00fe79ea7a4c450efd24d34bbfce6961cf0",
+            "samples": 572360
+          },
+          {
+            "frame": 900,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "154a7c59c5494c073ca31f7ec98e88c1f7b41d2a2e386c230c0d2a95ff7e083f",
+            "samples": 660415
+          },
+          {
+            "frame": 1050,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "4671a49a9e56117cc7c53dbc081608ec9668c7032df5d0b02e864787981beb67",
+            "samples": 770485
+          },
+          {
+            "frame": 1200,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "a5b19b853d135a515724461be0ea5f47d31af07db391847b57c73d81bf584c9e",
+            "samples": 880554
+          },
+          {
+            "frame": 1320,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "d838a9350241f85be34457bc0107c3896cd678b3480e9ee62a833fcc94f08224",
+            "samples": 968610
+          }
+        ],
+        "registers": []
+      },
+      "M0001-001305-both": {
+        "sample": [
+          {
+            "frame": 1,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+            "samples": 733
+          },
+          {
+            "frame": 60,
+            "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "pcm": "84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096",
+            "samples": 44027
+          },
+          {
+            "frame": 180,
+            "video": "cb683461a3fe47e894f51f043ea7d0c300d1309692a73b417845352110948b55",
+            "pcm": "a50dc2350bebdfb0e0852924cc4ba9786f4c3e5ca7541c688c6634f58998618d",
+            "samples": 132082
+          },
+          {
+            "frame": 300,
+            "video": "28ada30c723ffc9d0c36b7574b05b5cd95cbf962980e0cc36c9c0e59764fe0e7",
+            "pcm": "db38dc6bb6268332e7bc0bbcf57eee9790caf924f04e51946fa101264c9cc037",
+            "samples": 220137
+          },
+          {
+            "frame": 420,
+            "video": "28ada30c723ffc9d0c36b7574b05b5cd95cbf962980e0cc36c9c0e59764fe0e7",
+            "pcm": "3bd2efa2da1ad3fec2f5f8af5a1bbdf1dd0a2058b4f5ea3180fda1e47dfca930",
+            "samples": 308192
+          },
+          {
+            "frame": 600,
+            "video": "05eb5d19bb34a96d8e2a8c3d47351b4631051d26303c8917d30160d197c2cb86",
+            "pcm": "3fb2dad2a68f670bafe6528358bbc448ccf105719d95faaf0663eab23d6d8e49",
+            "samples": 440275
+          },
+          {
+            "frame": 780,
+            "video": "db3cf79cd660722dab243b0da91d17008a981ccac86d86b88e5c3850f1b271ba",
+            "pcm": "721702c82e27a155c747ba7614b996c7181f4e16ff6ce4677bb240757e6b84fc",
+            "samples": 572357
+          },
+          {
+            "frame": 900,
+            "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "pcm": "7ede3734ffd89b55c526c700f8b15c03664efa16deba75a7bcf7bdf7df3f1060",
+            "samples": 660412
+          },
+          {
+            "frame": 1050,
+            "video": "41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3",
+            "pcm": "d04ca66ec258fcc86d2333292cbcca28fd436e4572ea6c4d96a31d6f3c2aa55a",
+            "samples": 770481
+          },
+          {
+            "frame": 1200,
+            "video": "41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3",
+            "pcm": "d61fb59923d68bc24b1f91424a783d9f9ec3fcbb624dc669d9bf2bdc498240fa",
+            "samples": 880550
+          },
+          {
+            "frame": 1320,
+            "video": "41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3",
+            "pcm": "fae13e92ae312badec0a0f41a754c3b57efe78b75f0a734e3baa79b2122fdcb2",
+            "samples": 968605
+          }
+        ],
+        "registers": [
+          "REG 3 0",
+          "REG 0 14",
+          "REG 3 12",
+          "REG 3 1",
+          "REG 3 7",
+          "REG 3 4",
+          "REG 3 6",
+          "REG 3 11",
+          "REG 3 9",
+          "REG 3 8",
+          "REG 3 2",
+          "REG 3 3",
+          "REG 3 15",
+          "REG 3 10"
+        ]
+      },
+      "M0001-001306-last": {
+        "sample": [
+          {
+            "frame": 1,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+            "samples": 733
+          },
+          {
+            "frame": 60,
+            "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "pcm": "84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096",
+            "samples": 44027
+          },
+          {
+            "frame": 180,
+            "video": "69606ea65c082d3f47d9bfe55677f9a34e55c38ab75af64d5f4bc2d6ed78cc36",
+            "pcm": "a50dc2350bebdfb0e0852924cc4ba9786f4c3e5ca7541c688c6634f58998618d",
+            "samples": 132082
+          },
+          {
+            "frame": 300,
+            "video": "16ef0f9e4d629f8ad69a63e550734f91ead351a2314a03df102a475c28d7a1f1",
+            "pcm": "db38dc6bb6268332e7bc0bbcf57eee9790caf924f04e51946fa101264c9cc037",
+            "samples": 220137
+          },
+          {
+            "frame": 420,
+            "video": "16ef0f9e4d629f8ad69a63e550734f91ead351a2314a03df102a475c28d7a1f1",
+            "pcm": "3bd2efa2da1ad3fec2f5f8af5a1bbdf1dd0a2058b4f5ea3180fda1e47dfca930",
+            "samples": 308192
+          },
+          {
+            "frame": 600,
+            "video": "ca7e2d4230f686a24b45241798d316e74b286b6d668f4814621171edcf4ca383",
+            "pcm": "3fb2dad2a68f670bafe6528358bbc448ccf105719d95faaf0663eab23d6d8e49",
+            "samples": 440275
+          },
+          {
+            "frame": 780,
+            "video": "1f8f873843368efa68746dbdd42112720398a301c543be6836cb2aa2f16c513d",
+            "pcm": "721702c82e27a155c747ba7614b996c7181f4e16ff6ce4677bb240757e6b84fc",
+            "samples": 572357
+          },
+          {
+            "frame": 900,
+            "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "pcm": "7ede3734ffd89b55c526c700f8b15c03664efa16deba75a7bcf7bdf7df3f1060",
+            "samples": 660412
+          },
+          {
+            "frame": 1050,
+            "video": "41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3",
+            "pcm": "d04ca66ec258fcc86d2333292cbcca28fd436e4572ea6c4d96a31d6f3c2aa55a",
+            "samples": 770481
+          },
+          {
+            "frame": 1200,
+            "video": "41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3",
+            "pcm": "d61fb59923d68bc24b1f91424a783d9f9ec3fcbb624dc669d9bf2bdc498240fa",
+            "samples": 880550
+          },
+          {
+            "frame": 1320,
+            "video": "41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3",
+            "pcm": "fae13e92ae312badec0a0f41a754c3b57efe78b75f0a734e3baa79b2122fdcb2",
+            "samples": 968605
+          }
+        ],
+        "registers": [
+          "REG 3 0",
+          "REG 0 14",
+          "REG 3 12",
+          "REG 3 1",
+          "REG 3 7",
+          "REG 3 4",
+          "REG 3 6",
+          "REG 3 11",
+          "REG 3 9",
+          "REG 3 8",
+          "REG 3 2",
+          "REG 3 3",
+          "REG 3 15",
+          "REG 3 10"
+        ]
+      },
+      "M0001-001306-both": {
+        "sample": [
+          {
+            "frame": 1,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+            "samples": 733
+          },
+          {
+            "frame": 60,
+            "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "pcm": "84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096",
+            "samples": 44027
+          },
+          {
+            "frame": 180,
+            "video": "69606ea65c082d3f47d9bfe55677f9a34e55c38ab75af64d5f4bc2d6ed78cc36",
+            "pcm": "a50dc2350bebdfb0e0852924cc4ba9786f4c3e5ca7541c688c6634f58998618d",
+            "samples": 132082
+          },
+          {
+            "frame": 300,
+            "video": "16ef0f9e4d629f8ad69a63e550734f91ead351a2314a03df102a475c28d7a1f1",
+            "pcm": "db38dc6bb6268332e7bc0bbcf57eee9790caf924f04e51946fa101264c9cc037",
+            "samples": 220137
+          },
+          {
+            "frame": 420,
+            "video": "16ef0f9e4d629f8ad69a63e550734f91ead351a2314a03df102a475c28d7a1f1",
+            "pcm": "3bd2efa2da1ad3fec2f5f8af5a1bbdf1dd0a2058b4f5ea3180fda1e47dfca930",
+            "samples": 308192
+          },
+          {
+            "frame": 600,
+            "video": "ca7e2d4230f686a24b45241798d316e74b286b6d668f4814621171edcf4ca383",
+            "pcm": "3fb2dad2a68f670bafe6528358bbc448ccf105719d95faaf0663eab23d6d8e49",
+            "samples": 440275
+          },
+          {
+            "frame": 780,
+            "video": "1f8f873843368efa68746dbdd42112720398a301c543be6836cb2aa2f16c513d",
+            "pcm": "721702c82e27a155c747ba7614b996c7181f4e16ff6ce4677bb240757e6b84fc",
+            "samples": 572357
+          },
+          {
+            "frame": 900,
+            "video": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "pcm": "7ede3734ffd89b55c526c700f8b15c03664efa16deba75a7bcf7bdf7df3f1060",
+            "samples": 660412
+          },
+          {
+            "frame": 1050,
+            "video": "41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3",
+            "pcm": "d04ca66ec258fcc86d2333292cbcca28fd436e4572ea6c4d96a31d6f3c2aa55a",
+            "samples": 770481
+          },
+          {
+            "frame": 1200,
+            "video": "41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3",
+            "pcm": "d61fb59923d68bc24b1f91424a783d9f9ec3fcbb624dc669d9bf2bdc498240fa",
+            "samples": 880550
+          },
+          {
+            "frame": 1320,
+            "video": "41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3",
+            "pcm": "fae13e92ae312badec0a0f41a754c3b57efe78b75f0a734e3baa79b2122fdcb2",
+            "samples": 968605
+          }
+        ],
+        "registers": [
+          "REG 3 0",
+          "REG 0 14",
+          "REG 3 12",
+          "REG 3 1",
+          "REG 3 7",
+          "REG 3 4",
+          "REG 3 6",
+          "REG 3 11",
+          "REG 3 9",
+          "REG 3 8",
+          "REG 3 2",
+          "REG 3 3",
+          "REG 3 15",
+          "REG 3 10"
+        ]
+      },
+      "M0001-001306-stock": {
+        "sample": [
+          {
+            "frame": 1,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+            "samples": 733
+          },
+          {
+            "frame": 60,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096",
+            "samples": 44027
+          },
+          {
+            "frame": 180,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "fffac3ebb067bc250b18085dc3e76343a7772ded762d8f8654cdd0c053b658d3",
+            "samples": 132083
+          },
+          {
+            "frame": 300,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "5c5ad022a306a0db0edb90f2f79b09232259d3d4f63024eb44ad0b63af53ecf7",
+            "samples": 220138
+          },
+          {
+            "frame": 420,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "e7a8b52bbf315f160c46b0d7f360533bef0f09f5e727ab6aac4da35e07181613",
+            "samples": 308194
+          },
+          {
+            "frame": 600,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "f8b3640f47c8c49b59b97a1a39fca403125ed1b42261598646e59ad8f4039fe0",
+            "samples": 440277
+          },
+          {
+            "frame": 780,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "c3b064b127c18296b4d4a418f9d1b00fe79ea7a4c450efd24d34bbfce6961cf0",
+            "samples": 572360
+          },
+          {
+            "frame": 900,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "154a7c59c5494c073ca31f7ec98e88c1f7b41d2a2e386c230c0d2a95ff7e083f",
+            "samples": 660415
+          },
+          {
+            "frame": 1050,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "4671a49a9e56117cc7c53dbc081608ec9668c7032df5d0b02e864787981beb67",
+            "samples": 770485
+          },
+          {
+            "frame": 1200,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "a5b19b853d135a515724461be0ea5f47d31af07db391847b57c73d81bf584c9e",
+            "samples": 880554
+          },
+          {
+            "frame": 1320,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "d838a9350241f85be34457bc0107c3896cd678b3480e9ee62a833fcc94f08224",
+            "samples": 968610
+          }
+        ],
+        "registers": []
+      },
+      "M0001-001305-extra": {
+        "sample": [
+          {
+            "frame": 1,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+            "samples": 733
+          },
+          {
+            "frame": 60,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096",
+            "samples": 44027
+          },
+          {
+            "frame": 180,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "fffac3ebb067bc250b18085dc3e76343a7772ded762d8f8654cdd0c053b658d3",
+            "samples": 132083
+          },
+          {
+            "frame": 300,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "5c5ad022a306a0db0edb90f2f79b09232259d3d4f63024eb44ad0b63af53ecf7",
+            "samples": 220138
+          },
+          {
+            "frame": 420,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "e7a8b52bbf315f160c46b0d7f360533bef0f09f5e727ab6aac4da35e07181613",
+            "samples": 308194
+          },
+          {
+            "frame": 600,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "f8b3640f47c8c49b59b97a1a39fca403125ed1b42261598646e59ad8f4039fe0",
+            "samples": 440277
+          },
+          {
+            "frame": 780,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "c3b064b127c18296b4d4a418f9d1b00fe79ea7a4c450efd24d34bbfce6961cf0",
+            "samples": 572360
+          },
+          {
+            "frame": 900,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "154a7c59c5494c073ca31f7ec98e88c1f7b41d2a2e386c230c0d2a95ff7e083f",
+            "samples": 660415
+          },
+          {
+            "frame": 1050,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "4671a49a9e56117cc7c53dbc081608ec9668c7032df5d0b02e864787981beb67",
+            "samples": 770485
+          },
+          {
+            "frame": 1200,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "a5b19b853d135a515724461be0ea5f47d31af07db391847b57c73d81bf584c9e",
+            "samples": 880554
+          },
+          {
+            "frame": 1320,
+            "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "pcm": "d838a9350241f85be34457bc0107c3896cd678b3480e9ee62a833fcc94f08224",
+            "samples": 968610
+          }
+        ],
+        "registers": []
+      }
+    },
+    "notes": "A private MMC1 counterfactual fixes the upper 16 KiB window to archive bank 17 rather than bank 15. This alone reveals both translated openings. Widening the switchable-bank register alone does not; no writes above 15 observed. Physical cartridge wiring not established. Both remain unresolved."
+  }
+}

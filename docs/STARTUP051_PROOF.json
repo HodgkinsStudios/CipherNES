@@ -1,0 +1,106 @@
+{
+  "tag": "STARTUP051",
+  "previous": "STARTUP050",
+  "headline": "8 ordinary cartridge or archive defects proved with independent hardware-layout evidence",
+  "last_qualified_production_engine": "STARTUP047",
+  "prior_capsule_sha256": "cd951dba5f46c4ea3f45cc103ef6f2b2066903c25c610928918b24b251fb5f53",
+  "prior_source_sha256": "0a982408068aec8f49368639db3c35406431379d446f6262c6453878e88860e8",
+  "expected_prior_counts": {
+    "PASS": 10079,
+    "INCONCLUSIVE": 116,
+    "BAD_ROM": 585,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-001095",
+      "original_filename": "Mortal Kombat Bros (SMB1 Hack) [a2].nes",
+      "sha256": "e37975e8bce0d43725b253bea127375e036d31f2415358d3d119639c9123f958",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This exact file has a nominal iNES header declaring zero program banks, no character banks and no trainer, despite a nonempty trailing body. The ordinary native loader reads zero reset and executes empty internal RAM. The existing body’s plausible NROM-256 view still directs reset to $6003, outside the game’s genuine NROM program map, and remains blank at nine observation points in both cold profiles. The independently working same-hack control boots from $8000. This exact standalone file is malformed; no speculative header or trainer reconstruction was accepted."
+    },
+    {
+      "stable_id": "M0000-001822",
+      "original_filename": "Wing of Madoola, The (J) [h2].nes",
+      "sha256": "15ec961082c4fee302a4d0cb20e713e3d212c31353e3d086dc9af7f7ef568db3",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact archive’s iNES fields declare zero program banks, zero character banks and no trainer, and native reset reads zero. Using its existing program and graphics with the physically documented SUNSOFT-1 dimensions still directs CPU reset to $608D, which is not backed by program on that device, with nine blank snapshots in each power profile. The separately checksum-matched licensed physical cartridge starts at $B499 and visibly reaches its title; a differently modified version may need an original supporting device, but those bytes are not present as a working standalone image here."
+    },
+    {
+      "stable_id": "M0001-000272",
+      "original_filename": "Barker Bill's Trick Shooting (U) [b2].nes",
+      "sha256": "a18170d049db0998547472bcf35a4b452f800c38d1f17f51c1c32ff6ad5fa29a",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact archive’s 64 KiB program differs at 64,204 positions and resets at $FFFF instead of the authenticated $C000. Its declared graphics are only 8 KiB rather than the photographed 128 KiB. Moving the archive’s unchanged program onto the verified physical configuration reproduces all nine blank frames in both cold profiles. Restoring the healthy program produces graphics activity but cannot undo the independently missing or wrong pattern data."
+    },
+    {
+      "stable_id": "M0001-000536",
+      "original_filename": "Castlevania II - Simon's Quest (U) [b5].nes",
+      "sha256": "5355c5a6c00e984b6be5a74c1b8ca3304c5c2be7aa0c5f2cbf204ce45f6cea6f",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This exact archive carries a nonworking program, different at 126,910 positions from the independently verified 128 KiB PRG chip, and its fixed vector is $FFFF rather than $FFD0. The exact archive program reproduces every blank native observation on the normal physical board under both cold profiles. Its 8 KiB declared pattern area is also only one sixteenth of the genuine 128 KiB."
+    },
+    {
+      "stable_id": "M0001-000541",
+      "original_filename": "Castlevania II - Simon's Quest (U) [bb].nes",
+      "sha256": "0a61ba38f90cec1d3c09dbcb4959ca3167aa2e1f9a0d0d8b1e020bb9917b662d",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This shorter exact archive uses the same defective mapped program and 8 KiB pattern payload as the separately confirmed altered Castlevania II file, even though the trailing byte count differs. Its $FFFF vector and all nine blank native samples per cold profile follow the archived program to the normal good board. The documented 128 KiB program and graphics reference reaches its genuine title."
+    },
+    {
+      "stable_id": "M0019-000071",
+      "original_filename": "Sangokushi 2 - Haou no Tairiku (J) [b1].nes",
+      "sha256": "5a2322e24a348f60b1fe1a6f18a69cbdaf359fd06d3971f9c3086ea4c8837db7",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact archived Namcot program retains its original reset address but differs at 968 program byte positions. Moving only that program onto the photographed, checksum-matched 163 release retains the blank outcome at all nine measurement points in both power profiles, while moving the authentic program back makes the documented game scene visible even with 309 changed graphics bytes. The software payload, not startup hardware, causes the failure."
+    },
+    {
+      "stable_id": "M0000-001776",
+      "original_filename": "Urban Champion (JU) [b3].nes",
+      "sha256": "6ed59c47fd474b3b419d77c2411d605fa09db3703a0801f993d68da1b00c06f4",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact 32 KiB program is not the known licensed 16 KiB NROM program and carries a $FFFF reset. The working archive-family control on unchanged hardware reaches the familiar title. Its program transplant reproduces the exact archived blank route in both cold profiles, and the reciprocal restores native title activity while the foreign graphics remain visibly damaged. A separate native comparison against the physically checksum-matched licensed program and graphics confirms the exact startup route."
+    },
+    {
+      "stable_id": "M0065-000029",
+      "original_filename": "Warpman (J) [b1].nes",
+      "sha256": "f6ffa1a47ea5d2f8cf30ddc32d397280bd5b702b81cf56b60820e13a23dec7bd",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This purported mapper-65 variant has a displaced 32 KiB program with fixed vector $FFFF, not Namco’s physically identified 16 KiB program. On the separately booting archive-family control its program reproduces all nine original blank frames at both cold profiles. The physical control also confirms the documented program checksum; this verified working archive uses separately cataloged graphics, so the proof does not assert the official CHR revision is identical."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/M0000-001776_SAFE_EXACT_RECIPROCAL_PARTITION.json": "dc93bd70ff8e8984fd0d8ba6ef315aa0f78d37f9112e6bca5fffefff3e2420e3",
+    "qualified-evidence/M0001-000272_SAFE_EXACT_RECIPROCAL_PARTITION.json": "a6b762ff1d086849913320ff941bf4ba4efe2d132bea19811a29f8abb3c53ed5",
+    "qualified-evidence/M0001-000536_SAFE_EXACT_RECIPROCAL_PARTITION.json": "410c99d53ee7533c7115c507cd7205127a0767f6582eacb262cd31d20937dcb8",
+    "qualified-evidence/M0001-000541_SAFE_EXACT_RECIPROCAL_PARTITION.json": "6f71f30546d62606e731aacfac91dd29e0d12e55309a188c776136f32441fe44",
+    "qualified-evidence/M0003-000279_SAFE_EXACT_RECIPROCAL_PARTITION.json": "356ec91b4d03f4c5f27048606c701121de7265d0545616d2d9226da79c3e0d45",
+    "qualified-evidence/M0003-000280_SAFE_EXACT_RECIPROCAL_PARTITION.json": "b8d6e7197b994a89f548096d5cd3107f7af91e844180290dc131831194c81ced",
+    "qualified-evidence/M0019-000071_SAFE_EXACT_RECIPROCAL_PARTITION.json": "e613f7ef18c1df30d4b902b59df97c1677283c44a2c974a86e57fdba9acd8b43",
+    "qualified-evidence/M0065-000029_SAFE_EXACT_RECIPROCAL_PARTITION.json": "8c1a1428b1e81f019476ed6bcaebb2752686aad45766fc4382de178b6ab5da35",
+    "qualified-evidence/PHYSICALLY_CHECKSUM_MATCHED_SOURCE_RECORDS.json": "de1c72cffdad9be0f7af585aa5c8ac76b201728e66f2befd17be9174f43abf48",
+    "qualified-evidence/SAFE_DEMO_BOY_II_DOCUMENTED_EXTERNAL_MACHINE.json": "750aa62c5a6d61d8b55a4218cd2a4914bfd746123accc49ff6f72b579730d250",
+    "qualified-evidence/SAFE_EXACT_PHYSICAL_NROM_COMPARATIVE_EVIDENCE.json": "f2bba3df524c22ea5ba2d0b48f8ae0a1eefa1a574d072f56062f77974d4b2641",
+    "qualified-evidence/SAFE_EXACT_YODA_RELEASE_REFERENCE_AND_RECIPROCALS.json": "7e5e0e8ea5ef571a3d63daaf7ccae6fb91d1a5032d185fd1f60eb80e00903006",
+    "qualified-evidence/SAFE_ZERO_DECLARED_PROGRAM_AND_UNINITIALIZED_RUNTIME.json": "d216e85e6b31375e3a1a5c8d6400698ee763b8d9883f5ec8daa9d78fba8f2188"
+  },
+  "qualified_source_changes": {},
+  "held_summary": "Same verified native STARTUP047 engine (147/147, zero skips). The Return of Yoda graphic failure follows its archived CHR bytes in both directions, with all nine frame pairs matching each recipient in both power profiles. The separately indexed Yoda’s Adventure archive displays its authored title, but that does not by itself establish the intended art of this exact Return of Yoda variant. The Demo Boy II exact file matches MAME’s two provisional kiosk chip-dump hashes and remains separate from normal cartridge success because the attached Game Boy video hardware is absent. Two Hayauchi Super Igo cases remain held rather than guessing the purpose of their different archival board assumptions. No diagnostic resumption; no GitHub, no original ROMs or binaries in the handoff.",
+  "checkpoint": "STARTUP051",
+  "counts": {
+    "PASS": 10079,
+    "INCONCLUSIVE": 108,
+    "BAD_ROM": 593,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 111,
+    "LOAD_FAIL": 0
+  }
+}

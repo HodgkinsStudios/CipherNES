@@ -1,0 +1,70 @@
+{
+  "checkpoint": "STARTUP034",
+  "prior": "STARTUP033",
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-001764",
+      "original_filename": "Unknown Multi Cart 2 [p1].nes",
+      "sha256": "60d7e1d092b9e4415b272cbeb6e045d7714fa123d140851b8be5cfe3a14eb9e3",
+      "previous_status": "GRAPHICS_FAIL",
+      "new_status": "BAD_ROM",
+      "evidence": "This exact file is a bundle of eleven concatenated, independently published sports-game program chips, not one functioning NROM cartridge. Its declared graphics start points 16 KiB into the verified Double Dribble program chip. The original therefore supplies program bytes as pattern data to the selected game and cannot launch an authentic multicart menu. Private ordinary controls loading only either authentic 10-Yard Fight or Baseball chip pair display clean title and play-start screens. The verdict applies to the combined iNES image, not the recoverable constituent games."
+    },
+    {
+      "stable_id": "M0001-001074",
+      "original_filename": "Final Fantasy (U) [T+Spa100%_PaladinKnights].nes",
+      "sha256": "77e7f8d7e7322c272ea8032c3ab0d6ec199afd27ef292e40af183d73dbb08e58",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The unchanged Spanish archive jumps to the fixed program entry at $C000 and fetches literal 2A03 JAM $B2 at $C002, before any title in both native cold profiles. Its same-language comparator has a real jump table there and reaches the language-appropriate menus. Transplanting just the archived entry bytes into that known-good program reproduces the original blank route; the archived contents likewise contain further unrelated damage, so no repair of this exact source is claimed."
+    },
+    {
+      "stable_id": "M0001-001118",
+      "original_filename": "Final Fantasy II (J) [T+Eng1.03PasoFami_Demiforce].nes",
+      "sha256": "eae728d8bb61814b962f48ba63ff9a06a3736d0617bf29a37bbe55c434861525",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The archive starts on the expected fixed MMC1 bank, then reaches an intro palette routine whose next instruction bytes were overwritten by data. It fetches literal JAM $02 at $FEDD in both native cold profiles. The verified Demiforce 1.03 image matches the publicly listed original release SHA-1 and renders its genuine title. Moving only the corrupted original byte span into that verified translation reproduces all of the original blank frame samples. This is distinct from the known normal-release fade glitch."
+    }
+  ],
+  "proof": {
+    "compound_exact": {
+      "entry": "compound-sports-container/COMPOUND_SPORTS_PRG_CHR_PROOF.json",
+      "sha256": "c45453f92bbd210411786c502c9a90d9cd8a8c7138fc23893c79c3cd905295a8",
+      "independent_primary": "https://raw.githubusercontent.com/mamedev/mame/master/hash/nes.xml",
+      "unverified_historical_bundle_may_exist": true,
+      "exact_split_ordinary_controls": [
+        "10-Yard Fight",
+        "Baseball"
+      ]
+    },
+    "translated_exact_native": {
+      "entry": "translation-byte-controls/TRANSLATION_NATIVE_CONTROL_RECORD.json",
+      "sha256": "b484e316af8f71b29e200f333a1d0f0e4a875a527c08717084e77d7c0d23bbdb",
+      "language_original_confirmed": "https://retro-replay.com/romhacking/translations/final-fantasy-ii-english-translations-1565/",
+      "verified_regular_release_SHA1": "62ed16088e5293a9f238161c12fe59eaa196f1f8"
+    }
+  },
+  "latest_qualification": {
+    "production_unchanged_since_STARTUP032": true,
+    "fresh_last_accuracycoin": [
+      147,
+      147,
+      0
+    ],
+    "assertions": 124,
+    "desktop_tests": 18
+  },
+  "not_counted": [
+    "Dragon Quest II is still unresolved; successful local physical-layout control is not the normal loader until its candidate qualifies.",
+    "G.I. Joe translation is held pending independent CHR-data cause controls."
+  ],
+  "counts": {
+    "PASS": 10073,
+    "INCONCLUSIVE": 173,
+    "BAD_ROM": 534,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 176,
+    "LOAD_FAIL": 0
+  }
+}

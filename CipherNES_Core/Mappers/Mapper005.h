@@ -67,7 +67,10 @@ public:
     void saveState(std::vector<uint8_t>& out) const override;
     bool loadState(const uint8_t*& p, const uint8_t* end) override;
 
+    void setLegacyDemoRendering(bool on) { legacyDemoRendering=on; }
 private:
+    bool legacyDemoRendering=false; // externally selected, not guest-state data
+
     enum ChrSource : uint8_t { CHR_SOURCE_LAST = 0, CHR_SOURCE_OBJ = 1, CHR_SOURCE_BG = 2 };
 
     // Configuration registers.

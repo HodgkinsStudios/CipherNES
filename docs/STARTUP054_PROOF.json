@@ -1,0 +1,79 @@
+{
+  "tag": "STARTUP054",
+  "previous": "STARTUP053",
+  "headline": "Five ordinary archive defects proved through independent program and board controls",
+  "last_qualified_production_engine": "STARTUP047",
+  "prior_capsule_sha256": "e76dc9e7f91d874be182320807185e7aeb90495afa1c7ac1750e6ab2beb8c974",
+  "prior_source_sha256": "eb5588b5d54b3283d1254dcb59a001aec1cce24626ee4ff8595abcf10236938a",
+  "expected_prior_counts": {
+    "PASS": 10079,
+    "BAD_ROM": 600,
+    "INCONCLUSIVE": 101,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-001874",
+      "original_filename": "Zhong Guo Xiang Qi (Chinese Cheese) (Unl) [b1].nes",
+      "sha256": "4056a38a2e1336429cca3ed40dd38af641dc47b40c93e21b3a077a8ef349f1d9",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This exact 96 KiB archive labels only 16 KiB as program and 80 KiB as graphics, unlike two independently working same-title 32/8 KiB variants. Its five best-correlating stored 8 KiB blocks each differ from the respective good block (1/60/1,277/182/1,070 bytes). Both exact cold-power launches stop advancing at $A28E after resetting through $FF02. Isolating its stored program into the demonstrated ordinary NROM layout and supplying known-good graphics still yields 18/18 matching blank raster captures with matched PCM. Both unchanged reference variants visibly reach the authentic Chinese Chess title and playable board on ordinary Start. Supplying the good program instead with its archive graphics restores gameplay but not authentic title lettering. This demonstrates two specific partition defects, not a timeout verdict."
+    },
+    {
+      "stable_id": "M0004-001895",
+      "original_filename": "Strange Mario Bros 2 (V06-12-2000) (SMB2 Hack).nes",
+      "sha256": "fd2b3dcb010eaf81f891173a27d39f6f9696bb238f0d2bc7c38ec4d1db26a983",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Acmlm's contemporary notes independently establish a playable June 2000 release and a later deliberately expanded 2001 edition. His original public 2001 IPS matches all 270,352 bytes of an independently archived working release when applied to the actual US PRG0 base. The exact June 2000 file stores all 8,125 known untouched PRG1-only background bytes where PRG0 conflicts; the separately reproduced 2001 wrong-PRG1 control also stays uniformly blank. Retaining the supplied early archive's edits while restoring only the independently identified untouched base bytes recovers a recognizable title and rendered scene after ordinary Start in both cold power profiles. The original stays blank on authentic later graphics as well. This is evidence of a wrong-base packaged archive, not missing CHR, not a claim that the original 2000 IPS was recovered, and not a failure of the author's original release."
+    },
+    {
+      "stable_id": "M0019-000049",
+      "original_filename": "Kaiketsu Yanchamaru 3 - Taiketsu! Zouringen (J) [hM19NESTicle].nes",
+      "sha256": "7d8476bb23d25bf622c59732d56615bce2bf09645d5b6fb1802aff265153ba92",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact alternate locks the NES CPU in literal JAM ($32 at $C679; latched $C67A) in both power profiles. Transferring only its archived program to the normal, physically documented and checksum-authenticated Irem H3001 board induces a second literal JAM ($02 at $BAF4), with all 18 sampled framebuffer hashes blank and matching in-window PCM; the same production runner, exact physical program and its authenticated graphics shows the original Irem intro and correctly rendered PUSH START title. This is a demonstrated failure of the supplied altered program under both the archive's declared mapper and the genuine cart, not an assertion about undocumented old emulator behavior or a request to run it with weaker emulation."
+    },
+    {
+      "stable_id": "M0019-000050",
+      "original_filename": "Kaiketsu Yanchamaru 3 - Taiketsu! Zouringen (J) [hM19].nes",
+      "sha256": "03460c35786af8bbf9ff3bba82dbf356e1439ab3b15b2a04b38b3f20c111c5fb",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact alternate locks the NES CPU in literal JAM ($32 at $C679; latched $C67A) in both power profiles. Transferring only its archived program to the normal, physically documented and checksum-authenticated Irem H3001 board induces a second literal JAM ($02 at $BAF4), with all 18 sampled framebuffer hashes blank and matching in-window PCM; the same production runner, exact physical program and its authenticated graphics shows the original Irem intro and correctly rendered PUSH START title. This is a demonstrated failure of the supplied altered program under both the archive's declared mapper and the genuine cart, not an assertion about undocumented old emulator behavior or a request to run it with weaker emulation."
+    },
+    {
+      "stable_id": "M0019-000051",
+      "original_filename": "Kaiketsu Yanchamaru 3 - Taiketsu! Zouringen (J) [hM19][T+Por].nes",
+      "sha256": "0ce992b0d932cf30bd6fcad3a3239c8cf81c17a435608e9c4948a8a78ac5a65a",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact alternate locks the NES CPU in literal JAM ($32 at $C679; latched $C67A) in both power profiles. Transferring only its archived program to the normal, physically documented and checksum-authenticated Irem H3001 board induces a second literal JAM ($02 at $BAF4), with all 18 sampled framebuffer hashes blank and matching in-window PCM; the same production runner, exact physical program and its authenticated graphics shows the original Irem intro and correctly rendered PUSH START title. This is a demonstrated failure of the supplied altered program under both the archive's declared mapper and the genuine cart, not an assertion about undocumented old emulator behavior or a request to run it with weaker emulation."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/PRIVATE_VIEW_SEMANTIC_RECEIPT.txt": "58b8cc1dc18d058c2e8dd260c2ccb2e71023dd7b60dacb39d38ebf11ec5107e7",
+    "qualified-evidence/SAFE_AUTHOR_LATEST_IPS_AND_BASE_COMPARISON.json": "9a7afedbb685bc607d613b77a3ad28c5a6bfa6adb7a8f3b9768bdfe143500dd3",
+    "qualified-evidence/SAFE_AUTHOR_PATCH_EDITION_NOTE.json": "5ee0f7c9d898ed7ee1d0de5792149e7418dead1863d0a7ce88acb95c8d9e554f",
+    "qualified-evidence/SAFE_DATED_ROM_NATIVE_BASE_REVISIONS_AND_RECIPROCAL.json": "51961d16e14188b20b625d77f78ec7e0848296ef39e573d69fa9a22bd8520021",
+    "qualified-evidence/SAFE_EU_US_STOCK_REGION_AFFINITY.json": "ba6b20744855214cea7b3abd69d1d09614b9573b4afe877a52d915a0bdaf557d",
+    "qualified-evidence/SAFE_EXACT_CHESS_ARCHIVE_AND_ROSTER_CONTROL.json": "e80256c8fef3f3f05391c335ccb0220355a066617ef0bf209f9dbf95721e1d1e",
+    "qualified-evidence/SAFE_IREM_ORDINARY_RESET_JAM_CAUSAL_PARTITION.json": "6b504044031eba0acf7b7890ae66940f0e2becbcf29ee71cb4f9b326743424b1",
+    "qualified-evidence/SAFE_MARIO_ARCHIVES_ORDINARY_STARTUP_REPRODUCTION.json": "9122461785922ee67bc962ae54770392ec6d9610766c016da72f1810bd1b4310",
+    "qualified-evidence/SAFE_NATIVE_ORDINARY_BOARD_PROFILE_RECIPROCALS.json": "a6e7aa4bbfa13b41a82eff9ba5e8cb3869576167a90517cba99bb2afa5c75bfc",
+    "qualified-evidence/SAFE_SELECTED_BASE_IDENTITIES.json": "044a7d37edc029377fb340e449a36c0a49ada21049d3fba86ab98b2c9c4f5efb"
+  },
+  "qualified_source_changes": {},
+  "held_summary": "Physical Irem board reference: https://nescartdb.com/profile/view/4037/kaiketsu-yanchamaru-3-taiketsu-zouringen. Acmlm's dates and verified later patch: https://overclocked.acmlm.net/oldnews/o06-00.html and https://overclocked.acmlm.net/SMB2/strmbro2.html. Two Dragon Ball altered variants have reproduced unstable partial output with unverified historical trainer/mapper metadata; no disposition. Peach's Nightmare beta shows a materially incomplete background after an isolated ordinary layout reconstruction, so remains unverified. Rush’n Attack Swedish preserves 23,928 USA-specific versus 174 Europe-specific base bytes although published patch metadata specifies Europe; awaiting causal native and exact IPS verification before a verdict. No runtime changes or fresh AccuracyCoin claim; the underlying qualified engine is unchanged.",
+  "checkpoint": "STARTUP054",
+  "counts": {
+    "PASS": 10079,
+    "INCONCLUSIVE": 96,
+    "BAD_ROM": 605,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 99,
+    "LOAD_FAIL": 0
+  }
+}

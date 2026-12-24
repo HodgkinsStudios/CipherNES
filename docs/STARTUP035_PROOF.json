@@ -1,0 +1,67 @@
+{
+  "checkpoint": "STARTUP035",
+  "prior": "STARTUP034",
+  "verdict_changes": [
+    {
+      "stable_id": "M0003-000166",
+      "original_filename": "Dragon Quest II (J) [b1].nes",
+      "sha256": "377bf3cbfc764b2ea8bcccab5033081592c9633d29d796e31ef7302acdd39639",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The exact archive duplicates the physically authenticated HVC-UNROM fixed program bank behind each of eight switchable banks. A SHA-pinned read-only view selects the eight actual stored banks and uses the existing UxROM bus-conflict behavior and 8 KiB CHR-RAM. No game bytes are patched: all fifteen original differing bytes in the first two banks remain. Normal file and independently named memory loads both show the authentic Dragon Quest II title and a responsive Japanese name-entry screen; all sampled raster hashes and sampled nonzero PCM counts match the independently exercised physical view."
+    },
+    {
+      "stable_id": "M0004-000647",
+      "original_filename": "G.I. Joe (U) [T+Spa_Chilensis][b1].nes",
+      "sha256": "61aaa826ec1fc61fa1d7cffcf08ca6c31513bed177fe50ab4a3034a6de9c31b4",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "At a normal Start, the exact translation copies $02 from cartridge graphics/data through PPUDATA into CPU RAM $0300, and the processor later fetches it as a JAM instruction. The working control copies $A9 at the same cycle and reaches the true GI Joe startup. Exchanging only the affected CHR tail makes the original run through startup and makes the verified original program reproduce the same halted state. The archive and emulator code were not patched."
+    }
+  ],
+  "proof": {
+    "native_hvc_unrom_review": {
+      "qualification": "unrom-deinterleaving-candidate/qualification/HVC-UNROM/receipt.json",
+      "qualification_sha256": "a2a3b91e08db4de6545a8d0343a28ad215979ebc257197ba773e0f8139809a9a",
+      "isolated_physical_geometry_receipt_sha256": "439671a3da8d631e7bbed4272dec22bf221b2b3944a8902877a15424ed05b18f",
+      "authentic_start_and_name_entry_verified_visually": true,
+      "known_physical_control_raw_comparison": {
+        "sampled_nonzero_pcm_counts_match_both_profiles": true,
+        "seven_of_nine_frames_match_per_profile": true,
+        "normal_original_file_vs_memory_and_isolated_view_match_all_nine_per_profile": true
+      }
+    },
+    "gi_joe_exact_stored_chr_fault": {
+      "proof_sha256": "eab886a666c0545cadcfbd2a30b6d83da6a1ee1b661549fdb794ad09545d8c8a",
+      "native_cpu_transfer_sha256": "2b568a00b8893e358b720ff990643a415533c982c49a59efbcca63e7065ad07d",
+      "verified_original_and_healthy_same_pc_and_cpu_time": true,
+      "ordinary_game_entry_false_before_control": true
+    }
+  },
+  "qualification": {
+    "accurate_coin": [
+      147,
+      147,
+      0
+    ],
+    "full_assertions": 124,
+    "desktop_assertions": 18,
+    "native_frontend_binary_sha256": "65a10cf2463ea6a3c02da591aa0b8ea673d3496c7ad4ff1d50282355cefcdeea",
+    "preserved_prior_object_count": 76
+  },
+  "qualified_source_identity": {
+    "CipherNES_Core/Mappers/LegacyEmbeddedProfiles.h": "8bbea24d0c9a3c1e48564a0c971add4035fba704e43ba2a5e41ec2476a738d90",
+    "tests/uxrom_archival_physical_windows_test.cpp": "20cb9c7c868fd556a4545130932c1fdb867e6d3031ffd265355ca776fd558203"
+  },
+  "prior_identity": {
+    "CipherNES_Core/Mappers/LegacyEmbeddedProfiles.h": "1e2339dfc4903ccb1674a420ae410ba26f820464b16460dea89bbf5a9cfcdc15"
+  },
+  "counts": {
+    "PASS": 10074,
+    "INCONCLUSIVE": 171,
+    "BAD_ROM": 535,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 174,
+    "LOAD_FAIL": 0
+  }
+}

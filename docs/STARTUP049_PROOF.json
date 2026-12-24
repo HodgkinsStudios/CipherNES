@@ -1,0 +1,60 @@
+{
+  "tag": "STARTUP049",
+  "previous": "STARTUP048",
+  "headline": "Three physically attested archive defects; exact commercial replay complete for the earlier cohort",
+  "last_qualified_production_engine": "STARTUP047",
+  "prior_capsule_sha256": "68a9669e2ea1952e858400e413fb92068ae140979af15794f528b03b04d1993b",
+  "prior_source_sha256": "5f947676ff4962c6bb2feaf3c0136cfe7f0639c2c52c0c2170bfee18bfef17dc",
+  "expected_prior_counts": {
+    "PASS": 10079,
+    "INCONCLUSIVE": 123,
+    "BAD_ROM": 578,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0004-000705",
+      "original_filename": "Golf (JU) [b2].nes",
+      "sha256": "c39a07cf287e9d843579ede0f6af1dac3c2f25da80ea26c153fe0ac661afaf15",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Both supplied copies share the same 262,144-byte invalid program, and this one has 5,039 trailing bytes. The declared MMC3 image has no trainer or graphics ROM and directs CPU reset to $4520, outside its mapped program. The independent photographed HVC-NROM-128 Golf source is checksum-matched (PRG 9C7E6421; CHR 7DFA75A8); neither intact component occurs anywhere in this file. The signed-off native loader shows nine blank frames under each cold profile, whereas the physical cartridge data reaches the authentic Golf title."
+    },
+    {
+      "stable_id": "M0004-000706",
+      "original_filename": "Golf (JU) [b3].nes",
+      "sha256": "42055f2e7f7bbda7e1c05bd83bbbd6d23e8dadaa8e73dfb546a6d401d9f88dbf",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The complete archived program is identical to the other exact defective Golf archive, without its trailer. The $4520 reset address is outside the described MMC3 program map; changing cold RAM initialization does not change it. Neither checksum-verified Golf ROM chip appears in its payload. Exact ordinary boots confirm this is the unusable archival file, not a failure of the genuine NROM game."
+    },
+    {
+      "stable_id": "M0004-002306",
+      "original_filename": "Terminator 2 - Judgment Day (U) [b3].nes",
+      "sha256": "e6b5fee1563885419029236e898a246f3fa52284518728c2143d9f94e8034d99",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This exact image claims 256 KiB program plus 136 KiB graphics instead of the photographed USA board’s 128 KiB each. The whole authentic physical program is absent, and its altered fixed vector directs CPU reset to uninitialized internal RAM at $034C (BRK $00 or $FF by cold profile). All nine longer frames per profile are blank. Independent cataloged working 128 KiB program SHA/CRC agrees with the physical PRG chip (4B647C55); the booting archival comparator has a known separately cataloged graphics CRC, not the chip database’s different captured CHR. This proves the original archive defect without claiming the working comparator is byte-identical to every retail chip."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/SAFE_EXACT_DEFAULT_RESET_INDEX.json": "a665f70e2df193d5ce69b3786da133e661b4372b2f544fae4e67b4566f16c144",
+    "qualified-evidence/SAFE_FULL_REPLAY_PART_01.json": "fbe6f9f8d760c3a4c667d7b5965df28c90e2531c2de31fb29ec341b8f5a8abcc",
+    "qualified-evidence/SAFE_FULL_REPLAY_PART_02.json": "f0479741b329b3bd2e3e47610ae3f379959c7bd69910856bc6e33405a2109cff",
+    "qualified-evidence/SAFE_FULL_REPLAY_PART_03.json": "853b7a1a570c2bb56cdb9962b592faeff99e8ba1df53d8d122a1661a9e1f0119",
+    "qualified-evidence/SAFE_NATIVE_PHYSICAL_CHIP_STARTS.json": "1425516c54fab15bc331bbdd10db037f7a937df9067f32ced1fb0141546983b2",
+    "qualified-evidence/SAFE_PHYSICALLY_ATTESTED_GOLF_AND_T2_PROOFS.json": "a3963e61cc154bf6c394b45d64759874d09eb9b3acea7eada7745eb787d748b6",
+    "qualified-evidence/SAFE_PHYSICAL_VIDEO_WRITE_OBSERVATIONS.json": "3eae5eebd9f576da8e244cd8a57133af688b49fc2680fe8774eca4a9243c4b44"
+  },
+  "qualified_source_changes": {},
+  "held_summary": "No production changes. Completed all planned 124 native default replay inputs from the earlier unprotected eligible cohort, and 106 default reset observations on the remaining applicable cases. Coverage is not a verdict. A three-variant historical Crazy Climber mapper-15 conversion remains unresolved: the physical board blocks all 8,192 attempted startup graphics writes in measured mode 0, though a physically authenticated mapper-180 licensed cart shows its title. Do not disable actual RAM write protection. A separate Megami Tensei chip-level check independently confirms the previously verified $C000 authentic reset. No diagnostic branch resumption and no GitHub changes.",
+  "checkpoint": "STARTUP049",
+  "counts": {
+    "PASS": 10079,
+    "INCONCLUSIVE": 120,
+    "BAD_ROM": 581,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 123,
+    "LOAD_FAIL": 0
+  }
+}

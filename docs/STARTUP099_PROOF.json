@@ -1,0 +1,784 @@
+{
+  "checkpoint": "STARTUP099",
+  "previous": "STARTUP098",
+  "counts": {
+    "region_aware_pass": 10098,
+    "proven_bad": 633,
+    "hardware_incompatible": 16,
+    "inconclusive": 32,
+    "graphics_fail": 4,
+    "actionable": 35,
+    "user_deferred": 1,
+    "total": 10783
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0015-000014",
+      "sha256": "5b53b17ac042319597bad53dcc09021336cab807f3e28c593967c7504288e76b",
+      "original_filename": "Chinese Odyssey, A (AKA Da Hua Xi You) (Unl) [h1].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "HARDWARE_INCOMPATIBLE",
+      "evidence": "Requires both 8 KiB CPU work RAM and writable mode-0 CHR RAM, neither supported by the indicated physical board. On an ordinary K-1029/K-1030P mapper-15 circuit, CHR RAM is not writable in program modes 0 or 3, and no CPU work RAM is attached. The two supplied A Chinese Odyssey images require both work RAM and writes to otherwise locked graphics RAM; the supplied Mars Pocket Monsters Gold requires the graphics writes but not additional CPU RAM. These exact images start with those independently isolated properties, reaching the Chinese Odyssey selection screen and an explorable scene, or the Mars logo and introductory character dialogue, respectively. The published board description documents the historical incompatibility of mapper-15 conversions. This finding applies to the three files on documented K-1029 hardware, not the original titles on different boards, and is not a physical-console or full-playthrough claim."
+    },
+    {
+      "stable_id": "M0015-000015",
+      "sha256": "19e0d37ad013d8bc7942970497a30338c82929a50140367a75b34d6afbcf489a",
+      "original_filename": "Chinese Odyssey, A (AKA Da Hua Xi You) (Unl).nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "HARDWARE_INCOMPATIBLE",
+      "evidence": "Requires both 8 KiB CPU work RAM and writable mode-0 CHR RAM, neither supported by the indicated physical board. On an ordinary K-1029/K-1030P mapper-15 circuit, CHR RAM is not writable in program modes 0 or 3, and no CPU work RAM is attached. The two supplied A Chinese Odyssey images require both work RAM and writes to otherwise locked graphics RAM; the supplied Mars Pocket Monsters Gold requires the graphics writes but not additional CPU RAM. These exact images start with those independently isolated properties, reaching the Chinese Odyssey selection screen and an explorable scene, or the Mars logo and introductory character dialogue, respectively. The published board description documents the historical incompatibility of mapper-15 conversions. This finding applies to the three files on documented K-1029 hardware, not the original titles on different boards, and is not a physical-console or full-playthrough claim."
+    },
+    {
+      "stable_id": "M0015-000038",
+      "sha256": "3293a57ee11089c8e3acf82cee6e184fa977385a65f6e437984b85e46b8e033e",
+      "original_filename": "Pokemon Gold (Mars) [p1][!].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "HARDWARE_INCOMPATIBLE",
+      "evidence": "Requires writable mode-0 CHR RAM. Additional CPU work RAM is not required; the strict gate discards graphics writes on the indicated physical board. On an ordinary K-1029/K-1030P mapper-15 circuit, CHR RAM is not writable in program modes 0 or 3, and no CPU work RAM is attached. The two supplied A Chinese Odyssey images require both work RAM and writes to otherwise locked graphics RAM; the supplied Mars Pocket Monsters Gold requires the graphics writes but not additional CPU RAM. These exact images start with those independently isolated properties, reaching the Chinese Odyssey selection screen and an explorable scene, or the Mars logo and introductory character dialogue, respectively. The published board description documents the historical incompatibility of mapper-15 conversions. This finding applies to the three files on documented K-1029 hardware, not the original titles on different boards, and is not a physical-console or full-playthrough claim."
+    }
+  ],
+  "hardware_incompatible_registry_additions": [
+    {
+      "stable_id": "M0015-000014",
+      "sha256": "5b53b17ac042319597bad53dcc09021336cab807f3e28c593967c7504288e76b",
+      "original_filename": "Chinese Odyssey, A (AKA Da Hua Xi You) (Unl) [h1].nes",
+      "hardware_reason": "Requires both 8 KiB CPU work RAM and writable mode-0 CHR RAM, neither supported by the indicated physical board.",
+      "evidence_grade": "documented-standard-and-exact-trace",
+      "evidence_url": "https://www.nesdev.org/wiki/INES_Mapper_015",
+      "evidence_and_limits": "Compatibility Mode remains off by default. Only a complete matching file length and SHA-256 can select one of three isolated and distinct save-state profiles. The two Odyssey variants get 8 KiB of volatile CPU work RAM plus writable CHR in all bank modes. The Mars game gets only writable CHR, never additional CPU RAM. Unrelated images and strict operation are unchanged. The preferences list shows each exception, with page navigation on smaller windows.",
+      "strict_pass": "no",
+      "workaround_shipped": "optional"
+    },
+    {
+      "stable_id": "M0015-000015",
+      "sha256": "19e0d37ad013d8bc7942970497a30338c82929a50140367a75b34d6afbcf489a",
+      "original_filename": "Chinese Odyssey, A (AKA Da Hua Xi You) (Unl).nes",
+      "hardware_reason": "Requires both 8 KiB CPU work RAM and writable mode-0 CHR RAM, neither supported by the indicated physical board.",
+      "evidence_grade": "documented-standard-and-exact-trace",
+      "evidence_url": "https://www.nesdev.org/wiki/INES_Mapper_015",
+      "evidence_and_limits": "Compatibility Mode remains off by default. Only a complete matching file length and SHA-256 can select one of three isolated and distinct save-state profiles. The two Odyssey variants get 8 KiB of volatile CPU work RAM plus writable CHR in all bank modes. The Mars game gets only writable CHR, never additional CPU RAM. Unrelated images and strict operation are unchanged. The preferences list shows each exception, with page navigation on smaller windows.",
+      "strict_pass": "no",
+      "workaround_shipped": "optional"
+    },
+    {
+      "stable_id": "M0015-000038",
+      "sha256": "3293a57ee11089c8e3acf82cee6e184fa977385a65f6e437984b85e46b8e033e",
+      "original_filename": "Pokemon Gold (Mars) [p1][!].nes",
+      "hardware_reason": "Requires writable mode-0 CHR RAM. Additional CPU work RAM is not required; the strict gate discards graphics writes on the indicated physical board.",
+      "evidence_grade": "documented-standard-and-exact-trace",
+      "evidence_url": "https://www.nesdev.org/wiki/INES_Mapper_015",
+      "evidence_and_limits": "Compatibility Mode remains off by default. Only a complete matching file length and SHA-256 can select one of three isolated and distinct save-state profiles. The two Odyssey variants get 8 KiB of volatile CPU work RAM plus writable CHR in all bank modes. The Mars game gets only writable CHR, never additional CPU RAM. Unrelated images and strict operation are unchanged. The preferences list shows each exception, with page navigation on smaller windows.",
+      "strict_pass": "no",
+      "workaround_shipped": "optional"
+    }
+  ],
+  "evidence": {
+    "references": [
+      "https://www.nesdev.org/wiki/INES_Mapper_015",
+      "https://forums.nesdev.org/viewtopic.php?t=19940"
+    ],
+    "originals": {
+      "M0015-000014": {
+        "causal_matrix": [
+          [
+            "M0015-000014",
+            0,
+            0,
+            [
+              "totals 0 0 0",
+              "totals 1 0 0",
+              "totals 2 0 0",
+              "totals 3 0 0",
+              "totals 4 0 0",
+              "totals 5 0 0",
+              "totals 6 0 0",
+              "totals 7 0 0"
+            ],
+            [
+              "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 57ca25386b9097a240626500ba5cb92f80c6b486b0572282672bb43f60e7eedc 881",
+              "60 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 3d2ed334d5ad0d4485dd6676d7a8360e1e2dc0bab071f588d305d3d16053c6da 52912",
+              "180 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 a341aaf80a3044ecd1af19361bd06968f508aa86bf43397a03979c9d437e5148 158737",
+              "300 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 cbe1a9505cecbbf362ba53f8a2183b14c5a730f2d9b986b96acbced0dba273f3 264563",
+              "420 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 aa19325d751baeb3bc93e13ffa503ff67bf8dd7a951ce2706064b6a679344186 370388",
+              "600 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 8a6d6b743d7e38885cdec7d865ac378a304d3ec89e56800a7ad21507cb3bd2fe 529126",
+              "780 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 1eb278d88bd89a6c76d5878074a02d99db488b8fea7f28861db142d2e0a932de 687863",
+              "900 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 04bf61e274b7411e36be662335882fc35a1692d7b670e0e3825fa0f28fbf2830 793689",
+              "1050 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 eb7ece0f948120e854de4f3ac3bc5dbe4fe4ac9d949e701c2c9696009056fe37 925970",
+              "1200 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 05afcdfadc8aa9a1972112d1cfb67cda261e27b1d6431d45f37e4a93e3a60783 1058252",
+              "1320 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 5e2ad2d72f0dbdf34fb28011eb5b954e2cc3096be00406a99cc0a266f8201021 1164077",
+              "1500 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 4fd3dcff945c3bd87aaf5d2f59c4c3ca912a4fe090e63eb72534a3f34843f9b7 1322815",
+              "1800 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 d7feb3320675c25441025f14722096f5531a7559eb91c1bf7890d6195d157014 1587378"
+            ]
+          ],
+          [
+            "M0015-000014",
+            0,
+            1,
+            [
+              "totals 0 0 0",
+              "totals 1 0 0",
+              "totals 2 0 0",
+              "totals 3 0 0",
+              "totals 4 0 0",
+              "totals 5 0 0",
+              "totals 6 0 0",
+              "totals 7 0 0"
+            ],
+            [
+              "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 57ca25386b9097a240626500ba5cb92f80c6b486b0572282672bb43f60e7eedc 881",
+              "60 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 3d2ed334d5ad0d4485dd6676d7a8360e1e2dc0bab071f588d305d3d16053c6da 52912",
+              "180 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 a341aaf80a3044ecd1af19361bd06968f508aa86bf43397a03979c9d437e5148 158737",
+              "300 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 cbe1a9505cecbbf362ba53f8a2183b14c5a730f2d9b986b96acbced0dba273f3 264563",
+              "420 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 aa19325d751baeb3bc93e13ffa503ff67bf8dd7a951ce2706064b6a679344186 370388",
+              "600 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 8a6d6b743d7e38885cdec7d865ac378a304d3ec89e56800a7ad21507cb3bd2fe 529126",
+              "780 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 1eb278d88bd89a6c76d5878074a02d99db488b8fea7f28861db142d2e0a932de 687863",
+              "900 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 04bf61e274b7411e36be662335882fc35a1692d7b670e0e3825fa0f28fbf2830 793689",
+              "1050 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 eb7ece0f948120e854de4f3ac3bc5dbe4fe4ac9d949e701c2c9696009056fe37 925970",
+              "1200 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 05afcdfadc8aa9a1972112d1cfb67cda261e27b1d6431d45f37e4a93e3a60783 1058252",
+              "1320 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 5e2ad2d72f0dbdf34fb28011eb5b954e2cc3096be00406a99cc0a266f8201021 1164077",
+              "1500 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 4fd3dcff945c3bd87aaf5d2f59c4c3ca912a4fe090e63eb72534a3f34843f9b7 1322815",
+              "1800 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 d7feb3320675c25441025f14722096f5531a7559eb91c1bf7890d6195d157014 1587378"
+            ]
+          ],
+          [
+            "M0015-000014",
+            1,
+            0,
+            [
+              "totals 0 0 0",
+              "totals 1 0 0",
+              "totals 2 0 0",
+              "totals 3 0 0",
+              "totals 4 17136 13174",
+              "totals 5 0 0",
+              "totals 6 0 0",
+              "totals 7 0 0"
+            ],
+            [
+              "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 57ca25386b9097a240626500ba5cb92f80c6b486b0572282672bb43f60e7eedc 881",
+              "60 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 9112d5efb7ed18c85b72617355fdf357917892061a69708554979da204c8284e 52912",
+              "180 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 23e12a5939d7cd62f5c05e53978b12b4275a5afd805681c2c13919a42350ae3b 158737",
+              "300 dbb681d7da6a4ca9bbda993aeb0e9e8f3553331250222bef405c388b10d0a48b 24a000d651488184439ce98b5dd6f6e1471993c0b5b897432725a23193dd337b 264563",
+              "420 d4aeb664165c5440db280f811b1f757b2082241eea946511e7e2b6dcf65fa4b7 87bc42aedf4517972fce195446ecaaf7ec74c547e6da1ddfd89234a2545edb02 370388",
+              "600 d4aeb664165c5440db280f811b1f757b2082241eea946511e7e2b6dcf65fa4b7 2ac47e50d543cead351fa7f2634fa7981db23a83fe917210403f0745405582e4 529126",
+              "780 d4aeb664165c5440db280f811b1f757b2082241eea946511e7e2b6dcf65fa4b7 11a00d800478cff2d542d61b6df5bc883ddc5f971aa35738a8ab0da1cd547cc9 687863",
+              "900 d4aeb664165c5440db280f811b1f757b2082241eea946511e7e2b6dcf65fa4b7 a02e27503a55bf8b56e616c80331d361f423c0c6b5351adcd593d7ff5947eea5 793689",
+              "1050 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 96fac951191ac9fcf384c068a93afe7f86859af091a4c96bb56f3e7784d30e44 925970",
+              "1200 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 41bd07c776b64064fa41f297293947699300dcdf78f82532d8c6429d9173064f 1058252",
+              "1320 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 0908928d089e2d2c3f766f8ad1293062c3f3d9c3f8bb42e2a129469b7ba6d5dd 1164077",
+              "1500 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 de1a52d9cb894a103574a8a2c900bf580b9618888149fcc48d436350f907dbf8 1322815",
+              "1800 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 341308fa8b4d9b6a638b442554456a39da01fda6fdaa6dcdaa642f25f9e2aa60 1587378"
+            ]
+          ],
+          [
+            "M0015-000014",
+            1,
+            1,
+            [
+              "totals 0 0 0",
+              "totals 1 0 0",
+              "totals 2 0 0",
+              "totals 3 0 0",
+              "totals 4 17136 13174",
+              "totals 5 0 0",
+              "totals 6 0 0",
+              "totals 7 0 0"
+            ],
+            [
+              "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 57ca25386b9097a240626500ba5cb92f80c6b486b0572282672bb43f60e7eedc 881",
+              "60 aee7e21250377fc1476c9fdcb4dc4a5290834d2fc4c5aef4f3e6bad85ff09c9d 9112d5efb7ed18c85b72617355fdf357917892061a69708554979da204c8284e 52912",
+              "180 507f87d6328591140a2a0d94abf4fce200e7f31d3b09057aa7b729517b99fffb 23e12a5939d7cd62f5c05e53978b12b4275a5afd805681c2c13919a42350ae3b 158737",
+              "300 eb0f49b58c3ac946935877cdffe7559191415f0acb81784c9df0db41adc0d937 24a000d651488184439ce98b5dd6f6e1471993c0b5b897432725a23193dd337b 264563",
+              "420 39bd4b6e0cc8a188ab4b14856370735f1abc3da9f5b8d9ea36dec82c63b969f7 87bc42aedf4517972fce195446ecaaf7ec74c547e6da1ddfd89234a2545edb02 370388",
+              "600 401452d0bf3b26a2020c1e43e481d6f7eb546b2355c23f7a84d0263eb9d73f94 2ac47e50d543cead351fa7f2634fa7981db23a83fe917210403f0745405582e4 529126",
+              "780 7d788e031db1be17aab1976ef9852b7eda378ab9c51fa9565e60e7d3c4ce8da4 11a00d800478cff2d542d61b6df5bc883ddc5f971aa35738a8ab0da1cd547cc9 687863",
+              "900 4843eb509bc1dafe632f958d779ce831e3d4024724c359471cccdf235535289c a02e27503a55bf8b56e616c80331d361f423c0c6b5351adcd593d7ff5947eea5 793689",
+              "1050 aa1a3b2be2509c428a6d6c8a345bc267b7544b93c1100d91e676e533343a88b9 96fac951191ac9fcf384c068a93afe7f86859af091a4c96bb56f3e7784d30e44 925970",
+              "1200 aa1a3b2be2509c428a6d6c8a345bc267b7544b93c1100d91e676e533343a88b9 41bd07c776b64064fa41f297293947699300dcdf78f82532d8c6429d9173064f 1058252",
+              "1320 aa1a3b2be2509c428a6d6c8a345bc267b7544b93c1100d91e676e533343a88b9 0908928d089e2d2c3f766f8ad1293062c3f3d9c3f8bb42e2a129469b7ba6d5dd 1164077",
+              "1500 d67005269532c9fbc9ecf748ec6c53fe8f5accfd4acee5dc3219d662dcf11481 de1a52d9cb894a103574a8a2c900bf580b9618888149fcc48d436350f907dbf8 1322815",
+              "1800 d67005269532c9fbc9ecf748ec6c53fe8f5accfd4acee5dc3219d662dcf11481 341308fa8b4d9b6a638b442554456a39da01fda6fdaa6dcdaa642f25f9e2aa60 1587378"
+            ]
+          ]
+        ],
+        "reference_strict": [
+          "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db 733",
+          "60 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096 44027",
+          "180 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 fffac3ebb067bc250b18085dc3e76343a7772ded762d8f8654cdd0c053b658d3 132083",
+          "300 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 5c5ad022a306a0db0edb90f2f79b09232259d3d4f63024eb44ad0b63af53ecf7 220138",
+          "420 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 e7a8b52bbf315f160c46b0d7f360533bef0f09f5e727ab6aac4da35e07181613 308194",
+          "600 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 f8b3640f47c8c49b59b97a1a39fca403125ed1b42261598646e59ad8f4039fe0 440277",
+          "780 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 c3b064b127c18296b4d4a418f9d1b00fe79ea7a4c450efd24d34bbfce6961cf0 572360",
+          "900 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 154a7c59c5494c073ca31f7ec98e88c1f7b41d2a2e386c230c0d2a95ff7e083f 660415",
+          "1050 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 4671a49a9e56117cc7c53dbc081608ec9668c7032df5d0b02e864787981beb67 770485",
+          "1200 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 a5b19b853d135a515724461be0ea5f47d31af07db391847b57c73d81bf584c9e 880554",
+          "1320 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 d838a9350241f85be34457bc0107c3896cd678b3480e9ee62a833fcc94f08224 968610",
+          "1500 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 b53ffd63ef209257cd2b29d76e29bccdf606e12f3b4b81fdba8ca7a54ae41a7b 1100693",
+          "1800 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 86fed6f36d61b91bc1270177aaa95fbbe41867ddb37dc08bbab1b0b0febd547d 1320831",
+          "2100 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 596eb3879c5d21d449602cf238bbed76f478ad90cbf2c56cefbdfecdda365ce5 1540970",
+          "2400 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 d705d19242a6d0a3387496a4a2bd04d222371c36e5994a1c738ebc16c11f33e4 1761109",
+          "3000 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 364edc541925afd8a9b38462b47a63af247b0382af1681ed0ba4d56af88ad2a3 2201386"
+        ],
+        "reference_assisted": [
+          "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db 733",
+          "60 aee7e21250377fc1476c9fdcb4dc4a5290834d2fc4c5aef4f3e6bad85ff09c9d fe03fbaf1259018ff4da2195880b845fe7eec4589f5d96e8eac5d78b360af38f 44027",
+          "180 507f87d6328591140a2a0d94abf4fce200e7f31d3b09057aa7b729517b99fffb 8704f8a9ac6195d68b8760f035c96d50780821bd58877723bd95ade0b69a0360 132082",
+          "300 eb0f49b58c3ac946935877cdffe7559191415f0acb81784c9df0db41adc0d937 652f08e9ee967e8b2fb47f072f15c0437783a91890c74e68a5bcdd1865f9f59c 220137",
+          "420 39bd4b6e0cc8a188ab4b14856370735f1abc3da9f5b8d9ea36dec82c63b969f7 22201f41026027b74a3b2c340d204e0b4ef62cc94b747f83efdc71bdbbcf68ea 308192",
+          "600 401452d0bf3b26a2020c1e43e481d6f7eb546b2355c23f7a84d0263eb9d73f94 4608ce34d057960c722150d39c21eb874789f53913a002e2bfca7479fc06c66f 440275",
+          "780 7d788e031db1be17aab1976ef9852b7eda378ab9c51fa9565e60e7d3c4ce8da4 a78a4948711859f4d76011af024b2e39c891be7bbbca543e2b09d7108e579e98 572357",
+          "900 4843eb509bc1dafe632f958d779ce831e3d4024724c359471cccdf235535289c 61cc063446708f8bc6e7e7274b2197b6895b62c172aa8213d22a533bdd594ee9 660412",
+          "1050 aa1a3b2be2509c428a6d6c8a345bc267b7544b93c1100d91e676e533343a88b9 0e8015fba367d23cc0b025afe1d7b0bc3e60b8710757d513e87aa7d94ba8ad24 770481",
+          "1200 aa1a3b2be2509c428a6d6c8a345bc267b7544b93c1100d91e676e533343a88b9 323d172ae96147c161b0f2ca98bf6060869cb45bbb8949696d49c60b090fcc59 880550",
+          "1320 aa1a3b2be2509c428a6d6c8a345bc267b7544b93c1100d91e676e533343a88b9 1eb4f600c41da83a7cd267018f05908b85032ab122389444f714fa66ce04d7c0 968605",
+          "1500 d67005269532c9fbc9ecf748ec6c53fe8f5accfd4acee5dc3219d662dcf11481 46940605def9b6fbabe6785b2d918197555726b1671395e7f54148905d7c4db1 1100687",
+          "1800 d67005269532c9fbc9ecf748ec6c53fe8f5accfd4acee5dc3219d662dcf11481 489a11312a930fafde5c9aae83f990dac49a5157c6feabc24df700d2ea59cdbd 1320824",
+          "2100 e8861f9147bfad528528f6094acce8baa01558983188e3c796ddbd64c3bbd635 1d8caf05151890d306e50e7787f11ba42377ddd3a473728229fa7808e7443469 1540962",
+          "2400 c53d0aed086d8356a10d74eeac36a1a909cf98c5dcb7188bb6a48e0adb66e464 bc0180468cb902cb991ee3c52a0c8f35f556b6606f131449d5c9159ba30b486a 1761099",
+          "3000 ce7f9913e6157bd7ccc80c8551d0fdaa7f9eb4a984d70417ff3f5c417375ea1d 64f7b8aac9a06ea5e9d7445dc7dc16b446623bed4cb046b58f1a7d025f87d9ec 2201374"
+        ],
+        "desktop": {
+          "strict": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "9339bc967158e2b9c4dd580897afc8b1625fd66981e65e7793ad91471f0216e4",
+            "game_rgb": "4cf19014c8fc86590089fc8c462f45c549eacfced14afb0e84ca2ed71c1377de"
+          },
+          "on": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "da93caf57affd8faf869409b4690257016dc4525e47908c7e429ee870e069e74",
+            "game_rgb": "672c937268611ebcab9502ebbc07b362bd6dc32429d5c8805443ce4f80934ff9"
+          },
+          "renamed": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "21c1ffc9ba4502191c5d2c20907e43a4283d6fe76caf8520e5878d5beb67bc1f",
+            "game_rgb": "672c937268611ebcab9502ebbc07b362bd6dc32429d5c8805443ce4f80934ff9"
+          },
+          "negative-on": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "6b4bbf74e07a8afc7386817c96c58d618de0a3c5887ecd1eec4baf5d9736d141",
+            "game_rgb": "4cf19014c8fc86590089fc8c462f45c549eacfced14afb0e84ca2ed71c1377de"
+          },
+          "negative-off": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "6b4bbf74e07a8afc7386817c96c58d618de0a3c5887ecd1eec4baf5d9736d141",
+            "game_rgb": "4cf19014c8fc86590089fc8c462f45c549eacfced14afb0e84ca2ed71c1377de"
+          }
+        },
+        "visual": "Independent sampled frames: Union Bond G-004, Chinese Odyssey title and two menu options, then town scene with advancing dialogue on assisted NTSC. Strict lacks the recognizable sequence."
+      },
+      "M0015-000015": {
+        "causal_matrix": [
+          [
+            "M0015-000015",
+            0,
+            0,
+            [
+              "totals 0 0 0",
+              "totals 1 0 0",
+              "totals 2 0 0",
+              "totals 3 0 0",
+              "totals 4 0 0",
+              "totals 5 0 0",
+              "totals 6 0 0",
+              "totals 7 0 0"
+            ],
+            [
+              "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 57ca25386b9097a240626500ba5cb92f80c6b486b0572282672bb43f60e7eedc 881",
+              "60 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 3d2ed334d5ad0d4485dd6676d7a8360e1e2dc0bab071f588d305d3d16053c6da 52912",
+              "180 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 a341aaf80a3044ecd1af19361bd06968f508aa86bf43397a03979c9d437e5148 158737",
+              "300 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 cbe1a9505cecbbf362ba53f8a2183b14c5a730f2d9b986b96acbced0dba273f3 264563",
+              "420 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 aa19325d751baeb3bc93e13ffa503ff67bf8dd7a951ce2706064b6a679344186 370388",
+              "600 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 8a6d6b743d7e38885cdec7d865ac378a304d3ec89e56800a7ad21507cb3bd2fe 529126",
+              "780 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 1eb278d88bd89a6c76d5878074a02d99db488b8fea7f28861db142d2e0a932de 687863",
+              "900 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 04bf61e274b7411e36be662335882fc35a1692d7b670e0e3825fa0f28fbf2830 793689",
+              "1050 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 eb7ece0f948120e854de4f3ac3bc5dbe4fe4ac9d949e701c2c9696009056fe37 925970",
+              "1200 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 05afcdfadc8aa9a1972112d1cfb67cda261e27b1d6431d45f37e4a93e3a60783 1058252",
+              "1320 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 5e2ad2d72f0dbdf34fb28011eb5b954e2cc3096be00406a99cc0a266f8201021 1164077",
+              "1500 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 4fd3dcff945c3bd87aaf5d2f59c4c3ca912a4fe090e63eb72534a3f34843f9b7 1322815",
+              "1800 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 d7feb3320675c25441025f14722096f5531a7559eb91c1bf7890d6195d157014 1587378"
+            ]
+          ],
+          [
+            "M0015-000015",
+            0,
+            1,
+            [
+              "totals 0 0 0",
+              "totals 1 0 0",
+              "totals 2 0 0",
+              "totals 3 0 0",
+              "totals 4 0 0",
+              "totals 5 0 0",
+              "totals 6 0 0",
+              "totals 7 0 0"
+            ],
+            [
+              "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 57ca25386b9097a240626500ba5cb92f80c6b486b0572282672bb43f60e7eedc 881",
+              "60 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 3d2ed334d5ad0d4485dd6676d7a8360e1e2dc0bab071f588d305d3d16053c6da 52912",
+              "180 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 a341aaf80a3044ecd1af19361bd06968f508aa86bf43397a03979c9d437e5148 158737",
+              "300 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 cbe1a9505cecbbf362ba53f8a2183b14c5a730f2d9b986b96acbced0dba273f3 264563",
+              "420 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 aa19325d751baeb3bc93e13ffa503ff67bf8dd7a951ce2706064b6a679344186 370388",
+              "600 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 8a6d6b743d7e38885cdec7d865ac378a304d3ec89e56800a7ad21507cb3bd2fe 529126",
+              "780 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 1eb278d88bd89a6c76d5878074a02d99db488b8fea7f28861db142d2e0a932de 687863",
+              "900 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 04bf61e274b7411e36be662335882fc35a1692d7b670e0e3825fa0f28fbf2830 793689",
+              "1050 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 eb7ece0f948120e854de4f3ac3bc5dbe4fe4ac9d949e701c2c9696009056fe37 925970",
+              "1200 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 05afcdfadc8aa9a1972112d1cfb67cda261e27b1d6431d45f37e4a93e3a60783 1058252",
+              "1320 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 5e2ad2d72f0dbdf34fb28011eb5b954e2cc3096be00406a99cc0a266f8201021 1164077",
+              "1500 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 4fd3dcff945c3bd87aaf5d2f59c4c3ca912a4fe090e63eb72534a3f34843f9b7 1322815",
+              "1800 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 d7feb3320675c25441025f14722096f5531a7559eb91c1bf7890d6195d157014 1587378"
+            ]
+          ],
+          [
+            "M0015-000015",
+            1,
+            0,
+            [
+              "totals 0 0 0",
+              "totals 1 0 0",
+              "totals 2 0 0",
+              "totals 3 0 0",
+              "totals 4 17136 13174",
+              "totals 5 0 0",
+              "totals 6 0 0",
+              "totals 7 0 0"
+            ],
+            [
+              "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 57ca25386b9097a240626500ba5cb92f80c6b486b0572282672bb43f60e7eedc 881",
+              "60 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 9112d5efb7ed18c85b72617355fdf357917892061a69708554979da204c8284e 52912",
+              "180 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 23e12a5939d7cd62f5c05e53978b12b4275a5afd805681c2c13919a42350ae3b 158737",
+              "300 dbb681d7da6a4ca9bbda993aeb0e9e8f3553331250222bef405c388b10d0a48b 24a000d651488184439ce98b5dd6f6e1471993c0b5b897432725a23193dd337b 264563",
+              "420 d4aeb664165c5440db280f811b1f757b2082241eea946511e7e2b6dcf65fa4b7 87bc42aedf4517972fce195446ecaaf7ec74c547e6da1ddfd89234a2545edb02 370388",
+              "600 d4aeb664165c5440db280f811b1f757b2082241eea946511e7e2b6dcf65fa4b7 2ac47e50d543cead351fa7f2634fa7981db23a83fe917210403f0745405582e4 529126",
+              "780 d4aeb664165c5440db280f811b1f757b2082241eea946511e7e2b6dcf65fa4b7 11a00d800478cff2d542d61b6df5bc883ddc5f971aa35738a8ab0da1cd547cc9 687863",
+              "900 d4aeb664165c5440db280f811b1f757b2082241eea946511e7e2b6dcf65fa4b7 a02e27503a55bf8b56e616c80331d361f423c0c6b5351adcd593d7ff5947eea5 793689",
+              "1050 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 96fac951191ac9fcf384c068a93afe7f86859af091a4c96bb56f3e7784d30e44 925970",
+              "1200 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 41bd07c776b64064fa41f297293947699300dcdf78f82532d8c6429d9173064f 1058252",
+              "1320 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 0908928d089e2d2c3f766f8ad1293062c3f3d9c3f8bb42e2a129469b7ba6d5dd 1164077",
+              "1500 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 de1a52d9cb894a103574a8a2c900bf580b9618888149fcc48d436350f907dbf8 1322815",
+              "1800 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 341308fa8b4d9b6a638b442554456a39da01fda6fdaa6dcdaa642f25f9e2aa60 1587378"
+            ]
+          ],
+          [
+            "M0015-000015",
+            1,
+            1,
+            [
+              "totals 0 0 0",
+              "totals 1 0 0",
+              "totals 2 0 0",
+              "totals 3 0 0",
+              "totals 4 17136 13174",
+              "totals 5 0 0",
+              "totals 6 0 0",
+              "totals 7 0 0"
+            ],
+            [
+              "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 57ca25386b9097a240626500ba5cb92f80c6b486b0572282672bb43f60e7eedc 881",
+              "60 aee7e21250377fc1476c9fdcb4dc4a5290834d2fc4c5aef4f3e6bad85ff09c9d 9112d5efb7ed18c85b72617355fdf357917892061a69708554979da204c8284e 52912",
+              "180 507f87d6328591140a2a0d94abf4fce200e7f31d3b09057aa7b729517b99fffb 23e12a5939d7cd62f5c05e53978b12b4275a5afd805681c2c13919a42350ae3b 158737",
+              "300 eb0f49b58c3ac946935877cdffe7559191415f0acb81784c9df0db41adc0d937 24a000d651488184439ce98b5dd6f6e1471993c0b5b897432725a23193dd337b 264563",
+              "420 39bd4b6e0cc8a188ab4b14856370735f1abc3da9f5b8d9ea36dec82c63b969f7 87bc42aedf4517972fce195446ecaaf7ec74c547e6da1ddfd89234a2545edb02 370388",
+              "600 401452d0bf3b26a2020c1e43e481d6f7eb546b2355c23f7a84d0263eb9d73f94 2ac47e50d543cead351fa7f2634fa7981db23a83fe917210403f0745405582e4 529126",
+              "780 7d788e031db1be17aab1976ef9852b7eda378ab9c51fa9565e60e7d3c4ce8da4 11a00d800478cff2d542d61b6df5bc883ddc5f971aa35738a8ab0da1cd547cc9 687863",
+              "900 4843eb509bc1dafe632f958d779ce831e3d4024724c359471cccdf235535289c a02e27503a55bf8b56e616c80331d361f423c0c6b5351adcd593d7ff5947eea5 793689",
+              "1050 aa1a3b2be2509c428a6d6c8a345bc267b7544b93c1100d91e676e533343a88b9 96fac951191ac9fcf384c068a93afe7f86859af091a4c96bb56f3e7784d30e44 925970",
+              "1200 aa1a3b2be2509c428a6d6c8a345bc267b7544b93c1100d91e676e533343a88b9 41bd07c776b64064fa41f297293947699300dcdf78f82532d8c6429d9173064f 1058252",
+              "1320 aa1a3b2be2509c428a6d6c8a345bc267b7544b93c1100d91e676e533343a88b9 0908928d089e2d2c3f766f8ad1293062c3f3d9c3f8bb42e2a129469b7ba6d5dd 1164077",
+              "1500 d67005269532c9fbc9ecf748ec6c53fe8f5accfd4acee5dc3219d662dcf11481 de1a52d9cb894a103574a8a2c900bf580b9618888149fcc48d436350f907dbf8 1322815",
+              "1800 d67005269532c9fbc9ecf748ec6c53fe8f5accfd4acee5dc3219d662dcf11481 341308fa8b4d9b6a638b442554456a39da01fda6fdaa6dcdaa642f25f9e2aa60 1587378"
+            ]
+          ]
+        ],
+        "reference_strict": [
+          "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db 733",
+          "60 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096 44027",
+          "180 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 fffac3ebb067bc250b18085dc3e76343a7772ded762d8f8654cdd0c053b658d3 132083",
+          "300 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 5c5ad022a306a0db0edb90f2f79b09232259d3d4f63024eb44ad0b63af53ecf7 220138",
+          "420 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 e7a8b52bbf315f160c46b0d7f360533bef0f09f5e727ab6aac4da35e07181613 308194",
+          "600 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 f8b3640f47c8c49b59b97a1a39fca403125ed1b42261598646e59ad8f4039fe0 440277",
+          "780 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 c3b064b127c18296b4d4a418f9d1b00fe79ea7a4c450efd24d34bbfce6961cf0 572360",
+          "900 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 154a7c59c5494c073ca31f7ec98e88c1f7b41d2a2e386c230c0d2a95ff7e083f 660415",
+          "1050 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 4671a49a9e56117cc7c53dbc081608ec9668c7032df5d0b02e864787981beb67 770485",
+          "1200 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 a5b19b853d135a515724461be0ea5f47d31af07db391847b57c73d81bf584c9e 880554",
+          "1320 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 d838a9350241f85be34457bc0107c3896cd678b3480e9ee62a833fcc94f08224 968610",
+          "1500 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 b53ffd63ef209257cd2b29d76e29bccdf606e12f3b4b81fdba8ca7a54ae41a7b 1100693",
+          "1800 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 86fed6f36d61b91bc1270177aaa95fbbe41867ddb37dc08bbab1b0b0febd547d 1320831",
+          "2100 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 596eb3879c5d21d449602cf238bbed76f478ad90cbf2c56cefbdfecdda365ce5 1540970",
+          "2400 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 d705d19242a6d0a3387496a4a2bd04d222371c36e5994a1c738ebc16c11f33e4 1761109",
+          "3000 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 364edc541925afd8a9b38462b47a63af247b0382af1681ed0ba4d56af88ad2a3 2201386"
+        ],
+        "reference_assisted": [
+          "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db 733",
+          "60 aee7e21250377fc1476c9fdcb4dc4a5290834d2fc4c5aef4f3e6bad85ff09c9d fe03fbaf1259018ff4da2195880b845fe7eec4589f5d96e8eac5d78b360af38f 44027",
+          "180 507f87d6328591140a2a0d94abf4fce200e7f31d3b09057aa7b729517b99fffb 8704f8a9ac6195d68b8760f035c96d50780821bd58877723bd95ade0b69a0360 132082",
+          "300 eb0f49b58c3ac946935877cdffe7559191415f0acb81784c9df0db41adc0d937 652f08e9ee967e8b2fb47f072f15c0437783a91890c74e68a5bcdd1865f9f59c 220137",
+          "420 39bd4b6e0cc8a188ab4b14856370735f1abc3da9f5b8d9ea36dec82c63b969f7 22201f41026027b74a3b2c340d204e0b4ef62cc94b747f83efdc71bdbbcf68ea 308192",
+          "600 401452d0bf3b26a2020c1e43e481d6f7eb546b2355c23f7a84d0263eb9d73f94 4608ce34d057960c722150d39c21eb874789f53913a002e2bfca7479fc06c66f 440275",
+          "780 7d788e031db1be17aab1976ef9852b7eda378ab9c51fa9565e60e7d3c4ce8da4 a78a4948711859f4d76011af024b2e39c891be7bbbca543e2b09d7108e579e98 572357",
+          "900 4843eb509bc1dafe632f958d779ce831e3d4024724c359471cccdf235535289c 61cc063446708f8bc6e7e7274b2197b6895b62c172aa8213d22a533bdd594ee9 660412",
+          "1050 aa1a3b2be2509c428a6d6c8a345bc267b7544b93c1100d91e676e533343a88b9 0e8015fba367d23cc0b025afe1d7b0bc3e60b8710757d513e87aa7d94ba8ad24 770481",
+          "1200 aa1a3b2be2509c428a6d6c8a345bc267b7544b93c1100d91e676e533343a88b9 323d172ae96147c161b0f2ca98bf6060869cb45bbb8949696d49c60b090fcc59 880550",
+          "1320 aa1a3b2be2509c428a6d6c8a345bc267b7544b93c1100d91e676e533343a88b9 1eb4f600c41da83a7cd267018f05908b85032ab122389444f714fa66ce04d7c0 968605",
+          "1500 d67005269532c9fbc9ecf748ec6c53fe8f5accfd4acee5dc3219d662dcf11481 46940605def9b6fbabe6785b2d918197555726b1671395e7f54148905d7c4db1 1100687",
+          "1800 d67005269532c9fbc9ecf748ec6c53fe8f5accfd4acee5dc3219d662dcf11481 489a11312a930fafde5c9aae83f990dac49a5157c6feabc24df700d2ea59cdbd 1320824",
+          "2100 e8861f9147bfad528528f6094acce8baa01558983188e3c796ddbd64c3bbd635 1d8caf05151890d306e50e7787f11ba42377ddd3a473728229fa7808e7443469 1540962",
+          "2400 c53d0aed086d8356a10d74eeac36a1a909cf98c5dcb7188bb6a48e0adb66e464 bc0180468cb902cb991ee3c52a0c8f35f556b6606f131449d5c9159ba30b486a 1761099",
+          "3000 ce7f9913e6157bd7ccc80c8551d0fdaa7f9eb4a984d70417ff3f5c417375ea1d 64f7b8aac9a06ea5e9d7445dc7dc16b446623bed4cb046b58f1a7d025f87d9ec 2201374"
+        ],
+        "desktop": {
+          "strict": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "6c86d1f2fc9e4a5c545fe746651ff8d5a86acdd26f3ea32176331fa7303efb50",
+            "game_rgb": "4cf19014c8fc86590089fc8c462f45c549eacfced14afb0e84ca2ed71c1377de"
+          },
+          "on": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "1bff9214d7467f0e568afe6ab2fa2680b306bfce9168eda9a06a5b9ca7a2fa03",
+            "game_rgb": "672c937268611ebcab9502ebbc07b362bd6dc32429d5c8805443ce4f80934ff9"
+          },
+          "renamed": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "21c1ffc9ba4502191c5d2c20907e43a4283d6fe76caf8520e5878d5beb67bc1f",
+            "game_rgb": "672c937268611ebcab9502ebbc07b362bd6dc32429d5c8805443ce4f80934ff9"
+          },
+          "negative-on": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "6b4bbf74e07a8afc7386817c96c58d618de0a3c5887ecd1eec4baf5d9736d141",
+            "game_rgb": "4cf19014c8fc86590089fc8c462f45c549eacfced14afb0e84ca2ed71c1377de"
+          },
+          "negative-off": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "6b4bbf74e07a8afc7386817c96c58d618de0a3c5887ecd1eec4baf5d9736d141",
+            "game_rgb": "4cf19014c8fc86590089fc8c462f45c549eacfced14afb0e84ca2ed71c1377de"
+          }
+        },
+        "visual": "Independent sampled frames: Union Bond G-004, matching recognizable Chinese title/menu, then town with rendered character and changing dialogue, assisted NTSC."
+      },
+      "M0015-000038": {
+        "causal_matrix": [
+          [
+            "M0015-000038",
+            0,
+            0,
+            [
+              "totals 0 0 0",
+              "totals 1 0 0",
+              "totals 2 0 0",
+              "totals 3 0 0",
+              "totals 4 10112 8047",
+              "totals 5 0 0",
+              "totals 6 0 0",
+              "totals 7 0 0"
+            ],
+            [
+              "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 57ca25386b9097a240626500ba5cb92f80c6b486b0572282672bb43f60e7eedc 881",
+              "60 398f0edbc957c67d5dea3d4870ddd0dfc2aa2e2de3d6de58b8af473824d8533c 8bed42ee01571b92d434ca0dd761f1cf34855d8b408157232779d202933c3ca0 52912",
+              "180 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 a2dc9dfc399487444bbabfeec21ea717e95ea70104c34552d8bb0eb4f2e08f09 158737",
+              "300 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 b4fd03e0f72c23142d75cd683a918d7f9bed3d3f905e3136ef29c412927f4779 264563",
+              "420 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 584f58f5f764de3a85e3cca74d26cc0521117b74f047e292d28465a363d0cb50 370388",
+              "600 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 02964f54121eb8ff301874f47e442b5cb2c624edf3202e4d2dd9462ba495ca11 529126",
+              "780 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 f6a0c3a0e406c33599dd557868e756ace5587ec0a1dea3eb7187ae5e05213de9 687863",
+              "900 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 b8c14aeabca13b8821736b42b1ae2f14454ed27ec8bfbc159698cc573ed85022 793689",
+              "1050 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 c36bea47dabddaad0aef4df18bf95205cb6fbb4ea184a7ddb7f8a270c86e81c4 925970",
+              "1200 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 3d349c34894dc2f06c30857142fb842434e7122e514e25f40ed690e09522cf91 1058252",
+              "1320 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 af30af1fc6ac2269117f5db448fecd51f9ee8ea51aab785ad68434a3e1c1e496 1164077",
+              "1500 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 d1cd674de5cc82170357ce4155a3f0b0c0475deabf31b5c29525fc9f07a510dd 1322815",
+              "1800 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 6d37f6241d2200c3b91f09ec5f440ecf6658a25356a1fe291b522c85422a19df 1587378"
+            ]
+          ],
+          [
+            "M0015-000038",
+            0,
+            1,
+            [
+              "totals 0 0 0",
+              "totals 1 0 0",
+              "totals 2 0 0",
+              "totals 3 0 0",
+              "totals 4 10112 8047",
+              "totals 5 0 0",
+              "totals 6 0 0",
+              "totals 7 0 0"
+            ],
+            [
+              "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 57ca25386b9097a240626500ba5cb92f80c6b486b0572282672bb43f60e7eedc 881",
+              "60 2c83c48f9e77b19251a50513b4836e6ed3d4d09d7428e348c05965b13253918c 8bed42ee01571b92d434ca0dd761f1cf34855d8b408157232779d202933c3ca0 52912",
+              "180 99caa93e715152e90b2d40fe787cd42122177e21777f1c74606aaf199c5ae551 a2dc9dfc399487444bbabfeec21ea717e95ea70104c34552d8bb0eb4f2e08f09 158737",
+              "300 eab68eedde910e888cfe4efbe5acb6e70f31170e02d648a61f642c985de3eedf b4fd03e0f72c23142d75cd683a918d7f9bed3d3f905e3136ef29c412927f4779 264563",
+              "420 aaa438e82d95ed844c2320e3e7477b38992fa2ca34e41e055f5991a06f35b9ed 584f58f5f764de3a85e3cca74d26cc0521117b74f047e292d28465a363d0cb50 370388",
+              "600 aaa438e82d95ed844c2320e3e7477b38992fa2ca34e41e055f5991a06f35b9ed 02964f54121eb8ff301874f47e442b5cb2c624edf3202e4d2dd9462ba495ca11 529126",
+              "780 aaa438e82d95ed844c2320e3e7477b38992fa2ca34e41e055f5991a06f35b9ed f6a0c3a0e406c33599dd557868e756ace5587ec0a1dea3eb7187ae5e05213de9 687863",
+              "900 57a25973ea19c88d21acb9d761c8ac4b18f78fe2427558df265c98d2489114c2 b8c14aeabca13b8821736b42b1ae2f14454ed27ec8bfbc159698cc573ed85022 793689",
+              "1050 5dd63159b0eb7a1a7083b09f0b0c647f9d3c5504e29b6af5c0b541f0641b1468 c36bea47dabddaad0aef4df18bf95205cb6fbb4ea184a7ddb7f8a270c86e81c4 925970",
+              "1200 5dd63159b0eb7a1a7083b09f0b0c647f9d3c5504e29b6af5c0b541f0641b1468 3d349c34894dc2f06c30857142fb842434e7122e514e25f40ed690e09522cf91 1058252",
+              "1320 5dd63159b0eb7a1a7083b09f0b0c647f9d3c5504e29b6af5c0b541f0641b1468 af30af1fc6ac2269117f5db448fecd51f9ee8ea51aab785ad68434a3e1c1e496 1164077",
+              "1500 3cb76e36093d10be49f243e4d7ef34f2f11ebfac2d8fe434e84fadf1cfae491f d1cd674de5cc82170357ce4155a3f0b0c0475deabf31b5c29525fc9f07a510dd 1322815",
+              "1800 3cb76e36093d10be49f243e4d7ef34f2f11ebfac2d8fe434e84fadf1cfae491f 6d37f6241d2200c3b91f09ec5f440ecf6658a25356a1fe291b522c85422a19df 1587378"
+            ]
+          ],
+          [
+            "M0015-000038",
+            1,
+            0,
+            [
+              "totals 0 0 0",
+              "totals 1 0 0",
+              "totals 2 0 0",
+              "totals 3 0 0",
+              "totals 4 10112 8047",
+              "totals 5 0 0",
+              "totals 6 0 0",
+              "totals 7 0 0"
+            ],
+            [
+              "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 57ca25386b9097a240626500ba5cb92f80c6b486b0572282672bb43f60e7eedc 881",
+              "60 398f0edbc957c67d5dea3d4870ddd0dfc2aa2e2de3d6de58b8af473824d8533c 8bed42ee01571b92d434ca0dd761f1cf34855d8b408157232779d202933c3ca0 52912",
+              "180 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 a2dc9dfc399487444bbabfeec21ea717e95ea70104c34552d8bb0eb4f2e08f09 158737",
+              "300 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 b4fd03e0f72c23142d75cd683a918d7f9bed3d3f905e3136ef29c412927f4779 264563",
+              "420 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 584f58f5f764de3a85e3cca74d26cc0521117b74f047e292d28465a363d0cb50 370388",
+              "600 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 02964f54121eb8ff301874f47e442b5cb2c624edf3202e4d2dd9462ba495ca11 529126",
+              "780 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 f6a0c3a0e406c33599dd557868e756ace5587ec0a1dea3eb7187ae5e05213de9 687863",
+              "900 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 b8c14aeabca13b8821736b42b1ae2f14454ed27ec8bfbc159698cc573ed85022 793689",
+              "1050 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 c36bea47dabddaad0aef4df18bf95205cb6fbb4ea184a7ddb7f8a270c86e81c4 925970",
+              "1200 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 3d349c34894dc2f06c30857142fb842434e7122e514e25f40ed690e09522cf91 1058252",
+              "1320 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 af30af1fc6ac2269117f5db448fecd51f9ee8ea51aab785ad68434a3e1c1e496 1164077",
+              "1500 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 d1cd674de5cc82170357ce4155a3f0b0c0475deabf31b5c29525fc9f07a510dd 1322815",
+              "1800 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 6d37f6241d2200c3b91f09ec5f440ecf6658a25356a1fe291b522c85422a19df 1587378"
+            ]
+          ],
+          [
+            "M0015-000038",
+            1,
+            1,
+            [
+              "totals 0 0 0",
+              "totals 1 0 0",
+              "totals 2 0 0",
+              "totals 3 0 0",
+              "totals 4 10112 8047",
+              "totals 5 0 0",
+              "totals 6 0 0",
+              "totals 7 0 0"
+            ],
+            [
+              "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 57ca25386b9097a240626500ba5cb92f80c6b486b0572282672bb43f60e7eedc 881",
+              "60 2c83c48f9e77b19251a50513b4836e6ed3d4d09d7428e348c05965b13253918c 8bed42ee01571b92d434ca0dd761f1cf34855d8b408157232779d202933c3ca0 52912",
+              "180 99caa93e715152e90b2d40fe787cd42122177e21777f1c74606aaf199c5ae551 a2dc9dfc399487444bbabfeec21ea717e95ea70104c34552d8bb0eb4f2e08f09 158737",
+              "300 eab68eedde910e888cfe4efbe5acb6e70f31170e02d648a61f642c985de3eedf b4fd03e0f72c23142d75cd683a918d7f9bed3d3f905e3136ef29c412927f4779 264563",
+              "420 aaa438e82d95ed844c2320e3e7477b38992fa2ca34e41e055f5991a06f35b9ed 584f58f5f764de3a85e3cca74d26cc0521117b74f047e292d28465a363d0cb50 370388",
+              "600 aaa438e82d95ed844c2320e3e7477b38992fa2ca34e41e055f5991a06f35b9ed 02964f54121eb8ff301874f47e442b5cb2c624edf3202e4d2dd9462ba495ca11 529126",
+              "780 aaa438e82d95ed844c2320e3e7477b38992fa2ca34e41e055f5991a06f35b9ed f6a0c3a0e406c33599dd557868e756ace5587ec0a1dea3eb7187ae5e05213de9 687863",
+              "900 57a25973ea19c88d21acb9d761c8ac4b18f78fe2427558df265c98d2489114c2 b8c14aeabca13b8821736b42b1ae2f14454ed27ec8bfbc159698cc573ed85022 793689",
+              "1050 5dd63159b0eb7a1a7083b09f0b0c647f9d3c5504e29b6af5c0b541f0641b1468 c36bea47dabddaad0aef4df18bf95205cb6fbb4ea184a7ddb7f8a270c86e81c4 925970",
+              "1200 5dd63159b0eb7a1a7083b09f0b0c647f9d3c5504e29b6af5c0b541f0641b1468 3d349c34894dc2f06c30857142fb842434e7122e514e25f40ed690e09522cf91 1058252",
+              "1320 5dd63159b0eb7a1a7083b09f0b0c647f9d3c5504e29b6af5c0b541f0641b1468 af30af1fc6ac2269117f5db448fecd51f9ee8ea51aab785ad68434a3e1c1e496 1164077",
+              "1500 3cb76e36093d10be49f243e4d7ef34f2f11ebfac2d8fe434e84fadf1cfae491f d1cd674de5cc82170357ce4155a3f0b0c0475deabf31b5c29525fc9f07a510dd 1322815",
+              "1800 3cb76e36093d10be49f243e4d7ef34f2f11ebfac2d8fe434e84fadf1cfae491f 6d37f6241d2200c3b91f09ec5f440ecf6658a25356a1fe291b522c85422a19df 1587378"
+            ]
+          ]
+        ],
+        "reference_strict": [
+          "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db 733",
+          "60 887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b 52f8a3cba95fbf1f647e1162071eba0386b7292515663a0fcb1ed0269ee6a8b7 44027",
+          "180 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 ec8f82632c09dc600221fe678de0b7b4fe4fe33b95bdcc1ee5cfdb789daedb52 132082",
+          "300 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 02b425a0509a7adc64fe89764bfa48eb8cc82ff19ad29b4d401cb2e3a486142e 220137",
+          "420 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 a274ece26aa40e3579ad2587bb793675da4a2c83ac2449da63285a664807ffc4 308192",
+          "600 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 013f833a49e32a9f7535e4414d59d2a62d1e7833f5784ca95ce927bccc51fb5f 440275",
+          "780 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 d0618d9468d8f1615287403ccb3cb14b3710a6bf62594266ff3c3f2e32ec684f 572357",
+          "900 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 4f96c5c5cfff4d6cc6c7bc3a684f2833e1b1009b89c3d966e992bc244713bee8 660412",
+          "1050 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 099e5e4e6d81b5f6713e745824656f4367b598c4e558d3762501c64e43c87242 770481",
+          "1200 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 b4f31c12178977df3e07d515c9b4907230ee5439129cce3d22b99e9f2ebbf5ea 880549",
+          "1320 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 cac62f31d8ab721855fcc906f7153f4f370b3ee87e870d6f635fab073a603553 968604",
+          "1500 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 5ea3bf37d7745b0ee3e5987f5ec9ac87e1d33d730cf9fe8a59fe89f7da35b517 1100687",
+          "1800 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 9a0f98458402ceba1d4f0a52ffab00e785a8d59c432f900dbcb76254d7be46da 1320824",
+          "2100 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 389fcf6125f3cfd0e037eccaa95554782b0dcaa3d1f2bedcd936dd765dd16ab1 1540962",
+          "2400 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 c644b3d3281ff2e87074a7804eaff2d57e57de2b1a18961f2f18c0bedae60ee3 1761099",
+          "3000 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 11a9be9be5f8b83b2ffc40ba67ed8228421a438bb779a87e95aa3805ffd87510 2201374"
+        ],
+        "reference_assisted": [
+          "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db 733",
+          "60 db1d403494515f820e76d79e51dd3cbdf142a97ac6b8ec75586c037b9fd19f55 52f8a3cba95fbf1f647e1162071eba0386b7292515663a0fcb1ed0269ee6a8b7 44027",
+          "180 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 ec8f82632c09dc600221fe678de0b7b4fe4fe33b95bdcc1ee5cfdb789daedb52 132082",
+          "300 a0f595cb9e317cd10a09e80396d803d2692b5d001d917d266f012b0893c9e131 02b425a0509a7adc64fe89764bfa48eb8cc82ff19ad29b4d401cb2e3a486142e 220137",
+          "420 8ada2ebe7bb3f8217042c2954a040cd4a853e4dfa1feacf5a8c22493f0d9ee89 a274ece26aa40e3579ad2587bb793675da4a2c83ac2449da63285a664807ffc4 308192",
+          "600 8ada2ebe7bb3f8217042c2954a040cd4a853e4dfa1feacf5a8c22493f0d9ee89 013f833a49e32a9f7535e4414d59d2a62d1e7833f5784ca95ce927bccc51fb5f 440275",
+          "780 8ada2ebe7bb3f8217042c2954a040cd4a853e4dfa1feacf5a8c22493f0d9ee89 d0618d9468d8f1615287403ccb3cb14b3710a6bf62594266ff3c3f2e32ec684f 572357",
+          "900 d11a0f771cd26104520d3cc14120707f0502ccb069c2392ba4a7a44f080465a9 4f96c5c5cfff4d6cc6c7bc3a684f2833e1b1009b89c3d966e992bc244713bee8 660412",
+          "1050 6361ac2fdd618fab83a062f1b8b66bf53bf008d249114612d89243cd2840a35e 099e5e4e6d81b5f6713e745824656f4367b598c4e558d3762501c64e43c87242 770481",
+          "1200 6361ac2fdd618fab83a062f1b8b66bf53bf008d249114612d89243cd2840a35e b4f31c12178977df3e07d515c9b4907230ee5439129cce3d22b99e9f2ebbf5ea 880549",
+          "1320 6361ac2fdd618fab83a062f1b8b66bf53bf008d249114612d89243cd2840a35e cac62f31d8ab721855fcc906f7153f4f370b3ee87e870d6f635fab073a603553 968604",
+          "1500 014d517e6d926e1f9b3453df52abda40420289f686bfbcd1259ddadc15e05ebd 5ea3bf37d7745b0ee3e5987f5ec9ac87e1d33d730cf9fe8a59fe89f7da35b517 1100687",
+          "1800 014d517e6d926e1f9b3453df52abda40420289f686bfbcd1259ddadc15e05ebd 9a0f98458402ceba1d4f0a52ffab00e785a8d59c432f900dbcb76254d7be46da 1320824",
+          "2100 c64c5bfab27530c20c8c76dea4cae1780c3f6cec1497ee21602cc468170c04ac 389fcf6125f3cfd0e037eccaa95554782b0dcaa3d1f2bedcd936dd765dd16ab1 1540962",
+          "2400 c64c5bfab27530c20c8c76dea4cae1780c3f6cec1497ee21602cc468170c04ac c644b3d3281ff2e87074a7804eaff2d57e57de2b1a18961f2f18c0bedae60ee3 1761099",
+          "3000 29eb5d060e08e9fd6895353e9f0ce843af2064265653976bfb56def957b283a8 11a9be9be5f8b83b2ffc40ba67ed8228421a438bb779a87e95aa3805ffd87510 2201374"
+        ],
+        "desktop": {
+          "strict": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "aa80b2224ebfb7f38fd7a1c5eed38da8be21c3ad4576fef94d3bace7181a4d94",
+            "game_rgb": "4cf19014c8fc86590089fc8c462f45c549eacfced14afb0e84ca2ed71c1377de"
+          },
+          "on": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "906d8404cd50b0f012464ff945e12581e9139cd8fb69f389c5a08b6a0b65df8d",
+            "game_rgb": "47268adfe56c1523247d030f9fe299f6dfc658c87fb3c0319aa89d51c290af30"
+          },
+          "renamed": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "65f9a2f582bd851227bd78899fa2a1711ac10fcd03b9a5db4eac9ab6f15323a1",
+            "game_rgb": "47268adfe56c1523247d030f9fe299f6dfc658c87fb3c0319aa89d51c290af30"
+          },
+          "negative-on": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "6b4bbf74e07a8afc7386817c96c58d618de0a3c5887ecd1eec4baf5d9736d141",
+            "game_rgb": "4cf19014c8fc86590089fc8c462f45c549eacfced14afb0e84ca2ed71c1377de"
+          },
+          "negative-off": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "6b4bbf74e07a8afc7386817c96c58d618de0a3c5887ecd1eec4baf5d9736d141",
+            "game_rgb": "4cf19014c8fc86590089fc8c462f45c549eacfced14afb0e84ca2ed71c1377de"
+          }
+        },
+        "visual": "At 60 frames assisted NTSC shows Mars logo; the blank intervening scene by itself does not pass, but after the scheduled A/Start input, the professor and changing dialogue are visible; strict produces black after transient gray. No claim of complete playability."
+      }
+    },
+    "checks": [
+      "PASS: 16 independent video and cumulative sound checks to 3000 frames each in strict file, optional file and anonymous image; retail/hash/length negatives; save-state isolation and replay; hard/soft reset, disable, unload, and unlisted parity.\n",
+      "PASS: 16 independent video and cumulative sound checks to 3000 frames each in strict file, optional file and anonymous image; retail/hash/length negatives; save-state isolation and replay; hard/soft reset, disable, unload, and unlisted parity.\n",
+      "PASS: 16 independent video and cumulative sound checks to 3000 frames each in strict file, optional file and anonymous image; retail/hash/length negatives; save-state isolation and replay; hard/soft reset, disable, unload, and unlisted parity.\n",
+      "PASS: 16 independent video and cumulative sound checks to 3000 frames each in strict file, optional file and anonymous image; retail/hash/length negatives; save-state isolation and replay; hard/soft reset, disable, unload, and unlisted parity.\n",
+      "PASS: 16 independent video and cumulative sound checks to 3000 frames each in strict file, optional file and anonymous image; retail/hash/length negatives; save-state isolation and replay; hard/soft reset, disable, unload, and unlisted parity.\n",
+      "PASS: 16 independent video and cumulative sound checks to 3000 frames each in strict file, optional file and anonymous image; retail/hash/length negatives; save-state isolation and replay; hard/soft reset, disable, unload, and unlisted parity.\n",
+      "PASS: 16 independent video and cumulative sound checks to 3000 frames each in strict file, optional file and anonymous image; retail/hash/length negatives; save-state isolation and replay; hard/soft reset, disable, unload, and unlisted parity.\n",
+      "PASS independent strict chip/mirrored/unaltered archive; disk file and anonymous memory, 96 sampled routes, 3,000 frames each\n",
+      "profile 6 f180 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=cb683461a3fe47e894f51f043ea7d0c300d1309692a73b417845352110948b55\nprofile 6 f300 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=28ada30c723ffc9d0c36b7574b05b5cd95cbf962980e0cc36c9c0e59764fe0e7\nprofile 6 f420 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=28ada30c723ffc9d0c36b7574b05b5cd95cbf962980e0cc36c9c0e59764fe0e7\nprofile 6 f600 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=05eb5d19bb34a96d8e2a8c3d47351b4631051d26303c8917d30160d197c2cb86\nprofile 6 f780 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=db3cf79cd660722dab243b0da91d17008a981ccac86d86b88e5c3850f1b271ba\nprofile 6 f900 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18\nprofile 6 f1050 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3\nprofile 6 f1200 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3\nPASS: real file vs anonymous; exact hashes vs mutation/length; eight matched strict/optional snapshots; deterministic route; cross-profile state guards, reset, unload, unlisted state/video/audio parity.\nprofile 7 f180 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=69606ea65c082d3f47d9bfe55677f9a34e55c38ab75af64d5f4bc2d6ed78cc36\nprofile 7 f300 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=16ef0f9e4d629f8ad69a63e550734f91ead351a2314a03df102a475c28d7a1f1\nprofile 7 f420 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=16ef0f9e4d629f8ad69a63e550734f91ead351a2314a03df102a475c28d7a1f1\nprofile 7 f600 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=ca7e2d4230f686a24b45241798d316e74b286b6d668f4814621171edcf4ca383\nprofile 7 f780 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=1f8f873843368efa68746dbdd42112720398a301c543be6836cb2aa2f16c513d\nprofile 7 f900 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18\nprofile 7 f1050 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3\nprofile 7 f1200 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3\nPASS: real file vs anonymous; exact hashes vs mutation/length; eight matched strict/optional snapshots; deterministic route; cross-profile state guards, reset, unload, unlisted state/video/audio parity.\n"
+    ],
+    "mars_additional_dendy_replay": {
+      "file_or_memory_0_optional_0": [
+        "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 57ca25386b9097a240626500ba5cb92f80c6b486b0572282672bb43f60e7eedc 881",
+        "60 398f0edbc957c67d5dea3d4870ddd0dfc2aa2e2de3d6de58b8af473824d8533c 8bed42ee01571b92d434ca0dd761f1cf34855d8b408157232779d202933c3ca0 52912",
+        "180 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 a2dc9dfc399487444bbabfeec21ea717e95ea70104c34552d8bb0eb4f2e08f09 158737",
+        "300 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 b4fd03e0f72c23142d75cd683a918d7f9bed3d3f905e3136ef29c412927f4779 264563",
+        "420 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 584f58f5f764de3a85e3cca74d26cc0521117b74f047e292d28465a363d0cb50 370388",
+        "600 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 02964f54121eb8ff301874f47e442b5cb2c624edf3202e4d2dd9462ba495ca11 529126",
+        "780 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 f6a0c3a0e406c33599dd557868e756ace5587ec0a1dea3eb7187ae5e05213de9 687863",
+        "900 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 b8c14aeabca13b8821736b42b1ae2f14454ed27ec8bfbc159698cc573ed85022 793689",
+        "1050 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 c36bea47dabddaad0aef4df18bf95205cb6fbb4ea184a7ddb7f8a270c86e81c4 925970",
+        "1200 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 3d349c34894dc2f06c30857142fb842434e7122e514e25f40ed690e09522cf91 1058252",
+        "1320 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 af30af1fc6ac2269117f5db448fecd51f9ee8ea51aab785ad68434a3e1c1e496 1164077",
+        "1500 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 d1cd674de5cc82170357ce4155a3f0b0c0475deabf31b5c29525fc9f07a510dd 1322815",
+        "1800 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 6d37f6241d2200c3b91f09ec5f440ecf6658a25356a1fe291b522c85422a19df 1587378",
+        "2100 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 cbfaa7dc980caef49fe587e69c9766e4fcce2c0a523c08fd1c19365871d03a85 1851941",
+        "2400 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 5f79cf296edeecc9e711bdba0ef84bc7e8587424e80e49b218e5a465582267c7 2116504",
+        "3000 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 a459b0d695bb31e4d4d95f585421c4c96159f43c1e439911d6b6a3a0e3b9fc08 2645630"
+      ],
+      "file_or_memory_0_optional_1": [
+        "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 57ca25386b9097a240626500ba5cb92f80c6b486b0572282672bb43f60e7eedc 881",
+        "60 2c83c48f9e77b19251a50513b4836e6ed3d4d09d7428e348c05965b13253918c 8bed42ee01571b92d434ca0dd761f1cf34855d8b408157232779d202933c3ca0 52912",
+        "180 99caa93e715152e90b2d40fe787cd42122177e21777f1c74606aaf199c5ae551 a2dc9dfc399487444bbabfeec21ea717e95ea70104c34552d8bb0eb4f2e08f09 158737",
+        "300 eab68eedde910e888cfe4efbe5acb6e70f31170e02d648a61f642c985de3eedf b4fd03e0f72c23142d75cd683a918d7f9bed3d3f905e3136ef29c412927f4779 264563",
+        "420 aaa438e82d95ed844c2320e3e7477b38992fa2ca34e41e055f5991a06f35b9ed 584f58f5f764de3a85e3cca74d26cc0521117b74f047e292d28465a363d0cb50 370388",
+        "600 aaa438e82d95ed844c2320e3e7477b38992fa2ca34e41e055f5991a06f35b9ed 02964f54121eb8ff301874f47e442b5cb2c624edf3202e4d2dd9462ba495ca11 529126",
+        "780 aaa438e82d95ed844c2320e3e7477b38992fa2ca34e41e055f5991a06f35b9ed f6a0c3a0e406c33599dd557868e756ace5587ec0a1dea3eb7187ae5e05213de9 687863",
+        "900 57a25973ea19c88d21acb9d761c8ac4b18f78fe2427558df265c98d2489114c2 b8c14aeabca13b8821736b42b1ae2f14454ed27ec8bfbc159698cc573ed85022 793689",
+        "1050 5dd63159b0eb7a1a7083b09f0b0c647f9d3c5504e29b6af5c0b541f0641b1468 c36bea47dabddaad0aef4df18bf95205cb6fbb4ea184a7ddb7f8a270c86e81c4 925970",
+        "1200 5dd63159b0eb7a1a7083b09f0b0c647f9d3c5504e29b6af5c0b541f0641b1468 3d349c34894dc2f06c30857142fb842434e7122e514e25f40ed690e09522cf91 1058252",
+        "1320 5dd63159b0eb7a1a7083b09f0b0c647f9d3c5504e29b6af5c0b541f0641b1468 af30af1fc6ac2269117f5db448fecd51f9ee8ea51aab785ad68434a3e1c1e496 1164077",
+        "1500 3cb76e36093d10be49f243e4d7ef34f2f11ebfac2d8fe434e84fadf1cfae491f d1cd674de5cc82170357ce4155a3f0b0c0475deabf31b5c29525fc9f07a510dd 1322815",
+        "1800 3cb76e36093d10be49f243e4d7ef34f2f11ebfac2d8fe434e84fadf1cfae491f 6d37f6241d2200c3b91f09ec5f440ecf6658a25356a1fe291b522c85422a19df 1587378",
+        "2100 91b2d9ae6008fe8a03517bc47e88072eb9b80d375904541c8e48cc6ab6db9cb7 cbfaa7dc980caef49fe587e69c9766e4fcce2c0a523c08fd1c19365871d03a85 1851941",
+        "2400 91b2d9ae6008fe8a03517bc47e88072eb9b80d375904541c8e48cc6ab6db9cb7 5f79cf296edeecc9e711bdba0ef84bc7e8587424e80e49b218e5a465582267c7 2116504",
+        "3000 103c1aabc3d5e30b7bd984682702248fd3b9ebd354a43454abccf66ff80b9c1e a459b0d695bb31e4d4d95f585421c4c96159f43c1e439911d6b6a3a0e3b9fc08 2645630"
+      ],
+      "file_or_memory_1_optional_0": [
+        "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 57ca25386b9097a240626500ba5cb92f80c6b486b0572282672bb43f60e7eedc 881",
+        "60 398f0edbc957c67d5dea3d4870ddd0dfc2aa2e2de3d6de58b8af473824d8533c 8bed42ee01571b92d434ca0dd761f1cf34855d8b408157232779d202933c3ca0 52912",
+        "180 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 a2dc9dfc399487444bbabfeec21ea717e95ea70104c34552d8bb0eb4f2e08f09 158737",
+        "300 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 b4fd03e0f72c23142d75cd683a918d7f9bed3d3f905e3136ef29c412927f4779 264563",
+        "420 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 584f58f5f764de3a85e3cca74d26cc0521117b74f047e292d28465a363d0cb50 370388",
+        "600 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 02964f54121eb8ff301874f47e442b5cb2c624edf3202e4d2dd9462ba495ca11 529126",
+        "780 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 f6a0c3a0e406c33599dd557868e756ace5587ec0a1dea3eb7187ae5e05213de9 687863",
+        "900 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 b8c14aeabca13b8821736b42b1ae2f14454ed27ec8bfbc159698cc573ed85022 793689",
+        "1050 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 c36bea47dabddaad0aef4df18bf95205cb6fbb4ea184a7ddb7f8a270c86e81c4 925970",
+        "1200 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 3d349c34894dc2f06c30857142fb842434e7122e514e25f40ed690e09522cf91 1058252",
+        "1320 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 af30af1fc6ac2269117f5db448fecd51f9ee8ea51aab785ad68434a3e1c1e496 1164077",
+        "1500 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 d1cd674de5cc82170357ce4155a3f0b0c0475deabf31b5c29525fc9f07a510dd 1322815",
+        "1800 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 6d37f6241d2200c3b91f09ec5f440ecf6658a25356a1fe291b522c85422a19df 1587378",
+        "2100 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 cbfaa7dc980caef49fe587e69c9766e4fcce2c0a523c08fd1c19365871d03a85 1851941",
+        "2400 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 5f79cf296edeecc9e711bdba0ef84bc7e8587424e80e49b218e5a465582267c7 2116504",
+        "3000 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 a459b0d695bb31e4d4d95f585421c4c96159f43c1e439911d6b6a3a0e3b9fc08 2645630"
+      ],
+      "file_or_memory_1_optional_1": [
+        "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 57ca25386b9097a240626500ba5cb92f80c6b486b0572282672bb43f60e7eedc 881",
+        "60 2c83c48f9e77b19251a50513b4836e6ed3d4d09d7428e348c05965b13253918c 8bed42ee01571b92d434ca0dd761f1cf34855d8b408157232779d202933c3ca0 52912",
+        "180 99caa93e715152e90b2d40fe787cd42122177e21777f1c74606aaf199c5ae551 a2dc9dfc399487444bbabfeec21ea717e95ea70104c34552d8bb0eb4f2e08f09 158737",
+        "300 eab68eedde910e888cfe4efbe5acb6e70f31170e02d648a61f642c985de3eedf b4fd03e0f72c23142d75cd683a918d7f9bed3d3f905e3136ef29c412927f4779 264563",
+        "420 aaa438e82d95ed844c2320e3e7477b38992fa2ca34e41e055f5991a06f35b9ed 584f58f5f764de3a85e3cca74d26cc0521117b74f047e292d28465a363d0cb50 370388",
+        "600 aaa438e82d95ed844c2320e3e7477b38992fa2ca34e41e055f5991a06f35b9ed 02964f54121eb8ff301874f47e442b5cb2c624edf3202e4d2dd9462ba495ca11 529126",
+        "780 aaa438e82d95ed844c2320e3e7477b38992fa2ca34e41e055f5991a06f35b9ed f6a0c3a0e406c33599dd557868e756ace5587ec0a1dea3eb7187ae5e05213de9 687863",
+        "900 57a25973ea19c88d21acb9d761c8ac4b18f78fe2427558df265c98d2489114c2 b8c14aeabca13b8821736b42b1ae2f14454ed27ec8bfbc159698cc573ed85022 793689",
+        "1050 5dd63159b0eb7a1a7083b09f0b0c647f9d3c5504e29b6af5c0b541f0641b1468 c36bea47dabddaad0aef4df18bf95205cb6fbb4ea184a7ddb7f8a270c86e81c4 925970",
+        "1200 5dd63159b0eb7a1a7083b09f0b0c647f9d3c5504e29b6af5c0b541f0641b1468 3d349c34894dc2f06c30857142fb842434e7122e514e25f40ed690e09522cf91 1058252",
+        "1320 5dd63159b0eb7a1a7083b09f0b0c647f9d3c5504e29b6af5c0b541f0641b1468 af30af1fc6ac2269117f5db448fecd51f9ee8ea51aab785ad68434a3e1c1e496 1164077",
+        "1500 3cb76e36093d10be49f243e4d7ef34f2f11ebfac2d8fe434e84fadf1cfae491f d1cd674de5cc82170357ce4155a3f0b0c0475deabf31b5c29525fc9f07a510dd 1322815",
+        "1800 3cb76e36093d10be49f243e4d7ef34f2f11ebfac2d8fe434e84fadf1cfae491f 6d37f6241d2200c3b91f09ec5f440ecf6658a25356a1fe291b522c85422a19df 1587378",
+        "2100 91b2d9ae6008fe8a03517bc47e88072eb9b80d375904541c8e48cc6ab6db9cb7 cbfaa7dc980caef49fe587e69c9766e4fcce2c0a523c08fd1c19365871d03a85 1851941",
+        "2400 91b2d9ae6008fe8a03517bc47e88072eb9b80d375904541c8e48cc6ab6db9cb7 5f79cf296edeecc9e711bdba0ef84bc7e8587424e80e49b218e5a465582267c7 2116504",
+        "3000 103c1aabc3d5e30b7bd984682702248fd3b9ebd354a43454abccf66ff80b9c1e a459b0d695bb31e4d4d95f585421c4c96159f43c1e439911d6b6a3a0e3b9fc08 2645630"
+      ]
+    }
+  },
+  "guards": "Compatibility Mode remains off by default. Only a complete matching file length and SHA-256 can select one of three isolated and distinct save-state profiles. The two Odyssey variants get 8 KiB of volatile CPU work RAM plus writable CHR in all bank modes. The Mars game gets only writable CHR, never additional CPU RAM. Unrelated images and strict operation are unchanged. The preferences list shows each exception, with page navigation on smaller windows.",
+  "regression": {
+    "strict": "147/147",
+    "optional_unlisted": "147/147; identical result RAM and final framebuffer",
+    "native": "123 passed, two existing exclusions",
+    "desktop": "38/38"
+  }
+}

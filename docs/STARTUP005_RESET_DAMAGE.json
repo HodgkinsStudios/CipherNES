@@ -1,0 +1,1949 @@
+{
+  "M0001-000818": {
+    "id": "M0001-000818",
+    "name": "Double Dragon (U) [b3].nes",
+    "sha256": "3d279072d968b2ae84b00f84bbd1d2d3d2e07b4df1bad1064e2f58715c478c5e",
+    "verdict": "BAD_ROM",
+    "actual_bytes": 262192,
+    "minimum_declared_ines_bytes": 262160,
+    "nominal_vector_offset": 131082,
+    "vector_displacement_bytes": 32,
+    "original_stored_vector_offset": 131114,
+    "descriptor_mapped_original_vector": "fb4c9ef44c8b",
+    "same_lineage_fixed_bank_vector": "16ffe8ff65e1",
+    "unchanged_cartridge_cpu": {
+      "load": "accepted",
+      "mapped_vector": "fb4c9ef44c8b",
+      "actual_reset": "$f49e",
+      "initial_real_fetches": [
+        [
+          24,
+          "$f49e",
+          "$c0"
+        ],
+        [
+          30,
+          "$f4a0",
+          "$90"
+        ],
+        [
+          39,
+          "$f498",
+          "$b1"
+        ],
+        [
+          54,
+          "$f49a",
+          "$99"
+        ],
+        [
+          69,
+          "$f49d",
+          "$c8"
+        ],
+        [
+          75,
+          "$f49e",
+          "$c0"
+        ],
+        [
+          81,
+          "$f4a0",
+          "$90"
+        ],
+        [
+          90,
+          "$f498",
+          "$b1"
+        ]
+      ],
+      "instruction_count": 48,
+      "trace_sha256": "35ce7a87eb4dfa7e10d6148579c6ae78ad629d0e310619592467077456a63e54"
+    },
+    "independent_controls": [
+      {
+        "id": "M0001-000820",
+        "name": "Double Dragon (U) [h2].nes",
+        "sha256": "24f0895f07a9c5ec460ce0cf17b4c57789f1355a5ed8487fac24021673d753c6",
+        "size": 262160,
+        "program_common_prefix": 9835,
+        "exact_unique_64byte_blocks_at_vector_delta": 2434,
+        "file_payload_offsets_in_selected_deltas": [
+          [
+            32,
+            2434,
+            11520,
+            261760
+          ],
+          [
+            0,
+            150,
+            0,
+            9792
+          ]
+        ],
+        "real_cpu": {
+          "load": "accepted",
+          "mapped_vector": "16ffe8ff65e1",
+          "actual_reset": "$ffe8",
+          "initial_real_fetches": [
+            [
+              24,
+              "$ffe8",
+              "$ee"
+            ],
+            [
+              42,
+              "$ffeb",
+              "$ea"
+            ],
+            [
+              48,
+              "$ffec",
+              "$ea"
+            ],
+            [
+              54,
+              "$ffed",
+              "$ea"
+            ],
+            [
+              60,
+              "$ffee",
+              "$4c"
+            ],
+            [
+              69,
+              "$ff3d",
+              "$78"
+            ],
+            [
+              75,
+              "$ff3e",
+              "$a9"
+            ],
+            [
+              81,
+              "$ff40",
+              "$8d"
+            ]
+          ],
+          "instruction_count": 48,
+          "trace_sha256": "a1434b67d47a34ba181ee9b4f8ce4ff6166326ed08f292799149618d1abbc51a"
+        }
+      },
+      {
+        "id": "M0001-000821",
+        "name": "Double Dragon (U) [o1].nes",
+        "sha256": "fc0dc29fe2b0c738ce7ae584ccafb1bcd6770bc694045aeac1809351176257f9",
+        "size": 262288,
+        "program_common_prefix": 9835,
+        "exact_unique_64byte_blocks_at_vector_delta": 2434,
+        "file_payload_offsets_in_selected_deltas": [
+          [
+            32,
+            2434,
+            11520,
+            261760
+          ],
+          [
+            0,
+            150,
+            0,
+            9792
+          ]
+        ],
+        "real_cpu": {
+          "load": "accepted",
+          "mapped_vector": "16ffe8ff65e1",
+          "actual_reset": "$ffe8",
+          "initial_real_fetches": [
+            [
+              24,
+              "$ffe8",
+              "$ee"
+            ],
+            [
+              42,
+              "$ffeb",
+              "$ea"
+            ],
+            [
+              48,
+              "$ffec",
+              "$ea"
+            ],
+            [
+              54,
+              "$ffed",
+              "$ea"
+            ],
+            [
+              60,
+              "$ffee",
+              "$4c"
+            ],
+            [
+              69,
+              "$ff3d",
+              "$78"
+            ],
+            [
+              75,
+              "$ff3e",
+              "$a9"
+            ],
+            [
+              81,
+              "$ff40",
+              "$8d"
+            ]
+          ],
+          "instruction_count": 48,
+          "trace_sha256": "a1434b67d47a34ba181ee9b4f8ce4ff6166326ed08f292799149618d1abbc51a"
+        }
+      }
+    ],
+    "reason": "32 extra bytes shift the fixed MMC1 reset vectors after the declared PRG extent."
+  },
+  "M0001-000914": {
+    "id": "M0001-000914",
+    "name": "Dragon Warrior III (U) [b5].nes",
+    "sha256": "3cfaedf6aed5ff52aa70edaba1a33f5e4efa90f2d9b3632e0491e1fd17585477",
+    "verdict": "BAD_ROM",
+    "actual_bytes": 524559,
+    "minimum_declared_ines_bytes": 524304,
+    "nominal_vector_offset": 262154,
+    "vector_displacement_bytes": 256,
+    "original_stored_vector_offset": 262410,
+    "descriptor_mapped_original_vector": "1f60add50648",
+    "same_lineage_fixed_bank_vector": "6cc9d8ff64e8",
+    "unchanged_cartridge_cpu": {
+      "load": "accepted",
+      "mapped_vector": "1f60add50648",
+      "actual_reset": "$d5ad",
+      "initial_real_fetches": [
+        [
+          24,
+          "$d5ad",
+          "$20"
+        ],
+        [
+          42,
+          "$c427",
+          "$e8"
+        ],
+        [
+          48,
+          "$c428",
+          "$a5"
+        ],
+        [
+          57,
+          "$c42a",
+          "$9d"
+        ],
+        [
+          72,
+          "$c42d",
+          "$e8"
+        ],
+        [
+          78,
+          "$c42e",
+          "$a5"
+        ],
+        [
+          87,
+          "$c430",
+          "$9d"
+        ],
+        [
+          102,
+          "$c433",
+          "$e8"
+        ]
+      ],
+      "instruction_count": 48,
+      "trace_sha256": "abc54cd51d62d296068edb1493b41873c16a26819f344d6bbbe37ab0b632aed5"
+    },
+    "independent_controls": [
+      {
+        "id": "M0001-000913",
+        "name": "Dragon Warrior III (U) [b4].nes",
+        "sha256": "99b7c369bb5666bbc5307c1318240d0ed9c417dd8c5159cb7608aeb6032e9e09",
+        "size": 524304,
+        "program_common_prefix": 10291,
+        "exact_unique_64byte_blocks_at_vector_delta": 4310,
+        "file_payload_offsets_in_selected_deltas": [
+          [
+            256,
+            4310,
+            10496,
+            395456
+          ],
+          [
+            255,
+            395,
+            399424,
+            524224
+          ],
+          [
+            0,
+            160,
+            0,
+            10240
+          ]
+        ],
+        "real_cpu": {
+          "load": "accepted",
+          "mapped_vector": "6cc9d8ff64e8",
+          "actual_reset": "$ffd8",
+          "initial_real_fetches": [
+            [
+              24,
+              "$ffd8",
+              "$78"
+            ],
+            [
+              30,
+              "$ffd9",
+              "$ee"
+            ],
+            [
+              48,
+              "$ffdc",
+              "$4c"
+            ],
+            [
+              57,
+              "$e7e8",
+              "$78"
+            ],
+            [
+              63,
+              "$e7e9",
+              "$d8"
+            ],
+            [
+              69,
+              "$e7ea",
+              "$a2"
+            ],
+            [
+              75,
+              "$e7ec",
+              "$8e"
+            ],
+            [
+              87,
+              "$e7ef",
+              "$8e"
+            ]
+          ],
+          "instruction_count": 48,
+          "trace_sha256": "5b59a78863881317c6c69701dc32ecd3d69aa0a9658c30f992aa4150b324ff0e"
+        }
+      },
+      {
+        "id": "M0001-000916",
+        "name": "Dragon Warrior III (U) [o1].nes",
+        "sha256": "e6e41e9aa2c275422dc41127f07e1427c2750d7588ae2c99f1c1ba93299fb11e",
+        "size": 524432,
+        "program_common_prefix": 10291,
+        "exact_unique_64byte_blocks_at_vector_delta": 4310,
+        "file_payload_offsets_in_selected_deltas": [
+          [
+            256,
+            4310,
+            10496,
+            395456
+          ],
+          [
+            255,
+            395,
+            399424,
+            524224
+          ],
+          [
+            0,
+            160,
+            0,
+            10240
+          ]
+        ],
+        "real_cpu": {
+          "load": "accepted",
+          "mapped_vector": "6cc9d8ff64e8",
+          "actual_reset": "$ffd8",
+          "initial_real_fetches": [
+            [
+              24,
+              "$ffd8",
+              "$78"
+            ],
+            [
+              30,
+              "$ffd9",
+              "$ee"
+            ],
+            [
+              48,
+              "$ffdc",
+              "$4c"
+            ],
+            [
+              57,
+              "$e7e8",
+              "$78"
+            ],
+            [
+              63,
+              "$e7e9",
+              "$d8"
+            ],
+            [
+              69,
+              "$e7ea",
+              "$a2"
+            ],
+            [
+              75,
+              "$e7ec",
+              "$8e"
+            ],
+            [
+              87,
+              "$e7ef",
+              "$8e"
+            ]
+          ],
+          "instruction_count": 48,
+          "trace_sha256": "5b59a78863881317c6c69701dc32ecd3d69aa0a9658c30f992aa4150b324ff0e"
+        }
+      }
+    ],
+    "reason": "The first outer 256 KiB PRG startup fixed bank is selected; the correct vector was displaced 256 bytes past its end. Regional cartridge controls independently confirm the real reset."
+  },
+  "M0001-001256": {
+    "id": "M0001-001256",
+    "name": "Guevara (J) [b3].nes",
+    "sha256": "74e2f78db09d39b849e633d7a1082e449a709e836afb99ddd7e83aaa3c9ed4c5",
+    "verdict": "BAD_ROM",
+    "actual_bytes": 262180,
+    "minimum_declared_ines_bytes": 262160,
+    "nominal_vector_offset": 131082,
+    "vector_displacement_bytes": 20,
+    "original_stored_vector_offset": 131102,
+    "descriptor_mapped_original_vector": "ffffffffffff",
+    "same_lineage_fixed_bank_vector": "f1c700c05cc8",
+    "unchanged_cartridge_cpu": {
+      "load": "accepted",
+      "mapped_vector": "ffffffffffff",
+      "actual_reset": "$ffff",
+      "initial_real_fetches": [
+        [
+          24,
+          "$ffff",
+          "$ff"
+        ],
+        [
+          45,
+          "$0002",
+          "$00"
+        ],
+        [
+          66,
+          "$ffff",
+          "$ff"
+        ],
+        [
+          87,
+          "$0002",
+          "$00"
+        ],
+        [
+          108,
+          "$ffff",
+          "$ff"
+        ],
+        [
+          129,
+          "$0002",
+          "$00"
+        ],
+        [
+          150,
+          "$ffff",
+          "$ff"
+        ],
+        [
+          171,
+          "$0002",
+          "$00"
+        ]
+      ],
+      "instruction_count": 48,
+      "trace_sha256": "c266a3ee77e3f75be1580f2d77187ba4f784843324a094323d2db620ebffc228"
+    },
+    "independent_controls": [
+      {
+        "id": "M0001-001257",
+        "name": "Guevara (J).nes",
+        "sha256": "5871c0bc3a06cfa2e1d9360a651025855d965fa3a9b77bcaeb331d2378ba1afb",
+        "size": 262160,
+        "program_common_prefix": 29699,
+        "exact_unique_64byte_blocks_at_vector_delta": 2445,
+        "file_payload_offsets_in_selected_deltas": [
+          [
+            20,
+            2445,
+            32896,
+            261504
+          ],
+          [
+            0,
+            435,
+            0,
+            29696
+          ],
+          [
+            32788,
+            6,
+            31872,
+            32256
+          ]
+        ],
+        "real_cpu": {
+          "load": "accepted",
+          "mapped_vector": "f1c700c05cc8",
+          "actual_reset": "$c000",
+          "initial_real_fetches": [
+            [
+              24,
+              "$c000",
+              "$a9"
+            ],
+            [
+              30,
+              "$c002",
+              "$8d"
+            ],
+            [
+              42,
+              "$c005",
+              "$8d"
+            ],
+            [
+              54,
+              "$c008",
+              "$85"
+            ],
+            [
+              63,
+              "$c00a",
+              "$ad"
+            ],
+            [
+              75,
+              "$c00d",
+              "$10"
+            ],
+            [
+              84,
+              "$c00a",
+              "$ad"
+            ],
+            [
+              96,
+              "$c00d",
+              "$10"
+            ]
+          ],
+          "instruction_count": 48,
+          "trace_sha256": "51b5f1b7fe045f4fe20030d5944d4965f554be3fadb940faeb61529a60bd88a3"
+        }
+      }
+    ],
+    "reason": "A 20-byte shift displaces the known base game's reset vector beyond the declared PRG extent, leaving a reset through padding."
+  },
+  "M0001-001395": {
+    "id": "M0001-001395",
+    "name": "Ikari III - The Rescue (U) [b1].nes",
+    "sha256": "e647afed9c5c0766279864e4862f2bc305da45b586b5a2f519a2002393740d22",
+    "verdict": "BAD_ROM",
+    "actual_bytes": 262170,
+    "minimum_declared_ines_bytes": 262160,
+    "nominal_vector_offset": 131082,
+    "vector_displacement_bytes": 10,
+    "original_stored_vector_offset": 131092,
+    "descriptor_mapped_original_vector": "010101010101",
+    "same_lineage_fixed_bank_vector": "48c000c0c4c0",
+    "unchanged_cartridge_cpu": {
+      "load": "accepted",
+      "mapped_vector": "010101010101",
+      "actual_reset": "$0101",
+      "initial_real_fetches": [
+        [
+          24,
+          "$0101",
+          "$ff"
+        ],
+        [
+          45,
+          "$0104",
+          "$00"
+        ],
+        [
+          66,
+          "$0101",
+          "$ff"
+        ],
+        [
+          87,
+          "$0104",
+          "$00"
+        ],
+        [
+          108,
+          "$0101",
+          "$ff"
+        ],
+        [
+          129,
+          "$0104",
+          "$00"
+        ],
+        [
+          150,
+          "$0101",
+          "$ff"
+        ],
+        [
+          171,
+          "$0104",
+          "$00"
+        ]
+      ],
+      "instruction_count": 48,
+      "trace_sha256": "1f6fba8db81aabab23aff00240be4ac995ce686a51c5a4df85a6f11fbef66159"
+    },
+    "independent_controls": [
+      {
+        "id": "M0001-001396",
+        "name": "Ikari III - The Rescue (U) [b2].nes",
+        "sha256": "ef8386558830df47742112e3cfe403d08b390e52f6e87ed1f83ed414c5188fee",
+        "size": 262160,
+        "program_common_prefix": 117583,
+        "exact_unique_64byte_blocks_at_vector_delta": 320,
+        "file_payload_offsets_in_selected_deltas": [
+          [
+            0,
+            1359,
+            0,
+            117568
+          ],
+          [
+            10,
+            320,
+            121344,
+            262080
+          ],
+          [
+            90122,
+            7,
+            148416,
+            151168
+          ]
+        ],
+        "real_cpu": {
+          "load": "accepted",
+          "mapped_vector": "48c000c0c4c0",
+          "actual_reset": "$c000",
+          "initial_real_fetches": [
+            [
+              24,
+              "$c000",
+              "$78"
+            ],
+            [
+              30,
+              "$c001",
+              "$a2"
+            ],
+            [
+              36,
+              "$c003",
+              "$9a"
+            ],
+            [
+              42,
+              "$c004",
+              "$8e"
+            ],
+            [
+              54,
+              "$c007",
+              "$a9"
+            ],
+            [
+              60,
+              "$c009",
+              "$20"
+            ],
+            [
+              78,
+              "$c19b",
+              "$85"
+            ],
+            [
+              87,
+              "$c19d",
+              "$a0"
+            ]
+          ],
+          "instruction_count": 48,
+          "trace_sha256": "37bb4ff5620bf2805521dfcecda8f5e790dc3872a02374e90caaa4ef20072bd1"
+        }
+      },
+      {
+        "id": "M0001-001397",
+        "name": "Ikari III - The Rescue (U) [b3].nes",
+        "sha256": "bacbe2a91357df16bdffdfc46347b0192ebf081e909b635222219bbe4144626a",
+        "size": 262160,
+        "program_common_prefix": 117583,
+        "exact_unique_64byte_blocks_at_vector_delta": 320,
+        "file_payload_offsets_in_selected_deltas": [
+          [
+            0,
+            1359,
+            0,
+            117568
+          ],
+          [
+            10,
+            320,
+            121344,
+            262080
+          ],
+          [
+            90122,
+            7,
+            148416,
+            151168
+          ]
+        ],
+        "real_cpu": {
+          "load": "accepted",
+          "mapped_vector": "48c000c0c4c0",
+          "actual_reset": "$c000",
+          "initial_real_fetches": [
+            [
+              24,
+              "$c000",
+              "$78"
+            ],
+            [
+              30,
+              "$c001",
+              "$a2"
+            ],
+            [
+              36,
+              "$c003",
+              "$9a"
+            ],
+            [
+              42,
+              "$c004",
+              "$8e"
+            ],
+            [
+              54,
+              "$c007",
+              "$a9"
+            ],
+            [
+              60,
+              "$c009",
+              "$20"
+            ],
+            [
+              78,
+              "$c19b",
+              "$85"
+            ],
+            [
+              87,
+              "$c19d",
+              "$a0"
+            ]
+          ],
+          "instruction_count": 48,
+          "trace_sha256": "37bb4ff5620bf2805521dfcecda8f5e790dc3872a02374e90caaa4ef20072bd1"
+        }
+      }
+    ],
+    "reason": "The authentic reset vector appears 10 bytes after its physical MMC1 vector slot. The unmodified image jumps into CPU stack RAM, not the game."
+  },
+  "M0002-000517": {
+    "id": "M0002-000517",
+    "name": "Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [b1].nes",
+    "sha256": "499fba3624301870e15976599c953c7f529e4389cc89f9c848b0ccd5e364f3ad",
+    "verdict": "BAD_ROM",
+    "actual_bytes": 139277,
+    "minimum_declared_ines_bytes": 131088,
+    "nominal_vector_offset": 131082,
+    "vector_displacement_bytes": -3,
+    "original_stored_vector_offset": 131079,
+    "descriptor_mapped_original_vector": "c0c0c0ff00ff",
+    "same_lineage_fixed_bank_vector": "4ac001c0c0c0",
+    "unchanged_cartridge_cpu": {
+      "load": "accepted",
+      "mapped_vector": "c0c0c0ff00ff",
+      "actual_reset": "$ffc0",
+      "initial_real_fetches": [
+        [
+          24,
+          "$ffc0",
+          "$ff"
+        ],
+        [
+          45,
+          "$ffc3",
+          "$ff"
+        ],
+        [
+          66,
+          "$ffc6",
+          "$ff"
+        ],
+        [
+          87,
+          "$ffc9",
+          "$ff"
+        ],
+        [
+          108,
+          "$ffcc",
+          "$ff"
+        ],
+        [
+          129,
+          "$ffcf",
+          "$02"
+        ]
+      ],
+      "instruction_count": 6,
+      "trace_sha256": "2ed135479a24a4e569fafcabc8352cbf2bcc06df6d33d465b8d135ed8a392f72"
+    },
+    "independent_controls": [
+      {
+        "id": "M0002-000521",
+        "name": "Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [o1].nes",
+        "sha256": "a8ef5aaa4be61d5be19b0e641280bda6daa6b27ac610bd02d2c932ba96640103",
+        "size": 139280,
+        "program_common_prefix": 53983,
+        "exact_unique_64byte_blocks_at_vector_delta": 565,
+        "file_payload_offsets_in_selected_deltas": [
+          [
+            0,
+            740,
+            0,
+            53952
+          ],
+          [
+            -3,
+            565,
+            54976,
+            131072
+          ]
+        ],
+        "real_cpu": {
+          "load": "accepted",
+          "mapped_vector": "4ac001c0c0c0",
+          "actual_reset": "$c001",
+          "initial_real_fetches": [
+            [
+              24,
+              "$c001",
+              "$d8"
+            ],
+            [
+              30,
+              "$c002",
+              "$78"
+            ],
+            [
+              36,
+              "$c003",
+              "$ad"
+            ],
+            [
+              48,
+              "$c006",
+              "$10"
+            ],
+            [
+              57,
+              "$c003",
+              "$ad"
+            ],
+            [
+              69,
+              "$c006",
+              "$10"
+            ],
+            [
+              78,
+              "$c003",
+              "$ad"
+            ],
+            [
+              90,
+              "$c006",
+              "$10"
+            ]
+          ],
+          "instruction_count": 48,
+          "trace_sha256": "4eda6539e9843b1b2e96aa67bc59f63bff0907c353700287c1e198e778956133"
+        }
+      },
+      {
+        "id": "M0002-000522",
+        "name": "Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [o2].nes",
+        "sha256": "92d99dd046514a84797a442e1334014c199c747137159d3389ff9da2cfb242d3",
+        "size": 139280,
+        "program_common_prefix": 53983,
+        "exact_unique_64byte_blocks_at_vector_delta": 565,
+        "file_payload_offsets_in_selected_deltas": [
+          [
+            0,
+            740,
+            0,
+            53952
+          ],
+          [
+            -3,
+            565,
+            54976,
+            131072
+          ]
+        ],
+        "real_cpu": {
+          "load": "accepted",
+          "mapped_vector": "4ac001c0c0c0",
+          "actual_reset": "$c001",
+          "initial_real_fetches": [
+            [
+              24,
+              "$c001",
+              "$d8"
+            ],
+            [
+              30,
+              "$c002",
+              "$78"
+            ],
+            [
+              36,
+              "$c003",
+              "$ad"
+            ],
+            [
+              48,
+              "$c006",
+              "$10"
+            ],
+            [
+              57,
+              "$c003",
+              "$ad"
+            ],
+            [
+              69,
+              "$c006",
+              "$10"
+            ],
+            [
+              78,
+              "$c003",
+              "$ad"
+            ],
+            [
+              90,
+              "$c006",
+              "$10"
+            ]
+          ],
+          "instruction_count": 48,
+          "trace_sha256": "4eda6539e9843b1b2e96aa67bc59f63bff0907c353700287c1e198e778956133"
+        }
+      }
+    ],
+    "reason": "Three missing PRG bytes move the genuine fixed-region vectors three bytes earlier; the header-mapped reset jumps into fill."
+  },
+  "M0002-000518": {
+    "id": "M0002-000518",
+    "name": "Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [b2].nes",
+    "sha256": "2ad2e8407cd8a3cdacda564e3e49d9a5c715445413958dc050f69bcfaa59ddb9",
+    "verdict": "BAD_ROM",
+    "actual_bytes": 138768,
+    "minimum_declared_ines_bytes": 131088,
+    "nominal_vector_offset": 131082,
+    "vector_displacement_bytes": -3,
+    "original_stored_vector_offset": 131079,
+    "descriptor_mapped_original_vector": "c0c0c0ff00ff",
+    "same_lineage_fixed_bank_vector": "4ac001c0c0c0",
+    "unchanged_cartridge_cpu": {
+      "load": "accepted",
+      "mapped_vector": "c0c0c0ff00ff",
+      "actual_reset": "$ffc0",
+      "initial_real_fetches": [
+        [
+          24,
+          "$ffc0",
+          "$ff"
+        ],
+        [
+          45,
+          "$ffc3",
+          "$ff"
+        ],
+        [
+          66,
+          "$ffc6",
+          "$ff"
+        ],
+        [
+          87,
+          "$ffc9",
+          "$ff"
+        ],
+        [
+          108,
+          "$ffcc",
+          "$ff"
+        ],
+        [
+          129,
+          "$ffcf",
+          "$02"
+        ]
+      ],
+      "instruction_count": 6,
+      "trace_sha256": "2ed135479a24a4e569fafcabc8352cbf2bcc06df6d33d465b8d135ed8a392f72"
+    },
+    "independent_controls": [
+      {
+        "id": "M0002-000521",
+        "name": "Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [o1].nes",
+        "sha256": "a8ef5aaa4be61d5be19b0e641280bda6daa6b27ac610bd02d2c932ba96640103",
+        "size": 139280,
+        "program_common_prefix": 53983,
+        "exact_unique_64byte_blocks_at_vector_delta": 565,
+        "file_payload_offsets_in_selected_deltas": [
+          [
+            0,
+            740,
+            0,
+            53952
+          ],
+          [
+            -3,
+            565,
+            54976,
+            131072
+          ]
+        ],
+        "real_cpu": {
+          "load": "accepted",
+          "mapped_vector": "4ac001c0c0c0",
+          "actual_reset": "$c001",
+          "initial_real_fetches": [
+            [
+              24,
+              "$c001",
+              "$d8"
+            ],
+            [
+              30,
+              "$c002",
+              "$78"
+            ],
+            [
+              36,
+              "$c003",
+              "$ad"
+            ],
+            [
+              48,
+              "$c006",
+              "$10"
+            ],
+            [
+              57,
+              "$c003",
+              "$ad"
+            ],
+            [
+              69,
+              "$c006",
+              "$10"
+            ],
+            [
+              78,
+              "$c003",
+              "$ad"
+            ],
+            [
+              90,
+              "$c006",
+              "$10"
+            ]
+          ],
+          "instruction_count": 48,
+          "trace_sha256": "4eda6539e9843b1b2e96aa67bc59f63bff0907c353700287c1e198e778956133"
+        }
+      },
+      {
+        "id": "M0002-000522",
+        "name": "Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [o2].nes",
+        "sha256": "92d99dd046514a84797a442e1334014c199c747137159d3389ff9da2cfb242d3",
+        "size": 139280,
+        "program_common_prefix": 53983,
+        "exact_unique_64byte_blocks_at_vector_delta": 565,
+        "file_payload_offsets_in_selected_deltas": [
+          [
+            0,
+            740,
+            0,
+            53952
+          ],
+          [
+            -3,
+            565,
+            54976,
+            131072
+          ]
+        ],
+        "real_cpu": {
+          "load": "accepted",
+          "mapped_vector": "4ac001c0c0c0",
+          "actual_reset": "$c001",
+          "initial_real_fetches": [
+            [
+              24,
+              "$c001",
+              "$d8"
+            ],
+            [
+              30,
+              "$c002",
+              "$78"
+            ],
+            [
+              36,
+              "$c003",
+              "$ad"
+            ],
+            [
+              48,
+              "$c006",
+              "$10"
+            ],
+            [
+              57,
+              "$c003",
+              "$ad"
+            ],
+            [
+              69,
+              "$c006",
+              "$10"
+            ],
+            [
+              78,
+              "$c003",
+              "$ad"
+            ],
+            [
+              90,
+              "$c006",
+              "$10"
+            ]
+          ],
+          "instruction_count": 48,
+          "trace_sha256": "4eda6539e9843b1b2e96aa67bc59f63bff0907c353700287c1e198e778956133"
+        }
+      }
+    ],
+    "reason": "Independently matches three missing PRG bytes and the same broken vector footprint; its appended padding length differs from [b1]."
+  },
+  "M0002-000623": {
+    "id": "M0002-000623",
+    "name": "Majou Densetsu 2 - Daimashikyou Galious (J) [b3].nes",
+    "sha256": "0acc82c776174cbe767105b03541a1f54d1b23a93d1bc66295b80a19188d2bdb",
+    "verdict": "BAD_ROM",
+    "actual_bytes": 131265,
+    "minimum_declared_ines_bytes": 131088,
+    "nominal_vector_offset": 131082,
+    "vector_displacement_bytes": 49,
+    "original_stored_vector_offset": 131131,
+    "descriptor_mapped_original_vector": "ffffffffffff",
+    "same_lineage_fixed_bank_vector": "58c107c02a26",
+    "unchanged_cartridge_cpu": {
+      "load": "accepted",
+      "mapped_vector": "ffffffffffff",
+      "actual_reset": "$ffff",
+      "initial_real_fetches": [
+        [
+          24,
+          "$ffff",
+          "$ff"
+        ],
+        [
+          45,
+          "$0002",
+          "$00"
+        ],
+        [
+          66,
+          "$ffff",
+          "$ff"
+        ],
+        [
+          87,
+          "$0002",
+          "$00"
+        ],
+        [
+          108,
+          "$ffff",
+          "$ff"
+        ],
+        [
+          129,
+          "$0002",
+          "$00"
+        ],
+        [
+          150,
+          "$ffff",
+          "$ff"
+        ],
+        [
+          171,
+          "$0002",
+          "$00"
+        ]
+      ],
+      "instruction_count": 48,
+      "trace_sha256": "c266a3ee77e3f75be1580f2d77187ba4f784843324a094323d2db620ebffc228"
+    },
+    "independent_controls": [
+      {
+        "id": "M0002-000625",
+        "name": "Majou Densetsu 2 - Daimashikyou Galious (J) [o1].nes",
+        "sha256": "18b26181244d40548a6e9f18719aaba5042859c0ed917e06c66bf9e62e227560",
+        "size": 131216,
+        "program_common_prefix": 65595,
+        "exact_unique_64byte_blocks_at_vector_delta": 905,
+        "file_payload_offsets_in_selected_deltas": [
+          [
+            0,
+            939,
+            0,
+            65024
+          ],
+          [
+            49,
+            905,
+            65856,
+            131136
+          ]
+        ],
+        "real_cpu": {
+          "load": "accepted",
+          "mapped_vector": "58c107c02a26",
+          "actual_reset": "$c007",
+          "initial_real_fetches": [
+            [
+              24,
+              "$c007",
+              "$d8"
+            ],
+            [
+              30,
+              "$c008",
+              "$78"
+            ],
+            [
+              36,
+              "$c009",
+              "$ad"
+            ],
+            [
+              48,
+              "$c00c",
+              "$10"
+            ],
+            [
+              57,
+              "$c009",
+              "$ad"
+            ],
+            [
+              69,
+              "$c00c",
+              "$10"
+            ],
+            [
+              78,
+              "$c009",
+              "$ad"
+            ],
+            [
+              90,
+              "$c00c",
+              "$10"
+            ]
+          ],
+          "instruction_count": 48,
+          "trace_sha256": "0f378907f25e9b11db06d0320336322bd8c08e29f0d7331e9547b5fe2f03e1c8"
+        }
+      }
+    ],
+    "reason": "The active UxROM vectors have been displaced 49 bytes into the trailing stored bytes, leaving the real fixed reset vector filled with $FF."
+  },
+  "M0002-000748": {
+    "id": "M0002-000748",
+    "name": "Paperboy 2 (U) [b3].nes",
+    "sha256": "ecf65c92acc0733e9e7e29843ff9d89be7561ba06ddff87ff821cd9f38c2a9f1",
+    "verdict": "BAD_ROM",
+    "actual_bytes": 262161,
+    "minimum_declared_ines_bytes": 262160,
+    "nominal_vector_offset": 262154,
+    "vector_displacement_bytes": 1,
+    "original_stored_vector_offset": 262155,
+    "descriptor_mapped_original_vector": "ff2eca69ca68",
+    "same_lineage_fixed_bank_vector": "2eca69ca68ca",
+    "unchanged_cartridge_cpu": {
+      "load": "accepted",
+      "mapped_vector": "ff2eca69ca68",
+      "actual_reset": "$69ca",
+      "initial_real_fetches": [
+        [
+          24,
+          "$69ca",
+          "$00"
+        ],
+        [
+          45,
+          "$68ca",
+          "$00"
+        ],
+        [
+          66,
+          "$68ca",
+          "$00"
+        ],
+        [
+          87,
+          "$68ca",
+          "$00"
+        ],
+        [
+          108,
+          "$68ca",
+          "$00"
+        ],
+        [
+          129,
+          "$68ca",
+          "$00"
+        ],
+        [
+          150,
+          "$68ca",
+          "$00"
+        ],
+        [
+          171,
+          "$68ca",
+          "$00"
+        ]
+      ],
+      "instruction_count": 48,
+      "trace_sha256": "f603375bc8f9166a287c06555469fe25bbfe32405e908b1614a37188e41a2924"
+    },
+    "independent_controls": [
+      {
+        "id": "M0002-000749",
+        "name": "Paperboy 2 (U) [o1].nes",
+        "sha256": "7ab081183b86aa47497748e953e46cb8b21c7126d66c3bcc989e1be30444e417",
+        "size": 262288,
+        "program_common_prefix": 119804,
+        "exact_unique_64byte_blocks_at_vector_delta": 1149,
+        "file_payload_offsets_in_selected_deltas": [
+          [
+            0,
+            1500,
+            0,
+            119744
+          ],
+          [
+            1,
+            1149,
+            148928,
+            262144
+          ]
+        ],
+        "real_cpu": {
+          "load": "accepted",
+          "mapped_vector": "2eca69ca68ca",
+          "actual_reset": "$ca69",
+          "initial_real_fetches": [
+            [
+              24,
+              "$ca69",
+              "$78"
+            ],
+            [
+              30,
+              "$ca6a",
+              "$a2"
+            ],
+            [
+              36,
+              "$ca6c",
+              "$8e"
+            ],
+            [
+              48,
+              "$ca6f",
+              "$8e"
+            ],
+            [
+              60,
+              "$ca72",
+              "$86"
+            ],
+            [
+              69,
+              "$ca74",
+              "$a2"
+            ],
+            [
+              75,
+              "$ca76",
+              "$9a"
+            ],
+            [
+              81,
+              "$ca77",
+              "$a2"
+            ]
+          ],
+          "instruction_count": 48,
+          "trace_sha256": "2031ff13c0b288402742e4157241a14f7ae1d8fe19f1e87afa0a8ceb222198c3"
+        }
+      },
+      {
+        "id": "M0002-000750",
+        "name": "Paperboy 2 (U).nes",
+        "sha256": "e3b4f8da2a2296d55f35dc8f75e84696345a0ef94e5413a92e3355f8e0713b6e",
+        "size": 262160,
+        "program_common_prefix": 119804,
+        "exact_unique_64byte_blocks_at_vector_delta": 1148,
+        "file_payload_offsets_in_selected_deltas": [
+          [
+            0,
+            1500,
+            0,
+            119744
+          ],
+          [
+            1,
+            1148,
+            148928,
+            262016
+          ]
+        ],
+        "real_cpu": {
+          "load": "accepted",
+          "mapped_vector": "2eca69ca68ca",
+          "actual_reset": "$ca69",
+          "initial_real_fetches": [
+            [
+              24,
+              "$ca69",
+              "$78"
+            ],
+            [
+              30,
+              "$ca6a",
+              "$a2"
+            ],
+            [
+              36,
+              "$ca6c",
+              "$8e"
+            ],
+            [
+              48,
+              "$ca6f",
+              "$8e"
+            ],
+            [
+              60,
+              "$ca72",
+              "$86"
+            ],
+            [
+              69,
+              "$ca74",
+              "$a2"
+            ],
+            [
+              75,
+              "$ca76",
+              "$9a"
+            ],
+            [
+              81,
+              "$ca77",
+              "$a2"
+            ]
+          ],
+          "instruction_count": 48,
+          "trace_sha256": "2031ff13c0b288402742e4157241a14f7ae1d8fe19f1e87afa0a8ceb222198c3"
+        }
+      }
+    ],
+    "reason": "A one-byte insertion shifts the fixed UxROM reset vectors, causing the exact original to reset into cartridge RAM instead of the known game bank."
+  },
+  "M0004-000657": {
+    "id": "M0004-000657",
+    "name": "Galaxy 5000 (U) [b3][o1].nes",
+    "sha256": "dbd12e0939033613d33b13e5b2d900d07a407e04d276907b8b8617890fcb5811",
+    "verdict": "BAD_ROM",
+    "actual_bytes": 262287,
+    "minimum_declared_ines_bytes": 262160,
+    "nominal_vector_offset": 131082,
+    "vector_displacement_bytes": 34,
+    "original_stored_vector_offset": 131116,
+    "descriptor_mapped_original_vector": "746976697369",
+    "same_lineage_fixed_bank_vector": "96fe00f48fff",
+    "unchanged_cartridge_cpu": {
+      "load": "accepted",
+      "mapped_vector": "746976697369",
+      "actual_reset": "$6976",
+      "initial_real_fetches": [
+        [
+          24,
+          "$6976",
+          "$00"
+        ],
+        [
+          45,
+          "$6973",
+          "$00"
+        ],
+        [
+          66,
+          "$6973",
+          "$00"
+        ],
+        [
+          87,
+          "$6973",
+          "$00"
+        ],
+        [
+          108,
+          "$6973",
+          "$00"
+        ],
+        [
+          129,
+          "$6973",
+          "$00"
+        ],
+        [
+          150,
+          "$6973",
+          "$00"
+        ],
+        [
+          171,
+          "$6973",
+          "$00"
+        ]
+      ],
+      "instruction_count": 48,
+      "trace_sha256": "da847b28e7f103d3cd4ebd1b81bcba656ff421a91a6811636ea94cdbd67e8d8b"
+    },
+    "independent_controls": [
+      {
+        "id": "M0004-000659",
+        "name": "Galaxy 5000 (U) [o1].nes",
+        "sha256": "4ca1efa0d75cdf88aec2cd2d09e85fac98024ffdfbc6996a505cdce2ab17df5a",
+        "size": 262287,
+        "program_common_prefix": 70234,
+        "exact_unique_64byte_blocks_at_vector_delta": 2094,
+        "file_payload_offsets_in_selected_deltas": [
+          [
+            34,
+            2094,
+            71168,
+            262208
+          ],
+          [
+            0,
+            995,
+            0,
+            70208
+          ]
+        ],
+        "real_cpu": {
+          "load": "accepted",
+          "mapped_vector": "96fe00f48fff",
+          "actual_reset": "$f400",
+          "initial_real_fetches": [
+            [
+              24,
+              "$f400",
+              "$78"
+            ],
+            [
+              30,
+              "$f401",
+              "$a2"
+            ],
+            [
+              36,
+              "$f403",
+              "$8e"
+            ],
+            [
+              48,
+              "$f406",
+              "$8e"
+            ],
+            [
+              60,
+              "$f409",
+              "$ca"
+            ],
+            [
+              66,
+              "$f40a",
+              "$9a"
+            ],
+            [
+              72,
+              "$f40b",
+              "$a2"
+            ],
+            [
+              78,
+              "$f40d",
+              "$2c"
+            ]
+          ],
+          "instruction_count": 48,
+          "trace_sha256": "5f5e8cbe56511449e0f7903cb8b978dcf485f3e596867fc0ddf10d02c88f82ec"
+        }
+      },
+      {
+        "id": "M0004-000660",
+        "name": "Galaxy 5000 (U).nes",
+        "sha256": "9d5a7003705438e7b006f99910e64044230b971f5066d449a414f1b672bb384e",
+        "size": 262160,
+        "program_common_prefix": 70234,
+        "exact_unique_64byte_blocks_at_vector_delta": 2092,
+        "file_payload_offsets_in_selected_deltas": [
+          [
+            34,
+            2092,
+            71168,
+            262080
+          ],
+          [
+            0,
+            995,
+            0,
+            70208
+          ]
+        ],
+        "real_cpu": {
+          "load": "accepted",
+          "mapped_vector": "96fe00f48fff",
+          "actual_reset": "$f400",
+          "initial_real_fetches": [
+            [
+              24,
+              "$f400",
+              "$78"
+            ],
+            [
+              30,
+              "$f401",
+              "$a2"
+            ],
+            [
+              36,
+              "$f403",
+              "$8e"
+            ],
+            [
+              48,
+              "$f406",
+              "$8e"
+            ],
+            [
+              60,
+              "$f409",
+              "$ca"
+            ],
+            [
+              66,
+              "$f40a",
+              "$9a"
+            ],
+            [
+              72,
+              "$f40b",
+              "$a2"
+            ],
+            [
+              78,
+              "$f40d",
+              "$2c"
+            ]
+          ],
+          "instruction_count": 48,
+          "trace_sha256": "5f5e8cbe56511449e0f7903cb8b978dcf485f3e596867fc0ddf10d02c88f82ec"
+        }
+      }
+    ],
+    "reason": "The real MMC3 reset vector is 34 bytes beyond its declared PRG position; the mapped slot instead consists of printable game text and branches to RAM."
+  },
+  "M0004-000605": {
+    "id": "M0004-000605",
+    "name": "Final Fighty (Hack) [b1].nes",
+    "sha256": "6dbf82fbf4e973de40ceb3453fc82015a99c586f1aeb950fbeefe8e5b773b94e",
+    "verdict": "BAD_ROM",
+    "actual_bytes": 236363,
+    "minimum_declared_ines_bytes": 262160,
+    "nominal_vector_offset": 131082,
+    "vector_displacement_bytes": 68629,
+    "original_stored_vector_offset": 199711,
+    "descriptor_mapped_original_vector": "1098980f80ff",
+    "same_lineage_fixed_bank_vector": "00c000fe3bc1",
+    "unchanged_cartridge_cpu": {
+      "load": "rejected",
+      "trace_sha256": "43565e0c03d557c185da1a98e1fce44168457426627497754c21e8e58c22c7ca"
+    },
+    "independent_controls": [
+      {
+        "id": "M0004-001291",
+        "name": "Mighty Final Fight (U).nes",
+        "sha256": "c5700955d6fe4a800b04f9ce7ce1973cb19f9649695a53e55214a23e7e7c48fc",
+        "size": 262160,
+        "program_common_prefix": 25016,
+        "exact_unique_64byte_blocks_at_vector_delta": 20,
+        "file_payload_offsets_in_selected_deltas": [
+          [
+            0,
+            361,
+            0,
+            24960
+          ],
+          [
+            32920,
+            179,
+            60160,
+            93504
+          ],
+          [
+            22033,
+            162,
+            36800,
+            57984
+          ],
+          [
+            56929,
+            66,
+            94464,
+            119232
+          ],
+          [
+            11411,
+            44,
+            26048,
+            36736
+          ],
+          [
+            68629,
+            20,
+            124736,
+            141888
+          ]
+        ],
+        "real_cpu": {
+          "load": "accepted",
+          "mapped_vector": "00c000fe3bc1",
+          "actual_reset": "$fe00",
+          "initial_real_fetches": [
+            [
+              24,
+              "$fe00",
+              "$78"
+            ],
+            [
+              30,
+              "$fe01",
+              "$d8"
+            ],
+            [
+              36,
+              "$fe02",
+              "$a9"
+            ],
+            [
+              42,
+              "$fe04",
+              "$8d"
+            ],
+            [
+              54,
+              "$fe07",
+              "$a9"
+            ],
+            [
+              60,
+              "$fe09",
+              "$8d"
+            ],
+            [
+              72,
+              "$fe0c",
+              "$a2"
+            ],
+            [
+              78,
+              "$fe0e",
+              "$8e"
+            ]
+          ],
+          "instruction_count": 48,
+          "trace_sha256": "743afcae82be537096bbb75e52fe369edb7fde11f9bd694ff563f1c22c3c5abd"
+        }
+      },
+      {
+        "id": "M0004-001281",
+        "name": "Mighty Final Fight (J).nes",
+        "sha256": "bd160df1958b59ebc11fe5ea2368dae54e42ae36b872e1e8ce53a618a468e532",
+        "size": 262160,
+        "program_common_prefix": 194,
+        "exact_unique_64byte_blocks_at_vector_delta": 18,
+        "file_payload_offsets_in_selected_deltas": [
+          [
+            0,
+            285,
+            0,
+            24960
+          ],
+          [
+            32920,
+            154,
+            60160,
+            93504
+          ],
+          [
+            22033,
+            143,
+            44864,
+            57984
+          ],
+          [
+            56929,
+            43,
+            94464,
+            115968
+          ],
+          [
+            68629,
+            18,
+            131136,
+            141888
+          ],
+          [
+            11452,
+            12,
+            33792,
+            34880
+          ],
+          [
+            11411,
+            8,
+            26048,
+            33152
+          ]
+        ],
+        "real_cpu": {
+          "load": "accepted",
+          "mapped_vector": "00c000fe3bc1",
+          "actual_reset": "$fe00",
+          "initial_real_fetches": [
+            [
+              24,
+              "$fe00",
+              "$78"
+            ],
+            [
+              30,
+              "$fe01",
+              "$d8"
+            ],
+            [
+              36,
+              "$fe02",
+              "$a9"
+            ],
+            [
+              42,
+              "$fe04",
+              "$8d"
+            ],
+            [
+              54,
+              "$fe07",
+              "$a9"
+            ],
+            [
+              60,
+              "$fe09",
+              "$8d"
+            ],
+            [
+              72,
+              "$fe0c",
+              "$a2"
+            ],
+            [
+              78,
+              "$fe0e",
+              "$8e"
+            ]
+          ],
+          "instruction_count": 48,
+          "trace_sha256": "743afcae82be537096bbb75e52fe369edb7fde11f9bd694ff563f1c22c3c5abd"
+        }
+      }
+    ],
+    "reason": "Malformed below-minimum iNES image (25,797 bytes short); corresponding program blocks grow progressively displaced and the real same-lineage fixed-bank vectors lie 68,629 bytes after the declared vector slot."
+  }
+}

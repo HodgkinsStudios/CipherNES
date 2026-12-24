@@ -1,0 +1,41 @@
+{
+  "stable_id": "M0019-000091",
+  "sha256": "32e0ac6ca3b91f6339054ff4ca3866b57e8fefac82327d936e1771cdf1c044d0",
+  "original_size": 524301,
+  "declared_size": 524304,
+  "mapper": 19,
+  "trainer": false,
+  "controls": [
+    {
+      "stable_id": "M0019-000089",
+      "sha256": "15582f19b2744bf28242e99547f98816f0354702512246d3c90b34eadef9e264",
+      "ledger_status": "PASS"
+    },
+    {
+      "stable_id": "M0019-000093",
+      "sha256": "8a327a10932e3c9d1639056fb6baabe0f0ac7ff1f4193884a41be322bc72ba20",
+      "ledger_status": "PASS"
+    }
+  ],
+  "prg_bytes_inferred": 262141,
+  "prg_bytes_declared": 262144,
+  "chr_bytes_from_exact_boundary": 262144,
+  "chr_start_file_offset_observed": 262157,
+  "chr_start_file_offset_declared": 262160,
+  "chr_match_reference_1_bytes": 262144,
+  "chr_match_reference_2_bytes": 262143,
+  "unshifted_equal_prg_prefix_bytes": 10688,
+  "shifted_equal_prg_suffix_start_file_offset": 136700,
+  "shifted_equal_prg_suffix_bytes": 125457,
+  "all_six_vector_bytes_align_only_with_early_boundary_in_original": true,
+  "loader_result": [
+    "1",
+    "0",
+    "3",
+    "19",
+    "524301",
+    "524304"
+  ],
+  "original_status": "LOAD_FAIL",
+  "new_status": "BAD_ROM"
+}

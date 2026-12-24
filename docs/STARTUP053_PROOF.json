@@ -1,0 +1,61 @@
+{
+  "tag": "STARTUP053",
+  "previous": "STARTUP052",
+  "headline": "Three cartridge defects proved with native reset/JAM and independent startup references",
+  "last_qualified_production_engine": "STARTUP047",
+  "prior_capsule_sha256": "9b6851eaf202f31eda150d7589247984336783e25d144f85e825ffe04c1c0f60",
+  "prior_source_sha256": "7663f1f27876e367587845f95f950e846b4998d7a7559fe77aaf7ee118575a61",
+  "expected_prior_counts": {
+    "PASS": 10079,
+    "BAD_ROM": 597,
+    "INCONCLUSIVE": 104,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0001-000375",
+      "original_filename": "Bio Miracle Bokutte Upa (J) [hM01][b1].nes",
+      "sha256": "cc98e46abe60d180ca6bf9e78a560297f6ebe03cecfff89ebe17ed9516acd6b1",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The unchanged archive starts at unpopulated $656E; its interrupt vectors also lead into empty lower memory. The original repeatedly executes BRK in both cold profiles. Its 128 KiB program contains no complete authentic 8 KiB program bank of the photographed Konami VRC4 cartridge; 120,730 same-position bytes differ. Installing only the archive program on the independently photographed, checksum-matched normal board retains all 18 blank frames and matching audio. The ordinary physical reference reaches its genuine title; independent Nestopia loads the broken archive but displays no title."
+    },
+    {
+      "stable_id": "M0004-002241",
+      "original_filename": "Teenage Mutant Ninja Turtles (J) [b1].nes",
+      "sha256": "7e1653119e71cb44301e291e612bcc16c00c8fcf744d08a6d74681490859aa17",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This exact MMC3-tagged archive reaches hardware CPU JAM: executed program byte $12 at CPU $8735 in both cold profiles leaves it latched at $8736. Its program differs at 279 positions from the checksum-authenticated retail VRC4 release. Moving the archived program alone onto the original board layout separately reaches a literal CPU JAM, with all 18 native blank frames and matching audio. The authentic physical image reaches the Japanese title and first stage, despite sharing reset address $FD86. Independent Nestopia reproduces a blank archived build while the authentic image displays the genuine artwork."
+    },
+    {
+      "stable_id": "M0000-001356",
+      "original_filename": "Rockman 3 - Dr. Wily no Saigo! (J) [hFFE][b1].nes",
+      "sha256": "82dc8fa876264ab2ec47c1a568f8455a913a56062218393efc883ec3b92d5f9b",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact header declares no trainer and maps reset $0000, entering an empty internal-RAM BRK loop. Physical Capcom CRCs 1D2E5018 and 36F3CE63 certify the genuine 256 KiB program and 128 KiB graphics. Twelve initial authentic 8 KiB program banks are stored 512 bytes later than declared. None of the other twenty whole program banks or sixteen whole graphics banks appears, and the trailing 32 KiB repeats. A private geometry comparison using the available partial program on the normal board reproduces all 18 blank frames and silent PCM without guessing missing program bytes. The verified licensed image reaches the real Rockman 3 title and stage select."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/SAFE_EXACT_PUBLIC_FILE_AUTHORED_EQUIVALENTS.json": "2de5921a4893868638d9ffe2f4a3a5e7a6e863ab16feabb590bd4db86467f0e2",
+    "qualified-evidence/SAFE_HOME_BREW_ORDINARY_CPU_PPU_AND_CONTROLLER_EVIDENCE.json": "2be46ce751546f709cf63b5624ca7a9e917e22e00eb603ec954cef10eac0233b",
+    "qualified-evidence/SAFE_INDEPENDENT_NESTOPIA_PRIMARY_FILE_COMPARISON.json": "6ed6cfc3da621e9119de32eb963a66e4e5729670861c12ca707adddee91adb06",
+    "qualified-evidence/SAFE_INSTRUCTION_STOP_AFTER_PHYSICAL_RECIPROCAL.json": "99f0978dc0ed27b2fad9783f0c3f9863a260d41fa1ce71929a8c603855ca6d75",
+    "qualified-evidence/SAFE_ORDINARY_CADILLAC_SOURCE_LAYOUT_AND_RECIPROCAL.json": "cd1bb052f11cbd9419280ef7b3610377acacb6c87e54c37774f006ebb27bd2c1",
+    "qualified-evidence/SAFE_ORDINARY_NATIVE_RESET_AND_JAM_PROVENANCE.json": "17d4fc7c0c4500f1745512c51f757df731d3beb93883b4c60260b60e77978aff",
+    "qualified-evidence/SAFE_PHYSICAL_CADILLAC_AND_KONAMI_NATIVE_FOLLOWUP.json": "2416675246cd105671b671632a4426bd17ced49867498bc2deccd0da3e3d947f",
+    "qualified-evidence/SAFE_PHYSICAL_CAPCOM_ORDINARY_ROCKMAN3_PARTITION_PROOF.json": "8873a43a484bb193a1c90432f8d7a4d8da50697d76cf87aac1de68545c5ec8a8"
+  },
+  "qualified_source_changes": {},
+  "held_summary": "Nestopia was extracted only to private scratch from its public SHA-256-pinned Debian package. Its public API ran 22 exact ordinary inputs, including four authentic controls, and six additional memory-profile runs. These comparisons are not hardware certification. Jumpy, The Duel, both Mouser builds, Scroll and PasoFami received separate passive CPU/PPU and ordinary input observations. PasoFami shows genuine moving sprites and audio but material background differences from independent renderers; no hack to suppress real PPU bus behavior. The stored Cadillac has duplicated leading graphics blocks instead of a valid program but a private diagnostic using only its displaced code and patterns reveals the real title, with partial graphic parity. Because this precise archive format lacks independent documentation, no promotion, metadata fix, or BAD verdict is claimed for Cadillac. Diagnostics remain paused; earlier 147/147 was on the unchanged engine.",
+  "checkpoint": "STARTUP053",
+  "counts": {
+    "PASS": 10079,
+    "INCONCLUSIVE": 101,
+    "BAD_ROM": 600,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 104,
+    "LOAD_FAIL": 0
+  }
+}

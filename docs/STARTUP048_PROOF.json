@@ -1,0 +1,108 @@
+{
+  "tag": "STARTUP048",
+  "previous": "STARTUP047",
+  "headline": "nine exact archive defects with native reset or reciprocal proof",
+  "last_qualified_production_engine": "STARTUP047",
+  "prior_capsule_sha256": "6c215726d2ee685b1f107e5fb51c2fd1009e6381361162933fe12df256876736",
+  "prior_source_sha256": "91e2b0aaee126ace462ec6764dbf9e85540c465fe647f3fed164cd5773e083f9",
+  "expected_prior_counts": {
+    "PASS": 10079,
+    "INCONCLUSIVE": 132,
+    "BAD_ROM": 569,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0004-000402",
+      "original_filename": "Digital Devil Monogatari - Megami Tensei (J) (J) [hM04][b5].nes",
+      "sha256": "88ecacbcf1341a5af682acef49ff086604d22593ba1619bab8e5aedb8a6414f8",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The declared MMC3 conversion starts from uninitialized NES CPU RAM at $03A2, not installed program ROM. In every ordinary cold profile the first fetched value is BRK ($00), and none of 48-frame CPU/display observations or 11 longer native observations ever reaches the scene. The checksum-matched program chip from the documented NAMCOT-3446 hardware contains a $C000 reset; an exact independently booting family control also resets into its program at $C000. This is a defect of this exact converted archive, not a defect report against the physical game."
+    },
+    {
+      "stable_id": "M0004-000404",
+      "original_filename": "Digital Devil Monogatari - Megami Tensei (J) [hM04][b1].nes",
+      "sha256": "c554829c10d1d6a84436f6faf3d3598ae64382e7d23caf1d5874f59c6f433540",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The declared MMC3 conversion resets to volatile NES CPU RAM at $060A, which is not the trainer’s ordinary cartridge work-RAM position. The first fetch is $00 in zero-RAM mode and $FF in default/patterned mode; no valid resident program or title appears in either short startup traces or the longer independent normal run. The authentic NAMCOT-3446 program chip contains the $C000 reset, also verified in the working same-title emulator control. This is a defect of the supplied conversion."
+    },
+    {
+      "stable_id": "M0004-000406",
+      "original_filename": "Digital Devil Monogatari - Megami Tensei (J) [hM04][b4].nes",
+      "sha256": "1903fbfa09d1dd9f53d07402e7c7ef22228f29fd8c445ddc1434b2ce8e60a66e",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This longer archive independently matches the exact smaller malformed conversion as a file prefix, before its appended trailer. Normal current native load reads both reset-vector bytes to select volatile CPU RAM $03A2, with first opcode BRK ($00) in all cold runs and no authored scene in 11 longer observations. The appended bytes do not change that fixed reset vector. The physically checksummed NAMCOT-3446 program chip and separate working comparison both use $C000."
+    },
+    {
+      "stable_id": "M0000-001024",
+      "original_filename": "Mario W-256 (SMB1 Hack) [b1].nes",
+      "sha256": "8be7504ae97d3c8f062561530a8fa31669b5cc96f2fc7efe918e21b274031051",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This exact standalone NROM-shaped file resets to uninitialized internal CPU RAM $0402 and has no trainer or device to put code there. On actual native file loading, the first byte is BRK ($00) in Auto, zero and patterned cold profiles; all 11 longer snapshots remain blank. Two independently checksum-verified working Mario W-256 archive revisions instead dispatch into program ROM at $8000. This does not classify each modified version by its label."
+    },
+    {
+      "stable_id": "M0000-001026",
+      "original_filename": "Mario W-256 (SMB1 Hack) [b3].nes",
+      "sha256": "c8073aec9ecee9d207af95cc50fda7f7c4b4fad97d4231e6b0007246d304435c",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This exact larger NROM-shaped file independently directs reset into uninitialized internal CPU RAM $0402. It fetches BRK ($00) there under each measured profile, and its own longer native boot remains blank in 11 observations. The extra trailing bytes and differences from the shorter variant do not supply executable CPU RAM at reset. Independently verified working controls for the same hack family start at $8000."
+    },
+    {
+      "stable_id": "M0001-000396",
+      "original_filename": "Blaster Master (U) [b3].nes",
+      "sha256": "170edba55eaf05c324f133b0c59f95da42de5527a521edb788fd9951f3a3c815",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The supplied program is scrambled with invalid fixed reset $FFFF rather than $FFF4. On both cold profiles, either the complete suspect program or only its final 16 KiB recreates every blank frame on the independently working Blaster Master cartridge. Installing only the healthy program in a diagnostic view restores recognizable startup positions but preserves severe independent graphics corruption from the suspect image. The intact exact control reaches the genuine title and scene normally."
+    },
+    {
+      "stable_id": "M0004-002495",
+      "original_filename": "Werewolf - The Last Warrior (U) [b2].nes",
+      "sha256": "461d4e537de6d7b63786523b08b5329ed7a4e96e0475c7e974912a766fe7d835",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This exact archive deviates at 118,529 program and 117,494 graphics byte positions from its working same-title control, with displaced program anchors and changed fixed reset. Independently transplanting either the complete archive program or only its final 16 KiB reproduces all nine native blank frames on the healthy board in each cold profile. Restoring the clean program revives the normal program route but leaves severe repeated-tile corruption because the separately damaged graphics are still in the diagnostic control."
+    },
+    {
+      "stable_id": "M0001-001494",
+      "original_filename": "Kujaku Ou (J) [b1].nes",
+      "sha256": "141d7c771d196e5340204cc52928999d4815b8a57c571dae514b807c76712555",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact archive has identical CHR data but shifted program anchors, in particular 542 unique matched anchors displaced by 692 bytes, and a different fixed reset vector. Both the whole archived program and its final 16 KiB individually reproduce all nine blank original frames on the known-good board on each cold profile. The clean comparison independently reaches the genuine Push Start sequence. Keeping the old archive’s separate metadata while restoring only program still does not boot, so that diagnostic does not establish a repair."
+    },
+    {
+      "stable_id": "M0007-000131",
+      "original_filename": "Wheel of Fortune Family Edition (U) [b1].nes",
+      "sha256": "98fdc1d2d2653e7fb1bb64c3941634196c8b8a79257e8c4f565ff5e041ca1cdc",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This exact Wheel archive has identical CHR but a substantially displaced program and fixed reset $FFFF rather than $FF90. In both cold profiles the whole affected program reproduces all nine blank frames on a verified healthy board; substituting the reference program matches the genuine studio, title and menu at all nine frame points. A last-bank-only control still shows part of the introduction before failing, so the proof is for the complete bad program, not a claim that the last bank reproduces every symptom."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/M0007-000131_SAFE_NATIVE_RECIPROCALS.json": "58f6fb8d55b9cbbde50b11a2c6e9823e5ed430606e671597fc36f85dbe18671a",
+    "qualified-evidence/M0004-002495_SAFE_NATIVE_RECIPROCALS.json": "3886cec46679c653d6bff75272d866f579428d90414f7d9ed0cd079800f2da56",
+    "qualified-evidence/SAFE_YODA_NEGATIVE_CAUSAL_FINDINGS.json": "dd2a71a43fa937f3ce651f1b6c06c1279647f4edcb3852fe9fcf041f791e8c28",
+    "qualified-evidence/M0001-000396_SAFE_NATIVE_RECIPROCALS.json": "21c27421590584b205b34dbb06c53c431cb50916a498c6bb83e7de4238c97b5f",
+    "qualified-evidence/SAFE_CPU_RESET_AND_LONG_BOOT_PROOFS.json": "2d960ddb98f1c5e580869f74277a8bc727e6957259cd4be87364640daf745a33",
+    "qualified-evidence/M0001-001494_SAFE_NATIVE_RECIPROCALS.json": "0c1577d1b34ee75bff994f72d34f8d98e05fea346c5561a49b75b71a560c47d6",
+    "qualified-evidence/PARTIAL_COMMERCIAL_DEFAULT_REPLAY.json": "52b38cf5dc256629ea0a855dd8fa7a18f26ca346eab5f4206eebba883ea91905"
+  },
+  "qualified_source_changes": {},
+  "held_summary": "No core source changes. Latest qualified STARTUP047 engine and 147/147 AccuracyCoin remain in force. Return of Yoda stays GRAPHICS_FAIL: no out-of-range CHR fetches at startup; neither an authentic sibling’s final 16 KiB nor zero-fill changes its native output. All four captured name-table pages match the healthy base at that phase while the actual rendered pattern bytes differ. Original authored artwork is not assumed defective without an exact author baseline. Other draft observations have no change of verdict. The DIAG042 branch remains untouched.",
+  "checkpoint": "STARTUP048",
+  "counts": {
+    "PASS": 10079,
+    "INCONCLUSIVE": 123,
+    "BAD_ROM": 578,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 126,
+    "LOAD_FAIL": 0
+  }
+}

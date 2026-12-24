@@ -1,0 +1,87 @@
+{
+  "tag": "STARTUP075",
+  "previous": "STARTUP074",
+  "headline": "Qualified two real startup outcomes and identified two reproducible graphics failures",
+  "last_qualified_production_engine": "STARTUP075",
+  "prior_capsule_sha256": "6f5c78eddb32958cfc53dd70ec39db801fc1dc1a98a28374238f7715824671b9",
+  "prior_source_sha256": "50c55c75246d253030ae4f1ed23c22ef40f79caa22465f1f9d79b56124a05578",
+  "expected_prior_counts": {
+    "PASS": 10087,
+    "BAD_ROM": 625,
+    "INCONCLUSIVE": 67,
+    "GRAPHICS_FAIL": 4
+  },
+  "qualified_source_changes": {
+    "CipherNES/CipherNES_Core/Mappers/LegacyEmbeddedProfiles.h": {
+      "path": "verified-evidence/LegacyEmbeddedProfiles.h",
+      "baseline_sha256": "b82e596050ca245a88eaac43fc7ebc6395b0ed3739efd7b162f1aa5193b61278",
+      "candidate_sha256": "8b0bfdc286c7080470c83af1ae75ef924c64a2d1bbc45b766b9c13a1ba6e30b6"
+    }
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0251-000001",
+      "sha256": "a3d68ece75f009133e8b9c8210d95cb50cc4a00aaef9c1d7629fb9b48c9eb935",
+      "original_filename": "Super 8-in-1 99 King Fighter [p1].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The complete original arcade compilation is normalized by its exact verified archival identity. Splitting its own PRG and reversing the identified CHR bank permutation yields the independently catalogued complete SC-01 chip digests without changing a byte. Four ordinary file/memory and cold-start routes match the expected native video and PCM, the eight-way menu cursor moves on input, and selecting game 2 reaches its separate working options menu. Eleven mutated/length controls remain unchanged. Catalog references are corroborative, not physical cartridge certification."
+    },
+    {
+      "stable_id": "M0001-002042",
+      "sha256": "abe0bf1639272712bddffee99f75eda7eeb740cbf2a9e5cc6c784173e6520747",
+      "original_filename": "Return of Yoda (Zelda 2 Hack).nes",
+      "previous_status": "GRAPHICS_FAIL",
+      "new_status": "PASS",
+      "evidence": "Startup equivalent by actual gameplay only; severe title, selection, and name-entry graphics remain broken. Normal controller inputs from cold boot open name registration and start a real game: a movable character crosses the palace, exits, and walks across the coherent outdoor map. Idle controls do not traverse those scenes. Independent file and anonymous-memory replays match at all 29 observations, cumulative audio and framebuffer through frame 1289. This is not a clean-title, full-graphics or full-playthrough claim."
+    },
+    {
+      "stable_id": "M0000-001102",
+      "sha256": "40bf806b2cf9021b8d6f4ae5a367fd5d6d94780010af4077c4409d789c425c37",
+      "original_filename": "Mouser (Beta 1.0) (PD).nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "GRAPHICS_FAIL",
+      "evidence": "The exact original program’s own video requests spell MOUSER BETA and TONY YOUNG when interpreted as a logical tile plane, but normal cartridge-file and anonymous-memory runs across both cold RAM profiles never display that recognizable result. Of 1,104 transfers, 895 occur on visible or prerender scanlines during rendering; the picture is not retried. The independent renderer also missed the title. This is a startup graphics mismatch, not proof of a bad dump or a reason for a game-specific fix."
+    },
+    {
+      "stable_id": "M0000-001220",
+      "sha256": "3341e1506174087e2f67b80ba6030af92c17093363d2ce24ccd14ff49e255215",
+      "original_filename": "PasoFami Demo 2 (TwinBee) (PD).nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "GRAPHICS_FAIL",
+      "evidence": "Sprites animate, but the exact TwinBee demonstration’s intended landscape is visibly scrambled in unmodified native execution. Ordinary file and anonymous-memory boot runs agree through 180 frames; 1,917 of 2,080 requested background writes occur during rendering. Across reviewed samples 762 of 960 nametable tiles and 57 of 64 attributes differ from the coherent offline interpretation of requested transfers. The latter is a diagnostic reference, not a successful boot or proof of defective bytes."
+    }
+  ],
+  "evidence_files": {
+    "verified-evidence/QUALIFICATION.json": "8bc291b3d8a48de2c55719cb49d8a302f77fbee82eb4f469a645462c5748ba86",
+    "verified-evidence/ORDINARY_ASSERTION_RESULTS.json": "22ad36ac28d76e2ccf0942324a6a87c3430804a88a832d7ebcc90052caa7cbd4",
+    "verified-evidence/SHARD5_REPORT.md": "f240cc4c31804f46bb399c74057054323cc2d46501f13ace5e67db5eacd704dc",
+    "verified-evidence/PASOFAMI_EVIDENCE.json": "39c56bf2475d364f85ee7ec2f1928fef2aef890d42e43cbf8dd553dce9873623",
+    "verified-evidence/yoda-menu-route.cpp": "4b1da9041f0ee8b88b19705137a0686f8c0d3744fe7cb1fc6b02773dea1bc2db",
+    "verified-evidence/yoda-extended-inputs.txt": "e566b003d0f4efc47eef093cbc84aa6a616f6ceb9c00aea98ef20609e9bde535",
+    "verified-evidence/YODA_SAFE_VERIFICATION.json": "88f2787cbe23c7ab6752915521bbd82f03c2fb209a390ee40c066c87d9f828f8",
+    "verified-evidence/SHARD3_HANDOFF.md": "4d6876fd587bc99691729a4f6259a8b03c14a88a53c723e39d3c6a4ed6f82f3e",
+    "verified-evidence/M0000-001102-logical.json": "755333af2488143207f3807d6ea57ccd4fe44993033b5ae1819214b7a2df739a",
+    "verified-evidence/native_route_test.cpp": "bf63bec2fa5e1093279a7bf0fcb7139da595916a80fb446d3eed150271104cfc",
+    "verified-evidence/sc01_archival_layout_candidate.patch": "e7c5a6e262aff437191a8b0bd6c1a6de775f26ecc9e75ccafd49b80d2317af9c",
+    "verified-evidence/SC01_CANDIDATE_ROUTES.json": "ee66484816db73f0e7c933a529b136dfc4390b0509275a184d18367315ddf2f6",
+    "verified-evidence/SAFE_M0251_PHYSICAL_IDENTITY.json": "ba9cc782b2ec63c55498f32e3fe030d878f4c6e75bac2f938a56063bf9f74dc7",
+    "verified-evidence/BASELINE_AND_CAVEATS.md": "cd77424aba4cd3406711212edf25ac7eebfe9c3bce11ac874740d61ebf5345fb",
+    "verified-evidence/verify_and_prepare.py": "6b766c7c7755a9b576e16ea84bc48c7c802ee0428a1f56e522e4206fde8af675",
+    "verified-evidence/CipherNES_STARTUP074_SixWorker_Evidence_20261222.zip": "cfe8bd9e130b4c43773cbbea52b98dcb2bbdfe5c766b8582c369150272a67547",
+    "verified-evidence/verify_with_rebuilt_header_consumers.py": "60aaca9fea948d1a86d29847d9bc8f83d88163b58756bcf37db18e737b2023ab",
+    "verified-evidence/LegacyEmbeddedProfiles.h": "8b0bfdc286c7080470c83af1ae75ef924c64a2d1bbc45b766b9c13a1ba6e30b6"
+  },
+  "held_summary": "Only the named startup scope was tested. The Return of Yoda menu-rendering defect remains known. Mouser and PasoFami remain unresolved graphics cases, not bad dumps. Demo Boy II is deferred for the separate Game Boy subsystem. The paused diagnostic lane is preserved; no authentication or protection path was investigated, no commercial media or binaries included and no GitHub changes.",
+  "checkpoint": "STARTUP075",
+  "counts": {
+    "PASS": 10089,
+    "BAD_ROM": 625,
+    "INCONCLUSIVE": 64,
+    "GRAPHICS_FAIL": 5,
+    "OPEN": 69,
+    "ACTIONABLE_OPEN": 68,
+    "USER_DEFERRED": 1,
+    "LOAD_FAIL": 0
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "checkpoint": "STARTUP033",
+  "prior": "STARTUP032",
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-001177",
+      "original_filename": "Othello (J) (FDS Hack).nes",
+      "sha256": "24293bf81984dc8c9b501433b98ef359e5777b8b25754a834e0385a2474782b0",
+      "previous_status": "GRAPHICS_FAIL",
+      "new_status": "BAD_ROM",
+      "evidence": "The declared NROM/CNROM cartridge contains a copy of FDS boot firmware (8,166 of 8,192 bytes match the authenticated BIOS), not a functioning standalone conversion. Its own boot program requires the absent FDS disk-adapter interface. In both ordinary cold profiles it reads open bus at $4032 321,145 times and never reads disk data at $4031. The observed screen is from boot firmware, not the game. A separate native FDS-device control confirms the required disk-status decoding is absent from the archived cartridge board. Bad as this exact standalone cartridge image; this does not classify any original FDS disk as bad."
+    },
+    {
+      "stable_id": "M0000-001423",
+      "original_filename": "Soccer (J) (FDS Hack).nes",
+      "sha256": "4ff11337f285ee61dba6879f1baa67994bd09c78daac0b4f758699dbd376e913",
+      "previous_status": "GRAPHICS_FAIL",
+      "new_status": "BAD_ROM",
+      "evidence": "The declared NROM/CNROM cartridge contains a copy of FDS boot firmware (8,166 of 8,192 bytes match the authenticated BIOS), not a functioning standalone conversion. Its own boot program requires the absent FDS disk-adapter interface. In both ordinary cold profiles it reads open bus at $4032 321,145 times and never reads disk data at $4031. The observed screen is from boot firmware, not the game. A separate native FDS-device control confirms the required disk-status decoding is absent from the archived cartridge board. Bad as this exact standalone cartridge image; this does not classify any original FDS disk as bad."
+    },
+    {
+      "stable_id": "M0000-001597",
+      "original_filename": "Super Mario Bros. (J) (FDS Hack).nes",
+      "sha256": "66367a875bb31acbcef128ec68e5ce59936af71e68d748a9c21ff91b22d76798",
+      "previous_status": "GRAPHICS_FAIL",
+      "new_status": "BAD_ROM",
+      "evidence": "The declared NROM/CNROM cartridge contains a copy of FDS boot firmware (8,166 of 8,192 bytes match the authenticated BIOS), not a functioning standalone conversion. Its own boot program requires the absent FDS disk-adapter interface. In both ordinary cold profiles it reads open bus at $4032 321,145 times and never reads disk data at $4031. The observed screen is from boot firmware, not the game. A separate native FDS-device control confirms the required disk-status decoding is absent from the archived cartridge board. Bad as this exact standalone cartridge image; this does not classify any original FDS disk as bad."
+    },
+    {
+      "stable_id": "M0000-001790",
+      "original_filename": "Volleyball (J) (FDS Hack).nes",
+      "sha256": "424fb23e64c96aff70e9fb3d7f27b8c6e023048ae25c07b43fc13800aca75c17",
+      "previous_status": "GRAPHICS_FAIL",
+      "new_status": "BAD_ROM",
+      "evidence": "The declared NROM/CNROM cartridge contains a copy of FDS boot firmware (8,166 of 8,192 bytes match the authenticated BIOS), not a functioning standalone conversion. Its own boot program requires the absent FDS disk-adapter interface. In both ordinary cold profiles it reads open bus at $4032 321,145 times and never reads disk data at $4031. The observed screen is from boot firmware, not the game. A separate native FDS-device control confirms the required disk-status decoding is absent from the archived cartridge board. Bad as this exact standalone cartridge image; this does not classify any original FDS disk as bad."
+    },
+    {
+      "stable_id": "M0003-000569",
+      "original_filename": "Smash Ping Pong (J) (FDS Hack).nes",
+      "sha256": "7f307a53d5704ae3e5291cf665b041767e2f26ef5b325377499ba79f08311254",
+      "previous_status": "GRAPHICS_FAIL",
+      "new_status": "BAD_ROM",
+      "evidence": "The declared NROM/CNROM cartridge contains a copy of FDS boot firmware (7,991 of 8,192 bytes match the authenticated BIOS), not a functioning standalone conversion. Its own boot program requires the absent FDS disk-adapter interface. In both ordinary cold profiles it reads open bus at $4032 321,145 times and never reads disk data at $4031. The observed screen is from boot firmware, not the game. A separate native FDS-device control confirms the required disk-status decoding is absent from the archived cartridge board. Bad as this exact standalone cartridge image; this does not classify any original FDS disk as bad."
+    },
+    {
+      "stable_id": "M0017-000005",
+      "original_filename": "Crawlin (PD) [b1].nes",
+      "sha256": "3d2b711b83e50c4e54b3ca14d23e11e55f3d8296f5675c4310f5a67fb48dec71",
+      "previous_status": "LOAD_FAIL",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact Mapper 17 file contains 1 MiB of PRG, including 104 distinct 8 KiB pages, not a mirrored 512 KiB file. The documented physical SMC-801 only decodes 64 such pages. The archive's stated reset arrangement also points into a blank page instead of its retained DMC audio start routine. Both ordinary loaders and the actual desktop executable reject it. This exact container fails its declared physical board format; the evidence does not claim to identify or rule out an undocumented emulator-only format."
+    }
+  ],
+  "exact_evidence": {
+    "standalone_fds_adapter_dependency": {
+      "file": "fds-physical-port-control/FIVE_NROM_CNROM_NO_FDS_ADAPTER_PROOFS.json",
+      "sha256": "3a125aaa24d6d767472dd93bca60389c3cff62bdbcaffcf901f08d9118bbce05",
+      "external_physical_reference": "https://www.nesdev.org/wiki/Famicom_Disk_System#Disk_drive_status_register_($4032)",
+      "hardware_control_is_an_emulator_device_comparison_using_a_synthetic_disk_not_a_bench_measurement": true
+    },
+    "crawlin_max_supported_media": {
+      "file": "crawlin-physical-limit/CRAWLIN_EXACT_PHYSICAL_GEOMETRY.json",
+      "sha256": "8856ed3ba9508be7718f292eaf253c66899ce452865e3a986629f7a837266548",
+      "references": [
+        "https://www.nesdev.org/wiki/INES_Mapper_017",
+        "https://www.nesdev.org/wiki/Super_Magic_Card"
+      ],
+      "declared_diagnostic_not_a_load_pass": true
+    }
+  },
+  "unchanged_source_qualification": {
+    "checkpoint": "STARTUP032",
+    "native_accuracycoin": [
+      147,
+      147,
+      0
+    ],
+    "native_assertions": 124,
+    "desktop_checks": 18
+  },
+  "inconclusive_hold": [
+    "Matrixz Chess has a proved unsafe clear loop but correcting just that loop in the control did not recover the final display; no reclassification yet.",
+    "Return of Yoda CHR physical padded-tail control shows the missing uniform tail does not cause the remaining graphics symptom.",
+    "Exact old mapper19 variants and protected/unverified board layouts retain prior statuses."
+  ],
+  "counts": {
+    "PASS": 10073,
+    "INCONCLUSIVE": 175,
+    "BAD_ROM": 531,
+    "GRAPHICS_FAIL": 4,
+    "OPEN": 179,
+    "LOAD_FAIL": 0
+  }
+}

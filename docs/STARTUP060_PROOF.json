@@ -1,0 +1,34 @@
+{
+  "tag": "STARTUP060",
+  "previous": "STARTUP059",
+  "headline": "Stronger ordinary-hardware comparison for Magic Jewelry, Gryzor and Top Secret; remaining verdicts unchanged",
+  "last_qualified_production_engine": "STARTUP047",
+  "prior_capsule_sha256": "e25ee1ad97ac00dfbe699d836d70aa88751dc0daa1fa96478da734cfad55fe46",
+  "prior_source_sha256": "bb6908c66d071f15271378f9d9cedbf4fe3ec05f2e352c73f20b0142a84f3fb8",
+  "expected_prior_counts": {
+    "PASS": 10079,
+    "BAD_ROM": 618,
+    "INCONCLUSIVE": 83,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [],
+  "evidence_files": {
+    "qualified-evidence/SAFE_AUTHENTIC_JEWELRY_NROM_NATIVE_CONTROLS.json": "61d6e43a36e46231d81b44e10895d95603ea8bb6531d5a73888060593bcc2bf4",
+    "qualified-evidence/SAFE_DOCUMENTED_ORDINARY_SNROM_CONTROL_AND_BOUNDARY_ROUTES.json": "7c76f125bb7196af5598dc57fdc7b107d999bc633f3e645e159d2ca827e918b6",
+    "qualified-evidence/SAFE_EARLY_SYMBOLIC_AUTHORED_SCENES_AND_ORDINARY_INPUT.json": "552642b52b2c06f8208174f41d60376411a65e5d5dcb855c06bbb6a1c274849f",
+    "qualified-evidence/SAFE_FULL_WAIT_MAGIC_JEWELRY_AND_MULTICART_REPLAY.json": "2d400947ee45651fe3cf60fcb47d8b5bde2845da198a02b7d7c420dde50b3e22",
+    "qualified-evidence/SAFE_GRYZOR_AUTHENTIC_BOARD_AND_ARCHIVED_GEOMETRY.json": "7c9bec136232e85a27b00e0e4e1567adb1da219ebdff9b32868a1c81833a643a",
+    "qualified-evidence/VERIFIED_NATIVE_VISUAL_INTERPRETATION.txt": "76a680fd01452af49bee0b98efa511ac8cff9da8218f7fcea27298c73a7d200a"
+  },
+  "qualified_source_changes": {},
+  "held_summary": "The original archived Jewelry Multi Cart shows distorted, densely filled versions of the letter-introduction shapes, blank thereafter through f3300; 19/19 capture hashes match late input and untouched paths in each cold profile, with unchanged OAM at each recorded sample. The genuine separately cataloged Magic Jewelry shows clear gem letters and enters a sustained recognizable falling-block attract/gameplay area at f1700 onward. Ordinary early Start also reaches that scene and late input produces five unequal post-stimulus raster captures per profile. The original archive's intended multicart hardware has not been verified; this is not a hardware claim or proof of payload loss. For Gryzor, the genuine photographed Konami VRC2 image and a separately working supported mapper-6 archival configuration both show the recognizable Konami logo/Contra art and selection. The exact unresolved mapper-6 file and the isolated archived-program-plus-chip-ordered-graphics on the actual VRC2 geometry stay uniformly green and silent through f1060. Physically reordered graphics equal the authenticated 128 KiB chip, but the archive program differs by 52 bytes; disturbed program or its original historic copier packaging remains an open question. Chinese Top Secret images remain without any reproduced native stage on their original declared geometry or isolated genuine HVC-SNROM fixed chip boundary; the genuine licensed red title is verified separately. Longer Unknown Demo capture shows changing but materially unreadable bands rather than known authored content; early Capcom 30-in-1 color is a one-line transient, not a screen, despite later audible signal. These observations leave all these ledger rows open; no title-specific runtime changes, original game files, or raw game media are included. No GitHub actions or reopening of diagnostics.",
+  "checkpoint": "STARTUP060",
+  "counts": {
+    "PASS": 10079,
+    "BAD_ROM": 618,
+    "INCONCLUSIVE": 83,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 86,
+    "LOAD_FAIL": 0
+  }
+}

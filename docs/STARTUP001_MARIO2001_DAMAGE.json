@@ -1,0 +1,57 @@
+{
+  "stable_id": "M0000-000962",
+  "sha256": "f87e97ef2f0a19a070163ac51ef370db10986f1c92c2d8c5c6fe989d740bd99f",
+  "comparison_stable_id": "M0000-000961",
+  "comparison_sha256": "b3d1d91cb83794e48dd0d302041aa1beaca054f3c03ee3f22d9cf8c282345ca4",
+  "original_bytes": 40976,
+  "core_required_bytes": 41488,
+  "diagnostic_code": 4,
+  "loader_exit": 3,
+  "trainer_bytes": 512,
+  "available_chr_bytes": 7680,
+  "declared_chr_bytes": 8192,
+  "observed_frames": {
+    "60": {
+      "zero_suffix_fb_sha256": "e2a5fb3376d48a55ee18c63396aedad933edcff2680f4917e2d5059a9e6a9cac",
+      "pattern_suffix_fb_sha256": "e255bc7cef5d61edd8da4627d70955ca698a13567ea4f68963454d72a5336c83",
+      "distinct_pixels": 9153
+    },
+    "120": {
+      "zero_suffix_fb_sha256": "261064d8befed284c865140bae0ef59c7b767cfc0819b748f84d03b6350603b6",
+      "pattern_suffix_fb_sha256": "1d9d7da295de7292c877c7741ab5072a326a8b2d5fe6e0ea85c75d900c697de9",
+      "distinct_pixels": 9153
+    },
+    "180": {
+      "zero_suffix_fb_sha256": "cc6b60be5d2d12ca9b17ddce016e3443ccb2a107324282f9df6b14dc039d54ca",
+      "pattern_suffix_fb_sha256": "42aea707ca6514b13aa95c479b496778e4dce6ee69943214457cce652d0eb622",
+      "distinct_pixels": 9150
+    },
+    "300": {
+      "zero_suffix_fb_sha256": "e2a5fb3376d48a55ee18c63396aedad933edcff2680f4917e2d5059a9e6a9cac",
+      "pattern_suffix_fb_sha256": "e255bc7cef5d61edd8da4627d70955ca698a13567ea4f68963454d72a5336c83",
+      "distinct_pixels": 9153
+    },
+    "360": {
+      "zero_suffix_fb_sha256": "73415cb94a1655af3fecd135a5d40a2ab8bdf4714657bb60289a0bbfd2cc0acd",
+      "pattern_suffix_fb_sha256": "73415cb94a1655af3fecd135a5d40a2ab8bdf4714657bb60289a0bbfd2cc0acd",
+      "distinct_pixels": 0
+    },
+    "450": {
+      "zero_suffix_fb_sha256": "db4f2cf1fa70741476c46f726008cb45d7fd5bce8ff710bf725593aa7b19cd17",
+      "pattern_suffix_fb_sha256": "db4f2cf1fa70741476c46f726008cb45d7fd5bce8ff710bf725593aa7b19cd17",
+      "distinct_pixels": 0
+    },
+    "600": {
+      "zero_suffix_fb_sha256": "b91fde2f6f30cefdcdab5dfe244d0f72157278c517410f3d974ecff66aa61b1a",
+      "pattern_suffix_fb_sha256": "b91fde2f6f30cefdcdab5dfe244d0f72157278c517410f3d974ecff66aa61b1a",
+      "distinct_pixels": 0
+    },
+    "605": {
+      "zero_suffix_fb_sha256": "b3bbba6852849332210f069033366d06e55a53ab5c327292223ddc531a84743a",
+      "pattern_suffix_fb_sha256": "b3bbba6852849332210f069033366d06e55a53ab5c327292223ddc531a84743a",
+      "distinct_pixels": 0
+    }
+  },
+  "old_status": "LOAD_FAIL",
+  "new_status": "BAD_ROM"
+}

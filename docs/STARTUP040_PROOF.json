@@ -1,0 +1,54 @@
+{
+  "tag": "STARTUP040",
+  "previous": "STARTUP039",
+  "headline": "two proven program faults and one startup-only pass",
+  "last_qualified_production_engine": "STARTUP037",
+  "prior_capsule_sha256": "43e45ad91e279a50b6d016fdc9f849c996e7a4f193f255e4280c29ad8ffbf7fb",
+  "prior_source_sha256": "8655e2c6e07ba50bac02d7dbcfc39556f027ff03bf960278b085df0d932f230b",
+  "expected_prior_counts": {
+    "PASS": 10075,
+    "BAD_ROM": 546,
+    "INCONCLUSIVE": 159,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0004-000187",
+      "original_filename": "Blue Marlin, The (U) [b1].nes",
+      "sha256": "859f4be7185028d8be29585c518bfc49613464a2705039d7f9ae36f86d0d09c8",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact archive reaches the HOT-B logo and presentation credit, but its background becomes a fixed corrupt raster and its stream never reaches the game’s named title on the tested route. The control’s “THE BLUE MARLIN” title appears at frame 600. Exchanging only the whole program (338 changed bytes; original graphics left intact) transfers the exact failure and restores the exact genuine title, all nine raster checkpoints in both cold profiles."
+    },
+    {
+      "stable_id": "M0004-000794",
+      "original_filename": "Hunt for Red October, The (U) [b1].nes",
+      "sha256": "6658933f23cc1a4ec826cff92a6e091597fc2e34d48a9528fa8736d64c2ff2e5",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The exact archive presents the genuine “THE HUNT FOR RED OCTOBER” title/credits and advances into its authored introduction, matching all six early native frames of an independently verified same-title copy on both power profiles. This is a startup-only pass. Its later raster becomes uniform gray rather than rendering the cockpit; reciprocal program-only checks transfer that later defect and restore gameplay on the comparison-only control. This does not qualify the exact archive as playable."
+    },
+    {
+      "stable_id": "M0004-002324",
+      "original_filename": "Tetris Flash (J) [b1].nes",
+      "sha256": "a6f92052d5225bb4ab28a4cf2db10458b9cd617c61c850730e9897809228fbf6",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact archive remains black across all nine startup checkpoints on each cold profile. The control shows the genuine Tetris Flash title and 1PLAYER/1P VS menu at frame 300, the options at frame 360 and the opening playfield thereafter. With identical source/target graphics, swapping the affected program transfers the original black raster to the healthy control and restores all nine genuine control frames in the other direction. The original program has 208 differing bytes; the reciprocal controls keep both original headers unchanged."
+    }
+  ],
+  "evidence_files": {
+    "paired-entire-program-controls/VERIFIED_BOTH_COLD_PROFILES.json": "a5070f8f4f121ebe687504b1b70c0f9391625f042876c40ff3f164a125e8d495",
+    "paired-entire-program-controls/compare.py": "c3f75844521db4ec2650d73c12c8ac7e6be0ced2d19bc8a21182ad862f7b6267"
+  },
+  "held_summary": "All startup classifications are limited to original output and documented controls. The Red October exact archive’s separate post-title fault is retained above, not silently converted into a full-playability claim. The following shifted program and fixed-bank checks are ongoing and not included as verdicts. DIAG042 remains preserved and paused.",
+  "checkpoint": "STARTUP040",
+  "counts": {
+    "PASS": 10076,
+    "INCONCLUSIVE": 156,
+    "BAD_ROM": 548,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 159,
+    "LOAD_FAIL": 0
+  }
+}

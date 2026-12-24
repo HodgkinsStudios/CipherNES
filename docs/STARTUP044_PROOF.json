@@ -1,0 +1,79 @@
+{
+  "tag": "STARTUP044",
+  "previous": "STARTUP043",
+  "headline": "qualified PPU closed-latch VRAM writes and three individually proven archive defects",
+  "last_qualified_production_engine": "STARTUP044",
+  "prior_capsule_sha256": "e79619471d6188ffe6254b8ac5d3e02340ae22d86f03600309c9bd39d987bae1",
+  "prior_source_sha256": "741248b1d8a291a9d8a501d7bd7cf15ed703e117ebb3c090d235f1668659e74e",
+  "expected_prior_counts": {
+    "PASS": 10077,
+    "BAD_ROM": 558,
+    "INCONCLUSIVE": 145,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-001649",
+      "original_filename": "Super Mario Bros. 2 (J) (FDS Hack).nes",
+      "sha256": "7458c17eda715ba0b0d8b278ff91c16c636536fbe4d060bfb6f5153496a29767",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact standalone image’s reset and IRQ entries point into volatile RAM at $6000 and $61A2, rather than the stored program. It has neither a trainer nor a disk-system device to populate that RAM. Before the first guest instruction, every byte in the entire mapped 8 KiB window is empty under default and both explicit cold profiles, and both vector targets contain BRK ($00). The unmodified cartridge remains in the empty IRQ loop throughout the native observation. Independent analysis of the same PRG and CHR CRCs corroborates these reset and interrupt destinations. The unchanged payload also produces no program output under the two physically plausible documented mapper-108 views across both cold profiles. This proves failure as the exact standalone wrapper, not of the original disk or every hypothetical alternative board."
+    },
+    {
+      "stable_id": "M0002-000303",
+      "original_filename": "Duck Tales (U) [b2].nes",
+      "sha256": "d9906995147488670b7a73da22ba3a10e3d7fc69bc6c06f87e633b5ce16acd3d",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact archive contains a displaced program, with authenticated same-title program anchors appearing at several nonzero file offsets and the fixed reset vector encoding $B0FE instead of $FEE0. The untouched archive never reaches the title. Transplanting only its final 16 KiB reproduces all nine exact original failed frames on the healthy board in each cold profile; the reciprocal program restores the authentic Duck Tales title, menu and first level in the original-shaped control. The installed engine retains correct behavior and does not repair the file."
+    },
+    {
+      "stable_id": "M0002-000304",
+      "original_filename": "Duck Tales (U) [b3].nes",
+      "sha256": "132387b5e55939d1528bb243c9da25f9aecbade16dda722237f0f99d187e52a7",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact archive contains a displaced program, with authenticated same-title program anchors appearing at several nonzero file offsets and the fixed reset vector encoding $B0FE instead of $FEE0. The untouched archive never reaches the title. Transplanting only its final 16 KiB reproduces all nine exact original failed frames on the healthy board in each cold profile; the reciprocal program restores the authentic Duck Tales title, menu and first level in the original-shaped control. The installed engine retains correct behavior and does not repair the file."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/M0002-000304_RECIPROCAL_DUMP_PROOF.json": "6deacf3c1eb6074f3baf91ede54d688913cf33f6cb340b96b8438a56925b0205",
+    "qualified-evidence/M0000-001220_CANDIDATE_STOCK_GRAPHICS.json": "733b80c9a25b6646cbc4f90fcf20d127147582012456cb6e3560c98da33d63dd",
+    "qualified-evidence/PREVIOUSLY_PASSING_NATIVE_STARTS.json": "69ac0a89e30cbbccc50e825465efcd746050d211233882ecacef6fc498a80bdd",
+    "qualified-evidence/M0016-000004_CANDIDATE_STOCK_GRAPHICS.json": "8c44e7b4cf8d6ae96dcdeea175518d47a09fda7bfaca35c49729689c135b279e",
+    "qualified-evidence/STOCK_PINS.log": "cb2454368f27872e83c17dd01978757d9c4727f3ee0a24bc44393e7e8188ed5b",
+    "qualified-evidence/ppu2C02.cpp": "3559187c04ad96348d2ce8b06ccc2f741bcaa7091a7739392e4eafbc661d0fa3",
+    "qualified-evidence/ppu_external_write_address_latch_test.cpp": "2f7f2c5dee096c7dc8435b279dfd5d1bee14e476bdee205fba499f500e1d9f7d",
+    "qualified-evidence/M0002-000303_RECIPROCAL_DUMP_PROOF.json": "a0992fab53e481d06f501ad9e222f71e66370aeeeb9404ea41bad65b98fcf679",
+    "qualified-evidence/EXISTING_ASSERTION_RESULTS.csv": "09a4a89bd24f48c3adad7d43b53904b5d99d3b3c95fe4202f2610921c51ac7ba",
+    "qualified-evidence/ACTUAL_DESKTOP_RESULTS.log": "83583452267b8746ea089a73b02f5cb8bcbec7df47e3264fba3a7e8598acb382",
+    "qualified-evidence/FDS_REPACK_INACCESSIBLE_STARTUP.json": "889c04cfacc6f4628da7ae32f4af741c1e9e520debf41f6d52ab7ab88b4d75ea",
+    "qualified-evidence/M0001-002193_CANDIDATE_STOCK_GRAPHICS.json": "e67384fd0bdc6aceba241694d9bc76e9926a7e14adcdec6bb619428e3558f3a1",
+    "qualified-evidence/PIN_AND_REGRESSION_QUALIFICATION.json": "85629d0b5a2fdf772e839b4f07e0d607ca0f8a3379ab75974fa9f5b7468cf14e",
+    "qualified-evidence/M0001-002042_CANDIDATE_STOCK_GRAPHICS.json": "0723fc477d51aeef64226109c9dd93f589c1c7dccdbc194e423a719751186771",
+    "qualified-evidence/CANDIDATE_PINS.log": "697ce6c1e2a46f1c8c2c9a2bcecb2ce969cfa81b0965df1f0f075242a7a3ac85"
+  },
+  "qualified_source_changes": {
+    "CipherNES/CipherNES_Core/ppu2C02.cpp": {
+      "path": "qualified-evidence/ppu2C02.cpp",
+      "baseline_sha256": "0b11f27ff36a62b7b3dcca919812400b05ffec33f80b91b4f9eace63143105b5",
+      "candidate_sha256": "3559187c04ad96348d2ce8b06ccc2f741bcaa7091a7739392e4eafbc661d0fa3"
+    },
+    "CipherNES/tests/ppu_external_write_address_latch_test.cpp": {
+      "path": "qualified-evidence/ppu_external_write_address_latch_test.cpp",
+      "baseline_sha256": null,
+      "candidate_sha256": "2f7f2c5dee096c7dc8435b279dfd5d1bee14e476bdee205fba499f500e1d9f7d"
+    }
+  },
+  "held_summary": "General accuracy: external VRAM now sees the real held low address pins on the verified closed-ALE write window. See [2C02 pin measurements](https://fceux.com/web/help/PPU.html) and [74LS373 original data sheet](https://www.ti.com/lit/ds/symlink/sn74ls373.pdf). The package does not claim to fix all active-rendering corruption, PAL diagnostics, or conditional cold-start results. Unchanged original excerpts, candidate/stock frame hashes and five earlier healthy title controls are retained. DIAG042 remains paused and protected images remain outside further work.",
+  "checkpoint": "STARTUP044",
+  "counts": {
+    "PASS": 10077,
+    "INCONCLUSIVE": 142,
+    "BAD_ROM": 561,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 145,
+    "LOAD_FAIL": 0
+  }
+}

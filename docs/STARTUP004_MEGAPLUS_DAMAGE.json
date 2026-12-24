@@ -1,0 +1,31 @@
+{
+  "stable_id": "M0001-001662",
+  "sha256": "1a5db7a07dcbd4a0c972114669edce1f00f98fc58f24d9ebf97d164dcc4469d8",
+  "original_bytes": 261664,
+  "required_bytes": 262160,
+  "exact_reference_anchor_length": 128,
+  "late_required_displacement": 496,
+  "body_has_no_chr_rom": true,
+  "controls": {
+    "M0001-001658": {
+      "sha256": "49136b412ff61beac6e40d0bbcd8691a39a50cd2744fdcdde3401eed53d71edf",
+      "prefix_anchors_at_nominal": 700,
+      "late_anchors_at_shift_496": 939,
+      "exact_aligned_reset_vector_bytes": 6
+    },
+    "M0001-001643": {
+      "sha256": "5a4e50ac4e58caa5d914027ea09173ac25af0d24aeb7c6ed5ce8ae6ca1e7036d",
+      "prefix_anchors_at_nominal": 699,
+      "late_anchors_at_shift_496": 935,
+      "exact_aligned_reset_vector_bytes": 6
+    }
+  },
+  "loader_diagnostic": [
+    "1",
+    "0",
+    "3",
+    "1",
+    "261664",
+    "262160"
+  ]
+}

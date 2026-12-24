@@ -1,0 +1,198 @@
+{
+  "identity": "M0000-001490",
+  "archive_sha256": "8af02af3831f961bfb0606744c76d505c13817002980c8b4f5b31d7c7d96edb0",
+  "author_release_sha256": "8af02af3831f961bfb0606744c76d505c13817002980c8b4f5b31d7c7d96edb0",
+  "byte_equal": true,
+  "author_release": "https://www.chrismcovell.com/data/StarsSE.zip",
+  "public_release_description": "https://files.scene.org/view/demos/artists/chris_covell/starsse.zip",
+  "hardware_behavior_reference": "https://www.nesdev.org/wiki/APU_Frame_Counter",
+  "observed_stock_guest": {
+    "reset": "$C200",
+    "music_JSR_at": "$C2DC",
+    "music_CLI_at": "$8007",
+    "irq_vector": "$D7B6",
+    "vector_instruction": "RTI"
+  },
+  "why_held": "A real release binary can have a source-level startup defect without being a bad dump. The host-only IRQ inhibit is a diagnostic not production behavior. No compatibility verdict changes.",
+  "visual_control": "At ordinary f10/40/130 the diagnostic alone produces the expected rainbow-bordered CMC99 title, console picture and moving stars; independent stock frames stay black and silent.",
+  "trace_intervention": [
+    {
+      "mode": "standard power-on",
+      "trace_sha256": "57d643c6c03cb70940979466d3931c4d024b188bc9c6dc5733552bc04095c37a",
+      "whole_run_witnesses": {
+        "first_apu_irq_tick": 89485,
+        "first_cli_tick": 379719,
+        "first_irq_vector_tick": 379746,
+        "irq_vector_fetches": 288070,
+        "4015_status_reads": 0,
+        "2002_status_reads": 3913,
+        "800a_fetch_attempts": 288070,
+        "render_enables": 0,
+        "nmi_vector_fetches": 0
+      },
+      "observed_frames": [
+        {
+          "frame": 4,
+          "pc": "c25b",
+          "apu_irq_line": true,
+          "first_rgb": "083a00",
+          "nonflat_pixels": 0,
+          "nonzero_pcm_samples_in_frame": 0,
+          "native_frame_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "frame": 5,
+          "pc": "800a",
+          "apu_irq_line": true,
+          "first_rgb": "083a00",
+          "nonflat_pixels": 54272,
+          "nonzero_pcm_samples_in_frame": 0,
+          "native_frame_sha256": "ecc4b6594b98b1723b84f7a3b2ce9805318785f195f9816ad8c12acf3b97c099"
+        },
+        {
+          "frame": 6,
+          "pc": "800a",
+          "apu_irq_line": true,
+          "first_rgb": "000000",
+          "nonflat_pixels": 0,
+          "nonzero_pcm_samples_in_frame": 0,
+          "native_frame_sha256": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18"
+        },
+        {
+          "frame": 10,
+          "pc": "d7b6",
+          "apu_irq_line": true,
+          "first_rgb": "000000",
+          "nonflat_pixels": 0,
+          "nonzero_pcm_samples_in_frame": 0,
+          "native_frame_sha256": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18"
+        },
+        {
+          "frame": 20,
+          "pc": "d7b7",
+          "apu_irq_line": true,
+          "first_rgb": "000000",
+          "nonflat_pixels": 0,
+          "nonzero_pcm_samples_in_frame": 0,
+          "native_frame_sha256": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18"
+        },
+        {
+          "frame": 40,
+          "pc": "800a",
+          "apu_irq_line": true,
+          "first_rgb": "000000",
+          "nonflat_pixels": 0,
+          "nonzero_pcm_samples_in_frame": 0,
+          "native_frame_sha256": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18"
+        },
+        {
+          "frame": 90,
+          "pc": "800a",
+          "apu_irq_line": true,
+          "first_rgb": "000000",
+          "nonflat_pixels": 0,
+          "nonzero_pcm_samples_in_frame": 0,
+          "native_frame_sha256": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18"
+        },
+        {
+          "frame": 130,
+          "pc": "800a",
+          "apu_irq_line": true,
+          "first_rgb": "000000",
+          "nonflat_pixels": 0,
+          "nonzero_pcm_samples_in_frame": 0,
+          "native_frame_sha256": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18"
+        }
+      ]
+    },
+    {
+      "mode": "isolated diagnostic: inhibit APU frame IRQ with one pre-start bus write, not counted as startup pass",
+      "trace_sha256": "f05cd391029cd679a003ca912bce992cd220f765a1c49ebc3bd3ca3d0a5fa44d",
+      "whole_run_witnesses": {
+        "first_apu_irq_tick": 0,
+        "first_cli_tick": 379719,
+        "first_irq_vector_tick": 0,
+        "irq_vector_fetches": 0,
+        "4015_status_reads": 0,
+        "2002_status_reads": 271248,
+        "800a_fetch_attempts": 1,
+        "render_enables": 1,
+        "nmi_vector_fetches": 126
+      },
+      "observed_frames": [
+        {
+          "frame": 4,
+          "pc": "c25b",
+          "apu_irq_line": false,
+          "first_rgb": "083a00",
+          "nonflat_pixels": 0,
+          "nonzero_pcm_samples_in_frame": 0,
+          "native_frame_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "frame": 5,
+          "pc": "81da",
+          "apu_irq_line": false,
+          "first_rgb": "083a00",
+          "nonflat_pixels": 54272,
+          "nonzero_pcm_samples_in_frame": 0,
+          "native_frame_sha256": "96c8754be651560c6591bfbbb49f857cebeb6b0a871cb64e2b4289b1a30502a9"
+        },
+        {
+          "frame": 6,
+          "pc": "c328",
+          "apu_irq_line": false,
+          "first_rgb": "000000",
+          "nonflat_pixels": 20371,
+          "nonzero_pcm_samples_in_frame": 733,
+          "native_frame_sha256": "10fd780bbe9d710e2ece9eab007165d2e31479ab8de465ab53c606876a568afc"
+        },
+        {
+          "frame": 10,
+          "pc": "c325",
+          "apu_irq_line": false,
+          "first_rgb": "000000",
+          "nonflat_pixels": 20395,
+          "nonzero_pcm_samples_in_frame": 730,
+          "native_frame_sha256": "2b680db37d157fce2b539928876c4de11824b73388e68114123f0c7a7bca2d7a"
+        },
+        {
+          "frame": 20,
+          "pc": "c32f",
+          "apu_irq_line": false,
+          "first_rgb": "000000",
+          "nonflat_pixels": 20369,
+          "nonzero_pcm_samples_in_frame": 729,
+          "native_frame_sha256": "bf0af1b850ba7d92512a86eb2d9322b2169a21669655f29919fdaa435b3803df"
+        },
+        {
+          "frame": 40,
+          "pc": "82a2",
+          "apu_irq_line": false,
+          "first_rgb": "000000",
+          "nonflat_pixels": 20398,
+          "nonzero_pcm_samples_in_frame": 734,
+          "native_frame_sha256": "3a72057aa03819bf903072634ba65f0a929ca24f28d43b2a887d134151dea6e9"
+        },
+        {
+          "frame": 90,
+          "pc": "c32a",
+          "apu_irq_line": false,
+          "first_rgb": "000000",
+          "nonflat_pixels": 20383,
+          "nonzero_pcm_samples_in_frame": 734,
+          "native_frame_sha256": "367403547cd89e8dd878fe720f1d1a26dcdff65a0ff9d55062642d6a3d137103"
+        },
+        {
+          "frame": 130,
+          "pc": "c305",
+          "apu_irq_line": false,
+          "first_rgb": "000000",
+          "nonflat_pixels": 20444,
+          "nonzero_pcm_samples_in_frame": 733,
+          "native_frame_sha256": "b29d193b0ddabe36939fbcc808f207381e52abdaf42c42e33262a6f5586297c7"
+        }
+      ]
+    }
+  ]
+}

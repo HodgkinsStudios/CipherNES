@@ -1,0 +1,64 @@
+{
+  "checkpoint": "STARTUP038",
+  "parent": "STARTUP037",
+  "verdict_changes": [
+    {
+      "stable_id": "M0004-000595",
+      "original_filename": "Final Fantasy III (J) [b2].nes",
+      "sha256": "166e647c9aa1dd63d0b0a2877013fad8a7f578ff4f93cb82986178b2ce812bd9",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact Final Fantasy III image preserves a literal 271,320-byte suffix from the verified control displaced by 39 bytes. Its omitted program ending contains the correct reset code and vectors. Both native RAM profiles read and execute from the wrongly positioned reset target $FFD7 instead of $FF48; exchanging only the fixed program bank reproduces this exact reset and uniform output in the passing control. The healthy image reaches its real startup and character-name entry. Replacing the last bank alone does not repair the rest of this archive."
+    },
+    {
+      "stable_id": "M0002-000536",
+      "original_filename": "Jesus - Kyoufu no Bio Monster (J) [p1][hM02][b2].nes",
+      "sha256": "a91d09811c86edf2da6635a93bb0385a2f0bf8737514c03e747b825b3dca3e21",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact archive’s final 12,471 contiguous mapped bytes are identical to the same-title control one byte before their correct position. Its final vector byte is absent from its proper physical location, so the native reset is $D8C0 instead of $FFD8 in both cold profiles. Moving only the archived fixed program bank into a verified control reproduces the same invalid reset and blank startup; a known genuine startup was separately exercised. This is evidence for the exact archived variant rather than a blanket claim about the other mapper-2 conversions."
+    },
+    {
+      "stable_id": "M0000-001395",
+      "original_filename": "Sesame Street 123 (U) [b2].nes",
+      "sha256": "ff4d5fd2348f3fef9f5efd833e60dc5a0988acca46f1beffea5fc5f82acf29fe",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This exact Sesame Street 123 archive has an erased header and a patched reset vector targeting $7152. Even if the known NES-SEROM cartridge metadata is supplied, this address is not decoded as cartridge ROM or RAM. There is no trainer or initial work-RAM payload in the supplied file; adding diagnostically empty RAM still places $00 at the entry point. The independent same-title reference matches both published physical chip hashes, shares all 32 KiB of the archive’s CHR data, starts in mapped PRG at $CCFA, and progresses to the title and interactive game. The exact archived file lacks usable startup material as a standalone cartridge."
+    }
+  ],
+  "proof_by_stable_id": {
+    "M0004-000595": {
+      "proof": "ff3-shifted-prg-truncation/EXACT_SHIFTED_39_BYTE_TRUNCATION_AND_VECTOR.json",
+      "sha256": "ad396d47a160850aebd3f37448f958fa468634138bcade22b02c13d601cc6f5b",
+      "ordinary_native_two_profiles": true
+    },
+    "M0002-000536": {
+      "proof": "jesus-prg-displaced-vector/EXACT_ONE_BYTE_DISPLACED_VECTOR.json",
+      "sha256": "034e19cf45ba010e28f3244cd2dbad9520579d55029ae599c21aa268799a6d34",
+      "ordinary_native_two_profiles": true
+    },
+    "M0000-001395": {
+      "proof": "archived-startup-missing-ram-and-magic-card/ARCHIVE_BOOT_AND_DOCUMENTED_MAGIC_CARD.json",
+      "sha256": "fffff1f76eb000336116805ada6e537c1568367a91b6ecd6a7055ecb4119e88d",
+      "independent_board_and_prg_chr_control_sha256": "b5da48da7a9e29e2ee420a1862905cb7a04b66836ad8254b7b01a452df3e85cc"
+    }
+  },
+  "last_qualified_production_engine": "STARTUP037",
+  "qualified_accuracycoin": [
+    147,
+    147,
+    0
+  ],
+  "native_suites": 124,
+  "SDL_checks": 18,
+  "unchanged_production": true,
+  "counts": {
+    "PASS": 10075,
+    "INCONCLUSIVE": 163,
+    "BAD_ROM": 542,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 166,
+    "LOAD_FAIL": 0
+  }
+}

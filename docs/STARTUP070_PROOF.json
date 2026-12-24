@@ -1,0 +1,66 @@
+{
+  "tag": "STARTUP070",
+  "previous": "STARTUP069",
+  "headline": "Verified the compact Crazy Climber variant by exact repeated-bank reconstruction",
+  "last_qualified_production_engine": "STARTUP070",
+  "prior_capsule_sha256": "0235413f2ea15d7eb6b487867be3d484da4091a1179742bb94d03c6c574f82a3",
+  "prior_source_sha256": "d1cd13d6ed0bbb8b86bfa71e07c34eff48e29ad5055656a81f9a1256ba94774f",
+  "expected_prior_counts": {
+    "PASS": 10083,
+    "BAD_ROM": 625,
+    "INCONCLUSIVE": 73,
+    "GRAPHICS_FAIL": 2
+  },
+  "qualified_source_changes": {
+    "CipherNES/CipherNES_Core/Mappers/LegacyEmbeddedProfiles.h": {
+      "path": "qualified-evidence/Qualified_LegacyEmbeddedProfiles.h",
+      "candidate_sha256": "1fd9e77121bc2430c6f30a04a4bd930fe3e9a36ae1f6f114e883c8260580cf9b",
+      "baseline_sha256": "0c16061132c672d87ba93fca9a90333fcf59d5139116268f3364d4bb8d1f341a"
+    }
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0015-000017",
+      "sha256": "0d79c180e39452d141c594512df03c65b1c3b69a56e5d2a6c69dc6928a023414",
+      "original_filename": "Crazy Climber (J) [hM15][b1].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The input declares 128 KiB mapper 15. Its unnormalized high-bank request wraps to an earlier bank and loops. All unique byte sequences required by the independent historical m015 entry are retained: the original eight 16 KiB banks, with stored block zero repeated before each, produce the entire independently cataloged 256 KiB program and the exact pre-existing qualified container byte-for-byte. The read-only general retained-range table checks both whole SHA-256 identities, inserts no donor data, and does not change mapper execution. On both normal file and memory loading and cold RAM profiles, 36 raster samples and all accumulated PCM digests match the previously qualified version exactly. The actual original file reaches the identical Crazy Climber menu, passes save/restore and SDL preview; 16 scope refusals, 122 native regressions and exact 147/147 AccuracyCoin pass."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/ACCURACYCOIN_EXACT_PARITY_SHA256.txt": "def9c8e6ea752408e6d91b557ffe20dc7751aaaa14973547716c8b5d7baaea46",
+    "qualified-evidence/ACCURACYCOIN_RESULT.txt": "49baee76446212e1847b05a0d338a421b7e04911541c12a529aa3cfef2293b3c",
+    "qualified-evidence/ENTRY_GATES.txt": "34790cc3fdd650c215f9710047102ebe687929f55e2135a45ef350b5f3e7505e",
+    "qualified-evidence/ORDINARY_NATIVE_REGRESSIONS.json": "49612c8d7167b8c5cd79fb80ff5d1356a497409cb9307c6ada2f1a4dee38483f",
+    "qualified-evidence/Qualified_LegacyEmbeddedProfiles.h": "1fd9e77121bc2430c6f30a04a4bd930fe3e9a36ae1f6f114e883c8260580cf9b",
+    "qualified-evidence/SAFE_ALL_CANONICAL_BLOCK_VIEW_CANDIDATES.json": "1a2268f1b5545ef3dc5d46ca74ec87aa6a56e0afa26d7d0b84e0acb9c0673530",
+    "qualified-evidence/SAFE_ASSERTION_OBJECT_PROVENANCE.json": "2c8603efed3c11b35bbe32f4cca0ceabf0f6582fac9b0b96cb03221720a7656b",
+    "qualified-evidence/SAFE_EXACT_BOARD_CANONICAL_NATIVE_COMPARISON.json": "2c7b3ed3a026e14d7df17491ed449338803700804debb4c8d9a57df2f9e1b8ba",
+    "qualified-evidence/SAFE_OPEN_INVENTORY_EVIDENCE_INDEX.json": "a90e808b4a238e829e4a98c58ba0abaf47fa77df19f5f375e3db89d29ea7808f",
+    "qualified-evidence/SAFE_SECONDARY_BOARD_CATALOG_MATCHES.json": "7e3b894a8d098cc5998633a5ff1677324ed4568b98f2565ce3d4776849f8d4dc",
+    "qualified-evidence/SAFE_WHOLE_CANONICAL_REPEATED_BANK_PROOF.json": "f0065d7034315f08ba88bdf963f4fb418662c8005e3a9cecb3ae94bde9455f78",
+    "qualified-evidence/compare_secondary_board_catalogs.py": "9781d21b9aa784b0a948e38244fea81eb91055da84745c04f370a0ee3991ad62",
+    "qualified-evidence/exact_storage_ranges_only.patch": "110ea58e3ecfc15a28257d2bef48d12535b793c225873ac6d0e23e1aa1ab2064",
+    "qualified-evidence/fresh-executable-integrity.log": "c536c41dc448f337593d5dcde80406f6598c31e15e1bf931a581d504062fc75a",
+    "qualified-evidence/ordinary-regressions-nonlto.log": "87535bbdf4f8306b3576a81194cb28ce9d9780a430da436d2808d791317df07f",
+    "qualified-evidence/ordinary_controller_replay.cpp": "2de7c3869cd20b4986e72ec333394d22f66756edd4d443298122a2fef60a3cf1",
+    "qualified-evidence/ordinary_same_data_all_block_views.py": "910b3336ba65ea209015459d6b7f6f36ac6ab404593e5bd11563b651e285e78a",
+    "qualified-evidence/prepare_qualification.py": "cecdf3382703fc886b98db19a1e959f98385bf14302889dde02b9ed62f59f422",
+    "qualified-evidence/ranges_scope.log": "4fd92e47e39373e542d634dfe00bdbc559fec95315bbc9666808123dfa814b87",
+    "qualified-evidence/retained_ranges_scope.cpp": "e14bce0b491905881cc99c43f21f05ad1f962268aa6cae2731642201154cc2b8",
+    "qualified-evidence/verify_with_rebuilt_header_consumers.py": "60aaca9fea948d1a86d29847d9bc8f83d88163b58756bcf37db18e737b2023ab"
+  },
+  "held_summary": "The two other Crazy variants are not exact repeated-bank aliases; because the source tails are materially different, they are deliberately not included in this recovery. No claim that this establishes the archivist’s original intent or that any archive labeling implies BAD. Chinese Odyssey aliases remain open: exact body identities are absent from the independently cataloged board and displayed genuine startup only under conditional documented RAM populations. A secondary exact ordinary scan of 49 inputs against public Mesen and Nestopia metadata produced no new exact board recovery for these archives; a separate complete-block catalog comparison found no additional ordinary candidate across 31 exact open images and 148 published-content controls. Demo Boy II and DIAG042 remain separate and paused; no GitHub writes.",
+  "checkpoint": "STARTUP070",
+  "counts": {
+    "PASS": 10084,
+    "BAD_ROM": 625,
+    "INCONCLUSIVE": 72,
+    "GRAPHICS_FAIL": 2,
+    "OPEN": 74,
+    "ACTIONABLE_OPEN": 73,
+    "USER_DEFERRED": 1,
+    "LOAD_FAIL": 0
+  }
+}

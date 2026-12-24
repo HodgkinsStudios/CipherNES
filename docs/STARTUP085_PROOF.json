@@ -1,0 +1,316 @@
+{
+  "checkpoint": "STARTUP085",
+  "previous": "STARTUP084",
+  "counts": {
+    "strict_pass": 10092,
+    "proven_bad": 631,
+    "hardware_incompatible": 6,
+    "inconclusive": 49,
+    "graphics_fail": 5,
+    "load_fail": 0,
+    "actionable": 53,
+    "user_deferred": 1,
+    "total": 10783
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0166-000001",
+      "sha256": "fcfbc8a00ef66d4021dbbbfa5d096cb0bd8e7181ec08c50f62daf51fcde928c0",
+      "original_filename": "China Forever (Unl).nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "Default preferences: the archived China Forever image reaches WORLD HERO, allows fighter selection and starts a fight with a normal HUD. Ordinary File and anonymous memory routes match the independently catalogued mapper-23 board through 3,000 frames (video + PCM); regular desktop also matches. The original cartridge bytes remain unmodified; the legacy mapper-166 label is wrong for this payload."
+    },
+    {
+      "stable_id": "M0245-000005",
+      "sha256": "4329d4670b55da7387e6a5037ce4cf5146922865a7cccc6130185e6bc553c316",
+      "original_filename": "Dragon Quest (Unl).nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "Regional startup PASS: select the existing authentic Dendy timing before opening this cartridge (default NTSC stays blank). The user-supplied original, without any software or cartridge edits or compatibility-mode overrides, advances from its Waixing splash into the Dragon Quest IV title and interactive Chinese name entry. The independent Mesen cartridge database classifies its exact payload CRC32 D78638EC as Dendy. Ordinary disk, anonymous memory and desktop cold loads reproduce the startup."
+    },
+    {
+      "stable_id": "M0015-000018",
+      "sha256": "1a50f16356849173bad1a2ebb0569b55a56759de7ecbd19dfea090846564ad05",
+      "original_filename": "Crazy Climber (J) [hM15][b2].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Affirmatively damaged Crazy Climber image: 11,804 of 16,384 bytes in the graphics bank differ from the otherwise byte-identical banks in the Japanese retail image and a working mapper-15 conversion. Four reciprocal controls tie the garbled title directly to the damaged bank, independent of the adjacent bank and even with the known historical wiring. These two affected archives contain identical PRG; the second appends three zero bytes. No payload correction is shipped."
+    },
+    {
+      "stable_id": "M0015-000019",
+      "sha256": "46a4a98730db69de0418fe036fbad7bd2fc1413494681b128206b9867eca32af",
+      "original_filename": "Crazy Climber (J) [hM15][b3].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Affirmatively damaged Crazy Climber image: 11,804 of 16,384 bytes in the graphics bank differ from the otherwise byte-identical banks in the Japanese retail image and a working mapper-15 conversion. Four reciprocal controls tie the garbled title directly to the damaged bank, independent of the adjacent bank and even with the known historical wiring. These two affected archives contain identical PRG; the second appends three zero bytes. No payload correction is shipped."
+    }
+  ],
+  "worldhero_catalog_and_guards": {
+    "source": "https://github.com/libretro/libretro-fceumm/blob/master/src/ines-correct.h",
+    "payload_crc32": "51E9CD33",
+    "mapper": 23,
+    "guard": "PASS file/memory identity, genuine 23 control, reset, save replay, opt-in independence, one-byte/header/appended data/NES2 negatives and reload isolation",
+    "default_file_memory_canonical_replay": [
+      {
+        "frame": 1,
+        "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+        "samples": 733
+      },
+      {
+        "frame": 60,
+        "video": "e60b622eac5650607d164200ca9eee911a4172177486ae771263046d2054d7cb",
+        "pcm": "6883f4142959a47c58c379b2fe44a827de1bdc10bf5ce2bff5fb5d2c0b274e31",
+        "samples": 44027
+      },
+      {
+        "frame": 180,
+        "video": "e60b622eac5650607d164200ca9eee911a4172177486ae771263046d2054d7cb",
+        "pcm": "9484b75ad9958615151f9fd33fc422357d7b59cfe4038d872f552a903d0a7c20",
+        "samples": 132082
+      },
+      {
+        "frame": 300,
+        "video": "23c3e05f022f077aa305f3356ab8835868085acca7d67e798f88d94135350671",
+        "pcm": "429af6f57db401a612e9966fee2d5fcc8275c3642c5b175bf2375a27f817953a",
+        "samples": 220137
+      },
+      {
+        "frame": 420,
+        "video": "9cacceeac5e0f1f3c9e069f7743df7d3498fa0f4d304ffd9bb2bc3b485477e9b",
+        "pcm": "b5df5cf65544afbe0a6adc72ab26dc7847a6df7c4bb46899d714523f6e8d67d5",
+        "samples": 308192
+      },
+      {
+        "frame": 600,
+        "video": "93d2412deec318e57f1e380b0cae07a3601fba80c98a65c9315d80349e476fcc",
+        "pcm": "7732727c96df1e7841c80868a6f55f156a528a04dd8102a0079e6cce6e16a03e",
+        "samples": 440274
+      },
+      {
+        "frame": 780,
+        "video": "fa34956a350d4d16367f1743de127c3d45216629709185ff0ee816128363db76",
+        "pcm": "1b112c43b5b7799e78fcd33e7168957fe1d2438cdaa98b454fba63287d433ba2",
+        "samples": 572357
+      },
+      {
+        "frame": 900,
+        "video": "8f9c2345e27ddff050c8ed2d7fc01250ab776eda3a3b0cca945478260731d595",
+        "pcm": "2707b40dbafeeafb73ffd6cf070ab532bb34772cffa297c034eb0b2d67a22251",
+        "samples": 660412
+      },
+      {
+        "frame": 1050,
+        "video": "8f9c2345e27ddff050c8ed2d7fc01250ab776eda3a3b0cca945478260731d595",
+        "pcm": "27fa633983e7dd6857824621410f1409dffd623331f9b78cf888b92df4f3ab33",
+        "samples": 770481
+      },
+      {
+        "frame": 1200,
+        "video": "d5c70147716fbc314091466e901fe16243ea6abf789d7288b94d5ba1ad048c5e",
+        "pcm": "a818496b1bcecb4f546067ca1ec327dd8db28a913a071a5b932157971402e9aa",
+        "samples": 880549
+      },
+      {
+        "frame": 1320,
+        "video": "6bfc2a65126fe60fd73831bb8187dd29904e823fdca7b44d17d549a87fed69c3",
+        "pcm": "f73d28f54b02ad080e2df0790a8ea099dbbaba617fa1287a2173d522bd080d33",
+        "samples": 968604
+      },
+      {
+        "frame": 1500,
+        "video": "e918fd30c9a334630666676729017de10da3f18aa4eb6b6f97ce93af1ebd61ba",
+        "pcm": "7b5823910c46c0ca89f2ba0b45a2189beea5d19a4f4d09a691abdd6e22b8fda9",
+        "samples": 1100687
+      },
+      {
+        "frame": 1800,
+        "video": "2e69d4691f904cc75ae78111caf43d6800508e77d161768a0bba457d3bf9de4a",
+        "pcm": "fca34ce3ed4bc1db7e1fa45395a48f1f60dd9b4dc9dd9f3441480051928c04d6",
+        "samples": 1320824
+      },
+      {
+        "frame": 2100,
+        "video": "e2ebe2dc355cc5361beacd35d8a3a690b4966fa2bd05ed799059f07a300cc206",
+        "pcm": "4b249ea07c9852b7f8d44e0b605b5caff621bb4fa615fe5de9066bf968fd6351",
+        "samples": 1540961
+      },
+      {
+        "frame": 2400,
+        "video": "e5b20bbbb61ffc95d2f0985e65499757bdb898d12e912dc009cc3f631ba2f7c8",
+        "pcm": "8d81262fe9878b5d1a15591c43806992601e759ab13920c400f40d9f351269be",
+        "samples": 1761099
+      },
+      {
+        "frame": 3000,
+        "video": "0c8333bfa0d765a8067e2fd658592b94ae321f135ec03f4a0ffc3f04ec08fb95",
+        "pcm": "7f8c0af38edd060e29f829a4bd0a3e90f5e1d44b8383cfdba3a0415249f69310",
+        "samples": 2201374
+      }
+    ],
+    "desktop_preview_sha256": "294943b089635432635b18e49d75c6166305386393c8f52a474f70931297bf46"
+  },
+  "dragonquest_regional": {
+    "source": "https://github.com/SourMesen/Mesen2/blob/master/UI/Dependencies/MesenNesDB.txt",
+    "payload_crc32": "D78638EC",
+    "region": "Dendy",
+    "default_ntsc_remains_blank": true,
+    "dendy_file_memory_replay": [
+      {
+        "frame": 1,
+        "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "pcm": "57ca25386b9097a240626500ba5cb92f80c6b486b0572282672bb43f60e7eedc",
+        "samples": 881
+      },
+      {
+        "frame": 60,
+        "video": "a2969053977cf8341ca8cea340b0dfbc3f91e40c2e4c23a178b51b34a8093f28",
+        "pcm": "3d2ed334d5ad0d4485dd6676d7a8360e1e2dc0bab071f588d305d3d16053c6da",
+        "samples": 52912
+      },
+      {
+        "frame": 180,
+        "video": "86505479f957feedabac4085c6a046bad0ea60d58ef3f3b11be7faf361b6fb53",
+        "pcm": "a341aaf80a3044ecd1af19361bd06968f508aa86bf43397a03979c9d437e5148",
+        "samples": 158737
+      },
+      {
+        "frame": 300,
+        "video": "733495d994eee694bb44db08b0d735ec2a19459aea3ce986f9e915aa2914839f",
+        "pcm": "ed5972f4124147b748e02924017d990afd5cdbbdd6b65f2f8e934f3b26d385e5",
+        "samples": 264563
+      },
+      {
+        "frame": 420,
+        "video": "e38b8e0437242feb0784604ab34e02670b44f1f889b915967013232b0c31926d",
+        "pcm": "3a2cdece66caef47464a3e325542fbab05b0175c635a218df2b06bc61f5c7f3a",
+        "samples": 370388
+      },
+      {
+        "frame": 600,
+        "video": "3111f0ccd9d9aaeae7cd10ef96e9a1f2b6fd3832f589626743f84148960f26a5",
+        "pcm": "c8871120aad751e75103ff846a3c2f27c015c983dd46cefe8eb63aee632e6fd8",
+        "samples": 529126
+      },
+      {
+        "frame": 780,
+        "video": "e38b8e0437242feb0784604ab34e02670b44f1f889b915967013232b0c31926d",
+        "pcm": "e10a381700e1059046b02dad67b9c3347edc9f6aaac6a05d3286fec66ca55875",
+        "samples": 687863
+      },
+      {
+        "frame": 900,
+        "video": "4cba9d3f5a049cea6f5556169581c0c172705ab2e9e59ea9e51e0d47f5f0caf3",
+        "pcm": "1c97e9af92ae38735831ed827a6a89120c18a9d5a034d96002dacdb4fdbe04c6",
+        "samples": 793689
+      },
+      {
+        "frame": 1050,
+        "video": "c36c9ce853328302c83743fde3e49cd938bbd09a1f149bfa539216a70b824160",
+        "pcm": "5fb327f38fcdc6d0e1c7792ec95a700a95868a9993b68ffe1483584d52231505",
+        "samples": 925970
+      },
+      {
+        "frame": 1200,
+        "video": "c36c9ce853328302c83743fde3e49cd938bbd09a1f149bfa539216a70b824160",
+        "pcm": "13a292197ecdcb7e1aa5f59d9635a0d9ba34dd86289c9d2105227be249cfc7fe",
+        "samples": 1058252
+      },
+      {
+        "frame": 1320,
+        "video": "4cba9d3f5a049cea6f5556169581c0c172705ab2e9e59ea9e51e0d47f5f0caf3",
+        "pcm": "9820862856719af4902e6aeb8f3d50da96ee0c0ce07bf304b66091cf634d26ba",
+        "samples": 1164077
+      },
+      {
+        "frame": 1500,
+        "video": "b90b7aa91d7f2e0452cd13d3d8776f925a1be0181c0cb63b26ccd20a8162457a",
+        "pcm": "f3af8947543352273665acd570ba51f5bafc391fb8deffdb5501853b69529b38",
+        "samples": 1322815
+      },
+      {
+        "frame": 1800,
+        "video": "fd94d5082bbf5a44cee017474b473ff59dfedd975b46e9f5010af82ea2cd616a",
+        "pcm": "a0ab7584a416df49c92ebfe09d23a741c05c2ab23dddd3fc2bc0965c64d0e74a",
+        "samples": 1587378
+      }
+    ],
+    "desktop_checks": {
+      "archived-dendy": "82b2db760b37efda09ee657553ff4d6286a83cc349aa9fcdcf1c0f7d74c4e742",
+      "canonical-dendy": "82b2db760b37efda09ee657553ff4d6286a83cc349aa9fcdcf1c0f7d74c4e742",
+      "renamed-dendy": "82b2db760b37efda09ee657553ff4d6286a83cc349aa9fcdcf1c0f7d74c4e742",
+      "archived-ntsc": "3d2d14165220974ff7ce34c5cd139db59775a4e465f65a441b80785c054899b9",
+      "note": "RGB SHA-256 from all desktop rows 0–795 (inclusive); the renamed file correctly changes only the status-bar filename, not the playfield.",
+      "full_png_sha256": {
+        "archived-dendy": "3bcef3977aee2a8abd455ca75ceed669a177420ad7453c572737bc3e98599971",
+        "canonical-dendy": "3bcef3977aee2a8abd455ca75ceed669a177420ad7453c572737bc3e98599971",
+        "renamed-dendy": "2b9213d8ae1454fdc6282d4cfeb3f33c5a44f941a4c603a5c603d4a8a0c68be8",
+        "archived-ntsc": "0c0be26f3328025ade5d7dd34a4014591b67cf4736984cc6113581846549586b"
+      },
+      "full_difference_bounds": {
+        "archived-dendy": null,
+        "canonical-dendy": null,
+        "renamed-dendy": [
+          11,
+          803,
+          243,
+          813
+        ],
+        "archived-ntsc": [
+          84,
+          52,
+          1024,
+          813
+        ]
+      }
+    }
+  },
+  "crazy_climber_damage": {
+    "identities": {
+      "M0180-000001": "1e9d9412e43a2fb39f48e6f54ca0b0507bedd456084281f57c4b4e9a86efd9fe",
+      "M0015-000016": "25d345c5ba360a434a3ac1b2db1ab8d02d1d3a77d98d02409fac2787fde22665",
+      "M0015-000018": "1a50f16356849173bad1a2ebb0569b55a56759de7ecbd19dfea090846564ad05",
+      "M0015-000019": "46a4a98730db69de0418fe036fbad7bd2fc1413494681b128206b9867eca32af"
+    },
+    "source": "Each full ROM is a separately archived user-provided input, verified against the canonical sweep's SHA-256. The third and fourth have precisely the same complete declared PRG; the fourth also has 3 trailing zeroes.",
+    "diagnosis": "In the working historical conversion, the 16,384-byte PRG bank starting at payload offset 0x3C000 is byte-identical to the original Japanese release at offset 0x1C000. Both affected conversions differ from both independent controls in 11,804 bytes of that specific bank. Reciprocal diagnostic controls isolate that bank as the cause of the damaged title: exchanged only bank 14 or 15 in an otherwise identical diagnostic wiring setup. With the damaged bank 15, title art, text and selection screen become corrupted; with the verified bank 15, the title art and selector are clean. These results repeat with both versions of adjacent bank 14. Control substitutions are evidence only and are not implemented or distributed. Correct wiring alone does not restore the affected images.",
+    "expected_bank_sha256": "5c1f32e731dadbfe435c218e8ba00da5bffe59c1e6e8b4f2948a9e5c24deefd6",
+    "damaged_bank_sha256": "8c1d5fb70d76e0f73e26e1215bd85748717de09647ced6307b7343e455af8b86",
+    "n_different_of_16384": 11804,
+    "frames_across_4_reciprocal_routes": {
+      "gg": {
+        "180": "c95b91c4c5ef57c53cf38488dfaa9088e44d3c96a71184ec9b84040f5125f083",
+        "420": "71e8be411b13ffa3e3340c4d161e6023b583f809ceff10f092aa9d66257178f0",
+        "780": "4ed58cc712270c6491fcee8720fcf82af28d4e52710a3bc2027226b0b2afce8b",
+        "1200": "6434d94e364371737777c98caebda53cede3e085b0aa860fad4bc908ce75d72a"
+      },
+      "gd": {
+        "180": "262281bc902a603b89297ec55934edb380c0bfe0db890ff3c5d3b3e115ebb577",
+        "420": "cb30c5fdf31af1bbdc4acea17ca5a56b83ae05a7a75cdb64cd4d9d5ae0fbfb37",
+        "780": "f7f26e8efbe19e099b3e453dcdf93d17cc5afdcbe08c5598cfe6fe4c5f957326",
+        "1200": "6434d94e364371737777c98caebda53cede3e085b0aa860fad4bc908ce75d72a"
+      },
+      "dg": {
+        "180": "c95b91c4c5ef57c53cf38488dfaa9088e44d3c96a71184ec9b84040f5125f083",
+        "420": "71e8be411b13ffa3e3340c4d161e6023b583f809ceff10f092aa9d66257178f0",
+        "780": "4ed58cc712270c6491fcee8720fcf82af28d4e52710a3bc2027226b0b2afce8b",
+        "1200": "6434d94e364371737777c98caebda53cede3e085b0aa860fad4bc908ce75d72a"
+      },
+      "dd": {
+        "180": "262281bc902a603b89297ec55934edb380c0bfe0db890ff3c5d3b3e115ebb577",
+        "420": "cb30c5fdf31af1bbdc4acea17ca5a56b83ae05a7a75cdb64cd4d9d5ae0fbfb37",
+        "780": "f7f26e8efbe19e099b3e453dcdf93d17cc5afdcbe08c5598cfe6fe4c5f957326",
+        "1200": "6434d94e364371737777c98caebda53cede3e085b0aa860fad4bc908ce75d72a"
+      }
+    },
+    "scope": "Both originals are demonstrably damaged commercial dumps (not a claim that every part or game screen is broken); the pure retail release and uncorrupted conversion remain separate strict passes."
+  },
+  "regression": {
+    "strict": "147/147",
+    "opt_in_unlisted": "147/147, identical end-state and video",
+    "native": "122 applicable PASS; 2 preserved out of scope",
+    "SDL": "26/26"
+  },
+  "scope": "Title/interactive equivalent, not full playthrough or direct original hardware."
+}

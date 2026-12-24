@@ -17,6 +17,8 @@ public:
           mmc1a(mmc1a || submapper == 3), hardwiredMirror(submapper == 7 || vsMotherboard),
           vsMotherboard(vsMotherboard), ramBytes(ramBytes), nvramBytes(nvramBytes), chrRamBytes(chrRamBytes) { reset(); }
 
+    // Optional archival translation container: immutable for the life of a saved profile.
+    void selectLogicalLastBank(bool on) { logicalLastBank=on && prgBanks==18 && chrBanks==0; updatePrgWindows(); }
     void reset() override;
     bool usesCpuClock() const override { return true; }
     void cpuClockEx(uint64_t, uint16_t, bool, bool) override {
@@ -46,6 +48,7 @@ private:
     bool snrom() const { return chrBanks == 0 && chrRamBytes == 8192u && prgBanks <= 16 && ramBytes == 8192u; }
     uint8_t activeChrRegister() const { return (control & 0x10u) && currentPpuA12 ? chrBank1 : chrBank0; }
     uint32_t prgRamAddress(uint16_t addr) const;
+    bool logicalLastBank=false;
     uint16_t fixedBankA17(uint16_t bank) const;
     // MMC1 serial load register
     uint8_t shiftReg = 0x10; // 0b10000 indicates empty (per common implementations)

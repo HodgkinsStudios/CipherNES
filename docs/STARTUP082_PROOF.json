@@ -1,0 +1,29 @@
+{
+  "checkpoint": "STARTUP082",
+  "previous": "STARTUP081",
+  "counts": {
+    "strict_pass": 10089,
+    "proven_bad": 629,
+    "hardware_incompatible": 6,
+    "inconclusive": 55,
+    "graphics_fail": 4,
+    "load_fail": 0,
+    "actionable": 58,
+    "user_deferred": 1,
+    "total": 10783
+  },
+  "stable_id": "M0016-000004",
+  "sha256": "716f4ed5ffdb48621c06b64c4c5f0bdf6ac3ec2a93282d05f015ab3cebfbbe44",
+  "verdict_changes": [],
+  "change": "Opt-in legacy rendering and starting CHR map for exact Matrixz release, keeping strict verdict and behavior unchanged. No guest bytes are patched.",
+  "behavior": "The CPU write cursor is separate from scrolling; starting CHR slot numbers are 0–7, and guest register writes still take effect. The original programs only part of these slots. Only entering or resetting this profile clears sprite RAM; loading a state preserves its actual sprite bytes. No global rendering or mapping rule changed.",
+  "qualification": {
+    "off_and_unlisted_on_accuracycoin": "147/147 each, zero skips and identical result RAM and framebuffer",
+    "native": "122 passed in fresh isolated directories; 2 out-of-scope as before. A prior reused-directory run failed mmc5_wram_test because it read its own earlier persistent battery save; the failed evidence and fresh-directory control are included.",
+    "desktop": "26/26 virtual SDL, including persisted control and normal loader; the fourth entry was visible in the Preferences rendering",
+    "matrix_qualification": "Released strict vs candidate strict and independent synthetic counterfactual vs exact option, 4 time points in each of three RAM modes across twelve runs",
+    "state": "Same-mode transfer and replay exact; incompatible-mode restore refused. Unlisted audio and frame identical; entire states identical after matched previous cartridge history. Unequal histories left only four bytes of the intentionally retained previous palette in AccuracyCoin’s documented power-on record. This is not an accuracy exception."
+  },
+  "scope_limit": "Verified original menu, entry to board, chess pieces and input sequence through frame 380. No complete chess game, all rules, full soundtrack, or physical controller/console claim.",
+  "erratum": "STARTUP081 called the initial Matrixz tile clear 1024 bytes. It executes exactly four sweeps of 240 writes = 960. The cause and verdict are unchanged. Historical 081 evidence retained."
+}

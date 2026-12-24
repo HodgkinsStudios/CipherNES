@@ -1,0 +1,281 @@
+{
+  "checkpoint": "STARTUP089",
+  "previous": "STARTUP088",
+  "counts": {
+    "strict_pass": 10094,
+    "proven_bad": 631,
+    "hardware_incompatible": 9,
+    "inconclusive": 45,
+    "graphics_fail": 4,
+    "actionable": 48,
+    "user_deferred": 1,
+    "total": 10783
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0001-001305",
+      "sha256": "39d25922328d33e322eb3c606914daee70863ee313270d97acd47d1243393db0",
+      "original_filename": "Hitler no Fukkatsu - Top Secret (J) [T+Chi].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "HARDWARE_INCOMPATIBLE",
+      "evidence": "These original 18-bank translations require a fixed bank at logical 17 while selecting bank 15 in the lower window. In the observed standard MMC1 mode and low outer address line, the two windows would both select bank 15. Data read from equal offsets demonstrably differs between banks 15 and 17. The fixed window cannot supply the required bytes on the declared conventional SxROM wiring. Both opt-in displays reach the authored Chinese opening and TOP SECRET title with PRESS START. No physical test, assertion about hypothetical custom translation hardware or full-game claim. 79 distinct offsets had conflicting values across both accessed banks under the same bank-selection conditions on this route."
+    },
+    {
+      "stable_id": "M0001-001306",
+      "sha256": "590b632e14eac39f425771a5055739b5ff8d033074f80d828012cde62d5fe665",
+      "original_filename": "Hitler no Fukkatsu - Top Secret (J) [T+Chi][a1].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "HARDWARE_INCOMPATIBLE",
+      "evidence": "These original 18-bank translations require a fixed bank at logical 17 while selecting bank 15 in the lower window. In the observed standard MMC1 mode and low outer address line, the two windows would both select bank 15. Data read from equal offsets demonstrably differs between banks 15 and 17. The fixed window cannot supply the required bytes on the declared conventional SxROM wiring. Both opt-in displays reach the authored Chinese opening and TOP SECRET title with PRESS START. No physical test, assertion about hypothetical custom translation hardware or full-game claim. 34 distinct offsets had conflicting values across both accessed banks under the same bank-selection conditions on this route."
+    }
+  ],
+  "hardware_incompatible_registry_additions": [
+    {
+      "stable_id": "M0001-001305",
+      "sha256": "39d25922328d33e322eb3c606914daee70863ee313270d97acd47d1243393db0",
+      "original_filename": "Hitler no Fukkatsu - Top Secret (J) [T+Chi].nes",
+      "hardware_reason": "These original 18-bank translations require a fixed bank at logical 17 while selecting bank 15 in the lower window. In the observed standard MMC1 mode and low outer address line, the two windows would both select bank 15. Data read from equal offsets demonstrably differs between banks 15 and 17. The fixed window cannot supply the required bytes on the declared conventional SxROM wiring. Both opt-in displays reach the authored Chinese opening and TOP SECRET title with PRESS START. No physical test, assertion about hypothetical custom translation hardware or full-game claim. 79 distinct offsets had conflicting values across both accessed banks under the same bank-selection conditions on this route.",
+      "evidence_grade": "documented-standard-and-exact-trace",
+      "evidence_url": "https://www.nesdev.org/wiki/Programming_MMC1",
+      "evidence_and_limits": "Exact full-file length and SHA-256 only. When enabled this profile changes only the fixed final program bank in MMC1 mode 3; ordinary inner/outer bank selection, CHR, inputs and ROM bytes are not changed. It is withheld in cartridge-passthrough sessions. Disabling or changing cartridges restores strict behavior. The original strict hardware-incompatible verdicts are not passes, not bad dumps, and are not in the actionable backlog.",
+      "strict_pass": "no",
+      "workaround_shipped": "optional"
+    },
+    {
+      "stable_id": "M0001-001306",
+      "sha256": "590b632e14eac39f425771a5055739b5ff8d033074f80d828012cde62d5fe665",
+      "original_filename": "Hitler no Fukkatsu - Top Secret (J) [T+Chi][a1].nes",
+      "hardware_reason": "These original 18-bank translations require a fixed bank at logical 17 while selecting bank 15 in the lower window. In the observed standard MMC1 mode and low outer address line, the two windows would both select bank 15. Data read from equal offsets demonstrably differs between banks 15 and 17. The fixed window cannot supply the required bytes on the declared conventional SxROM wiring. Both opt-in displays reach the authored Chinese opening and TOP SECRET title with PRESS START. No physical test, assertion about hypothetical custom translation hardware or full-game claim. 34 distinct offsets had conflicting values across both accessed banks under the same bank-selection conditions on this route.",
+      "evidence_grade": "documented-standard-and-exact-trace",
+      "evidence_url": "https://www.nesdev.org/wiki/Programming_MMC1",
+      "evidence_and_limits": "Exact full-file length and SHA-256 only. When enabled this profile changes only the fixed final program bank in MMC1 mode 3; ordinary inner/outer bank selection, CHR, inputs and ROM bytes are not changed. It is withheld in cartridge-passthrough sessions. Disabling or changing cartridges restores strict behavior. The original strict hardware-incompatible verdicts are not passes, not bad dumps, and are not in the actionable backlog.",
+      "strict_pass": "no",
+      "workaround_shipped": "optional"
+    }
+  ],
+  "evidence": {
+    "hardware_sources": [
+      "https://www.nesdev.org/wiki/INES_Mapper_001",
+      "https://www.nesdev.org/wiki/Programming_MMC1",
+      "https://www.nesdev.org/wiki/MMC1_pinout"
+    ],
+    "hardware_and_test_limits": "These original 18-bank translations require a fixed bank at logical 17 while selecting bank 15 in the lower window. In the observed standard MMC1 mode and low outer address line, the two windows would both select bank 15. Data read from equal offsets demonstrably differs between banks 15 and 17. The fixed window cannot supply the required bytes on the declared conventional SxROM wiring. Both opt-in displays reach the authored Chinese opening and TOP SECRET title with PRESS START. No physical test, assertion about hypothetical custom translation hardware or full-game claim.",
+    "register_filtered_bus_observations": [
+      {
+        "case": "M0001-001305",
+        "profile": "assisted",
+        "distinct_lower_read_offsets": 2459,
+        "distinct_upper_read_offsets": 109,
+        "same_offset_conflicts": 79,
+        "examples_16K_offsets": [
+          "0x11f",
+          "0x120",
+          "0x121",
+          "0x122",
+          "0x123",
+          "0x124",
+          "0x2eb",
+          "0x2ec",
+          "0x2ed",
+          "0x2ee",
+          "0x2ef",
+          "0x2f0",
+          "0x2f1",
+          "0x551",
+          "0x552",
+          "0x553",
+          "0x554",
+          "0x555",
+          "0x556",
+          "0x557"
+        ],
+        "selected_banks": [
+          [
+            15
+          ],
+          [
+            17
+          ]
+        ],
+        "source": "39d25922328d33e322eb3c606914daee70863ee313270d97acd47d1243393db0"
+      },
+      {
+        "case": "M0001-001305",
+        "profile": "strict",
+        "distinct_lower_read_offsets": 0,
+        "distinct_upper_read_offsets": 0,
+        "same_offset_conflicts": 0,
+        "examples_16K_offsets": [],
+        "selected_banks": [
+          [],
+          []
+        ],
+        "source": "39d25922328d33e322eb3c606914daee70863ee313270d97acd47d1243393db0"
+      },
+      {
+        "case": "M0001-001306",
+        "profile": "assisted",
+        "distinct_lower_read_offsets": 2715,
+        "distinct_upper_read_offsets": 109,
+        "same_offset_conflicts": 34,
+        "examples_16K_offsets": [
+          "0x11f",
+          "0x120",
+          "0x121",
+          "0x122",
+          "0x123",
+          "0x124",
+          "0x4a1",
+          "0x4a2",
+          "0x4a3",
+          "0x4a4",
+          "0x560",
+          "0x561",
+          "0x562",
+          "0x563",
+          "0x564",
+          "0x565",
+          "0x566",
+          "0x575",
+          "0x576",
+          "0x577"
+        ],
+        "selected_banks": [
+          [
+            15
+          ],
+          [
+            17
+          ]
+        ],
+        "source": "590b632e14eac39f425771a5055739b5ff8d033074f80d828012cde62d5fe665"
+      },
+      {
+        "case": "M0001-001306",
+        "profile": "strict",
+        "distinct_lower_read_offsets": 0,
+        "distinct_upper_read_offsets": 0,
+        "same_offset_conflicts": 0,
+        "examples_16K_offsets": [],
+        "selected_banks": [
+          [],
+          []
+        ],
+        "source": "590b632e14eac39f425771a5055739b5ff8d033074f80d828012cde62d5fe665"
+      }
+    ],
+    "desktop": {
+      "M0001-001305": {
+        "strict": {
+          "size": [
+            1280,
+            820
+          ],
+          "rgb": "088d3324374086a4abf5f2662ce334e32e79865fee3a99c25f0b4f3404ad5947",
+          "game_rgb": "022f0064b6e48d61c69eda4f04aa569179577d97567a9804b115df40b55beec3"
+        },
+        "on": {
+          "size": [
+            1280,
+            820
+          ],
+          "rgb": "1bc870b8080974d51cc56b03b17da8f272b1a7f45b8b1bd4649aefb747de83d9",
+          "game_rgb": "a58326666af3efe40107d1d0b8c8a378ecdb9fdb9142e383d181ab02cb278d3d"
+        },
+        "renamed": {
+          "size": [
+            1280,
+            820
+          ],
+          "rgb": "1a5285a21b1d608621f0d56b0d5c52d852bc955b35c9702f9779daa6dcf1adec",
+          "game_rgb": "a58326666af3efe40107d1d0b8c8a378ecdb9fdb9142e383d181ab02cb278d3d"
+        },
+        "negative-on": {
+          "size": [
+            1280,
+            820
+          ],
+          "rgb": "eebc937b1239f4c820974bc10c8f09bc730ea4eb08c59b6bcc8a40b359cd38a8",
+          "game_rgb": "022f0064b6e48d61c69eda4f04aa569179577d97567a9804b115df40b55beec3"
+        },
+        "negative-off": {
+          "size": [
+            1280,
+            820
+          ],
+          "rgb": "eebc937b1239f4c820974bc10c8f09bc730ea4eb08c59b6bcc8a40b359cd38a8",
+          "game_rgb": "022f0064b6e48d61c69eda4f04aa569179577d97567a9804b115df40b55beec3"
+        }
+      },
+      "M0001-001306": {
+        "strict": {
+          "size": [
+            1280,
+            820
+          ],
+          "rgb": "40c9b016f3ec24b744a6507e476060f4a3b8f10a24f585d4cb17bf94351005f9",
+          "game_rgb": "022f0064b6e48d61c69eda4f04aa569179577d97567a9804b115df40b55beec3"
+        },
+        "on": {
+          "size": [
+            1280,
+            820
+          ],
+          "rgb": "9d993bceb268385abcf783f3cc41dc80db2815e2a95a476895cc2b9065d32526",
+          "game_rgb": "f2ec13254223bf2384ea472567d3d67cb4fa57af45c3ea9ff52bc5dd9428bc90"
+        },
+        "renamed": {
+          "size": [
+            1280,
+            820
+          ],
+          "rgb": "cf0e6f7d9167010bb3744337d82a04a4f1f9bcb8073907dfa5296b7d832a3f47",
+          "game_rgb": "f2ec13254223bf2384ea472567d3d67cb4fa57af45c3ea9ff52bc5dd9428bc90"
+        },
+        "negative-on": {
+          "size": [
+            1280,
+            820
+          ],
+          "rgb": "eebc937b1239f4c820974bc10c8f09bc730ea4eb08c59b6bcc8a40b359cd38a8",
+          "game_rgb": "022f0064b6e48d61c69eda4f04aa569179577d97567a9804b115df40b55beec3"
+        },
+        "negative-off": {
+          "size": [
+            1280,
+            820
+          ],
+          "rgb": "eebc937b1239f4c820974bc10c8f09bc730ea4eb08c59b6bcc8a40b359cd38a8",
+          "game_rgb": "022f0064b6e48d61c69eda4f04aa569179577d97567a9804b115df40b55beec3"
+        }
+      }
+    },
+    "native_target": [
+      "profile 6 f180 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=cb683461a3fe47e894f51f043ea7d0c300d1309692a73b417845352110948b55",
+      "profile 6 f300 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=28ada30c723ffc9d0c36b7574b05b5cd95cbf962980e0cc36c9c0e59764fe0e7",
+      "profile 6 f420 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=28ada30c723ffc9d0c36b7574b05b5cd95cbf962980e0cc36c9c0e59764fe0e7",
+      "profile 6 f600 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=05eb5d19bb34a96d8e2a8c3d47351b4631051d26303c8917d30160d197c2cb86",
+      "profile 6 f780 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=db3cf79cd660722dab243b0da91d17008a981ccac86d86b88e5c3850f1b271ba",
+      "profile 6 f900 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+      "profile 6 f1050 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3",
+      "profile 6 f1200 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3",
+      "PASS: real file vs anonymous; exact hashes vs mutation/length; eight matched strict/optional snapshots; deterministic route; cross-profile state guards, reset, unload, unlisted state/video/audio parity.",
+      "profile 7 f180 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=69606ea65c082d3f47d9bfe55677f9a34e55c38ab75af64d5f4bc2d6ed78cc36",
+      "profile 7 f300 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=16ef0f9e4d629f8ad69a63e550734f91ead351a2314a03df102a475c28d7a1f1",
+      "profile 7 f420 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=16ef0f9e4d629f8ad69a63e550734f91ead351a2314a03df102a475c28d7a1f1",
+      "profile 7 f600 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=ca7e2d4230f686a24b45241798d316e74b286b6d668f4814621171edcf4ca383",
+      "profile 7 f780 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=1f8f873843368efa68746dbdd42112720398a301c543be6836cb2aa2f16c513d",
+      "profile 7 f900 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+      "profile 7 f1050 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3",
+      "profile 7 f1200 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3",
+      "PASS: real file vs anonymous; exact hashes vs mutation/length; eight matched strict/optional snapshots; deterministic route; cross-profile state guards, reset, unload, unlisted state/video/audio parity."
+    ]
+  },
+  "guards": "Exact full-file length and SHA-256 only. When enabled this profile changes only the fixed final program bank in MMC1 mode 3; ordinary inner/outer bank selection, CHR, inputs and ROM bytes are not changed. It is withheld in cartridge-passthrough sessions. Disabling or changing cartridges restores strict behavior. The original strict hardware-incompatible verdicts are not passes, not bad dumps, and are not in the actionable backlog.",
+  "regression": {
+    "strict": "147/147",
+    "optional_unlisted": "147/147; same result RAM and framebuffer",
+    "native": "122 passed, two existing exclusions",
+    "desktop": "29/29"
+  }
+}

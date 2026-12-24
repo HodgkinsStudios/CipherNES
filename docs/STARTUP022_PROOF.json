@@ -1,0 +1,642 @@
+{
+  "checkpoint": "STARTUP022",
+  "prior": "STARTUP021",
+  "verdict_changes": [
+    {
+      "stable_id": "M0017-000036",
+      "original_filename": "Parodius da! (J) [hFFE][p1][b2].nes",
+      "sha256": "afe35f6133baecc12bde6499d0b1ed9772a59be7e0e27f342395c527d3c480f3",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "Exact legacy header-only normalization to documented FFE mapper 6.1, with unchanged trainer/program/graphics bytes. Readably presents the Parodius title and player selection, then a visible power-meter menu and difficulty choice. All 9 same-route native frame hashes match the file, unrelated-name in-memory, catalogued sibling and documented control runs; real frontend title agrees pixel-for-pixel. Startup scope only. Old incorrectly mapped save states may be incompatible."
+    },
+    {
+      "stable_id": "M0017-000051",
+      "original_filename": "Wing of Madoola, The (J) [hFFE][t1].nes",
+      "sha256": "497bd6e1132c09060a33383edcab8d6f206913032c005c26ad84e8cc4f999bbb",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "Exact legacy header-only normalization to documented FFE mapper 6.5, with unchanged trainer/program/graphics bytes. Readably presents the Wing of Madoola title, opens the status/weapon menu, and reaches the populated Stage 1 forest with player movement. All 9 same-route native frame hashes match the file, unrelated-name in-memory, catalogued sibling and documented control runs; real frontend title agrees pixel-for-pixel. Startup scope only. Old incorrectly mapped save states may be incompatible."
+    }
+  ],
+  "file_only_core_delta": "Exactly two new full-SHA and exact-header catalog entries for existing hardware; no hardware engine instructions added.",
+  "legacy_hardware_guard": "PASS four exact guarded envelopes, copy preserves every body byte; 40 near-match negatives and four NES2 idempotence checks",
+  "prior_red_guard": "red missing catalogued board 1",
+  "reference_documents": [
+    "https://www.nesdev.org/wiki/INES_Mapper_006",
+    "https://www.nesdev.org/wiki/INES_Mapper_017",
+    "https://www.nesdev.org/wiki/Super_Magic_Card",
+    "https://forums.nesdev.org/viewtopic.php?t=19940",
+    "https://raw.githubusercontent.com/Eggmansworld/Eggmans_NRSVault_Mini/main/files/nes20db.xml"
+  ],
+  "independent_catalog_document_sha256": "7cfc191e6d1ec4ff8b4aa50d49643005bf87a1ba4c1be9990adf76d5ee285a3d",
+  "independent_catalog_scope": "Archival catalogue directly identifies the exact passing sibling bodies, trainer and board metadata; the two newly qualified exact variant bodies are absent. Their independent documentary board match is reinforced by identical original executable trainer/program, direct native trainer commands on each original, experimental opposite-board negative controls, and rendered/normal entrypoint proof. Do not say the database lists either new variant.",
+  "fresh_accuracycoin": {
+    "passed": 147,
+    "total": 147,
+    "skipped": 0,
+    "result_ram_sha256": "41a199cf8d412de309abaef875f64ea00f1c65a551b235c64673d600f23fd50e",
+    "last_frame_sha256": "ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f"
+  },
+  "full_assertions_retained": 124,
+  "fresh_native_desktop_checks_complete": 18,
+  "case_evidence": {
+    "M0017-000036": {
+      "exact_candidate_variant_file_sha256": "afe35f6133baecc12bde6499d0b1ed9772a59be7e0e27f342395c527d3c480f3",
+      "exact_documented_control_file_sha256": "04cfc955c37e278088a93a22fdd65cb1be51cae43c9e4aea5987d5ea5e94785f",
+      "original_raw_header": "4e45531a081014100000000000000000",
+      "documented_hardware_envelope": "4e45531a100065081000070b00000001",
+      "original_trainer_sha1": "42f0333a26d368a76d99fa012bbad1cfa4b8d5f6",
+      "original_declared_program_sha1": "6fece590f61fe655c64e3b55a11243fa425120f5",
+      "untouched_true_trainer_and_declared_prg_equal_to_catalogued_control": true,
+      "only_changes_from_catalogued_control_after_declared_prg": 1,
+      "ordinary_file_and_memory_entrypoint_notes": [
+        {
+          "id": "M0017-000036",
+          "identical_original_sha256": "afe35f6133baecc12bde6499d0b1ed9772a59be7e0e27f342395c527d3c480f3",
+          "path": "file",
+          "candidate_sha256": "b5f04bcbd62ac05b05838b457dfc2d591c4c4bd544b798bae13b6e5a01a07fc7",
+          "native_rc": 0,
+          "samples": {
+            "frame_180.private": "1f21da782fe6a4d1fb79c13ce1902b256c1ce6a8ce8af6c4e8625319a614b260",
+            "frame_30.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "frame_300.private": "d4b9db82bcf02caa4be750056b033947d2b5eca1cc39426816aa80f681fd7a80",
+            "frame_360.private": "b652f32bbc757eb161d270a2f01a4beac11c70b8982db06559b074d4837de5b6",
+            "frame_520.private": "c79618432d90a4b40a4ab7e7542e8e18cce5a29866bf287d38980dd0023c24f4",
+            "frame_600.private": "c79618432d90a4b40a4ab7e7542e8e18cce5a29866bf287d38980dd0023c24f4",
+            "frame_740.private": "e2b5f2aa84a35dc8d5a209cb3ea1a483f22e2cbf0408581866d2c1b757e76ab7",
+            "frame_820.private": "93076787c5730081aa6bb4737648da286728f0cb79cb185fcc27c80f495681f9",
+            "frame_840.private": "93076787c5730081aa6bb4737648da286728f0cb79cb185fcc27c80f495681f9"
+          },
+          "numeric_native_stdout": [
+            "FRAME 30 nonzero_pcm_samples_cumulative 0",
+            "FRAME 180 nonzero_pcm_samples_cumulative 79084",
+            "FRAME 300 nonzero_pcm_samples_cumulative 166710",
+            "FRAME 360 nonzero_pcm_samples_cumulative 209498",
+            "FRAME 520 nonzero_pcm_samples_cumulative 265981",
+            "FRAME 600 nonzero_pcm_samples_cumulative 324662",
+            "FRAME 740 nonzero_pcm_samples_cumulative 427357",
+            "FRAME 820 nonzero_pcm_samples_cumulative 486042",
+            "FRAME 840 nonzero_pcm_samples_cumulative 500714"
+          ]
+        },
+        {
+          "id": "M0017-000036",
+          "identical_original_sha256": "afe35f6133baecc12bde6499d0b1ed9772a59be7e0e27f342395c527d3c480f3",
+          "path": "-",
+          "candidate_sha256": "b5f04bcbd62ac05b05838b457dfc2d591c4c4bd544b798bae13b6e5a01a07fc7",
+          "native_rc": 0,
+          "samples": {
+            "frame_180.private": "1f21da782fe6a4d1fb79c13ce1902b256c1ce6a8ce8af6c4e8625319a614b260",
+            "frame_30.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "frame_300.private": "d4b9db82bcf02caa4be750056b033947d2b5eca1cc39426816aa80f681fd7a80",
+            "frame_360.private": "b652f32bbc757eb161d270a2f01a4beac11c70b8982db06559b074d4837de5b6",
+            "frame_520.private": "c79618432d90a4b40a4ab7e7542e8e18cce5a29866bf287d38980dd0023c24f4",
+            "frame_600.private": "c79618432d90a4b40a4ab7e7542e8e18cce5a29866bf287d38980dd0023c24f4",
+            "frame_740.private": "e2b5f2aa84a35dc8d5a209cb3ea1a483f22e2cbf0408581866d2c1b757e76ab7",
+            "frame_820.private": "93076787c5730081aa6bb4737648da286728f0cb79cb185fcc27c80f495681f9",
+            "frame_840.private": "93076787c5730081aa6bb4737648da286728f0cb79cb185fcc27c80f495681f9"
+          },
+          "numeric_native_stdout": [
+            "FRAME 30 nonzero_pcm_samples_cumulative 0",
+            "FRAME 180 nonzero_pcm_samples_cumulative 79084",
+            "FRAME 300 nonzero_pcm_samples_cumulative 166710",
+            "FRAME 360 nonzero_pcm_samples_cumulative 209498",
+            "FRAME 520 nonzero_pcm_samples_cumulative 265981",
+            "FRAME 600 nonzero_pcm_samples_cumulative 324662",
+            "FRAME 740 nonzero_pcm_samples_cumulative 427357",
+            "FRAME 820 nonzero_pcm_samples_cumulative 486042",
+            "FRAME 840 nonzero_pcm_samples_cumulative 500714"
+          ]
+        }
+      ],
+      "canonical_visual_pixel_sample_count": 9,
+      "production_native_frontend_f300_sha256": "a00dbfe57ac1ae51ab51380a5f1789ceba443ee32c861156236c5400c1d52a64",
+      "native_frontend_RGB_equals_f300": true,
+      "real_frontend_state_test_pass": true,
+      "source_trainer_behavior": {
+        "documented-mode": {
+          "native_rc": 0,
+          "trace_sha256": "5a3877ec2cd580a7bb407ba6bbce05de3bdf4b8d63359ce4b6333d11a68aecd3",
+          "first_real_opcode_fetches": [
+            [
+              "7003",
+              "7015",
+              "7017",
+              "701a",
+              "701d",
+              "7020"
+            ]
+          ],
+          "native_summary": [
+            [
+              "7003",
+              "149",
+              "149",
+              "1497934",
+              "12276",
+              "2050",
+              "7003",
+              "0",
+              "134298",
+              "1953"
+            ]
+          ],
+          "first_12_device_write_address_value_guest_pc": [
+            [
+              "4501",
+              "00",
+              "7020"
+            ],
+            [
+              "4500",
+              "47",
+              "7025"
+            ],
+            [
+              "4504",
+              "10",
+              "702d"
+            ],
+            [
+              "4510",
+              "00",
+              "7036"
+            ],
+            [
+              "4511",
+              "01",
+              "703b"
+            ],
+            [
+              "4512",
+              "02",
+              "7040"
+            ],
+            [
+              "4513",
+              "03",
+              "7045"
+            ],
+            [
+              "4514",
+              "04",
+              "704a"
+            ],
+            [
+              "4515",
+              "05",
+              "704f"
+            ],
+            [
+              "4516",
+              "06",
+              "7054"
+            ],
+            [
+              "4517",
+              "07",
+              "7059"
+            ],
+            [
+              "4504",
+              "11",
+              "702d"
+            ]
+          ]
+        },
+        "wrong-mode-V": {
+          "native_rc": 0,
+          "trace_sha256": "2f32d8e858fc201f7432d9df92b6dd2f663a579336e65da2eabebe18b515387f",
+          "first_real_opcode_fetches": [
+            [
+              "7003",
+              "7015",
+              "7017",
+              "701a",
+              "701d",
+              "7020"
+            ]
+          ],
+          "native_summary": [
+            [
+              "7003",
+              "0",
+              "0",
+              "1459633",
+              "2148",
+              "514",
+              "7003",
+              "0",
+              "131072",
+              "152"
+            ]
+          ],
+          "first_12_device_write_address_value_guest_pc": [
+            [
+              "4501",
+              "00",
+              "7020"
+            ],
+            [
+              "4500",
+              "47",
+              "7025"
+            ],
+            [
+              "4504",
+              "10",
+              "702d"
+            ],
+            [
+              "4510",
+              "00",
+              "7036"
+            ],
+            [
+              "4511",
+              "01",
+              "703b"
+            ],
+            [
+              "4512",
+              "02",
+              "7040"
+            ],
+            [
+              "4513",
+              "03",
+              "7045"
+            ],
+            [
+              "4514",
+              "04",
+              "704a"
+            ],
+            [
+              "4515",
+              "05",
+              "704f"
+            ],
+            [
+              "4516",
+              "06",
+              "7054"
+            ],
+            [
+              "4517",
+              "07",
+              "7059"
+            ],
+            [
+              "4504",
+              "11",
+              "702d"
+            ]
+          ]
+        },
+        "untouched-parser": {
+          "native_rc": 0,
+          "trace_sha256": "2581d0a88f00bc9945005e5364cbb7fc2ad88f1ef1a19ba416a179e53167185a",
+          "first_real_opcode_fetches": [
+            [
+              "7000",
+              "71a0",
+              "71a1",
+              "71a4",
+              "71a7",
+              "ec17"
+            ]
+          ],
+          "native_summary": [
+            [
+              "7000",
+              "0",
+              "0",
+              "1039933",
+              "86728",
+              "49",
+              "7000",
+              "1080",
+              "0",
+              "86640"
+            ]
+          ],
+          "first_12_device_write_address_value_guest_pc": [
+            [
+              "4501",
+              "00",
+              "ed3f"
+            ],
+            [
+              "4501",
+              "00",
+              "ed3f"
+            ],
+            [
+              "42ff",
+              "20",
+              "70d0"
+            ],
+            [
+              "4501",
+              "00",
+              "ed3f"
+            ],
+            [
+              "4501",
+              "00",
+              "ed3f"
+            ],
+            [
+              "4501",
+              "00",
+              "ed3f"
+            ],
+            [
+              "4501",
+              "00",
+              "ed3f"
+            ],
+            [
+              "4501",
+              "00",
+              "ed3f"
+            ],
+            [
+              "4501",
+              "00",
+              "ed3f"
+            ],
+            [
+              "4501",
+              "00",
+              "ed3f"
+            ],
+            [
+              "4501",
+              "00",
+              "ed3f"
+            ],
+            [
+              "4501",
+              "00",
+              "ed3f"
+            ]
+          ]
+        }
+      },
+      "authored_visible_witness": "Readably presents the Parodius title and player selection, then a visible power-meter menu and difficulty choice."
+    },
+    "M0017-000051": {
+      "exact_candidate_variant_file_sha256": "497bd6e1132c09060a33383edcab8d6f206913032c005c26ad84e8cc4f999bbb",
+      "exact_documented_control_file_sha256": "fb656253104c8f0d3812951316d8adbbcd36eb3918b8f7feecf1c7fd6c463fc9",
+      "original_raw_header": "4e45531a020415100000000000000000",
+      "documented_hardware_envelope": "4e45531a020465085000070000000001",
+      "original_trainer_sha1": "e3705054c247fa9c0f4fc18c83dc2312934729ff",
+      "original_declared_program_sha1": "15a0ddd15b18024e857fba10e274442bdf09fb2d",
+      "untouched_true_trainer_and_declared_prg_equal_to_catalogued_control": true,
+      "only_changes_from_catalogued_control_after_declared_prg": 18,
+      "ordinary_file_and_memory_entrypoint_notes": [
+        {
+          "id": "M0017-000051",
+          "identical_original_sha256": "497bd6e1132c09060a33383edcab8d6f206913032c005c26ad84e8cc4f999bbb",
+          "path": "file",
+          "candidate_sha256": "b5f04bcbd62ac05b05838b457dfc2d591c4c4bd544b798bae13b6e5a01a07fc7",
+          "native_rc": 0,
+          "samples": {
+            "frame_180.private": "9cdbeb2c3ac8a009ba93bf9294d2a335f66852757b60fcfa05f95ce66b552c78",
+            "frame_30.private": "9cdbeb2c3ac8a009ba93bf9294d2a335f66852757b60fcfa05f95ce66b552c78",
+            "frame_300.private": "9cdbeb2c3ac8a009ba93bf9294d2a335f66852757b60fcfa05f95ce66b552c78",
+            "frame_360.private": "c372a70365600ed1816849b94a40d9ee957aa1b75fceb79e1f3165dd7cf3b9b0",
+            "frame_520.private": "483b10173ca4699795ed69b4ca4cb76643baa56a8b741ca0c8ed60c429ac43b9",
+            "frame_600.private": "483b10173ca4699795ed69b4ca4cb76643baa56a8b741ca0c8ed60c429ac43b9",
+            "frame_740.private": "aeb4060e432ababd5f4aeabe7605a27217610728cf965f98832bd4affc5ad128",
+            "frame_820.private": "aeb4060e432ababd5f4aeabe7605a27217610728cf965f98832bd4affc5ad128",
+            "frame_840.private": "aeb4060e432ababd5f4aeabe7605a27217610728cf965f98832bd4affc5ad128"
+          },
+          "numeric_native_stdout": [
+            "FRAME 30 nonzero_pcm_samples_cumulative 17727",
+            "FRAME 180 nonzero_pcm_samples_cumulative 124047",
+            "FRAME 300 nonzero_pcm_samples_cumulative 210867",
+            "FRAME 360 nonzero_pcm_samples_cumulative 254696",
+            "FRAME 520 nonzero_pcm_samples_cumulative 372002",
+            "FRAME 600 nonzero_pcm_samples_cumulative 430591",
+            "FRAME 740 nonzero_pcm_samples_cumulative 517275",
+            "FRAME 820 nonzero_pcm_samples_cumulative 575890",
+            "FRAME 840 nonzero_pcm_samples_cumulative 590523"
+          ]
+        },
+        {
+          "id": "M0017-000051",
+          "identical_original_sha256": "497bd6e1132c09060a33383edcab8d6f206913032c005c26ad84e8cc4f999bbb",
+          "path": "-",
+          "candidate_sha256": "b5f04bcbd62ac05b05838b457dfc2d591c4c4bd544b798bae13b6e5a01a07fc7",
+          "native_rc": 0,
+          "samples": {
+            "frame_180.private": "9cdbeb2c3ac8a009ba93bf9294d2a335f66852757b60fcfa05f95ce66b552c78",
+            "frame_30.private": "9cdbeb2c3ac8a009ba93bf9294d2a335f66852757b60fcfa05f95ce66b552c78",
+            "frame_300.private": "9cdbeb2c3ac8a009ba93bf9294d2a335f66852757b60fcfa05f95ce66b552c78",
+            "frame_360.private": "c372a70365600ed1816849b94a40d9ee957aa1b75fceb79e1f3165dd7cf3b9b0",
+            "frame_520.private": "483b10173ca4699795ed69b4ca4cb76643baa56a8b741ca0c8ed60c429ac43b9",
+            "frame_600.private": "483b10173ca4699795ed69b4ca4cb76643baa56a8b741ca0c8ed60c429ac43b9",
+            "frame_740.private": "aeb4060e432ababd5f4aeabe7605a27217610728cf965f98832bd4affc5ad128",
+            "frame_820.private": "aeb4060e432ababd5f4aeabe7605a27217610728cf965f98832bd4affc5ad128",
+            "frame_840.private": "aeb4060e432ababd5f4aeabe7605a27217610728cf965f98832bd4affc5ad128"
+          },
+          "numeric_native_stdout": [
+            "FRAME 30 nonzero_pcm_samples_cumulative 17727",
+            "FRAME 180 nonzero_pcm_samples_cumulative 124047",
+            "FRAME 300 nonzero_pcm_samples_cumulative 210867",
+            "FRAME 360 nonzero_pcm_samples_cumulative 254696",
+            "FRAME 520 nonzero_pcm_samples_cumulative 372002",
+            "FRAME 600 nonzero_pcm_samples_cumulative 430591",
+            "FRAME 740 nonzero_pcm_samples_cumulative 517275",
+            "FRAME 820 nonzero_pcm_samples_cumulative 575890",
+            "FRAME 840 nonzero_pcm_samples_cumulative 590523"
+          ]
+        }
+      ],
+      "canonical_visual_pixel_sample_count": 9,
+      "production_native_frontend_f300_sha256": "e7ca7f5b7210fc128fd03d8da93a8fb23ec50281e47da4ed2c88d899faa7fba8",
+      "native_frontend_RGB_equals_f300": true,
+      "real_frontend_state_test_pass": true,
+      "source_trainer_behavior": {
+        "explicit-prev-wrong-mapper17": {
+          "native_rc": 0,
+          "trace_sha256": "2ab3ba12a521409940ab9dbbe94a9578e885cb7e91c4781b5e02d7931be51e45",
+          "first_real_opcode_fetches": [
+            [
+              "7000",
+              "7009",
+              "0100",
+              "b06b",
+              "0102",
+              "b06b"
+            ]
+          ],
+          "native_summary": [
+            [
+              "7000",
+              "0",
+              "0",
+              "9",
+              "4",
+              "2",
+              "7000",
+              "2674",
+              "10",
+              "0"
+            ]
+          ],
+          "first_12_device_write_address_value_guest_pc": []
+        },
+        "wrong-mode-I": {
+          "native_rc": 0,
+          "trace_sha256": "dee180e14573e96e2556b47229dad4ab6ac5422a37ee1258bf21361f0377f521",
+          "first_real_opcode_fetches": [
+            [
+              "7003",
+              "7080",
+              "7082",
+              "7085",
+              "0000",
+              "0000"
+            ]
+          ],
+          "native_summary": [
+            [
+              "7003",
+              "0",
+              "0",
+              "10",
+              "0",
+              "0",
+              "7003",
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "first_12_device_write_address_value_guest_pc": [
+            [
+              "4500",
+              "47",
+              "7085"
+            ]
+          ]
+        },
+        "documented-mode": {
+          "native_rc": 0,
+          "trace_sha256": "69ef680e82e05ce5b14e3cf15c98361adbb8133828e99ba4ae83787251c58d76",
+          "first_real_opcode_fetches": [
+            [
+              "7003",
+              "7080",
+              "7082",
+              "7085",
+              "af8e",
+              "af8f"
+            ]
+          ],
+          "native_summary": [
+            [
+              "7003",
+              "208",
+              "208",
+              "141",
+              "1",
+              "1",
+              "7003",
+              "0",
+              "8870",
+              "10"
+            ]
+          ],
+          "first_12_device_write_address_value_guest_pc": [
+            [
+              "4500",
+              "47",
+              "7085"
+            ],
+            [
+              "4510",
+              "00",
+              "7049"
+            ],
+            [
+              "4511",
+              "01",
+              "704e"
+            ],
+            [
+              "4512",
+              "02",
+              "7053"
+            ],
+            [
+              "4513",
+              "03",
+              "7058"
+            ],
+            [
+              "4514",
+              "1c",
+              "7049"
+            ],
+            [
+              "4515",
+              "1d",
+              "704e"
+            ],
+            [
+              "4516",
+              "1e",
+              "7053"
+            ],
+            [
+              "4517",
+              "1f",
+              "7058"
+            ],
+            [
+              "42ff",
+              "e0",
+              "7037"
+            ]
+          ]
+        },
+        "untouched-parser": {
+          "native_rc": 0,
+          "trace_sha256": "2ab3ba12a521409940ab9dbbe94a9578e885cb7e91c4781b5e02d7931be51e45",
+          "first_real_opcode_fetches": [
+            [
+              "7000",
+              "7009",
+              "0100",
+              "b06b",
+              "0102",
+              "b06b"
+            ]
+          ],
+          "native_summary": [
+            [
+              "7000",
+              "0",
+              "0",
+              "9",
+              "4",
+              "2",
+              "7000",
+              "2674",
+              "10",
+              "0"
+            ]
+          ],
+          "first_12_device_write_address_value_guest_pc": []
+        }
+      },
+      "authored_visible_witness": "Readably presents the Wing of Madoola title, opens the status/weapon menu, and reaches the populated Stage 1 forest with player movement."
+    }
+  }
+}

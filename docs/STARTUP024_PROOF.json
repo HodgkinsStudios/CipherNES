@@ -1,0 +1,548 @@
+{
+  "checkpoint": "STARTUP024",
+  "prior": "STARTUP023",
+  "prior_qualified_source_sha256": "dde75e5a311472e9f480f2c6a40c2c30cbfbdadb0153dc07c3c57e75d621d8e1",
+  "current_source_candidate_test_cartridge_object_sha256": "994ba5a833bb200091ec85ef0cf100c9a88ac6de4baaa30bef2504dbb6d39d4b",
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-001221",
+      "original_filename": "Peach & Daisy - The Royal Quest (Alpha) (SMB1 Hack) [o1].nes",
+      "sha256": "ee2d86fddf2dc04f8dd6b4d8158c1bf3cd2d2216f6119c039002634451a49411",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The strict qualified legacy header detector accepts only exact zero-filled historical stamp prefixes with complete declared payload. Original bytes remained untouched. The normal File/API route reaches the authored World 1-1 banner, rendered gameplay and running clock. Start-only and movement lanes match before input; real directional or jump actions cause verified, visible character changes at frames 505 and 550, while the neutral control does not. Startup-equivalent only; authored colors and graphics are retained."
+    },
+    {
+      "stable_id": "M0000-001222",
+      "original_filename": "Peach & Daisy - The Royal Quest (Alpha) (SMB1 Hack).nes",
+      "sha256": "dacdfeb8d9289f816a01b33b400604dd6bb6b8922ec8c03413e56f59c2c34a8c",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The strict qualified legacy header detector accepts only exact zero-filled historical stamp prefixes with complete declared payload. Original bytes remained untouched. The normal File/API route reaches the authored World 1-1 banner, rendered gameplay and running clock. Start-only and movement lanes match before input; real directional or jump actions cause verified, visible character changes at frames 505 and 550, while the neutral control does not. Startup-equivalent only; authored colors and graphics are retained."
+    },
+    {
+      "stable_id": "M0001-002327",
+      "original_filename": "Super Castlevania 2 V0.8 (Hack) [o1].nes",
+      "sha256": "6f63c50ba6fef3132b96b7b128679f8b43564c442422103e3fc0ead256c97b6d",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "Exact original partial-stamp variant, unchanged disk image, opens on the authored Super Castlevania II / Simon’s Quest title at frame 45; the custom New Game selector is rendered at 175 and 290, and the bedroom/starting room with real character and HUD at 640 and 730. Original guest requests Start and A in the documented sequence; timing differs from the default screen-start pulse. Startup/equivalent only."
+    },
+    {
+      "stable_id": "M0001-002328",
+      "original_filename": "Super Castlevania 2 V0.8 (Hack).nes",
+      "sha256": "21089b9a58e430648eace4f2ccaaca4f2355103499a9d1408a74478fa9b7af64",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "Exact original partial-stamp variant, unchanged disk image, opens on the authored Super Castlevania II / Simon’s Quest title at frame 45; the custom New Game selector is rendered at 175 and 290, and the bedroom/starting room with real character and HUD at 640 and 730. Original guest requests Start and A in the documented sequence; timing differs from the default screen-start pulse. Startup/equivalent only."
+    },
+    {
+      "stable_id": "M0005-000030",
+      "original_filename": "Daikoukai Jidai (J) [b1].nes",
+      "sha256": "173aacb6cef5d167dd2ee0dc1d70392ee27c0c69b0134780a55816ff69dba10b",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "Original file uses the independently supported ETROM 8 KiB battery + 8 KiB volatile configuration after exact guarded archive identification. Guest accesses the second chip through $5113. The real native run displays a coherent Japanese name-entry screen with the menu/text missing under the original one-chip interpretation; matching canonical sibling renders the same nine observed frames, and three honest opposite controls isolate the difference to board geometry rather than swapping the base game’s code or graphics."
+    },
+    {
+      "stable_id": "M0005-000005",
+      "original_filename": "Bandit Kings of Ancient China (U) [b2].nes",
+      "sha256": "d44928eb9c4c0cf0ac869eb845fe24967e428bc3b7bd82b9639ffc7bee16bd95",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The original exact legacy archive now maps its proven ETROM board metadata while retaining byte-for-byte its original ROM. The native file/memory readings match all nine earlier samples; extended ordinary input goes beyond the publisher screen to the genuinely interactive main menu and the scenario-choice screen. All thirteen frames of the 1,850-frame replay match the canonical ETROM control and final PCM sample/energy summary is identical. Startup/equivalent only."
+    },
+    {
+      "stable_id": "M0005-000006",
+      "original_filename": "Bandit Kings of Ancient China (U) [b3].nes",
+      "sha256": "f13d77caac054b31a35993eaeeea0850768395923738656cdf3f0cc666f0f7ad",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The original exact legacy archive now maps its proven ETROM board metadata while retaining byte-for-byte its original ROM. The native file/memory readings match all nine earlier samples; extended ordinary input goes beyond the publisher screen to the genuinely interactive main menu and the scenario-choice screen. All thirteen frames of the 1,850-frame replay match the canonical ETROM control and final PCM sample/energy summary is identical. Startup/equivalent only."
+    },
+    {
+      "stable_id": "M0078-000004",
+      "original_filename": "Uchuusen - Cosmo Carrier (J) [b1].nes",
+      "sha256": "58c6c59fa5e1520bbbbc1b243c30b6eefe0ee77f63cd45a936e1efd87f1f98d0",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Original exact JF-16 archive differs at just two program bytes from the independently catalogued reference chip image (matches both PRG and CHR MAME fingerprints). The altered 6502 absolute indexed write uses a non-conflict-free ROM range. Under the documented physical single-screen JF-16 wiring, its first bank-3 write at $C003 is forced to bank 0 by the real bus conflict; each of the three observed bank writes conflicts and it never reaches its title. The independently verified control writes the identical value to the canonical ROM table at $D54B, all first 64 writes are conflict-free, and authentic title and working menu match its normal-file route. This is demonstrated failure of this exact archive image, not of the original title or a diagnosis from the label."
+    }
+  ],
+  "fresh_baseline": {
+    "AccuracyCoin": {
+      "result": [
+        "LOAD\t1\tREGION\t0\tNSF\t0\tFDS\t0\tALTERNATE\t0",
+        "FRAME\t6000\t61440\t4",
+        "EXEC\t1\t6000\t80df\t0\t-1\t0\t0\t4402761\t30354\t27745\t26.9273265\t0\t0",
+        "COIN\t147\t147\t0"
+      ],
+      "start_input": "Start held frames 301-305, exact author-prescribed baseline",
+      "rom_sha256": "76081aeafa8e0df857eb7cace90a826cb562282aabed3b42123d5b8bd9a9d622",
+      "frontend_sha256": "334ac1d42f6cb3367e87e5e03cc9096697ea525bd3ca6b4a058f3d0dad6558d1",
+      "core_cartridge_sha256": "994ba5a833bb200091ec85ef0cf100c9a88ac6de4baaa30bef2504dbb6d39d4b",
+      "artifact_parity": {
+        "f6000.rgb.noexport": true,
+        "coin-result-ram.noexport": true
+      },
+      "artifact_sha256": {
+        "f6000.rgb.noexport": "ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f",
+        "coin-result-ram.noexport": "41a199cf8d412de309abaef875f64ea00f1c65a551b235c64673d600f23fd50e"
+      }
+    },
+    "actual_sdl_frontend_virtual_driver": 18,
+    "assertion_enabled_native": 124,
+    "inherited_legacy_header_case_count": 18,
+    "legacy_mmc5_exact_positive_and_guard_counts": [
+      3,
+      38
+    ]
+  },
+  "untouched_original_file_and_memory_parity": {
+    "M0005-000005": {
+      "native_frontend": {
+        "input_sha256": "d44928eb9c4c0cf0ac869eb845fe24967e428bc3b7bd82b9639ffc7bee16bd95",
+        "frontend_sha256": "334ac1d42f6cb3367e87e5e03cc9096697ea525bd3ca6b4a058f3d0dad6558d1",
+        "frame": 360,
+        "headless_native_expected_rgb_sha256": "832435d931e7285e70427934e96982d7b7f0efd2d519cfbcc504d493d88b9ce3",
+        "native_frame_rgb_exact": true,
+        "state_roundtrip": true
+      },
+      "ordinary": [
+        {
+          "exact_id": "M0005-000005",
+          "input_sha256": "d44928eb9c4c0cf0ac869eb845fe24967e428bc3b7bd82b9639ffc7bee16bd95",
+          "mode": "normal-file",
+          "core_cartridge_sha256": "994ba5a833bb200091ec85ef0cf100c9a88ac6de4baaa30bef2504dbb6d39d4b",
+          "samples": {
+            "frame_180.private": "5811fcdcd3854ae9cb021111594f80343855cd7a55689e2e9d58fede9c7d8ba3",
+            "frame_30.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "frame_300.private": "5811fcdcd3854ae9cb021111594f80343855cd7a55689e2e9d58fede9c7d8ba3",
+            "frame_360.private": "caae51476f681e2221c5fed65af1a565768f4cc3664516d8c91732f226e1f267",
+            "frame_520.private": "b755d2d7ad3c04f4eb1abfa7c1cb5412d63672759e50b4f8b558cb0c18ada4be",
+            "frame_600.private": "caae51476f681e2221c5fed65af1a565768f4cc3664516d8c91732f226e1f267",
+            "frame_740.private": "5d6e7e56f88d80260e51ae2fa720772bafbcc253974cbdf1c37be26f97088f9c",
+            "frame_820.private": "5d6e7e56f88d80260e51ae2fa720772bafbcc253974cbdf1c37be26f97088f9c",
+            "frame_840.private": "5d6e7e56f88d80260e51ae2fa720772bafbcc253974cbdf1c37be26f97088f9c"
+          },
+          "route": [
+            "FRAME 30 nonzero_pcm_samples_cumulative 0",
+            "FRAME 180 nonzero_pcm_samples_cumulative 0",
+            "FRAME 300 nonzero_pcm_samples_cumulative 0",
+            "FRAME 360 nonzero_pcm_samples_cumulative 0",
+            "FRAME 520 nonzero_pcm_samples_cumulative 0",
+            "FRAME 600 nonzero_pcm_samples_cumulative 0",
+            "FRAME 740 nonzero_pcm_samples_cumulative 0",
+            "FRAME 820 nonzero_pcm_samples_cumulative 0",
+            "FRAME 840 nonzero_pcm_samples_cumulative 0"
+          ],
+          "previous_match": true
+        },
+        {
+          "exact_id": "M0005-000005",
+          "input_sha256": "d44928eb9c4c0cf0ac869eb845fe24967e428bc3b7bd82b9639ffc7bee16bd95",
+          "mode": "normal-memory",
+          "core_cartridge_sha256": "994ba5a833bb200091ec85ef0cf100c9a88ac6de4baaa30bef2504dbb6d39d4b",
+          "samples": {
+            "frame_180.private": "5811fcdcd3854ae9cb021111594f80343855cd7a55689e2e9d58fede9c7d8ba3",
+            "frame_30.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "frame_300.private": "5811fcdcd3854ae9cb021111594f80343855cd7a55689e2e9d58fede9c7d8ba3",
+            "frame_360.private": "caae51476f681e2221c5fed65af1a565768f4cc3664516d8c91732f226e1f267",
+            "frame_520.private": "b755d2d7ad3c04f4eb1abfa7c1cb5412d63672759e50b4f8b558cb0c18ada4be",
+            "frame_600.private": "caae51476f681e2221c5fed65af1a565768f4cc3664516d8c91732f226e1f267",
+            "frame_740.private": "5d6e7e56f88d80260e51ae2fa720772bafbcc253974cbdf1c37be26f97088f9c",
+            "frame_820.private": "5d6e7e56f88d80260e51ae2fa720772bafbcc253974cbdf1c37be26f97088f9c",
+            "frame_840.private": "5d6e7e56f88d80260e51ae2fa720772bafbcc253974cbdf1c37be26f97088f9c"
+          },
+          "route": [
+            "FRAME 30 nonzero_pcm_samples_cumulative 0",
+            "FRAME 180 nonzero_pcm_samples_cumulative 0",
+            "FRAME 300 nonzero_pcm_samples_cumulative 0",
+            "FRAME 360 nonzero_pcm_samples_cumulative 0",
+            "FRAME 520 nonzero_pcm_samples_cumulative 0",
+            "FRAME 600 nonzero_pcm_samples_cumulative 0",
+            "FRAME 740 nonzero_pcm_samples_cumulative 0",
+            "FRAME 820 nonzero_pcm_samples_cumulative 0",
+            "FRAME 840 nonzero_pcm_samples_cumulative 0"
+          ],
+          "previous_match": true
+        }
+      ]
+    },
+    "M0005-000006": {
+      "native_frontend": {
+        "input_sha256": "f13d77caac054b31a35993eaeeea0850768395923738656cdf3f0cc666f0f7ad",
+        "frontend_sha256": "334ac1d42f6cb3367e87e5e03cc9096697ea525bd3ca6b4a058f3d0dad6558d1",
+        "frame": 360,
+        "headless_native_expected_rgb_sha256": "832435d931e7285e70427934e96982d7b7f0efd2d519cfbcc504d493d88b9ce3",
+        "native_frame_rgb_exact": true,
+        "state_roundtrip": true
+      },
+      "ordinary": [
+        {
+          "exact_id": "M0005-000006",
+          "input_sha256": "f13d77caac054b31a35993eaeeea0850768395923738656cdf3f0cc666f0f7ad",
+          "mode": "normal-file",
+          "core_cartridge_sha256": "994ba5a833bb200091ec85ef0cf100c9a88ac6de4baaa30bef2504dbb6d39d4b",
+          "samples": {
+            "frame_180.private": "5811fcdcd3854ae9cb021111594f80343855cd7a55689e2e9d58fede9c7d8ba3",
+            "frame_30.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "frame_300.private": "5811fcdcd3854ae9cb021111594f80343855cd7a55689e2e9d58fede9c7d8ba3",
+            "frame_360.private": "caae51476f681e2221c5fed65af1a565768f4cc3664516d8c91732f226e1f267",
+            "frame_520.private": "b755d2d7ad3c04f4eb1abfa7c1cb5412d63672759e50b4f8b558cb0c18ada4be",
+            "frame_600.private": "caae51476f681e2221c5fed65af1a565768f4cc3664516d8c91732f226e1f267",
+            "frame_740.private": "5d6e7e56f88d80260e51ae2fa720772bafbcc253974cbdf1c37be26f97088f9c",
+            "frame_820.private": "5d6e7e56f88d80260e51ae2fa720772bafbcc253974cbdf1c37be26f97088f9c",
+            "frame_840.private": "5d6e7e56f88d80260e51ae2fa720772bafbcc253974cbdf1c37be26f97088f9c"
+          },
+          "route": [
+            "FRAME 30 nonzero_pcm_samples_cumulative 0",
+            "FRAME 180 nonzero_pcm_samples_cumulative 0",
+            "FRAME 300 nonzero_pcm_samples_cumulative 0",
+            "FRAME 360 nonzero_pcm_samples_cumulative 0",
+            "FRAME 520 nonzero_pcm_samples_cumulative 0",
+            "FRAME 600 nonzero_pcm_samples_cumulative 0",
+            "FRAME 740 nonzero_pcm_samples_cumulative 0",
+            "FRAME 820 nonzero_pcm_samples_cumulative 0",
+            "FRAME 840 nonzero_pcm_samples_cumulative 0"
+          ],
+          "previous_match": true
+        },
+        {
+          "exact_id": "M0005-000006",
+          "input_sha256": "f13d77caac054b31a35993eaeeea0850768395923738656cdf3f0cc666f0f7ad",
+          "mode": "normal-memory",
+          "core_cartridge_sha256": "994ba5a833bb200091ec85ef0cf100c9a88ac6de4baaa30bef2504dbb6d39d4b",
+          "samples": {
+            "frame_180.private": "5811fcdcd3854ae9cb021111594f80343855cd7a55689e2e9d58fede9c7d8ba3",
+            "frame_30.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "frame_300.private": "5811fcdcd3854ae9cb021111594f80343855cd7a55689e2e9d58fede9c7d8ba3",
+            "frame_360.private": "caae51476f681e2221c5fed65af1a565768f4cc3664516d8c91732f226e1f267",
+            "frame_520.private": "b755d2d7ad3c04f4eb1abfa7c1cb5412d63672759e50b4f8b558cb0c18ada4be",
+            "frame_600.private": "caae51476f681e2221c5fed65af1a565768f4cc3664516d8c91732f226e1f267",
+            "frame_740.private": "5d6e7e56f88d80260e51ae2fa720772bafbcc253974cbdf1c37be26f97088f9c",
+            "frame_820.private": "5d6e7e56f88d80260e51ae2fa720772bafbcc253974cbdf1c37be26f97088f9c",
+            "frame_840.private": "5d6e7e56f88d80260e51ae2fa720772bafbcc253974cbdf1c37be26f97088f9c"
+          },
+          "route": [
+            "FRAME 30 nonzero_pcm_samples_cumulative 0",
+            "FRAME 180 nonzero_pcm_samples_cumulative 0",
+            "FRAME 300 nonzero_pcm_samples_cumulative 0",
+            "FRAME 360 nonzero_pcm_samples_cumulative 0",
+            "FRAME 520 nonzero_pcm_samples_cumulative 0",
+            "FRAME 600 nonzero_pcm_samples_cumulative 0",
+            "FRAME 740 nonzero_pcm_samples_cumulative 0",
+            "FRAME 820 nonzero_pcm_samples_cumulative 0",
+            "FRAME 840 nonzero_pcm_samples_cumulative 0"
+          ],
+          "previous_match": true
+        }
+      ]
+    },
+    "M0005-000030": {
+      "native_frontend": {
+        "input_sha256": "173aacb6cef5d167dd2ee0dc1d70392ee27c0c69b0134780a55816ff69dba10b",
+        "frontend_sha256": "334ac1d42f6cb3367e87e5e03cc9096697ea525bd3ca6b4a058f3d0dad6558d1",
+        "frame": 360,
+        "headless_native_expected_rgb_sha256": "7083c5f0cc0a7de7b5ad07767a9e5190fe2beb09e64f7cd5919afd9ae28ee4e9",
+        "native_frame_rgb_exact": true,
+        "state_roundtrip": true
+      },
+      "ordinary": [
+        {
+          "exact_id": "M0005-000030",
+          "input_sha256": "173aacb6cef5d167dd2ee0dc1d70392ee27c0c69b0134780a55816ff69dba10b",
+          "mode": "normal-file",
+          "core_cartridge_sha256": "994ba5a833bb200091ec85ef0cf100c9a88ac6de4baaa30bef2504dbb6d39d4b",
+          "samples": {
+            "frame_180.private": "3e1ba219d48ef78f2bd49166a3fefd620e04314aacea37f176a462d9a329ad34",
+            "frame_30.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "frame_300.private": "7edb12b2fffa5a79a736448906220dd3978bdb224d84f7c062aec9b646dc5856",
+            "frame_360.private": "7edb12b2fffa5a79a736448906220dd3978bdb224d84f7c062aec9b646dc5856",
+            "frame_520.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "frame_600.private": "4de3d1a2a726f1d4b0f4d4bbfe8d5d5396bcd47a3a53b6c8b0b7a6013cd816d7",
+            "frame_740.private": "4de3d1a2a726f1d4b0f4d4bbfe8d5d5396bcd47a3a53b6c8b0b7a6013cd816d7",
+            "frame_820.private": "aa4c62c102299fc6592203d092db21703dc90d7eb902849ddd2d0ba292153acb",
+            "frame_840.private": "289c475d0715d820a88a313c88bcd425b533519a1dbc7b239bd91f70a69322f7"
+          },
+          "route": [
+            "FRAME 30 nonzero_pcm_samples_cumulative 0",
+            "FRAME 180 nonzero_pcm_samples_cumulative 0",
+            "FRAME 300 nonzero_pcm_samples_cumulative 0",
+            "FRAME 360 nonzero_pcm_samples_cumulative 0",
+            "FRAME 520 nonzero_pcm_samples_cumulative 4292",
+            "FRAME 600 nonzero_pcm_samples_cumulative 30539",
+            "FRAME 740 nonzero_pcm_samples_cumulative 133052",
+            "FRAME 820 nonzero_pcm_samples_cumulative 191657",
+            "FRAME 840 nonzero_pcm_samples_cumulative 206331"
+          ],
+          "previous_match": true
+        },
+        {
+          "exact_id": "M0005-000030",
+          "input_sha256": "173aacb6cef5d167dd2ee0dc1d70392ee27c0c69b0134780a55816ff69dba10b",
+          "mode": "normal-memory",
+          "core_cartridge_sha256": "994ba5a833bb200091ec85ef0cf100c9a88ac6de4baaa30bef2504dbb6d39d4b",
+          "samples": {
+            "frame_180.private": "3e1ba219d48ef78f2bd49166a3fefd620e04314aacea37f176a462d9a329ad34",
+            "frame_30.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "frame_300.private": "7edb12b2fffa5a79a736448906220dd3978bdb224d84f7c062aec9b646dc5856",
+            "frame_360.private": "7edb12b2fffa5a79a736448906220dd3978bdb224d84f7c062aec9b646dc5856",
+            "frame_520.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "frame_600.private": "4de3d1a2a726f1d4b0f4d4bbfe8d5d5396bcd47a3a53b6c8b0b7a6013cd816d7",
+            "frame_740.private": "4de3d1a2a726f1d4b0f4d4bbfe8d5d5396bcd47a3a53b6c8b0b7a6013cd816d7",
+            "frame_820.private": "aa4c62c102299fc6592203d092db21703dc90d7eb902849ddd2d0ba292153acb",
+            "frame_840.private": "289c475d0715d820a88a313c88bcd425b533519a1dbc7b239bd91f70a69322f7"
+          },
+          "route": [
+            "FRAME 30 nonzero_pcm_samples_cumulative 0",
+            "FRAME 180 nonzero_pcm_samples_cumulative 0",
+            "FRAME 300 nonzero_pcm_samples_cumulative 0",
+            "FRAME 360 nonzero_pcm_samples_cumulative 0",
+            "FRAME 520 nonzero_pcm_samples_cumulative 4292",
+            "FRAME 600 nonzero_pcm_samples_cumulative 30539",
+            "FRAME 740 nonzero_pcm_samples_cumulative 133052",
+            "FRAME 820 nonzero_pcm_samples_cumulative 191657",
+            "FRAME 840 nonzero_pcm_samples_cumulative 206331"
+          ],
+          "previous_match": true
+        }
+      ]
+    }
+  },
+  "Peach_Daisy_controller_crossover": {
+    "M0000-001221": {
+      "baseline": "4dd5660fdb2ffbbfd061141adfa60f04661197975522ab09f0771fe1b618148b",
+      "exact_sha256": "ee2d86fddf2dc04f8dd6b4d8158c1bf3cd2d2216f6119c039002634451a49411",
+      "controller": [
+        [
+          300,
+          305,
+          16
+        ],
+        [
+          424,
+          470,
+          1
+        ],
+        [
+          445,
+          456,
+          128
+        ],
+        [
+          484,
+          498,
+          2
+        ],
+        [
+          510,
+          526,
+          128
+        ]
+      ],
+      "compared_frames": {
+        "420": 0,
+        "475": 0,
+        "505": 195,
+        "550": 250
+      }
+    },
+    "M0000-001222": {
+      "baseline": "4dd5660fdb2ffbbfd061141adfa60f04661197975522ab09f0771fe1b618148b",
+      "exact_sha256": "dacdfeb8d9289f816a01b33b400604dd6bb6b8922ec8c03413e56f59c2c34a8c",
+      "controller": [
+        [
+          300,
+          305,
+          16
+        ],
+        [
+          424,
+          470,
+          1
+        ],
+        [
+          445,
+          456,
+          128
+        ],
+        [
+          484,
+          498,
+          2
+        ],
+        [
+          510,
+          526,
+          128
+        ]
+      ],
+      "compared_frames": {
+        "420": 0,
+        "475": 0,
+        "505": 219,
+        "550": 249
+      }
+    }
+  },
+  "Castlevania_II_hack_genuine_startups": {
+    "M0001-002327": {
+      "exact_sha256": "6f63c50ba6fef3132b96b7b128679f8b43564c442422103e3fc0ead256c97b6d",
+      "actual_native_rc": 0,
+      "native_input_inclusive": [
+        [
+          47,
+          55,
+          16
+        ],
+        [
+          165,
+          172,
+          128
+        ],
+        [
+          286,
+          295,
+          16
+        ],
+        [
+          420,
+          460,
+          1
+        ],
+        [
+          510,
+          520,
+          128
+        ]
+      ],
+      "captures_sha256": {
+        "f175.rgb.noexport": "f8fe70cce933afcfee22698c5127a8a75196d8161c42c7cf3e58e5720f6eb16d",
+        "f290.rgb.noexport": "f8fe70cce933afcfee22698c5127a8a75196d8161c42c7cf3e58e5720f6eb16d",
+        "f330.rgb.noexport": "f8fe70cce933afcfee22698c5127a8a75196d8161c42c7cf3e58e5720f6eb16d",
+        "f400.rgb.noexport": "f8fe70cce933afcfee22698c5127a8a75196d8161c42c7cf3e58e5720f6eb16d",
+        "f45.rgb.noexport": "6152c2c47c7a1a69824b697fe3d62a9cd4fdd1158967ae3383712d648aea9a88",
+        "f480.rgb.noexport": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "f550.rgb.noexport": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "f640.rgb.noexport": "bf5ac7a3689174327783605c224e0be0722fa08e55ef203d55007f7a81e95a8b",
+        "f730.rgb.noexport": "89ef1d31c3bdb989be7c105a95c655f90a1fb1972decd52e6f3b0e8d2756cba0",
+        "f95.rgb.noexport": "f8fe70cce933afcfee22698c5127a8a75196d8161c42c7cf3e58e5720f6eb16d"
+      },
+      "route_summary": [
+        "LOAD\t1\tREGION\t0\tNSF\t0\tFDS\t0\tALTERNATE\t0",
+        "FRAME\t45\t38251\t5",
+        "FRAME\t95\t6676\t4",
+        "FRAME\t175\t6676\t4",
+        "FRAME\t290\t6676\t4",
+        "FRAME\t330\t6676\t4",
+        "FRAME\t400\t6676\t4",
+        "FRAME\t480\t0\t1",
+        "FRAME\t550\t0\t1",
+        "FRAME\t640\t32057\t10",
+        "FRAME\t730\t32046\t10",
+        "EXEC\t1\t730\t96cb\t0\t-1\t0\t0\t535667\t407177\t404609\t532.8031418\t0\t0"
+      ]
+    },
+    "M0001-002328": {
+      "exact_sha256": "21089b9a58e430648eace4f2ccaaca4f2355103499a9d1408a74478fa9b7af64",
+      "actual_native_rc": 0,
+      "native_input_inclusive": [
+        [
+          47,
+          55,
+          16
+        ],
+        [
+          165,
+          172,
+          128
+        ],
+        [
+          286,
+          295,
+          16
+        ],
+        [
+          420,
+          460,
+          1
+        ],
+        [
+          510,
+          520,
+          128
+        ]
+      ],
+      "captures_sha256": {
+        "f175.rgb.noexport": "f8fe70cce933afcfee22698c5127a8a75196d8161c42c7cf3e58e5720f6eb16d",
+        "f290.rgb.noexport": "f8fe70cce933afcfee22698c5127a8a75196d8161c42c7cf3e58e5720f6eb16d",
+        "f330.rgb.noexport": "f8fe70cce933afcfee22698c5127a8a75196d8161c42c7cf3e58e5720f6eb16d",
+        "f400.rgb.noexport": "f8fe70cce933afcfee22698c5127a8a75196d8161c42c7cf3e58e5720f6eb16d",
+        "f45.rgb.noexport": "6152c2c47c7a1a69824b697fe3d62a9cd4fdd1158967ae3383712d648aea9a88",
+        "f480.rgb.noexport": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "f550.rgb.noexport": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "f640.rgb.noexport": "bf5ac7a3689174327783605c224e0be0722fa08e55ef203d55007f7a81e95a8b",
+        "f730.rgb.noexport": "89ef1d31c3bdb989be7c105a95c655f90a1fb1972decd52e6f3b0e8d2756cba0",
+        "f95.rgb.noexport": "f8fe70cce933afcfee22698c5127a8a75196d8161c42c7cf3e58e5720f6eb16d"
+      },
+      "route_summary": [
+        "LOAD\t1\tREGION\t0\tNSF\t0\tFDS\t0\tALTERNATE\t0",
+        "FRAME\t45\t38251\t5",
+        "FRAME\t95\t6676\t4",
+        "FRAME\t175\t6676\t4",
+        "FRAME\t290\t6676\t4",
+        "FRAME\t330\t6676\t4",
+        "FRAME\t400\t6676\t4",
+        "FRAME\t480\t0\t1",
+        "FRAME\t550\t0\t1",
+        "FRAME\t640\t32057\t10",
+        "FRAME\t730\t32046\t10",
+        "EXEC\t1\t730\t96cb\t0\t-1\t0\t0\t535667\t407177\t404609\t532.8031418\t0\t0"
+      ]
+    }
+  },
+  "additional_human_reviewed_evidence": {
+    "Bandit_Kings_extended_ordinary_route": {
+      "M0005-000005": {
+        "expected_control_id": "M0005-000008",
+        "13_samples_pixel_identical": true,
+        "final_observed_audio_run_summary_identical": true,
+        "actual_menu_frame": 1100,
+        "actual_scenario_selection_frames": [
+          1390,
+          1580,
+          1750,
+          1850
+        ],
+        "normal_controls_preserved": true
+      },
+      "M0005-000006": {
+        "expected_control_id": "M0005-000008",
+        "13_samples_pixel_identical": true,
+        "final_observed_audio_run_summary_identical": true,
+        "actual_menu_frame": 1100,
+        "actual_scenario_selection_frames": [
+          1390,
+          1580,
+          1750,
+          1850
+        ],
+        "normal_controls_preserved": true
+      }
+    },
+    "Cosmo_Carrier_JF16_exact_defect_receipt": "COSMO_JF16_RECEIPTS.json",
+    "8_first_pass_opposite_pairs": "PAIR_EXACT_FRAMES.json for comparison only; no other pair verdict claimed."
+  },
+  "Board_reference": "https://raw.githubusercontent.com/mamedev/mame/master/hash/nes.xml",
+  "Board_register_reference": "https://www.nesdev.org/wiki/ExROM",
+  "scope": "Title/equivalent checks only, not full-game acceptance. Catalog entries are guarded exact legacy archive identities; hardware implementation is shared. Canonical cartridge PCB/chip data and untouched variants are distinct. The existing no-game-specific-runtime and no-rom-payload rules are unchanged.",
+  "status_counts": {
+    "PASS": 10069,
+    "INCONCLUSIVE": 220,
+    "BAD_ROM": 484,
+    "GRAPHICS_FAIL": 9,
+    "LOAD_FAIL": 1,
+    "OPEN": 230
+  }
+}

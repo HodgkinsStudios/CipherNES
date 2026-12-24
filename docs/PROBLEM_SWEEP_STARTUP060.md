@@ -1,0 +1,11 @@
+# CipherNES STARTUP060 | Stronger ordinary-hardware comparison for Magic Jewelry, Gryzor and Top Secret; remaining verdicts unchanged
+
+**10,079 verified startup titles/equivalents, 618 proven defective, 86 unresolved** (83 inconclusive, 3 graphics, 0 loader).
+
+No production change. STARTUP047 is qualified at 147/147 AccuracyCoin (zero skips), the qualification evidence listed in this checkpoint.
+
+
+
+The original archived Jewelry Multi Cart shows distorted, densely filled versions of the letter-introduction shapes, blank thereafter through f3300; 19/19 capture hashes match late input and untouched paths in each cold profile, with unchanged OAM at each recorded sample. The genuine separately cataloged Magic Jewelry shows clear gem letters and enters a sustained recognizable falling-block attract/gameplay area at f1700 onward. Ordinary early Start also reaches that scene and late input produces five unequal post-stimulus raster captures per profile. The original archive's intended multicart hardware has not been verified; this is not a hardware claim or proof of payload loss. For Gryzor, the genuine photographed Konami VRC2 image and a separately working supported mapper-6 archival configuration both show the recognizable Konami logo/Contra art and selection. The exact unresolved mapper-6 file and the isolated archived-program-plus-chip-ordered-graphics on the actual VRC2 geometry stay uniformly green and silent through f1060. Physically reordered graphics equal the authenticated 128 KiB chip, but the archive program differs by 52 bytes; disturbed program or its original historic copier packaging remains an open question. Chinese Top Secret images remain without any reproduced native stage on their original declared geometry or isolated genuine HVC-SNROM fixed chip boundary; the genuine licensed red title is verified separately. Longer Unknown Demo capture shows changing but materially unreadable bands rather than known authored content; early Capcom 30-in-1 color is a one-line transient, not a screen, despite later audible signal. These observations leave all these ledger rows open; no title-specific runtime changes, original game files, or raw game media are included. No GitHub actions or reopening of diagnostics.
+
+[Exact proof and evidence hashes](STARTUP060_PROOF.json)

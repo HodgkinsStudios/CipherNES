@@ -4,7 +4,7 @@
 
 void Mapper193::reset() {
     prg = 0;
-    mirrorMode = 0; // measured TC-112 power-up: horizontal
+    mirrorMode = powerOnMirror;
     for (uint16_t& value : chr2k) value = 0;
     chr2k[1] = 1; // 4 KiB window is contiguous at power-on
 }
@@ -87,7 +87,7 @@ bool Mapper193::loadState(const uint8_t*& p, const uint8_t* end) {
     for (uint16_t& value : chr2k) {
         if (!read_u16(p, end, value)) return false;
     }
-    mirrorMode = (chr2k[0] & 0x8000u) ? uint8_t((chr2k[0] >> 14) & 1u) : 0u;
+    mirrorMode = (chr2k[0] & 0x8000u) ? uint8_t((chr2k[0] >> 14) & 1u) : powerOnMirror;
     prg &= 0x1Fu;
     chr2k[0] &= 0x7Eu;
     chr2k[1] = uint16_t(chr2k[0] + 1u);

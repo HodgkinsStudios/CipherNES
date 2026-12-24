@@ -32,6 +32,10 @@ void Mapper016::reset() {
 }
 
 bool Mapper016::cpuMapRead(uint16_t addr,uint32_t& mapped) {
+    if(decodedConversion) {
+        if(addr>=0x7000 && addr<0x7200){mapped=PRG_RAM_FLAG|(addr-0x7000u);return true;}
+        if(addr>=0x8000){mapped=uint32_t(prgBank&3u)*0x8000u+(addr&0x7fffu);return true;}
+    }
     if(board==153 && addr>=0x6000 && addr<0x8000 && wramEnabled) {
         mapped=PRG_RAM_FLAG|uint32_t(addr&0x1FFFu);return true;
     }
@@ -50,6 +54,11 @@ bool Mapper016::cpuMapRead(uint16_t addr,uint32_t& mapped) {
 
 bool Mapper016::cpuMapWrite(uint16_t addr,uint32_t& mapped,uint8_t data) {
     mapped=0;
+    if(decodedConversion) {
+        if(addr>=0x7000 && addr<0x7200){mapped=PRG_RAM_FLAG|(addr-0x7000u);return true;}
+        if(addr==0x4800){prgBank=data&3u;return true;}
+        if(addr==0x4810){chrBank[0]=data&3u;return true;}
+    }
     if(board==153 && addr>=0x6000 && addr<0x8000) {
         if(!wramEnabled)return false;
         mapped=PRG_RAM_FLAG|uint32_t(addr&0x1FFFu);return true;
@@ -107,6 +116,7 @@ bool Mapper016::cpuMapWrite(uint16_t addr,uint32_t& mapped,uint8_t data) {
 }
 
 bool Mapper016::ppuMapRead(uint16_t addr,uint32_t& mapped) {
+    if(decodedConversion && addr<0x2000){mapped=uint32_t(chrBank[0]&3u)*0x2000u+addr;return true;}
     if(addr>0x1FFF)return false;
     if(board==153 || board==157 || chrBanks==0) {mapped=addr;return true;}
     const uint16_t count=chrBanks ? uint16_t(chrBanks)*8u : 8u;

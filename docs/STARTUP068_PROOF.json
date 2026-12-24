@@ -1,0 +1,61 @@
+{
+  "tag": "STARTUP068",
+  "previous": "STARTUP067",
+  "headline": "Recovered the authentic Pyramid startup from a verified complete archival wrapper",
+  "last_qualified_production_engine": "STARTUP068",
+  "prior_capsule_sha256": "46bd5ea5d665620a747cf0dbdd46522c5a89b7608f7f26716db18209b2741427",
+  "prior_source_sha256": "781e1d7b3cdca034b47698bca8e7ed8dce3ea0f23200f02c0a49dc2f4d660383",
+  "expected_prior_counts": {
+    "PASS": 10080,
+    "BAD_ROM": 625,
+    "INCONCLUSIVE": 76,
+    "GRAPHICS_FAIL": 2
+  },
+  "qualified_source_changes": {
+    "CipherNES/CipherNES_Core/Mappers/LegacyEmbeddedProfiles.h": {
+      "path": "qualified-evidence/Qualified_LegacyEmbeddedProfiles.h",
+      "candidate_sha256": "ec9e869d048eeda701fa56cf2e157db2e4cf73a17fc31778cabcd44c19466dc3",
+      "baseline_sha256": "f9e5c6c56c3c9065b041dae24301c83998f8e7fd0ecc912f8bc51ea456cc64ab"
+    }
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-001771",
+      "sha256": "63a33784ba6a9bd28110c48a9bded185d1987ea19d53f1b1a928db46ac25b8dc",
+      "original_filename": "Unknown Sachen Cart (Sachen).nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "This exact 102,672-byte archival container has an obsolete 4,352-byte prefix and a wrong NROM header. At the confirmed 4,368-byte offset the complete two physical UNL-3019/SA-004 CNROM chips match both independently catalogued digests and the entire separately verified M0003-000514 payload byte-for-byte. One guarded existing archive record now exposes the correct read-only view, without editing the original or changing any execution path for other cartridges. Normal file and arbitrary-name memory loaders on both cold RAM patterns produce the canonical startup/input raster in all 36 observations and matching PCM. The actual native executable shows the byte-identical Pyramid title and passes state round-trip plus SDL preview; fresh 147/147 AccuracyCoin and all 122 ordinary native assertions pass."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/ACCURACYCOIN_EXACT_PARITY_SHA256.txt": "def9c8e6ea752408e6d91b557ffe20dc7751aaaa14973547716c8b5d7baaea46",
+    "qualified-evidence/ACCURACYCOIN_RESULT.txt": "49baee76446212e1847b05a0d338a421b7e04911541c12a529aa3cfef2293b3c",
+    "qualified-evidence/ORDINARY_NATIVE_REGRESSIONS.json": "b13423f862b53823ba219603261c0b1f340e019331ab7ac8906cd2b0f2c54ffc",
+    "qualified-evidence/Qualified_LegacyEmbeddedProfiles.h": "ec9e869d048eeda701fa56cf2e157db2e4cf73a17fc31778cabcd44c19466dc3",
+    "qualified-evidence/SAFE_CHINESE_ODYSSEY_RECIPROCAL_RAM_AND_PROVENANCE_HOLD.json": "4090861b28684c46fe9c553242f0193cd3e49f57df2764d76b9a2cf9bb340f68",
+    "qualified-evidence/SAFE_EXACT_ARCHIVAL_PYRAMID_AND_PHYSICAL_CHIPS.json": "f46028f0911cc48f68a25e0d414f0edd53be96b10b12e45ad1b20616e2203402",
+    "qualified-evidence/SAFE_FULL_PHYSICAL_CATALOG_WINDOW_PROOF.json": "840eb3714688d8cd737d81b9cb9a6d73e24138fc101e90531c3a85ead1b54170",
+    "qualified-evidence/SAFE_NATIVE_PYRAMID_FILE_MEMORY_AND_DESKTOP.json": "158c2d203b8c93ee561881b2c20e5b7ad423fa54ea7e4a23673e00763a492f8d",
+    "qualified-evidence/SAFE_PUBLIC_HEADER_CATALOG_EXACT_VARIANTS.json": "477df78252d4c8cdeeadface831a0f1279859f717b09210f262b09ec1877cacf",
+    "qualified-evidence/SAFE_TIME_CONQUEST_PHYSICAL_TRANSFER_AND_REFERENCE_HOLD.json": "fee76a4ee5b5237837d42e96d74dded368946cd6619642469c342603b14cf2bd",
+    "qualified-evidence/metadata-guard.log": "7e91190ad21a7109c988c79e554fb56b071e3c6fbd4a31ffc6d6de4f3fa1d2e4",
+    "qualified-evidence/nes20_public_metadata_for_ordinary_open_archives.py": "67f4089d6db62cd4c5b0e1dfb71a82f85c8f4168d8e01432c3ce9d40d0e681fe",
+    "qualified-evidence/ordinary_ram_geometry_control.cpp": "f64d8fe57096f26baecab8af6b78cae4b78bdb2ce0005aecc7d43c866403b08b",
+    "qualified-evidence/passive_and_single_transfer_diagnostic.cpp": "a651b556d009bbfe5a6f5c9bce7678435a17f358c14ca0c9d670facd7086d6ba",
+    "qualified-evidence/physical_container_guards.cpp": "d354d96dcacea2ddd343c6572b9d0af375191a4fa41f46df0917c91d86be0538",
+    "qualified-evidence/scan_current_remainders_exact_physical_pairs.py": "fe644f18be05151cbb932c0898321cb6084200d285a0272e00c16859072a5896"
+  },
+  "held_summary": "Chinese Odyssey still open: both aliases start on the physically plausible documented RAM geometry, but the two exact archived program identities are absent from the independent hardware-catalog entry; preserve the isolated reciprocal two-RAM evidence rather than adding guesses. Time Conquest remains open: active-display bulk writes account for output corruption but a controlled storage-only isolation does not establish intended startup. The public NES 2.0 metadata matches several other exact archived variants, including F3003 Doraemon/Crazy Climber, but provenance and dump naming are not themselves verdicts. AccuracyCoin results byte-identical to STARTUP065. Two unrelated protection suites were deliberately not executed. Demo Boy II and diagnostics stay paused; no media, binaries, original assets, or GitHub edits.",
+  "checkpoint": "STARTUP068",
+  "counts": {
+    "PASS": 10081,
+    "BAD_ROM": 625,
+    "INCONCLUSIVE": 75,
+    "GRAPHICS_FAIL": 2,
+    "OPEN": 77,
+    "ACTIONABLE_OPEN": 76,
+    "USER_DEFERRED": 1,
+    "LOAD_FAIL": 0
+  }
+}

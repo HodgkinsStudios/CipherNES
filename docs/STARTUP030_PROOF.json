@@ -1,0 +1,3182 @@
+{
+  "checkpoint": "STARTUP030",
+  "prior": "STARTUP029",
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-000020",
+      "original_filename": "2600 Bros (SMB1 Hack) [o1].nes",
+      "sha256": "d1dcff84201c8fe89eb8cff54c4c2f5d5cd8e854ce3c6e61db2c29a8e898244f",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact stored 8×8 sprite-zero pattern at PPU $0FF0 has all 16 pattern bytes zero, so no opaque pixel can generate the mandatory PPU sprite-zero collision. The original executable polls $2002 bit 6 at $8150, never leaves the wait, and stops polling the controller. Two cold profiles show 373,754 targeted polls each, zero hits. Unmodified stock SMB1 and a working authored variant both show 82 positive polls under the same observer. This is the exact image’s non-interactive startup, not a diagnosis from its filename or a timeout."
+    },
+    {
+      "stable_id": "M0000-000021",
+      "original_filename": "2600 Bros (SMB1 Hack).nes",
+      "sha256": "ef1708ecdec122bc91218f337416accc9e5a144bf5a54c66e867ee206f7064f1",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact stored 8×8 sprite-zero pattern at PPU $0FF0 has all 16 pattern bytes zero, so no opaque pixel can generate the mandatory PPU sprite-zero collision. The original executable polls $2002 bit 6 at $8150, never leaves the wait, and stops polling the controller. Two cold profiles show 373,754 targeted polls each, zero hits. Unmodified stock SMB1 and a working authored variant both show 82 positive polls under the same observer. This is the exact image’s non-interactive startup, not a diagnosis from its filename or a timeout."
+    },
+    {
+      "stable_id": "M0000-000111",
+      "original_filename": "Bald Mario (SMB1 Hack).nes",
+      "sha256": "3a4f98d05e884e147b11cff80b7e8526cf0f18208b9db6ed39293cbae5155209",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact stored 8×8 sprite-zero pattern at PPU $0FF0 has all 16 pattern bytes zero, so no opaque pixel can generate the mandatory PPU sprite-zero collision. The original executable polls $2002 bit 6 at $8150, never leaves the wait, and stops polling the controller. Two cold profiles show 373,754 targeted polls each, zero hits. Unmodified stock SMB1 and a working authored variant both show 82 positive polls under the same observer. This is the exact image’s non-interactive startup, not a diagnosis from its filename or a timeout."
+    },
+    {
+      "stable_id": "M0000-000274",
+      "original_filename": "Capless Mario and the Bottomless Pit (SMB1 Hack).nes",
+      "sha256": "d30111794116a37a05170af2323061a24cf06ffef57aecab31626fca83e4490c",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact stored 8×8 sprite-zero pattern at PPU $0FF0 has all 16 pattern bytes zero, so no opaque pixel can generate the mandatory PPU sprite-zero collision. The original executable polls $2002 bit 6 at $8150, never leaves the wait, and stops polling the controller. Two cold profiles show 373,754 targeted polls each, zero hits. Unmodified stock SMB1 and a working authored variant both show 82 positive polls under the same observer. This is the exact image’s non-interactive startup, not a diagnosis from its filename or a timeout."
+    },
+    {
+      "stable_id": "M0000-000680",
+      "original_filename": "Hacked Mario Bros (SMB1 Hack).nes",
+      "sha256": "71406f1c00d3c8590f783ce3abc19fdf4005209149ff9e1be97703af300355f6",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact stored 8×8 sprite-zero pattern at PPU $0FF0 has all 16 pattern bytes zero, so no opaque pixel can generate the mandatory PPU sprite-zero collision. The original executable polls $2002 bit 6 at $8150, never leaves the wait, and stops polling the controller. Two cold profiles show 373,754 targeted polls each, zero hits. Unmodified stock SMB1 and a working authored variant both show 82 positive polls under the same observer. This is the exact image’s non-interactive startup, not a diagnosis from its filename or a timeout."
+    },
+    {
+      "stable_id": "M0000-000686",
+      "original_filename": "Hansel & Gretel (SMB1 Hack).nes",
+      "sha256": "6c630485529becf57da730923c6c8f71248261731db7f8234ea884839055a89f",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact stored 8×8 sprite-zero pattern at PPU $0FF0 has all 16 pattern bytes zero, so no opaque pixel can generate the mandatory PPU sprite-zero collision. The original executable polls $2002 bit 6 at $8150, never leaves the wait, and stops polling the controller. Two cold profiles show 373,754 targeted polls each, zero hits. Unmodified stock SMB1 and a working authored variant both show 82 positive polls under the same observer. This is the exact image’s non-interactive startup, not a diagnosis from its filename or a timeout."
+    },
+    {
+      "stable_id": "M0000-000862",
+      "original_filename": "Lost Levels 2, The (V03-07-2000) (SMB1 Hack).nes",
+      "sha256": "ea0d71f810b00903ba6fdfa57d2352d886fca6686993396ea88551e2af1135c4",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact stored 8×8 sprite-zero pattern at PPU $0FF0 has all 16 pattern bytes zero, so no opaque pixel can generate the mandatory PPU sprite-zero collision. The original executable polls $2002 bit 6 at $8150, never leaves the wait, and stops polling the controller. Two cold profiles show 373,754 targeted polls each, zero hits. Unmodified stock SMB1 and a working authored variant both show 82 positive polls under the same observer. This is the exact image’s non-interactive startup, not a diagnosis from its filename or a timeout."
+    },
+    {
+      "stable_id": "M0000-000966",
+      "original_filename": "Mario Ball (SMB1 Hack).nes",
+      "sha256": "f8287ef111d5181334f61012c9f85eef552d95dddc174793c389b3b4f4ffad8e",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact stored 8×8 sprite-zero pattern at PPU $0FF0 has all 16 pattern bytes zero, so no opaque pixel can generate the mandatory PPU sprite-zero collision. The original executable polls $2002 bit 6 at $8150, never leaves the wait, and stops polling the controller. Two cold profiles show 373,753 targeted polls each, zero hits. Unmodified stock SMB1 and a working authored variant both show 82 positive polls under the same observer. This is the exact image’s non-interactive startup, not a diagnosis from its filename or a timeout."
+    },
+    {
+      "stable_id": "M0000-001512",
+      "original_filename": "Super Ball Bros (SMB1 Hack).nes",
+      "sha256": "ba9d8034ee1c7a258c53b6697b6b43f85d22d2d8983480b2b24c3cfba9dbb616",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact stored 8×8 sprite-zero pattern at PPU $0FF0 has all 16 pattern bytes zero, so no opaque pixel can generate the mandatory PPU sprite-zero collision. The original executable polls $2002 bit 6 at $8150, never leaves the wait, and stops polling the controller. Two cold profiles show 373,753 targeted polls each, zero hits. Unmodified stock SMB1 and a working authored variant both show 82 positive polls under the same observer. This is the exact image’s non-interactive startup, not a diagnosis from its filename or a timeout."
+    },
+    {
+      "stable_id": "M0000-000570",
+      "original_filename": "Final Fantasy Mario (Final) (SMB1 Hack).nes",
+      "sha256": "7b01d47e10e2dfa0fab3ec658216de6c9a7f598cd50cb3480a58ccc09b1a9f3a",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The immutable ROM sets sprite zero to eight opaque pixels, but all eight fall on transparent background, proven from its CHR planes and observed nametable with real scroll zero. Independent pixel reconstruction matches unmodified PPU snapshots. Both cold profiles wait for a physically impossible collision before polling input; unchanged stock/hack controls collide normally. This precise startup fault is in the authored bytes of this exact image."
+    },
+    {
+      "stable_id": "M0000-000688",
+      "original_filename": "Happy Mario v1.0 (SMB1 Hack).nes",
+      "sha256": "3308d912198b0422da389b0f21b738ab883d8a219d479cb9c13b7350d400bebd",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact preserved program changes live code near $B66E and falls into a real 2A03 JAM opcode at $B674, after the sprite-zero event succeeds. In both authentic cold runs the PC sticks at $B675 and the chip-facing bus repeats $FFFF more than 4.4 million times, from frame 33 through 180. The known working sibling continues to receive NMI and normal frame input. This is a separate exact program defect, not a missing sprite or controller bug."
+    },
+    {
+      "stable_id": "M0000-000954",
+      "original_filename": "Marc McGuire Bros (SMB1 Hack).nes",
+      "sha256": "e430f4b68ffe7fdd1748bc593753636120092e26160e7f1ad4fb3083646133fc",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The immutable ROM sets sprite zero to eight opaque pixels, but all eight fall on transparent background, proven from its CHR planes and observed nametable with real scroll zero. Independent pixel reconstruction matches unmodified PPU snapshots. Both cold profiles wait for a physically impossible collision before polling input; unchanged stock/hack controls collide normally. This precise startup fault is in the authored bytes of this exact image."
+    },
+    {
+      "stable_id": "M0000-001042",
+      "original_filename": "Mario's Castle (SMB1 Hack).nes",
+      "sha256": "369db1338ee3be44f6c115df3a3e064dfd33f2d6c9440f587206ad4661548262",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The immutable ROM sets sprite zero to eight opaque pixels, but all eight fall on transparent background, proven from its CHR planes and observed nametable with real scroll zero. Independent pixel reconstruction matches unmodified PPU snapshots. Both cold profiles wait for a physically impossible collision before polling input; unchanged stock/hack controls collide normally. This precise startup fault is in the authored bytes of this exact image."
+    },
+    {
+      "stable_id": "M0000-001521",
+      "original_filename": "Super Bovine Battle (Final) (SMB1 Hack).nes",
+      "sha256": "163bae53018d7b98ee98bd11e5aebe4671e9ce297bf85b55b6a66b4f6cf7a3be",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The immutable ROM sets sprite zero to eight opaque pixels, but all eight fall on transparent background, proven from its CHR planes and observed nametable with real scroll zero. Independent pixel reconstruction matches unmodified PPU snapshots. Both cold profiles wait for a physically impossible collision before polling input; unchanged stock/hack controls collide normally. This precise startup fault is in the authored bytes of this exact image."
+    },
+    {
+      "stable_id": "M0015-000043",
+      "original_filename": "Yuefei (Unl).nes",
+      "sha256": "84d39ba74395ff55e066b5d338fde021c67178e0e616380ed20631b06dcc2ecc",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The unchanged exact 512 KiB program is independently pinned to Waixing PS2 production board G-0006, which includes separate 8 KiB battery WRAM and 8 KiB graphics RAM. Its legacy iNES header does not encode the populated hardware. The guarded board record makes ordinary native file and arbitrary-name memory loads reproduce all nine captures from the physical wiring control, including Union Bond and Mars Production screens and a real in-game dialogue room with characters. Local battery persistence and state round-trip pass; no ROM content or game-dependent execution changes."
+    }
+  ],
+  "ordinary_exact_original_assertions": {
+    "M0000-000020": {
+      "file_sha256": "d1dcff84201c8fe89eb8cff54c4c2f5d5cd8e854ce3c6e61db2c29a8e898244f",
+      "static_pattern_CHR_byte_span": [
+        36864,
+        36880
+      ],
+      "pattern_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "pattern_opaque_pixels": 0,
+      "ordinary_original_instruction_span": [
+        352,
+        359
+      ],
+      "documented_bus": {
+        "ppu_status": 8194,
+        "wait_for_sprite_zero_mask": 64
+      },
+      "cold_original": [
+        {
+          "input_sha256": "d1dcff84201c8fe89eb8cff54c4c2f5d5cd8e854ce3c6e61db2c29a8e898244f",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000020",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8417,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100918,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269675,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289528,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382179,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        },
+        {
+          "input_sha256": "d1dcff84201c8fe89eb8cff54c4c2f5d5cd8e854ce3c6e61db2c29a8e898244f",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000020",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8417,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100918,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269675,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289528,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382179,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        }
+      ],
+      "counts": [
+        {
+          "ppu_status_reads": 382179,
+          "ppustatus_sprite0_set": 0,
+          "sprite0_wait_reads": 373754,
+          "sprite0_wait_positive_reads": 0,
+          "controller_1strobes": 27
+        },
+        {
+          "ppu_status_reads": 382179,
+          "ppustatus_sprite0_set": 0,
+          "sprite0_wait_reads": 373754,
+          "sprite0_wait_positive_reads": 0,
+          "controller_1strobes": 27
+        }
+      ]
+    },
+    "M0000-000021": {
+      "file_sha256": "ef1708ecdec122bc91218f337416accc9e5a144bf5a54c66e867ee206f7064f1",
+      "static_pattern_CHR_byte_span": [
+        36864,
+        36880
+      ],
+      "pattern_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "pattern_opaque_pixels": 0,
+      "ordinary_original_instruction_span": [
+        352,
+        359
+      ],
+      "documented_bus": {
+        "ppu_status": 8194,
+        "wait_for_sprite_zero_mask": 64
+      },
+      "cold_original": [
+        {
+          "input_sha256": "ef1708ecdec122bc91218f337416accc9e5a144bf5a54c66e867ee206f7064f1",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000021",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8417,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100918,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269675,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289528,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382179,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        },
+        {
+          "input_sha256": "ef1708ecdec122bc91218f337416accc9e5a144bf5a54c66e867ee206f7064f1",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000021",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8417,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100918,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269675,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289528,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382179,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        }
+      ],
+      "counts": [
+        {
+          "ppu_status_reads": 382179,
+          "ppustatus_sprite0_set": 0,
+          "sprite0_wait_reads": 373754,
+          "sprite0_wait_positive_reads": 0,
+          "controller_1strobes": 27
+        },
+        {
+          "ppu_status_reads": 382179,
+          "ppustatus_sprite0_set": 0,
+          "sprite0_wait_reads": 373754,
+          "sprite0_wait_positive_reads": 0,
+          "controller_1strobes": 27
+        }
+      ]
+    },
+    "M0000-000111": {
+      "file_sha256": "3a4f98d05e884e147b11cff80b7e8526cf0f18208b9db6ed39293cbae5155209",
+      "static_pattern_CHR_byte_span": [
+        36864,
+        36880
+      ],
+      "pattern_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "pattern_opaque_pixels": 0,
+      "ordinary_original_instruction_span": [
+        352,
+        359
+      ],
+      "documented_bus": {
+        "ppu_status": 8194,
+        "wait_for_sprite_zero_mask": 64
+      },
+      "cold_original": [
+        {
+          "input_sha256": "3a4f98d05e884e147b11cff80b7e8526cf0f18208b9db6ed39293cbae5155209",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000111",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100915,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269672,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289525,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382176,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        },
+        {
+          "input_sha256": "3a4f98d05e884e147b11cff80b7e8526cf0f18208b9db6ed39293cbae5155209",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000111",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100915,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269672,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289525,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382176,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        }
+      ],
+      "counts": [
+        {
+          "ppu_status_reads": 382176,
+          "ppustatus_sprite0_set": 0,
+          "sprite0_wait_reads": 373754,
+          "sprite0_wait_positive_reads": 0,
+          "controller_1strobes": 27
+        },
+        {
+          "ppu_status_reads": 382176,
+          "ppustatus_sprite0_set": 0,
+          "sprite0_wait_reads": 373754,
+          "sprite0_wait_positive_reads": 0,
+          "controller_1strobes": 27
+        }
+      ]
+    },
+    "M0000-000274": {
+      "file_sha256": "d30111794116a37a05170af2323061a24cf06ffef57aecab31626fca83e4490c",
+      "static_pattern_CHR_byte_span": [
+        36864,
+        36880
+      ],
+      "pattern_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "pattern_opaque_pixels": 0,
+      "ordinary_original_instruction_span": [
+        352,
+        359
+      ],
+      "documented_bus": {
+        "ppu_status": 8194,
+        "wait_for_sprite_zero_mask": 64
+      },
+      "cold_original": [
+        {
+          "input_sha256": "d30111794116a37a05170af2323061a24cf06ffef57aecab31626fca83e4490c",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000274",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100915,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269672,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289525,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382176,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        },
+        {
+          "input_sha256": "d30111794116a37a05170af2323061a24cf06ffef57aecab31626fca83e4490c",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000274",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100915,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269672,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289525,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382176,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        }
+      ],
+      "counts": [
+        {
+          "ppu_status_reads": 382176,
+          "ppustatus_sprite0_set": 0,
+          "sprite0_wait_reads": 373754,
+          "sprite0_wait_positive_reads": 0,
+          "controller_1strobes": 27
+        },
+        {
+          "ppu_status_reads": 382176,
+          "ppustatus_sprite0_set": 0,
+          "sprite0_wait_reads": 373754,
+          "sprite0_wait_positive_reads": 0,
+          "controller_1strobes": 27
+        }
+      ]
+    },
+    "M0000-000680": {
+      "file_sha256": "71406f1c00d3c8590f783ce3abc19fdf4005209149ff9e1be97703af300355f6",
+      "static_pattern_CHR_byte_span": [
+        36864,
+        36880
+      ],
+      "pattern_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "pattern_opaque_pixels": 0,
+      "ordinary_original_instruction_span": [
+        352,
+        359
+      ],
+      "documented_bus": {
+        "ppu_status": 8194,
+        "wait_for_sprite_zero_mask": 64
+      },
+      "cold_original": [
+        {
+          "input_sha256": "71406f1c00d3c8590f783ce3abc19fdf4005209149ff9e1be97703af300355f6",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000680",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100915,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269672,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289525,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382176,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        },
+        {
+          "input_sha256": "71406f1c00d3c8590f783ce3abc19fdf4005209149ff9e1be97703af300355f6",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000680",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100915,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269672,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289525,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382176,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        }
+      ],
+      "counts": [
+        {
+          "ppu_status_reads": 382176,
+          "ppustatus_sprite0_set": 0,
+          "sprite0_wait_reads": 373754,
+          "sprite0_wait_positive_reads": 0,
+          "controller_1strobes": 27
+        },
+        {
+          "ppu_status_reads": 382176,
+          "ppustatus_sprite0_set": 0,
+          "sprite0_wait_reads": 373754,
+          "sprite0_wait_positive_reads": 0,
+          "controller_1strobes": 27
+        }
+      ]
+    },
+    "M0000-000686": {
+      "file_sha256": "6c630485529becf57da730923c6c8f71248261731db7f8234ea884839055a89f",
+      "static_pattern_CHR_byte_span": [
+        36864,
+        36880
+      ],
+      "pattern_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "pattern_opaque_pixels": 0,
+      "ordinary_original_instruction_span": [
+        352,
+        359
+      ],
+      "documented_bus": {
+        "ppu_status": 8194,
+        "wait_for_sprite_zero_mask": 64
+      },
+      "cold_original": [
+        {
+          "input_sha256": "6c630485529becf57da730923c6c8f71248261731db7f8234ea884839055a89f",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000686",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100915,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269672,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289525,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382176,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        },
+        {
+          "input_sha256": "6c630485529becf57da730923c6c8f71248261731db7f8234ea884839055a89f",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000686",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100915,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269672,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289525,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382176,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        }
+      ],
+      "counts": [
+        {
+          "ppu_status_reads": 382176,
+          "ppustatus_sprite0_set": 0,
+          "sprite0_wait_reads": 373754,
+          "sprite0_wait_positive_reads": 0,
+          "controller_1strobes": 27
+        },
+        {
+          "ppu_status_reads": 382176,
+          "ppustatus_sprite0_set": 0,
+          "sprite0_wait_reads": 373754,
+          "sprite0_wait_positive_reads": 0,
+          "controller_1strobes": 27
+        }
+      ]
+    },
+    "M0000-000862": {
+      "file_sha256": "ea0d71f810b00903ba6fdfa57d2352d886fca6686993396ea88551e2af1135c4",
+      "static_pattern_CHR_byte_span": [
+        36864,
+        36880
+      ],
+      "pattern_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "pattern_opaque_pixels": 0,
+      "ordinary_original_instruction_span": [
+        352,
+        359
+      ],
+      "documented_bus": {
+        "ppu_status": 8194,
+        "wait_for_sprite_zero_mask": 64
+      },
+      "cold_original": [
+        {
+          "input_sha256": "ea0d71f810b00903ba6fdfa57d2352d886fca6686993396ea88551e2af1135c4",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000862",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100915,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269672,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289525,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382176,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        },
+        {
+          "input_sha256": "ea0d71f810b00903ba6fdfa57d2352d886fca6686993396ea88551e2af1135c4",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000862",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100915,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269672,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289525,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382176,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        }
+      ],
+      "counts": [
+        {
+          "ppu_status_reads": 382176,
+          "ppustatus_sprite0_set": 0,
+          "sprite0_wait_reads": 373754,
+          "sprite0_wait_positive_reads": 0,
+          "controller_1strobes": 27
+        },
+        {
+          "ppu_status_reads": 382176,
+          "ppustatus_sprite0_set": 0,
+          "sprite0_wait_reads": 373754,
+          "sprite0_wait_positive_reads": 0,
+          "controller_1strobes": 27
+        }
+      ]
+    },
+    "M0000-000966": {
+      "file_sha256": "f8287ef111d5181334f61012c9f85eef552d95dddc174793c389b3b4f4ffad8e",
+      "static_pattern_CHR_byte_span": [
+        36864,
+        36880
+      ],
+      "pattern_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "pattern_opaque_pixels": 0,
+      "ordinary_original_instruction_span": [
+        352,
+        359
+      ],
+      "documented_bus": {
+        "ppu_status": 8194,
+        "wait_for_sprite_zero_mask": 64
+      },
+      "cold_original": [
+        {
+          "input_sha256": "f8287ef111d5181334f61012c9f85eef552d95dddc174793c389b3b4f4ffad8e",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000966",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e11,ppu_status_reads=8386,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8151,ppu_status_reads=100887,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8152,ppu_status_reads=269643,ppustatus_sprite0_set=0,sprite0_wait_reads=261249,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8157,ppu_status_reads=289497,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8153,ppu_status_reads=382147,ppustatus_sprite0_set=0,sprite0_wait_reads=373753,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        },
+        {
+          "input_sha256": "f8287ef111d5181334f61012c9f85eef552d95dddc174793c389b3b4f4ffad8e",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000966",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e11,ppu_status_reads=8386,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8151,ppu_status_reads=100887,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8152,ppu_status_reads=269643,ppustatus_sprite0_set=0,sprite0_wait_reads=261249,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8157,ppu_status_reads=289497,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8153,ppu_status_reads=382147,ppustatus_sprite0_set=0,sprite0_wait_reads=373753,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        }
+      ],
+      "counts": [
+        {
+          "ppu_status_reads": 382147,
+          "ppustatus_sprite0_set": 0,
+          "sprite0_wait_reads": 373753,
+          "sprite0_wait_positive_reads": 0,
+          "controller_1strobes": 27
+        },
+        {
+          "ppu_status_reads": 382147,
+          "ppustatus_sprite0_set": 0,
+          "sprite0_wait_reads": 373753,
+          "sprite0_wait_positive_reads": 0,
+          "controller_1strobes": 27
+        }
+      ]
+    },
+    "M0000-001512": {
+      "file_sha256": "ba9d8034ee1c7a258c53b6697b6b43f85d22d2d8983480b2b24c3cfba9dbb616",
+      "static_pattern_CHR_byte_span": [
+        36864,
+        36880
+      ],
+      "pattern_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "pattern_opaque_pixels": 0,
+      "ordinary_original_instruction_span": [
+        352,
+        359
+      ],
+      "documented_bus": {
+        "ppu_status": 8194,
+        "wait_for_sprite_zero_mask": 64
+      },
+      "cold_original": [
+        {
+          "input_sha256": "ba9d8034ee1c7a258c53b6697b6b43f85d22d2d8983480b2b24c3cfba9dbb616",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-001512",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e11,ppu_status_reads=8386,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8151,ppu_status_reads=100887,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8152,ppu_status_reads=269643,ppustatus_sprite0_set=0,sprite0_wait_reads=261249,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8157,ppu_status_reads=289497,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8153,ppu_status_reads=382147,ppustatus_sprite0_set=0,sprite0_wait_reads=373753,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        },
+        {
+          "input_sha256": "ba9d8034ee1c7a258c53b6697b6b43f85d22d2d8983480b2b24c3cfba9dbb616",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-001512",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e11,ppu_status_reads=8386,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8151,ppu_status_reads=100887,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8152,ppu_status_reads=269643,ppustatus_sprite0_set=0,sprite0_wait_reads=261249,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8157,ppu_status_reads=289497,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8153,ppu_status_reads=382147,ppustatus_sprite0_set=0,sprite0_wait_reads=373753,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        }
+      ],
+      "counts": [
+        {
+          "ppu_status_reads": 382147,
+          "ppustatus_sprite0_set": 0,
+          "sprite0_wait_reads": 373753,
+          "sprite0_wait_positive_reads": 0,
+          "controller_1strobes": 27
+        },
+        {
+          "ppu_status_reads": 382147,
+          "ppustatus_sprite0_set": 0,
+          "sprite0_wait_reads": 373753,
+          "sprite0_wait_positive_reads": 0,
+          "controller_1strobes": 27
+        }
+      ]
+    }
+  },
+  "known_authentic_unchanged_controls": {
+    "M0000-001638": {
+      "original_sha256": "e37080256bacc4fb14182799d4929f53a38e9d8410029b394d9293f8b77ab4af",
+      "cold_inputs": [
+        {
+          "input_sha256": "e37080256bacc4fb14182799d4929f53a38e9d8410029b394d9293f8b77ab4af",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-001638",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=822a,ppu_status_reads=14782,ppustatus_sprite0_set=461,sprite0_wait_reads=5899,sprite0_wait_positive_reads=28,controller_1strobes=55",
+            "progress,frame=111,pc=8112,ppu_status_reads=26342,ppustatus_sprite0_set=1299,sprite0_wait_reads=16622,sprite0_wait_positive_reads=79,controller_1strobes=106",
+            "progress,frame=117,pc=811e,ppu_status_reads=26952,ppustatus_sprite0_set=1326,sprite0_wait_reads=17196,sprite0_wait_positive_reads=82,controller_1strobes=111",
+            "progress,frame=145,pc=8e0a,ppu_status_reads=27048,ppustatus_sprite0_set=1326,sprite0_wait_reads=17196,sprite0_wait_positive_reads=82,controller_1strobes=139",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,8,0060,0,135"
+          ]
+        },
+        {
+          "input_sha256": "e37080256bacc4fb14182799d4929f53a38e9d8410029b394d9293f8b77ab4af",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-001638",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=822a,ppu_status_reads=14782,ppustatus_sprite0_set=461,sprite0_wait_reads=5899,sprite0_wait_positive_reads=28,controller_1strobes=55",
+            "progress,frame=111,pc=8112,ppu_status_reads=26342,ppustatus_sprite0_set=1299,sprite0_wait_reads=16622,sprite0_wait_positive_reads=79,controller_1strobes=106",
+            "progress,frame=117,pc=811e,ppu_status_reads=26952,ppustatus_sprite0_set=1326,sprite0_wait_reads=17196,sprite0_wait_positive_reads=82,controller_1strobes=111",
+            "progress,frame=145,pc=8e0a,ppu_status_reads=27048,ppustatus_sprite0_set=1326,sprite0_wait_reads=17196,sprite0_wait_positive_reads=82,controller_1strobes=139",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,8,0060,0,135"
+          ]
+        }
+      ],
+      "native_numeric": [
+        {
+          "ppu_status_reads": 27048,
+          "ppustatus_sprite0_set": 1326,
+          "sprite0_wait_reads": 17196,
+          "sprite0_wait_positive_reads": 82,
+          "controller_1strobes": 139
+        },
+        {
+          "ppu_status_reads": 27048,
+          "ppustatus_sprite0_set": 1326,
+          "sprite0_wait_reads": 17196,
+          "sprite0_wait_positive_reads": 82,
+          "controller_1strobes": 139
+        }
+      ]
+    },
+    "M0000-001222": {
+      "original_sha256": "dacdfeb8d9289f816a01b33b400604dd6bb6b8922ec8c03413e56f59c2c34a8c",
+      "cold_inputs": [
+        {
+          "input_sha256": "dacdfeb8d9289f816a01b33b400604dd6bb6b8922ec8c03413e56f59c2c34a8c",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-001222",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=816f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=822b,ppu_status_reads=14972,ppustatus_sprite0_set=324,sprite0_wait_reads=6226,sprite0_wait_positive_reads=28,controller_1strobes=55",
+            "progress,frame=111,pc=8119,ppu_status_reads=26891,ppustatus_sprite0_set=913,sprite0_wait_reads=17557,sprite0_wait_positive_reads=79,controller_1strobes=106",
+            "progress,frame=117,pc=8119,ppu_status_reads=27513,ppustatus_sprite0_set=926,sprite0_wait_reads=18157,sprite0_wait_positive_reads=82,controller_1strobes=111",
+            "progress,frame=145,pc=8165,ppu_status_reads=27609,ppustatus_sprite0_set=926,sprite0_wait_reads=18157,sprite0_wait_positive_reads=82,controller_1strobes=139",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,5,0040,0,142"
+          ]
+        },
+        {
+          "input_sha256": "dacdfeb8d9289f816a01b33b400604dd6bb6b8922ec8c03413e56f59c2c34a8c",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-001222",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=816f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=822b,ppu_status_reads=14972,ppustatus_sprite0_set=324,sprite0_wait_reads=6226,sprite0_wait_positive_reads=28,controller_1strobes=55",
+            "progress,frame=111,pc=8119,ppu_status_reads=26891,ppustatus_sprite0_set=913,sprite0_wait_reads=17557,sprite0_wait_positive_reads=79,controller_1strobes=106",
+            "progress,frame=117,pc=8119,ppu_status_reads=27513,ppustatus_sprite0_set=926,sprite0_wait_reads=18157,sprite0_wait_positive_reads=82,controller_1strobes=111",
+            "progress,frame=145,pc=8165,ppu_status_reads=27609,ppustatus_sprite0_set=926,sprite0_wait_reads=18157,sprite0_wait_positive_reads=82,controller_1strobes=139",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,5,0040,0,142"
+          ]
+        }
+      ],
+      "native_numeric": [
+        {
+          "ppu_status_reads": 27609,
+          "ppustatus_sprite0_set": 926,
+          "sprite0_wait_reads": 18157,
+          "sprite0_wait_positive_reads": 82,
+          "controller_1strobes": 139
+        },
+        {
+          "ppu_status_reads": 27609,
+          "ppustatus_sprite0_set": 926,
+          "sprite0_wait_reads": 18157,
+          "sprite0_wait_positive_reads": 82,
+          "controller_1strobes": 139
+        }
+      ]
+    }
+  },
+  "hardware_reference": "https://www.nesdev.org/wiki/PPU_OAM#Sprite_zero_hit",
+  "late_separate_physical_proofs": {
+    "positive_controls": {
+      "M0000-001638": [
+        {
+          "original": "M0000-001638",
+          "sha": "e37080256bacc4fb14182799d4929f53a38e9d8410029b394d9293f8b77ab4af",
+          "observer_binary_sha256": "5d58ead65477f4529c40762e66970003e92b11b739e8005d78c51511651164b5",
+          "complete": 0,
+          "signal_samples": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=822a,ppu_status_reads=14782,ppustatus_sprite0_set=461,sprite0_wait_reads=5899,sprite0_wait_positive_reads=28,controller_1strobes=55",
+            "progress,frame=111,pc=8112,ppu_status_reads=26342,ppustatus_sprite0_set=1299,sprite0_wait_reads=16622,sprite0_wait_positive_reads=79,controller_1strobes=106",
+            "progress,frame=117,pc=811e,ppu_status_reads=26952,ppustatus_sprite0_set=1326,sprite0_wait_reads=17196,sprite0_wait_positive_reads=82,controller_1strobes=111",
+            "progress,frame=145,pc=8e0a,ppu_status_reads=27048,ppustatus_sprite0_set=1326,sprite0_wait_reads=17196,sprite0_wait_positive_reads=82,controller_1strobes=139",
+            "region,29,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+            "region,30,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+            "region,31,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+            "region,32,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+            "region,33,visible=286,opaque_bg=121,opaque_sprite0=8,overlap=3",
+            "region,34,visible=286,opaque_bg=121,opaque_sprite0=8,overlap=3",
+            "region,35,visible=286,opaque_bg=121,opaque_sprite0=8,overlap=3",
+            "region,36,visible=286,opaque_bg=121,opaque_sprite0=8,overlap=3",
+            "region,37,visible=286,opaque_bg=121,opaque_sprite0=8,overlap=3",
+            "region,38,visible=286,opaque_bg=121,opaque_sprite0=8,overlap=3",
+            "region,39,visible=286,opaque_bg=121,opaque_sprite0=8,overlap=3",
+            "region,40,visible=286,opaque_bg=121,opaque_sprite0=8,overlap=3",
+            "actual_sprite0_pixel_candidates,35,30,91,bg=0,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,30,92,bg=1,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,30,93,bg=1,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,30,94,bg=3,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,30,95,bg=0,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,31,92,bg=0,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,31,93,bg=0,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,31,94,bg=0,mask=30,count=1"
+          ]
+        },
+        {
+          "original": "M0000-001638",
+          "sha": "e37080256bacc4fb14182799d4929f53a38e9d8410029b394d9293f8b77ab4af",
+          "observer_binary_sha256": "5d58ead65477f4529c40762e66970003e92b11b739e8005d78c51511651164b5",
+          "complete": 0,
+          "signal_samples": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=822a,ppu_status_reads=14782,ppustatus_sprite0_set=461,sprite0_wait_reads=5899,sprite0_wait_positive_reads=28,controller_1strobes=55",
+            "progress,frame=111,pc=8112,ppu_status_reads=26342,ppustatus_sprite0_set=1299,sprite0_wait_reads=16622,sprite0_wait_positive_reads=79,controller_1strobes=106",
+            "progress,frame=117,pc=811e,ppu_status_reads=26952,ppustatus_sprite0_set=1326,sprite0_wait_reads=17196,sprite0_wait_positive_reads=82,controller_1strobes=111",
+            "progress,frame=145,pc=8e0a,ppu_status_reads=27048,ppustatus_sprite0_set=1326,sprite0_wait_reads=17196,sprite0_wait_positive_reads=82,controller_1strobes=139",
+            "region,29,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+            "region,30,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+            "region,31,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+            "region,32,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+            "region,33,visible=286,opaque_bg=121,opaque_sprite0=8,overlap=3",
+            "region,34,visible=286,opaque_bg=121,opaque_sprite0=8,overlap=3",
+            "region,35,visible=286,opaque_bg=121,opaque_sprite0=8,overlap=3",
+            "region,36,visible=286,opaque_bg=121,opaque_sprite0=8,overlap=3",
+            "region,37,visible=286,opaque_bg=121,opaque_sprite0=8,overlap=3",
+            "region,38,visible=286,opaque_bg=121,opaque_sprite0=8,overlap=3",
+            "region,39,visible=286,opaque_bg=121,opaque_sprite0=8,overlap=3",
+            "region,40,visible=286,opaque_bg=121,opaque_sprite0=8,overlap=3",
+            "actual_sprite0_pixel_candidates,35,30,91,bg=0,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,30,92,bg=1,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,30,93,bg=1,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,30,94,bg=3,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,30,95,bg=0,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,31,92,bg=0,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,31,93,bg=0,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,31,94,bg=0,mask=30,count=1"
+          ]
+        }
+      ],
+      "M0000-001222": [
+        {
+          "original": "M0000-001222",
+          "sha": "dacdfeb8d9289f816a01b33b400604dd6bb6b8922ec8c03413e56f59c2c34a8c",
+          "observer_binary_sha256": "5d58ead65477f4529c40762e66970003e92b11b739e8005d78c51511651164b5",
+          "complete": 0,
+          "signal_samples": [
+            "progress,frame=30,pc=816f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=822b,ppu_status_reads=14972,ppustatus_sprite0_set=324,sprite0_wait_reads=6226,sprite0_wait_positive_reads=28,controller_1strobes=55",
+            "progress,frame=111,pc=8119,ppu_status_reads=26891,ppustatus_sprite0_set=913,sprite0_wait_reads=17557,sprite0_wait_positive_reads=79,controller_1strobes=106",
+            "progress,frame=117,pc=8119,ppu_status_reads=27513,ppustatus_sprite0_set=926,sprite0_wait_reads=18157,sprite0_wait_positive_reads=82,controller_1strobes=111",
+            "progress,frame=145,pc=8165,ppu_status_reads=27609,ppustatus_sprite0_set=926,sprite0_wait_reads=18157,sprite0_wait_positive_reads=82,controller_1strobes=139",
+            "region,29,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+            "region,30,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+            "region,31,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+            "region,32,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+            "region,33,visible=286,opaque_bg=61,opaque_sprite0=5,overlap=4",
+            "region,34,visible=286,opaque_bg=61,opaque_sprite0=5,overlap=4",
+            "region,35,visible=286,opaque_bg=61,opaque_sprite0=5,overlap=4",
+            "region,36,visible=286,opaque_bg=61,opaque_sprite0=5,overlap=4",
+            "region,37,visible=286,opaque_bg=61,opaque_sprite0=5,overlap=4",
+            "region,38,visible=286,opaque_bg=61,opaque_sprite0=5,overlap=4",
+            "region,39,visible=286,opaque_bg=61,opaque_sprite0=5,overlap=4",
+            "region,40,visible=286,opaque_bg=61,opaque_sprite0=5,overlap=4",
+            "actual_sprite0_pixel_candidates,35,31,91,bg=0,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,31,92,bg=3,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,31,93,bg=3,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,31,94,bg=3,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,31,95,bg=3,mask=30,count=1"
+          ]
+        },
+        {
+          "original": "M0000-001222",
+          "sha": "dacdfeb8d9289f816a01b33b400604dd6bb6b8922ec8c03413e56f59c2c34a8c",
+          "observer_binary_sha256": "5d58ead65477f4529c40762e66970003e92b11b739e8005d78c51511651164b5",
+          "complete": 0,
+          "signal_samples": [
+            "progress,frame=30,pc=816f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=822b,ppu_status_reads=14972,ppustatus_sprite0_set=324,sprite0_wait_reads=6226,sprite0_wait_positive_reads=28,controller_1strobes=55",
+            "progress,frame=111,pc=8119,ppu_status_reads=26891,ppustatus_sprite0_set=913,sprite0_wait_reads=17557,sprite0_wait_positive_reads=79,controller_1strobes=106",
+            "progress,frame=117,pc=8119,ppu_status_reads=27513,ppustatus_sprite0_set=926,sprite0_wait_reads=18157,sprite0_wait_positive_reads=82,controller_1strobes=111",
+            "progress,frame=145,pc=8165,ppu_status_reads=27609,ppustatus_sprite0_set=926,sprite0_wait_reads=18157,sprite0_wait_positive_reads=82,controller_1strobes=139",
+            "region,29,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+            "region,30,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+            "region,31,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+            "region,32,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+            "region,33,visible=286,opaque_bg=61,opaque_sprite0=5,overlap=4",
+            "region,34,visible=286,opaque_bg=61,opaque_sprite0=5,overlap=4",
+            "region,35,visible=286,opaque_bg=61,opaque_sprite0=5,overlap=4",
+            "region,36,visible=286,opaque_bg=61,opaque_sprite0=5,overlap=4",
+            "region,37,visible=286,opaque_bg=61,opaque_sprite0=5,overlap=4",
+            "region,38,visible=286,opaque_bg=61,opaque_sprite0=5,overlap=4",
+            "region,39,visible=286,opaque_bg=61,opaque_sprite0=5,overlap=4",
+            "region,40,visible=286,opaque_bg=61,opaque_sprite0=5,overlap=4",
+            "actual_sprite0_pixel_candidates,35,31,91,bg=0,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,31,92,bg=3,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,31,93,bg=3,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,31,94,bg=3,mask=30,count=1",
+            "actual_sprite0_pixel_candidates,35,31,95,bg=3,mask=30,count=1"
+          ]
+        }
+      ]
+    },
+    "exact_proofs": {
+      "M0000-000570": {
+        "zero_scroll_reconstructed_literal_chr": [
+          {
+            "original": "M0000-000570",
+            "cold": 0,
+            "sha": "7b01d47e10e2dfa0fab3ec658216de6c9a7f598cd50cb3480a58ccc09b1a9f3a",
+            "executable_sha256": "1034792a6bb62775f40c7adefcd254d64b7a19812d83415bf74d12ca6e35de59",
+            "exit": 0,
+            "signals": [
+              "candidate,36,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,92,31,2e,0,0,sprite_opaque,background=0",
+              "summary,drawn=1,pc=8155,reads=115656,hits=0,scroll=0:0,ctrl=10,mask=1e"
+            ]
+          },
+          {
+            "original": "M0000-000570",
+            "cold": 1,
+            "sha": "7b01d47e10e2dfa0fab3ec658216de6c9a7f598cd50cb3480a58ccc09b1a9f3a",
+            "executable_sha256": "1034792a6bb62775f40c7adefcd254d64b7a19812d83415bf74d12ca6e35de59",
+            "exit": 0,
+            "signals": [
+              "candidate,36,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,92,31,2e,0,0,sprite_opaque,background=0",
+              "summary,drawn=1,pc=8155,reads=115656,hits=0,scroll=0:0,ctrl=10,mask=1e"
+            ]
+          }
+        ],
+        "actual_render_pipeline_positive_sprite_no_collision": [
+          {
+            "original": "M0000-000570",
+            "sha": "7b01d47e10e2dfa0fab3ec658216de6c9a7f598cd50cb3480a58ccc09b1a9f3a",
+            "observer_binary_sha256": "5d58ead65477f4529c40762e66970003e92b11b739e8005d78c51511651164b5",
+            "complete": 0,
+            "signal_samples": [
+              "progress,frame=30,pc=8e11,ppu_status_reads=8408,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+              "progress,frame=60,pc=8151,ppu_status_reads=100909,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=111,pc=8152,ppu_status_reads=269665,ppustatus_sprite0_set=0,sprite0_wait_reads=261249,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=117,pc=8157,ppu_status_reads=289519,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=145,pc=8153,ppu_status_reads=382169,ppustatus_sprite0_set=0,sprite0_wait_reads=373753,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "region,29,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,30,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,31,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,32,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,33,visible=286,opaque_bg=103,opaque_sprite0=8,overlap=0",
+              "region,34,visible=286,opaque_bg=103,opaque_sprite0=8,overlap=0",
+              "region,35,visible=286,opaque_bg=103,opaque_sprite0=8,overlap=0",
+              "region,36,visible=286,opaque_bg=103,opaque_sprite0=8,overlap=0",
+              "region,37,visible=286,opaque_bg=103,opaque_sprite0=8,overlap=0",
+              "region,38,visible=286,opaque_bg=103,opaque_sprite0=8,overlap=0",
+              "region,39,visible=286,opaque_bg=103,opaque_sprite0=8,overlap=0",
+              "region,40,visible=286,opaque_bg=103,opaque_sprite0=8,overlap=0",
+              "actual_sprite0_pixel_candidates,35,30,91,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,92,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,93,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,94,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,95,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,92,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,93,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,94,bg=0,mask=30,count=1"
+            ]
+          },
+          {
+            "original": "M0000-000570",
+            "sha": "7b01d47e10e2dfa0fab3ec658216de6c9a7f598cd50cb3480a58ccc09b1a9f3a",
+            "observer_binary_sha256": "5d58ead65477f4529c40762e66970003e92b11b739e8005d78c51511651164b5",
+            "complete": 0,
+            "signal_samples": [
+              "progress,frame=30,pc=8e11,ppu_status_reads=8408,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+              "progress,frame=60,pc=8151,ppu_status_reads=100909,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=111,pc=8152,ppu_status_reads=269665,ppustatus_sprite0_set=0,sprite0_wait_reads=261249,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=117,pc=8157,ppu_status_reads=289519,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=145,pc=8153,ppu_status_reads=382169,ppustatus_sprite0_set=0,sprite0_wait_reads=373753,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "region,29,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,30,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,31,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,32,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,33,visible=286,opaque_bg=103,opaque_sprite0=8,overlap=0",
+              "region,34,visible=286,opaque_bg=103,opaque_sprite0=8,overlap=0",
+              "region,35,visible=286,opaque_bg=103,opaque_sprite0=8,overlap=0",
+              "region,36,visible=286,opaque_bg=103,opaque_sprite0=8,overlap=0",
+              "region,37,visible=286,opaque_bg=103,opaque_sprite0=8,overlap=0",
+              "region,38,visible=286,opaque_bg=103,opaque_sprite0=8,overlap=0",
+              "region,39,visible=286,opaque_bg=103,opaque_sprite0=8,overlap=0",
+              "region,40,visible=286,opaque_bg=103,opaque_sprite0=8,overlap=0",
+              "actual_sprite0_pixel_candidates,35,30,91,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,92,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,93,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,94,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,95,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,92,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,93,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,94,bg=0,mask=30,count=1"
+            ]
+          }
+        ],
+        "conflicting_coordinates": [
+          [
+            89,
+            30,
+            46
+          ],
+          [
+            90,
+            30,
+            46
+          ],
+          [
+            90,
+            31,
+            46
+          ],
+          [
+            91,
+            30,
+            46
+          ],
+          [
+            91,
+            31,
+            46
+          ],
+          [
+            92,
+            30,
+            46
+          ],
+          [
+            92,
+            31,
+            46
+          ],
+          [
+            93,
+            30,
+            46
+          ]
+        ],
+        "expected_observed_overlap_at_exact_opaque_sprite_positions": 0,
+        "summary": "The immutable ROM sets sprite zero to eight opaque pixels, but all eight fall on transparent background, proven from its CHR planes and observed nametable with real scroll zero. Independent pixel reconstruction matches unmodified PPU snapshots. Both cold profiles wait for a physically impossible collision before polling input; unchanged stock/hack controls collide normally. This precise startup fault is in the authored bytes of this exact image."
+      },
+      "M0000-000954": {
+        "zero_scroll_reconstructed_literal_chr": [
+          {
+            "original": "M0000-000954",
+            "cold": 0,
+            "sha": "e430f4b68ffe7fdd1748bc593753636120092e26160e7f1ad4fb3083646133fc",
+            "executable_sha256": "1034792a6bb62775f40c7adefcd254d64b7a19812d83415bf74d12ca6e35de59",
+            "exit": 0,
+            "signals": [
+              "candidate,36,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,36,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,36,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,37,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,37,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,37,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,38,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,38,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,38,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,39,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,39,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,39,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,40,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,40,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,40,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,41,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,41,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,41,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,42,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,42,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,42,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,43,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,43,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,43,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,44,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,44,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,44,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,45,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,45,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,45,92,31,24,0,0,sprite_opaque,background=0",
+              "summary,drawn=1,pc=8157,reads=115656,hits=0,scroll=0:0,ctrl=10,mask=1e"
+            ]
+          },
+          {
+            "original": "M0000-000954",
+            "cold": 1,
+            "sha": "e430f4b68ffe7fdd1748bc593753636120092e26160e7f1ad4fb3083646133fc",
+            "executable_sha256": "1034792a6bb62775f40c7adefcd254d64b7a19812d83415bf74d12ca6e35de59",
+            "exit": 0,
+            "signals": [
+              "candidate,36,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,36,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,36,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,37,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,37,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,37,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,38,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,38,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,38,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,39,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,39,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,39,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,40,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,40,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,40,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,41,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,41,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,41,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,42,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,42,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,42,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,43,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,43,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,43,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,44,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,44,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,44,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,45,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,45,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,45,92,31,24,0,0,sprite_opaque,background=0",
+              "summary,drawn=1,pc=8157,reads=115656,hits=0,scroll=0:0,ctrl=10,mask=1e"
+            ]
+          }
+        ],
+        "actual_render_pipeline_positive_sprite_no_collision": [
+          {
+            "original": "M0000-000954",
+            "sha": "e430f4b68ffe7fdd1748bc593753636120092e26160e7f1ad4fb3083646133fc",
+            "observer_binary_sha256": "5d58ead65477f4529c40762e66970003e92b11b739e8005d78c51511651164b5",
+            "complete": 0,
+            "signal_samples": [
+              "progress,frame=30,pc=8e0f,ppu_status_reads=8412,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+              "progress,frame=60,pc=8153,ppu_status_reads=100913,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=111,pc=8153,ppu_status_reads=269670,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=117,pc=8151,ppu_status_reads=289523,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=145,pc=8154,ppu_status_reads=382174,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "region,29,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,30,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,31,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,32,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,33,visible=286,opaque_bg=3,opaque_sprite0=8,overlap=0",
+              "region,34,visible=286,opaque_bg=3,opaque_sprite0=8,overlap=0",
+              "region,35,visible=286,opaque_bg=3,opaque_sprite0=8,overlap=0",
+              "region,36,visible=286,opaque_bg=3,opaque_sprite0=8,overlap=0",
+              "region,37,visible=286,opaque_bg=3,opaque_sprite0=8,overlap=0",
+              "region,38,visible=286,opaque_bg=3,opaque_sprite0=8,overlap=0",
+              "region,39,visible=286,opaque_bg=3,opaque_sprite0=8,overlap=0",
+              "region,40,visible=286,opaque_bg=3,opaque_sprite0=8,overlap=0",
+              "actual_sprite0_pixel_candidates,35,30,91,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,92,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,93,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,94,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,95,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,92,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,93,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,94,bg=0,mask=30,count=1"
+            ]
+          },
+          {
+            "original": "M0000-000954",
+            "sha": "e430f4b68ffe7fdd1748bc593753636120092e26160e7f1ad4fb3083646133fc",
+            "observer_binary_sha256": "5d58ead65477f4529c40762e66970003e92b11b739e8005d78c51511651164b5",
+            "complete": 0,
+            "signal_samples": [
+              "progress,frame=30,pc=8e0f,ppu_status_reads=8412,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+              "progress,frame=60,pc=8153,ppu_status_reads=100913,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=111,pc=8153,ppu_status_reads=269670,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=117,pc=8151,ppu_status_reads=289523,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=145,pc=8154,ppu_status_reads=382174,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "region,29,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,30,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,31,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,32,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,33,visible=286,opaque_bg=3,opaque_sprite0=8,overlap=0",
+              "region,34,visible=286,opaque_bg=3,opaque_sprite0=8,overlap=0",
+              "region,35,visible=286,opaque_bg=3,opaque_sprite0=8,overlap=0",
+              "region,36,visible=286,opaque_bg=3,opaque_sprite0=8,overlap=0",
+              "region,37,visible=286,opaque_bg=3,opaque_sprite0=8,overlap=0",
+              "region,38,visible=286,opaque_bg=3,opaque_sprite0=8,overlap=0",
+              "region,39,visible=286,opaque_bg=3,opaque_sprite0=8,overlap=0",
+              "region,40,visible=286,opaque_bg=3,opaque_sprite0=8,overlap=0",
+              "actual_sprite0_pixel_candidates,35,30,91,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,92,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,93,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,94,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,95,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,92,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,93,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,94,bg=0,mask=30,count=1"
+            ]
+          }
+        ],
+        "conflicting_coordinates": [
+          [
+            89,
+            30,
+            36
+          ],
+          [
+            90,
+            30,
+            36
+          ],
+          [
+            90,
+            31,
+            36
+          ],
+          [
+            91,
+            30,
+            36
+          ],
+          [
+            91,
+            31,
+            36
+          ],
+          [
+            92,
+            30,
+            36
+          ],
+          [
+            92,
+            31,
+            36
+          ],
+          [
+            93,
+            30,
+            36
+          ]
+        ],
+        "expected_observed_overlap_at_exact_opaque_sprite_positions": 0,
+        "summary": "The immutable ROM sets sprite zero to eight opaque pixels, but all eight fall on transparent background, proven from its CHR planes and observed nametable with real scroll zero. Independent pixel reconstruction matches unmodified PPU snapshots. Both cold profiles wait for a physically impossible collision before polling input; unchanged stock/hack controls collide normally. This precise startup fault is in the authored bytes of this exact image."
+      },
+      "M0000-001042": {
+        "zero_scroll_reconstructed_literal_chr": [
+          {
+            "original": "M0000-001042",
+            "cold": 0,
+            "sha": "369db1338ee3be44f6c115df3a3e064dfd33f2d6c9440f587206ad4661548262",
+            "executable_sha256": "1034792a6bb62775f40c7adefcd254d64b7a19812d83415bf74d12ca6e35de59",
+            "exit": 0,
+            "signals": [
+              "candidate,36,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,36,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,36,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,37,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,37,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,37,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,38,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,38,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,38,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,39,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,39,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,39,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,40,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,40,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,40,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,41,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,41,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,41,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,42,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,42,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,42,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,43,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,43,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,43,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,44,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,44,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,44,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,45,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,45,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,45,92,31,24,0,0,sprite_opaque,background=0",
+              "summary,drawn=1,pc=8157,reads=115656,hits=0,scroll=0:0,ctrl=10,mask=1e"
+            ]
+          },
+          {
+            "original": "M0000-001042",
+            "cold": 1,
+            "sha": "369db1338ee3be44f6c115df3a3e064dfd33f2d6c9440f587206ad4661548262",
+            "executable_sha256": "1034792a6bb62775f40c7adefcd254d64b7a19812d83415bf74d12ca6e35de59",
+            "exit": 0,
+            "signals": [
+              "candidate,36,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,36,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,36,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,36,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,37,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,37,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,37,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,37,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,38,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,38,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,38,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,38,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,39,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,39,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,39,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,39,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,40,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,40,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,40,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,40,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,41,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,41,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,41,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,41,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,42,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,42,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,42,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,42,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,43,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,43,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,43,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,43,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,44,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,44,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,44,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,44,92,31,24,0,0,sprite_opaque,background=0",
+              "candidate,45,89,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,90,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,91,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,92,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,93,30,24,0,0,sprite_opaque,background=0",
+              "candidate,45,90,31,24,0,0,sprite_opaque,background=0",
+              "candidate,45,91,31,24,0,0,sprite_opaque,background=0",
+              "candidate,45,92,31,24,0,0,sprite_opaque,background=0",
+              "summary,drawn=1,pc=8157,reads=115656,hits=0,scroll=0:0,ctrl=10,mask=1e"
+            ]
+          }
+        ],
+        "actual_render_pipeline_positive_sprite_no_collision": [
+          {
+            "original": "M0000-001042",
+            "sha": "369db1338ee3be44f6c115df3a3e064dfd33f2d6c9440f587206ad4661548262",
+            "observer_binary_sha256": "5d58ead65477f4529c40762e66970003e92b11b739e8005d78c51511651164b5",
+            "complete": 0,
+            "signal_samples": [
+              "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+              "progress,frame=60,pc=8153,ppu_status_reads=100915,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=111,pc=8153,ppu_status_reads=269672,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=117,pc=8151,ppu_status_reads=289525,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=145,pc=8154,ppu_status_reads=382176,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "region,29,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,30,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,31,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,32,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,33,visible=286,opaque_bg=1,opaque_sprite0=8,overlap=0",
+              "region,34,visible=286,opaque_bg=1,opaque_sprite0=8,overlap=0",
+              "region,35,visible=286,opaque_bg=1,opaque_sprite0=8,overlap=0",
+              "region,36,visible=286,opaque_bg=1,opaque_sprite0=8,overlap=0",
+              "region,37,visible=286,opaque_bg=1,opaque_sprite0=8,overlap=0",
+              "region,38,visible=286,opaque_bg=1,opaque_sprite0=8,overlap=0",
+              "region,39,visible=286,opaque_bg=1,opaque_sprite0=8,overlap=0",
+              "region,40,visible=286,opaque_bg=1,opaque_sprite0=8,overlap=0",
+              "actual_sprite0_pixel_candidates,35,30,91,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,92,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,93,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,94,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,95,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,92,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,93,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,94,bg=0,mask=30,count=1"
+            ]
+          },
+          {
+            "original": "M0000-001042",
+            "sha": "369db1338ee3be44f6c115df3a3e064dfd33f2d6c9440f587206ad4661548262",
+            "observer_binary_sha256": "5d58ead65477f4529c40762e66970003e92b11b739e8005d78c51511651164b5",
+            "complete": 0,
+            "signal_samples": [
+              "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+              "progress,frame=60,pc=8153,ppu_status_reads=100915,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=111,pc=8153,ppu_status_reads=269672,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=117,pc=8151,ppu_status_reads=289525,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=145,pc=8154,ppu_status_reads=382176,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "region,29,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,30,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,31,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,32,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,33,visible=286,opaque_bg=1,opaque_sprite0=8,overlap=0",
+              "region,34,visible=286,opaque_bg=1,opaque_sprite0=8,overlap=0",
+              "region,35,visible=286,opaque_bg=1,opaque_sprite0=8,overlap=0",
+              "region,36,visible=286,opaque_bg=1,opaque_sprite0=8,overlap=0",
+              "region,37,visible=286,opaque_bg=1,opaque_sprite0=8,overlap=0",
+              "region,38,visible=286,opaque_bg=1,opaque_sprite0=8,overlap=0",
+              "region,39,visible=286,opaque_bg=1,opaque_sprite0=8,overlap=0",
+              "region,40,visible=286,opaque_bg=1,opaque_sprite0=8,overlap=0",
+              "actual_sprite0_pixel_candidates,35,30,91,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,92,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,93,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,94,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,95,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,92,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,93,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,94,bg=0,mask=30,count=1"
+            ]
+          }
+        ],
+        "conflicting_coordinates": [
+          [
+            89,
+            30,
+            36
+          ],
+          [
+            90,
+            30,
+            36
+          ],
+          [
+            90,
+            31,
+            36
+          ],
+          [
+            91,
+            30,
+            36
+          ],
+          [
+            91,
+            31,
+            36
+          ],
+          [
+            92,
+            30,
+            36
+          ],
+          [
+            92,
+            31,
+            36
+          ],
+          [
+            93,
+            30,
+            36
+          ]
+        ],
+        "expected_observed_overlap_at_exact_opaque_sprite_positions": 0,
+        "summary": "The immutable ROM sets sprite zero to eight opaque pixels, but all eight fall on transparent background, proven from its CHR planes and observed nametable with real scroll zero. Independent pixel reconstruction matches unmodified PPU snapshots. Both cold profiles wait for a physically impossible collision before polling input; unchanged stock/hack controls collide normally. This precise startup fault is in the authored bytes of this exact image."
+      },
+      "M0000-001521": {
+        "zero_scroll_reconstructed_literal_chr": [
+          {
+            "original": "M0000-001521",
+            "cold": 0,
+            "sha": "163bae53018d7b98ee98bd11e5aebe4671e9ce297bf85b55b6a66b4f6cf7a3be",
+            "executable_sha256": "1034792a6bb62775f40c7adefcd254d64b7a19812d83415bf74d12ca6e35de59",
+            "exit": 0,
+            "signals": [
+              "candidate,36,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,92,31,2e,0,0,sprite_opaque,background=0",
+              "summary,drawn=1,pc=8155,reads=115656,hits=0,scroll=0:0,ctrl=10,mask=1e"
+            ]
+          },
+          {
+            "original": "M0000-001521",
+            "cold": 1,
+            "sha": "163bae53018d7b98ee98bd11e5aebe4671e9ce297bf85b55b6a66b4f6cf7a3be",
+            "executable_sha256": "1034792a6bb62775f40c7adefcd254d64b7a19812d83415bf74d12ca6e35de59",
+            "exit": 0,
+            "signals": [
+              "candidate,36,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,36,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,37,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,38,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,39,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,40,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,41,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,42,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,43,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,44,92,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,89,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,90,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,91,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,92,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,93,30,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,90,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,91,31,2e,0,0,sprite_opaque,background=0",
+              "candidate,45,92,31,2e,0,0,sprite_opaque,background=0",
+              "summary,drawn=1,pc=8155,reads=115656,hits=0,scroll=0:0,ctrl=10,mask=1e"
+            ]
+          }
+        ],
+        "actual_render_pipeline_positive_sprite_no_collision": [
+          {
+            "original": "M0000-001521",
+            "sha": "163bae53018d7b98ee98bd11e5aebe4671e9ce297bf85b55b6a66b4f6cf7a3be",
+            "observer_binary_sha256": "5d58ead65477f4529c40762e66970003e92b11b739e8005d78c51511651164b5",
+            "complete": 0,
+            "signal_samples": [
+              "progress,frame=30,pc=8e11,ppu_status_reads=8410,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+              "progress,frame=60,pc=8151,ppu_status_reads=100911,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=111,pc=8152,ppu_status_reads=269667,ppustatus_sprite0_set=0,sprite0_wait_reads=261249,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=117,pc=8157,ppu_status_reads=289521,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=145,pc=8153,ppu_status_reads=382171,ppustatus_sprite0_set=0,sprite0_wait_reads=373753,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "region,29,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,30,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,31,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,32,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,33,visible=286,opaque_bg=115,opaque_sprite0=8,overlap=0",
+              "region,34,visible=286,opaque_bg=115,opaque_sprite0=8,overlap=0",
+              "region,35,visible=286,opaque_bg=115,opaque_sprite0=8,overlap=0",
+              "region,36,visible=286,opaque_bg=115,opaque_sprite0=8,overlap=0",
+              "region,37,visible=286,opaque_bg=115,opaque_sprite0=8,overlap=0",
+              "region,38,visible=286,opaque_bg=115,opaque_sprite0=8,overlap=0",
+              "region,39,visible=286,opaque_bg=115,opaque_sprite0=8,overlap=0",
+              "region,40,visible=286,opaque_bg=115,opaque_sprite0=8,overlap=0",
+              "actual_sprite0_pixel_candidates,35,30,91,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,92,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,93,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,94,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,95,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,92,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,93,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,94,bg=0,mask=30,count=1"
+            ]
+          },
+          {
+            "original": "M0000-001521",
+            "sha": "163bae53018d7b98ee98bd11e5aebe4671e9ce297bf85b55b6a66b4f6cf7a3be",
+            "observer_binary_sha256": "5d58ead65477f4529c40762e66970003e92b11b739e8005d78c51511651164b5",
+            "complete": 0,
+            "signal_samples": [
+              "progress,frame=30,pc=8e11,ppu_status_reads=8410,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+              "progress,frame=60,pc=8151,ppu_status_reads=100911,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=111,pc=8152,ppu_status_reads=269667,ppustatus_sprite0_set=0,sprite0_wait_reads=261249,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=117,pc=8157,ppu_status_reads=289521,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "progress,frame=145,pc=8153,ppu_status_reads=382171,ppustatus_sprite0_set=0,sprite0_wait_reads=373753,sprite0_wait_positive_reads=0,controller_1strobes=27",
+              "region,29,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,30,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,31,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,32,visible=0,opaque_bg=0,opaque_sprite0=0,overlap=0",
+              "region,33,visible=286,opaque_bg=115,opaque_sprite0=8,overlap=0",
+              "region,34,visible=286,opaque_bg=115,opaque_sprite0=8,overlap=0",
+              "region,35,visible=286,opaque_bg=115,opaque_sprite0=8,overlap=0",
+              "region,36,visible=286,opaque_bg=115,opaque_sprite0=8,overlap=0",
+              "region,37,visible=286,opaque_bg=115,opaque_sprite0=8,overlap=0",
+              "region,38,visible=286,opaque_bg=115,opaque_sprite0=8,overlap=0",
+              "region,39,visible=286,opaque_bg=115,opaque_sprite0=8,overlap=0",
+              "region,40,visible=286,opaque_bg=115,opaque_sprite0=8,overlap=0",
+              "actual_sprite0_pixel_candidates,35,30,91,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,92,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,93,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,94,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,30,95,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,92,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,93,bg=0,mask=30,count=1",
+              "actual_sprite0_pixel_candidates,35,31,94,bg=0,mask=30,count=1"
+            ]
+          }
+        ],
+        "conflicting_coordinates": [
+          [
+            89,
+            30,
+            46
+          ],
+          [
+            90,
+            30,
+            46
+          ],
+          [
+            90,
+            31,
+            46
+          ],
+          [
+            91,
+            30,
+            46
+          ],
+          [
+            91,
+            31,
+            46
+          ],
+          [
+            92,
+            30,
+            46
+          ],
+          [
+            92,
+            31,
+            46
+          ],
+          [
+            93,
+            30,
+            46
+          ]
+        ],
+        "expected_observed_overlap_at_exact_opaque_sprite_positions": 0,
+        "summary": "The immutable ROM sets sprite zero to eight opaque pixels, but all eight fall on transparent background, proven from its CHR planes and observed nametable with real scroll zero. Independent pixel reconstruction matches unmodified PPU snapshots. Both cold profiles wait for a physically impossible collision before polling input; unchanged stock/hack controls collide normally. This precise startup fault is in the authored bytes of this exact image."
+      },
+      "M0000-000688": {
+        "unaltered_actual_archive_bus": [
+          {
+            "original": "M0000-000688",
+            "sha256": "3308d912198b0422da389b0f21b738ab883d8a219d479cb9c13b7350d400bebd",
+            "cold": 0,
+            "observer": "9065319b65deb840cca4ee7b45e172ef7e403b97b456c1aca100cc94fae121df",
+            "actual_guest_numeric_trace": [
+              "frame,1,8012,0",
+              "frame,60,b675,11551",
+              "frame,180,b675,11551",
+              "summary,80b6,27,27,0,0,0,0000,0,5581,0",
+              "vector,fffa,82,27,350229,4,32",
+              "vector,fffb,80,27,350232,4,32",
+              "vector,fffe,f0,2,2871513,33,33",
+              "vector,ffff,ff,4403324,2871510,33,180",
+              "fetch,80b6,46,350460,4,32"
+            ],
+            "exit": 0
+          },
+          {
+            "original": "M0000-000688",
+            "sha256": "3308d912198b0422da389b0f21b738ab883d8a219d479cb9c13b7350d400bebd",
+            "cold": 1,
+            "observer": "9065319b65deb840cca4ee7b45e172ef7e403b97b456c1aca100cc94fae121df",
+            "actual_guest_numeric_trace": [
+              "frame,1,8012,0",
+              "frame,60,b675,11551",
+              "frame,180,b675,11551",
+              "summary,80b6,27,27,0,0,0,0000,0,5581,0",
+              "vector,fffa,82,27,350232,4,32",
+              "vector,fffb,80,27,350235,4,32",
+              "vector,fffe,f0,2,2871513,33,33",
+              "vector,ffff,ff,4403324,2871510,33,180",
+              "fetch,80b6,45,350463,4,32"
+            ],
+            "exit": 0
+          }
+        ],
+        "same_machine_unmodified_working_base": [
+          {
+            "original": "M0000-001638",
+            "sha256": "e37080256bacc4fb14182799d4929f53a38e9d8410029b394d9293f8b77ab4af",
+            "cold": 0,
+            "observer": "9065319b65deb840cca4ee7b45e172ef7e403b97b456c1aca100cc94fae121df",
+            "actual_guest_numeric_trace": [
+              "frame,1,8012,0",
+              "frame,60,822a,27979",
+              "frame,180,822a,27979",
+              "summary,80b6,175,175,0,0,0,0000,0,6006,0",
+              "vector,fffa,82,175,350229,4,180",
+              "vector,fffb,80,175,350232,4,180",
+              "fetch,80b6,273,350460,4,180"
+            ],
+            "exit": 0
+          },
+          {
+            "original": "M0000-001638",
+            "sha256": "e37080256bacc4fb14182799d4929f53a38e9d8410029b394d9293f8b77ab4af",
+            "cold": 1,
+            "observer": "9065319b65deb840cca4ee7b45e172ef7e403b97b456c1aca100cc94fae121df",
+            "actual_guest_numeric_trace": [
+              "frame,1,8012,0",
+              "frame,60,822a,27979",
+              "frame,180,822a,27979",
+              "summary,80b6,175,175,0,0,0,0000,0,6006,0",
+              "vector,fffa,82,175,350232,4,180",
+              "vector,fffb,80,175,350235,4,180",
+              "fetch,80b6,272,350463,4,180"
+            ],
+            "exit": 0
+          }
+        ],
+        "defective_instruction_flow": "Different instruction alignment reaches physical JAM opcode 02 at B674 rather than stock LDX #02 beginning at B673; fixed CPU PC B675 and actual $FFFF jam-bus reads persist.",
+        "summary": "The exact preserved program changes live code near $B66E and falls into a real 2A03 JAM opcode at $B674, after the sprite-zero event succeeds. In both authentic cold runs the PC sticks at $B675 and the chip-facing bus repeats $FFFF more than 4.4 million times, from frame 33 through 180. The known working sibling continues to receive NMI and normal frame input. This is a separate exact program defect, not a missing sprite or controller bug."
+      }
+    },
+    "verdict_changes": [
+      {
+        "stable_id": "M0000-000570",
+        "original_filename": "Final Fantasy Mario (Final) (SMB1 Hack).nes",
+        "sha256": "7b01d47e10e2dfa0fab3ec658216de6c9a7f598cd50cb3480a58ccc09b1a9f3a",
+        "previous_status": "INCONCLUSIVE",
+        "new_status": "BAD_ROM",
+        "evidence": "The immutable ROM sets sprite zero to eight opaque pixels, but all eight fall on transparent background, proven from its CHR planes and observed nametable with real scroll zero. Independent pixel reconstruction matches unmodified PPU snapshots. Both cold profiles wait for a physically impossible collision before polling input; unchanged stock/hack controls collide normally. This precise startup fault is in the authored bytes of this exact image."
+      },
+      {
+        "stable_id": "M0000-000688",
+        "original_filename": "Happy Mario v1.0 (SMB1 Hack).nes",
+        "sha256": "3308d912198b0422da389b0f21b738ab883d8a219d479cb9c13b7350d400bebd",
+        "previous_status": "INCONCLUSIVE",
+        "new_status": "BAD_ROM",
+        "evidence": "The exact preserved program changes live code near $B66E and falls into a real 2A03 JAM opcode at $B674, after the sprite-zero event succeeds. In both authentic cold runs the PC sticks at $B675 and the chip-facing bus repeats $FFFF more than 4.4 million times, from frame 33 through 180. The known working sibling continues to receive NMI and normal frame input. This is a separate exact program defect, not a missing sprite or controller bug."
+      },
+      {
+        "stable_id": "M0000-000954",
+        "original_filename": "Marc McGuire Bros (SMB1 Hack).nes",
+        "sha256": "e430f4b68ffe7fdd1748bc593753636120092e26160e7f1ad4fb3083646133fc",
+        "previous_status": "INCONCLUSIVE",
+        "new_status": "BAD_ROM",
+        "evidence": "The immutable ROM sets sprite zero to eight opaque pixels, but all eight fall on transparent background, proven from its CHR planes and observed nametable with real scroll zero. Independent pixel reconstruction matches unmodified PPU snapshots. Both cold profiles wait for a physically impossible collision before polling input; unchanged stock/hack controls collide normally. This precise startup fault is in the authored bytes of this exact image."
+      },
+      {
+        "stable_id": "M0000-001042",
+        "original_filename": "Mario's Castle (SMB1 Hack).nes",
+        "sha256": "369db1338ee3be44f6c115df3a3e064dfd33f2d6c9440f587206ad4661548262",
+        "previous_status": "INCONCLUSIVE",
+        "new_status": "BAD_ROM",
+        "evidence": "The immutable ROM sets sprite zero to eight opaque pixels, but all eight fall on transparent background, proven from its CHR planes and observed nametable with real scroll zero. Independent pixel reconstruction matches unmodified PPU snapshots. Both cold profiles wait for a physically impossible collision before polling input; unchanged stock/hack controls collide normally. This precise startup fault is in the authored bytes of this exact image."
+      },
+      {
+        "stable_id": "M0000-001521",
+        "original_filename": "Super Bovine Battle (Final) (SMB1 Hack).nes",
+        "sha256": "163bae53018d7b98ee98bd11e5aebe4671e9ce297bf85b55b6a66b4f6cf7a3be",
+        "previous_status": "INCONCLUSIVE",
+        "new_status": "BAD_ROM",
+        "evidence": "The immutable ROM sets sprite zero to eight opaque pixels, but all eight fall on transparent background, proven from its CHR planes and observed nametable with real scroll zero. Independent pixel reconstruction matches unmodified PPU snapshots. Both cold profiles wait for a physically impossible collision before polling input; unchanged stock/hack controls collide normally. This precise startup fault is in the authored bytes of this exact image."
+      }
+    ],
+    "physical_evidence_sources": [
+      "https://www.nesdev.org/wiki/PPU_OAM#Sprite_zero_hit",
+      "https://www.nesdev.org/wiki/CPU_unofficial_opcodes"
+    ]
+  },
+  "nontransparent_cases_adjudicated_with_separate_overlap_or_cpu_cause": {
+    "M0000-000570": {
+      "not_adjudicated": true,
+      "cold_runs": [
+        {
+          "input_sha256": "7b01d47e10e2dfa0fab3ec658216de6c9a7f598cd50cb3480a58ccc09b1a9f3a",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000570",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e11,ppu_status_reads=8408,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8151,ppu_status_reads=100909,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8152,ppu_status_reads=269665,ppustatus_sprite0_set=0,sprite0_wait_reads=261249,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8157,ppu_status_reads=289519,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8153,ppu_status_reads=382169,ppustatus_sprite0_set=0,sprite0_wait_reads=373753,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,8,0060,0,2920"
+          ]
+        },
+        {
+          "input_sha256": "7b01d47e10e2dfa0fab3ec658216de6c9a7f598cd50cb3480a58ccc09b1a9f3a",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000570",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e11,ppu_status_reads=8408,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8151,ppu_status_reads=100909,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8152,ppu_status_reads=269665,ppustatus_sprite0_set=0,sprite0_wait_reads=261249,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8157,ppu_status_reads=289519,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8153,ppu_status_reads=382169,ppustatus_sprite0_set=0,sprite0_wait_reads=373753,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,8,0060,0,2920"
+          ]
+        }
+      ],
+      "notes": "Sprite-zero is not all-transparent in this original. Zero or one positive bit is not sufficient to diagnose it; evaluate the actual mandatory background overlap or next stuck step."
+    },
+    "M0000-000688": {
+      "not_adjudicated": true,
+      "cold_runs": [
+        {
+          "input_sha256": "3308d912198b0422da389b0f21b738ab883d8a219d479cb9c13b7350d400bebd",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000688",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e11,ppu_status_reads=8387,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=b675,ppu_status_reads=8621,ppustatus_sprite0_set=1,sprite0_wait_reads=226,sprite0_wait_positive_reads=1,controller_1strobes=27",
+            "progress,frame=111,pc=b675,ppu_status_reads=8621,ppustatus_sprite0_set=1,sprite0_wait_reads=226,sprite0_wait_positive_reads=1,controller_1strobes=27",
+            "progress,frame=117,pc=b675,ppu_status_reads=8621,ppustatus_sprite0_set=1,sprite0_wait_reads=226,sprite0_wait_positive_reads=1,controller_1strobes=27",
+            "progress,frame=145,pc=b675,ppu_status_reads=8621,ppustatus_sprite0_set=1,sprite0_wait_reads=226,sprite0_wait_positive_reads=1,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,8,0060,0,2"
+          ]
+        },
+        {
+          "input_sha256": "3308d912198b0422da389b0f21b738ab883d8a219d479cb9c13b7350d400bebd",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000688",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e11,ppu_status_reads=8387,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=b675,ppu_status_reads=8621,ppustatus_sprite0_set=1,sprite0_wait_reads=226,sprite0_wait_positive_reads=1,controller_1strobes=27",
+            "progress,frame=111,pc=b675,ppu_status_reads=8621,ppustatus_sprite0_set=1,sprite0_wait_reads=226,sprite0_wait_positive_reads=1,controller_1strobes=27",
+            "progress,frame=117,pc=b675,ppu_status_reads=8621,ppustatus_sprite0_set=1,sprite0_wait_reads=226,sprite0_wait_positive_reads=1,controller_1strobes=27",
+            "progress,frame=145,pc=b675,ppu_status_reads=8621,ppustatus_sprite0_set=1,sprite0_wait_reads=226,sprite0_wait_positive_reads=1,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,8,0060,0,2"
+          ]
+        }
+      ],
+      "notes": "Sprite-zero is not all-transparent in this original. Zero or one positive bit is not sufficient to diagnose it; evaluate the actual mandatory background overlap or next stuck step."
+    },
+    "M0000-000954": {
+      "not_adjudicated": true,
+      "cold_runs": [
+        {
+          "input_sha256": "e430f4b68ffe7fdd1748bc593753636120092e26160e7f1ad4fb3083646133fc",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000954",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8412,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100913,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269670,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289523,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382174,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,8,0060,0,2920"
+          ]
+        },
+        {
+          "input_sha256": "e430f4b68ffe7fdd1748bc593753636120092e26160e7f1ad4fb3083646133fc",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-000954",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8412,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100913,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269670,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289523,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382174,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,8,0060,0,2920"
+          ]
+        }
+      ],
+      "notes": "Sprite-zero is not all-transparent in this original. Zero or one positive bit is not sufficient to diagnose it; evaluate the actual mandatory background overlap or next stuck step."
+    },
+    "M0000-001042": {
+      "not_adjudicated": true,
+      "cold_runs": [
+        {
+          "input_sha256": "369db1338ee3be44f6c115df3a3e064dfd33f2d6c9440f587206ad4661548262",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-001042",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100915,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269672,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289525,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382176,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,8,0060,0,2920"
+          ]
+        },
+        {
+          "input_sha256": "369db1338ee3be44f6c115df3a3e064dfd33f2d6c9440f587206ad4661548262",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-001042",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100915,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269672,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289525,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382176,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,8,0060,0,2920"
+          ]
+        }
+      ],
+      "notes": "Sprite-zero is not all-transparent in this original. Zero or one positive bit is not sufficient to diagnose it; evaluate the actual mandatory background overlap or next stuck step."
+    },
+    "M0000-001521": {
+      "not_adjudicated": true,
+      "cold_runs": [
+        {
+          "input_sha256": "163bae53018d7b98ee98bd11e5aebe4671e9ce297bf85b55b6a66b4f6cf7a3be",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-001521",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e11,ppu_status_reads=8410,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8151,ppu_status_reads=100911,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8152,ppu_status_reads=269667,ppustatus_sprite0_set=0,sprite0_wait_reads=261249,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8157,ppu_status_reads=289521,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8153,ppu_status_reads=382171,ppustatus_sprite0_set=0,sprite0_wait_reads=373753,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,8,0060,0,2920"
+          ]
+        },
+        {
+          "input_sha256": "163bae53018d7b98ee98bd11e5aebe4671e9ce297bf85b55b6a66b4f6cf7a3be",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-001521",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e11,ppu_status_reads=8410,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8151,ppu_status_reads=100911,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8152,ppu_status_reads=269667,ppustatus_sprite0_set=0,sprite0_wait_reads=261249,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8157,ppu_status_reads=289521,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8153,ppu_status_reads=382171,ppustatus_sprite0_set=0,sprite0_wait_reads=373753,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,8,0060,0,2920"
+          ]
+        }
+      ],
+      "notes": "Sprite-zero is not all-transparent in this original. Zero or one positive bit is not sufficient to diagnose it; evaluate the actual mandatory background overlap or next stuck step."
+    }
+  },
+  "waixing_startup": {
+    "cases": {
+      "M0015-000043": {
+        "exact": "84d39ba74395ff55e066b5d338fde021c67178e0e616380ed20631b06dcc2ecc",
+        "route": {
+          "normal-file": {
+            "frames": {
+              "f_180": {
+                "sha": "8c233bee5c48f649d2cfec071ec3255527ebbe69ed7bb92e2239e25a912bc4c2",
+                "colors": 7
+              },
+              "f_30": {
+                "sha": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+                "colors": 1
+              },
+              "f_300": {
+                "sha": "eb0f49b58c3ac946935877cdffe7559191415f0acb81784c9df0db41adc0d937",
+                "colors": 5
+              },
+              "f_360": {
+                "sha": "eb0f49b58c3ac946935877cdffe7559191415f0acb81784c9df0db41adc0d937",
+                "colors": 5
+              },
+              "f_520": {
+                "sha": "dd73f21abba9d0207e3a7d8bdb696c5bec54d32a3e8facdfc848b2219bad692e",
+                "colors": 7
+              },
+              "f_600": {
+                "sha": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+                "colors": 1
+              },
+              "f_740": {
+                "sha": "1b2f55445f83599ea4607adf1562637a48780c3bfdc351c18d34a0d96904d905",
+                "colors": 12
+              },
+              "f_820": {
+                "sha": "68f733a595f249df65cca01105887da34860dd0c45daa1210bfb67ebe72bd9c5",
+                "colors": 11
+              },
+              "f_840": {
+                "sha": "0ec4f9601018fac4306a2f1b148e67f76c3e9bf3e29e922dd0a31c3488eee4a6",
+                "colors": 11
+              }
+            },
+            "audio": [
+              "FRAME 30 nonzero_pcm_samples_cumulative 12637",
+              "FRAME 180 nonzero_pcm_samples_cumulative 115783",
+              "FRAME 300 nonzero_pcm_samples_cumulative 203826",
+              "FRAME 360 nonzero_pcm_samples_cumulative 241010",
+              "FRAME 520 nonzero_pcm_samples_cumulative 358362",
+              "FRAME 600 nonzero_pcm_samples_cumulative 373796",
+              "FRAME 740 nonzero_pcm_samples_cumulative 406035",
+              "FRAME 820 nonzero_pcm_samples_cumulative 447241",
+              "FRAME 840 nonzero_pcm_samples_cumulative 454273"
+            ]
+          },
+          "normal-memory": {
+            "frames": {
+              "f_180": {
+                "sha": "8c233bee5c48f649d2cfec071ec3255527ebbe69ed7bb92e2239e25a912bc4c2",
+                "colors": 7
+              },
+              "f_30": {
+                "sha": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+                "colors": 1
+              },
+              "f_300": {
+                "sha": "eb0f49b58c3ac946935877cdffe7559191415f0acb81784c9df0db41adc0d937",
+                "colors": 5
+              },
+              "f_360": {
+                "sha": "eb0f49b58c3ac946935877cdffe7559191415f0acb81784c9df0db41adc0d937",
+                "colors": 5
+              },
+              "f_520": {
+                "sha": "dd73f21abba9d0207e3a7d8bdb696c5bec54d32a3e8facdfc848b2219bad692e",
+                "colors": 7
+              },
+              "f_600": {
+                "sha": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+                "colors": 1
+              },
+              "f_740": {
+                "sha": "1b2f55445f83599ea4607adf1562637a48780c3bfdc351c18d34a0d96904d905",
+                "colors": 12
+              },
+              "f_820": {
+                "sha": "68f733a595f249df65cca01105887da34860dd0c45daa1210bfb67ebe72bd9c5",
+                "colors": 11
+              },
+              "f_840": {
+                "sha": "0ec4f9601018fac4306a2f1b148e67f76c3e9bf3e29e922dd0a31c3488eee4a6",
+                "colors": 11
+              }
+            },
+            "audio": [
+              "FRAME 30 nonzero_pcm_samples_cumulative 12637",
+              "FRAME 180 nonzero_pcm_samples_cumulative 115783",
+              "FRAME 300 nonzero_pcm_samples_cumulative 203826",
+              "FRAME 360 nonzero_pcm_samples_cumulative 241010",
+              "FRAME 520 nonzero_pcm_samples_cumulative 358362",
+              "FRAME 600 nonzero_pcm_samples_cumulative 373796",
+              "FRAME 740 nonzero_pcm_samples_cumulative 406035",
+              "FRAME 820 nonzero_pcm_samples_cumulative 447241",
+              "FRAME 840 nonzero_pcm_samples_cumulative 454273"
+            ]
+          },
+          "official": {
+            "native_capture_sha256rgb": "67ea1e3a8e1ca1bc4a9acb69acb28594ac66b50aa35a88687aaddd304924673e",
+            "state_roundtrip": true,
+            "fresh_9_exact_file_vs_memory": true,
+            "fresh_9_vs_control_matched": true
+          }
+        },
+        "exact_comparisons": true
+      },
+      "M0015-000001": {
+        "exact": "f36500ded019e4c24ed6914aba527549f8e5baf3b38ee1d1bf4dde14525f5cca",
+        "route": {
+          "unchanged-source": {
+            "frames": {
+              "f_180": {
+                "sha": "c50b127190748594eceb77de885b7c8e92c7e8327527d206ac06a3b0a252839a",
+                "colors": 6
+              },
+              "f_30": {
+                "sha": "1279a3dd96ac233b2aaec51d9dbe2132de180054331d4da2454b2ce9de4adb19",
+                "colors": 6
+              },
+              "f_300": {
+                "sha": "4b983178080e7fdde694b25b661cdbc9825776c968fb1b9760099d318c218765",
+                "colors": 6
+              },
+              "f_360": {
+                "sha": "17d265201f4b1ef119f5449d9084657e1772c9b2246ecf06928c9d98cb860483",
+                "colors": 6
+              },
+              "f_520": {
+                "sha": "1f79c9c01dced9d2b8304376906f2459bf803bbcf6f90ed2bdfa48080d969abb",
+                "colors": 6
+              },
+              "f_600": {
+                "sha": "90ff9b4d29dae8fe8d26de87a8c40fd97a9ac00c2128991c9161538e28c76c09",
+                "colors": 6
+              },
+              "f_740": {
+                "sha": "d996d1b751f7ba841d6f22034d9ca4960d49a64a1d2e69fe7645d872c5b124e7",
+                "colors": 7
+              },
+              "f_820": {
+                "sha": "580f0d5cc61ac5a6945d5148f2ca9bdbef0004d0134a4f60f6408f61cfe1691f",
+                "colors": 7
+              },
+              "f_840": {
+                "sha": "eefd1c1211f33c6ecd086886f28f8a81e7e724df588214dff04518ad7360648c",
+                "colors": 7
+              }
+            },
+            "audio": [
+              "FRAME 30 nonzero_pcm_samples_cumulative 0",
+              "FRAME 180 nonzero_pcm_samples_cumulative 0",
+              "FRAME 300 nonzero_pcm_samples_cumulative 0",
+              "FRAME 360 nonzero_pcm_samples_cumulative 0",
+              "FRAME 520 nonzero_pcm_samples_cumulative 0",
+              "FRAME 600 nonzero_pcm_samples_cumulative 41775",
+              "FRAME 740 nonzero_pcm_samples_cumulative 144424",
+              "FRAME 820 nonzero_pcm_samples_cumulative 203090",
+              "FRAME 840 nonzero_pcm_samples_cumulative 217753"
+            ]
+          },
+          "candidate-source": {
+            "frames": {
+              "f_180": {
+                "sha": "c50b127190748594eceb77de885b7c8e92c7e8327527d206ac06a3b0a252839a",
+                "colors": 6
+              },
+              "f_30": {
+                "sha": "1279a3dd96ac233b2aaec51d9dbe2132de180054331d4da2454b2ce9de4adb19",
+                "colors": 6
+              },
+              "f_300": {
+                "sha": "4b983178080e7fdde694b25b661cdbc9825776c968fb1b9760099d318c218765",
+                "colors": 6
+              },
+              "f_360": {
+                "sha": "17d265201f4b1ef119f5449d9084657e1772c9b2246ecf06928c9d98cb860483",
+                "colors": 6
+              },
+              "f_520": {
+                "sha": "1f79c9c01dced9d2b8304376906f2459bf803bbcf6f90ed2bdfa48080d969abb",
+                "colors": 6
+              },
+              "f_600": {
+                "sha": "90ff9b4d29dae8fe8d26de87a8c40fd97a9ac00c2128991c9161538e28c76c09",
+                "colors": 6
+              },
+              "f_740": {
+                "sha": "d996d1b751f7ba841d6f22034d9ca4960d49a64a1d2e69fe7645d872c5b124e7",
+                "colors": 7
+              },
+              "f_820": {
+                "sha": "580f0d5cc61ac5a6945d5148f2ca9bdbef0004d0134a4f60f6408f61cfe1691f",
+                "colors": 7
+              },
+              "f_840": {
+                "sha": "eefd1c1211f33c6ecd086886f28f8a81e7e724df588214dff04518ad7360648c",
+                "colors": 7
+              }
+            },
+            "audio": [
+              "FRAME 30 nonzero_pcm_samples_cumulative 0",
+              "FRAME 180 nonzero_pcm_samples_cumulative 0",
+              "FRAME 300 nonzero_pcm_samples_cumulative 0",
+              "FRAME 360 nonzero_pcm_samples_cumulative 0",
+              "FRAME 520 nonzero_pcm_samples_cumulative 0",
+              "FRAME 600 nonzero_pcm_samples_cumulative 41775",
+              "FRAME 740 nonzero_pcm_samples_cumulative 144424",
+              "FRAME 820 nonzero_pcm_samples_cumulative 203090",
+              "FRAME 840 nonzero_pcm_samples_cumulative 217753"
+            ]
+          }
+        },
+        "exact_comparisons": true
+      },
+      "M0015-000031": {
+        "exact": "b0fbb7bd97dfd38b74c7a0371f7c3845c67bb2ba299110abdcf0e64de410e702",
+        "route": {
+          "unchanged-source": {
+            "frames": {
+              "f_180": {
+                "sha": "b7f870e494f33a937636a45a7797aee632278af35c340898146321968a64aa86",
+                "colors": 8
+              },
+              "f_30": {
+                "sha": "703d34d3719afe1d509cdf6702dafcd9a3fb54a0a030785cb539a8aa7a1c4ce6",
+                "colors": 1
+              },
+              "f_300": {
+                "sha": "b7f870e494f33a937636a45a7797aee632278af35c340898146321968a64aa86",
+                "colors": 8
+              },
+              "f_360": {
+                "sha": "b7f870e494f33a937636a45a7797aee632278af35c340898146321968a64aa86",
+                "colors": 8
+              },
+              "f_520": {
+                "sha": "b7f870e494f33a937636a45a7797aee632278af35c340898146321968a64aa86",
+                "colors": 8
+              },
+              "f_600": {
+                "sha": "b7f870e494f33a937636a45a7797aee632278af35c340898146321968a64aa86",
+                "colors": 8
+              },
+              "f_740": {
+                "sha": "b7f870e494f33a937636a45a7797aee632278af35c340898146321968a64aa86",
+                "colors": 8
+              },
+              "f_820": {
+                "sha": "b7f870e494f33a937636a45a7797aee632278af35c340898146321968a64aa86",
+                "colors": 8
+              },
+              "f_840": {
+                "sha": "b7f870e494f33a937636a45a7797aee632278af35c340898146321968a64aa86",
+                "colors": 8
+              }
+            },
+            "audio": [
+              "FRAME 30 nonzero_pcm_samples_cumulative 0",
+              "FRAME 180 nonzero_pcm_samples_cumulative 0",
+              "FRAME 300 nonzero_pcm_samples_cumulative 0",
+              "FRAME 360 nonzero_pcm_samples_cumulative 0",
+              "FRAME 520 nonzero_pcm_samples_cumulative 0",
+              "FRAME 600 nonzero_pcm_samples_cumulative 0",
+              "FRAME 740 nonzero_pcm_samples_cumulative 0",
+              "FRAME 820 nonzero_pcm_samples_cumulative 0",
+              "FRAME 840 nonzero_pcm_samples_cumulative 0"
+            ]
+          },
+          "candidate-source": {
+            "frames": {
+              "f_180": {
+                "sha": "b7f870e494f33a937636a45a7797aee632278af35c340898146321968a64aa86",
+                "colors": 8
+              },
+              "f_30": {
+                "sha": "703d34d3719afe1d509cdf6702dafcd9a3fb54a0a030785cb539a8aa7a1c4ce6",
+                "colors": 1
+              },
+              "f_300": {
+                "sha": "b7f870e494f33a937636a45a7797aee632278af35c340898146321968a64aa86",
+                "colors": 8
+              },
+              "f_360": {
+                "sha": "b7f870e494f33a937636a45a7797aee632278af35c340898146321968a64aa86",
+                "colors": 8
+              },
+              "f_520": {
+                "sha": "b7f870e494f33a937636a45a7797aee632278af35c340898146321968a64aa86",
+                "colors": 8
+              },
+              "f_600": {
+                "sha": "b7f870e494f33a937636a45a7797aee632278af35c340898146321968a64aa86",
+                "colors": 8
+              },
+              "f_740": {
+                "sha": "b7f870e494f33a937636a45a7797aee632278af35c340898146321968a64aa86",
+                "colors": 8
+              },
+              "f_820": {
+                "sha": "b7f870e494f33a937636a45a7797aee632278af35c340898146321968a64aa86",
+                "colors": 8
+              },
+              "f_840": {
+                "sha": "b7f870e494f33a937636a45a7797aee632278af35c340898146321968a64aa86",
+                "colors": 8
+              }
+            },
+            "audio": [
+              "FRAME 30 nonzero_pcm_samples_cumulative 0",
+              "FRAME 180 nonzero_pcm_samples_cumulative 0",
+              "FRAME 300 nonzero_pcm_samples_cumulative 0",
+              "FRAME 360 nonzero_pcm_samples_cumulative 0",
+              "FRAME 520 nonzero_pcm_samples_cumulative 0",
+              "FRAME 600 nonzero_pcm_samples_cumulative 0",
+              "FRAME 740 nonzero_pcm_samples_cumulative 0",
+              "FRAME 820 nonzero_pcm_samples_cumulative 0",
+              "FRAME 840 nonzero_pcm_samples_cumulative 0"
+            ]
+          }
+        },
+        "exact_comparisons": true
+      },
+      "M0015-000037": {
+        "exact": "344332ce6e18f63a70f898f066eb61a61676bd9d63f58108e2d23f9cc5a8c64c",
+        "route": {
+          "unchanged-source": {
+            "frames": {
+              "f_180": {
+                "sha": "e0fefe9cd53a79225eb34fd94a83e09f60ca9a2ea8849817b2fdfa1428728248",
+                "colors": 4
+              },
+              "f_30": {
+                "sha": "c61ba094375dbdb4be6f9de55a3c317bd2c50a0fd14e445f893ab3d31a8fd4e8",
+                "colors": 4
+              },
+              "f_300": {
+                "sha": "3f74b0d9d4c9b151b6fa99b761dfb89a4df4d69229452f46a6ba1a9fb9733cbe",
+                "colors": 5
+              },
+              "f_360": {
+                "sha": "3f74b0d9d4c9b151b6fa99b761dfb89a4df4d69229452f46a6ba1a9fb9733cbe",
+                "colors": 5
+              },
+              "f_520": {
+                "sha": "40ce67d89337b96d550500921244050cb1d53a2c8d2a718dcb63c945488aa7c2",
+                "colors": 4
+              },
+              "f_600": {
+                "sha": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+                "colors": 1
+              },
+              "f_740": {
+                "sha": "aae660b1996eea87ec232de9cd03465ccdec40af11e401d2c587fd05b6ac8941",
+                "colors": 5
+              },
+              "f_820": {
+                "sha": "789dbd2dd6d31400811958808f7e1972125ab73eef8df293ebde0824e0b2be25",
+                "colors": 4
+              },
+              "f_840": {
+                "sha": "789dbd2dd6d31400811958808f7e1972125ab73eef8df293ebde0824e0b2be25",
+                "colors": 4
+              }
+            },
+            "audio": [
+              "FRAME 30 nonzero_pcm_samples_cumulative 0",
+              "FRAME 180 nonzero_pcm_samples_cumulative 0",
+              "FRAME 300 nonzero_pcm_samples_cumulative 0",
+              "FRAME 360 nonzero_pcm_samples_cumulative 0",
+              "FRAME 520 nonzero_pcm_samples_cumulative 0",
+              "FRAME 600 nonzero_pcm_samples_cumulative 0",
+              "FRAME 740 nonzero_pcm_samples_cumulative 83440",
+              "FRAME 820 nonzero_pcm_samples_cumulative 142139",
+              "FRAME 840 nonzero_pcm_samples_cumulative 156809"
+            ]
+          },
+          "candidate-source": {
+            "frames": {
+              "f_180": {
+                "sha": "e0fefe9cd53a79225eb34fd94a83e09f60ca9a2ea8849817b2fdfa1428728248",
+                "colors": 4
+              },
+              "f_30": {
+                "sha": "c61ba094375dbdb4be6f9de55a3c317bd2c50a0fd14e445f893ab3d31a8fd4e8",
+                "colors": 4
+              },
+              "f_300": {
+                "sha": "3f74b0d9d4c9b151b6fa99b761dfb89a4df4d69229452f46a6ba1a9fb9733cbe",
+                "colors": 5
+              },
+              "f_360": {
+                "sha": "3f74b0d9d4c9b151b6fa99b761dfb89a4df4d69229452f46a6ba1a9fb9733cbe",
+                "colors": 5
+              },
+              "f_520": {
+                "sha": "40ce67d89337b96d550500921244050cb1d53a2c8d2a718dcb63c945488aa7c2",
+                "colors": 4
+              },
+              "f_600": {
+                "sha": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+                "colors": 1
+              },
+              "f_740": {
+                "sha": "aae660b1996eea87ec232de9cd03465ccdec40af11e401d2c587fd05b6ac8941",
+                "colors": 5
+              },
+              "f_820": {
+                "sha": "789dbd2dd6d31400811958808f7e1972125ab73eef8df293ebde0824e0b2be25",
+                "colors": 4
+              },
+              "f_840": {
+                "sha": "789dbd2dd6d31400811958808f7e1972125ab73eef8df293ebde0824e0b2be25",
+                "colors": 4
+              }
+            },
+            "audio": [
+              "FRAME 30 nonzero_pcm_samples_cumulative 0",
+              "FRAME 180 nonzero_pcm_samples_cumulative 0",
+              "FRAME 300 nonzero_pcm_samples_cumulative 0",
+              "FRAME 360 nonzero_pcm_samples_cumulative 0",
+              "FRAME 520 nonzero_pcm_samples_cumulative 0",
+              "FRAME 600 nonzero_pcm_samples_cumulative 0",
+              "FRAME 740 nonzero_pcm_samples_cumulative 83440",
+              "FRAME 820 nonzero_pcm_samples_cumulative 142139",
+              "FRAME 840 nonzero_pcm_samples_cumulative 156809"
+            ]
+          }
+        },
+        "exact_comparisons": true
+      }
+    },
+    "core_sha256": "b97509354530321a4c923cfc3ed8f1893db395119cd4010f981c1694d3d0ad61",
+    "frontend_sha256": "c002886348214c6c7f526f25122ddd79e64d57fd0aa20b87c0131fcb2209ec42",
+    "mapper57_focused_retained": true
+  },
+  "waixing_native_code_sha256": "02a066d2395ad2b41e960f4809228b286108e6f70acc42f52670b3cedf6587fa",
+  "targeted_red_green_legacy_mapper_variation_guards": 9,
+  "actual_accuracycoin": {
+    "coin_input": "76081aeafa8e0df857eb7cace90a826cb562282aabed3b42123d5b8bd9a9d622",
+    "input_schedule": "301:16,302:16,303:16,304:16,305:16",
+    "output_lines": [
+      "LOAD\t1\tREGION\t0\tNSF\t0\tFDS\t0\tALTERNATE\t0",
+      "FRAME\t6000\t61440\t4",
+      "EXEC\t1\t6000\t80df\t0\t-1\t0\t0\t4402761\t30354\t27745\t26.9273265\t0\t0",
+      "COIN\t147\t147\t0"
+    ],
+    "result": {
+      "f6000.rgb.noexport": [
+        "ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f",
+        "ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f"
+      ],
+      "coin-result-ram.noexport": [
+        "41a199cf8d412de309abaef875f64ea00f1c65a551b235c64673d600f23fd50e",
+        "41a199cf8d412de309abaef875f64ea00f1c65a551b235c64673d600f23fd50e"
+      ]
+    },
+    "mapper_object_sha256": "b97509354530321a4c923cfc3ed8f1893db395119cd4010f981c1694d3d0ad61",
+    "official_frontend_sha256": "c002886348214c6c7f526f25122ddd79e64d57fd0aa20b87c0131fcb2209ec42",
+    "complete_private_numeric_report_sha256": "ca4d3fdad34a63373309a38804e9dc34518c24aa023b25bf59d9e7a41e9ec0c9"
+  },
+  "actual_desktop": {
+    "18_actual_frontend_assertions": true,
+    "official_frontend_sha256": "c002886348214c6c7f526f25122ddd79e64d57fd0aa20b87c0131fcb2209ec42",
+    "virtual_SDL_video_and_audio": true
+  },
+  "waixing_board_physical_reference": "https://raw.githubusercontent.com/mamedev/mame/master/hash/nes.xml",
+  "native_geometry_controls": {
+    "ordinary_archive": {
+      "original": "84d39ba74395ff55e066b5d338fde021c67178e0e616380ed20631b06dcc2ecc",
+      "mode": "ordinary_archive",
+      "descriptor": "file",
+      "rc": 0,
+      "frames": {
+        "f_180": {
+          "sha": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "colors": 1
+        },
+        "f_30": {
+          "sha": "97e71d5dd25ce3d0523dbaa5da8452f14d87f031f4a489ca983b1d05c6e92dd5",
+          "colors": 2
+        },
+        "f_300": {
+          "sha": "ed30a20d35c3f79ed1482661cf4de044d3a2802e1d227dab4f31ae4274d7283c",
+          "colors": 2
+        },
+        "f_360": {
+          "sha": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "colors": 1
+        },
+        "f_520": {
+          "sha": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "colors": 1
+        },
+        "f_600": {
+          "sha": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "colors": 1
+        },
+        "f_740": {
+          "sha": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "colors": 1
+        },
+        "f_820": {
+          "sha": "4d08210ea534e4caa143aaee72aded254490941e7e2d084fe5ef83fb24975938",
+          "colors": 2
+        },
+        "f_840": {
+          "sha": "72df35fd68c38a39a0233465a638d7c8bdd8353c3e47058840c2e091ae80a22b",
+          "colors": 2
+        }
+      },
+      "start_route": [
+        "FRAME 30 nonzero_pcm_samples_cumulative 0",
+        "FRAME 180 nonzero_pcm_samples_cumulative 0",
+        "FRAME 300 nonzero_pcm_samples_cumulative 0",
+        "FRAME 360 nonzero_pcm_samples_cumulative 0",
+        "FRAME 520 nonzero_pcm_samples_cumulative 0",
+        "FRAME 600 nonzero_pcm_samples_cumulative 0",
+        "FRAME 740 nonzero_pcm_samples_cumulative 0",
+        "FRAME 820 nonzero_pcm_samples_cumulative 0",
+        "FRAME 840 nonzero_pcm_samples_cumulative 0"
+      ],
+      "catalog_verified": [
+        {
+          "site": "PRG prefix",
+          "body_offset": 0,
+          "match": {
+            "catalog_id": "yuefei",
+            "title": "Yuèfēi Chuán (Asia, hacked)",
+            "chip": "yuefei (unl) [h1].prg",
+            "crc": "548d0245",
+            "sha1": "78e32c7069447d86d2c2129db0944a2a97ed4159",
+            "size": 524288,
+            "chip_mark": "baddump",
+            "catalog_supported": null,
+            "slot": "bmc_k1029",
+            "board": "WAIXING-PS2",
+            "bios_mode": null
+          }
+        }
+      ]
+    },
+    "physical_8k_ram_strict_chr_board": {
+      "original": "84d39ba74395ff55e066b5d338fde021c67178e0e616380ed20631b06dcc2ecc",
+      "mode": "physical_8k_ram_strict_chr_board",
+      "descriptor": "4e45531a2000f2080000700700000000",
+      "rc": 0,
+      "frames": {
+        "f_180": {
+          "sha": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "colors": 1
+        },
+        "f_30": {
+          "sha": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+          "colors": 1
+        },
+        "f_300": {
+          "sha": "dbb681d7da6a4ca9bbda993aeb0e9e8f3553331250222bef405c388b10d0a48b",
+          "colors": 1
+        },
+        "f_360": {
+          "sha": "dbb681d7da6a4ca9bbda993aeb0e9e8f3553331250222bef405c388b10d0a48b",
+          "colors": 1
+        },
+        "f_520": {
+          "sha": "0e43608290d01565fb3528b3888eb1fa5104205c1587490635001f9abadca54e",
+          "colors": 1
+        },
+        "f_600": {
+          "sha": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "colors": 1
+        },
+        "f_740": {
+          "sha": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "colors": 1
+        },
+        "f_820": {
+          "sha": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "colors": 1
+        },
+        "f_840": {
+          "sha": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "colors": 1
+        }
+      },
+      "start_route": [
+        "FRAME 30 nonzero_pcm_samples_cumulative 12637",
+        "FRAME 180 nonzero_pcm_samples_cumulative 115783",
+        "FRAME 300 nonzero_pcm_samples_cumulative 203826",
+        "FRAME 360 nonzero_pcm_samples_cumulative 241010",
+        "FRAME 520 nonzero_pcm_samples_cumulative 358362",
+        "FRAME 600 nonzero_pcm_samples_cumulative 373796",
+        "FRAME 740 nonzero_pcm_samples_cumulative 406035",
+        "FRAME 820 nonzero_pcm_samples_cumulative 447241",
+        "FRAME 840 nonzero_pcm_samples_cumulative 454273"
+      ],
+      "catalog_verified": [
+        {
+          "site": "PRG prefix",
+          "body_offset": 0,
+          "match": {
+            "catalog_id": "yuefei",
+            "title": "Yuèfēi Chuán (Asia, hacked)",
+            "chip": "yuefei (unl) [h1].prg",
+            "crc": "548d0245",
+            "sha1": "78e32c7069447d86d2c2129db0944a2a97ed4159",
+            "size": 524288,
+            "chip_mark": "baddump",
+            "catalog_supported": null,
+            "slot": "bmc_k1029",
+            "board": "WAIXING-PS2",
+            "bios_mode": null
+          }
+        }
+      ]
+    },
+    "same_ram_and_always_writable_chr": {
+      "original": "84d39ba74395ff55e066b5d338fde021c67178e0e616380ed20631b06dcc2ecc",
+      "mode": "same_ram_and_always_writable_chr",
+      "descriptor": "4e45531a2000f2000000000000000000",
+      "rc": 0,
+      "frames": {
+        "f_180": {
+          "sha": "8c233bee5c48f649d2cfec071ec3255527ebbe69ed7bb92e2239e25a912bc4c2",
+          "colors": 7
+        },
+        "f_30": {
+          "sha": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+          "colors": 1
+        },
+        "f_300": {
+          "sha": "eb0f49b58c3ac946935877cdffe7559191415f0acb81784c9df0db41adc0d937",
+          "colors": 5
+        },
+        "f_360": {
+          "sha": "eb0f49b58c3ac946935877cdffe7559191415f0acb81784c9df0db41adc0d937",
+          "colors": 5
+        },
+        "f_520": {
+          "sha": "dd73f21abba9d0207e3a7d8bdb696c5bec54d32a3e8facdfc848b2219bad692e",
+          "colors": 7
+        },
+        "f_600": {
+          "sha": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "colors": 1
+        },
+        "f_740": {
+          "sha": "1b2f55445f83599ea4607adf1562637a48780c3bfdc351c18d34a0d96904d905",
+          "colors": 12
+        },
+        "f_820": {
+          "sha": "68f733a595f249df65cca01105887da34860dd0c45daa1210bfb67ebe72bd9c5",
+          "colors": 11
+        },
+        "f_840": {
+          "sha": "0ec4f9601018fac4306a2f1b148e67f76c3e9bf3e29e922dd0a31c3488eee4a6",
+          "colors": 11
+        }
+      },
+      "start_route": [
+        "FRAME 30 nonzero_pcm_samples_cumulative 12637",
+        "FRAME 180 nonzero_pcm_samples_cumulative 115783",
+        "FRAME 300 nonzero_pcm_samples_cumulative 203826",
+        "FRAME 360 nonzero_pcm_samples_cumulative 241010",
+        "FRAME 520 nonzero_pcm_samples_cumulative 358362",
+        "FRAME 600 nonzero_pcm_samples_cumulative 373796",
+        "FRAME 740 nonzero_pcm_samples_cumulative 406035",
+        "FRAME 820 nonzero_pcm_samples_cumulative 447241",
+        "FRAME 840 nonzero_pcm_samples_cumulative 454273"
+      ],
+      "catalog_verified": [
+        {
+          "site": "PRG prefix",
+          "body_offset": 0,
+          "match": {
+            "catalog_id": "yuefei",
+            "title": "Yuèfēi Chuán (Asia, hacked)",
+            "chip": "yuefei (unl) [h1].prg",
+            "crc": "548d0245",
+            "sha1": "78e32c7069447d86d2c2129db0944a2a97ed4159",
+            "size": 524288,
+            "chip_mark": "baddump",
+            "catalog_supported": null,
+            "slot": "bmc_k1029",
+            "board": "WAIXING-PS2",
+            "bios_mode": null
+          }
+        }
+      ]
+    }
+  },
+  "counts": {
+    "PASS": 10072,
+    "INCONCLUSIVE": 188,
+    "BAD_ROM": 513,
+    "GRAPHICS_FAIL": 9,
+    "LOAD_FAIL": 1,
+    "OPEN": 198
+  }
+}

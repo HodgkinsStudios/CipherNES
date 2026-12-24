@@ -6,8 +6,8 @@
 // NTDEC TC-112 (iNES mapper 193).
 class Mapper193 final : public Mapper {
 public:
-    Mapper193(uint16_t prgBanks, uint16_t chrBanks)
-        : Mapper(prgBanks, chrBanks) {
+    Mapper193(uint16_t prgBanks, uint16_t chrBanks, bool verticalPowerOn = false)
+        : Mapper(prgBanks, chrBanks), powerOnMirror(verticalPowerOn ? 1u : 0u) {
         reset();
     }
 
@@ -23,6 +23,7 @@ public:
     bool loadState(const uint8_t*& p, const uint8_t* end) override;
 
 private:
+    const uint8_t powerOnMirror;
     uint8_t prg = 0;
     uint8_t mirrorMode = 0;
     uint16_t chr2k[4]{};

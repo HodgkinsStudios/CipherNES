@@ -37,8 +37,9 @@ void Mapper015::updateBanks() {
 }
 
 bool Mapper015::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
-    if (workRamBytes && addr >= 0x6000u && addr < 0x8000u) {
-        mappedAddr = PRG_RAM_FLAG | ((addr - 0x6000u) % workRamBytes);
+    const auto ramSize = mappedWorkBytes();
+    if (ramSize && addr >= 0x6000u && addr < 0x8000u) {
+        mappedAddr = PRG_RAM_FLAG | ((addr - 0x6000u) % ramSize);
         return true;
     }
     if (addr < 0x8000u) return false;
@@ -48,8 +49,9 @@ bool Mapper015::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 }
 
 bool Mapper015::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
-    if (workRamBytes && addr >= 0x6000u && addr < 0x8000u) {
-        mappedAddr = PRG_RAM_FLAG | ((addr - 0x6000u) % workRamBytes);
+    const auto ramSize = mappedWorkBytes();
+    if (ramSize && addr >= 0x6000u && addr < 0x8000u) {
+        mappedAddr = PRG_RAM_FLAG | ((addr - 0x6000u) % ramSize);
         return true;
     }
     if (addr < 0x8000u) return false;
@@ -70,7 +72,7 @@ bool Mapper015::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 bool Mapper015::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t /*data*/) {
     if (addr > 0x1FFFu || chrBanks != 0) return false;
     // Real K-1029 hardware write-protects CHR RAM in modes 0 and 3.
-    if (!conversionProfile && (mode == 0u || mode == 3u)) return false;
+    if (!conversionProfile && !assistedChr && (mode == 0u || mode == 3u)) return false;
     mappedAddr = addr;
     return true;
 }

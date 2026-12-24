@@ -1,0 +1,170 @@
+{
+  "checkpoint": "STARTUP086",
+  "previous": "STARTUP085",
+  "counts": {
+    "strict_pass": 10093,
+    "proven_bad": 631,
+    "hardware_incompatible": 6,
+    "inconclusive": 48,
+    "graphics_fail": 5,
+    "actionable": 52,
+    "user_deferred": 1,
+    "total": 10783
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0189-000003",
+      "sha256": "8e37ddeb9385e106a7e7dce3f70bdb4a35404043616c29e78b0bca845cad3b0a",
+      "original_filename": "Master Fighter 2 [p1][a2].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The untouched original reaches the Master Fighter II title and interactive fighter selection under strict emulation. The loader recognizes an exact legacy archival bank alignment; rotating only its existing bytes reconstructs a separately verified working full image byte-for-byte. Native file, anonymous memory and renamed desktop loads match that image. A fight starts, but sampled fight graphics include visible distortion also present in the reference: startup PASS only, not full-game or graphics accuracy."
+    }
+  ],
+  "evidence": {
+    "reference_crc32": "FD46C854",
+    "reference_database": "https://github.com/SourMesen/Mesen2/blob/master/UI/Dependencies/MesenNesDB.txt",
+    "bank_layout": {
+      "size": 262160,
+      "full_input_sha256": "8e37ddeb9385e106a7e7dce3f70bdb4a35404043616c29e78b0bca845cad3b0a",
+      "full_target_sha256": "4a9c80ad1502cd2ca35899e534c4b6e34fc29f64bee86b4a663b0122bca0758f",
+      "input_header": "4e45531a0810d0b00000000000000000",
+      "target_header": "4e45531a0810d0b00000000000000000",
+      "prg": 131072,
+      "prg_unit": 32768,
+      "chr_unit": 8192,
+      "offsets": [
+        0,
+        2,
+        8,
+        4,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "verification": [
+      "PASS exact canonical full file reconstructed using only supplied input; byte/length/explicit NES2/sibling guards",
+      "PASS file/memory, reference equivalence, hard reset, state replay and no optional profile."
+    ]
+  },
+  "guards": "No borrowed, regenerated or otherwise substituted payload bytes. The exact input SHA-256, file size and legacy header, and independent output SHA-256 are validated. Other images and the optional compatibility preference remain unchanged.",
+  "normal_file_memory_hashes": [
+    {
+      "frame": 1,
+      "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+      "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+      "samples": 733
+    },
+    {
+      "frame": 60,
+      "framebuffer": "5059f9c46afe6dbb3ae938eaaa86e6e92fb1caf77f01cdbe90cbed49b92f82c8",
+      "pcm": "0d0972124f8c294292596b4d40cfb78429eae22225623a895e2f86198a50ba9f",
+      "samples": 44027
+    },
+    {
+      "frame": 180,
+      "framebuffer": "e661f924c8182b2535e5400fabf2b55f4faf06f04956f64f317b9fb5352ff1d7",
+      "pcm": "1ff4d7fee7a7193628cf64e6a8f9d1a53f4dfbc19f29da97ab3db21b49149097",
+      "samples": 132082
+    },
+    {
+      "frame": 300,
+      "framebuffer": "5c40052fd432ebd1095ac5048b735f8e8986dd9ea6619205cdf0c11746587656",
+      "pcm": "17c7f42a612b8258f131aea0a7a42e7f73e2eaa7311dea3e4bdcc40b19a7193f",
+      "samples": 220137
+    },
+    {
+      "frame": 420,
+      "framebuffer": "2fd1b1baba64fd87ebf13cde21757632681ca65d2228082e038c3731aad6b07e",
+      "pcm": "65b588abde9315f38f626aca1b2b33eebdb411bc4629a0898f8564bdba85a652",
+      "samples": 308192
+    },
+    {
+      "frame": 600,
+      "framebuffer": "0b26d19c7faa0d881d7a43f5176630352155034578d7c1e46466736f9ef4f22c",
+      "pcm": "393ab1860914af14ebf40d9f0ed809afbaaf710920c69e0ec580937470518995",
+      "samples": 440274
+    },
+    {
+      "frame": 780,
+      "framebuffer": "0b26d19c7faa0d881d7a43f5176630352155034578d7c1e46466736f9ef4f22c",
+      "pcm": "b317b077333718f246367bb2647102f567d78e5fd73b5678bd944468c1f07a5e",
+      "samples": 572357
+    },
+    {
+      "frame": 900,
+      "framebuffer": "e697f493ac8f942462f46dc95d3a50bdccb891862d5188ea27ad4627ebd78f33",
+      "pcm": "f9a2de0d73463af833e6b9828d3ea6964e63a10d99f6d3876e5074ae52a6bca0",
+      "samples": 660412
+    },
+    {
+      "frame": 1050,
+      "framebuffer": "3f9e544db72cb1e8c13b413b68c48751fa5ec3ba78a7922f61154fe9496b3f80",
+      "pcm": "22f00e438b4161423eaf7407cbec5cb711a4054457ef2d2d7d9b0f81c03eae91",
+      "samples": 770481
+    },
+    {
+      "frame": 1200,
+      "framebuffer": "10dc66b25e73667bc994b8953bf3a97a656c8c584b6a18bfb67af268b7796f6a",
+      "pcm": "4e09b933d517370100c828ff32b2a8487ab1506d4177aa5f9ccad51cd4bcda33",
+      "samples": 880549
+    },
+    {
+      "frame": 1320,
+      "framebuffer": "d288da354da6db8a16fd25e6bf34b71c9d1595630c49e610788b3d8a5c91431f",
+      "pcm": "ccfbf0cee27fb565f8c6bed1ad8d7bb3cbcb194b00d94200b15c387a500e595f",
+      "samples": 968604
+    },
+    {
+      "frame": 1500,
+      "framebuffer": "ec000b441c9ea849943615a48f05612ee5c4d7666ad4feca176773a3b910d48b",
+      "pcm": "b1aa94d2e4552b18158c5e8fb96dfe04cdf0f0c2b7da84bb1baff4974da3d5fa",
+      "samples": 1100687
+    },
+    {
+      "frame": 1800,
+      "framebuffer": "21a21a05e5ad118b40c133c564e6897fb2aa3b8c71ff98eb4bcfcb0c9fdff254",
+      "pcm": "1f403a472541b9cddb63366b655a81b372209d9b6bcd08095c6295943d7de655",
+      "samples": 1320824
+    },
+    {
+      "frame": 2100,
+      "framebuffer": "37b1e71caacf084b858c528f94dab1f45176b34e436fba42ce769ca323439c06",
+      "pcm": "b6df60891b13407a3a455c0f153ade63106d6f4260732d9b76920b1591cd5df6",
+      "samples": 1540962
+    },
+    {
+      "frame": 2400,
+      "framebuffer": "4ecad1931df371d76b97aed99e585892321fbf4ea753856a57e960a2c85f5ceb",
+      "pcm": "db2450969e36f42da12ada0db2ff5fd4a022703b812ffa54d7dcf44b99dd0396",
+      "samples": 1761099
+    },
+    {
+      "frame": 3000,
+      "framebuffer": "d659d3c77078aa35cb9d027ef94e5a948dee64fe3bbb5e52d472fea590f823a6",
+      "pcm": "b4ec9adf8d344ecc9a170896923ddff0ac171f8e086add2a89f44312cbbc83ef",
+      "samples": 2201374
+    }
+  ],
+  "desktop_png_sha256": "0568eb07c5c957a4bd7367f8f48cec4a0a91203a4c6e95cf988bf7adf4a8a90e",
+  "regression": {
+    "strict": "147/147",
+    "optional_unlisted": "147/147; bit-identical frame and result RAM",
+    "native": "122, with 2 existing exclusions",
+    "desktop": "26/26"
+  }
+}

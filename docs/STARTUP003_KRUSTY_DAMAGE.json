@@ -1,0 +1,35 @@
+{
+  "stable_id": "M0004-001018",
+  "sha256": "ee87295808beabc6a69c25a1fbf2ddbd58c4606f74f2cc1a204344dc0df3117f",
+  "actual_bytes": 392720,
+  "prg_observed": 262127,
+  "chr_observed": 130577,
+  "prg_required": 262144,
+  "chr_required": 131072,
+  "refs": [
+    {
+      "stable_id": "M0004-001017",
+      "sha256": "254f6692ac6d54cc0333c4ad0f93010adbed5e72e7c959e46a0423cd3477a61e",
+      "length": 393232,
+      "unique_shifted_prg_tail_bytes": 512,
+      "exact_chr_prefix_bytes": 901,
+      "aligned_chr_bytes_matching": 129592
+    },
+    {
+      "stable_id": "M0004-001019",
+      "sha256": "afe6a473c8f12770e54608056c7438f4316ac69a1a8bcbcdd8cfb8256a9f0c95",
+      "length": 393360,
+      "unique_shifted_prg_tail_bytes": 512,
+      "exact_chr_prefix_bytes": 901,
+      "aligned_chr_bytes_matching": 129592
+    }
+  ],
+  "diagnostic": [
+    "1",
+    "0",
+    "3",
+    "4",
+    "392720",
+    "393232"
+  ]
+}

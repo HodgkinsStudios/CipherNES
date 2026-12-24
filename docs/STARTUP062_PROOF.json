@@ -1,0 +1,41 @@
+{
+  "tag": "STARTUP062",
+  "previous": "STARTUP061",
+  "headline": "Verified Simpsons title graphics/program defect; confirmed Demo Boy II is external kiosk firmware",
+  "last_qualified_production_engine": "STARTUP047",
+  "prior_capsule_sha256": "703583d189bda19cc9d8254d51c671c92a5a728a254b5f5c4b275e5d022c26f6",
+  "prior_source_sha256": "216a460fc03af99e9991d2e912bc1e6029186911b90eecf8d5332b2d919d4080",
+  "expected_prior_counts": {
+    "PASS": 10079,
+    "BAD_ROM": 618,
+    "INCONCLUSIVE": 83,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0001-002193",
+      "sha256": "ad028f786f5d8ec4a33e3f374e2775c6a1e2aebc63e7c09a6fff0edbfeed512e",
+      "original_filename": "Simpsons 4 (Swamp Thing Hack).nes",
+      "previous_status": "GRAPHICS_FAIL",
+      "new_status": "BAD_ROM",
+      "evidence": "STARTUP062: The exact archive replaces the title background graphics used by the unchanged program’s required PPU sprite-zero hit. Native logical/pin observations show 56 opaque marker opportunities and no nontransparent background overlap, so the title raster is doubled and stays in the hit wait despite ordinary Start in both cold profiles. The licensed control has 17 overlaps and its normal hit at scanline 89 dot 132. An isolated (not distributed) restoration of a single physical CHR plane row allows the archive’s unchanged code to compose the intended single Bart title and advance to its story through the standard controller path. A reverse control removing the contributing graphics on the licensed input reproduces zero overlaps and no status hit in both cold profiles. This proves a content defect in this exact archival release, not who introduced it, that the dump itself is inaccurate to its source, that the licensed game is bad, or that a later hack version is affected."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/SAFE_DEMO_BOY_II_AUTHENTIC_NON_STANDALONE_KIOSK.json": "d5b9a7444b78dedffc19a1d17da563d0367d9dc19881d69f4c32e4ab913a99ce",
+    "qualified-evidence/SAFE_PROVEN_SIMSPSONS_ORIGINAL_TITLE_GRAPHICS_DEPENDENCY.json": "a24a864b49fb574c0b28cb31734a713e3782acdb2169b8d8b7ecc97de2cd0a32",
+    "qualified-evidence/native_late_first_stage_observe.cpp": "0005f2bcf65a02a5104b6915896739237abf5cceeb74e874168d3ef7f5c484dc",
+    "qualified-evidence/passive_title_pattern_mapping.cpp": "19d7efea7a0f9c88609ecc9cb3a2b8d1c1a5ecb8077a14cd912c5518f8f3ed71"
+  },
+  "qualified_source_changes": {},
+  "held_summary": "Demo Boy II [p1] contains the exact 8 KiB kiosk PRG (duplicated in the archive) and border CHR listed by MAME and identified independently on physical hardware, despite its ordinary NROM header. The intended source is a wired Game Boy feeding separate video buffers into an integrated display unit. This is not a bad dump and the stand-alone NES raster is not success; keep it open with that prerequisite. B00DaW, Yoda, Nintendo test layouts and other unresolved archival variants have no additional verdict in this checkpoint. These are evidence and documentation changes only; no new AccuracyCoin run or core changes. DIAG042 remains paused; no GitHub writes.",
+  "checkpoint": "STARTUP062",
+  "counts": {
+    "PASS": 10079,
+    "BAD_ROM": 619,
+    "INCONCLUSIVE": 83,
+    "GRAPHICS_FAIL": 2,
+    "OPEN": 85,
+    "LOAD_FAIL": 0
+  }
+}

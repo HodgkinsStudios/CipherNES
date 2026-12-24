@@ -51,6 +51,10 @@ void MapperCommonBoards::reset() {
             mirrorMode = 1;
             break;
         case 57:
+            // The GKA power-on select latch is zero, so each CPU slot
+            // mirrors the same 16 KiB program bank until its first write.
+            setPrg16(0, 0);
+            setPrg16(1, 0);
             mirrorMode = 1;
             break;
         case 89:

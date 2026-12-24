@@ -1,0 +1,64 @@
+{
+  "control_english_sha256": "d2a6641abe2b92c6ecf26a4453f9ca79ab925f77d25185964ff3e27dd528582f",
+  "same_invalid_reset_opcode_in_both": true,
+  "reset_vector": 50761,
+  "overflowing_label": "PLAYER -> SPIELER",
+  "original_opcode": 27,
+  "reference_opcode": 120,
+  "changed_prg_bytes_relative_to_english": 61,
+  "cases": {
+    "M0000-001267": {
+      "sha256": "de0116eae71c94c43062134ec43172b69fcc78824d846a35a1f9bfb155cb5bb0",
+      "original_frames": {
+        "60": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "180": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "300": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "360": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+      },
+      "width_control_frames": {
+        "fix": {
+          "60": "78c0e69ed1a825a119f360dc80017cbf2480bc0f8eea7467b782eade2925e527",
+          "180": "78c0e69ed1a825a119f360dc80017cbf2480bc0f8eea7467b782eade2925e527",
+          "300": "78c0e69ed1a825a119f360dc80017cbf2480bc0f8eea7467b782eade2925e527",
+          "360": "8064423fb7635758acdc81ab63664728462033734694b420aa8f0159fd511af4"
+        },
+        "neg": {
+          "60": "78c0e69ed1a825a119f360dc80017cbf2480bc0f8eea7467b782eade2925e527",
+          "180": "78c0e69ed1a825a119f360dc80017cbf2480bc0f8eea7467b782eade2925e527",
+          "300": "78c0e69ed1a825a119f360dc80017cbf2480bc0f8eea7467b782eade2925e527",
+          "360": "8064423fb7635758acdc81ab63664728462033734694b420aa8f0159fd511af4"
+        }
+      },
+      "actual_original_trace_top": [
+        "PC,fff0,53332,147",
+        "PC,fff2,53332,165",
+        "PC,fff4,53331,177",
+        "PC,fff5,53331,183"
+      ]
+    },
+    "M0000-001273": {
+      "sha256": "6d9b9d3d3585b392c95fb0bf8cdb5b4276ba7e2214028860d3cba52ba07f0aa9",
+      "original_frames": {
+        "60": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "180": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "300": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "360": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+      },
+      "width_control_frames": {
+        "fix": {
+          "60": "78c0e69ed1a825a119f360dc80017cbf2480bc0f8eea7467b782eade2925e527",
+          "180": "78c0e69ed1a825a119f360dc80017cbf2480bc0f8eea7467b782eade2925e527",
+          "300": "78c0e69ed1a825a119f360dc80017cbf2480bc0f8eea7467b782eade2925e527",
+          "360": "8064423fb7635758acdc81ab63664728462033734694b420aa8f0159fd511af4"
+        },
+        "neg": {
+          "60": "78c0e69ed1a825a119f360dc80017cbf2480bc0f8eea7467b782eade2925e527",
+          "180": "78c0e69ed1a825a119f360dc80017cbf2480bc0f8eea7467b782eade2925e527",
+          "300": "78c0e69ed1a825a119f360dc80017cbf2480bc0f8eea7467b782eade2925e527",
+          "360": "8064423fb7635758acdc81ab63664728462033734694b420aa8f0159fd511af4"
+        }
+      },
+      "actual_original_trace_top": null
+    }
+  }
+}

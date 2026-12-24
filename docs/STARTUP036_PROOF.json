@@ -1,0 +1,142 @@
+{
+  "checkpoint": "STARTUP036",
+  "prior_checkpoint": "STARTUP035",
+  "verdict_changes": [
+    {
+      "stable_id": "M0001-000793",
+      "original_filename": "Donald Land (J) [b1].nes",
+      "sha256": "e6c5018bb4fb6397b090b8098d1730ec8e6654d81f6981c1b3a706463a434422",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Two different 64-byte PRG windows within each populated 512-byte group reproduce a third window rather than their independent data. The measured address-alias shape matches 131,069 of all 131,072 PRG bytes versus the verified exact title control, with 3 additional mismatches. It replaces 59,251 otherwise differing bytes in the duplicated windows. The original fails at the native JAM instruction; exchanging only the PRG moves the exact JAM to the verified copy and takes the original image’s retained graphics to the same scripted Donald Land opening area and inputs. This proves missing program content, not an emulator performance or mapper selection issue; the CHR-ROM itself is not certified correct."
+    },
+    {
+      "stable_id": "M0066-000045",
+      "original_filename": "Paris-Dakar Rally Special (J) [b1].nes",
+      "sha256": "cfa85425bb8d42a90ba66fb1d65b1ea0144319310334e5ed1c0e7565588e32ad",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Two different 64-byte PRG windows within each populated 512-byte group reproduce a third window rather than their independent data. The measured address-alias shape matches 131,072 of all 131,072 PRG bytes versus the verified exact title control, with 0 additional mismatches. It replaces 55,889 otherwise differing bytes in the duplicated windows. The original fails at the native JAM instruction; exchanging only the PRG moves the exact JAM to the verified copy and takes the original image’s retained graphics to the Paris-Dakar title and Start/options route. This proves missing program content, not an emulator performance or mapper selection issue; the CHR-ROM itself is not certified correct."
+    },
+    {
+      "stable_id": "M0018-000010",
+      "original_filename": "Moe Pro! '90 - Kandou Hen (J) [b1].nes",
+      "sha256": "2ca6d20f457e794d4e56643918ab513b3c17a115e17fb8d3b1d2021fdc893f01",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "A native first-instruction bus trace shows the original fetch of JAM $12 from CPU address $A237. Reciprocal exchange of only the 22 differing bytes in the highest physical PRG bank moves the original JAM to a verified same-title image. A separate next-highest bank defect causes a distinct blank loop; the combined program-only control leaves all original CHR bytes intact and reaches the same Moe Pro! ’90 title, team select, and ground select as the verified original. No archive is modified and no repaired image is included."
+    }
+  ],
+  "latest_qualified_production_engine": "STARTUP035",
+  "accepted_accuracycoin": [
+    147,
+    147,
+    0
+  ],
+  "accepted_regression_and_frontend": [
+    124,
+    18
+  ],
+  "unchanged_core_and_test_paths": true,
+  "unadjudicated_ancient_demos": {
+    "ordinary_region_identities": "97fb01cf50de924fbf3bf992e016f3618f637a3d89900cc9afa4cbd036436169",
+    "no_graphics_or_audio_only_false_pass": true,
+    "render_schedule_profiles": [
+      {
+        "id": "M0000-000789",
+        "power_profile": 0,
+        "read_only_trace_sha256": "8ee4fef96f033c25bdf756522c60504d8e4b6331ce8a314bff10d3f77de2d308"
+      },
+      {
+        "id": "M0000-000789",
+        "power_profile": 1,
+        "read_only_trace_sha256": "8ee4fef96f033c25bdf756522c60504d8e4b6331ce8a314bff10d3f77de2d308"
+      },
+      {
+        "id": "M0000-001101",
+        "power_profile": 0,
+        "read_only_trace_sha256": "de72f8144b5a4e1c109371257a157e05a9ad037a01a4b50730aa5fb55b4844d5"
+      },
+      {
+        "id": "M0000-001101",
+        "power_profile": 1,
+        "read_only_trace_sha256": "de72f8144b5a4e1c109371257a157e05a9ad037a01a4b50730aa5fb55b4844d5"
+      },
+      {
+        "id": "M0000-001102",
+        "power_profile": 0,
+        "read_only_trace_sha256": "ec9a825a26b925512032d5a2aa70f6f5adf940d060ed29b68f1b33fa21632893"
+      },
+      {
+        "id": "M0000-001102",
+        "power_profile": 1,
+        "read_only_trace_sha256": "dbd437aeeb05287ead0bf96b17e8abbaabf6304df753aa4a82097474b6a44655"
+      },
+      {
+        "id": "M0000-001126",
+        "power_profile": 0,
+        "read_only_trace_sha256": "93c2e4678a3862b0329d5c55cc1b158db2c283ab1f1068f1adf6ee5cece59046"
+      },
+      {
+        "id": "M0000-001126",
+        "power_profile": 1,
+        "read_only_trace_sha256": "93c2e4678a3862b0329d5c55cc1b158db2c283ab1f1068f1adf6ee5cece59046"
+      },
+      {
+        "id": "M0001-002042",
+        "power_profile": 0,
+        "read_only_trace_sha256": "0f3f82348880dc7c4ff281f7716e730b52afc011300c6909c2a5064ea1a10e6e"
+      },
+      {
+        "id": "M0001-002042",
+        "power_profile": 1,
+        "read_only_trace_sha256": "0f3f82348880dc7c4ff281f7716e730b52afc011300c6909c2a5064ea1a10e6e"
+      },
+      {
+        "id": "M0001-002193",
+        "power_profile": 0,
+        "read_only_trace_sha256": "ae6f4510c3b21e5b33a75497f9854f44857388bf49d2b0a798cd0814cfc35512"
+      },
+      {
+        "id": "M0001-002193",
+        "power_profile": 1,
+        "read_only_trace_sha256": "ae6f4510c3b21e5b33a75497f9854f44857388bf49d2b0a798cd0814cfc35512"
+      },
+      {
+        "id": "M0016-000004",
+        "power_profile": 0,
+        "read_only_trace_sha256": "3d659c6ac5b33882772ec9f6e92c8e7d343e4aed45007a8e9d0d07b7f4ac8852"
+      },
+      {
+        "id": "M0016-000004",
+        "power_profile": 1,
+        "read_only_trace_sha256": "6ba3d7c467385686a545f636a002d69db7bb39d5689e71a88bc9a7194076d8fc"
+      }
+    ],
+    "notes": "Jumpy, Mouser beta and NESmas are still open. Jumpy and Mouser beta perform early active PPUDATA writes; CipherNES and Nestopia differ in corrupted startup visuals but neither gives a verified whole intended display. Neither emulator gives the NESmas greeting and music on all tested ordinary regions. Matrixz malformed startup also includes a later active clear; the first-clear diagnostic did not fix its full image. No BAD classification on timing-sensitive homespun programs from this data."
+  },
+  "proof_by_stable_id": {
+    "M0001-000793": {
+      "file": "physical-address-line-alias/PAIRED_PRG_ARCHIVAL_ALIAS_PROOF.json",
+      "sha256": "c76a2fd22a523e95d8ac046417a1dc088c6688cc3e7186ba1334b7a4d364c631",
+      "observed_title_or_opening": "the same scripted Donald Land opening area and inputs"
+    },
+    "M0066-000045": {
+      "file": "physical-address-line-alias/PAIRED_PRG_ARCHIVAL_ALIAS_PROOF.json",
+      "sha256": "c76a2fd22a523e95d8ac046417a1dc088c6688cc3e7186ba1334b7a4d364c631",
+      "observed_title_or_opening": "the Paris-Dakar title and Start/options route"
+    },
+    "M0018-000010": {
+      "native_reciprocal_sha256": "84e0d4182579ab057ea2b58807958fc8a1320968d72e77fda6dfddcfc1d66de8",
+      "genuine_title_and_official_state_sha256": "8e03b147f5820a590d2ca1949944b76c093de14d8546d52fba3477c642a313a5"
+    }
+  },
+  "counts": {
+    "PASS": 10074,
+    "INCONCLUSIVE": 168,
+    "BAD_ROM": 538,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 171,
+    "LOAD_FAIL": 0
+  }
+}

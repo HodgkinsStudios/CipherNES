@@ -1,0 +1,84 @@
+{
+  "tag": "STARTUP076",
+  "previous": "STARTUP075",
+  "headline": "Identified two truncated unrelated games, a missing cartridge bootstrap and two startup graphics failures",
+  "last_qualified_production_engine": "STARTUP075",
+  "prior_capsule_sha256": "0ac7fddc4d9296e026b7af0af2e0011897ad091abd2ae32d5d3b18783bee3f44",
+  "prior_source_sha256": "c83e7a988ef8e97be34017d2225cf22c4f0d95758e90b40a3c1c8ed939b7c4da",
+  "expected_prior_counts": {
+    "PASS": 10089,
+    "BAD_ROM": 625,
+    "INCONCLUSIVE": 64,
+    "GRAPHICS_FAIL": 5
+  },
+  "qualified_source_changes": {},
+  "verdict_changes": [
+    {
+      "stable_id": "M0003-000279",
+      "sha256": "565d51c54b808e71bb7d3c0515e65597910de86d580bfd45d43b0c49e7645062",
+      "original_filename": "Hayauchi Super Igo (J) [p1][b3].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The entire 90,112-byte payload is an exact prefix of a different game, Ikari Warriors II: Victory Road (USA), not a Hayauchi program. The independently catalogued 262,144-byte Ikari program chip (MAME ikari2) matches the full supplied control by SHA-1. This fragment lacks its last 172,032 bytes, including the complete fixed 16 KiB boot bank; it contains no alternative complete Hayauchi program or graphics chip. The unchanged original is blank and silent at nine checks through frame 1,060 in both normal file and anonymous-memory boots, whereas the intact Ikari and Hayauchi controls display their respective title screens and start. This is the wrong, truncated image for the named game, not a judgment based on [b] or a timeout."
+    },
+    {
+      "stable_id": "M0003-000280",
+      "sha256": "39d881194635712a7f6c7da873c9f9b4219b026d17320b513d8a5cdfa75b1005",
+      "original_filename": "Hayauchi Super Igo (J) [p1][b4].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The entire 32,768-byte payload is an exact prefix of a different game, Ikari Warriors II: Victory Road (USA), not a Hayauchi program. The independently catalogued 262,144-byte Ikari program chip (MAME ikari2) matches the full supplied control by SHA-1. This fragment lacks its last 229,376 bytes, including the complete fixed 16 KiB boot bank; it contains no alternative complete Hayauchi program or graphics chip. The unchanged original is blank and silent at nine checks through frame 1,060 in both normal file and anonymous-memory boots, whereas the intact Ikari and Hayauchi controls display their respective title screens and start. This is the wrong, truncated image for the named game, not a judgment based on [b] or a timeout."
+    },
+    {
+      "stable_id": "M0000-000272",
+      "sha256": "86f4fdfe649627e2718033c01a0f44d21af19d5dcade94bcee2efebe1b925d09",
+      "original_filename": "Cadillac (J) [hM02][b2].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The full 131,072-byte payload is identical to the separately preserved Cadillac [hM02][b1] conversion but the 512-byte FFE trainer is entirely absent and the replacement header declares NROM. Under that supplied header the reset vector points to $0060 in volatile RAM. In the actual conversion's fixed program bank RESET instead points to $FFEE, whose first instruction calls $7003, the missing trainer entry. Neither the 512-byte trainer nor its first 32 entry bytes occur anywhere in the subject. Nor are the unaltered retail program and graphics chips fully present. Both unmodified normal load paths stay blank/silent through 1,060 frames; the separate trainer-bearing control visibly starts Cadillac despite its own documented gameplay defect. This is a missing mandatory boot component of the supplied standalone image, not a claim of physical chip decay."
+    },
+    {
+      "stable_id": "M0000-000488",
+      "sha256": "ffd2c28639c9c9ec9e5be75fa8a016a1a037e86f1743f5d657e69ee30638e2ec",
+      "original_filename": "Duel, The by Bokudono (PD).nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "GRAPHICS_FAIL",
+      "evidence": "The unchanged ROM matches its contemporary published Duelito.nes. Its author describes left/right movement and jumping on a floor and warns that floor placement was tuned for NESticle. Isolated and combined controller replays through frame 380 recorded player-one-dependent visible sprite changes in 14 of 22 sampled frames in each of the normal file and anonymous-memory boots, but the picture remained a repeating mosaic instead of the floor from the intended transfers. Player-two-only did not change these selected frames. Responsive pixels over a corrupt scene are not a verified gameplay startup. No bad-dump or universal physical-hardware claim."
+    },
+    {
+      "stable_id": "M0005-000002",
+      "sha256": "2e9330b75d623666cc69d809f4eb3c5f2a883b1cce61a2b8dd1c8bcc5d6426b0",
+      "original_filename": "BAPSACRSTRKCGTF (Demo Phase 1) (AKA B00daw's Folly) (PD).nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "GRAPHICS_FAIL",
+      "evidence": "The exact first B00DaW's Folly demo does not display the independently documented face-and-caption scene in normal startup. File and anonymous-memory replay with two power profiles yield the same four-color noise pattern at all nine checkpoints through frame 1,060. Earlier isolated diagnostic controls recover parts of the published face and lettering but not the complete scene. Those counterfactuals are not a startup PASS, physical-console test or production fix. Phase 2 is a separate identity; scene similarity alone does not transfer a verdict."
+    }
+  ],
+  "evidence_files": {
+    "verified-evidence/prepare076.py": "8c3d712acd7ef017a43dc00bcf473781caa72d4fcc1184dfb499416e75f113e5",
+    "verified-evidence/SOURCES_AND_LIMITS.md": "cf27ffb508edb1cad938cbb8771afcf33d4350ff69040d67d0ead879955fcfea",
+    "verified-evidence/UNMODIFIED_CART_AND_CONTROLS.json": "17f07bcc98ea6b3a32dc518fede9ccb82c64529e3acf2c74ba9c5c8718a78b4d",
+    "verified-evidence/CADILLAC_MISSING_BOOT_COMPONENT.json": "2179b4221ca19e599340149d662c244763531227642d64d0b0fc965a5aa38034",
+    "verified-evidence/confirm_refs.py": "c42021d28e2f371f229d8aeeea9a63594556e0ad53baad2e8682e312645b9d7a",
+    "verified-evidence/verify_chip_parts.py": "995de2c461282cf51119b6933e9d9d16f3714bfb9470f460caba74bb0b61d021",
+    "verified-evidence/catalog_anchors.py": "9018e00dec9c362b590ea7803c6f44aebb3304d99724201b917bcb638c16d64d",
+    "verified-evidence/catalog-anchor-results.json": "6190918566acf4338c45b411903c29001ea09d3bac72499d892ee109c4226d2b",
+    "verified-evidence/verified-part-relations.json": "83e53ec9d694d4389ae371aee08a9806af19d996dc2352525abac3bea802b70c",
+    "verified-evidence/independent-chip-matches.json": "13bf40a2c9d4fc5c1e6606e0262d76af7ed84fc302a2dc96d8f15edef10630c3",
+    "verified-evidence/duel.cpp": "4d40cfebbe802721e1e536fb1a5f786b71d35c19653dd23b1ab1edaad23ce0d8",
+    "verified-evidence/verified_two_controller_duel.json": "85c8562726fec32249afd96142262c5c46b1159b7f7533496ce9e8df3616a2ab",
+    "verified-evidence/verified_mmc5_checks.json": "81bae8ec342b5c13ee67bb7aff1869c7f58c5e7f97d06265d8c949722d0f24ae"
+  },
+  "held_summary": "No production emulator changes; the unchanged STARTUP075 engine retains its exact 147/147 and ordinary native regressions. Similar-file hypotheses are not verdicts. The separately authorized hardware-incompatibility category is a following documentation change; no inaccurate workaround has been applied. Demo Boy II stays deferred; DIAG042 is preserved and paused. No raw cartridges, captures, copyrighted media, credentials, binaries or GitHub changes.",
+  "checkpoint": "STARTUP076",
+  "counts": {
+    "PASS": 10089,
+    "BAD_ROM": 628,
+    "INCONCLUSIVE": 59,
+    "GRAPHICS_FAIL": 7,
+    "OPEN": 66,
+    "ACTIONABLE_OPEN": 65,
+    "USER_DEFERRED": 1,
+    "LOAD_FAIL": 0
+  }
+}

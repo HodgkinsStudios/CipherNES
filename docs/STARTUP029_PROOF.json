@@ -1,0 +1,379 @@
+{
+  "checkpoint": "STARTUP029",
+  "prior": "STARTUP028",
+  "verdict_changes": [
+    {
+      "stable_id": "M0002-000291",
+      "original_filename": "Dragon Warrior III (U) [b3][o1].nes",
+      "sha256": "f4f4470b2cdcd8120cc976fc0be632c49310edda0eeff12841148631af8bae28",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The official physical NES-SUROM cartridge contains 524,288 PRG bytes and CHR RAM. In this exact dump every one of the 262,144 declared program bytes matches only the first half of that independently identified physical chip. The 128-byte trailer is not its distinct remaining half. A physical-header-only control fails on missing bytes, and the complete unchanged control reaches the authentic startup; mapper changes cannot recreate missing program data."
+    },
+    {
+      "stable_id": "M0065-000022",
+      "original_filename": "Skate or Die 2 - The Search for Double Trouble (U) [b5].nes",
+      "sha256": "92bb938e5d5a11d7c2d19c2063a8ee34295e3ceb82380c65d9a9294cfc3e2e6e",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Verified physical NES-SLROM uses 256 KiB PRG plus 128 KiB CHR. This malformed original has a full overall length but substitutes a CHR page for a PRG page and inserts 16 exact PRG pages into storage where the authentic graphics chip belongs. Giving the exact original the correct physical header alone still leaves it blank, while the unchanged chip-matched control opens normally. The failure is in the stored payload layout, not merely the mapper number or dump label."
+    }
+  ],
+  "physical_title_program_proofs": {
+    "M0002-000291": {
+      "prior": "INCONCLUSIVE",
+      "current": "BAD_ROM",
+      "originalname": "Dragon Warrior III (U) [b3][o1].nes",
+      "originalid": "M0002-000291",
+      "originalsha": "f4f4470b2cdcd8120cc976fc0be632c49310edda0eeff12841148631af8bae28",
+      "proof": "The official physical NES-SUROM cartridge contains 524,288 PRG bytes and CHR RAM. In this exact dump every one of the 262,144 declared program bytes matches only the first half of that independently identified physical chip. The 128-byte trailer is not its distinct remaining half. A physical-header-only control fails on missing bytes, and the complete unchanged control reaches the authentic startup; mapper changes cannot recreate missing program data.",
+      "observed": {
+        "id": "M0002-000291",
+        "control_id": "M0001-000918",
+        "unchanged_sha256": "f4f4470b2cdcd8120cc976fc0be632c49310edda0eeff12841148631af8bae28",
+        "reference_sha256": "7c965051ffa461969df7d7b56d6ce03a8c85eb485ebdfa65a716269087dbf969",
+        "physical_sizes": [
+          524288,
+          0
+        ],
+        "body_lengths": [
+          262272,
+          524288
+        ],
+        "reference_prg_sha1": "e58b61b031a9f0dc168525654bcb9883ef61a976",
+        "reference_chr_sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+        "runs": {
+          "exact_archive": {
+            "exit": 0,
+            "native_stdout": [
+              "FRAME 30 nonzero_pcm_samples_cumulative 0",
+              "FRAME 180 nonzero_pcm_samples_cumulative 0",
+              "FRAME 300 nonzero_pcm_samples_cumulative 0",
+              "FRAME 360 nonzero_pcm_samples_cumulative 0",
+              "FRAME 520 nonzero_pcm_samples_cumulative 0",
+              "FRAME 600 nonzero_pcm_samples_cumulative 0"
+            ],
+            "frames": {
+              "f_300": {
+                "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+                "colors": 1
+              },
+              "f_360": {
+                "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+                "colors": 1
+              },
+              "f_30": {
+                "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+                "colors": 1
+              },
+              "f_520": {
+                "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+                "colors": 1
+              },
+              "f_600": {
+                "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+                "colors": 1
+              },
+              "f_180": {
+                "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+                "colors": 1
+              }
+            }
+          },
+          "header-only-physical-geometry": {
+            "exit": 3,
+            "native_stdout": [],
+            "frames": {}
+          },
+          "actual_catalog_control": {
+            "exit": 0,
+            "native_stdout": [
+              "FRAME 30 nonzero_pcm_samples_cumulative 2836",
+              "FRAME 180 nonzero_pcm_samples_cumulative 112768",
+              "FRAME 300 nonzero_pcm_samples_cumulative 200670",
+              "FRAME 360 nonzero_pcm_samples_cumulative 244637",
+              "FRAME 520 nonzero_pcm_samples_cumulative 306764",
+              "FRAME 600 nonzero_pcm_samples_cumulative 365379"
+            ],
+            "frames": {
+              "f_300": {
+                "sha256": "5b91cb6e824b98760fa94ae890558d797db9b60bb2d46e48614e444d632ce93a",
+                "colors": 6
+              },
+              "f_360": {
+                "sha256": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+                "colors": 1
+              },
+              "f_30": {
+                "sha256": "eb832d1d8377315e8a2e4e2d57b3d7a35d3e4a4b8fd689d54bac69c7dce25fc3",
+                "colors": 10
+              },
+              "f_520": {
+                "sha256": "54da5c8b87a7be8af6eb6389ead0c12a103f982e93f4b4e146f33993aa107508",
+                "colors": 2
+              },
+              "f_600": {
+                "sha256": "8ac30af18983061ef317db46eeaf85f86c293d9e20b6ea29164793f9cc47d9bb",
+                "colors": 2
+              },
+              "f_180": {
+                "sha256": "eb832d1d8377315e8a2e4e2d57b3d7a35d3e4a4b8fd689d54bac69c7dce25fc3",
+                "colors": 10
+              }
+            }
+          }
+        }
+      },
+      "physically_catalogued": {
+        "name": "dwarr3",
+        "prg": {
+          "name": "nes-d3-0 prg",
+          "size": "524288",
+          "crc": "a86a5318",
+          "sha1": "e58b61b031a9f0dc168525654bcb9883ef61a976",
+          "offset": "00000"
+        }
+      },
+      "structural_details": {
+        "exact_prefix_bytes": 262144,
+        "missing_distinct_PRG_bytes": 262144,
+        "trailing_bytes": 128,
+        "first_and_second_half_distinct": true
+      }
+    },
+    "M0065-000022": {
+      "prior": "INCONCLUSIVE",
+      "current": "BAD_ROM",
+      "originalname": "Skate or Die 2 - The Search for Double Trouble (U) [b5].nes",
+      "originalid": "M0065-000022",
+      "originalsha": "92bb938e5d5a11d7c2d19c2063a8ee34295e3ceb82380c65d9a9294cfc3e2e6e",
+      "proof": "Verified physical NES-SLROM uses 256 KiB PRG plus 128 KiB CHR. This malformed original has a full overall length but substitutes a CHR page for a PRG page and inserts 16 exact PRG pages into storage where the authentic graphics chip belongs. Giving the exact original the correct physical header alone still leaves it blank, while the unchanged chip-matched control opens normally. The failure is in the stored payload layout, not merely the mapper number or dump label.",
+      "observed": {
+        "id": "M0065-000022",
+        "control_id": "M0001-002217",
+        "unchanged_sha256": "92bb938e5d5a11d7c2d19c2063a8ee34295e3ceb82380c65d9a9294cfc3e2e6e",
+        "reference_sha256": "626259be111d291208fd3e9173d0de485fb373475d08bec1b5ce8c8113a03d4c",
+        "physical_sizes": [
+          262144,
+          131072
+        ],
+        "body_lengths": [
+          393216,
+          393216
+        ],
+        "reference_prg_sha1": "194016ca0b002a6a2fb53802063a804752b4465e",
+        "reference_chr_sha1": "83a0a1aaac2ef61017378c58ff4735088cac60ab",
+        "runs": {
+          "exact_archive": {
+            "exit": 0,
+            "native_stdout": [
+              "FRAME 30 nonzero_pcm_samples_cumulative 0",
+              "FRAME 180 nonzero_pcm_samples_cumulative 0",
+              "FRAME 300 nonzero_pcm_samples_cumulative 0",
+              "FRAME 360 nonzero_pcm_samples_cumulative 0",
+              "FRAME 520 nonzero_pcm_samples_cumulative 0",
+              "FRAME 600 nonzero_pcm_samples_cumulative 0"
+            ],
+            "frames": {
+              "f_300": {
+                "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+                "colors": 1
+              },
+              "f_360": {
+                "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+                "colors": 1
+              },
+              "f_30": {
+                "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+                "colors": 1
+              },
+              "f_520": {
+                "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+                "colors": 1
+              },
+              "f_600": {
+                "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+                "colors": 1
+              },
+              "f_180": {
+                "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+                "colors": 1
+              }
+            }
+          },
+          "header-only-physical-geometry": {
+            "exit": 0,
+            "native_stdout": [
+              "FRAME 30 nonzero_pcm_samples_cumulative 0",
+              "FRAME 180 nonzero_pcm_samples_cumulative 0",
+              "FRAME 300 nonzero_pcm_samples_cumulative 0",
+              "FRAME 360 nonzero_pcm_samples_cumulative 0",
+              "FRAME 520 nonzero_pcm_samples_cumulative 0",
+              "FRAME 600 nonzero_pcm_samples_cumulative 0"
+            ],
+            "frames": {
+              "f_300": {
+                "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+                "colors": 1
+              },
+              "f_360": {
+                "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+                "colors": 1
+              },
+              "f_30": {
+                "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+                "colors": 1
+              },
+              "f_520": {
+                "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+                "colors": 1
+              },
+              "f_600": {
+                "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+                "colors": 1
+              },
+              "f_180": {
+                "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+                "colors": 1
+              }
+            }
+          },
+          "actual_catalog_control": {
+            "exit": 0,
+            "native_stdout": [
+              "FRAME 30 nonzero_pcm_samples_cumulative 13914",
+              "FRAME 180 nonzero_pcm_samples_cumulative 118695",
+              "FRAME 300 nonzero_pcm_samples_cumulative 203486",
+              "FRAME 360 nonzero_pcm_samples_cumulative 229801",
+              "FRAME 520 nonzero_pcm_samples_cumulative 340874",
+              "FRAME 600 nonzero_pcm_samples_cumulative 391962"
+            ],
+            "frames": {
+              "f_300": {
+                "sha256": "e0452bb5ad26f2f761ae459a5757420cbc98711ee025a1af92668ffbb7ab204c",
+                "colors": 12
+              },
+              "f_360": {
+                "sha256": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+                "colors": 1
+              },
+              "f_30": {
+                "sha256": "ba5cd15e8873df2c486be9bf51937a61de8a2fec094ff34df4215521a9333325",
+                "colors": 11
+              },
+              "f_520": {
+                "sha256": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+                "colors": 1
+              },
+              "f_600": {
+                "sha256": "933fa58772c4cc43a17bf0b0b0aa3d44cd0a02813f920e6af9cc16e25023b422",
+                "colors": 6
+              },
+              "f_180": {
+                "sha256": "653d06df6010c395d0d2f2b849414a782795b4fd037a164e1d0e90ae23b50e5a",
+                "colors": 10
+              }
+            }
+          }
+        }
+      },
+      "physically_catalogued": {
+        "name": "skatedi2",
+        "prg": {
+          "name": "nes-e4-0 prg",
+          "size": "262144",
+          "crc": "0d6b2b30",
+          "sha1": "194016ca0b002a6a2fb53802063a804752b4465e",
+          "offset": "00000"
+        }
+      },
+      "structural_details": {
+        "initial_aligned_bytes": 245760,
+        "CHR_page_replacing_PRG_source_page30": "canonical physical CHR page 0",
+        "program_pages_in_storage_assigned_to_CHR": 16,
+        "source_pages_vs_physical_PRG_pages": [
+          [
+            32,
+            31
+          ],
+          [
+            33,
+            16
+          ],
+          [
+            34,
+            17
+          ],
+          [
+            35,
+            18
+          ],
+          [
+            36,
+            19
+          ],
+          [
+            37,
+            20
+          ],
+          [
+            38,
+            21
+          ],
+          [
+            39,
+            22
+          ],
+          [
+            40,
+            23
+          ],
+          [
+            41,
+            24
+          ],
+          [
+            42,
+            25
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            44,
+            27
+          ],
+          [
+            45,
+            28
+          ],
+          [
+            46,
+            29
+          ],
+          [
+            47,
+            30
+          ]
+        ],
+        "all_16_physical_CHR_page_positions_differ": true,
+        "normalizer_only_still_blank": true
+      }
+    }
+  },
+  "independent_primary_catalog": "https://raw.githubusercontent.com/mamedev/mame/master/hash/nes.xml",
+  "currently_unclassified": {
+    "M0004-000027": "With a working physical geometry descriptor the modified complete PRG boots visually. However 97 bytes are shifted in one 16 KiB bank. A control alone is not original validation; verify its source and intended board before potential correction.",
+    "M0000-001356": "Recognizable two-chunk archival program data with 512-byte displacement, but old FFE conversions use bespoke formats. No unsupported bad status based on a failed normal loader alone."
+  },
+  "last_qualified_native_147_147": true,
+  "counts": {
+    "PASS": 10071,
+    "INCONCLUSIVE": 203,
+    "BAD_ROM": 499,
+    "GRAPHICS_FAIL": 9,
+    "LOAD_FAIL": 1,
+    "OPEN": 213
+  }
+}

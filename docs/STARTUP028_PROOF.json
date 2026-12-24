@@ -1,0 +1,611 @@
+{
+  "checkpoint": "STARTUP028",
+  "prior": "STARTUP027",
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-001189",
+      "original_filename": "Paaman - Enban wo Torikaese!! (J) [b1].nes",
+      "sha256": "38a8dd8d296ff5adb49e2cfd9d3af10d48b176a68cf33069f3f3c6c6b9bb8a9a",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact archive has a zero-sized iNES header and a 131,072-byte unrelated/stale block between the authentic IREM-G101 PRG and CHR chips. Both actual chips were independently fingerprinted against the complete working image, but the normal contiguous geometry would read the inserted block as the graphics chip, disagreeing in 119,840 bytes. Unmodified playback stays blank and the header-only control shows malformed art. This proves an archive container defect; neither good chip is missing, and the game itself is not defective."
+    },
+    {
+      "stable_id": "M0018-000020",
+      "original_filename": "Ninja Jajamaru - Ginga Daisakusen (J) [b2].nes",
+      "sha256": "f0728dd336b2af7698f92c33e484a006c2c775af0defcc6c32414a20acb27848",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Despite this file’s label, all 131,072 payload bytes match only the first program chip of the independently fingerprinted 262,144-byte Hokkaidou Rensa Satsujin HVC-SMROM cartridge. Its distinct equally large second chip is absent. The ordinary unmodified original stays blank while the complete matching two-chip image displays its startup normally. This is a mislabeled, incomplete physical image, not a failure of the actual Ninja Jajamaru title."
+    },
+    {
+      "stable_id": "M0057-000001",
+      "original_filename": "54-in-1 (Game Star - GK-54) [p1][!].nes",
+      "sha256": "b51070a33d520d847a4f725c086e25d4e0797b23a50fb0d1adc24bbc19157222",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The exact original file has matching known PRG/CHR chips for the physical BMC-GKA mapper 57. The corrected generic reset now mirrors bank zero across both 16 KiB slots, as independent implementations do; the former mapper placed bank one in the reset-vector slot. The original reaches the readable 54-in-1 selector, accepts genuine Start, draws Battle City and enters its opening stage. The ordinary filename and unrelated-name in-memory routes agree; the native frontend confirms the menu and save-state round trip."
+    }
+  ],
+  "candidate_archive_layout": {
+    "paaman": {
+      "id": "M0000-001189",
+      "origin_sha256": "38a8dd8d296ff5adb49e2cfd9d3af10d48b176a68cf33069f3f3c6c6b9bb8a9a",
+      "independent_exact_full_control": "M0032-000011",
+      "reference_sha256": "04fe4ea091c781c002e5c66a10239b6cbbda765aba2c10291cbf3d7048e7ff5f",
+      "all_prg_present": true,
+      "all_chr_present": true,
+      "physically_correct_program_range": [
+        16,
+        131088
+      ],
+      "nonphysical_inserted_block_range": [
+        131088,
+        262160
+      ],
+      "physically_correct_chr_range": [
+        262160,
+        393232
+      ],
+      "middle_matches_canonical_graphics": false,
+      "incorrect_middle_disagreement": 119840,
+      "zero_header_compared_in_placeholder_only": true,
+      "physical_prg_sha1": "f2b40b29bc171775269b7e04e6d07d676e8140f3",
+      "physical_chr_sha1": "dcf0e168fb18c3a60b2505f5cc97bda926b2bc01"
+    },
+    "wrong_ninja_label": {
+      "id": "M0018-000020",
+      "origin_sha256": "f0728dd336b2af7698f92c33e484a006c2c775af0defcc6c32414a20acb27848",
+      "actual_same_first_128_KiB_of_different_physical_256KiB_program": true,
+      "missing_full_distinct_second_chip": true,
+      "exact_control": "M0001-001310",
+      "reference_sha256": "d42f3bdea8af5c1303d567e07afdf89d72d014639e8f7b88fc7a10404bec33ba",
+      "physical_chip_1_sha1": "28501a5e2eefd29060c266cd05f7bdaa29a43996",
+      "physical_chip_2_sha1": "3e0287e44efad07bc8715bcc84d06b9180f1e401"
+    },
+    "exact_ordinary_model_outcomes": {
+      "M0001-001310": {
+        "exact": "d42f3bdea8af5c1303d567e07afdf89d72d014639e8f7b88fc7a10404bec33ba",
+        "rc": 0,
+        "stdout": [
+          "RAN"
+        ],
+        "runtime_sha256": "1aff63ecbb20ff332df99ea610bba42e53f141f5b2b79c0dae02e67375f5beb6",
+        "frames": {
+          "capture_120": {
+            "sha": "b476c7fea28dd8ba46b90fc65f613ca9ef4a6ad29b7bec3217597c18f36e3bf7",
+            "colors": 4
+          },
+          "capture_180": {
+            "sha": "b476c7fea28dd8ba46b90fc65f613ca9ef4a6ad29b7bec3217597c18f36e3bf7",
+            "colors": 4
+          },
+          "capture_240": {
+            "sha": "c39dbc27fcd94ca197f762e8edd50870c0b72bf0a4021cd215c83d4a8d5c3f2a",
+            "colors": 2
+          },
+          "capture_300": {
+            "sha": "a7a3c365852f3cf94dc71c8aa4df74fc1c6455e14220ad702fc2dd1b40799b5d",
+            "colors": 2
+          },
+          "capture_360": {
+            "sha": "2f7737f7f606d9d56cc7e105f0226f017fca98a8b4e4cb02b4093410cb7ea3d7",
+            "colors": 2
+          },
+          "capture_420": {
+            "sha": "d3f712c4074d72d6fe4f6ce850dfca1b7014ec4932e334dd29b92194a3783632",
+            "colors": 2
+          },
+          "capture_480": {
+            "sha": "576094daed0826f2c59512ea68dda1f88143b9045678d9838a662f164a7381f3",
+            "colors": 2
+          },
+          "capture_540": {
+            "sha": "576094daed0826f2c59512ea68dda1f88143b9045678d9838a662f164a7381f3",
+            "colors": 2
+          },
+          "capture_60": {
+            "sha": "8fad7212b7ca6cdf26a77665a18f95cd761ba9f1a0973855558b17a3ac1dae33",
+            "colors": 4
+          },
+          "capture_600": {
+            "sha": "ed270b33e23a8bfbcbd91712bbac252a9e945fdc05fc7ac8143a1a739ad850dd",
+            "colors": 2
+          }
+        }
+      },
+      "M0000-001189": {
+        "exact": "38a8dd8d296ff5adb49e2cfd9d3af10d48b176a68cf33069f3f3c6c6b9bb8a9a",
+        "rc": 0,
+        "stdout": [
+          "RAN"
+        ],
+        "runtime_sha256": "1aff63ecbb20ff332df99ea610bba42e53f141f5b2b79c0dae02e67375f5beb6",
+        "frames": {
+          "capture_120": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          },
+          "capture_180": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          },
+          "capture_240": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          },
+          "capture_300": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          },
+          "capture_360": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          },
+          "capture_420": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          },
+          "capture_480": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          },
+          "capture_540": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          },
+          "capture_60": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          },
+          "capture_600": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          }
+        }
+      },
+      "M0032-000011": {
+        "exact": "04fe4ea091c781c002e5c66a10239b6cbbda765aba2c10291cbf3d7048e7ff5f",
+        "rc": 0,
+        "stdout": [
+          "RAN"
+        ],
+        "runtime_sha256": "1aff63ecbb20ff332df99ea610bba42e53f141f5b2b79c0dae02e67375f5beb6",
+        "frames": {
+          "capture_120": {
+            "sha": "94cc0c4d5da308f82dfcfc1e952be3537d51cba64858eef7f22dad1dde60844e",
+            "colors": 6
+          },
+          "capture_180": {
+            "sha": "94cc0c4d5da308f82dfcfc1e952be3537d51cba64858eef7f22dad1dde60844e",
+            "colors": 6
+          },
+          "capture_240": {
+            "sha": "94cc0c4d5da308f82dfcfc1e952be3537d51cba64858eef7f22dad1dde60844e",
+            "colors": 6
+          },
+          "capture_300": {
+            "sha": "6e292b69614460b382251af27dade8a742ececb60993c06e85ad7cc915fc83ec",
+            "colors": 6
+          },
+          "capture_360": {
+            "sha": "6e292b69614460b382251af27dade8a742ececb60993c06e85ad7cc915fc83ec",
+            "colors": 6
+          },
+          "capture_420": {
+            "sha": "1838f53c8d2b9842e54aa47cb1b726dba5861b6d6daa3154b252017f7d395448",
+            "colors": 6
+          },
+          "capture_480": {
+            "sha": "1838f53c8d2b9842e54aa47cb1b726dba5861b6d6daa3154b252017f7d395448",
+            "colors": 6
+          },
+          "capture_540": {
+            "sha": "2fcd4a9b8e642fdc46b4a9846ed3bbaf3da69daea608430e790abcf51e64ef6d",
+            "colors": 6
+          },
+          "capture_60": {
+            "sha": "94cc0c4d5da308f82dfcfc1e952be3537d51cba64858eef7f22dad1dde60844e",
+            "colors": 6
+          },
+          "capture_600": {
+            "sha": "236acda5c148bc21a6487b0b5cf649641adb9c4d59beb2de7b20dafdd9da9954",
+            "colors": 10
+          }
+        }
+      },
+      "M0018-000020": {
+        "exact": "f0728dd336b2af7698f92c33e484a006c2c775af0defcc6c32414a20acb27848",
+        "rc": 0,
+        "stdout": [
+          "RAN"
+        ],
+        "runtime_sha256": "1aff63ecbb20ff332df99ea610bba42e53f141f5b2b79c0dae02e67375f5beb6",
+        "frames": {
+          "capture_120": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          },
+          "capture_180": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          },
+          "capture_240": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          },
+          "capture_300": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          },
+          "capture_360": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          },
+          "capture_420": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          },
+          "capture_480": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          },
+          "capture_540": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          },
+          "capture_60": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          },
+          "capture_600": {
+            "sha": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "colors": 1
+          }
+        }
+      }
+    }
+  },
+  "mapper57_native": {
+    "inputs": {
+      "M0057-000001": {
+        "input": "b51070a33d520d847a4f725c086e25d4e0797b23a50fb0d1adc24bbc19157222",
+        "observations": {
+          "normal-file": {
+            "hashes": {
+              "capture_180": {
+                "sha256": "976b848c6f1cf8b1a91bcaacda14efb75ad7b9c21bf2ef540f9184cfb213518c",
+                "colors": 5
+              },
+              "capture_30": {
+                "sha256": "976b848c6f1cf8b1a91bcaacda14efb75ad7b9c21bf2ef540f9184cfb213518c",
+                "colors": 5
+              },
+              "capture_300": {
+                "sha256": "976b848c6f1cf8b1a91bcaacda14efb75ad7b9c21bf2ef540f9184cfb213518c",
+                "colors": 5
+              },
+              "capture_360": {
+                "sha256": "21ec02ee230858803affee9e9f6e839fe1ad95e4c7c298ba1614cb4ad1694c9b",
+                "colors": 2
+              },
+              "capture_520": {
+                "sha256": "8e7583347cf7a103a669776806eeccc490d7abef002167bc364f3b2a23669d42",
+                "colors": 6
+              },
+              "capture_600": {
+                "sha256": "8e7583347cf7a103a669776806eeccc490d7abef002167bc364f3b2a23669d42",
+                "colors": 6
+              },
+              "capture_740": {
+                "sha256": "e91e6220f0e01db6c6ffde98348b8fc7c1039204095c75047e3309280ea639aa",
+                "colors": 2
+              },
+              "capture_820": {
+                "sha256": "ed9937bd5f372b0e4276575ff9213223ae2fb0a10d354553ae46705b7c3b9dce",
+                "colors": 2
+              },
+              "capture_840": {
+                "sha256": "ed9937bd5f372b0e4276575ff9213223ae2fb0a10d354553ae46705b7c3b9dce",
+                "colors": 2
+              }
+            },
+            "audio_observations": [
+              "FRAME 30 nonzero_pcm_samples_cumulative 0",
+              "FRAME 180 nonzero_pcm_samples_cumulative 0",
+              "FRAME 300 nonzero_pcm_samples_cumulative 0",
+              "FRAME 360 nonzero_pcm_samples_cumulative 3353",
+              "FRAME 520 nonzero_pcm_samples_cumulative 3353",
+              "FRAME 600 nonzero_pcm_samples_cumulative 3353",
+              "FRAME 740 nonzero_pcm_samples_cumulative 3353",
+              "FRAME 820 nonzero_pcm_samples_cumulative 3353",
+              "FRAME 840 nonzero_pcm_samples_cumulative 3353"
+            ]
+          },
+          "normal-memory": {
+            "hashes": {
+              "capture_180": {
+                "sha256": "976b848c6f1cf8b1a91bcaacda14efb75ad7b9c21bf2ef540f9184cfb213518c",
+                "colors": 5
+              },
+              "capture_30": {
+                "sha256": "976b848c6f1cf8b1a91bcaacda14efb75ad7b9c21bf2ef540f9184cfb213518c",
+                "colors": 5
+              },
+              "capture_300": {
+                "sha256": "976b848c6f1cf8b1a91bcaacda14efb75ad7b9c21bf2ef540f9184cfb213518c",
+                "colors": 5
+              },
+              "capture_360": {
+                "sha256": "21ec02ee230858803affee9e9f6e839fe1ad95e4c7c298ba1614cb4ad1694c9b",
+                "colors": 2
+              },
+              "capture_520": {
+                "sha256": "8e7583347cf7a103a669776806eeccc490d7abef002167bc364f3b2a23669d42",
+                "colors": 6
+              },
+              "capture_600": {
+                "sha256": "8e7583347cf7a103a669776806eeccc490d7abef002167bc364f3b2a23669d42",
+                "colors": 6
+              },
+              "capture_740": {
+                "sha256": "e91e6220f0e01db6c6ffde98348b8fc7c1039204095c75047e3309280ea639aa",
+                "colors": 2
+              },
+              "capture_820": {
+                "sha256": "ed9937bd5f372b0e4276575ff9213223ae2fb0a10d354553ae46705b7c3b9dce",
+                "colors": 2
+              },
+              "capture_840": {
+                "sha256": "ed9937bd5f372b0e4276575ff9213223ae2fb0a10d354553ae46705b7c3b9dce",
+                "colors": 2
+              }
+            },
+            "audio_observations": [
+              "FRAME 30 nonzero_pcm_samples_cumulative 0",
+              "FRAME 180 nonzero_pcm_samples_cumulative 0",
+              "FRAME 300 nonzero_pcm_samples_cumulative 0",
+              "FRAME 360 nonzero_pcm_samples_cumulative 3353",
+              "FRAME 520 nonzero_pcm_samples_cumulative 3353",
+              "FRAME 600 nonzero_pcm_samples_cumulative 3353",
+              "FRAME 740 nonzero_pcm_samples_cumulative 3353",
+              "FRAME 820 nonzero_pcm_samples_cumulative 3353",
+              "FRAME 840 nonzero_pcm_samples_cumulative 3353"
+            ]
+          },
+          "official_capture": {
+            "sha256rgb": "23a605b12cffcbfe3325f26dadba04b6321f734765b7f6bdfa1b0aae4211d070",
+            "state_roundtrip": true,
+            "has_native_menu": true
+          }
+        }
+      },
+      "M0057-000002": {
+        "input": "8aa10f3e5c4a71e77ac8cb377293cec5ccbe2c1f90fb07e6f2ed81f1961c2e91",
+        "observations": {
+          "normal-file": {
+            "hashes": {
+              "capture_180": {
+                "sha256": "a17c3d667eb462e17e0959094d933b880d913ec30cf5b4b5a6cfc51c097a569b",
+                "colors": 11
+              },
+              "capture_30": {
+                "sha256": "a17c3d667eb462e17e0959094d933b880d913ec30cf5b4b5a6cfc51c097a569b",
+                "colors": 11
+              },
+              "capture_300": {
+                "sha256": "a17c3d667eb462e17e0959094d933b880d913ec30cf5b4b5a6cfc51c097a569b",
+                "colors": 11
+              },
+              "capture_360": {
+                "sha256": "69e14e96cdd5c3c75ff4c4cecfbb862c6c42a25a015f80936ab0d08c9a83f6d0",
+                "colors": 4
+              },
+              "capture_520": {
+                "sha256": "d4aeb664165c5440db280f811b1f757b2082241eea946511e7e2b6dcf65fa4b7",
+                "colors": 1
+              },
+              "capture_600": {
+                "sha256": "fb17f78ae74db83eddc88619b55dc36191af0bbc54bad480a2431cd7fd239025",
+                "colors": 5
+              },
+              "capture_740": {
+                "sha256": "d4aeb664165c5440db280f811b1f757b2082241eea946511e7e2b6dcf65fa4b7",
+                "colors": 1
+              },
+              "capture_820": {
+                "sha256": "00c3c5a3e20f8f06686fe45c1073bb115e4463a93d8e67d21930aeb643e2792c",
+                "colors": 8
+              },
+              "capture_840": {
+                "sha256": "00c3c5a3e20f8f06686fe45c1073bb115e4463a93d8e67d21930aeb643e2792c",
+                "colors": 8
+              }
+            },
+            "audio_observations": [
+              "FRAME 30 nonzero_pcm_samples_cumulative 4726",
+              "FRAME 180 nonzero_pcm_samples_cumulative 4726",
+              "FRAME 300 nonzero_pcm_samples_cumulative 4726",
+              "FRAME 360 nonzero_pcm_samples_cumulative 33155",
+              "FRAME 520 nonzero_pcm_samples_cumulative 136132",
+              "FRAME 600 nonzero_pcm_samples_cumulative 194818",
+              "FRAME 740 nonzero_pcm_samples_cumulative 297501",
+              "FRAME 820 nonzero_pcm_samples_cumulative 356168",
+              "FRAME 840 nonzero_pcm_samples_cumulative 370831"
+            ]
+          }
+        }
+      },
+      "M0057-000003": {
+        "input": "65553d20ef341c7d992de097357f55ce981d70906a8acd8049b45c1ba4d0261f",
+        "observations": {
+          "normal-file": {
+            "hashes": {
+              "capture_180": {
+                "sha256": "887a6b946f4ed6a034fff8d7281fb4ee3b5b2ae65ba5dd1834d6e06bb0106e9f",
+                "colors": 7
+              },
+              "capture_30": {
+                "sha256": "887a6b946f4ed6a034fff8d7281fb4ee3b5b2ae65ba5dd1834d6e06bb0106e9f",
+                "colors": 7
+              },
+              "capture_300": {
+                "sha256": "887a6b946f4ed6a034fff8d7281fb4ee3b5b2ae65ba5dd1834d6e06bb0106e9f",
+                "colors": 7
+              },
+              "capture_360": {
+                "sha256": "0de949030aebe3af955b10a2599d3d704fbcb142de42b8ec92379bd72d6871dc",
+                "colors": 4
+              },
+              "capture_520": {
+                "sha256": "5571072d4d4ff286846076b82b70cafd301571bc4f3dbcc5ce885fc8913698a7",
+                "colors": 5
+              },
+              "capture_600": {
+                "sha256": "bd893b6255281a54cb0ed9d0fa79daae1373b074d5af78ce05900f177e83ffe5",
+                "colors": 5
+              },
+              "capture_740": {
+                "sha256": "f4e93704b047e68a92bccba569b1bf0436b9d61a8b10b798a2ef1a3fd109cb60",
+                "colors": 13
+              },
+              "capture_820": {
+                "sha256": "9e957642c2228c937029fec314052209b0e93a29f189f8ba4b95c729119a9895",
+                "colors": 13
+              },
+              "capture_840": {
+                "sha256": "16d2bcea091299c2163fb1e37291df1f21bab21c37456d603aca2407e6a8eef9",
+                "colors": 13
+              }
+            },
+            "audio_observations": [
+              "FRAME 30 nonzero_pcm_samples_cumulative 4512",
+              "FRAME 180 nonzero_pcm_samples_cumulative 4512",
+              "FRAME 300 nonzero_pcm_samples_cumulative 4512",
+              "FRAME 360 nonzero_pcm_samples_cumulative 39322",
+              "FRAME 520 nonzero_pcm_samples_cumulative 151738",
+              "FRAME 600 nonzero_pcm_samples_cumulative 196889",
+              "FRAME 740 nonzero_pcm_samples_cumulative 294898",
+              "FRAME 820 nonzero_pcm_samples_cumulative 353584",
+              "FRAME 840 nonzero_pcm_samples_cumulative 368256"
+            ]
+          }
+        }
+      },
+      "M0057-000004": {
+        "input": "2ac263f2dd3dcb08e6310b0d21ec70cedc00615e4bd1a326e720e09f9f230826",
+        "observations": {
+          "normal-file": {
+            "hashes": {
+              "capture_180": {
+                "sha256": "c9f344e5ca470078440f76485168ad02b7cc5f98becc5c554b8465603eaf7846",
+                "colors": 5
+              },
+              "capture_30": {
+                "sha256": "c9f344e5ca470078440f76485168ad02b7cc5f98becc5c554b8465603eaf7846",
+                "colors": 5
+              },
+              "capture_300": {
+                "sha256": "c9f344e5ca470078440f76485168ad02b7cc5f98becc5c554b8465603eaf7846",
+                "colors": 5
+              },
+              "capture_360": {
+                "sha256": "54569b20f631eb9336e44937a225331cf51107d685322d8b146c65efb4253bfe",
+                "colors": 6
+              },
+              "capture_520": {
+                "sha256": "1b20ceb6ab88615b4ebe991100e86e6add04480c0690ccf184c0cfc41d35dd1c",
+                "colors": 5
+              },
+              "capture_600": {
+                "sha256": "1b20ceb6ab88615b4ebe991100e86e6add04480c0690ccf184c0cfc41d35dd1c",
+                "colors": 5
+              },
+              "capture_740": {
+                "sha256": "1334725a61baf88e66128abe951071c80cd81ccce265f1c1f17610d142967057",
+                "colors": 11
+              },
+              "capture_820": {
+                "sha256": "71388351f81f14a5294be8e249b6e33827e35774a0e4a8a707fa8910411de949",
+                "colors": 12
+              },
+              "capture_840": {
+                "sha256": "71388351f81f14a5294be8e249b6e33827e35774a0e4a8a707fa8910411de949",
+                "colors": 12
+              }
+            },
+            "audio_observations": [
+              "FRAME 30 nonzero_pcm_samples_cumulative 0",
+              "FRAME 180 nonzero_pcm_samples_cumulative 0",
+              "FRAME 300 nonzero_pcm_samples_cumulative 0",
+              "FRAME 360 nonzero_pcm_samples_cumulative 3348",
+              "FRAME 520 nonzero_pcm_samples_cumulative 98542",
+              "FRAME 600 nonzero_pcm_samples_cumulative 156288",
+              "FRAME 740 nonzero_pcm_samples_cumulative 242534",
+              "FRAME 820 nonzero_pcm_samples_cumulative 301149",
+              "FRAME 840 nonzero_pcm_samples_cumulative 315796"
+            ]
+          }
+        }
+      }
+    },
+    "official_frontend_sha256": "ada575ee7dc3d5dd5211d48b3df76992dd83c7f70a6c771104ed4c28e8a55664",
+    "mapper_object_sha256": "55e8527cbc8c72b19182295cf4f9b397030b055002d50cb407d9f0ff3bd0ddc8"
+  },
+  "mapper57_physical_sources": {
+    "chip_catalog": "https://raw.githubusercontent.com/mamedev/mame/master/hash/nes.xml",
+    "mapper_reset": "https://raw.githubusercontent.com/mamedev/mame/master/src/devices/bus/nes/multigame.cpp",
+    "independent_reset": "https://raw.githubusercontent.com/TASEmulators/fceux/master/src/boards/57.cpp"
+  },
+  "gates": [
+    124,
+    125,
+    18,
+    [
+      147,
+      147,
+      0
+    ]
+  ],
+  "accuracycoin": {
+    "coin_input": "76081aeafa8e0df857eb7cace90a826cb562282aabed3b42123d5b8bd9a9d622",
+    "input_schedule": "301:16,302:16,303:16,304:16,305:16",
+    "output_lines": [
+      "LOAD\t1\tREGION\t0\tNSF\t0\tFDS\t0\tALTERNATE\t0",
+      "FRAME\t6000\t61440\t4",
+      "EXEC\t1\t6000\t80df\t0\t-1\t0\t0\t4402761\t30354\t27745\t26.9273265\t0\t0",
+      "COIN\t147\t147\t0",
+      "PPU_NAMETABLE\t0\t2424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424190a100e24242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424010203040506070809010101010101010101010202022424242424242424242424242424242424242400010203040506070809000102242424242424242424d0d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d12424242424242424d4fefefefefefefefefefefefefefefe24fefefefefefed42424242424242424d4fefefefefefefefefefefefefefefe24fefefefefefed42424242424242424d4fefefefefefefefefefefefefefefe24fefefefefefed42424242424242424d4fefefefefefefefefefefe24fefefe24fefefefefefed42424242424242424d4fefefefefefefefefefefe24fefefe24fefefefefe24d42424242424242424d4fefefefefefefefefefefe24fefefe2424fefefe2424d42424242424242424d4fe24fefefefefefefe24fe24fefefe2424fefefe2424d42424242424242424d4fe2424242424fe242424fe24fefefe242424fe242424d42424242424242424d4fe2424242424fe2424242424fefe2424242424242424d42424242424242424d4242424242424fe2424242424fe242424242424242424d42424242424242424d2d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d3242424242424242424242424242424242424242424242424242424242424242424242424242424241d0e1c1d1c24190a1c1c0e0d282401040724332401040724242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424",
+      "PPU_NAMETABLE\t1\t2424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424190a100e24242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424010203040506070809010101010101010101010202022424242424242424242424242424242424242400010203040506070809000102242424242424242424d0d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d12424242424242424d4fefefefefefefefefefefefefefefe24fefefefefefed42424242424242424d4fefefefefefefefefefefefefefefe24fefefefefefed42424242424242424d4fefefefefefefefefefefefefefefe24fefefefefefed42424242424242424d4fefefefefefefefefefefe24fefefe24fefefefefefed42424242424242424d4fefefefefefefefefefefe24fefefe24fefefefefe24d42424242424242424d4fefefefefefefefefefefe24fefefe2424fefefe2424d42424242424242424d4fe24fefefefefefefe24fe24fefefe2424fefefe2424d42424242424242424d4fe2424242424fe242424fe24fefefe242424fe242424d42424242424242424d4fe2424242424fe2424242424fefe2424242424242424d42424242424242424d4242424242424fe2424242424fe242424242424242424d42424242424242424d2d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d3242424242424242424242424242424242424242424242424242424242424242424242424242424241d0e1c1d1c24190a1c1c0e0d282401040724332401040724242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424",
+      "PPU_NAMETABLE\t2\t242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424",
+      "PPU_NAMETABLE\t3\t242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424"
+    ],
+    "result": {
+      "f6000.rgb.noexport": [
+        "ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f",
+        "ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f"
+      ],
+      "coin-result-ram.noexport": [
+        "41a199cf8d412de309abaef875f64ea00f1c65a551b235c64673d600f23fd50e",
+        "41a199cf8d412de309abaef875f64ea00f1c65a551b235c64673d600f23fd50e"
+      ]
+    },
+    "mapper_object_sha256": "55e8527cbc8c72b19182295cf4f9b397030b055002d50cb407d9f0ff3bd0ddc8",
+    "official_frontend_sha256": "ada575ee7dc3d5dd5211d48b3df76992dd83c7f70a6c771104ed4c28e8a55664"
+  },
+  "desktop": {
+    "18_actual_frontend_assertions": true,
+    "official_frontend_sha256": "ada575ee7dc3d5dd5211d48b3df76992dd83c7f70a6c771104ed4c28e8a55664",
+    "virtual_SDL_video_and_audio": true
+  },
+  "remaining_probe_outcomes_not_new_verdicts": "Five material FDS conversion graphics failures reproduced by an independent emulator. Four 24-in-1 normalized physical PRG board controls start but still have corrupted menus on these non-matching CHR variants. All remain open. Sansaara Naaga has additional executable edits and is not missing raw PRG bytes; no BAD verdict applied.",
+  "counts": {
+    "PASS": 10071,
+    "INCONCLUSIVE": 205,
+    "BAD_ROM": 497,
+    "GRAPHICS_FAIL": 9,
+    "LOAD_FAIL": 1,
+    "OPEN": 215
+  },
+  "catalogued_shape_screen_records": 218
+}

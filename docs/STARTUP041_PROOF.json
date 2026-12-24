@@ -1,0 +1,78 @@
+{
+  "tag": "STARTUP041",
+  "previous": "STARTUP040",
+  "headline": "six direct proofs of displaced cartridge program data",
+  "last_qualified_production_engine": "STARTUP037",
+  "prior_capsule_sha256": "58d11a9f5ea4ced291375d514ee3971cc705b72c71a0ecd1e85e401e56ee99bc",
+  "prior_source_sha256": "83bd0b8f283ec990ea35e55053caae70cd947b543bb11d47ab95e46d124dcea2",
+  "expected_prior_counts": {
+    "PASS": 10076,
+    "BAD_ROM": 548,
+    "INCONCLUSIVE": 156,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0004-001727",
+      "original_filename": "Roundball - 2-on-2 Challenge (U) [b3].nes",
+      "sha256": "063ad99786f78a2a75f40b472181953692b65fc15e16196fba7a21dcd74e1a3b",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Program bytes from the exact archive are displaced at multiple distinct offsets, not a valid fixed cartridge split. The final mapped reset bytes encode $C1E8 instead of $E005. Transferring just the final 8 KiB reproduces the exact six blank original frames even with the control’s working board and graphics, on each cold profile. The untouched control renders the genuine Roundball title and options menu."
+    },
+    {
+      "stable_id": "M0007-000122",
+      "original_filename": "Wheel of Fortune (U) (PRG0) [b2].nes",
+      "sha256": "8ea1b7c94f66a6aab6f2d54dce3b9030eabd5731840c33bbb66ccfcb439affbe",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Every one of the four physical 32 KiB banks has displaced program content and a wrong reset vector; intact controls contain $FF90 in all four, whereas the archive has $FFFF, $A978, $A580 and $FFFF. The exact input and whole-program adverse control stay blank across all twelve snapshots. Transferring only the highest 8 KiB instead preserves the working title at frames 180/360 but prevents the wheel stage later. This distinguishes a corpus image defect from the emulator’s deterministic power-on bank."
+    },
+    {
+      "stable_id": "M0001-002471",
+      "original_filename": "Teenage Mutant Ninja Turtles (U) [b6].nes",
+      "sha256": "4a1bc1c98031afb03d5b916d0503152964d68343eba0b3879018b43200c381fc",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The authenticated image’s native startup stays blank. Exact program anchors prove multiple separate nonzero archive displacements and the terminal mapped reset is $85FE instead of $FFD8. Moving only the suspect final 8 KiB into the verified MMC1 board reproduces all six original blank frames in both cold profiles; the intact title and game menu are visible in the unchanged reference."
+    },
+    {
+      "stable_id": "M0001-002472",
+      "original_filename": "Teenage Mutant Ninja Turtles (U) [b7].nes",
+      "sha256": "d8b60d741f2538093b2d1983d809c0d6a3b3d3467ecd212aa844e57d488932d7",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The authenticated image’s native startup stays blank. Exact program anchors prove multiple separate nonzero archive displacements distinct from [b6], and the terminal mapped reset is $A9A4 instead of $FFD8. Moving only its suspect final 8 KiB into the verified MMC1 board reproduces all six original blank frames in both cold profiles; the intact title and game menu are visible in the unchanged reference."
+    },
+    {
+      "stable_id": "M0064-000002",
+      "original_filename": "Darkwing Duck (U) [b2].nes",
+      "sha256": "c2edcc379e40b6ff998805ffb0880cd9d284907145665af0a58db18f8ab30ed0",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact file contains a displaced copy of the authenticated Darkwing Duck program, with separately measured +96 and +28 byte program alignments and terminal reset $EE78 instead of $FFE0. Its file also omits all 128 KiB of the authenticated graphics. With correct MMC1 geometry and authentic graphics present, transplanting just the final archive program page still reproduces the exact blank startup in both profiles. This proves a content defect beyond any mapper-header difference."
+    },
+    {
+      "stable_id": "M0064-000003",
+      "original_filename": "Darkwing Duck (U) [b4].nes",
+      "sha256": "c5639eb77d10318c7b71282854e8580d49844c90d641e1ea7c1de97248167c6e",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This exact archive includes the same demonstrably corrupt program as [b2] plus a 128-byte tail, which is not the missing 128 KiB graphics ROM. It independently remains blank in both cold profiles. The healthy motherboard format and graphics do not fix it: transferring only its final program page reproduces six exact blank original checkpoints per profile, with a terminal reset $EE78 instead of $FFE0."
+    }
+  ],
+  "evidence_files": {
+    "shifted-program-evidence/SIX_SHIFTED_PROGRAM_NATIVE_PROOF.json": "6132ede40bb956bdf8169e3057059e2b01b8c659cc21dd7f09b4f35d2ece3e92",
+    "shifted-program-evidence/measure_shifted_programs.py": "d6c889dcf14b00ecef8b0103caca48e60c2a45653fa1d8eb847f1c3283e11897"
+  },
+  "held_summary": "No reclassification of unrelated titles, translated material, or protected formats. Diagnostic DIAG042 remains paused. The four exact wrapped FDS cartridge cases continue through their own physical status-register controls in the next pass.",
+  "checkpoint": "STARTUP041",
+  "counts": {
+    "PASS": 10076,
+    "INCONCLUSIVE": 150,
+    "BAD_ROM": 554,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 153,
+    "LOAD_FAIL": 0
+  }
+}

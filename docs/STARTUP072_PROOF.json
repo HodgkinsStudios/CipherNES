@@ -1,0 +1,44 @@
+{
+  "tag": "STARTUP072",
+  "previous": "STARTUP071",
+  "headline": "Verified the Mouser alternate’s intentional musical startup",
+  "last_qualified_production_engine": "STARTUP070",
+  "prior_capsule_sha256": "47029d4bbdcaf492bad2a862476d4a08fb37c3dc32abeda110fe01c344a97d99",
+  "prior_source_sha256": "cdafda49b26826ab4c5ff0601b8858d4c4d80f3a6a627e10bded7369018dde76",
+  "expected_prior_counts": {
+    "PASS": 10085,
+    "BAD_ROM": 625,
+    "INCONCLUSIVE": 71,
+    "GRAPHICS_FAIL": 2
+  },
+  "qualified_source_changes": {},
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-001101",
+      "sha256": "6f60fdb4aac370edbdb90501ac2021b11330b427dd47f7ec2170318ccf3e43ee",
+      "original_filename": "Mouser (Beta 1.0) (PD) [a1].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "Audio-only startup equivalent for this exact alternate, not its unmarked sibling. Its ordinary main program deliberately enters a self-jump once setup is complete. Interrupts drive a multichannel score; there are no rendering-enable requests, PPU graphics writes, or controller reads. The framebuffer is therefore intentionally blank, not a graphics bug. Real file and arbitrary-name memory opening on both cold RAM profiles match exactly through 1,200 frames, including 776,130 nonzero and 759,173 changing audio samples. The native frontend and independent Nestopia reproduce the audio-only presentation, and native save-state round-trip passes. Original input and engine are unchanged."
+    }
+  ],
+  "evidence_files": {
+    "verified-evidence/SAFE_MOUSER_AUDIO_ONLY_STARTUP_EQUIVALENT.json": "9a5195d62851cb599a7bc22c6a10b059b1069e33422a3687dfcd2e1c530be461",
+    "verified-evidence/independent_audio_transition_observer.py": "69d78d70902a6beadbf0e1ac75be814f00db576f852e3ab1422d678f9e8dde8b",
+    "verified-evidence/ordinary_mouser_score_witness.cpp": "77e4dd7b0b8caa7c83de72443a02411b35cabb0eb95003fc8c18f0396d820cb2",
+    "verified-evidence/ordinary_nrom_audio_and_input_observer.cpp": "c663baae1bc092ad50630f52be1f0a04e2ca67a7ea1662f9ba90c57e6fdf8091",
+    "verified-evidence/prepare_score_equivalence.py": "6f93e6524adb66298845a8547faefe884cd50fd78d8c21be4a3fb2c68ed49ca8"
+  },
+  "held_summary": "The unmarked Mouser program is independently observed doing background and sprite updates and more than 172,000 controller reads; its sparse grey tile field does not yet establish the intended visual presentation, so it remains open. The user-deferred Demo Boy II, other unresolved cases and paused DIAG042 keep earlier dispositions. Last qualified engine is unchanged at exact AccuracyCoin 147/147. No original ROMs, BIOS, raw audio/video, executable binaries, or GitHub modifications.",
+  "checkpoint": "STARTUP072",
+  "counts": {
+    "PASS": 10086,
+    "BAD_ROM": 625,
+    "INCONCLUSIVE": 70,
+    "GRAPHICS_FAIL": 2,
+    "OPEN": 72,
+    "ACTIONABLE_OPEN": 71,
+    "USER_DEFERRED": 1,
+    "LOAD_FAIL": 0
+  }
+}

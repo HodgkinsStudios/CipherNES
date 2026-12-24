@@ -1,0 +1,168 @@
+{
+  "checkpoint": "STARTUP021",
+  "prior": "STARTUP020",
+  "verdict_changes": [
+    {
+      "stable_id": "M0018-000011",
+      "original_filename": "Moe Pro! '90 - Kandou Hen (J) [b2].nes",
+      "sha256": "b6c6f22c1171e3937e76a4708d1d9fdf1a768691ff568c331fed2d02dcbe85ab",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Exact trainerless original inserts a cold-boot call to $71A0 in the declared JALECO-JF-29 work-RAM window, not a populated ROM or initialized program region. No trainer or work-RAM writes exist before the observed execution on either cold RAM profile; both attempts then fetch native JAM at $A237 and never write PPU data. Two same-board siblings run normal initialization; the retail control matches MAME's catalogued PRG and CHR. Defective as a stored standalone image; no inference about any missing historical copier accessory."
+    }
+  ],
+  "physical_catalog": {
+    "source": "https://raw.githubusercontent.com/mamedev/mame/master/hash/nes.xml",
+    "entry": "moepro90",
+    "board": "JALECO-JF-29",
+    "work_program_ram_present": false
+  },
+  "physical_board_model": "https://raw.githubusercontent.com/mamedev/mame/master/src/devices/bus/nes/jaleco.cpp",
+  "exact_original_delta_bytes_from_canonical_control": {
+    "prg": 147,
+    "chr": 208
+  },
+  "inserted_reset_call": {
+    "cpu_address": "0xFE1E",
+    "operand": "0x71A0",
+    "physical_prg_offset": "0x3FE1E"
+  },
+  "exact_matched_cold_controls": {
+    "M0018-000011": {
+      "sha256": "b6c6f22c1171e3937e76a4708d1d9fdf1a768691ff568c331fed2d02dcbe85ab",
+      "prg_sha1": "1a4ac6c9e6fa6cbb365e30213623030a5baf208d",
+      "chr_sha1": "5562a1db675cdb3ae8411f7092b25a3935849072",
+      "exact_bytes": 393232,
+      "declared_prg_bytes": 262144,
+      "declared_chr_bytes": 131072,
+      "trainer_present": false,
+      "reset_target": 65024,
+      "rom_nmi_target": 28672,
+      "native": {
+        "zero": {
+          "trace_sha256": "6eb18fe4ea870fe78ba0af8dc3f8b28df791a60e4b67c12ac5e5d051a8e281eb",
+          "first_fetch": "fe00",
+          "nmi_requests": 0,
+          "wram_writes": 0,
+          "first_unwritten_work_ram_window_fetch": "71a0",
+          "ppu_tile_writes": 0,
+          "mapper_writes": 0,
+          "terminal_cpu_jam": [
+            "a237",
+            "12"
+          ],
+          "frames_nonflat_pixels": {
+            "1": 0,
+            "60": 0,
+            "180": 0
+          }
+        },
+        "Famicom pattern": {
+          "trace_sha256": "6eb18fe4ea870fe78ba0af8dc3f8b28df791a60e4b67c12ac5e5d051a8e281eb",
+          "first_fetch": "fe00",
+          "nmi_requests": 0,
+          "wram_writes": 0,
+          "first_unwritten_work_ram_window_fetch": "71a0",
+          "ppu_tile_writes": 0,
+          "mapper_writes": 0,
+          "terminal_cpu_jam": [
+            "a237",
+            "12"
+          ],
+          "frames_nonflat_pixels": {
+            "1": 0,
+            "60": 0,
+            "180": 0
+          }
+        }
+      }
+    },
+    "M0018-000013": {
+      "sha256": "855be5342aaf595f3f9b23640faa5c9b0a55573e9d57e706366240b0b34fe57c",
+      "prg_sha1": "4195ea3610d334bef352bf77fa005f24df1bfd6f",
+      "chr_sha1": "c240631e734fec873f546f20edaa81e0d31b4e27",
+      "exact_bytes": 393232,
+      "declared_prg_bytes": 262144,
+      "declared_chr_bytes": 131072,
+      "trainer_present": false,
+      "reset_target": 65024,
+      "rom_nmi_target": 49440,
+      "native": {
+        "zero": {
+          "trace_sha256": "386dabb837ff544ead3104e7648ebe2d734bfcc0a40288ecb99a8d661db76d9b",
+          "first_fetch": "fe00",
+          "nmi_requests": 198,
+          "wram_writes": 0,
+          "first_unwritten_work_ram_window_fetch": "0000",
+          "ppu_tile_writes": 3232,
+          "mapper_writes": 10347,
+          "terminal_cpu_jam": null,
+          "frames_nonflat_pixels": {
+            "1": 0,
+            "60": 11063,
+            "180": 11003
+          }
+        },
+        "Famicom pattern": {
+          "trace_sha256": "386dabb837ff544ead3104e7648ebe2d734bfcc0a40288ecb99a8d661db76d9b",
+          "first_fetch": "fe00",
+          "nmi_requests": 198,
+          "wram_writes": 0,
+          "first_unwritten_work_ram_window_fetch": "0000",
+          "ppu_tile_writes": 3232,
+          "mapper_writes": 10347,
+          "terminal_cpu_jam": null,
+          "frames_nonflat_pixels": {
+            "1": 0,
+            "60": 11063,
+            "180": 11003
+          }
+        }
+      }
+    },
+    "M0018-000009": {
+      "sha256": "1a645b47ed9a0f3f0b7dddf66d96a7c60be0df0e1d9e97195ed9c77d8d26f645",
+      "prg_sha1": "4195ea3610d334bef352bf77fa005f24df1bfd6f",
+      "chr_sha1": "146668c7626b68cf60d789256b0a178186041bc1",
+      "exact_bytes": 393232,
+      "declared_prg_bytes": 262144,
+      "declared_chr_bytes": 131072,
+      "trainer_present": false,
+      "reset_target": 65024,
+      "rom_nmi_target": 49440,
+      "native": {
+        "zero": {
+          "trace_sha256": "386dabb837ff544ead3104e7648ebe2d734bfcc0a40288ecb99a8d661db76d9b",
+          "first_fetch": "fe00",
+          "nmi_requests": 198,
+          "wram_writes": 0,
+          "first_unwritten_work_ram_window_fetch": "0000",
+          "ppu_tile_writes": 3232,
+          "mapper_writes": 10347,
+          "terminal_cpu_jam": null,
+          "frames_nonflat_pixels": {
+            "1": 0,
+            "60": 11063,
+            "180": 11003
+          }
+        },
+        "Famicom pattern": {
+          "trace_sha256": "386dabb837ff544ead3104e7648ebe2d734bfcc0a40288ecb99a8d661db76d9b",
+          "first_fetch": "fe00",
+          "nmi_requests": 198,
+          "wram_writes": 0,
+          "first_unwritten_work_ram_window_fetch": "0000",
+          "ppu_tile_writes": 3232,
+          "mapper_writes": 10347,
+          "terminal_cpu_jam": null,
+          "frames_nonflat_pixels": {
+            "1": 0,
+            "60": 11063,
+            "180": 11003
+          }
+        }
+      }
+    }
+  },
+  "evidence_scope": "Original untouched. This verdict establishes a defective stored standalone image, not a broader alleged historical conversion or an emulator fix. The two ordinary power profiles both deny an uninitialized work-RAM explanation. No other status changes."
+}

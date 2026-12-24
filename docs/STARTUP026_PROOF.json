@@ -1,0 +1,347 @@
+{
+  "checkpoint": "STARTUP026",
+  "prior": "STARTUP025",
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-000601",
+      "original_filename": "GITS by Sergey Ryumik (PD).nes",
+      "sha256": "a795e7e0c8713cdb42a8ec6bac2041399b068977a9590313bcef280aaf02730b",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "This is Sergey Ryumik’s Dendy television test-signal generator, not a game with a conventional title screen. Its exact original boots to the gray preset and accepts ordinary controller input for dark and light blue fields; the neutral route stays gray and the input route produces additional test tones. Independent Nestopia also displays its gray preset and blue field. The actual Dendy frontend produces a pixel-exact baseline frame and passes state round-trip. Verified startup/operation of the original digital utility, not physical PAL composite or CRT signal certification."
+    }
+  ],
+  "native_dendy_and_pal": {
+    "input_sha256": "a795e7e0c8713cdb42a8ec6bac2041399b068977a9590313bcef280aaf02730b",
+    "native_frontend_sha256": "334ac1d42f6cb3367e87e5e03cc9096697ea525bd3ca6b4a058f3d0dad6558d1",
+    "native_exact_base_rgb_match": true,
+    "state_roundtrip": "PASS",
+    "documented_scope": "Original GITS by Sergey Ryumik, Dendy PAL television test-signal utility; bounded normal startup-equivalent and interactive digital fields/audio only. No CRT calibration or analog PAL color accuracy claim.",
+    "original_documentation": "https://www.nesdev.org/archive.html",
+    "author_followup_with_original_reference": "https://qrx.narod.ru/izm/g_its.htm",
+    "remember_source_followup_is_v2_not_exact_original": true,
+    "actual_numbered_native_frames": 70,
+    "regional_measurements": {
+      "dendy-neutral": {
+        "route": "dendy-neutral",
+        "input_identity": "a795e7e0c8713cdb42a8ec6bac2041399b068977a9590313bcef280aaf02730b",
+        "pixels": {
+          "70": {
+            "exact_rgb32_hash": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+            "colors_total": 1,
+            "top_colors": [
+              [
+                "545454",
+                61440
+              ]
+            ]
+          },
+          "110": {
+            "exact_rgb32_hash": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+            "colors_total": 1,
+            "top_colors": [
+              [
+                "545454",
+                61440
+              ]
+            ]
+          },
+          "210": {
+            "exact_rgb32_hash": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+            "colors_total": 1,
+            "top_colors": [
+              [
+                "545454",
+                61440
+              ]
+            ]
+          },
+          "252": {
+            "exact_rgb32_hash": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+            "colors_total": 1,
+            "top_colors": [
+              [
+                "545454",
+                61440
+              ]
+            ]
+          },
+          "330": {
+            "exact_rgb32_hash": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+            "colors_total": 1,
+            "top_colors": [
+              [
+                "545454",
+                61440
+              ]
+            ]
+          },
+          "500": {
+            "exact_rgb32_hash": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+            "colors_total": 1,
+            "top_colors": [
+              [
+                "545454",
+                61440
+              ]
+            ]
+          }
+        },
+        "native": [
+          "LOAD\t1\tREGION\t2\tNSF\t0\tFDS\t0\tALTERNATE\t0",
+          "FRAME\t30\t61440\t1",
+          "FRAME\t70\t61440\t1",
+          "FRAME\t110\t61440\t1",
+          "FRAME\t150\t61440\t1",
+          "FRAME\t210\t61440\t1",
+          "FRAME\t252\t61440\t1",
+          "FRAME\t290\t61440\t1",
+          "FRAME\t330\t61440\t1",
+          "FRAME\t380\t61440\t1",
+          "FRAME\t420\t61440\t1",
+          "FRAME\t460\t61440\t1",
+          "FRAME\t500\t61440\t1",
+          "FRAME\t520\t61440\t1",
+          "EXEC\t1\t520\t860e\t0\t-1\t0\t0\t458575\t9421\t9056\t195.0871949\t0\t0"
+        ]
+      },
+      "dendy-active": {
+        "route": "dendy-active",
+        "input_identity": "a795e7e0c8713cdb42a8ec6bac2041399b068977a9590313bcef280aaf02730b",
+        "pixels": {
+          "70": {
+            "exact_rgb32_hash": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+            "colors_total": 1,
+            "top_colors": [
+              [
+                "545454",
+                61440
+              ]
+            ]
+          },
+          "110": {
+            "exact_rgb32_hash": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+            "colors_total": 1,
+            "top_colors": [
+              [
+                "545454",
+                61440
+              ]
+            ]
+          },
+          "210": {
+            "exact_rgb32_hash": "178d8fb30c28239c98f31f4016e94650d2f65aa15c59fa28a4adc6806c77bc30",
+            "colors_total": 1,
+            "top_colors": [
+              [
+                "084cc4",
+                61440
+              ]
+            ]
+          },
+          "252": {
+            "exact_rgb32_hash": "178d8fb30c28239c98f31f4016e94650d2f65aa15c59fa28a4adc6806c77bc30",
+            "colors_total": 1,
+            "top_colors": [
+              [
+                "084cc4",
+                61440
+              ]
+            ]
+          },
+          "330": {
+            "exact_rgb32_hash": "178d8fb30c28239c98f31f4016e94650d2f65aa15c59fa28a4adc6806c77bc30",
+            "colors_total": 1,
+            "top_colors": [
+              [
+                "084cc4",
+                61440
+              ]
+            ]
+          },
+          "500": {
+            "exact_rgb32_hash": "cc335617ec17bfab84d50327d46b6a0ac73723e84fa40a7dafa64f17ecc5f956",
+            "colors_total": 1,
+            "top_colors": [
+              [
+                "4c9aec",
+                61440
+              ]
+            ]
+          }
+        },
+        "native": [
+          "LOAD\t1\tREGION\t2\tNSF\t0\tFDS\t0\tALTERNATE\t0",
+          "FRAME\t30\t61440\t1",
+          "FRAME\t70\t61440\t1",
+          "FRAME\t110\t61440\t1",
+          "FRAME\t150\t61440\t1",
+          "FRAME\t210\t61440\t1",
+          "FRAME\t252\t61440\t1",
+          "FRAME\t290\t61440\t1",
+          "FRAME\t330\t61440\t1",
+          "FRAME\t380\t61440\t1",
+          "FRAME\t420\t61440\t1",
+          "FRAME\t460\t61440\t1",
+          "FRAME\t500\t61440\t1",
+          "FRAME\t520\t61440\t1",
+          "EXEC\t1\t520\t8612\t0\t-1\t0\t0\t458575\t157203\t149780\t715.5235462\t0\t0"
+        ]
+      },
+      "pal-active": {
+        "route": "pal-active",
+        "input_identity": "a795e7e0c8713cdb42a8ec6bac2041399b068977a9590313bcef280aaf02730b",
+        "pixels": {
+          "70": {
+            "exact_rgb32_hash": "429adf8b80431d362e48614fdff8c7d29e9e669c68eb04d06fda7657cddf23fc",
+            "colors_total": 2,
+            "top_colors": [
+              [
+                "545454",
+                60228
+              ],
+              [
+                "000000",
+                1212
+              ]
+            ]
+          },
+          "110": {
+            "exact_rgb32_hash": "429adf8b80431d362e48614fdff8c7d29e9e669c68eb04d06fda7657cddf23fc",
+            "colors_total": 2,
+            "top_colors": [
+              [
+                "545454",
+                60228
+              ],
+              [
+                "000000",
+                1212
+              ]
+            ]
+          },
+          "210": {
+            "exact_rgb32_hash": "c3aa25159994ec729153808f2abee1b0986185b6f6e1bf3f4c0f689d41f410df",
+            "colors_total": 2,
+            "top_colors": [
+              [
+                "084cc4",
+                60228
+              ],
+              [
+                "000000",
+                1212
+              ]
+            ]
+          },
+          "252": {
+            "exact_rgb32_hash": "c3aa25159994ec729153808f2abee1b0986185b6f6e1bf3f4c0f689d41f410df",
+            "colors_total": 2,
+            "top_colors": [
+              [
+                "084cc4",
+                60228
+              ],
+              [
+                "000000",
+                1212
+              ]
+            ]
+          },
+          "330": {
+            "exact_rgb32_hash": "c3aa25159994ec729153808f2abee1b0986185b6f6e1bf3f4c0f689d41f410df",
+            "colors_total": 2,
+            "top_colors": [
+              [
+                "084cc4",
+                60228
+              ],
+              [
+                "000000",
+                1212
+              ]
+            ]
+          },
+          "500": {
+            "exact_rgb32_hash": "930a3ed5e375c1e21bb81e738e94ffbd76e8cedf052b6b409b819c2264ca0139",
+            "colors_total": 2,
+            "top_colors": [
+              [
+                "4c9aec",
+                60228
+              ],
+              [
+                "000000",
+                1212
+              ]
+            ]
+          }
+        },
+        "native": [
+          "LOAD\t1\tREGION\t1\tNSF\t0\tFDS\t0\tALTERNATE\t0",
+          "FRAME\t30\t60228\t2",
+          "FRAME\t70\t60228\t2",
+          "FRAME\t110\t60228\t2",
+          "FRAME\t150\t60228\t2",
+          "FRAME\t210\t60228\t2",
+          "FRAME\t252\t60228\t2",
+          "FRAME\t290\t60228\t2",
+          "FRAME\t330\t60228\t2",
+          "FRAME\t380\t60228\t2",
+          "FRAME\t420\t60228\t2",
+          "FRAME\t460\t60228\t2",
+          "FRAME\t500\t60228\t2",
+          "FRAME\t520\t60228\t2",
+          "EXEC\t1\t520\t85f0\t0\t-1\t0\t0\t458575\t162199\t155284\t735.3162005\t0\t0"
+        ]
+      }
+    }
+  },
+  "independent_reference": {
+    "id": "M0000-000601",
+    "rom_sha256": "a795e7e0c8713cdb42a8ec6bac2041399b068977a9590313bcef280aaf02730b",
+    "library_sha256": "f9fd23f71c1955ebdd591d7b8f68abf8e26d8f48e9dc61b3dcd724da0de3f569",
+    "rc": 0,
+    "report": [
+      "LOAD Nestopia 1.53.0  region=1 fps=50.000000000 sample_rate=48000.0 request=dendy",
+      "FRAME 30 256 240 28800 27277",
+      "FRAME 120 256 240 115200 85674",
+      "FRAME 180 256 240 172800 85674",
+      "FRAME 300 256 240 288000 85674",
+      "FRAME 360 256 240 345600 143185",
+      "FRAME 480 256 240 460800 171120",
+      "FRAME 520 256 240 499200 190285",
+      "FRAME 600 256 240 576000 267085",
+      "FRAME 620 256 240 595200 286285"
+    ],
+    "captures": {
+      "f120.ppm": "f7bf8e40da0356584a4708ad13ada62ac628142c9b89a1490043cf1d0ea8b102",
+      "f180.ppm": "f7bf8e40da0356584a4708ad13ada62ac628142c9b89a1490043cf1d0ea8b102",
+      "f30.ppm": "f7bf8e40da0356584a4708ad13ada62ac628142c9b89a1490043cf1d0ea8b102",
+      "f300.ppm": "f7bf8e40da0356584a4708ad13ada62ac628142c9b89a1490043cf1d0ea8b102",
+      "f360.ppm": "f7bf8e40da0356584a4708ad13ada62ac628142c9b89a1490043cf1d0ea8b102",
+      "f480.ppm": "f7bf8e40da0356584a4708ad13ada62ac628142c9b89a1490043cf1d0ea8b102",
+      "f520.ppm": "f7bf8e40da0356584a4708ad13ada62ac628142c9b89a1490043cf1d0ea8b102",
+      "f600.ppm": "b47edaf6aa6306b117e203e4d675a1bfc60134bbcf39a1b280749205bc985532",
+      "f620.ppm": "b47edaf6aa6306b117e203e4d675a1bfc60134bbcf39a1b280749205bc985532"
+    }
+  },
+  "latest_counts": {
+    "PASS": 10070,
+    "INCONCLUSIVE": 214,
+    "BAD_ROM": 489,
+    "GRAPHICS_FAIL": 9,
+    "LOAD_FAIL": 1,
+    "OPEN": 224
+  },
+  "unchanged_core_verified_STARTUP024_accuracycoin": [
+    147,
+    147,
+    0
+  ],
+  "independent_reference_sources": {
+    "package": "https://packages.debian.org/trixie/amd64/libretro-nestopia/download",
+    "sha256": "ce1c9c85bc3c46c8547ece3bb988c53059e72ab3458bbecfaa87474070987fd4",
+    "nes_ppudata_hardware": "https://www.nesdev.org/wiki/PPU_scrolling"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "checkpoint": "STARTUP080",
+  "previous": "STARTUP079",
+  "counts": {
+    "strict_pass": 10089,
+    "proven_bad": 629,
+    "hardware_incompatible": 4,
+    "inconclusive": 55,
+    "graphics_fail": 6,
+    "load_fail": 0,
+    "actionable": 60,
+    "user_deferred": 1,
+    "total": 10783
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0005-000002",
+      "original_filename": "BAPSACRSTRKCGTF (Demo Phase 1) (AKA B00daw's Folly) (PD).nes",
+      "sha256": "2e9330b75d623666cc69d809f4eb3c5f2a883b1cce61a2b8dd1c8bcc5d6426b0",
+      "previous_status": "GRAPHICS_FAIL",
+      "new_status": "HARDWARE_INCOMPATIBLE",
+      "evidence": "Unmodified release requests a scanline-zero IRQ and expects MMC5 CHR set B for background in 8x8 sprite mode; normal hardware does neither. Strict rendering stays scrambled, consistent with the published hardware compatibility list and independent emulator results. An exact-hash opt-in for those two behaviors reproduces the published opening face and caption. Not a strict pass; no new physical console test."
+    },
+    {
+      "stable_id": "M0005-000003",
+      "original_filename": "BAPSACRSTRKCGTF (Demo Phase 2) (AKA B00daw's Folly) (PD).nes",
+      "sha256": "8bce750ce434dd172ac76a7c30aaaec39823d6d661b19166ad2e3571710d2c81",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "HARDWARE_INCOMPATIBLE",
+      "evidence": "Unmodified release requests a scanline-zero IRQ and expects MMC5 CHR set B for background in 8x8 sprite mode; normal hardware does neither. Strict rendering stays scrambled, consistent with the published hardware compatibility list and independent emulator results. An exact-hash opt-in for those two behaviors reproduces the published opening face and caption. Not a strict pass; no new physical console test."
+    }
+  ],
+  "hardware_incompatible_registry_additions": [
+    {
+      "stable_id": "M0005-000002",
+      "original_filename": "BAPSACRSTRKCGTF (Demo Phase 1) (AKA B00daw's Folly) (PD).nes",
+      "sha256": "2e9330b75d623666cc69d809f4eb3c5f2a883b1cce61a2b8dd1c8bcc5d6426b0",
+      "hardware_reason": "The demo requires two behaviors absent from standard MMC5: a line-zero scanline IRQ and an independent CHR B background bank while using 8x8 sprites.",
+      "evidence_grade": "release-catalog-and-exact-trace",
+      "evidence_url": "https://www.nesworld.com/article.php?data=neshomebrew&system=nes",
+      "evidence_and_limits": "Published list identifies both releases by name, not cryptographic identity; no new physical console run, full demo completion or physical audio claim. Preserved STARTUP061 traces and independent Nestopia comparison apply to exact local originals. Both accommodations are required to reproduce the pictured opening. Dispatch uses exact full-file SHA-256 and size; it is disabled by default.",
+      "strict_pass": "no",
+      "workaround_shipped": "optional"
+    },
+    {
+      "stable_id": "M0005-000003",
+      "original_filename": "BAPSACRSTRKCGTF (Demo Phase 2) (AKA B00daw's Folly) (PD).nes",
+      "sha256": "8bce750ce434dd172ac76a7c30aaaec39823d6d661b19166ad2e3571710d2c81",
+      "hardware_reason": "The demo requires two behaviors absent from standard MMC5: a line-zero scanline IRQ and an independent CHR B background bank while using 8x8 sprites.",
+      "evidence_grade": "release-catalog-and-exact-trace",
+      "evidence_url": "https://www.nesworld.com/article.php?data=neshomebrew&system=nes",
+      "evidence_and_limits": "Published list identifies both releases by name, not cryptographic identity; no new physical console run, full demo completion or physical audio claim. Preserved STARTUP061 traces and independent Nestopia comparison apply to exact local originals. Both accommodations are required to reproduce the pictured opening. Dispatch uses exact full-file SHA-256 and size; it is disabled by default.",
+      "strict_pass": "no",
+      "workaround_shipped": "optional"
+    }
+  ],
+  "qualifications": {
+    "accuracycoin": {
+      "off": "147/147",
+      "on": "147/147",
+      "skipped": 0,
+      "result_ram_sha256": "41a199cf8d412de309abaef875f64ea00f1c65a551b235c64673d600f23fd50e",
+      "frame_sha256": "ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f"
+    },
+    "native": "122/122 ordinary tests; two unrelated historical cases out of scope",
+    "desktop": "25/25 SDL GUI assertions, virtual video/audio",
+    "opt_in": "file/memory, filename independence, changed bytes/length, reset, opposite-mode state rejection and normal MMC5 ON/OFF audio/frame/save parity",
+    "visual": {
+      "reference": "https://www.nesworld.com/homebrew/b00dawfolly1.jpg",
+      "reference_sha256": "aa2ce243eef6e2b5e86e17644f05a0f6b72ec3d479ce7a500acac428d2241e69",
+      "method": "Pearson on 64x56 8-bit luma; central 224 source rows; BOX average",
+      "correlations": {
+        "phase1": 0.9937785109740408,
+        "phase2": 0.9937846352261407
+      }
+    }
+  },
+  "independent_sources": [
+    "https://www.nesworld.com/article.php?data=neshomebrew&system=nes",
+    "https://www.nesdev.org/wiki/MMC5",
+    "https://forums.nesdev.org/viewtopic.php?t=658"
+  ],
+  "scope_limits": "Published list identifies both releases by name, not cryptographic identity; no new physical console run, full demo completion or physical audio claim. Preserved STARTUP061 traces and independent Nestopia comparison apply to exact local originals."
+}

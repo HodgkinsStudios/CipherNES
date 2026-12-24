@@ -27,11 +27,55 @@
 #include "ntsc_composite.h"
 #include <iterator>
 
+#include "compatibility_profiles.h"
+
 struct CIPHERNES_Handle {
     Bus bus;
     CPU6502 cpu;
     std::shared_ptr<Cartridge> cart;
     bool romLoaded = false;
+    bool compatibilityMode = false;
+    uint8_t activeProfile() const {
+        if (!compatibilityMode || !romLoaded || !cart || nsf || bus.genieMenu) return ciphernes_compat::None;
+        const auto id=cart->compatibilityImageId();
+        // No profile initialization inside a cartridge passthrough session.
+        if ((ciphernes_compat::usesShenLongConversion(id) || ciphernes_compat::isFighters97(id) || ciphernes_compat::usesLegacyWriter(id) || (ciphernes_compat::usesLogicalLast(id) || id==ciphernes_compat::BioSenshiM34 || ciphernes_compat::usesBoard15(id))) && bus.genieSession) return ciphernes_compat::None;
+        return id;
+    }
+    uint32_t stateMarker() const {
+        const auto id=activeProfile();
+        return id ? 0x43500000u | id : 0x53545047u;
+    }
+    void initializeLegacyChess() {
+        // The demo initializes selected banks only; emulate its expected
+        // identity power-up mapping while honoring every later guest bank write.
+        bus.ppu.enableLegacyVideoWriter();
+        // This demo leaves stale primary sprite RAM visible after a cart swap.
+        // Only its opted-in boot/reset path supplies a fresh sprite page.
+        bus.ppu.oam.fill(0);
+        for (uint8_t i=0; i<8; ++i) cart->cpuWrite(uint16_t(0x8000+i),i);
+    }
+    void configureBootBanks() {
+        if (cart && ciphernes_compat::usesShenLongConversion(cart->compatibilityImageId()))
+            cart->selectShenLongConversion(ciphernes_compat::usesShenLongConversion(activeProfile()));
+        if (cart && ciphernes_compat::usesBoard15(cart->compatibilityImageId()))
+            cart->selectAssistedMapper15(ciphernes_compat::usesBoard15(activeProfile()));
+        if (cart && cart->compatibilityImageId()==ciphernes_compat::BioSenshiM34)
+            cart->selectHybridConversion(activeProfile()==ciphernes_compat::BioSenshiM34);
+        if (cart && ciphernes_compat::usesLogicalLast(cart->compatibilityImageId()))
+            cart->selectLogicalLastBank(ciphernes_compat::usesLogicalLast(activeProfile()));
+    }
+    void applyPowerOnCompatibility() {
+        // Stars SE and two MMC3 fighting conversions do not service APU frame IRQs.
+        // Stars uses RTI; the fighters acknowledge only their cartridge IRQ. This
+        // single pre-boot write inhibits only the APU frame IRQ;
+        // the guest remains free to reconfigure it. No ROM bytes change.
+        const auto id = activeProfile();
+        if (id==ciphernes_compat::MatrixzChess) initializeLegacyChess();
+        else if (id==ciphernes_compat::JumpyDemo) bus.ppu.enableLegacyVideoWriter();
+        if (id == ciphernes_compat::StarsSE || ciphernes_compat::isFighters97(id)) bus.cpuWrite(0x4017,0x40);
+        if (cart) cart->selectLegacyDemoRendering(id == ciphernes_compat::FollyPhase1 || id == ciphernes_compat::FollyPhase2);
+    }
     CIPHERNES_RomLoadDiagnostic lastLoadDiagnostic{};
     std::unique_ptr<NsfPlayer> nsf;
 
@@ -88,7 +132,7 @@ CIPHERNES_API int ciphernes_get_api_version() {
 
 CIPHERNES_API const char* ciphernes_get_core_version_string() {
     // Keep stable for UI display and debugging.
-    return "CipherNES Core 0.3.7 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)";
+    return "CipherNES Core 0.3.8 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)";
 }
 
 static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_ptr<Cartridge>& c) {
@@ -97,6 +141,7 @@ static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_pt
     if (!c->imageValid()) return 0;
     c->setExpansionAudioSampleRate(h->audioSampleRate);
     h->nsf.reset();
+    if (ciphernes_compat::usesShenLongConversion(h->activeProfile()) || ciphernes_compat::isFighters97(h->activeProfile()) || ciphernes_compat::usesBoard15(h->activeProfile()) || h->activeProfile()==ciphernes_compat::BioSenshiM34 || h->activeProfile()==ciphernes_compat::JumpyDemo || ciphernes_compat::usesLogicalLast(h->activeProfile())) h->bus.ppu.clearAssistedDisplayMemory();
     h->cart = c;
     h->bus.insertCartridge(h->cart);
     // A new image must not read the replaced cartridge's cheat patches,
@@ -104,7 +149,9 @@ static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_pt
     h->bus.clearPatches();
     h->romLoaded = true;
     h->initializePowerOnRam();
+    h->configureBootBanks();
     h->bus.reset(true);
+    h->applyPowerOnCompatibility();
     return 1;
 }
 
@@ -190,6 +237,7 @@ CIPHERNES_API void ciphernes_unload_rom(CIPHERNES_Handle* h) {
     if (!h) return;
     h->nsf.reset();
     if (h->cart) h->cart->flushSave();
+    if (ciphernes_compat::usesShenLongConversion(h->activeProfile()) || ciphernes_compat::isFighters97(h->activeProfile()) || ciphernes_compat::usesBoard15(h->activeProfile()) || h->activeProfile()==ciphernes_compat::BioSenshiM34 || h->activeProfile()==ciphernes_compat::JumpyDemo || ciphernes_compat::usesLogicalLast(h->activeProfile())) h->bus.ppu.clearAssistedDisplayMemory();
     h->cart.reset();
     h->bus.insertCartridge(std::shared_ptr<Cartridge>());
     h->romLoaded = false;
@@ -204,6 +252,8 @@ CIPHERNES_API void ciphernes_reset_soft(CIPHERNES_Handle* h) {
     if (h->cart) h->cart->flushSave();
     // Preserve APU register state that survives the physical RESET line.
     h->bus.reset(false);
+    if(h->activeProfile()==ciphernes_compat::MatrixzChess) h->initializeLegacyChess();
+    else if(h->activeProfile()==ciphernes_compat::JumpyDemo) h->bus.ppu.enableLegacyVideoWriter();
 }
 
 CIPHERNES_API void ciphernes_reset_hard(CIPHERNES_Handle* h) {
@@ -220,7 +270,27 @@ CIPHERNES_API void ciphernes_reset_hard(CIPHERNES_Handle* h) {
     }
     // Approximate power cycle: initialize CPU SRAM and reset all devices.
     h->initializePowerOnRam();
+    h->configureBootBanks();
     h->bus.reset(true);
+    h->applyPowerOnCompatibility();
+}
+
+CIPHERNES_API int ciphernes_get_compatibility_mode(const CIPHERNES_Handle* h) { return h && h->compatibilityMode; }
+CIPHERNES_API int ciphernes_active_compatibility_profile(const CIPHERNES_Handle* h) { return h ? h->activeProfile() : 0; }
+CIPHERNES_API int ciphernes_set_compatibility_mode(CIPHERNES_Handle* h, int on) {
+    if (!h || (on != 0 && on != 1)) return 0;
+    const auto old=h->activeProfile();
+    if (!on && (ciphernes_compat::usesShenLongConversion(old) || ciphernes_compat::isFighters97(old) || ciphernes_compat::usesBoard15(old) || old==ciphernes_compat::BioSenshiM34 || old==ciphernes_compat::JumpyDemo || ciphernes_compat::usesLogicalLast(old))) h->bus.ppu.clearAssistedDisplayMemory();
+    h->compatibilityMode = on != 0;
+    if (old != h->activeProfile()) ciphernes_reset_hard(h);
+    return 1;
+}
+CIPHERNES_API int ciphernes_compatibility_entry_count() { return int(std::size(ciphernes_compat::entries)); }
+CIPHERNES_API const char* ciphernes_compatibility_entry_title(int i) {
+    return i>=0 && i<ciphernes_compatibility_entry_count() ? ciphernes_compat::entries[i].title : nullptr;
+}
+CIPHERNES_API const char* ciphernes_compatibility_entry_description(int i) {
+    return i>=0 && i<ciphernes_compatibility_entry_count() ? ciphernes_compat::entries[i].description : nullptr;
 }
 
 CIPHERNES_API int ciphernes_set_power_on_ram_profile(CIPHERNES_Handle* h, int profile) {
@@ -474,13 +544,22 @@ static inline std::vector<uint8_t>& build_state_blob(CIPHERNES_Handle* h, bool f
     if (tmp.capacity() < 128u * 1024u)
         tmp.reserve(128u * 1024u);
 
-    const uint32_t magic = 0x53545047u; // Save-state file marker
+    const uint32_t magic = h->stateMarker(); // Preserve strict snapshots unless an opt-in profile is active.
     ciphernes_state::write_u32(tmp, magic);
-    ciphernes_state::write_u32(tmp, CIPHERNES_STATE_VERSION);
+    // Only in-flight half-cycle decisions require newer state decoders.
+    // Quiescent states retain the previous v28 body and format marker.
+    const uint32_t version = h->bus.ppu.hasPendingOamHalfCopy() ? 30u : h->bus.pendingBoardWrite ? 29u : 28u;
+    ciphernes_state::write_u32(tmp, version);
     ciphernes_state::write_u8(tmp, h->bus.timingRegion());
     ciphernes_state::write_bool(tmp, false); // State v6 legacy turbo field
     ciphernes_state::write_u64(tmp, h->toastUntilUtcMs);
     ciphernes_state::write_string(tmp, h->toastText);
+    if(ciphernes_compat::usesLegacyWriter(h->activeProfile())) {
+        const auto& a=h->bus.ppu.legacyVideoWriter();
+        ciphernes_state::write_u16(tmp,a.address);
+        ciphernes_state::write_u16(tmp,a.high);
+        ciphernes_state::write_bool(tmp,a.latched);
+    }
     h->bus.saveState(tmp);
     return tmp;
 }
@@ -516,9 +595,9 @@ CIPHERNES_API int ciphernes_load_state(CIPHERNES_Handle* h, const uint8_t* state
     uint32_t magic=0, ver=0;
     if (!ciphernes_state::read_u32(p,end,magic)) return 0;
     if (!ciphernes_state::read_u32(p,end,ver)) return 0;
-    if (magic != 0x53545047u) return 0;
+    if (magic != h->stateMarker()) return 0;
     // Accept earlier formats; v13 records MMC1 consecutive-write latch flags.
-    if (ver != 11u && ver != 12u && ver != 13u && ver != 14u && ver != 15u && ver != 16u && ver != 17u && ver != 18u && ver != 19u && ver != 20u && ver != 21u && ver != 22u && ver != 23u && ver != 24u && ver != 25u && ver != 26u && ver != 27u && ver != CIPHERNES_STATE_VERSION) return 0;
+    if (ver != 11u && ver != 12u && ver != 13u && ver != 14u && ver != 15u && ver != 16u && ver != 17u && ver != 18u && ver != 19u && ver != 20u && ver != 21u && ver != 22u && ver != 23u && ver != 24u && ver != 25u && ver != 26u && ver != 27u && ver != 28u && ver != 29u && ver != CIPHERNES_STATE_VERSION) return 0;
 
     uint8_t stateRegion = 0;
     if (ver >= 19u && !ciphernes_state::read_u8(p,end,stateRegion)) return 0;
@@ -531,9 +610,18 @@ CIPHERNES_API int ciphernes_load_state(CIPHERNES_Handle* h, const uint8_t* state
     if (!ciphernes_state::read_u64(p,end,toastUntil)) return 0;
     if (!ciphernes_state::read_string(p,end,toast)) return 0;
 
+    PPU2C02::LegacyVideoWriter legacy;
+    if (ciphernes_compat::usesLegacyWriter(h->activeProfile())) {
+        uint8_t flag=0;
+        if (!ciphernes_state::read_u16(p,end,legacy.address) || legacy.address>0x3FFF ||
+            !ciphernes_state::read_u16(p,end,legacy.high) || (legacy.high&~0x3F00u) ||
+            !ciphernes_state::read_u8(p,end,flag) || flag>1) return 0;
+        legacy.latched=flag!=0;
+    }
     if (!h->bus.loadState(p,end,ver)) return 0;
     if (p != end) return 0;
 
+    if (ciphernes_compat::usesLegacyWriter(h->activeProfile())) {h->bus.ppu.enableLegacyVideoWriter();h->bus.ppu.restoreLegacyVideoWriter(legacy);}
     (void)turbo; // reserved legacy host-control bit
     h->toastUntilUtcMs = toastUntil;
     h->toastText = toast;
@@ -577,6 +665,7 @@ CIPHERNES_API int ciphernes_begin_game_genie_boot(CIPHERNES_Handle* h,const uint
     if(!h||!h->romLoaded||h->nsf||!h->cart||h->cart->isDiskSystem()||h->cart->trainerBootAddress()||!validate_game_genie_boot_rom(image,size))return 0;
     if(!h->bus.beginGenieBoot(image+16))return 0;
     h->initializePowerOnRam();
+    h->configureBootBanks();
     h->bus.reset(true);
     return 1;
 }

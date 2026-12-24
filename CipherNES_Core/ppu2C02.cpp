@@ -6,6 +6,7 @@
 #include "state_io.h"
 
 void PPU2C02::connectCartridge(const std::shared_ptr<Cartridge>& cart) {
+    legacyWriterEnabled=false; legacyWriter={};
     cartridge = cart;
     cartridgeRaw = cart.get();
     vsPpuModel = cart ? cart->vsPpuModel() : vs_ppu::Unknown;
@@ -156,11 +157,13 @@ uint8_t PPU2C02::cpuReadOAMData() const {
 // ------------------------------------------------------------
 
 void PPU2C02::reset() {
+    legacyWriterEnabled=false; legacyWriter={};
     compositeFrameValid = false;
     compositePhase = 0;
     compositePixelsWritten = 0;
     control.reg = 0x00;
     mask.reg = 0x00;
+    pending_sprite_size_steps = pending_sprite_size_value = 0;
     pending_mask_reg = 0x00;
     pending_mask_delay = 0x00;
     video_palette_pipeline.fill(0);
@@ -385,7 +388,18 @@ void PPU2C02::cpuWrite(uint16_t addr, uint8_t data) {
     switch (addr) {
         case 0x0: { // PPUCTRL
             const bool prev = control.enable_nmi;
+            const uint8_t oldOutputs = control.reg & 0x38u;
             control.reg = data;
+            if (!palTiming && !vsRgbTiming && !dendyTiming) {
+                // O8_16 samples the register on release. BGSEL/OBSEL are
+                // released there too, but the separate nPCLK latch that
+                // drives PA12 contributes one additional output sample.
+                const uint8_t changed = uint8_t((data ^ oldOutputs) & 0x38u);
+                pending_sprite_size_steps = changed ? 2 : 0;
+                pending_sprite_size_value = changed ? uint8_t((data & 0x20u)
+                    | ((changed & 0x18u) ? (0x80u | (data & 0x18u)) : 0u)) : 0;
+                control.reg = uint8_t((control.reg & 0xC7u) | oldOutputs);
+            }
             // Update nametable select bits in tram addr
             tram_addr.nametable_x = control.nametable_x;
             tram_addr.nametable_y = control.nametable_y;
@@ -444,6 +458,13 @@ void PPU2C02::cpuWrite(uint16_t addr, uint8_t data) {
             break;
         }
         case 0x6: { // PPUADDR
+            if (legacyWriterEnabled) {
+                // All display scrolling remains on the normal $2000/$2005 path.
+                if (!address_latch) legacyWriter.high=uint16_t(data&0x3F)<<8;
+                else {legacyWriter.address=legacyWriter.high|data; legacyWriter.latched=true;}
+                address_latch^=1;
+                break;
+            }
 #ifdef CIPHERNES_DEBUG_PPU_BUS
             std::fprintf(stderr, "CPU W2006 sl=%d cy=%d data=%02X latch=%u v=%04X t=%04X bus=%04X oct=%02X\n",
                          int(scanline), int(cycle), unsigned(data), unsigned(address_latch),
@@ -462,6 +483,11 @@ void PPU2C02::cpuWrite(uint16_t addr, uint8_t data) {
             break;
         }
         case 0x7: { // PPUDATA
+            if (legacyWriterEnabled && legacyWriter.latched) {
+                ppuWrite(legacyWriter.address,data);
+                legacyWriter.address=(legacyWriter.address+(control.increment_mode?32u:1u))&0x3FFFu;
+                break;
+            }
             ppu_2007_write_data = data;
             ppu_2007_write_pending = 3;
             ppu_2007_io_active = true;
@@ -681,7 +707,7 @@ void PPU2C02::updateShifters(bool shiftSprites) {
     }
 }
 
-void PPU2C02::clockSpriteEvaluation(int16_t sl) {
+void PPU2C02::clockSpriteEvaluation(int16_t sl, bool sizeRose) {
     if (sl < -1 || sl >= 240) return;
 
     bool rendering = renderingEnabled();
@@ -733,9 +759,19 @@ void PPU2C02::clockSpriteEvaluation(int16_t sl) {
             secondary_oam_addr = 0;
             ninth_sprite_found = false;
         }
-        if (!rendering) return;
+        if (!rendering) {
+            sprite_eval_tick &= 3u; // This half-cycle latch does not survive forced blank.
+            return;
+        }
 
         if (cycle & 1) {
+            // Half-dot Mode4 split; only a real D5 rise can make
+            // the formerly out-of-range buffered byte briefly eligible.
+            const uint16_t oldDistance = uint16_t(evalLine) - uint16_t(oam_latch);
+            const bool copyBeforeRead = sizeRose && !preRender && (sprite_eval_tick & 3u) == 0
+                && !oam_addr_overflowed && !secondary_oam_full && !ninth_sprite_found
+                && oldDistance >= 8u && oldDistance < 16u;
+            sprite_eval_tick = uint8_t((sprite_eval_tick & 3u) | (copyBeforeRead ? 0x80 : 0));
             oam_latch = oam[oam_addr];
             // Attribute bits 2-4 are not present in the OAM evaluation path on
             // the revision-G PPU targeted by AccuracyCoin.
@@ -745,12 +781,22 @@ void PPU2C02::clockSpriteEvaluation(int16_t sl) {
         }
 
         if (oam_addr_overflowed) {
+            sprite_eval_tick &= 3u;
             oam_addr = uint8_t((oam_addr + 4) & 0xFC);
             oam_latch = secondary_oam[secondary_oam_addr];
             oam_read_buffer = oam_latch;
             return;
         }
 
+        // If D5 transfers on the even dot, the old secondary latch still
+        // feeds the low counter's half-cycle decision until primary OAM
+        // replaces it. Keep that decision distinct from the normal copy.
+        const uint16_t staleDistance = uint16_t(evalLine) - uint16_t(secondary_oam[secondary_oam_addr]);
+        const bool copyAtEvenEdge = sizeRose && !preRender && (sprite_eval_tick & 3u) == 0
+            && !secondary_oam_full && !ninth_sprite_found
+            && staleDistance >= 8u && staleDistance < 16u;
+        const bool lowAdvanceAlreadyLatched = copyAtEvenEdge || (sprite_eval_tick & 0x80u) != 0;
+        sprite_eval_tick &= 3u;
         const uint8_t previousOamAddr = oam_addr;
         if (!secondary_oam_full && !preRender) secondary_oam[secondary_oam_addr] = oam_latch;
         const uint8_t secondaryRead = secondary_oam[secondary_oam_addr];
@@ -779,7 +825,8 @@ void PPU2C02::clockSpriteEvaluation(int16_t sl) {
                     if ((oam_addr & 3) == 3) oam_addr++;
                     else oam_addr = uint8_t(oam_addr + 5);
                 } else {
-                    oam_addr = uint8_t((oam_addr + 4) & 0xFC);
+                    oam_addr = lowAdvanceAlreadyLatched
+                        ? uint8_t(oam_addr + 5u) : uint8_t((oam_addr + 4u) & 0xFCu);
                 }
             }
         } else {
@@ -1205,7 +1252,16 @@ void PPU2C02::clockPpuDataBus(int16_t sl) {
                 for (uint8_t &tag : video_palette_pipeline)
                     if (tag == entry) tag = uint8_t(0x80 | old);
         }
-        ppuWrite(ppu_address_bus, ppu_2007_write_data);
+        // With ALE low during a rendering fetch, the external 74LS373
+        // still drives the low VRAM address pins. A sampled VRAM byte on
+        // the multiplexed data pins is not a new address.
+        // This deliberately does not model ALE-high overlap or internal CRAM.
+        const bool stableExternalWrite = normalRead && !ale
+            && (ppu_address_bus & 0x3F00u) != 0x3F00u;
+        const uint16_t writeAddress = stableExternalWrite
+            ? uint16_t((ppu_address_bus & 0x3F00u) | ppu_octal_latch)
+            : ppu_address_bus;
+        ppuWrite(writeAddress, ppu_2007_write_data);
     }
 
     if (previousWriteDataPhase || earlyReadBufferClock) {
@@ -1296,12 +1352,37 @@ uint8_t PPU2C02::pixelPaletteAddress(uint8_t palette, uint8_t pixel) {
 // ------------------------------------------------------------
 
 void PPU2C02::clock() {
+    const bool sizeRose = pending_sprite_size_steps == 1
+        && (pending_sprite_size_value & 0x20u) != 0
+        && !control.sprite_size && !palTiming && !dendyTiming && !vsRgbTiming;
+    const bool patternBankRelease = pending_sprite_size_steps == 3;
+    if (patternBankRelease) {
+        control.reg = uint8_t((control.reg & 0xE7u) | (pending_sprite_size_value & 0x18u));
+        pending_sprite_size_value = pending_sprite_size_steps = 0;
+    } else if (pending_sprite_size_steps && --pending_sprite_size_steps == 0) {
+        control.reg = uint8_t((control.reg & 0xDFu) | (pending_sprite_size_value & 0x20u));
+        if (pending_sprite_size_value & 0x80u) pending_sprite_size_steps = 3;
+        else pending_sprite_size_value = 0;
+    }
     if (compositeCapture) compositePhase = (compositePhase + 8) % 12;
     // Sample the external address held from the previous dot before this dot's
     // internal address generator updates it. This aligns mapper observation
     // with the PPU's external address/data bus phase.
     if (cartridgeUsesPpuAddressBus) {
         cartridgeRaw->ppuAddressBus(uint16_t(ppu_address_bus & 0x3FFF));
+    }
+
+    // PA12 is live during the second half of a CHR fetch; the low
+    // address remains on the motherboard octal latch. Leave nametable,
+    // 8x16 sprite, blank, and foreign-chip paths alone.
+    if (patternBankRelease && renderingEnabled()
+        && (scanline < 240 || scanline == preRenderLine())
+        && ((cycle & 7) == 6 || (cycle & 7) == 0)) {
+        const bool bg = (cycle >= 1 && cycle <= 256) || (cycle >= 321 && cycle <= 336);
+        const bool obj = cycle >= 257 && cycle <= 320 && !control.sprite_size;
+        if (bg || obj)
+            ppu_address_bus = uint16_t((ppu_address_bus & 0xEFFFu) |
+                ((bg ? control.pattern_background : control.pattern_sprite) ? 0x1000u : 0u));
     }
 
     oam_read_buffer_prev = oam_read_buffer;
@@ -1408,7 +1489,7 @@ void PPU2C02::clock() {
         const unsigned col = unsigned(cycle - 1);
         oam[col] = oam[(oam_addr & 0xF8u) + col];
     }
-    clockSpriteEvaluation(sl);
+    clockSpriteEvaluation(sl, sizeRose);
 
     // A register callback follows the PPU sample at M2 rise. The high
     // interval ends between the first and second subsequent output samples
@@ -1455,7 +1536,16 @@ void PPU2C02::clock() {
     // independent paths. Do not infer equivalent behavior on other chips.
     const bool firstLineBgClosed = sl == 0 && cycle == 1
         && !palTiming && !dendyTiming && !vsRgbTiming;
-    const auto pixelMask = mask;
+    auto pixelMask = mask;
+    // While sprites keep the NTSC 2C02 rendering machinery running, the
+    // per-layer background visibility gate leads the shared mask commit.
+    // Do not move fetch/OAM/forced-blank or the sprite-zero status latch.
+    if (!palTiming && !dendyTiming && !vsRgbTiming &&
+        pending_mask_delay && pending_mask_delay <= 2 &&
+        (mask.reg & pending_mask_reg & 0x10u)) {
+        pixelMask.reg = uint8_t((pixelMask.reg & ~0x08u) |
+                                (pending_mask_reg & 0x08u));
+    }
     if (visiblePixel) {
         // Sprite zero owns priority over all later OAM slots. Its hit-status
         // circuit sees the pre-shift inputs, not the post-shift video sample.
@@ -1704,7 +1794,12 @@ void PPU2C02::saveState(std::vector<uint8_t>& out) const {
     write_u8(out, control.reg);
     write_u8(out, mask.reg);
     write_u8(out, pending_mask_reg);
-    write_u8(out, pending_mask_delay);
+    // Previous versions used only bits 0..1 in this byte. Preserve the
+    // versioned wire length, including exact mid-write mask/size overlap.
+    write_u8(out, uint8_t(pending_mask_delay | (pending_sprite_size_steps << 2)
+        | ((pending_sprite_size_value & 0x20u) >> 1)
+        | ((pending_sprite_size_value & 0x18u) << 2)
+        | (pending_sprite_size_value & 0x80u)));
     write_u8(out, status.reg);
     write_u8(out, oam_addr);
 
@@ -1791,8 +1886,17 @@ bool PPU2C02::loadState(const uint8_t*& p, const uint8_t* end) {
     if (!read_u8(p,end,mask.reg)) return false;
     if (p < end) {
         if (!read_u8(p,end,pending_mask_reg)) return false;
-        if (!read_u8(p,end,pending_mask_delay)) return false;
+        uint8_t pending = 0;
+        if (!read_u8(p,end,pending)) return false;
+        pending_mask_delay = pending & 3u;
+        pending_sprite_size_steps = uint8_t((pending >> 2) & 3u);
+        pending_sprite_size_value = uint8_t(((pending & 0x10u) << 1)
+            | ((pending & 0x60u) >> 2) | (pending & 0x80u));
+        if ((!(pending & 0x80u) && (pending & 0x60u))
+            || (pending_sprite_size_steps == 3 && !(pending & 0x80u))
+            || (!pending_sprite_size_steps && pending_sprite_size_value)) return false;
     } else {
+        pending_sprite_size_steps = pending_sprite_size_value = 0;
         pending_mask_reg = mask.reg;
         pending_mask_delay = 0;
     }
@@ -1879,7 +1983,7 @@ bool PPU2C02::loadState(const uint8_t*& p, const uint8_t* end) {
     if (!read_bytes(p,end,sprite_scanline.data(),sizeof(sprite_scanline))) return false;
     if (!read_bytes(p,end,secondary_oam.data(),secondary_oam.size())) return false;
     if (!read_u8(p,end,secondary_oam_addr)) return false;
-    if (!read_u8(p,end,sprite_eval_tick)) return false;
+    if (!read_u8(p,end,sprite_eval_tick) || (sprite_eval_tick & 0x7Cu) || sprite_eval_tick > 0x80u) return false;
     if (!read_u8(p,end,oam_latch)) return false;
     if (!read_u8(p,end,oam_read_buffer)) return false;
     // Reconstruct the preceding-dot sample; it is derived from the serialized

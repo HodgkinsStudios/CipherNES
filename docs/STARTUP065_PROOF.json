@@ -1,0 +1,85 @@
+{
+  "tag": "STARTUP065",
+  "previous": "STARTUP064",
+  "headline": "Titanic authentic title and playable opening recovered; two omitted-trainer archives proved defective",
+  "last_qualified_production_engine": "STARTUP065",
+  "prior_capsule_sha256": "aeeecb6644367e52529669bcb46ed0ec64d7968c99a28722a731cd202a8ad813",
+  "prior_source_sha256": "6681832a06b9d4badfb4fbe4269ea75a2cd6fdee91ca75e73d8c8a32aaff6f50",
+  "expected_prior_counts": {
+    "PASS": 10079,
+    "BAD_ROM": 621,
+    "INCONCLUSIVE": 81,
+    "GRAPHICS_FAIL": 2
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0034-000036",
+      "sha256": "1fecfcf15257496c2b052be4dc127b2d1c41995357b8b3252b91cbfa5a5479d0",
+      "original_filename": "Titanic 1812 (As) [p1].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The exact stored 1 MiB PRG matches the independently cataloged Union Bond G-0002 BNROM-derived board. Its ambiguous iNES envelope omitted the ordinary work-RAM mapping and write-side electrical behavior. Isolated controls distinguish WRAM-only silence, conflict-free bank-only partial/silent intro, and the real combined board with sustained sound. The qualified normal file and memory loaders display the actual Chinese Titanic title and accept real Start/A to the cabin and deck. Native SDL startup and save-state round-trip, exact AccuracyCoin 147/147 without skips and 122 native assertion groups passed. This is startup verification, not a physical controller or full playthrough claim."
+    },
+    {
+      "stable_id": "M0004-000880",
+      "sha256": "625a980379b2f69e4052772a139e4475c9e8894475902fb6adf908f9d7cd615e",
+      "original_filename": "Jovial Race (Sachen) [b1].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The stored conversion program is byte-identical to the trainer-bearing archival sibling but this exact container omits all 512 bytes of the required executable trainer. Both real cold routes prove original guest JMP at $FFDE lands on $7000 at bus tick 127, where the otherwise uninitialised span is still empty instead of the actual loader instruction present in the trainer-bearing sibling. The distinct intact physical retail board boots and never calls this conversion-only entry. This proves missing launch contents in [b1], not an emulator timeout or that the sibling with its trainer is physically defective."
+    },
+    {
+      "stable_id": "M0002-000547",
+      "sha256": "b9cb468f88376a70e1c38a6af36442e527e2808e62f60ef3e9d6513af983618e",
+      "original_filename": "Jovial Race (Sachen) [b2].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact archive declares one conventional 128 KiB program but misplaces a complete related graphics partition and an archival conversion program at nonstandard offsets, with its reset bus reading $0000 under both exact original cold boots. The recovered existing conversion program byte-matches the trainer-bearing sibling, including its indispensable jump into the 512-byte staged trainer; the exact file has no trainer flag and does not contain the trainer anywhere. Putting only the existing archived program/graphics on the authenticated ordinary geometry still fails; the independently authenticated original reaches the title. This proves a bad packaged [b2], not the separate trainered sibling."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/mapper34_board_test.cpp": "f395f8f2aa06ae3fa1738df5e4ef916bac73a3aa3872b20280db8a62197e6a60",
+    "qualified-evidence/cartridge.cpp": "c1debdeba4eb596228d6b00b7838648d092cc8b8e3af98fa449938c7b77057b9",
+    "qualified-evidence/Mapper034.h": "acb28dc4fc59510a895edef4846e5df219ae625811e2392d286ff91328fa69a2",
+    "qualified-evidence/BnromBoardDatabase.h": "2503b0e7d18448b417c1689beb1878a1e1d4e3f6d09cf08bb3b9b7e8111eac38",
+    "qualified-evidence/receipt_start_route.cpp": "e341edde73e42a807664a042e6987e4cf38bad020a753d226b9240c75c8a418f",
+    "qualified-evidence/SAFE_NATIVE_122_ASSERTIONS_AND_EXACT_ACCURACYCOIN.json": "8b6bd59b761856b56efde1e76cbd1f78e360c11810247168a0b3e04a32c7e35d",
+    "qualified-evidence/SAFE_TITANIC_NATIVE_CATALOG_BOARD_AND_START_SCREEN.json": "bede6d0dbee1cc2d0054cc2963749f16459ff0e4fd21b1749a53fb38b1686ba5",
+    "qualified-evidence/jovial_ordinary_cartridge_memory.cpp": "84491a9fc9c33e1dd39b4d356d688914c859e6095c0b93c4af40aeea792b7185",
+    "qualified-evidence/SAFE_JOVIAL_ARCHIVE_MISSING_EXECUTABLE_TRAINER_PROOF.json": "21bc7f2ad40bef613a6142b66f195af550cdafe25d21f11e87df3c0baa14a732"
+  },
+  "qualified_source_changes": {
+    "CipherNES/CipherNES_Core/Mappers/BnromBoardDatabase.h": {
+      "path": "qualified-evidence/BnromBoardDatabase.h",
+      "candidate_sha256": "2503b0e7d18448b417c1689beb1878a1e1d4e3f6d09cf08bb3b9b7e8111eac38",
+      "baseline_sha256": null
+    },
+    "CipherNES/CipherNES_Core/Mappers/Mapper034.h": {
+      "path": "qualified-evidence/Mapper034.h",
+      "candidate_sha256": "acb28dc4fc59510a895edef4846e5df219ae625811e2392d286ff91328fa69a2",
+      "baseline_sha256": "17dc4e2aa91bac944655b615186a75a4b3b788b40686d9686a7e4eb40a5286f6"
+    },
+    "CipherNES/CipherNES_Core/cartridge.cpp": {
+      "path": "qualified-evidence/cartridge.cpp",
+      "candidate_sha256": "c1debdeba4eb596228d6b00b7838648d092cc8b8e3af98fa449938c7b77057b9",
+      "baseline_sha256": "02a066d2395ad2b41e960f4809228b286108e6f70acc42f52670b3cedf6587fa"
+    },
+    "CipherNES/tests/mapper34_board_test.cpp": {
+      "path": "qualified-evidence/mapper34_board_test.cpp",
+      "candidate_sha256": "f395f8f2aa06ae3fa1738df5e4ef916bac73a3aa3872b20280db8a62197e6a60",
+      "baseline_sha256": "ce869feadf63608b014572fc73447d50c7f3991327a05c11893ab141c9812ade"
+    }
+  },
+  "held_summary": "The third exact Jovial Race archive, [b3], contains the real trainer and is not a bad verdict from missing evidence; it remains open on the documented historical format. Demo Boy II remains one separately user-deferred valid kiosk firmware. The prior diagnostics are paused and preserved. No ROMs, raw replay frames or firmware are distributed, no GitHub writes, and no physical-console or full-game claims. Fresh confirmed 147/147 has exact final reference framebuffer and RAM parity, plus 122 ordinary verified regression groups; two unrelated tests explicitly outside this work were not run.",
+  "checkpoint": "STARTUP065",
+  "counts": {
+    "PASS": 10080,
+    "BAD_ROM": 623,
+    "INCONCLUSIVE": 78,
+    "GRAPHICS_FAIL": 2,
+    "OPEN": 80,
+    "ACTIONABLE_OPEN": 79,
+    "USER_DEFERRED": 1,
+    "LOAD_FAIL": 0
+  }
+}

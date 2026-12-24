@@ -1,6 +1,6 @@
 # User guide
 
-CipherNES v0.3.6 provides a native SDL2 desktop frontend for Linux, with the redesigned compact desktop interface.
+CipherNES v0.3.8 provides a native SDL2 desktop frontend for Linux, with the redesigned compact desktop interface.
 
 For release verification and the scope of startup compatibility, see [release notes](CHANGELOG.md#v132) and [compatibility](COMPATIBILITY.md). A bad-dump filename label alone is not a reason to reject an image.
 
@@ -191,3 +191,11 @@ Launch `./CipherNES --video=composite` (then open a ROM), or use `--video=rgb` f
 ## Karaoke Studio cartridge (introduced in v1.3.2)
 
 The microphone assembly is automatically present on mapper 188. During focused gameplay, hold keyboard 7 for A, 8 for B, 9 for the virtual ADC level. These are separate from the controller ports. This is a digital test input, not microphone audio capture. Legacy two-controller TAS recording/playback is disabled for this board because it cannot represent the additional input lines.
+
+## Optional cartridge workarounds
+
+Settings → Preferences → Advanced → Compatibility Mode is OFF by default. The list immediately below the toggle names each supported image and what changes. Sixteen exact images have optional workarounds: Stars SE inhibits the initial APU frame IRQ; B00daw’s Folly phases 1 and 2 get a line-zero MMC5 IRQ and separate background CHR banks in 8×8 mode; Matrixz Chess v0.0 gets a separate CPU video-write address, initially linear CHR banks and clean sprite RAM on startup/reset. Jumpy Demo uses only a linear video-write port during rendering. The two expanded Top Secret Chinese translations can use logical program bank 17 in the fixed MMC1 mode-3 slot. The Bio Senshi Dan mapper-34 conversion can combine BNROM PRG selection and wide NINA graphics latches. The Subor III educational mapper-15 conversion can use 8 KiB of work RAM and graphics RAM writable in all bank modes. Colour 2001 Streetfighter II and King of Fighters 99 are two King of Fighters 97 conversions that can start with the initial APU frame IRQ inhibited. The two A Chinese Odyssey conversions opt into CPU work RAM and graphics writes in all bank modes. Pocket Monsters Gold (Mars) enables graphics writes only. The on-screen list can be paged with the arrow buttons or N/P on smaller windows. The two Dragon Ball: Shen Long no Nazo conversions get only their supplied helper RAM and two bank latches, with no input changes. All sixteen strict verdicts remain HARDWARE_INCOMPATIBLE. The original ROM bytes never change. Matrixz Chess, Jumpy Demo, both Top Secret translations, the Bio Senshi Dan conversion, the Subor III conversion and both King of Fighters conversions are not profiled in cartridge-passthrough sessions. Zero Pong 3.0 has no workaround. The preference persists between launches. Renaming an original file has no effect; a different file with the same name, or a changed dump, is not matched. Switching modes with the supported cartridge loaded power-cycles it. Its assisted and strict save states are intentionally separate; unlisted games keep their ordinary state format. Use the ordinary cartridge boot path for supported workarounds.
+
+[STARTUP082: Matrixz Chess opt-in profile and verification](PROBLEM_SWEEP_STARTUP082.md)
+
+Small NES 2.0 mapper 0/submapper 0 cartridges can specify an 8 KiB PRG chip. Use the actual PRG size and store any CHR immediately after it; there is no need to duplicate the chip data. Unrelated boards are not implicitly reinterpreted. [Details](PROBLEM_SWEEP_STARTUP093.md).

@@ -74,7 +74,7 @@ const char* PLATFORM_WINDOW_TITLE = "CipherNES";
 const char* PLATFORM_SDL_MAPPING_TAG = "Linux";
 
 enum CommandId {
-    CMD_PREFERENCES = 1100, CMD_UI_STATUS, CMD_SHORTCUTS, CMD_UI_SYSTEM, CMD_UI_LIGHT, CMD_UI_DARK, CMD_UI_RGB, CMD_UI_COMPOSITE, CMD_UI_NTSC, CMD_UI_PAL, CMD_UI_DENDY, CMD_UI_MMC3_AUTO, CMD_UI_MMC3_NEC, CMD_UI_MMC3_SHARP, CMD_UI_PORT1, CMD_UI_PORT2,
+    CMD_PREFERENCES = 1100, CMD_UI_STATUS, CMD_SHORTCUTS, CMD_UI_SYSTEM, CMD_UI_LIGHT, CMD_UI_DARK, CMD_UI_RGB, CMD_UI_COMPOSITE, CMD_UI_NTSC, CMD_UI_PAL, CMD_UI_DENDY, CMD_UI_MMC3_AUTO, CMD_UI_MMC3_NEC, CMD_UI_MMC3_SHARP, CMD_UI_PORT1, CMD_UI_PORT2, CMD_UI_COMPATIBILITY,
     CMD_ARCADE_COIN1=1200,CMD_ARCADE_COIN2,CMD_ARCADE_SERVICE,CMD_ARCADE_SETTINGS,CMD_OPEN_DUAL,
     CMD_NONE = 0, CMD_LOAD_ROM = 100, CMD_SOFT_RESET = 101, CMD_HARD_RESET = 102, CMD_QUIT = 103,
     CMD_PAUSE = 106, CMD_FDS_BIOS = 107, CMD_IMPORT_GG = 108, CMD_BOOT_GG = 109, CMD_DEFAULT_AVI = 703, CMD_PORT1_NONE = 422, CMD_PORT2_NONE = 423, CMD_FDS_EJECT = 104, CMD_FDS_NEXT_SIDE = 105,
@@ -1001,7 +1001,7 @@ private:
     int speedPercent, stateSlot;
     int tasMode, tasCountdownDigit;
     int mouseX, mouseY, activeMenu, activeSubmenu, screenMode;
-    int controllerTab=0, preferencesTab=0, preferencesPort=0, preferenceFocus=-1, menuKeyboardRow=-1, submenuKeyboardRow=-1;
+    int controllerTab=0, preferencesTab=0, preferencesPort=0, compatibilityPage=0, preferenceFocus=-1, menuKeyboardRow=-1, submenuKeyboardRow=-1;
     bool capturePad=false; int capturePort, captureIndex, selectedCheat, cheatScroll, cheatEditMode, activeTextField;
     uint8_t apuMask;
     std::string romPath, romBase, toastText, currentVideoPath, customAviDirectory;
@@ -1522,6 +1522,7 @@ bool App::loadInputBindings() {
     if (bytes.empty()) return saveInputBindings();
     std::string xml(bytes.begin(), bytes.end());
     for(int i=0;i<3;++i){auto k=xmlTag(xml,"ArcadeKey"+std::to_string(i));if(!k.empty()){try{int v=std::stoi(k);arcadeKeys[i]=(v>=0&&v<512)?v:SDL_SCANCODE_UNKNOWN;}catch(...){arcadeKeys[i]=SDL_SCANCODE_UNKNOWN;}}auto b=xmlTag(xml,"ArcadePad"+std::to_string(i));if(!b.empty())arcadePads[i]=parsePadBinding(b);}
+    ciphernes_set_compatibility_mode(core,xmlTag(xml,"CompatibilityMode")=="1");
     desktop::appearance=std::clamp(std::atoi(xmlTag(xml,"UiAppearance").c_str()),0,2); desktop::statusBar=xmlTag(xml,"UiStatusBar")!="0";
     basicSelection=std::clamp(std::atoi(xmlTag(xml,"BasicSelection").c_str()),0,2);
     for(unsigned i=0;i<basicMap.size();++i){auto token=xmlTag(xml,"BasicKey"+std::to_string(i));if(!token.empty())basicMap[i]=std::clamp(std::atoi(token.c_str()),0,511);}
@@ -1577,6 +1578,7 @@ bool App::saveInputBindings() {
     const char* specialTags[SPECIAL_ACTION_COUNT] = { "SaveState", "LoadState", "ChangeSlot", "Screenshot", "StartRecord", "StopRecord", "Rewind", "FastForward" };
     std::ostringstream xml; xml << "<CipherNES>\r\n"; xml<<"<UiAppearance>"<<desktop::appearance<<"</UiAppearance>\n<UiStatusBar>"<<desktop::statusBar<<"</UiStatusBar>\n";
     for(int i=0;i<3;++i)xml<<"<ArcadeKey"<<i<<">"<<arcadeKeys[i]<<"</ArcadeKey"<<i<<">\n<ArcadePad"<<i<<">"<<padBindingToken(arcadePads[i])<<"</ArcadePad"<<i<<">\n";
+    xml<<"<CompatibilityMode>"<<ciphernes_get_compatibility_mode(core)<<"</CompatibilityMode>\n";
     xml<<"<BasicSelection>"<<basicSelection<<"</BasicSelection>\n";for(unsigned i=0;i<basicMap.size();++i)xml<<"<BasicKey"<<i<<">"<<basicMap[i]<<"</BasicKey"<<i<<">\n";
     for (int port = 0; port < 2; ++port) {
         xml << "\t<Port" << port + 1 << ">\r\n\t  <Controller>\r\n";
@@ -2670,6 +2672,7 @@ void App::openBrowser(int kind) {
 bool App::menuChecked(int command) const {
     if(command==CMD_BASIC_AUTO)return basicSelection==0;if(command==CMD_BASIC_ON)return basicSelection==1;if(command==CMD_BASIC_OFF)return basicSelection==2;if(command==CMD_BASIC_CAPTURE)return basicCapture;if(command==CMD_BASIC_KEYS)return basicOverlay;if(command==CMD_BASIC_REMAP)return basicRemap;
     if(command==CMD_TAPE_PANEL)return tapePanel;if(command==CMD_TAPE_PLAY)return ciphernes_tape_mode(core)==1;if(command==CMD_TAPE_RECORD)return ciphernes_tape_mode(core)==2;
+    if(command==CMD_UI_COMPATIBILITY)return ciphernes_get_compatibility_mode(core)!=0;
     if(command==CMD_UI_STATUS)return desktop::statusBar;
     if(command>=CMD_UI_SYSTEM&&command<=CMD_UI_DARK)return desktop::appearance==command-CMD_UI_SYSTEM;
     if(command==CMD_UI_RGB||command==CMD_UI_COMPOSITE)return requestedCompositeVideo==(command==CMD_UI_COMPOSITE);
@@ -2712,6 +2715,17 @@ void App::dispatchCommand(int command) {
         case CMD_ARCADE_SETTINGS: if(hasArcade()){arcadeCancel();screenMode=SCREEN_ARCADE;arcadeCapture=-1;}break;
         case CMD_PREFERENCES: screenMode=SCREEN_PREFERENCES; preferenceFocus=-1; break;
         case CMD_SHORTCUTS: screenMode=SCREEN_SHORTCUTS; break;
+        case CMD_UI_COMPATIBILITY: {
+            if(tasMode!=TAS_IDLE){toast("STOP TAS FIRST");break;}
+            auto old=ciphernes_active_compatibility_profile(core);
+            ciphernes_set_compatibility_mode(core,!ciphernes_get_compatibility_mode(core));
+            if(old!=ciphernes_active_compatibility_profile(core)){
+                clearRewindHistory();resetAudioQueue(!paused);syncArcade();updateTasMenuState();
+                toast("COMPATIBILITY CHANGED: GAME RESTARTED");
+            }
+            if(!saveInputBindings())toast("COULD NOT SAVE COMPATIBILITY SETTING");
+            break;
+        }
         case CMD_UI_STATUS: desktop::statusBar=!desktop::statusBar;saveInputBindings();break;
         case CMD_UI_SYSTEM: case CMD_UI_LIGHT: case CMD_UI_DARK: desktop::appearance=command-CMD_UI_SYSTEM;saveInputBindings();break;
         case CMD_UI_RGB: case CMD_UI_COMPOSITE: if(!romLoaded){requestedCompositeVideo=command==CMD_UI_COMPOSITE;ciphernes_enable_composite_video(core,requestedCompositeVideo);}break;
@@ -2937,6 +2951,7 @@ void App::editActiveText(const SDL_KeyboardEvent& event) {
     if (target->size() < limit) target->push_back(c);
 }
 
+static int compatibilityPageSize(int,int,int);
 void App::handleKey(const SDL_KeyboardEvent& event) {
     SDL_Scancode key = event.keysym.scancode; bool ctrl = (event.keysym.mod & KMOD_CTRL) != 0;
     if (event.repeat) return;
@@ -2966,6 +2981,11 @@ void App::handleKey(const SDL_KeyboardEvent& event) {
         return;
     }
     if(screenMode==SCREEN_PREFERENCES&&key!=SDL_SCANCODE_ESCAPE){
+        if(preferencesTab==6&&(key==SDL_SCANCODE_N||key==SDL_SCANCODE_P)){
+            int outW=0,outH=0;sdl.GetRendererOutputSize(renderer,&outW,&outH);
+            const int n=ciphernes_compatibility_entry_count(),per=compatibilityPageSize(outW,outH,n),pages=(n+per-1)/per;
+            compatibilityPage=(compatibilityPage+(key==SDL_SCANCODE_N?1:-1)+pages)%pages;return;
+        }
         if(key==SDL_SCANCODE_LEFT||key==SDL_SCANCODE_RIGHT){preferencesTab=(preferencesTab+(key==SDL_SCANCODE_RIGHT?1:6))%7;preferenceFocus=-1;}
         else if(key==SDL_SCANCODE_DOWN||key==SDL_SCANCODE_UP||key==SDL_SCANCODE_TAB){auto items=preferenceItems();const int n=int(items.size());if(n){int direction=(key==SDL_SCANCODE_UP||(key==SDL_SCANCODE_TAB&&(event.keysym.mod&(KMOD_LSHIFT|KMOD_RSHIFT))))?-1:1;if(preferenceFocus<0&&direction<0)preferenceFocus=0;for(int i=0;i<n;++i){preferenceFocus=(preferenceFocus+direction+n)%n;if(items[preferenceFocus].enabled)break;}}}
         else if(key==SDL_SCANCODE_RETURN){auto items=preferenceItems();if(preferenceFocus>=0&&preferenceFocus<int(items.size())&&items[preferenceFocus].enabled)dispatchCommand(items[preferenceFocus].command);}return;
@@ -3120,7 +3140,7 @@ void App::drawGameGenieScreen(int outW, int outH) {
     int by=outH-STATUS_BAR_H-58,bw=std::max(110,(outW-70)/5);const char* buttons[5]={"DECODE","ENCODE","CLEAR","USE IN CHEATS","RETURN"};for(int i=0;i<5;++i){SDL_Rect b={15+i*(bw+8),by,bw,40};drawButton(sdl,renderer,b,buttons[i],pointInRect(mouseX,mouseY,b));}
 }
 
-void App::drawInfoScreen(int outW,int outH){drawPanel(sdl,renderer,{0,MENU_BAR_H,outW,outH-MENU_BAR_H-STATUS_BAR_H},9,15,24);drawText(sdl,renderer,24,MENU_BAR_H+18,"About CipherNES",3,102,196,255);int pw=std::min(820,outW-40),ph=std::min(360,outH-MENU_BAR_H-STATUS_BAR_H-60);SDL_Rect p={(outW-pw)/2,(outH-ph)/2,pw,ph};drawPanel(sdl,renderer,p,12,22,34);int size=std::min(ph-32,pw/2-20);if(logoTexture){SDL_Rect im={p.x+18,p.y+(ph-size)/2,size,size};sdl.RenderCopy(renderer,logoTexture,NULL,&im);}int x=p.x+size+36;drawText(sdl,renderer,x,p.y+55,"CipherNES",3,220,188,255);drawText(sdl,renderer,x,p.y+115,"HodgkinsStudios",2,232,239,245);drawText(sdl,renderer,x,p.y+164,"NES / FAMICOM",2,190,213,229);drawText(sdl,renderer,x,p.y+202,"Version 0.3.7",2,255,204,120);drawText(sdl,renderer,x,p.y+242,"Ubuntu / Linux - MIT",2,174,194,214);SDL_Rect r={20,outH-STATUS_BAR_H-50,outW-40,34};drawButton(sdl,renderer,r,"RETURN",pointInRect(mouseX,mouseY,r));}
+void App::drawInfoScreen(int outW,int outH){drawPanel(sdl,renderer,{0,MENU_BAR_H,outW,outH-MENU_BAR_H-STATUS_BAR_H},9,15,24);drawText(sdl,renderer,24,MENU_BAR_H+18,"About CipherNES",3,102,196,255);int pw=std::min(820,outW-40),ph=std::min(360,outH-MENU_BAR_H-STATUS_BAR_H-60);SDL_Rect p={(outW-pw)/2,(outH-ph)/2,pw,ph};drawPanel(sdl,renderer,p,12,22,34);int size=std::min(ph-32,pw/2-20);if(logoTexture){SDL_Rect im={p.x+18,p.y+(ph-size)/2,size,size};sdl.RenderCopy(renderer,logoTexture,NULL,&im);}int x=p.x+size+36;drawText(sdl,renderer,x,p.y+55,"CipherNES",3,220,188,255);drawText(sdl,renderer,x,p.y+115,"HodgkinsStudios",2,232,239,245);drawText(sdl,renderer,x,p.y+164,"NES / FAMICOM",2,190,213,229);drawText(sdl,renderer,x,p.y+202,"Version 0.3.8",2,255,204,120);drawText(sdl,renderer,x,p.y+242,"Ubuntu / Linux - MIT",2,174,194,214);SDL_Rect r={20,outH-STATUS_BAR_H-50,outW-40,34};drawButton(sdl,renderer,r,"RETURN",pointInRect(mouseX,mouseY,r));}
 
 void App::nsfSelect(int n,bool start){nsfSeekActive=false;if(!isNsf()||!ciphernes_nsf_select_track(core,n))return;paused=!start;nsfInfoDialog=false;resetAudioQueue(!paused&&!muted);nextFrameAt=nowSeconds();updateTitle();}
 void App::nsfAdvance(int delta,bool automatic){int n=ciphernes_nsf_get_track(core)+delta,count=ciphernes_nsf_get_track_count(core);if(automatic&&nsfAutoMode==1)n=ciphernes_nsf_get_track(core);else if(automatic&&nsfAutoMode==2){nsfShuffleState=1664525u*nsfShuffleState+1013904223u;n=count>1?1+int((ciphernes_nsf_get_track(core)-1+1+nsfShuffleState%uint32_t(count-1))%count):1;}if(n<1||n>count){if(!nsfWrap){if(automatic)dispatchCommand(CMD_NSF_STOP);return;}n=n<1?count:1;}nsfSelect(n);}
@@ -3787,6 +3807,95 @@ int App::runDesktopUiSelfTest(){
     click(preferencesNav(w,h,0));click(preferencesRow(w,h,2));check(desktop::appearance==2&&menuChecked(CMD_UI_DARK),"dark theme selected");
     click(preferencesRow(w,h,3));check(!desktop::statusBar,"status bar disabled");desktop::appearance=0;desktop::statusBar=true;loadInputBindings();check(desktop::appearance==2&&!desktop::statusBar,"theme and status bar persisted");
     click(preferencesRow(w,h,1));click(preferencesRow(w,h,3));check(desktop::appearance==1&&desktop::statusBar,"light theme and status bar restored");
+    click(preferencesNav(w,h,6));check(!menuChecked(CMD_UI_COMPATIBILITY),"compatibility starts strict");
+    click(preferencesRow(w,h,3));check(menuChecked(CMD_UI_COMPATIBILITY),"advanced toggle is checked after click");
+    ciphernes_set_compatibility_mode(core,0);loadInputBindings();check(menuChecked(CMD_UI_COMPATIBILITY),"compatibility enabled persists");
+    render();
+    if(const char* exact=std::getenv("CIPHERNES_COMPAT_TEST_ROM")){
+        check(loadRom(exact)&&ciphernes_active_compatibility_profile(core)==1,"desktop normal ROM loader selects Stars SE profile");
+        for(int i=0;i<180;++i)runOneFrame(true);
+        unloadRom();dispatchCommand(CMD_PREFERENCES);click(preferencesNav(w,h,6));
+    }
+    if (const char* image=std::getenv("CIPHERNES_COMPAT_F97_0")) {
+        check(loadRom(image)&&ciphernes_active_compatibility_profile(core)==10,"desktop normal loader: Colour 2001 Streetfighter II (KOF 97)");
+        for(int f=0;f<180;++f)runOneFrame(true);
+        unloadRom();dispatchCommand(CMD_PREFERENCES);click(preferencesNav(w,h,6));
+    }
+    if (const char* image=std::getenv("CIPHERNES_COMPAT_F97_1")) {
+        check(loadRom(image)&&ciphernes_active_compatibility_profile(core)==11,"desktop normal loader: King of Fighters 99 (KOF 97 conversion)");
+        for(int f=0;f<180;++f)runOneFrame(true);
+        unloadRom();dispatchCommand(CMD_PREFERENCES);click(preferencesNav(w,h,6));
+    }
+    {
+        const int oldPage=compatibilityPage;compatibilityPage=0;
+        const int n=ciphernes_compatibility_entry_count(),per=compatibilityPageSize(900,650,n);
+        const auto next=compatibilityPager(900,650,true),back=compatibilityPager(900,650,false);
+        desktopScreenClick(next.x+3,next.y+3,900,650);
+        check(per>0 && per<n && compatibilityPage==1,"compact preferences: next page exposes all remaining profiles");
+        desktopScreenClick(back.x+3,back.y+3,900,650);check(compatibilityPage==0,"compact preferences: back to first profiles");compatibilityPage=oldPage;
+    }
+    if (const char* image=std::getenv("CIPHERNES_COMPAT_DB_0")) {
+        check(loadRom(image)&&ciphernes_active_compatibility_profile(core)==15,"desktop normal loader: Dragon Ball: Shen Long no Nazo (mapper-16 conversion)");
+        for(int f=0;f<180;++f)runOneFrame(true);
+        unloadRom();dispatchCommand(CMD_PREFERENCES);click(preferencesNav(w,h,6));
+    }
+    if (const char* image=std::getenv("CIPHERNES_COMPAT_DB_1")) {
+        check(loadRom(image)&&ciphernes_active_compatibility_profile(core)==16,"desktop normal loader: Dragon Ball: Shen Long no Nazo (alternate conversion)");
+        for(int f=0;f<180;++f)runOneFrame(true);
+        unloadRom();dispatchCommand(CMD_PREFERENCES);click(preferencesNav(w,h,6));
+    }
+    if (const char* image=std::getenv("CIPHERNES_COMPAT_M15_0")) {
+        check(loadRom(image)&&ciphernes_active_compatibility_profile(core)==12,"desktop normal loader: A Chinese Odyssey (mapper-15 conversion)");
+        for(int f=0;f<180;++f)runOneFrame(true);
+        unloadRom();dispatchCommand(CMD_PREFERENCES);click(preferencesNav(w,h,6));
+    }
+    if (const char* image=std::getenv("CIPHERNES_COMPAT_M15_1")) {
+        check(loadRom(image)&&ciphernes_active_compatibility_profile(core)==13,"desktop normal loader: A Chinese Odyssey (alternate conversion)");
+        for(int f=0;f<180;++f)runOneFrame(true);
+        unloadRom();dispatchCommand(CMD_PREFERENCES);click(preferencesNav(w,h,6));
+    }
+    if (const char* image=std::getenv("CIPHERNES_COMPAT_M15_2")) {
+        check(loadRom(image)&&ciphernes_active_compatibility_profile(core)==14,"desktop normal loader: Pocket Monsters Gold (Mars conversion)");
+        for(int f=0;f<180;++f)runOneFrame(true);
+        unloadRom();dispatchCommand(CMD_PREFERENCES);click(preferencesNav(w,h,6));
+    }
+    if (const char* image=std::getenv("CIPHERNES_COMPAT_SUBOR_TEST_ROM")) {
+        check(loadRom(image)&&ciphernes_active_compatibility_profile(core)==9,"desktop normal loader: Subor III archival conversion");
+        for(int f=0;f<180;++f)runOneFrame(true);
+        unloadRom();dispatchCommand(CMD_PREFERENCES);click(preferencesNav(w,h,6));
+    }
+    if (const char* image=std::getenv("CIPHERNES_COMPAT_BIOSENSHI_TEST_ROM")) {
+        check(loadRom(image)&&ciphernes_active_compatibility_profile(core)==8,"desktop normal loader: Bio Senshi Dan archival conversion");
+        for(int f=0;f<180;++f)runOneFrame(true);
+        unloadRom();dispatchCommand(CMD_PREFERENCES);click(preferencesNav(w,h,6));
+    }
+    for(int i=0;i<2;++i){
+        const char* image=std::getenv(i ? "CIPHERNES_COMPAT_TOPSECRET_ALT_TEST_ROM" : "CIPHERNES_COMPAT_TOPSECRET_TEST_ROM");
+        if(!image)continue;
+        check(loadRom(image)&&ciphernes_active_compatibility_profile(core)==6+i,i?"desktop normal loader: Top Secret Chinese alternate":"desktop normal loader: Top Secret Chinese");
+        for(int f=0;f<180;++f)runOneFrame(true);
+        unloadRom();dispatchCommand(CMD_PREFERENCES);click(preferencesNav(w,h,6));
+    }
+    if(const char* jump=std::getenv("CIPHERNES_COMPAT_JUMPY_TEST_ROM")){
+        check(loadRom(jump)&&ciphernes_active_compatibility_profile(core)==5,"desktop normal loader: Jumpy Demo");
+        for(int i=0;i<180;++i)runOneFrame(true);
+        unloadRom();dispatchCommand(CMD_PREFERENCES);click(preferencesNav(w,h,6));
+    }
+    if(const char* chess=std::getenv("CIPHERNES_COMPAT_CHESS_TEST_ROM")){
+        check(loadRom(chess)&&ciphernes_active_compatibility_profile(core)==4,"desktop normal loader: Matrixz Chess");
+        for(int i=0;i<180;++i)runOneFrame(true);
+        unloadRom();dispatchCommand(CMD_PREFERENCES);click(preferencesNav(w,h,6));
+    }
+    for(int phase=1;phase<=2;++phase){
+        const char* var=phase==1?"CIPHERNES_COMPAT_FOLLY1_TEST_ROM":"CIPHERNES_COMPAT_FOLLY2_TEST_ROM";
+        if(const char* file=std::getenv(var)){
+            check(loadRom(file)&&ciphernes_active_compatibility_profile(core)==1+phase,
+                  phase==1?"desktop normal loader: Folly phase 1":"desktop normal loader: Folly phase 2");
+            for(int i=0;i<(phase==1?51:53);++i)runOneFrame(true);
+            unloadRom();dispatchCommand(CMD_PREFERENCES);click(preferencesNav(w,h,6));
+        }
+    }
+    click(preferencesRow(w,h,3));ciphernes_set_compatibility_mode(core,1);loadInputBindings();check(!menuChecked(CMD_UI_COMPATIBILITY),"compatibility disabled persists");
     click(preferencesNav(w,h,4));click(preferencesRow(w,h,1));check(requestedTimingRegion==1,"PAL selected before load");click(preferencesRow(w,h,0));check(requestedTimingRegion==0,"NTSC restored");
     click(preferencesNav(w,h,1));click(preferencesRow(w,h,4));check(requestedCompositeVideo,"composite selected before load");click(preferencesRow(w,h,3));check(!requestedCompositeVideo,"RGB restored");
     click(preferencesNav(w,h,3));click(preferencesRow(w,h,0));check(screenMode==SCREEN_CONTROLLER,"controller configuration opens");

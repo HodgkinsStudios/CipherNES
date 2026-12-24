@@ -1,0 +1,62 @@
+{
+  "tag": "STARTUP042",
+  "previous": "STARTUP041",
+  "headline": "four proved disk-firmware images lacking their required cartridge hardware",
+  "last_qualified_production_engine": "STARTUP037",
+  "prior_capsule_sha256": "96ceb1e4b587dc24e911e32c07784cc0c0a9547dea7eda9e0cd160fc81c16eda",
+  "prior_source_sha256": "cf360c77e25bb82a3af891301d64472343629b3e76442a906ad6faa16612ca01",
+  "expected_prior_counts": {
+    "PASS": 10076,
+    "BAD_ROM": 554,
+    "INCONCLUSIVE": 150,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-000338",
+      "original_filename": "Clu Clu Land (J) (FDS Hack).nes",
+      "sha256": "e50c4f74b1a89257d774453e0697e32bff8b8969041e5b64cad0a5aa6d412a08",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact NES cartridge container boots a copy of Disk System firmware, not a usable standalone game conversion. Its fixed top 8 KiB matches 8,166 of 8,192 bytes of the authenticated BIOS and has the same $EE24 boot vector. Untouched cartridge execution reads the missing disk-status register 321,145 times as open bus and never receives disk data in either cold profile. The independent synthetic FDS-device control confirms the required read/write hardware is absent on the declared NROM board. This verdict is on the standalone cartridge image only, not the original Famicom Disk System disk."
+    },
+    {
+      "stable_id": "M0000-000733",
+      "original_filename": "Ice Climber (J) (FDS Hack).nes",
+      "sha256": "4d6668821a2fdcafa224585a87a35ddd53ccd44f9ef7090f1888a5cb254e3e70",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact NES cartridge container boots a copy of Disk System firmware, not a usable standalone game conversion. Its fixed top 8 KiB matches 8,166 of 8,192 bytes of the authenticated BIOS and has the same $EE24 boot vector. Untouched cartridge execution reads the missing disk-status register 321,145 times as open bus and never receives disk data in either cold profile. The independent synthetic FDS-device control confirms the required read/write hardware is absent on the declared NROM board. This verdict is on the standalone cartridge image only, not the original Famicom Disk System disk."
+    },
+    {
+      "stable_id": "M0000-000744",
+      "original_filename": "Ice Hockey (J) (FDS Hack).nes",
+      "sha256": "34a4eb4ca459f55d213b379af073b5e4cd2e323ce2354d609750b656344a7b36",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact NES cartridge container boots a copy of Disk System firmware, not a usable standalone game conversion. Its fixed top 8 KiB matches 8,166 of 8,192 bytes of the authenticated BIOS and has the same $EE24 boot vector. Untouched cartridge execution reads the missing disk-status register 321,145 times as open bus and never receives disk data in either cold profile. The independent synthetic FDS-device control confirms the required read/write hardware is absent on the declared NROM board. This verdict is on the standalone cartridge image only, not the original Famicom Disk System disk."
+    },
+    {
+      "stable_id": "M0000-001755",
+      "original_filename": "TwinBee (J) (FDS Hack).nes",
+      "sha256": "758340262a62e48517fccb5f53e6dcfa59947ca2b5ac7126f3884e452ad9a3d1",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact NES cartridge container boots a copy of Disk System firmware, not a usable standalone game conversion. Its fixed top 8 KiB matches 8,166 of 8,192 bytes of the authenticated BIOS and has the same $EE24 boot vector. Untouched cartridge execution reads the missing disk-status register 321,145 times as open bus and never receives disk data in either cold profile. The independent synthetic FDS-device control confirms the required read/write hardware is absent on the declared NROM board. This verdict is on the standalone cartridge image only, not the original Famicom Disk System disk."
+    }
+  ],
+  "evidence_files": {
+    "fds-wrapped-four/SAFE_EXACT_FDS_WRAPPED_PROGRAM_EVIDENCE.json": "6dfd0f396f6f059e18ce8107519e81c2b51cf2e1b5e05e16c032ffbd465aa6ef",
+    "fds-wrapped-four/verify_original_fds_dependency.py": "1821b44b045c4627c893e7fe884344d634f3da9375f8983f14aac12ff66fabeb"
+  },
+  "held_summary": "The oddly tagged Super Mario Bros. 2 cartridge has a different program and is not inferred to have this same defect. The independent ordinary-reference sweep remains in progress. No verdict for documented unresolved graphics or protected material. DIAG042 remains preserved and paused.",
+  "checkpoint": "STARTUP042",
+  "counts": {
+    "PASS": 10076,
+    "INCONCLUSIVE": 146,
+    "BAD_ROM": 558,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 149,
+    "LOAD_FAIL": 0
+  }
+}

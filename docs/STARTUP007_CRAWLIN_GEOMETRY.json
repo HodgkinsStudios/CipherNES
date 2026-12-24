@@ -1,0 +1,788 @@
+{
+  "stable_id": "M0017-000005",
+  "sha256": "3d2b711b83e50c4e54b3ca14d23e11e55f3d8296f5675c4310f5a67fb48dec71",
+  "result": "Remain LOAD_FAIL: legacy iNES uses a larger 7-bit PRG address space than the documented physical Super Magic Card, with data outside the 512 KiB chip. This is not proof of corruption or a request to fabricate a board; no physical startup pass.",
+  "board_reference": "https://www.nesdev.org/wiki/Super_Magic_Card",
+  "ines_mapper_reference": "https://www.nesdev.org/wiki/INES_Mapper_017",
+  "program_facts": {
+    "disabled_display_startup": true,
+    "sample_playback": "DMC, audio-only (no title screen authored in the reachable startup loop)",
+    "paired_DMC_data_windows": [
+      "$C000",
+      "$D000"
+    ],
+    "guest_switch_register": "$4506",
+    "guest_IRQ_vector": "$806D",
+    "guest_reset_vector": "$8000",
+    "final_sample_index": 201,
+    "sequence_model": "The loop starts a 4081-byte DMC sample, increments its chunk counter, waits for DMC IRQ, and uses that counter shifted right plus one to write the next 8 KiB bank. On sample 201, the source uses the distinct 897-byte terminal length. No oversized mapper is run.",
+    "expected_chunks": 202,
+    "guest_highest_8k_page": 101,
+    "declared_prg_bytes": 1048576,
+    "physical_prg_bytes": 524288,
+    "over_limit_sample_chunks": 76,
+    "beyond_chip_program_audio_byte_differences_vs_wrap": 305315
+  },
+  "beyond_chip_scope": [
+    {
+      "index": 126,
+      "requested_prg8k_bank": 64,
+      "hardware_6bit_bank": 0,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4062,
+      "intended_data_sha256": "58f11b11a556ea3cf6608e0f2ab73838794f36bdb3d9ab8ab056d29f6dce5dfb",
+      "physical_alias_data_sha256": "d4ecd80bfac05ffd001c9ec6b1fd2de48b8d668909cbe9c0fb8571b167d28c7e"
+    },
+    {
+      "index": 127,
+      "requested_prg8k_bank": 64,
+      "hardware_6bit_bank": 0,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4055,
+      "intended_data_sha256": "120cf52f7daf2e5dabe5d759250700e5d0e2f2ca07ad0fc600b3df2d0def1b69",
+      "physical_alias_data_sha256": "67d4aac1c77edee891605bc497d33b50ef0d6f5a03036886fa686ce5b94ea81e"
+    },
+    {
+      "index": 128,
+      "requested_prg8k_bank": 65,
+      "hardware_6bit_bank": 1,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4020,
+      "intended_data_sha256": "1db8b93e082e241f8556be24d664afb16a49c7dc58fe2bc198dd83219328b9fd",
+      "physical_alias_data_sha256": "54c9552ef2e69af6e88f9daf7ba4457b9cd5250fd28ba22e013b67ce90532065"
+    },
+    {
+      "index": 129,
+      "requested_prg8k_bank": 65,
+      "hardware_6bit_bank": 1,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4004,
+      "intended_data_sha256": "a82c3b9627de7efb3205d38f20fe135ee86234d6b47879436df91dd130ddc754",
+      "physical_alias_data_sha256": "608dcc7a384f10d291577d120c3b1bf07bc9593a6737b58a11edbb7ac1266535"
+    },
+    {
+      "index": 130,
+      "requested_prg8k_bank": 66,
+      "hardware_6bit_bank": 2,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4066,
+      "intended_data_sha256": "888b0ad6b068299f5c238eaf3579c8c81906cafe797e9ad09937a33b10c7cd93",
+      "physical_alias_data_sha256": "2890d37c9b8288676aae77b4731679f5e02c052a1b85d6523e14654c3886f8da"
+    },
+    {
+      "index": 131,
+      "requested_prg8k_bank": 66,
+      "hardware_6bit_bank": 2,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4033,
+      "intended_data_sha256": "a6a65aaf73545b2ff892ae74fcdd74cc71e06c5b16afd9ab6459508c5824f727",
+      "physical_alias_data_sha256": "935dc00124ff8d8e3b80365fb5037cbd1686cc3684eb26d2647b8678d40a01dc"
+    },
+    {
+      "index": 132,
+      "requested_prg8k_bank": 67,
+      "hardware_6bit_bank": 3,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4072,
+      "intended_data_sha256": "4c4e4a5adb9eeead60967e3065db973df833bf3e269effe4182d66468d63f357",
+      "physical_alias_data_sha256": "7a7eb5d4c753b8a5fdfd49e5e9b8eb498ba978557c3d4a4c0aadfb499c3a2d1e"
+    },
+    {
+      "index": 133,
+      "requested_prg8k_bank": 67,
+      "hardware_6bit_bank": 3,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4060,
+      "intended_data_sha256": "5d1495f686907915fb8200d39850942a965b1cae3d88541f426e853ed17a7efd",
+      "physical_alias_data_sha256": "9bb571065e903f810a27eb266dd2d92697ed44a8051e6a75e39f87d8b6a500e0"
+    },
+    {
+      "index": 134,
+      "requested_prg8k_bank": 68,
+      "hardware_6bit_bank": 4,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4061,
+      "intended_data_sha256": "82873bc1dfdc235b621409d539e0db5fcd556038332694873e5a347c903d0c77",
+      "physical_alias_data_sha256": "450a2c0892f9932181146a6be13b288dee462d3586a337acd2b92783b929d9e4"
+    },
+    {
+      "index": 135,
+      "requested_prg8k_bank": 68,
+      "hardware_6bit_bank": 4,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4066,
+      "intended_data_sha256": "1877e60fd7ac938470c9c4f09bfa2ff10c494651e3a73dd440b641f36711d089",
+      "physical_alias_data_sha256": "785a714d1680787fd7be1566d31f8810e5d5d05f83f5233ca2826df46a0212d9"
+    },
+    {
+      "index": 136,
+      "requested_prg8k_bank": 69,
+      "hardware_6bit_bank": 5,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4067,
+      "intended_data_sha256": "33037645c0afbfbdedddf8c13293247be0cb364e809b281cae82cadd3e3f8f1f",
+      "physical_alias_data_sha256": "86a32e940b7eff028301b2cb5f81141ea9fd97b7fab4d75e133fdb912712f5f6"
+    },
+    {
+      "index": 137,
+      "requested_prg8k_bank": 69,
+      "hardware_6bit_bank": 5,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4064,
+      "intended_data_sha256": "3dc07ad12075b4b16eedd333b086da8bc09266735372aa1f473f9aa89fa90945",
+      "physical_alias_data_sha256": "0ee8e4f5cf95fe7e48114f5c3374e250fceb4a6366e5163d505e06b21432536d"
+    },
+    {
+      "index": 138,
+      "requested_prg8k_bank": 70,
+      "hardware_6bit_bank": 6,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4062,
+      "intended_data_sha256": "725d1de67b8ea57fa9c896fe0dee744d1aa5cac5abc0a855afa021b8e6674a02",
+      "physical_alias_data_sha256": "eecd8fc5c291264a41c5605c8238095c81bffbba26fad908c0520f30b97d7a0d"
+    },
+    {
+      "index": 139,
+      "requested_prg8k_bank": 70,
+      "hardware_6bit_bank": 6,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4052,
+      "intended_data_sha256": "279dad7b9db10e5bcf434f84d38cf4aef9bfae4d3b19d00dafc8881e1e799c4b",
+      "physical_alias_data_sha256": "79bd6aacbc3455c3bd6d3cc20c10f8e2f6938be301fbc2e90a3b0548f2253dc8"
+    },
+    {
+      "index": 140,
+      "requested_prg8k_bank": 71,
+      "hardware_6bit_bank": 7,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4069,
+      "intended_data_sha256": "b3ded6f854123f5dd2c2ba6ae81b24880bc0d6ae0138c887153c25c39f53b84c",
+      "physical_alias_data_sha256": "8445a81344eae001d31678132d79138bde1b883cf2a8919210b05c2644235670"
+    },
+    {
+      "index": 141,
+      "requested_prg8k_bank": 71,
+      "hardware_6bit_bank": 7,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4067,
+      "intended_data_sha256": "c6652fa879e56fc3b0a51fa06abeb20203f559d568f0af20d440c2c417c2b9f8",
+      "physical_alias_data_sha256": "fbf50e7a53f85baeeabb35522ce765a1299f4c993c9e27be9f89e5142c674c72"
+    },
+    {
+      "index": 142,
+      "requested_prg8k_bank": 72,
+      "hardware_6bit_bank": 8,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4059,
+      "intended_data_sha256": "e1493095cecb8985197d47bad2ae95a72e4b8f51aad100b74ac6e066ae7676e5",
+      "physical_alias_data_sha256": "183ceb56eef47043e4105b4d0f890b66e6b1ca2fcfc00e1ce72f88bca18574f0"
+    },
+    {
+      "index": 143,
+      "requested_prg8k_bank": 72,
+      "hardware_6bit_bank": 8,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4069,
+      "intended_data_sha256": "9329234ff3568df9e7b6a8ffbd1fbb81ea843bbf44e29b470b7b6335d1e35558",
+      "physical_alias_data_sha256": "14db56bad4632358ad725d1966c785bdfce114ab9e9f12ff2c68fe681731fd75"
+    },
+    {
+      "index": 144,
+      "requested_prg8k_bank": 73,
+      "hardware_6bit_bank": 9,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4061,
+      "intended_data_sha256": "32ef709b0fcc97d40bc483db373dcf8d0ab2c45c6f5c2e93a15a9739c34b5acc",
+      "physical_alias_data_sha256": "ef0a637944cee4a948456eda70b156fad74e60784d26fa414a6be748650ab8af"
+    },
+    {
+      "index": 145,
+      "requested_prg8k_bank": 73,
+      "hardware_6bit_bank": 9,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4062,
+      "intended_data_sha256": "f66298267967fc2e032a6e590f378b81399e8e2b2060899046392709086a459e",
+      "physical_alias_data_sha256": "879207fd9d21998d1368bcc42fe2b29206dbd9d5723601bc24c37318b5208119"
+    },
+    {
+      "index": 146,
+      "requested_prg8k_bank": 74,
+      "hardware_6bit_bank": 10,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4065,
+      "intended_data_sha256": "3a7ab11c85a708164c4c540e2e06cba72065044dc51a71032f74a0f5b6417428",
+      "physical_alias_data_sha256": "d31441e68f7f1aeafe1522e6662a971d9b32e1d501cc0f2df4da71751cc5c0a0"
+    },
+    {
+      "index": 147,
+      "requested_prg8k_bank": 74,
+      "hardware_6bit_bank": 10,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4068,
+      "intended_data_sha256": "7300d836765f9234ac2d1a2f633624f66af02b05b6c4edfc1996c833a0b58013",
+      "physical_alias_data_sha256": "38bff75ff6f24bd401d159efaf95887b52b91c124f6d92796873748bae35f2ef"
+    },
+    {
+      "index": 148,
+      "requested_prg8k_bank": 75,
+      "hardware_6bit_bank": 11,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4067,
+      "intended_data_sha256": "49f2b886efe9d0d3c004838e81ae83572ba759fa11ad04ad83babb3ab0ff5e48",
+      "physical_alias_data_sha256": "777ffb1c8e7e8d22a7a7e6e7d3586395f2ab7fde0ebd9d03edd49f2937f15683"
+    },
+    {
+      "index": 149,
+      "requested_prg8k_bank": 75,
+      "hardware_6bit_bank": 11,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4045,
+      "intended_data_sha256": "c1fabd683e953d6bf85664d209116dcbb0da94f15368debdfbd45b52647f6726",
+      "physical_alias_data_sha256": "e604091626c01ca590daedf2ef768ed17108bad08b05229a1105fef766556cfa"
+    },
+    {
+      "index": 150,
+      "requested_prg8k_bank": 76,
+      "hardware_6bit_bank": 12,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4059,
+      "intended_data_sha256": "670c906d9f60207ded735b9b67ec14e4da724221eb7566cd9c9a37fcf7e33b94",
+      "physical_alias_data_sha256": "545c327e0d6981305e64c41152bfa675d01506f73af4419b9c30c81933098a30"
+    },
+    {
+      "index": 151,
+      "requested_prg8k_bank": 76,
+      "hardware_6bit_bank": 12,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4060,
+      "intended_data_sha256": "662d283854455020010b6d6c6ecdf0b6f83229b6d25718dda4942b58b238f49c",
+      "physical_alias_data_sha256": "0f3a840b644081f520325b9c2de997ee62e15108da8765c80f8c3fc3f7e24fdc"
+    },
+    {
+      "index": 152,
+      "requested_prg8k_bank": 77,
+      "hardware_6bit_bank": 13,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4057,
+      "intended_data_sha256": "02ad4362ac4a206e1548f5108f7ebbc9b7a59c278cc6f60f42aecac6deb5938e",
+      "physical_alias_data_sha256": "090ef2f3f3a73dbfe819bccea4faa1e5f8fb886754d8c586c4765897ead494e3"
+    },
+    {
+      "index": 153,
+      "requested_prg8k_bank": 77,
+      "hardware_6bit_bank": 13,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4062,
+      "intended_data_sha256": "36e531af70b7fe560497915be10b40d17d614754aeba2db9dc3a4fd9aac14639",
+      "physical_alias_data_sha256": "b3953a95d2a82ab7954eda5ed2ff98fdc11f98982c1feb311049b14cdc8469bf"
+    },
+    {
+      "index": 154,
+      "requested_prg8k_bank": 78,
+      "hardware_6bit_bank": 14,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4065,
+      "intended_data_sha256": "70c245d394de07e52cda133859d39e5fe755affb8dba647f7ea49f8f41a0de2d",
+      "physical_alias_data_sha256": "cf2eef7551922523a1b00cb4a118534ef74844de00cc94c20617a4a462c63cf8"
+    },
+    {
+      "index": 155,
+      "requested_prg8k_bank": 78,
+      "hardware_6bit_bank": 14,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4056,
+      "intended_data_sha256": "7ffe697d90c69e3e38a7ba31869b5259dacdc8662ab6addf554f55cfa8edfdb0",
+      "physical_alias_data_sha256": "9b8270b1af9e43bc9436d6f70043e650be22ec7c7d50300defa1bf548d38267e"
+    },
+    {
+      "index": 156,
+      "requested_prg8k_bank": 79,
+      "hardware_6bit_bank": 15,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4063,
+      "intended_data_sha256": "66ac26a4f2faea54c0e9c9b0bac617216652c392bab1c6d76efcaa5339f5e84e",
+      "physical_alias_data_sha256": "ec871dcc2f3a9f5cd854005c5b54bdc6ce339ef9d89c56d1f7bd2151aefb68ac"
+    },
+    {
+      "index": 157,
+      "requested_prg8k_bank": 79,
+      "hardware_6bit_bank": 15,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4060,
+      "intended_data_sha256": "566664d5fdcd30538be7f9a6d064bff577f3f4e398519159393d9814a4c196ff",
+      "physical_alias_data_sha256": "2a7504baf991d97d83998c9cd3965308ff0794755eb7a485a30f9e21d3a9bbda"
+    },
+    {
+      "index": 158,
+      "requested_prg8k_bank": 80,
+      "hardware_6bit_bank": 16,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4069,
+      "intended_data_sha256": "97d7b644baa76b29596aff534e979e76771abfdb4ccf9f1c884909f9fe7850a8",
+      "physical_alias_data_sha256": "0fa7d7080d06b39a62b4b9e831d7b501cbcfe7699563f2c87d76be63729f36b1"
+    },
+    {
+      "index": 159,
+      "requested_prg8k_bank": 80,
+      "hardware_6bit_bank": 16,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4042,
+      "intended_data_sha256": "67863334b9786e90b6a7e46c1aa701c4ebcc582f7c2e12c03c183dab280b2ea0",
+      "physical_alias_data_sha256": "11f71ad2600385b4d1f21599645d47589a1bc1e20234ebcc2875044ee7de595b"
+    },
+    {
+      "index": 160,
+      "requested_prg8k_bank": 81,
+      "hardware_6bit_bank": 17,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4062,
+      "intended_data_sha256": "063c1e5e9d72469dd421c2b88ad40823ca32bf673682a13817f970095641efcc",
+      "physical_alias_data_sha256": "b1d182c0234675e683438a3457d034b7e761c44b0f3c48208c7748b5d6e41432"
+    },
+    {
+      "index": 161,
+      "requested_prg8k_bank": 81,
+      "hardware_6bit_bank": 17,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4062,
+      "intended_data_sha256": "2cdea0431d2d05497334c2075aa76d4e9b7ade377e219a9deb76bd64985a8363",
+      "physical_alias_data_sha256": "ac50c884c13b57a96deef079556b66cdfc0676b7d9781ca86e2889217211cb80"
+    },
+    {
+      "index": 162,
+      "requested_prg8k_bank": 82,
+      "hardware_6bit_bank": 18,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4061,
+      "intended_data_sha256": "a67c7ea1969961e041c3fff4218e2c5b7e040f29bccf3e3e2fab83344d521dd4",
+      "physical_alias_data_sha256": "3e4d5a50b30dfddc1dd8458e53e5881f5df639c92cf23c5679980a800513bbf3"
+    },
+    {
+      "index": 163,
+      "requested_prg8k_bank": 82,
+      "hardware_6bit_bank": 18,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4063,
+      "intended_data_sha256": "925d9ae1b80da1e8e7f1918086c461c291ead5cac2462e66805d914d23394fe3",
+      "physical_alias_data_sha256": "db52e4613c087b0e5b8c62be56c23a1a97f4396ffc31784f8b237d3608d792d5"
+    },
+    {
+      "index": 164,
+      "requested_prg8k_bank": 83,
+      "hardware_6bit_bank": 19,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4063,
+      "intended_data_sha256": "096a07a9c45b848d0667fe9e93202fbd8439c261dc3153eaf33aecfc2fcf6f05",
+      "physical_alias_data_sha256": "bcc0aeae40453ada601ae1415b72034bb05bec9a07f890c9e18f86d5a0df3167"
+    },
+    {
+      "index": 165,
+      "requested_prg8k_bank": 83,
+      "hardware_6bit_bank": 19,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4062,
+      "intended_data_sha256": "0b54f1399f18f214b58b3064d34d74406021071ea1d552fce15794aa7df0d965",
+      "physical_alias_data_sha256": "848bb1e4026e974507ccdc5f04c415786ff8b6e6979f62c9d2fabeacde5b4735"
+    },
+    {
+      "index": 166,
+      "requested_prg8k_bank": 84,
+      "hardware_6bit_bank": 20,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4053,
+      "intended_data_sha256": "02b4f1b572290dd86dafe7f93de06796ea16856a5000c7d115ee2ffb57d19752",
+      "physical_alias_data_sha256": "b9782b1b35242bc399f35d450dbb169498370aad5d7377b5e707c89c43a18b9a"
+    },
+    {
+      "index": 167,
+      "requested_prg8k_bank": 84,
+      "hardware_6bit_bank": 20,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4070,
+      "intended_data_sha256": "74eeba98982cbffa9042837118259a6f1189b7440a5d25595242df65f9fb13c5",
+      "physical_alias_data_sha256": "c54f8660dcf2cbb2dfd682ffcb41d205431a63d3e7f72793fec1d84a35e0a59b"
+    },
+    {
+      "index": 168,
+      "requested_prg8k_bank": 85,
+      "hardware_6bit_bank": 21,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4064,
+      "intended_data_sha256": "706f695127dd1e8077c09262021e905e6182236b57b06d260f727c7613a9d059",
+      "physical_alias_data_sha256": "b342e23ef8a8800ad2197a7607103c9eb1b17f6f2618bb792bcbfb4c63474ece"
+    },
+    {
+      "index": 169,
+      "requested_prg8k_bank": 85,
+      "hardware_6bit_bank": 21,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4067,
+      "intended_data_sha256": "fed7f8513a213bd59eb2d905e1558e0043c7f91c8854d5e78e27c1e7440ba875",
+      "physical_alias_data_sha256": "74a5e28fc2f20df52e7b6e13db2dccee8d3b6b8f9fa0b298c7875d80d45770cf"
+    },
+    {
+      "index": 170,
+      "requested_prg8k_bank": 86,
+      "hardware_6bit_bank": 22,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4065,
+      "intended_data_sha256": "bca22e0bcdf9cad539c119659766efa0e10e2785ab703563702fc299ed760781",
+      "physical_alias_data_sha256": "79a3706bbff5e52703617ef134e0e6e3e08fdee93d9069bc5f28251cae628a2b"
+    },
+    {
+      "index": 171,
+      "requested_prg8k_bank": 86,
+      "hardware_6bit_bank": 22,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4061,
+      "intended_data_sha256": "e4c3a1fd60a61641b60b864fbb915deb4f93b40c1f6ef094e34bfb68c79e6d97",
+      "physical_alias_data_sha256": "adc1e4a243e46518f80289e9a24b8e2c3dcd8a87c82b94a1341f96007a6581e2"
+    },
+    {
+      "index": 172,
+      "requested_prg8k_bank": 87,
+      "hardware_6bit_bank": 23,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4055,
+      "intended_data_sha256": "4af3410dfc5d6b9b3f4c4c3ffe27b1d710b09e54cc36804027dff72d17a35f2a",
+      "physical_alias_data_sha256": "e719e5032640c3a1377ea6a5234f902e62136bd538904e1adfb5708d672aa3eb"
+    },
+    {
+      "index": 173,
+      "requested_prg8k_bank": 87,
+      "hardware_6bit_bank": 23,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4063,
+      "intended_data_sha256": "3231a9acdfdb3b8730d2d839662622127f13f7f7362b394546ce9b66e7567c5a",
+      "physical_alias_data_sha256": "a5e1cef44efdd2cb526eb1271059087da0b99d41b0f4b05a518bd10724ba841d"
+    },
+    {
+      "index": 174,
+      "requested_prg8k_bank": 88,
+      "hardware_6bit_bank": 24,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4052,
+      "intended_data_sha256": "960ae4eef95bf6e2ad9de8303b8f0fb054df6ab830ef46f8709bc906d1afac7d",
+      "physical_alias_data_sha256": "58c69c830348560f717fcd4de898d40fb3a250c39efc0a66aae8cb7c8ef3a277"
+    },
+    {
+      "index": 175,
+      "requested_prg8k_bank": 88,
+      "hardware_6bit_bank": 24,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4057,
+      "intended_data_sha256": "16e27364a5a608fd0451d40bb710e34ddb973039e736c034d8eb9a954392b38b",
+      "physical_alias_data_sha256": "8c511fc9504ead3fc79bc28bf0e2c4bd1f88882e79b9d7c295e69f74f07acf58"
+    },
+    {
+      "index": 176,
+      "requested_prg8k_bank": 89,
+      "hardware_6bit_bank": 25,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4064,
+      "intended_data_sha256": "eb2cc50663cbbf5ffeb174ae27fc99eb3d43f32fdd614085393b5d51ac448404",
+      "physical_alias_data_sha256": "a51ed285af846c9e50a0d5fecc8d66082bbd5fa4ebe0964ddc87b47103e9715d"
+    },
+    {
+      "index": 177,
+      "requested_prg8k_bank": 89,
+      "hardware_6bit_bank": 25,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4060,
+      "intended_data_sha256": "a2424eb4453734632c63ed9370f2173a82975b3ca9bf594a53aebb12fbf45c84",
+      "physical_alias_data_sha256": "95d576a9045c341971b4855ab2aac04305dfe64e68256f32c3d6c236f6116a9f"
+    },
+    {
+      "index": 178,
+      "requested_prg8k_bank": 90,
+      "hardware_6bit_bank": 26,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4071,
+      "intended_data_sha256": "d4ce223e2d3deb2b8eff7458699f4e355db6b0c857045c73719b0e1dc6200618",
+      "physical_alias_data_sha256": "a9b4b22298b0294d5c372320aa93341b7dfbf49e87378ca99f7df654803d81e5"
+    },
+    {
+      "index": 179,
+      "requested_prg8k_bank": 90,
+      "hardware_6bit_bank": 26,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4062,
+      "intended_data_sha256": "809b8938bfad63c16459f5a10b0bc7f571aadd80fdaf672cfdd7b6ddc48aa0d4",
+      "physical_alias_data_sha256": "adbd9034a46b5f35c693f76ff84ed9321defc400c442434d8520955d8d0d4209"
+    },
+    {
+      "index": 180,
+      "requested_prg8k_bank": 91,
+      "hardware_6bit_bank": 27,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4065,
+      "intended_data_sha256": "22da19755916af927fda14951ca959e0ed4eeef75a841470557263233de608e4",
+      "physical_alias_data_sha256": "b7afa082e3c0eac81fad973a94f4c64010a704b1c21ecc59c90c11c8c6efa584"
+    },
+    {
+      "index": 181,
+      "requested_prg8k_bank": 91,
+      "hardware_6bit_bank": 27,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4055,
+      "intended_data_sha256": "cce056d3bc7acc8e8ccdce5b4b00e3f31ecf2b97d1af11b90aefce4f5f9cd439",
+      "physical_alias_data_sha256": "31e8a9e08b17acfd7be3f5df66df7f1e50450e7066878cfb12b821e4b8dbcdcd"
+    },
+    {
+      "index": 182,
+      "requested_prg8k_bank": 92,
+      "hardware_6bit_bank": 28,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4062,
+      "intended_data_sha256": "d793d3c4b71b2c3c9d0cb41000466a00274f1c89065b428073b89d2cc8897a15",
+      "physical_alias_data_sha256": "0c06e75f37ac7b9dd1596c5ea4e091caaeec0e32b4c485ecdaf87d21f1e74044"
+    },
+    {
+      "index": 183,
+      "requested_prg8k_bank": 92,
+      "hardware_6bit_bank": 28,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4065,
+      "intended_data_sha256": "25924c5e4b0fee292454428c786cdc1eb6ea5f23d54a3432c632c05e0ca34662",
+      "physical_alias_data_sha256": "6dd9bbc979ec84b4ffbba5bcc91486cfb08dd9853cfd9a9b3775e413bb703531"
+    },
+    {
+      "index": 184,
+      "requested_prg8k_bank": 93,
+      "hardware_6bit_bank": 29,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4065,
+      "intended_data_sha256": "ad9bc0ac42ffe7d278fdf74109ca4baa8d2b1448ae1bdb4ce2fb4ba87adf6301",
+      "physical_alias_data_sha256": "41dfbcbd812b90da63d664ec0868a42a6ce2a42d99fdf791585e82377640fa2f"
+    },
+    {
+      "index": 185,
+      "requested_prg8k_bank": 93,
+      "hardware_6bit_bank": 29,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4063,
+      "intended_data_sha256": "bda4b23bd4277adf38605877d013b415e63f6524417de0c61d88f947a4699a3c",
+      "physical_alias_data_sha256": "88fdf50f9291cf941615e9574ec534f3a2f14858c91d2a72f3ccca61c5832119"
+    },
+    {
+      "index": 186,
+      "requested_prg8k_bank": 94,
+      "hardware_6bit_bank": 30,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4061,
+      "intended_data_sha256": "fdb9cefd204ef3d3bc75b1cdeca5160b30ea87208e1370ff2122a710038de536",
+      "physical_alias_data_sha256": "d8cc6205393cb5fa8b7f7acd5a3d61228a031d9394b83d3bd535387c4e88aebc"
+    },
+    {
+      "index": 187,
+      "requested_prg8k_bank": 94,
+      "hardware_6bit_bank": 30,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4063,
+      "intended_data_sha256": "76c037286bc49ce87205b4c65d931503f015e79f4f70a84d65def485a02c12ae",
+      "physical_alias_data_sha256": "98789603a85ff96dad2c8160e5c99c36500df053941ebc48bdb0969245c86d2b"
+    },
+    {
+      "index": 188,
+      "requested_prg8k_bank": 95,
+      "hardware_6bit_bank": 31,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4065,
+      "intended_data_sha256": "176ad84bd141ebd0341cc0f41925d5241540394e585414ab34b25e9720474544",
+      "physical_alias_data_sha256": "20d3abc19bc293c57eefc64ebd390d0b5846126a07361541885596467df45c7b"
+    },
+    {
+      "index": 189,
+      "requested_prg8k_bank": 95,
+      "hardware_6bit_bank": 31,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4055,
+      "intended_data_sha256": "1a1ab7d03227a188ab4e4fa4678e01fa3f3c1b91ca570a42e63b37de7ee3a119",
+      "physical_alias_data_sha256": "e42b71fd3b9df1885942d67c48f3d01030b187890865023b8cccfa02143c8592"
+    },
+    {
+      "index": 190,
+      "requested_prg8k_bank": 96,
+      "hardware_6bit_bank": 32,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4063,
+      "intended_data_sha256": "6e3e53ea4ec3cac375602d26828eb826e08291afb6f63e7740032ce9736c359b",
+      "physical_alias_data_sha256": "f44820d8d73a56a4cfcf94a9de74c3169d82a6fd059abf59781207059a12a3da"
+    },
+    {
+      "index": 191,
+      "requested_prg8k_bank": 96,
+      "hardware_6bit_bank": 32,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4061,
+      "intended_data_sha256": "475e9415f9787864afdd605ae319c4314386bba4055d9e993abef210c027a20e",
+      "physical_alias_data_sha256": "325e3ba4f4133c2dfb1192ce554bc9424fdc7610c20e9f6c0367c68f3faf41ab"
+    },
+    {
+      "index": 192,
+      "requested_prg8k_bank": 97,
+      "hardware_6bit_bank": 33,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4066,
+      "intended_data_sha256": "af9fd1de53ef8b1ddbfc229e7cfe5a562af47bb40d36f95da7dde9419682d23e",
+      "physical_alias_data_sha256": "4cab1194f40b837ffb0b5331cf77516df0e41625404bfb86fe48d410b776ab55"
+    },
+    {
+      "index": 193,
+      "requested_prg8k_bank": 97,
+      "hardware_6bit_bank": 33,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4059,
+      "intended_data_sha256": "34a38817b1eb6591eee555dc7a0ae6a2e339c19d4306220e7148325ecf8e1bf8",
+      "physical_alias_data_sha256": "160d18a44928adc8d563d81000a7cd808d3f5e66a9f6c0708680502e1173c162"
+    },
+    {
+      "index": 194,
+      "requested_prg8k_bank": 98,
+      "hardware_6bit_bank": 34,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4053,
+      "intended_data_sha256": "c36bc4192310a5ac1697f4a4844ae7aa574d075d3d7260a48d2c330c3c1029c1",
+      "physical_alias_data_sha256": "df283d60477049d14e1ff4cbf8093525f5e56ee6c529bf66168bdbb20905b56f"
+    },
+    {
+      "index": 195,
+      "requested_prg8k_bank": 98,
+      "hardware_6bit_bank": 34,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4054,
+      "intended_data_sha256": "555e0bd893cd1cbbb341704060546aada6d58ff75484b71b8c711b26274f87b0",
+      "physical_alias_data_sha256": "87f0ba586bfaa7f9ccce666d4a0ceb9b1542e96560fa5f7eaea7dc631185423a"
+    },
+    {
+      "index": 196,
+      "requested_prg8k_bank": 99,
+      "hardware_6bit_bank": 35,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4070,
+      "intended_data_sha256": "b9595368b8bf02c859e849ff17f13840599ed481fb2773af6eb13c8b693f8b5c",
+      "physical_alias_data_sha256": "325ef2ed880cbb734f3b83c3509db74fe90f477016990553de94cb216dadf181"
+    },
+    {
+      "index": 197,
+      "requested_prg8k_bank": 99,
+      "hardware_6bit_bank": 35,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4030,
+      "intended_data_sha256": "90a031ab98d3d53bdb46497ba96644b972a297e9848e7fff1d0687ccf430a4f9",
+      "physical_alias_data_sha256": "629a7e90d317fac516e515adb461d24d52f113ed531cbd4630c46831dda34d1d"
+    },
+    {
+      "index": 198,
+      "requested_prg8k_bank": 100,
+      "hardware_6bit_bank": 36,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4050,
+      "intended_data_sha256": "16d346d6223a254662f346217ef4d7e265e763a26d4f637aa98a86f9bb5a81da",
+      "physical_alias_data_sha256": "8aa0f85a8c338be05a9e699dc6ce62f8f1881a657d17d09faf9a1af9062c45d8"
+    },
+    {
+      "index": 199,
+      "requested_prg8k_bank": 100,
+      "hardware_6bit_bank": 36,
+      "cpu_data_address": "$d000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4053,
+      "intended_data_sha256": "b6ffa6b7babe751fb222d2c0ddd812f6aaa0dbeddf67ef02798a90ac487c3ef1",
+      "physical_alias_data_sha256": "ec8a61bd9a244b693823fef706e8baa657f7d9d9828ae6e99e1e7f0762f02da2"
+    },
+    {
+      "index": 200,
+      "requested_prg8k_bank": 101,
+      "hardware_6bit_bank": 37,
+      "cpu_data_address": "$c000",
+      "bytes": 4081,
+      "comparison_byte_differences": 4042,
+      "intended_data_sha256": "a0710adf06fe4366ffd8695c85214060a8fe03fea03c0d78cba81d5125273725",
+      "physical_alias_data_sha256": "feaab1ee50c59acd7d29756718ac08b368e689f3ae6d3cc08624635acf48dfd2"
+    },
+    {
+      "index": 201,
+      "requested_prg8k_bank": 101,
+      "hardware_6bit_bank": 37,
+      "cpu_data_address": "$d000",
+      "bytes": 897,
+      "comparison_byte_differences": 889,
+      "intended_data_sha256": "9172193626ae7f209483d8fb3da035092bff1d989f7c084b87358519a827f057",
+      "physical_alias_data_sha256": "882b5a14c409e0c45b48ec015572692140a42edace7996b29d017ca743ff1c1a"
+    }
+  ]
+}

@@ -37,6 +37,13 @@ struct Bus {
     bool cartridgeUsesCpuClock = false;
     bool cartridgeUsesPpuClock = false;
     bool cartridgeCanAssertIrq = false;
+    // Terminal M2 write, only for measured home MMC1 / Color Dreams hardware.
+    // Kept in the existing alignment gap; never shared by different machines.
+    bool boardWriteClockWindow = false;
+    uint8_t pendingBoardData = 0;
+    bool pendingBoardWrite = false;
+    uint16_t pendingBoardAddress = 0;
+
 
     // PPU (register-level + simple software frame renderer)
     PPU2C02 ppu;

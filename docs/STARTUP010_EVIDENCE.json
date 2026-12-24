@@ -1,0 +1,398 @@
+{
+  "scope": "Only proof-backed exact start/equivalent and original layout defects change the register. Partial screens are not a pass. All original ROM/media data stay private and unedited.",
+  "rampage_scoped_start": {
+    "original": "M0000-001324",
+    "sha256": "934a4467b718bfd652c249ea110c921b25303bcfed284192514a3b0876137440",
+    "retail_control": "M0004-001609",
+    "retail_sha256": "92ac741c65bfd056f164113a61bfa2340070e2c4e0cad8d78edf0e6ee7e04415",
+    "input_frames": [
+      "201:5:16",
+      "401:5:16",
+      "521:5:128",
+      "751:42:1"
+    ],
+    "frame_comparisons": [
+      {
+        "frame": 150,
+        "original_sha256": "83be013814354a9688b2fceaed27ec94233de78449aea796ee0a7d89d7f750b9",
+        "control_sha256": "8846bbe889695d16fff9cd8dd04654c138b62c1c05003fee6a376ccf499bcbf2",
+        "rgb32_different_pixels": 2985,
+        "original_distinct_rgb32": 7
+      },
+      {
+        "frame": 240,
+        "original_sha256": "c02a7a91e73d4afa1cab1abd58bc79659b2fe40e92546db0a8c04d63ba7b8755",
+        "control_sha256": "c02a7a91e73d4afa1cab1abd58bc79659b2fe40e92546db0a8c04d63ba7b8755",
+        "rgb32_different_pixels": 0,
+        "original_distinct_rgb32": 6
+      },
+      {
+        "frame": 300,
+        "original_sha256": "c02a7a91e73d4afa1cab1abd58bc79659b2fe40e92546db0a8c04d63ba7b8755",
+        "control_sha256": "c02a7a91e73d4afa1cab1abd58bc79659b2fe40e92546db0a8c04d63ba7b8755",
+        "rgb32_different_pixels": 0,
+        "original_distinct_rgb32": 6
+      },
+      {
+        "frame": 360,
+        "original_sha256": "c02a7a91e73d4afa1cab1abd58bc79659b2fe40e92546db0a8c04d63ba7b8755",
+        "control_sha256": "c02a7a91e73d4afa1cab1abd58bc79659b2fe40e92546db0a8c04d63ba7b8755",
+        "rgb32_different_pixels": 0,
+        "original_distinct_rgb32": 6
+      },
+      {
+        "frame": 480,
+        "original_sha256": "85aa06f6d24c34d9ec541ea6dfdb284ba741366c55ecb61831dff4bc07703841",
+        "control_sha256": "85aa06f6d24c34d9ec541ea6dfdb284ba741366c55ecb61831dff4bc07703841",
+        "rgb32_different_pixels": 0,
+        "original_distinct_rgb32": 6
+      },
+      {
+        "frame": 540,
+        "original_sha256": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "control_sha256": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "rgb32_different_pixels": 0,
+        "original_distinct_rgb32": 1
+      },
+      {
+        "frame": 660,
+        "original_sha256": "2d47db4f6da9c3b3d950b4050dbee2e7991d9010f63ae7406a933640f8fa9150",
+        "control_sha256": "5b66d74e757dab35cd4a2da00619080c712061faeca5ccca1e5a5e6886d0d174",
+        "rgb32_different_pixels": 23687,
+        "original_distinct_rgb32": 9
+      },
+      {
+        "frame": 760,
+        "original_sha256": "7dbff1fa60a1085740376f84bae54f8cdd5369037acde855c5b3643d4e0d8a19",
+        "control_sha256": "65a75c049bb9a094d13b238a01ba73447eb6dac06e9f1f077aa3eb46add2bfca",
+        "rgb32_different_pixels": 23694,
+        "original_distinct_rgb32": 9
+      },
+      {
+        "frame": 850,
+        "original_sha256": "75ce4a4b011d96c85d289afe26ba399d5c96a725f2029b83ea0e5b66a810107d",
+        "control_sha256": "644f4babd4cf9e3e2e292302bc986a9a8a1873ad7c02f0b1cc708a15a696e093",
+        "rgb32_different_pixels": 24088,
+        "original_distinct_rgb32": 11
+      }
+    ],
+    "native_executable": {
+      "API version": "24",
+      "Region": "NTSC (60.0988 nominal FPS)",
+      "Frames": "100",
+      "Master clocks": "8934160",
+      "Framebuffer CRC32": "35C7C2E5",
+      "Framebuffer distinct colors": "7",
+      "Audio emitted samples": "73379, nonzero: 0, peak magnitude: 0",
+      "State bytes": "310185",
+      "State round-trip": "PASS"
+    },
+    "visual_scope": "Genuine Rampage title and readable SELECT MUTANT. Four original selection frames are full-raster identical to the passing retail control (245760 pixels). First city renders player/floor and one building but misses more than 22k retail pixels per tested gameplay frame. Startup-only, no gameplay clearance."
+  },
+  "verified_layout_defects": [
+    {
+      "id": "M0004-000708",
+      "sha256": "ba70464bf3c4a1b6cc463262c59872f188630d4d3e12222b0e5ac4a7229fbfa1",
+      "original_header": "4e45531a102040000000000000000000",
+      "original_reset": {
+        "sha256": "ed1bf4ca4b095700ad2c4a862c0b206aeced7c32ed86573abc47b02342b32734",
+        "native_mapper": 4,
+        "vector_hex": "2073e4eaea20",
+        "first_pc": "$EAE4",
+        "first_instructions": [
+          "INSTRUCTION,1,24,eae4,28",
+          "INSTRUCTION,2,36,eae5,a5",
+          "INSTRUCTION,3,45,eae7,85",
+          "INSTRUCTION,4,54,eae9,60",
+          "INSTRUCTION,5,72,0001,ff",
+          "INSTRUCTION,6,93,0004,00",
+          "INSTRUCTION,7,114,20ea,00",
+          "INSTRUCTION,8,135,20ea,00"
+        ]
+      },
+      "control": "M0004-000710",
+      "control_sha256": "617117a004ac521fc146b747027c28514d4b42a400f7885eae1da1f274015dd8",
+      "control_header": "4e45531a081041000000000000000000",
+      "control_reset": {
+        "sha256": "493a630eb20ffed5bb2547422bff770a039872b560f5bc5cdce1f4b040731ec1",
+        "native_mapper": 4,
+        "vector_hex": "5be640e04be4",
+        "first_pc": "$E040",
+        "first_instructions": [
+          "INSTRUCTION,1,24,e040,d8",
+          "INSTRUCTION,2,30,e041,78",
+          "INSTRUCTION,3,36,e042,a9",
+          "INSTRUCTION,4,42,e044,8d",
+          "INSTRUCTION,5,54,e047,ad",
+          "INSTRUCTION,6,66,e04a,10",
+          "INSTRUCTION,7,75,e047,ad",
+          "INSTRUCTION,8,87,e04a,10"
+        ]
+      },
+      "original_fixed_vector_payload_offset": 262138,
+      "original_stored_genuine_vector_payload_locations": [
+        131066,
+        268802
+      ],
+      "selected_off_alignment_payload_offset": 268802,
+      "delta_bytes_from_actual_vector_offset": 6664,
+      "embedded_same_24byte_code_offset": 260680,
+      "matching_24byte_boot_code_sha256": "f255110dd67ac22c9123ae249a796658504829bbe35b19a232c722ef4b5fe3f1",
+      "observed_neutral_anchor_sha256": {
+        "180": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "360": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "540": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+      },
+      "reason": "Exact 128 KiB retail PRG is embedded in the low half, but MMC3’s fixed high address bank is set by the declared larger target layout. A second real boot signature occurs beyond the declared PRG end; the shipped fixed bank reads a different instruction stream."
+    },
+    {
+      "id": "M0011-000089",
+      "sha256": "14dfeb85c6c25e95ea4a62c3d5638ad409393d35fa55e61e958ccf25e4d14111",
+      "original_header": "4e45531a0408b1000000000000000000",
+      "original_reset": {
+        "sha256": "20b00334e3eb70f6799e5ac36c9492a621f6cb5fc07ea400ac7216241522fb38",
+        "native_mapper": 11,
+        "vector_hex": "4c008006000f",
+        "first_pc": "$0680",
+        "first_instructions": [
+          "INSTRUCTION,1,24,0680,00",
+          "INSTRUCTION,2,45,0f00,00",
+          "INSTRUCTION,3,66,0f00,00",
+          "INSTRUCTION,4,87,0f00,00",
+          "INSTRUCTION,5,108,0f00,00",
+          "INSTRUCTION,6,129,0f00,00",
+          "INSTRUCTION,7,150,0f00,00",
+          "INSTRUCTION,8,171,0f00,00"
+        ]
+      },
+      "control": "M0011-000091",
+      "control_sha256": "fa51b9c9623f3e5b3780fe34e863b971872a198f224cf8ee24a81ce9f58efa46",
+      "control_header": "4e45531a0408b1000000000000000000",
+      "control_reset": {
+        "sha256": "4d0c9990a12769bd28bd481d814e0ef6386f161c21cbda46861127c79fb70237",
+        "native_mapper": 11,
+        "vector_hex": "a982e8ffe8ff",
+        "first_pc": "$FFE8",
+        "first_instructions": [
+          "INSTRUCTION,1,24,ffe8,a2",
+          "INSTRUCTION,2,30,ffea,9a",
+          "INSTRUCTION,3,36,ffeb,a9",
+          "INSTRUCTION,4,42,ffed,20",
+          "INSTRUCTION,5,60,ffbc,8e",
+          "INSTRUCTION,6,72,ffbf,48",
+          "INSTRUCTION,7,81,ffc0,29",
+          "INSTRUCTION,8,87,ffc2,8d"
+        ]
+      },
+      "original_fixed_vector_payload_offset": 32762,
+      "original_stored_genuine_vector_payload_locations": [
+        32772,
+        65540
+      ],
+      "selected_off_alignment_payload_offset": 65540,
+      "delta_bytes_from_actual_vector_offset": 32778,
+      "embedded_same_24byte_code_offset": 65522,
+      "matching_24byte_boot_code_sha256": "5b0fd55cbd6a953b46fe5de3bc7954fde8cf6a8f9d764d249ec9cf1413efa68b",
+      "observed_neutral_anchor_sha256": {
+        "180": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "360": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "540": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+      },
+      "reason": "Both copies of the true vector are misaligned by +10 bytes relative to a 32 KiB Color Dreams window; the correct 24-byte startup is reproduced on the second copy. No board register can do byte-granular remapping."
+    },
+    {
+      "id": "M0068-000018",
+      "sha256": "13f9ebf143f38e45f942ca65e8c9589ce63790dffd4533e59998fa6e46bff70c",
+      "original_header": "4e45531a081043400000000000000000",
+      "original_reset": {
+        "sha256": "f4bdd99245c51efa76f284b729871b2e5d29d1013e0470ee675ffabbf560601c",
+        "native_mapper": 68,
+        "vector_hex": "009d01049d02",
+        "first_pc": "$0401",
+        "first_instructions": [
+          "INSTRUCTION,1,24,0401,ff",
+          "INSTRUCTION,2,45,0404,00",
+          "INSTRUCTION,3,66,029d,00",
+          "INSTRUCTION,4,87,029d,00",
+          "INSTRUCTION,5,108,029d,00",
+          "INSTRUCTION,6,129,029d,00",
+          "INSTRUCTION,7,150,029d,00",
+          "INSTRUCTION,8,171,029d,00"
+        ]
+      },
+      "control": "M0004-002447",
+      "control_sha256": "f989f7ddbe5bfac1733f6dcb917e339b771b3b14e651e7a65962b3749a5f7a48",
+      "control_header": "4e45531a040441000000000000000000",
+      "control_reset": {
+        "sha256": "f7418e66aa54122bc23ced57dba18fc9b8ecacaeb07e571f26fee49633de33b2",
+        "native_mapper": 4,
+        "vector_hex": "83fe11ff11ff",
+        "first_pc": "$FF11",
+        "first_instructions": [
+          "INSTRUCTION,1,24,ff11,78",
+          "INSTRUCTION,2,30,ff12,2c",
+          "INSTRUCTION,3,42,ff15,10",
+          "INSTRUCTION,4,51,ff12,2c",
+          "INSTRUCTION,5,63,ff15,10",
+          "INSTRUCTION,6,72,ff12,2c",
+          "INSTRUCTION,7,84,ff15,10",
+          "INSTRUCTION,8,93,ff12,2c"
+        ]
+      },
+      "original_fixed_vector_payload_offset": 131066,
+      "original_stored_genuine_vector_payload_locations": [
+        65943,
+        131892
+      ],
+      "selected_off_alignment_payload_offset": 131892,
+      "delta_bytes_from_actual_vector_offset": 826,
+      "embedded_same_24byte_code_offset": 131659,
+      "matching_24byte_boot_code_sha256": "af2cd68caca5d57da4f12bf2f518bdfbfa44de96c475d97eeeaa6aac530d19de",
+      "observed_neutral_anchor_sha256": {
+        "120": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "240": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "60": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+      },
+      "reason": "The target resolves to mapper 68, not the passing MMC3 lineage. The authentic startup vectors occur at both non-bank-aligned positions and do not occupy the fixed 16 KiB end read by the stored layout."
+    }
+  ],
+  "held_late_routes": [
+    {
+      "id": "M0193-000002",
+      "sha256": "dc4f118ef1f1a920fb3abcebfff8916a11d6d254a87b3e2ab8292724fa788717",
+      "rc": 0,
+      "timing": "1800,160814707,0",
+      "frame_sha256": {
+        "240": "1236e76720fa69f6a6d8180672aeb3e79441cca4a63473b85d1e937762c86f3e",
+        "540": "1236e76720fa69f6a6d8180672aeb3e79441cca4a63473b85d1e937762c86f3e",
+        "900": "1236e76720fa69f6a6d8180672aeb3e79441cca4a63473b85d1e937762c86f3e",
+        "1200": "52c65b0f348c64baef1294ff72e0b6cd72f76ca2ce5ed936ce5e332ddf4a3c6d",
+        "1500": "52c65b0f348c64baef1294ff72e0b6cd72f76ca2ce5ed936ce5e332ddf4a3c6d",
+        "1800": "52c65b0f348c64baef1294ff72e0b6cd72f76ca2ce5ed936ce5e332ddf4a3c6d"
+      },
+      "ordinary_inputs": [
+        "611:5:16",
+        "1011:5:16",
+        "1260:5:128",
+        "1560:5:16"
+      ]
+    },
+    {
+      "id": "M0004-000871",
+      "sha256": "24dadd7dd415e9d6ebc55c3701e1cea7aa8bc58f6e14cceec89f9dbddfc1195f",
+      "rc": 0,
+      "timing": "900,80407702,0",
+      "frame_sha256": {
+        "120": "5cc654aa88d12cc539e3e0210af666f3d664a5f19d61aa3d4af7a1353967a83b",
+        "180": "0e824f1a6c3851f4bfa2ce430fc5a57a499e50b123fd371dd647cbf9a0fe910c",
+        "300": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "420": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "540": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "660": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "750": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "900": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18"
+      },
+      "ordinary_inputs": [
+        "181:4:4",
+        "201:5:16",
+        "421:5:128",
+        "545:5:16",
+        "701:24:1"
+      ]
+    },
+    {
+      "id": "M0004-000647",
+      "sha256": "61aaa826ec1fc61fa1d7cffcf08ca6c31513bed177fe50ab4a3034a6de9c31b4",
+      "rc": 0,
+      "timing": "1800,160815432,0",
+      "frame_sha256": {
+        "120": "f13efd5279298d1012cb7dcb798f439495026504011b4a3e69de488dbfa3a26b",
+        "180": "f13efd5279298d1012cb7dcb798f439495026504011b4a3e69de488dbfa3a26b",
+        "540": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "900": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "1200": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "1500": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "1800": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18"
+      },
+      "ordinary_inputs": [
+        "451:5:16",
+        "751:5:16",
+        "1001:5:128",
+        "1501:5:16"
+      ]
+    },
+    {
+      "id": "M0004-000239",
+      "sha256": "df813c29049b422b95c450be84371dc816bda781610bdc968974252d5d447482",
+      "rc": 0,
+      "timing": "1500,134012252,0",
+      "frame_sha256": {
+        "120": "dc68410d5bb999f4986562f9aace20548cb196c69bafdb9c9d326a52aae5a67a",
+        "180": "dc68410d5bb999f4986562f9aace20548cb196c69bafdb9c9d326a52aae5a67a",
+        "360": "dc68410d5bb999f4986562f9aace20548cb196c69bafdb9c9d326a52aae5a67a",
+        "540": "dc68410d5bb999f4986562f9aace20548cb196c69bafdb9c9d326a52aae5a67a",
+        "900": "dc68410d5bb999f4986562f9aace20548cb196c69bafdb9c9d326a52aae5a67a",
+        "1200": "dc68410d5bb999f4986562f9aace20548cb196c69bafdb9c9d326a52aae5a67a",
+        "1500": "dc68410d5bb999f4986562f9aace20548cb196c69bafdb9c9d326a52aae5a67a"
+      },
+      "ordinary_inputs": [
+        "181:5:16",
+        "421:5:128",
+        "701:5:16",
+        "1201:5:128"
+      ]
+    }
+  ],
+  "gits_first_release_dendy_controls": {
+    "id": "M0000-000601",
+    "sha256": "a795e7e0c8713cdb42a8ec6bac2041399b068977a9590313bcef280aaf02730b",
+    "retained_status": "INCONCLUSIVE",
+    "source": "https://www.diagram.com.ua/list/video/video72.shtml",
+    "reason": "The author documents Dendy PAL-video output and an earlier 81-image program. Existing supported Dendy mode yields detectable color response and audio but sampled settled output remains flat; not all intended authored pictures have been recovered. No core or region-override change.",
+    "measured_routes": {
+      "2-0-0": {
+        "trace_sha256": "f7c0bc89840ce6aea55efd728373a6877453727a9b7fe000eccd50a1de1f2017",
+        "audio_nonzero_samples": 9421,
+        "nonuniform_frames": 1,
+        "uniform_frame_color_histogram": {
+          "083a00": 1,
+          "545454": 608
+        }
+      },
+      "2-0-1": {
+        "trace_sha256": "e5b4cbf6ae056d7b2ecf9da574ca62a425686ebf830acff5c2d06916c24053ca",
+        "audio_nonzero_samples": 108278,
+        "nonuniform_frames": 11,
+        "uniform_frame_color_histogram": {
+          "083a00": 1,
+          "545454": 186,
+          "084cc4": 118,
+          "3032ec": 59,
+          "001e74": 164,
+          "081090": 71
+        }
+      },
+      "2-1-1": {
+        "trace_sha256": "2f566260cfb3bca3d4b4e907744204b1e89afa99b9d5374e92f388e8647653e5",
+        "audio_nonzero_samples": 108278,
+        "nonuniform_frames": 11,
+        "uniform_frame_color_histogram": {
+          "083a00": 1,
+          "545454": 186,
+          "084cc4": 118,
+          "3032ec": 59,
+          "001e74": 164,
+          "081090": 71
+        }
+      }
+    }
+  },
+  "sky_shark_held": {
+    "id": "M0000-001413",
+    "reason": "The +256-byte occupied prefix is an executable copier bootstrap and the physical board was not independently proved. Do not call it a stripped or corrupt trainer from file geometry alone."
+  },
+  "bounded_queue_at_seal": {
+    "pair_or_loader_records": 289,
+    "not_verdicts": true
+  }
+}

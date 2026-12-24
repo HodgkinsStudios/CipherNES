@@ -1,0 +1,10 @@
+# CipherNES STARTUP037 | exact Magic Card profile and text-mode archive defect
+
+**10,075 verified starts or equivalents, 539 proven defective, 169 unresolved** (166 inconclusive, three graphics, zero loaders). Fresh AccuracyCoin 147/147, zero skipped; 124 assertion-enabled native suites and 18 SDL checks passed.
+
+- **Top Rider (J) [t1].nes**: The archived Top Rider [t1] is a complete FFE Magic Card conversion, not an MMC1 image or a bad dump. Its original $7003 trainer path actually writes $20 to $42FF, then reads the two additional stored PRG DRAM banks into writable CHR RAM. The exact metadata profile preserves all 512 trainer bytes and all 160 KiB of stored payload, with no replacements. Ordinary file, unrelated-name in-memory load, and actual SDL frame/state checks reached the authentic logo, scene selection, and opening road route. The old MMC1 loader entered a PRG bank with a filled interrupt routine; treating the last 32 KiB as separate CHR storage also remained blank.
+- **North & South (U) [b2].nes**: The original North & South [b2] exactly equals the verified same-title payload with all 1,108 line-feed bytes replaced by carriage returns and one additional changed graphics byte. Native reciprocal controls reproduce the observed blank startup with the line-ending substitutions alone. The additional CHR byte alone is not sufficient to prevent the genuine startup. This is archive corruption, not a generic MMC3 fault or merely a failed attempt. The original has not been modified.
+
+The [documented Magic Card mode](https://www.nesdev.org/wiki/Super_Magic_Card) is confirmed by the unchanged guest register writes, native writable RAM and comparison with the unmodified archival bytes. The only core change is one SHA-256 and header-gated metadata entry. Initial mode ambiguity is immaterial here: the trainer resets its actual mode explicitly; the evidence proves that the two final stored banks are program DRAM and not preexisting CHR. Super Chinese 2’s separate old FFE variant is incompletely rendered and remains open. Diagnostic DIAG042 (17 open) remains paused.
+
+[Hashes and exact native evidence](STARTUP037_PROOF.json)

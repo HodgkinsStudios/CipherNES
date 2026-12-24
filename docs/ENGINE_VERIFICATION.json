@@ -1,0 +1,64 @@
+{
+  "assertion_enabled_test_files": 113,
+  "separate_reference_probes": 6,
+  "runner_exit_code": 0,
+  "native_runner_log_sha256": "054fb7cc80be1b1be176bdcf6af3f88e7fe120c32e13c2b782c34902063f0ecb",
+  "technical_build": "CIPHERNES_LTO=0 CIPHERNES_JOBS=3 ./tests/build_all_regressions.sh",
+  "focused_red_expected_exit": 134,
+  "red_report": "named mirroring assertion",
+  "focused_green": "PASS: mapper 193 NES 2.0 startup arrangement, legacy H, both latch states and aliasing, bank/data controls and state",
+  "canon": {
+    "file_sha256": "6cf36e1c18f3fccfe4b0172cd5d3aa3074d53052cfdf945a87174b47cb18ee8d",
+    "full_title_frames": [
+      30,
+      60,
+      120,
+      180
+    ],
+    "normal_start_frame": 180,
+    "next_scene_observed_frame": 240,
+    "full_native_state_round_trip": true,
+    "candidate_native_frame_hashes": {
+      "30": "fe5af5f27ae82c398266818596248c3af27150a4ead30b1fee06eb5e73ca4241",
+      "60": "fe5af5f27ae82c398266818596248c3af27150a4ead30b1fee06eb5e73ca4241",
+      "120": "fe5af5f27ae82c398266818596248c3af27150a4ead30b1fee06eb5e73ca4241",
+      "180": "fe5af5f27ae82c398266818596248c3af27150a4ead30b1fee06eb5e73ca4241",
+      "240": "6e7d5ce2f64245f772b1d5697a8f21953563726ba8997e28fc9b19d0ea27b739",
+      "300": "7ddd02054c8d4f994ed079cb71d20ec56acb3af76cab4a5f720570cdb4c06f4d",
+      "360": "7ddd02054c8d4f994ed079cb71d20ec56acb3af76cab4a5f720570cdb4c06f4d",
+      "420": "932d8c4d1deeaa8372a08717ad5b3833d34117952e78c019086426a5f67c5254",
+      "480": "7ddd02054c8d4f994ed079cb71d20ec56acb3af76cab4a5f720570cdb4c06f4d",
+      "540": "7ddd02054c8d4f994ed079cb71d20ec56acb3af76cab4a5f720570cdb4c06f4d",
+      "600": "7ddd02054c8d4f994ed079cb71d20ec56acb3af76cab4a5f720570cdb4c06f4d",
+      "670": "7ddd02054c8d4f994ed079cb71d20ec56acb3af76cab4a5f720570cdb4c06f4d"
+    },
+    "comparison_against_preboot_diagnostic_full_frames": 4,
+    "unmodified_legacy_exact_control_frames": {
+      "30": "1236e76720fa69f6a6d8180672aeb3e79441cca4a63473b85d1e937762c86f3e",
+      "60": "1236e76720fa69f6a6d8180672aeb3e79441cca4a63473b85d1e937762c86f3e",
+      "120": "1236e76720fa69f6a6d8180672aeb3e79441cca4a63473b85d1e937762c86f3e",
+      "180": "1236e76720fa69f6a6d8180672aeb3e79441cca4a63473b85d1e937762c86f3e",
+      "240": "fee7aa9afadceb38ff1e181d5c1d94dd94141b91764a7eddccae745d2d47eb64",
+      "300": "52c65b0f348c64baef1294ff72e0b6cd72f76ca2ce5ed936ce5e332ddf4a3c6d",
+      "360": "52c65b0f348c64baef1294ff72e0b6cd72f76ca2ce5ed936ce5e332ddf4a3c6d",
+      "420": "362e7f118147f4ff94c152070e9b765e72367cfd3bbbbba67f5fcf7eaad8477f",
+      "480": "52c65b0f348c64baef1294ff72e0b6cd72f76ca2ce5ed936ce5e332ddf4a3c6d",
+      "540": "52c65b0f348c64baef1294ff72e0b6cd72f76ca2ce5ed936ce5e332ddf4a3c6d",
+      "600": "52c65b0f348c64baef1294ff72e0b6cd72f76ca2ce5ed936ce5e332ddf4a3c6d",
+      "670": "52c65b0f348c64baef1294ff72e0b6cd72f76ca2ce5ed936ce5e332ddf4a3c6d"
+    },
+    "legacy_dead_original_grade_changes": 0
+  },
+  "accuracycoin": {
+    "pass": 147,
+    "fail": 0,
+    "skip": 0,
+    "test_original_sha256": "76081aeafa8e0df857eb7cace90a826cb562282aabed3b42123d5b8bd9a9d622",
+    "matching_end_frame_hashes": {
+      "4800": "ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f",
+      "5400": "ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f",
+      "6000": "ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f"
+    },
+    "fresh_full_run_frames": 6000
+  }
+}

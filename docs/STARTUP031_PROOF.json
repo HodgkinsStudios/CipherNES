@@ -1,0 +1,949 @@
+{
+  "checkpoint": "STARTUP031",
+  "prior": "STARTUP030",
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-000551",
+      "original_filename": "Famicom Disk System BIOS (J) [b1].nes",
+      "sha256": "877422a2fe6aa8e99124d558d027073ae3d37abf109496c77d0918b8f4b5bbc4",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This exact NROM-style firmware wrapper shows a one-to-one archive byte conversion: all 104 original 0x0A bytes became 0x0D, including 77 within the independently verified Famicom BIOS portion. Real native cold starts in both power profiles execute a CPU JAM after an instruction-width change at $E7DE. The unmodified companion wrapper and separately supplied physical BIOS image establish the correct bytes. This concerns the damaged wrapper only, not FDS hardware support."
+    },
+    {
+      "stable_id": "M0000-001234",
+      "original_filename": "Pikachu Bros Vx.x (SMB1 Hack).nes",
+      "sha256": "f7c53d63c50827ccaaf3a9ed0bc8966a2209bd39173bc116e30e25e17cb36869",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The original CPU requires PPU sprite-zero collision before its next controller poll. All sixteen bytes of the actual zero-marker pattern are zero, giving no physically opaque pixel. The lock appears in both cold-power traces, with more than 373,000 targeted wait reads and zero valid collision observations per route. Known unchanged controls progress correctly. This is a defect in the exact stored image, not a bad label or timeout verdict."
+    },
+    {
+      "stable_id": "M0000-001691",
+      "original_filename": "Super Trent Bros (SMB1 Hack) [o1].nes",
+      "sha256": "98095f2ee80e3ded5506eb01dbf69038654911fe8ace166bb514252e7f8fd87b",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The original CPU requires PPU sprite-zero collision before its next controller poll. All sixteen bytes of the actual zero-marker pattern are zero, giving no physically opaque pixel. The lock appears in both cold-power traces, with more than 373,000 targeted wait reads and zero valid collision observations per route. Known unchanged controls progress correctly. This is a defect in the exact stored image, not a bad label or timeout verdict."
+    },
+    {
+      "stable_id": "M0000-001692",
+      "original_filename": "Super Trent Bros (SMB1 Hack).nes",
+      "sha256": "93642f17acb23cfec4d48debe9f0477d455e09b4d0cb4e909df7921f75beff59",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The original CPU requires PPU sprite-zero collision before its next controller poll. All sixteen bytes of the actual zero-marker pattern are zero, giving no physically opaque pixel. The lock appears in both cold-power traces, with more than 373,000 targeted wait reads and zero valid collision observations per route. Known unchanged controls progress correctly. This is a defect in the exact stored image, not a bad label or timeout verdict."
+    },
+    {
+      "stable_id": "M0001-001990",
+      "original_filename": "Pyramid [p1][b1].nes",
+      "sha256": "51b4cf02d07723be04c48d5a05109c8f2485407fb10f987a64fb3a4a518df731",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact mapped payload is reproduced byte-for-byte by replacing every 0x0A with 0x0D in the verified previously working related input. All other mapped payload bytes agree. Both independent cold profiles of the unchanged stored image fail before an authentic start, while the matching unchanged control is active and produces sound. The distributed byte conversion is proven independently of the filename or its mapper label."
+    },
+    {
+      "stable_id": "M0004-000953",
+      "original_filename": "Kick Master (U) [b1].nes",
+      "sha256": "6ca71bc4f4779f26f2b519937c8723f7084472bda5a3b2e5a6f3afa281bdf649",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact mapped payload is reproduced byte-for-byte by replacing every 0x0D with 0x0A in the verified previously working related input. All other mapped payload bytes agree. Both independent cold profiles of the unchanged stored image fail before an authentic start, while the matching unchanged control is active and produces sound. The distributed byte conversion is proven independently of the filename or its mapper label."
+    },
+    {
+      "stable_id": "M0004-001454",
+      "original_filename": "North & South (U) [b1].nes",
+      "sha256": "a53f8ca265a600e6db188710764669afcf65a93619fb71148ca95c3ea65e50ee",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact mapped payload is reproduced byte-for-byte by replacing every 0x0A with 0x0D in the verified previously working related input. All other mapped payload bytes agree. Both independent cold profiles of the unchanged stored image fail before an authentic start, while the matching unchanged control is active and produces sound. The distributed byte conversion is proven independently of the filename or its mapper label."
+    },
+    {
+      "stable_id": "M0004-002330",
+      "original_filename": "Tie Fighter 2 (SMB2 Hack) [a1].nes",
+      "sha256": "8e03e12c3765ff17116e139237a1482693525eb484628fd15885716aa634b8fa",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The unchanged MMC3 program selects its real 8 KiB PRG bank 4 and calls its entry at $8000; this exact archive has 8,035 altered bytes in that bank and a BRK byte at the entry instead of the working sibling’s code. Both cold runs enter the same interrupt-vector loop before a title. Exchanging only the bank in local diagnostic copies makes the original match the known passing file in every measured state/frame/audio sample and reproduces the same failure in the reverse control. The source of failure is the stored program bank, not a mapper or controller workaround."
+    }
+  ],
+  "exact_original_proofs": {
+    "M0000-001234": {
+      "original_pattern_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "private_raw_pattern_offset": 36864,
+      "immutable_marker_opaque_pixels": 0,
+      "cold_native": [
+        {
+          "input_sha256": "f7c53d63c50827ccaaf3a9ed0bc8966a2209bd39173bc116e30e25e17cb36869",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-001234",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100915,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269672,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289525,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382176,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        },
+        {
+          "input_sha256": "f7c53d63c50827ccaaf3a9ed0bc8966a2209bd39173bc116e30e25e17cb36869",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-001234",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e0f,ppu_status_reads=8414,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8153,ppu_status_reads=100915,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8153,ppu_status_reads=269672,ppustatus_sprite0_set=0,sprite0_wait_reads=261250,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8151,ppu_status_reads=289525,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8154,ppu_status_reads=382176,ppustatus_sprite0_set=0,sprite0_wait_reads=373754,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        }
+      ]
+    },
+    "M0000-001691": {
+      "original_pattern_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "private_raw_pattern_offset": 36864,
+      "immutable_marker_opaque_pixels": 0,
+      "cold_native": [
+        {
+          "input_sha256": "98095f2ee80e3ded5506eb01dbf69038654911fe8ace166bb514252e7f8fd87b",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-001691",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e11,ppu_status_reads=8400,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8151,ppu_status_reads=100901,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8152,ppu_status_reads=269657,ppustatus_sprite0_set=0,sprite0_wait_reads=261249,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8157,ppu_status_reads=289511,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8153,ppu_status_reads=382161,ppustatus_sprite0_set=0,sprite0_wait_reads=373753,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        },
+        {
+          "input_sha256": "98095f2ee80e3ded5506eb01dbf69038654911fe8ace166bb514252e7f8fd87b",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-001691",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e11,ppu_status_reads=8400,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8151,ppu_status_reads=100901,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8152,ppu_status_reads=269657,ppustatus_sprite0_set=0,sprite0_wait_reads=261249,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8157,ppu_status_reads=289511,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8153,ppu_status_reads=382161,ppustatus_sprite0_set=0,sprite0_wait_reads=373753,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        }
+      ],
+      "body_difference_byte_count_to_separate_sibling": 841
+    },
+    "M0000-001692": {
+      "original_pattern_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "private_raw_pattern_offset": 36864,
+      "immutable_marker_opaque_pixels": 0,
+      "cold_native": [
+        {
+          "input_sha256": "93642f17acb23cfec4d48debe9f0477d455e09b4d0cb4e909df7921f75beff59",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-001692",
+          "cold_profile": 0,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e11,ppu_status_reads=8400,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8151,ppu_status_reads=100901,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8152,ppu_status_reads=269657,ppustatus_sprite0_set=0,sprite0_wait_reads=261249,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8157,ppu_status_reads=289511,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8153,ppu_status_reads=382161,ppustatus_sprite0_set=0,sprite0_wait_reads=373753,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        },
+        {
+          "input_sha256": "93642f17acb23cfec4d48debe9f0477d455e09b4d0cb4e909df7921f75beff59",
+          "observer_sha256": "68e3b0b016adf3ba1ea4ca6096500fd73377dddcee8302b8ecb1f57733308c13",
+          "exact_id": "M0000-001692",
+          "cold_profile": 1,
+          "rc": 0,
+          "hardware_trace": [
+            "progress,frame=30,pc=8e11,ppu_status_reads=8400,ppustatus_sprite0_set=0,sprite0_wait_reads=0,sprite0_wait_positive_reads=0,controller_1strobes=25",
+            "progress,frame=60,pc=8151,ppu_status_reads=100901,ppustatus_sprite0_set=0,sprite0_wait_reads=92493,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=111,pc=8152,ppu_status_reads=269657,ppustatus_sprite0_set=0,sprite0_wait_reads=261249,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=117,pc=8157,ppu_status_reads=289511,ppustatus_sprite0_set=0,sprite0_wait_reads=281103,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "progress,frame=145,pc=8153,ppu_status_reads=382161,ppustatus_sprite0_set=0,sprite0_wait_reads=373753,sprite0_wait_positive_reads=0,controller_1strobes=27",
+            "ppu_control,ppu_mask,sprite_y,tile,attribute,sprite_x,pattern_base,pixel_height,opaque_pixels,row_mask,hit_bit,read_sample_count",
+            "sprite,10,1e,18,ff,23,58,0ff0,8,0,0000,0,2920"
+          ]
+        }
+      ]
+    },
+    "M0000-000551": {
+      "exact_candidate": "877422a2fe6aa8e99124d558d027073ae3d37abf109496c77d0918b8f4b5bbc4",
+      "authentic_control": "2cbb6b4a3eaf8be95934798cedf1891b0baaef83f3797ea8fe29755c87d3dbe1",
+      "independent_supplied_firmware": "99c18490ed9002d9c6d999b9d8d15be5c051bdfa7cc7e73318053c9a994b0178",
+      "affected_total_bytes": 104,
+      "affected_bios_bytes": 77,
+      "program_change_source_loc": "e7de",
+      "actual_control_instruction": "ASL",
+      "changed_instruction": "ORA absolute, consuming two additional bytes",
+      "wrong_decoded_jam_at": "e7e3",
+      "exact_reproducible_body_transform": "every 0A replaced with 0D",
+      "area": "normal NROM firmware wrapper",
+      "labels_alone_not_relied_on": true,
+      "exact_native_runs": {
+        "M0000-000551": [
+          {
+            "id": "M0000-000551",
+            "cold_profile": 0,
+            "exact_source_sha256": "877422a2fe6aa8e99124d558d027073ae3d37abf109496c77d0918b8f4b5bbc4",
+            "probe_sha256": "4727487b0e58ec9bb8ac2e66650f787a04a38e788b02b4842801b9c8b51d8fdf",
+            "signals": [
+              "frame=1,pc=ee38,opcode=ad,timing_latch=02,phase=02,terminal=0,next_bus=ee38,has_next=0,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+              "frame=18,pc=e7e4,opcode=02,timing_latch=ff,phase=05,terminal=1,next_bus=ffff,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+              "frame=60,pc=e7e4,opcode=02,timing_latch=ff,phase=05,terminal=1,next_bus=ffff,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+              "frame=120,pc=e7e4,opcode=02,timing_latch=ff,phase=05,terminal=1,next_bus=ffff,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+              "frame=180,pc=e7e4,opcode=02,timing_latch=ff,phase=05,terminal=1,next_bus=ffff,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0"
+            ],
+            "rc": 0
+          },
+          {
+            "id": "M0000-000551",
+            "cold_profile": 1,
+            "exact_source_sha256": "877422a2fe6aa8e99124d558d027073ae3d37abf109496c77d0918b8f4b5bbc4",
+            "probe_sha256": "4727487b0e58ec9bb8ac2e66650f787a04a38e788b02b4842801b9c8b51d8fdf",
+            "signals": [
+              "frame=1,pc=ee38,opcode=ad,timing_latch=02,phase=02,terminal=0,next_bus=ee38,has_next=0,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+              "frame=18,pc=e7e4,opcode=02,timing_latch=ff,phase=05,terminal=1,next_bus=ffff,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+              "frame=60,pc=e7e4,opcode=02,timing_latch=ff,phase=05,terminal=1,next_bus=ffff,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+              "frame=120,pc=e7e4,opcode=02,timing_latch=ff,phase=05,terminal=1,next_bus=ffff,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+              "frame=180,pc=e7e4,opcode=02,timing_latch=ff,phase=05,terminal=1,next_bus=ffff,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0"
+            ],
+            "rc": 0
+          }
+        ],
+        "M0000-000552": [
+          {
+            "id": "M0000-000552",
+            "cold_profile": 0,
+            "exact_source_sha256": "2cbb6b4a3eaf8be95934798cedf1891b0baaef83f3797ea8fe29755c87d3dbe1",
+            "probe_sha256": "4727487b0e58ec9bb8ac2e66650f787a04a38e788b02b4842801b9c8b51d8fdf",
+            "signals": [
+              "frame=1,pc=ee38,opcode=ad,timing_latch=02,phase=02,terminal=0,next_bus=ee38,has_next=0,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+              "frame=18,pc=e9c3,opcode=76,timing_latch=00,phase=06,terminal=0,next_bus=e9c3,has_next=1,render=447556c1e4e3413d,nonblack=13023,pcm_nonzero=5897",
+              "frame=60,pc=e158,opcode=ea,timing_latch=01,phase=01,terminal=0,next_bus=e158,has_next=0,render=0ea7593509cff015,nonblack=27330,pcm_nonzero=13939",
+              "frame=120,pc=e157,opcode=d0,timing_latch=00,phase=03,terminal=0,next_bus=e157,has_next=1,render=8ae657edf5cbf56d,nonblack=27330,pcm_nonzero=13939",
+              "frame=180,pc=e1c7,opcode=d0,timing_latch=01,phase=02,terminal=0,next_bus=e1c7,has_next=0,render=7f047cc67b161ccd,nonblack=27318,pcm_nonzero=29611"
+            ],
+            "rc": 0
+          },
+          {
+            "id": "M0000-000552",
+            "cold_profile": 1,
+            "exact_source_sha256": "2cbb6b4a3eaf8be95934798cedf1891b0baaef83f3797ea8fe29755c87d3dbe1",
+            "probe_sha256": "4727487b0e58ec9bb8ac2e66650f787a04a38e788b02b4842801b9c8b51d8fdf",
+            "signals": [
+              "frame=1,pc=ee38,opcode=ad,timing_latch=02,phase=02,terminal=0,next_bus=ee38,has_next=0,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+              "frame=18,pc=e9c3,opcode=76,timing_latch=00,phase=06,terminal=0,next_bus=e9c3,has_next=1,render=447556c1e4e3413d,nonblack=13023,pcm_nonzero=5897",
+              "frame=60,pc=e158,opcode=ea,timing_latch=01,phase=01,terminal=0,next_bus=e158,has_next=0,render=0ea7593509cff015,nonblack=27330,pcm_nonzero=13939",
+              "frame=120,pc=e157,opcode=d0,timing_latch=00,phase=03,terminal=0,next_bus=e157,has_next=1,render=8ae657edf5cbf56d,nonblack=27330,pcm_nonzero=13939",
+              "frame=180,pc=e1c7,opcode=d0,timing_latch=01,phase=02,terminal=0,next_bus=e1c7,has_next=0,render=7f047cc67b161ccd,nonblack=27318,pcm_nonzero=29611"
+            ],
+            "rc": 0
+          }
+        ]
+      }
+    },
+    "M0001-001990": {
+      "archive_pair": {
+        "candidate": "M0001-001990",
+        "known_control": "M0000-001305",
+        "orig": "51b4cf02d07723be04c48d5a05109c8f2485407fb10f987a64fb3a4a518df731",
+        "control": "c243e87a95586adb1f2fc7aeb41c301c96db160be110497e6d2001c808dfb1e5",
+        "original_body_mode": "raw body whole",
+        "control_body_mode": "raw body whole",
+        "exact_reproduction": "all_lf_to_cr",
+        "original_payload_sz": 40960,
+        "control_payload_sz": 40960,
+        "original_content_sha256": "81eab72116d27ad30df88c0ced6d3f9206cf0501b600109739c789b601f44162",
+        "control_content_sha256": "97d83e4d327bac86cc330485cd80dede38696a21337ad17fed8345aab4111acf",
+        "escaped_control_count": 211
+      },
+      "receipts": {
+        "M0001-001990": {
+          "profiles": [
+            {
+              "id": "M0001-001990",
+              "cold_profile": 0,
+              "exact_source_sha256": "51b4cf02d07723be04c48d5a05109c8f2485407fb10f987a64fb3a4a518df731",
+              "probe_sha256": "4727487b0e58ec9bb8ac2e66650f787a04a38e788b02b4842801b9c8b51d8fdf",
+              "signals": [
+                "frame=1,pc=c820,opcode=9d,timing_latch=00,phase=05,terminal=0,next_bus=c820,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+                "frame=18,pc=f8a3,opcode=b1,timing_latch=04,phase=01,terminal=0,next_bus=f8a3,has_next=0,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=60,pc=f8a4,opcode=b1,timing_latch=01,phase=04,terminal=0,next_bus=c825,has_next=1,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=120,pc=f8a4,opcode=b1,timing_latch=01,phase=04,terminal=0,next_bus=c825,has_next=1,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=180,pc=f8a4,opcode=b1,timing_latch=01,phase=04,terminal=0,next_bus=c825,has_next=1,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0"
+              ],
+              "rc": 0
+            },
+            {
+              "id": "M0001-001990",
+              "cold_profile": 1,
+              "exact_source_sha256": "51b4cf02d07723be04c48d5a05109c8f2485407fb10f987a64fb3a4a518df731",
+              "probe_sha256": "4727487b0e58ec9bb8ac2e66650f787a04a38e788b02b4842801b9c8b51d8fdf",
+              "signals": [
+                "frame=1,pc=c820,opcode=9d,timing_latch=00,phase=05,terminal=0,next_bus=c820,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+                "frame=18,pc=f8a3,opcode=b1,timing_latch=04,phase=01,terminal=0,next_bus=f8a3,has_next=0,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=60,pc=f8a4,opcode=b1,timing_latch=01,phase=04,terminal=0,next_bus=c825,has_next=1,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=120,pc=f8a4,opcode=b1,timing_latch=01,phase=04,terminal=0,next_bus=c825,has_next=1,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=180,pc=f8a4,opcode=b1,timing_latch=01,phase=04,terminal=0,next_bus=c825,has_next=1,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0"
+              ],
+              "rc": 0
+            }
+          ]
+        },
+        "M0000-001305": {
+          "profiles": [
+            {
+              "id": "M0000-001305",
+              "cold_profile": 0,
+              "exact_source_sha256": "c243e87a95586adb1f2fc7aeb41c301c96db160be110497e6d2001c808dfb1e5",
+              "probe_sha256": "4727487b0e58ec9bb8ac2e66650f787a04a38e788b02b4842801b9c8b51d8fdf",
+              "signals": [
+                "frame=1,pc=c820,opcode=9d,timing_latch=00,phase=05,terminal=0,next_bus=c820,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+                "frame=18,pc=f8c0,opcode=90,timing_latch=00,phase=03,terminal=0,next_bus=f8c0,has_next=1,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=60,pc=c125,opcode=d0,timing_latch=01,phase=01,terminal=0,next_bus=c125,has_next=0,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=120,pc=c126,opcode=d0,timing_latch=01,phase=02,terminal=0,next_bus=c126,has_next=0,render=85a64dff3289396d,nonblack=5488,pcm_nonzero=29799",
+                "frame=180,pc=d66c,opcode=e8,timing_latch=01,phase=01,terminal=0,next_bus=d66c,has_next=0,render=e171c0d63fc15a41,nonblack=41549,pcm_nonzero=42961"
+              ],
+              "rc": 0
+            },
+            {
+              "id": "M0000-001305",
+              "cold_profile": 1,
+              "exact_source_sha256": "c243e87a95586adb1f2fc7aeb41c301c96db160be110497e6d2001c808dfb1e5",
+              "probe_sha256": "4727487b0e58ec9bb8ac2e66650f787a04a38e788b02b4842801b9c8b51d8fdf",
+              "signals": [
+                "frame=1,pc=c820,opcode=9d,timing_latch=00,phase=05,terminal=0,next_bus=c820,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+                "frame=18,pc=f8c0,opcode=90,timing_latch=00,phase=03,terminal=0,next_bus=f8c0,has_next=1,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=60,pc=c125,opcode=d0,timing_latch=01,phase=01,terminal=0,next_bus=c125,has_next=0,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=120,pc=c126,opcode=d0,timing_latch=01,phase=02,terminal=0,next_bus=c126,has_next=0,render=85a64dff3289396d,nonblack=5488,pcm_nonzero=29799",
+                "frame=180,pc=d66c,opcode=e8,timing_latch=01,phase=01,terminal=0,next_bus=d66c,has_next=0,render=e171c0d63fc15a41,nonblack=41549,pcm_nonzero=42961"
+              ],
+              "rc": 0
+            }
+          ]
+        }
+      }
+    },
+    "M0004-000953": {
+      "archive_pair": {
+        "candidate": "M0004-000953",
+        "known_control": "M0004-000955",
+        "orig": "6ca71bc4f4779f26f2b519937c8723f7084472bda5a3b2e5a6f3afa281bdf649",
+        "control": "60d805f719161c51ac9c262f2a9d9978e2bae3206c164860a896bbcbeeee28c1",
+        "original_body_mode": "raw body whole",
+        "control_body_mode": "raw body whole",
+        "exact_reproduction": "all_cr_to_lf",
+        "original_payload_sz": 262144,
+        "control_payload_sz": 262144,
+        "original_content_sha256": "f0b4ca84504a0dc3a1a07561d8b89efa2fc31629013d3dc3951add04316e60a1",
+        "control_content_sha256": "23bf669afb3125d72f352848628e201607b4cece974cce86f2558a1812056ece",
+        "escaped_control_count": 1139
+      },
+      "receipts": {
+        "M0004-000953": {
+          "profiles": [
+            {
+              "id": "M0004-000953",
+              "cold_profile": 0,
+              "exact_source_sha256": "6ca71bc4f4779f26f2b519937c8723f7084472bda5a3b2e5a6f3afa281bdf649",
+              "probe_sha256": "4727487b0e58ec9bb8ac2e66650f787a04a38e788b02b4842801b9c8b51d8fdf",
+              "signals": [
+                "frame=1,pc=f029,opcode=2c,timing_latch=02,phase=02,terminal=0,next_bus=f029,has_next=0,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+                "frame=18,pc=c888,opcode=b9,timing_latch=02,phase=02,terminal=0,next_bus=c888,has_next=0,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=60,pc=c86d,opcode=20,timing_latch=01,phase=05,terminal=0,next_bus=c86d,has_next=0,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=120,pc=c99b,opcode=99,timing_latch=01,phase=04,terminal=0,next_bus=0383,has_next=1,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=180,pc=c9a9,opcode=dd,timing_latch=01,phase=03,terminal=0,next_bus=ce43,has_next=1,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0"
+              ],
+              "rc": 0
+            },
+            {
+              "id": "M0004-000953",
+              "cold_profile": 1,
+              "exact_source_sha256": "6ca71bc4f4779f26f2b519937c8723f7084472bda5a3b2e5a6f3afa281bdf649",
+              "probe_sha256": "4727487b0e58ec9bb8ac2e66650f787a04a38e788b02b4842801b9c8b51d8fdf",
+              "signals": [
+                "frame=1,pc=f029,opcode=2c,timing_latch=02,phase=02,terminal=0,next_bus=f029,has_next=0,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+                "frame=18,pc=c888,opcode=b9,timing_latch=02,phase=02,terminal=0,next_bus=c888,has_next=0,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=60,pc=c86d,opcode=20,timing_latch=01,phase=05,terminal=0,next_bus=c86d,has_next=0,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=120,pc=c99b,opcode=99,timing_latch=01,phase=04,terminal=0,next_bus=0383,has_next=1,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=180,pc=c9a9,opcode=dd,timing_latch=01,phase=03,terminal=0,next_bus=ce43,has_next=1,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0"
+              ],
+              "rc": 0
+            }
+          ]
+        },
+        "M0004-000955": {
+          "profiles": [
+            {
+              "id": "M0004-000955",
+              "cold_profile": 0,
+              "exact_source_sha256": "60d805f719161c51ac9c262f2a9d9978e2bae3206c164860a896bbcbeeee28c1",
+              "probe_sha256": "4727487b0e58ec9bb8ac2e66650f787a04a38e788b02b4842801b9c8b51d8fdf",
+              "signals": [
+                "frame=1,pc=f029,opcode=2c,timing_latch=02,phase=02,terminal=0,next_bus=f029,has_next=0,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+                "frame=18,pc=c8fc,opcode=a5,timing_latch=02,phase=01,terminal=0,next_bus=c8fc,has_next=0,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=60,pc=c9c0,opcode=4a,timing_latch=00,phase=02,terminal=0,next_bus=c9c0,has_next=1,render=8d0514e98e1adc81,nonblack=5773,pcm_nonzero=17503",
+                "frame=120,pc=c9a2,opcode=4a,timing_latch=01,phase=01,terminal=0,next_bus=c9a2,has_next=0,render=03b1bceeedc2ac39,nonblack=19771,pcm_nonzero=61512",
+                "frame=180,pc=c97b,opcode=4a,timing_latch=01,phase=01,terminal=0,next_bus=c97b,has_next=0,render=5a346e5d6bd719ad,nonblack=19786,pcm_nonzero=105495"
+              ],
+              "rc": 0
+            },
+            {
+              "id": "M0004-000955",
+              "cold_profile": 1,
+              "exact_source_sha256": "60d805f719161c51ac9c262f2a9d9978e2bae3206c164860a896bbcbeeee28c1",
+              "probe_sha256": "4727487b0e58ec9bb8ac2e66650f787a04a38e788b02b4842801b9c8b51d8fdf",
+              "signals": [
+                "frame=1,pc=f029,opcode=2c,timing_latch=02,phase=02,terminal=0,next_bus=f029,has_next=0,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+                "frame=18,pc=c8fc,opcode=a5,timing_latch=02,phase=01,terminal=0,next_bus=c8fc,has_next=0,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=60,pc=c9c0,opcode=4a,timing_latch=00,phase=02,terminal=0,next_bus=c9c0,has_next=1,render=8d0514e98e1adc81,nonblack=5773,pcm_nonzero=17503",
+                "frame=120,pc=c9a2,opcode=4a,timing_latch=01,phase=01,terminal=0,next_bus=c9a2,has_next=0,render=03b1bceeedc2ac39,nonblack=19771,pcm_nonzero=61512",
+                "frame=180,pc=c97b,opcode=4a,timing_latch=01,phase=01,terminal=0,next_bus=c97b,has_next=0,render=5a346e5d6bd719ad,nonblack=19786,pcm_nonzero=105495"
+              ],
+              "rc": 0
+            }
+          ]
+        }
+      }
+    },
+    "M0004-001454": {
+      "archive_pair": {
+        "candidate": "M0004-001454",
+        "known_control": "M0004-001460",
+        "orig": "a53f8ca265a600e6db188710764669afcf65a93619fb71148ca95c3ea65e50ee",
+        "control": "18c9678a15c8e63b64bc595d52c4fa7adcdad478433c7b71b15db9eaa009c6b3",
+        "original_body_mode": "raw body whole",
+        "control_body_mode": "raw body whole",
+        "exact_reproduction": "all_lf_to_cr",
+        "original_payload_sz": 262144,
+        "control_payload_sz": 262144,
+        "original_content_sha256": "fad98e485571f409f8a49cef57d3b06fd8476612954d42f4f077a6133d52eb8f",
+        "control_content_sha256": "4c008edba958ff78388e7318dce0ffecb7460b073595e9ba4cb3566c8fcd262e",
+        "escaped_control_count": 1108
+      },
+      "receipts": {
+        "M0004-001454": {
+          "profiles": [
+            {
+              "id": "M0004-001454",
+              "cold_profile": 0,
+              "exact_source_sha256": "a53f8ca265a600e6db188710764669afcf65a93619fb71148ca95c3ea65e50ee",
+              "probe_sha256": "4727487b0e58ec9bb8ac2e66650f787a04a38e788b02b4842801b9c8b51d8fdf",
+              "signals": [
+                "frame=1,pc=e80c,opcode=10,timing_latch=00,phase=03,terminal=0,next_bus=e80c,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+                "frame=18,pc=0000,opcode=40,timing_latch=03,phase=05,terminal=0,next_bus=01fe,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+                "frame=60,pc=eb8d,opcode=40,timing_latch=03,phase=03,terminal=0,next_bus=eb8d,has_next=0,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+                "frame=120,pc=0000,opcode=40,timing_latch=00,phase=06,terminal=0,next_bus=0000,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+                "frame=180,pc=0000,opcode=40,timing_latch=04,phase=04,terminal=0,next_bus=01ff,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0"
+              ],
+              "rc": 0
+            },
+            {
+              "id": "M0004-001454",
+              "cold_profile": 1,
+              "exact_source_sha256": "a53f8ca265a600e6db188710764669afcf65a93619fb71148ca95c3ea65e50ee",
+              "probe_sha256": "4727487b0e58ec9bb8ac2e66650f787a04a38e788b02b4842801b9c8b51d8fdf",
+              "signals": [
+                "frame=1,pc=e80c,opcode=10,timing_latch=00,phase=03,terminal=0,next_bus=e80c,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+                "frame=18,pc=0000,opcode=40,timing_latch=03,phase=05,terminal=0,next_bus=01fe,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+                "frame=60,pc=eb8d,opcode=40,timing_latch=03,phase=03,terminal=0,next_bus=eb8d,has_next=0,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+                "frame=120,pc=0000,opcode=40,timing_latch=00,phase=06,terminal=0,next_bus=0000,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+                "frame=180,pc=0000,opcode=40,timing_latch=04,phase=04,terminal=0,next_bus=01ff,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0"
+              ],
+              "rc": 0
+            }
+          ]
+        },
+        "M0004-001460": {
+          "profiles": [
+            {
+              "id": "M0004-001460",
+              "cold_profile": 0,
+              "exact_source_sha256": "18c9678a15c8e63b64bc595d52c4fa7adcdad478433c7b71b15db9eaa009c6b3",
+              "probe_sha256": "4727487b0e58ec9bb8ac2e66650f787a04a38e788b02b4842801b9c8b51d8fdf",
+              "signals": [
+                "frame=1,pc=e80c,opcode=10,timing_latch=00,phase=03,terminal=0,next_bus=e80c,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+                "frame=18,pc=ebf1,opcode=25,timing_latch=02,phase=01,terminal=0,next_bus=ebf1,has_next=0,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=60,pc=ee93,opcode=29,timing_latch=00,phase=02,terminal=0,next_bus=ee93,has_next=1,render=fad092a8cfce2241,nonblack=57801,pcm_nonzero=15384",
+                "frame=120,pc=ee90,opcode=ad,timing_latch=02,phase=02,terminal=0,next_bus=ee90,has_next=0,render=4d4e89a08c762c75,nonblack=57034,pcm_nonzero=59396",
+                "frame=180,pc=ee92,opcode=29,timing_latch=01,phase=01,terminal=0,next_bus=ee92,has_next=0,render=ab31426d5acf44e9,nonblack=56851,pcm_nonzero=103409"
+              ],
+              "rc": 0
+            },
+            {
+              "id": "M0004-001460",
+              "cold_profile": 1,
+              "exact_source_sha256": "18c9678a15c8e63b64bc595d52c4fa7adcdad478433c7b71b15db9eaa009c6b3",
+              "probe_sha256": "4727487b0e58ec9bb8ac2e66650f787a04a38e788b02b4842801b9c8b51d8fdf",
+              "signals": [
+                "frame=1,pc=e80c,opcode=10,timing_latch=00,phase=03,terminal=0,next_bus=e80c,has_next=1,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+                "frame=18,pc=ebf1,opcode=25,timing_latch=02,phase=01,terminal=0,next_bus=ebf1,has_next=0,render=3fd4ebc4ab9ce325,nonblack=0,pcm_nonzero=0",
+                "frame=60,pc=ee93,opcode=29,timing_latch=00,phase=02,terminal=0,next_bus=ee93,has_next=1,render=fad092a8cfce2241,nonblack=57801,pcm_nonzero=15384",
+                "frame=120,pc=ee90,opcode=ad,timing_latch=02,phase=02,terminal=0,next_bus=ee90,has_next=0,render=4d4e89a08c762c75,nonblack=57034,pcm_nonzero=59396",
+                "frame=180,pc=ee92,opcode=29,timing_latch=01,phase=01,terminal=0,next_bus=ee92,has_next=0,render=ab31426d5acf44e9,nonblack=56851,pcm_nonzero=103409"
+              ],
+              "rc": 0
+            }
+          ]
+        }
+      }
+    },
+    "M0004-002330": {
+      "both_native_original_bus_cold_traces": [
+        {
+          "id": "M0004-002330",
+          "cold": 0,
+          "original": "8e03e12c3765ff17116e139237a1482693525eb484628fd15885716aa634b8fa",
+          "observer": "96a9169fdc39e65fcf31e3ae78fa7dc7abf182dc6893c0771c89ca831bb19a21",
+          "rc": 0,
+          "trace": [
+            "state,frame=1,pc=ff5e,a=00,x=ff,y=00,sp=ff,flags=26,opcode=29,latch=01,phase=01,irq_vector_reads=0,brk_byte_reads=2",
+            "bus,444141,f699,w,00f6,00,0",
+            "bus,444144,f69a,r,f699,4a,1",
+            "bus,444147,f69a,r,f69a,2e,0",
+            "bus,444150,f69b,r,f69a,2e,1",
+            "bus,444153,f69c,r,f69b,f5,0",
+            "bus,444156,f69d,r,f69c,06,0",
+            "bus,444159,f69d,r,06f5,00,0",
+            "bus,444162,f69d,w,06f5,00,0",
+            "bus,444165,f69d,w,06f5,00,0",
+            "bus,444168,f69e,r,f69d,ca,1",
+            "bus,444171,f69e,r,f69e,d0,0",
+            "bus,444174,f69f,r,f69e,d0,1",
+            "bus,444177,f6a0,r,f69f,e9,0",
+            "bus,444180,f6a1,r,f6a0,60,1",
+            "bus,444183,f6a1,r,f6a1,ad,0",
+            "bus,444186,f6a1,r,01f0,00,0",
+            "bus,444189,f6a1,r,01f1,68,0",
+            "bus,444192,f6a1,r,01f2,f6,0",
+            "bus,444195,f668,r,f668,f6,0",
+            "bus,444198,f66a,r,f669,c4,1",
+            "bus,444201,f66b,r,f66a,f5,0",
+            "bus,444204,f66b,r,00f5,00,0",
+            "bus,444207,f66c,r,f66b,d0,1",
+            "bus,444210,f66d,r,f66c,f7,0",
+            "bus,444213,f66e,r,f66d,a2,1",
+            "bus,444216,f66f,r,f66e,01,0",
+            "bus,444219,f670,r,f66f,b5,1",
+            "bus,444222,f671,r,f670,f5,0",
+            "bus,444225,f671,r,00f5,00,0",
+            "bus,444228,f671,r,00f6,00,0",
+            "bus,444231,f672,r,f671,a8,1",
+            "bus,444234,f672,r,f672,55,0",
+            "bus,444237,f673,r,f672,55,1",
+            "bus,444240,f674,r,f673,f7,0",
+            "bus,444243,f674,r,00f7,00,0",
+            "bus,444246,f674,r,00f8,00,0",
+            "bus,444249,f675,r,f674,35,1",
+            "bus,444252,f676,r,f675,f5,0",
+            "bus,444255,f676,r,00f5,00,0",
+            "bus,444258,f676,r,00f6,00,0",
+            "bus,444261,f677,r,f676,95,1",
+            "bus,444264,f678,r,f677,f5,0",
+            "bus,444267,f678,r,00f5,00,0",
+            "bus,444270,f678,w,00f6,00,0",
+            "bus,444273,f679,r,f678,94,1",
+            "bus,444276,f67a,r,f679,f7,0",
+            "bus,444279,f67a,r,00f7,00,0",
+            "bus,444282,f67a,w,00f8,00,0",
+            "bus,444285,f67b,r,f67a,ca,1",
+            "bus,444288,f67b,r,f67b,10,0",
+            "bus,444291,f67c,r,f67b,10,1",
+            "bus,444294,f67d,r,f67c,f2,0",
+            "bus,444297,f67d,r,f67d,60,0",
+            "bus,444300,f670,r,f66f,b5,1",
+            "bus,444303,f671,r,f670,f5,0",
+            "bus,444306,f671,r,00f5,00,0",
+            "bus,444309,f671,r,00f5,00,0",
+            "bus,444312,f672,r,f671,a8,1",
+            "bus,444315,f672,r,f672,55,0",
+            "bus,444318,f673,r,f672,55,1",
+            "bus,444321,f674,r,f673,f7,0",
+            "bus,444324,f674,r,00f7,00,0",
+            "bus,444327,f674,r,00f7,00,0",
+            "bus,444330,f675,r,f674,35,1",
+            "bus,444333,f676,r,f675,f5,0",
+            "bus,444336,f676,r,00f5,00,0",
+            "bus,444339,f676,r,00f5,00,0",
+            "bus,444342,f677,r,f676,95,1",
+            "bus,444345,f678,r,f677,f5,0",
+            "bus,444348,f678,r,00f5,00,0",
+            "bus,444351,f678,w,00f5,00,0",
+            "bus,444354,f679,r,f678,94,1",
+            "bus,444357,f67a,r,f679,f7,0",
+            "bus,444360,f67a,r,00f7,00,0",
+            "bus,444363,f67a,w,00f7,00,0",
+            "bus,444366,f67b,r,f67a,ca,1",
+            "bus,444369,f67b,r,f67b,10,0",
+            "bus,444372,f67c,r,f67b,10,1",
+            "bus,444375,f67d,r,f67c,f2,0",
+            "bus,444378,f67e,r,f67d,60,1",
+            "bus,444381,f67e,r,f67e,a2,0",
+            "bus,444384,f67e,r,01f2,f6,0",
+            "bus,444387,f67e,r,01f3,5b,0",
+            "bus,444390,f67e,r,01f4,ec,0",
+            "bus,444393,ec5b,r,ec5b,f6,0",
+            "bus,444396,ec5d,r,ec5c,c6,1",
+            "bus,444399,ec5e,r,ec5d,eb,0",
+            "bus,444402,ec5e,r,00eb,00,0",
+            "bus,444405,ec5e,w,00eb,00,0",
+            "bus,444408,ec5e,w,00eb,ff,0",
+            "bus,444411,ec5f,r,ec5e,20,1",
+            "bus,444414,ec60,r,ec5f,7c,0",
+            "bus,444417,ec60,r,01f4,ec,0",
+            "bus,444420,ec60,w,01f4,ec,0",
+            "bus,444423,ec60,w,01f3,60,0",
+            "bus,444426,ec61,r,ec60,ec,0",
+            "bus,444429,ec7d,r,ec7c,a9,1",
+            "bus,444432,ec7e,r,ec7d,02,0",
+            "bus,444435,ec7f,r,ec7e,20,1",
+            "bus,444438,ec80,r,ec7f,88,0",
+            "bus,444441,ec80,r,01f2,f6,0",
+            "bus,444444,ec80,w,01f2,ec,0",
+            "bus,444447,ec80,w,01f1,80,0",
+            "bus,444450,ec81,r,ec80,ff,0",
+            "bus,444453,ff89,r,ff88,0a,1",
+            "bus,444456,ff89,r,ff89,48,0",
+            "bus,444459,ff8a,r,ff89,48,1",
+            "bus,444462,ff8a,r,ff8a,a9,0",
+            "bus,444465,ff8a,w,01f0,04,0",
+            "bus,444468,ff8b,r,ff8a,a9,1",
+            "bus,444471,ff8c,r,ff8b,86,0",
+            "bus,444474,ff8d,r,ff8c,8d,1",
+            "bus,444477,ff8e,r,ff8d,00,0",
+            "bus,444480,ff8f,r,ff8e,80,0",
+            "bus,444483,ff8f,w,8000,86,0",
+            "bus,444486,ff90,r,ff8f,68,1",
+            "bus,444489,ff90,r,ff90,8d,0",
+            "bus,444492,ff90,r,01ef,00,0",
+            "bus,444495,ff90,r,01f0,04,0",
+            "bus,444498,ff91,r,ff90,8d,1",
+            "bus,444501,ff92,r,ff91,01,0",
+            "bus,444504,ff93,r,ff92,80,0",
+            "bus,444507,ff93,w,8001,04,0",
+            "bus,444510,ff94,r,ff93,09,1",
+            "bus,444513,ff95,r,ff94,01,0",
+            "bus,444516,ff96,r,ff95,48,1",
+            "bus,444519,ff96,r,ff96,a9,0",
+            "bus,444522,ff96,w,01f0,05,0",
+            "bus,444525,ff97,r,ff96,a9,1",
+            "bus,444528,ff98,r,ff97,87,0",
+            "bus,444531,ff99,r,ff98,8d,1",
+            "bus,444534,ff9a,r,ff99,00,0",
+            "bus,444537,ff9b,r,ff9a,80,0",
+            "bus,444540,ff9b,w,8000,87,0",
+            "bus,444543,ff9c,r,ff9b,68,1",
+            "bus,444546,ff9c,r,ff9c,8d,0",
+            "bus,444549,ff9c,r,01ef,00,0",
+            "bus,444552,ff9c,r,01f0,05,0",
+            "bus,444555,ff9d,r,ff9c,8d,1",
+            "bus,444558,ff9e,r,ff9d,01,0",
+            "bus,444561,ff9f,r,ff9e,80,0",
+            "bus,444564,ff9f,w,8001,05,0",
+            "bus,444567,ffa0,r,ff9f,60,1",
+            "bus,444570,ffa0,r,ffa0,8d,0",
+            "bus,444573,ffa0,r,01f0,05,0",
+            "bus,444576,ffa0,r,01f1,80,0",
+            "bus,444579,ffa0,r,01f2,ec,0",
+            "bus,444582,ec80,r,ec80,ff,0",
+            "bus,444585,ec82,r,ec81,20,1",
+            "bus,444588,ec83,r,ec82,00,0",
+            "bus,444591,ec83,r,01f2,ec,0",
+            "bus,444594,ec83,w,01f2,ec,0",
+            "bus,444597,ec83,w,01f1,83,0",
+            "bus,444600,ec84,r,ec83,80,0",
+            "bus,444603,8001,r,8000,00,1",
+            "bus,444606,8002,r,8001,01,0",
+            "bus,444609,8002,w,01f0,80,0",
+            "bus,444612,8002,w,01ef,02,0",
+            "bus,444615,8002,w,01ee,74,0",
+            "bus,444618,8002,r,fffe,f0,0",
+            "state,frame=35,pc=fff0,a=05,x=ff,y=ff,sp=13,flags=64,opcode=00,latch=00,phase=07,irq_vector_reads=61745,brk_byte_reads=126022",
+            "state,frame=60,pc=fff5,a=05,x=ff,y=00,sp=65,flags=64,opcode=00,latch=02,phase=05,irq_vector_reads=113081,brk_byte_reads=229013",
+            "state,frame=120,pc=fff3,a=05,x=ff,y=ff,sp=dd,flags=64,opcode=df,latch=01,phase=06,irq_vector_reads=236470,brk_byte_reads=476545",
+            "state,frame=150,pc=fff5,a=05,x=ff,y=ff,sp=98,flags=e4,opcode=00,latch=04,phase=03,irq_vector_reads=298164,brk_byte_reads=600310"
+          ]
+        },
+        {
+          "id": "M0004-002330",
+          "cold": 1,
+          "original": "8e03e12c3765ff17116e139237a1482693525eb484628fd15885716aa634b8fa",
+          "observer": "96a9169fdc39e65fcf31e3ae78fa7dc7abf182dc6893c0771c89ca831bb19a21",
+          "rc": 0,
+          "trace": [
+            "state,frame=1,pc=ff5e,a=00,x=ff,y=00,sp=ff,flags=26,opcode=29,latch=01,phase=01,irq_vector_reads=0,brk_byte_reads=2",
+            "bus,444141,f699,w,00f6,00,0",
+            "bus,444144,f69a,r,f699,4a,1",
+            "bus,444147,f69a,r,f69a,2e,0",
+            "bus,444150,f69b,r,f69a,2e,1",
+            "bus,444153,f69c,r,f69b,f5,0",
+            "bus,444156,f69d,r,f69c,06,0",
+            "bus,444159,f69d,r,06f5,00,0",
+            "bus,444162,f69d,w,06f5,00,0",
+            "bus,444165,f69d,w,06f5,00,0",
+            "bus,444168,f69e,r,f69d,ca,1",
+            "bus,444171,f69e,r,f69e,d0,0",
+            "bus,444174,f69f,r,f69e,d0,1",
+            "bus,444177,f6a0,r,f69f,e9,0",
+            "bus,444180,f6a1,r,f6a0,60,1",
+            "bus,444183,f6a1,r,f6a1,ad,0",
+            "bus,444186,f6a1,r,01f0,00,0",
+            "bus,444189,f6a1,r,01f1,68,0",
+            "bus,444192,f6a1,r,01f2,f6,0",
+            "bus,444195,f668,r,f668,f6,0",
+            "bus,444198,f66a,r,f669,c4,1",
+            "bus,444201,f66b,r,f66a,f5,0",
+            "bus,444204,f66b,r,00f5,00,0",
+            "bus,444207,f66c,r,f66b,d0,1",
+            "bus,444210,f66d,r,f66c,f7,0",
+            "bus,444213,f66e,r,f66d,a2,1",
+            "bus,444216,f66f,r,f66e,01,0",
+            "bus,444219,f670,r,f66f,b5,1",
+            "bus,444222,f671,r,f670,f5,0",
+            "bus,444225,f671,r,00f5,00,0",
+            "bus,444228,f671,r,00f6,00,0",
+            "bus,444231,f672,r,f671,a8,1",
+            "bus,444234,f672,r,f672,55,0",
+            "bus,444237,f673,r,f672,55,1",
+            "bus,444240,f674,r,f673,f7,0",
+            "bus,444243,f674,r,00f7,00,0",
+            "bus,444246,f674,r,00f8,00,0",
+            "bus,444249,f675,r,f674,35,1",
+            "bus,444252,f676,r,f675,f5,0",
+            "bus,444255,f676,r,00f5,00,0",
+            "bus,444258,f676,r,00f6,00,0",
+            "bus,444261,f677,r,f676,95,1",
+            "bus,444264,f678,r,f677,f5,0",
+            "bus,444267,f678,r,00f5,00,0",
+            "bus,444270,f678,w,00f6,00,0",
+            "bus,444273,f679,r,f678,94,1",
+            "bus,444276,f67a,r,f679,f7,0",
+            "bus,444279,f67a,r,00f7,00,0",
+            "bus,444282,f67a,w,00f8,00,0",
+            "bus,444285,f67b,r,f67a,ca,1",
+            "bus,444288,f67b,r,f67b,10,0",
+            "bus,444291,f67c,r,f67b,10,1",
+            "bus,444294,f67d,r,f67c,f2,0",
+            "bus,444297,f67d,r,f67d,60,0",
+            "bus,444300,f670,r,f66f,b5,1",
+            "bus,444303,f671,r,f670,f5,0",
+            "bus,444306,f671,r,00f5,00,0",
+            "bus,444309,f671,r,00f5,00,0",
+            "bus,444312,f672,r,f671,a8,1",
+            "bus,444315,f672,r,f672,55,0",
+            "bus,444318,f673,r,f672,55,1",
+            "bus,444321,f674,r,f673,f7,0",
+            "bus,444324,f674,r,00f7,00,0",
+            "bus,444327,f674,r,00f7,00,0",
+            "bus,444330,f675,r,f674,35,1",
+            "bus,444333,f676,r,f675,f5,0",
+            "bus,444336,f676,r,00f5,00,0",
+            "bus,444339,f676,r,00f5,00,0",
+            "bus,444342,f677,r,f676,95,1",
+            "bus,444345,f678,r,f677,f5,0",
+            "bus,444348,f678,r,00f5,00,0",
+            "bus,444351,f678,w,00f5,00,0",
+            "bus,444354,f679,r,f678,94,1",
+            "bus,444357,f67a,r,f679,f7,0",
+            "bus,444360,f67a,r,00f7,00,0",
+            "bus,444363,f67a,w,00f7,00,0",
+            "bus,444366,f67b,r,f67a,ca,1",
+            "bus,444369,f67b,r,f67b,10,0",
+            "bus,444372,f67c,r,f67b,10,1",
+            "bus,444375,f67d,r,f67c,f2,0",
+            "bus,444378,f67e,r,f67d,60,1",
+            "bus,444381,f67e,r,f67e,a2,0",
+            "bus,444384,f67e,r,01f2,f6,0",
+            "bus,444387,f67e,r,01f3,5b,0",
+            "bus,444390,f67e,r,01f4,ec,0",
+            "bus,444393,ec5b,r,ec5b,f6,0",
+            "bus,444396,ec5d,r,ec5c,c6,1",
+            "bus,444399,ec5e,r,ec5d,eb,0",
+            "bus,444402,ec5e,r,00eb,00,0",
+            "bus,444405,ec5e,w,00eb,00,0",
+            "bus,444408,ec5e,w,00eb,ff,0",
+            "bus,444411,ec5f,r,ec5e,20,1",
+            "bus,444414,ec60,r,ec5f,7c,0",
+            "bus,444417,ec60,r,01f4,ec,0",
+            "bus,444420,ec60,w,01f4,ec,0",
+            "bus,444423,ec60,w,01f3,60,0",
+            "bus,444426,ec61,r,ec60,ec,0",
+            "bus,444429,ec7d,r,ec7c,a9,1",
+            "bus,444432,ec7e,r,ec7d,02,0",
+            "bus,444435,ec7f,r,ec7e,20,1",
+            "bus,444438,ec80,r,ec7f,88,0",
+            "bus,444441,ec80,r,01f2,f6,0",
+            "bus,444444,ec80,w,01f2,ec,0",
+            "bus,444447,ec80,w,01f1,80,0",
+            "bus,444450,ec81,r,ec80,ff,0",
+            "bus,444453,ff89,r,ff88,0a,1",
+            "bus,444456,ff89,r,ff89,48,0",
+            "bus,444459,ff8a,r,ff89,48,1",
+            "bus,444462,ff8a,r,ff8a,a9,0",
+            "bus,444465,ff8a,w,01f0,04,0",
+            "bus,444468,ff8b,r,ff8a,a9,1",
+            "bus,444471,ff8c,r,ff8b,86,0",
+            "bus,444474,ff8d,r,ff8c,8d,1",
+            "bus,444477,ff8e,r,ff8d,00,0",
+            "bus,444480,ff8f,r,ff8e,80,0",
+            "bus,444483,ff8f,w,8000,86,0",
+            "bus,444486,ff90,r,ff8f,68,1",
+            "bus,444489,ff90,r,ff90,8d,0",
+            "bus,444492,ff90,r,01ef,00,0",
+            "bus,444495,ff90,r,01f0,04,0",
+            "bus,444498,ff91,r,ff90,8d,1",
+            "bus,444501,ff92,r,ff91,01,0",
+            "bus,444504,ff93,r,ff92,80,0",
+            "bus,444507,ff93,w,8001,04,0",
+            "bus,444510,ff94,r,ff93,09,1",
+            "bus,444513,ff95,r,ff94,01,0",
+            "bus,444516,ff96,r,ff95,48,1",
+            "bus,444519,ff96,r,ff96,a9,0",
+            "bus,444522,ff96,w,01f0,05,0",
+            "bus,444525,ff97,r,ff96,a9,1",
+            "bus,444528,ff98,r,ff97,87,0",
+            "bus,444531,ff99,r,ff98,8d,1",
+            "bus,444534,ff9a,r,ff99,00,0",
+            "bus,444537,ff9b,r,ff9a,80,0",
+            "bus,444540,ff9b,w,8000,87,0",
+            "bus,444543,ff9c,r,ff9b,68,1",
+            "bus,444546,ff9c,r,ff9c,8d,0",
+            "bus,444549,ff9c,r,01ef,00,0",
+            "bus,444552,ff9c,r,01f0,05,0",
+            "bus,444555,ff9d,r,ff9c,8d,1",
+            "bus,444558,ff9e,r,ff9d,01,0",
+            "bus,444561,ff9f,r,ff9e,80,0",
+            "bus,444564,ff9f,w,8001,05,0",
+            "bus,444567,ffa0,r,ff9f,60,1",
+            "bus,444570,ffa0,r,ffa0,8d,0",
+            "bus,444573,ffa0,r,01f0,05,0",
+            "bus,444576,ffa0,r,01f1,80,0",
+            "bus,444579,ffa0,r,01f2,ec,0",
+            "bus,444582,ec80,r,ec80,ff,0",
+            "bus,444585,ec82,r,ec81,20,1",
+            "bus,444588,ec83,r,ec82,00,0",
+            "bus,444591,ec83,r,01f2,ec,0",
+            "bus,444594,ec83,w,01f2,ec,0",
+            "bus,444597,ec83,w,01f1,83,0",
+            "bus,444600,ec84,r,ec83,80,0",
+            "bus,444603,8001,r,8000,00,1",
+            "bus,444606,8002,r,8001,01,0",
+            "bus,444609,8002,w,01f0,80,0",
+            "bus,444612,8002,w,01ef,02,0",
+            "bus,444615,8002,w,01ee,74,0",
+            "bus,444618,8002,r,fffe,f0,0",
+            "state,frame=35,pc=fff0,a=05,x=ff,y=ff,sp=13,flags=64,opcode=00,latch=00,phase=07,irq_vector_reads=61745,brk_byte_reads=126022",
+            "state,frame=60,pc=fff5,a=05,x=ff,y=00,sp=65,flags=64,opcode=00,latch=02,phase=05,irq_vector_reads=113081,brk_byte_reads=229013",
+            "state,frame=120,pc=fff3,a=05,x=ff,y=ff,sp=dd,flags=64,opcode=df,latch=01,phase=06,irq_vector_reads=236470,brk_byte_reads=476545",
+            "state,frame=150,pc=fff5,a=05,x=ff,y=ff,sp=98,flags=e4,opcode=00,latch=04,phase=03,irq_vector_reads=298164,brk_byte_reads=600310"
+          ]
+        }
+      ],
+      "reciprocal_exact_span_proof": {
+        "original_id": "M0004-002330",
+        "control_id": "M0004-002331",
+        "file_byte_span_under_review": [
+          32784,
+          40976
+        ],
+        "program_bytes_diff": 8035,
+        "exact_comparator_sha": "22da99558ecf75af585708da594c3c10603554fbd0565092a712c36b8bf78307",
+        "agent_probe_sha": "4727487b0e58ec9bb8ac2e66650f787a04a38e788b02b4842801b9c8b51d8fdf",
+        "route": {
+          "exact": {
+            "input_sha256": "8e03e12c3765ff17116e139237a1482693525eb484628fd15885716aa634b8fa",
+            "unchanged_original": true,
+            "native_signals": [
+              "frame=1,pc=ff5e,opcode=29,timing_latch=01,phase=01,terminal=0,next_bus=ff5e,has_next=0,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+              "frame=18,pc=fff0,opcode=00,timing_latch=00,phase=07,terminal=0,next_bus=fff0,has_next=1,render=1ed8e31926092325,nonblack=61440,pcm_nonzero=0",
+              "frame=60,pc=fff5,opcode=00,timing_latch=02,phase=05,terminal=0,next_bus=fff5,has_next=0,render=1ed8e31926092325,nonblack=61440,pcm_nonzero=0",
+              "frame=120,pc=fff3,opcode=df,timing_latch=01,phase=06,terminal=0,next_bus=01e5,has_next=1,render=1ed8e31926092325,nonblack=61440,pcm_nonzero=0",
+              "frame=180,pc=fff0,opcode=00,timing_latch=00,phase=07,terminal=0,next_bus=fff0,has_next=1,render=1ed8e31926092325,nonblack=61440,pcm_nonzero=0"
+            ],
+            "rc": 0
+          },
+          "one_program_span_from_same_game": {
+            "input_sha256": "8b554ffaa890b34af5a6fd0579f4ab5072735472c4eee79c01fbf7b203055068",
+            "unchanged_original": false,
+            "native_signals": [
+              "frame=1,pc=ff5e,opcode=29,timing_latch=01,phase=01,terminal=0,next_bus=ff5e,has_next=0,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+              "frame=18,pc=961c,opcode=a5,timing_latch=00,phase=03,terminal=0,next_bus=961c,has_next=1,render=26b951d35ede7931,nonblack=60796,pcm_nonzero=8065",
+              "frame=60,pc=961b,opcode=a5,timing_latch=02,phase=01,terminal=0,next_bus=961b,has_next=0,render=26b951d35ede7931,nonblack=60796,pcm_nonzero=38857",
+              "frame=120,pc=eac1,opcode=10,timing_latch=01,phase=02,terminal=0,next_bus=eac1,has_next=0,render=8b5777ca5914d8c5,nonblack=31647,pcm_nonzero=77182",
+              "frame=180,pc=eabd,opcode=10,timing_latch=00,phase=03,terminal=0,next_bus=eabd,has_next=1,render=8b5777ca5914d8c5,nonblack=31647,pcm_nonzero=121050"
+            ],
+            "rc": 0
+          },
+          "actual_passing_control": {
+            "input_sha256": "22da99558ecf75af585708da594c3c10603554fbd0565092a712c36b8bf78307",
+            "unchanged_original": true,
+            "native_signals": [
+              "frame=1,pc=ff5e,opcode=29,timing_latch=01,phase=01,terminal=0,next_bus=ff5e,has_next=0,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+              "frame=18,pc=961c,opcode=a5,timing_latch=00,phase=03,terminal=0,next_bus=961c,has_next=1,render=26b951d35ede7931,nonblack=60796,pcm_nonzero=8065",
+              "frame=60,pc=961b,opcode=a5,timing_latch=02,phase=01,terminal=0,next_bus=961b,has_next=0,render=26b951d35ede7931,nonblack=60796,pcm_nonzero=38857",
+              "frame=120,pc=eac1,opcode=10,timing_latch=01,phase=02,terminal=0,next_bus=eac1,has_next=0,render=8b5777ca5914d8c5,nonblack=31647,pcm_nonzero=77182",
+              "frame=180,pc=eabd,opcode=10,timing_latch=00,phase=03,terminal=0,next_bus=eabd,has_next=1,render=8b5777ca5914d8c5,nonblack=31647,pcm_nonzero=121050"
+            ],
+            "rc": 0
+          },
+          "reciprocal_negative_proof_only": {
+            "input_sha256": "7d6d5f7a8d1c33664dd7bf00990cb8610c8b7c19422c6a166cb0d201691743a0",
+            "unchanged_original": false,
+            "native_signals": [
+              "frame=1,pc=ff5e,opcode=29,timing_latch=01,phase=01,terminal=0,next_bus=ff5e,has_next=0,render=beb0c27650dce325,nonblack=61440,pcm_nonzero=0",
+              "frame=18,pc=fff0,opcode=00,timing_latch=00,phase=07,terminal=0,next_bus=fff0,has_next=1,render=1ed8e31926092325,nonblack=61440,pcm_nonzero=0",
+              "frame=60,pc=fff5,opcode=00,timing_latch=02,phase=05,terminal=0,next_bus=fff5,has_next=0,render=1ed8e31926092325,nonblack=61440,pcm_nonzero=0",
+              "frame=120,pc=fff3,opcode=df,timing_latch=01,phase=06,terminal=0,next_bus=01e5,has_next=1,render=1ed8e31926092325,nonblack=61440,pcm_nonzero=0",
+              "frame=180,pc=fff0,opcode=00,timing_latch=00,phase=07,terminal=0,next_bus=fff0,has_next=1,render=1ed8e31926092325,nonblack=61440,pcm_nonzero=0"
+            ],
+            "rc": 0
+          }
+        },
+        "partial_boot_only": true,
+        "warning": "Diagnostic counterfactuals only. No substitution of original bytes or runtime compatibility hacks are permitted."
+      }
+    }
+  },
+  "base_profile": "STARTUP030 verified native unchanged",
+  "static_physical_reference": "https://www.nesdev.org/wiki/PPU_OAM#Sprite_zero_hit",
+  "not_adjudicated": "The separate broad CPU-state screen has detections only; terminal latches, timeouts and zero output are explicitly not treated as dump defects without independent traceable provenance. Reciprocal program-bank experiments are not production changes, and are held until complete. Pikachu Bros V0.2 enters an IRQ/BRK-vector loop, but the single-span control does not restore authentic startup; it remains open.",
+  "terminal_screen_summary": {
+    "cases": 185,
+    "native_measurements": 185,
+    "rom_identity_manifest_used": true,
+    "some_observed_terminal_states_are_NOT_bad_verdicts": true
+  },
+  "last_qualified_native_147_147": {
+    "checkpoint": "STARTUP030",
+    "skipped": 0,
+    "production_source_unchanged": true
+  },
+  "counts": {
+    "PASS": 10072,
+    "INCONCLUSIVE": 180,
+    "BAD_ROM": 521,
+    "GRAPHICS_FAIL": 9,
+    "LOAD_FAIL": 1,
+    "OPEN": 190
+  }
+}

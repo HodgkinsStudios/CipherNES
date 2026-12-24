@@ -1,0 +1,45 @@
+{
+  "tag": "STARTUP059",
+  "previous": "STARTUP058",
+  "headline": "Exact Pikachu v0.2 startup defect isolated behind two unrelated fault paths; warm-reset and graphics evidence preserved",
+  "last_qualified_production_engine": "STARTUP047",
+  "prior_capsule_sha256": "ffac39fcc9f25298d20cd926bf64293183b155845337895f4a6c4b81d9a7f084",
+  "prior_source_sha256": "fb03d262ad89756b36e219b49da219c880a863ea97e82fe833cf7cced6ae6cfe",
+  "expected_prior_counts": {
+    "PASS": 10079,
+    "BAD_ROM": 617,
+    "INCONCLUSIVE": 84,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-001233",
+      "original_filename": "Pikachu Bros V0.2 (SMB1 Hack).nes",
+      "sha256": "7981aba38e0f87f54a0341f6234a0714499b378301b0eedc13edc48dbe122889",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "In both cold profiles the exact v0.2 archive executes a changed sound/event instruction stream in the ordinary fixed program area (sample begins at $F1C0). It enters the IRQ-vector region 46,465 times within 6.5 million master ticks; the authenticated licensed NROM base never enters it, despite the identical vector addresses. The modified region transplanted onto the good base reproduces the same first faulty instruction/interrupt sequence; the byte transfer's later graphics are not claimed equivalent. Repairing only a narrow sound/event segment in an isolated test exposes a separate call into a BRK entry at $0287; a wider bounded repair exposes a further literal BRK at $B126 in both profiles. The full licensed program eliminates the measured IRQ loop while the archive graphics still visibly distort its title area. The inverse, using the exact archived program with licensed graphics, reproduces the early loop in both profiles. Independent unchanged Nestopia agrees that the exact original does not reach its title. This demonstrates defects in the supplied startup payload, not the known vX.x failure (this version does register sprite-zero hit), authorship, emulator slowdown or merely a timer. Original bytes and emulation unchanged."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/SAFE_ACTUAL_REG_WRITES_RELATIVE_TO_DOCUMENTED_WARM_RESET_POINT.json": "546a22b08c480e161ce200f61e037b2baf79fbdcaecb24ebb87e51f12073774c",
+    "qualified-evidence/SAFE_ISOLATED_WARM_NTSC_POWER_REGISTER_OBSERVATIONS.json": "865b1846d244a98bb17d922c8199bd2af2f51bf1bcb4b29cc307d81760032344",
+    "qualified-evidence/SAFE_NROM_PROGRAM_EXIT_AND_RECIPROCAL_CONTROLS.json": "a0e4505f82931270e63aa48e8f4571ea4be0085b168e224a78eb05db9f9cb2c6",
+    "qualified-evidence/SAFE_NROM_SOUND_EVENT_FULL_WIDTH_RECIPROCAL_CONTROLS.json": "04017f73e633594541c9912f581f607a39005c576579f0ace743e92cbac06bc1",
+    "qualified-evidence/SAFE_NROM_WHOLE_PROGRAM_VERSUS_GRAPHICS_RECIPROCAL.json": "b1ae2f31f44e5aa1f0887813e62d513cec6628b2b3fe4e261d95906414a87145",
+    "qualified-evidence/SAFE_ORDINARY_AUTHORED_GAMEPLAY_AND_GRAPHICS_RESPONSE.json": "79a889f4e8429e4822de071771e0ae8a543401b36d9d4e9def59d8390ee28ab7",
+    "qualified-evidence/SAFE_ORDINARY_UNIDENTIFIED_CARTRIDGE_CATALOG_IDENTITY.json": "bd80959ecf124d99d69e976f962b82317e13f69398a924065ca201fd86369cda",
+    "qualified-evidence/VERIFIED_NATIVE_VISUAL_INTERPRETATION.txt": "320268435476777f2ce824f5bfd111ba55e1d1515db1b28f5391ca485242f3d5"
+  },
+  "qualified_source_changes": {},
+  "held_summary": "The Duel and Jumpy make their sole rendering-enabling PPUMASK writes at 27,413 and 37 CPU clocks respectively, before measured simultaneous warm NTSC reset accepts that register; isolated gating leaves them blank after any transient. That is a measured hardware circumstance, not proof that the authored files are defective or that every cold unit is identical. Exact author provenance is established for Duel. Regular input, graphics and stable native controls leave Matrixz Chess, Return of Yoda, and Simpsons 4 as separate graphics gaps. Pac-Mania/TMNT archive matches both provisional catalog chip checksums but its physical board is not known; a provisional mark is not proof of corruption. Package neither source code modifications nor diagnostics resumption; no GitHub actions.",
+  "checkpoint": "STARTUP059",
+  "counts": {
+    "PASS": 10079,
+    "BAD_ROM": 618,
+    "INCONCLUSIVE": 83,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 86,
+    "LOAD_FAIL": 0
+  }
+}

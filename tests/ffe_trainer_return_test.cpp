@@ -28,9 +28,12 @@ int main(){
         auto c=std::make_shared<Cartridge>("trainer.nes"); assert(c->imageValid());
         Bus b; CPU6502 cpu; b.cpu=&cpu; cpu.connect(&b); b.insertCartridge(c); b.reset(true);
         assert(b.ffe4mTrainerPending&&cpu.PC==0x7003&&cpu.SP==0xfb);
+        // FFE trainer return is pending, but a home NTSC MMC1/Color Dreams terminal M2 write is not.
+        assert(!b.pendingBoardWrite);
+        constexpr uint32_t quiescentStateVersion=28u;
         std::vector<uint8_t> pending; b.saveState(pending);
         for(int i=0;i<1500;++i)b.clock(); assert(!b.ffe4mTrainerPending&&b.ram[0x11]==0x5a);
-        b.reset(true);const uint8_t* p=pending.data();assert(b.loadState(p,p+pending.size(),CIPHERNES_STATE_VERSION)&&p==pending.data()+pending.size());
+        b.reset(true);const uint8_t* p=pending.data();assert(b.loadState(p,p+pending.size(),quiescentStateVersion)&&p==pending.data()+pending.size());
         // Bus state does not itself serialize CPU registers; restore pending CPU state.
         cpu.PC=0x7003;cpu.SP=0xfb;
         for(int i=0;i<1500;++i)b.clock();assert(!b.ffe4mTrainerPending&&b.ram[0x11]==0x5a);

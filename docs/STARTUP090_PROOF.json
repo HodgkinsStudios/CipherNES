@@ -1,0 +1,456 @@
+{
+  "checkpoint": "STARTUP090",
+  "previous": "STARTUP089",
+  "counts": {
+    "strict_pass": 10097,
+    "proven_bad": 631,
+    "hardware_incompatible": 9,
+    "inconclusive": 42,
+    "graphics_fail": 4,
+    "actionable": 45,
+    "user_deferred": 1,
+    "total": 10783
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-000599",
+      "sha256": "865543214b37ac62f3150e403024d5b8784dc654b71ea8234f6c2ddbe4efed05",
+      "original_filename": "Fudou Myouou Den (J) [hFFE].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The old mapper-0 containers placed a 640-byte RAM program ahead of the 384 KiB disk data. All original program/data and RAM program bytes were retained and the catalogued layout, board, and load/entry addresses restored at load time. An exact original header, length and complete-file SHA-256 is required. No guest byte, instruction or timing was changed. This is ordinary documented hardware, not opt-in Compatibility Mode. Independently verified: Taito presents, then PLAYER READY and the opening street gameplay with the health/lives HUD. All 16 original file/memory framebuffer and sound checkpoints match catalog load. No full-game claim."
+    },
+    {
+      "stable_id": "M0000-000773",
+      "sha256": "1e6d495b4e79ac92151e6655585e08836f78a4db63b34797a3c6086857b82197",
+      "original_filename": "Jarinko Chie - Bakudan Musume no Shiawase Sagashi (J) [hFFE].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The old mapper-0 containers placed a 640-byte RAM program ahead of the 384 KiB disk data. All original program/data and RAM program bytes were retained and the catalogued layout, board, and load/entry addresses restored at load time. An exact original header, length and complete-file SHA-256 is required. No guest byte, instruction or timing was changed. This is ordinary documented hardware, not opt-in Compatibility Mode. Independently verified: Konami title with PRESS START and PASSWORD options after the storefront introduction. All 16 original file/memory framebuffer and sound checkpoints match catalog load. No full-game claim."
+    },
+    {
+      "stable_id": "M0000-001378",
+      "sha256": "6f1c9fda3688a240931a82ea737b4d9a0f7859b8fdad8d1dd83ba34334ed3407",
+      "original_filename": "San Guo Zhi (As) [hFFE].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The old mapper-0 containers placed a 640-byte RAM program ahead of the 384 KiB disk data. All original program/data and RAM program bytes were retained and the catalogued layout, board, and load/entry addresses restored at load time. An exact original header, length and complete-file SHA-256 is required. No guest byte, instruction or timing was changed. This is ordinary documented hardware, not opt-in Compatibility Mode. Independently verified: Namcot title and Japanese scenario menu; Start advances to the branching selection map. All 16 original file/memory framebuffer and sound checkpoints match catalog load. No full-game claim."
+    }
+  ],
+  "technical_evidence": [
+    {
+      "stable_id": "M0000-000599",
+      "catalog": {
+        "title": "Bootleg Singles\\Bung Game Doctor\\(P001) 不動明王伝.nes",
+        "pcb": {
+          "mapper": "561",
+          "submapper": "2",
+          "mirroring": "V",
+          "battery": "0"
+        },
+        "rom": "5637842655E5A56E2496D7AEB761792904F6986D",
+        "parts": {
+          "prgrom": {
+            "size": "393216",
+            "crc32": "9482E88F",
+            "sha1": "AF66958DB77E339ADEE46415BF289FDBFFC9B623",
+            "sum16": "CCAF"
+          },
+          "miscrom": {
+            "size": "644",
+            "crc32": "F77AD357",
+            "sha1": "9FFFBB9F0DF30B078516025E0B3D1F27B12629F6",
+            "number": "1"
+          },
+          "rom": {
+            "size": "393860",
+            "crc32": "833A5AAD",
+            "sha1": "5637842655E5A56E2496D7AEB761792904F6986D"
+          }
+        }
+      },
+      "display": "Taito presents, then PLAYER READY and the opening street gameplay with the health/lives HUD.",
+      "source_sha256": "865543214b37ac62f3150e403024d5b8784dc654b71ea8234f6c2ddbe4efed05",
+      "canonical_sha256": "5f95fd6041d17ddd3213850d93d39fbec23bdd2a0ba2c03b5b6988c6b78cf887",
+      "normal_file_and_memory": [
+        {
+          "frame": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "audio": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+          "samples": 733
+        },
+        {
+          "frame": 60,
+          "framebuffer": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "audio": "85b3b743da59088afba6054d394f936bff454d59143925f0dcf4a270a1c64239",
+          "samples": 44027
+        },
+        {
+          "frame": 180,
+          "framebuffer": "362e9974f0f94298e6ab1f92a366662070a7e25ae14228e88acaf37822e5c170",
+          "audio": "0710f52f146e225cecf549844894b2f80571f6b52244a54125da020940e1bd35",
+          "samples": 132082
+        },
+        {
+          "frame": 300,
+          "framebuffer": "d5c9d06c97849cca7b8afad25968994c99316190721889fdf19836af6fd846a7",
+          "audio": "72a8604edae77f2dca15cbb5d8d929c313d084bd13ce4b9ec228e3a84c70fd8c",
+          "samples": 220137
+        },
+        {
+          "frame": 420,
+          "framebuffer": "d5c9d06c97849cca7b8afad25968994c99316190721889fdf19836af6fd846a7",
+          "audio": "2788ffd0caab9d7f48a1df79bcd1d8daca9f60766f6fa2c11e9995cee96915fb",
+          "samples": 308192
+        },
+        {
+          "frame": 600,
+          "framebuffer": "2affbbad89bb68fdd911338c30fbb3bde3f3f0514259dff1ccb3731b414a7878",
+          "audio": "cddfcbdcac76d019ae2b29cd7b008dc5e79b2d0da7e6b5737834ae03fa91572c",
+          "samples": 440274
+        },
+        {
+          "frame": 780,
+          "framebuffer": "1878a49df06b52e283e359c00019bbacdcc9d56f732f0d52279bd4c5a5440a8d",
+          "audio": "79dcf0a8e0ebeb95beb6ac7258a351f7155840fcdcfa9143811906ae36e54dd2",
+          "samples": 572357
+        },
+        {
+          "frame": 900,
+          "framebuffer": "22a5b136e06c10916c5b637c77cc444d5b12b54a58519060dceecb1fd47018c9",
+          "audio": "d46097655d1806ccd40c3262e9317bf1c11b6ce23c772ff967038d36303a822d",
+          "samples": 660412
+        },
+        {
+          "frame": 1050,
+          "framebuffer": "22a5b136e06c10916c5b637c77cc444d5b12b54a58519060dceecb1fd47018c9",
+          "audio": "c37b1b3233ebf559bfd53f0f1dd5f0acba313ef10fddc774aedae5e885e8ad33",
+          "samples": 770481
+        },
+        {
+          "frame": 1200,
+          "framebuffer": "27d619a6fb2e093f7e7472660a128d2a4e733c08757aff15f12f66e08268b8dd",
+          "audio": "8afa22f9c808f5b3e34a30b36b9acadad2a0917e9bb19e668157c5d4e0a55eb9",
+          "samples": 880549
+        },
+        {
+          "frame": 1320,
+          "framebuffer": "0ec2958a892f2459153b814146a109f3fc3239fd91a909c7f471676a2e33955a",
+          "audio": "c325d23e588b23bb231dd29d08e16dd13fd662cb285b16b16ed5dcf97168ed72",
+          "samples": 968604
+        },
+        {
+          "frame": 1500,
+          "framebuffer": "be8c86f40643f9e4b5ffddc7f8e48a99b79afda1f1beb3c91ec819eb8c771bd3",
+          "audio": "e160879acc39e4b49e6fc4d413c06d2786fd436ca56e0762a71c62f6b17ddddb",
+          "samples": 1100687
+        },
+        {
+          "frame": 1800,
+          "framebuffer": "2119c06816c5a7848d32eec49a61b7c3a590215121e0777e0037c7bca4e96f51",
+          "audio": "1984616bc6a968b571e48b0c4203f0c2ed8b3460225b06d1e1b2aab234c6d0f2",
+          "samples": 1320824
+        },
+        {
+          "frame": 2100,
+          "framebuffer": "2303ef806e11bb413a8cbc2e45e108ce171961aac74956be787e721113d028be",
+          "audio": "f2b884193186cafb5814dadb9bd7d909d4463015ac767507ee7948a3196b6e71",
+          "samples": 1540962
+        },
+        {
+          "frame": 2400,
+          "framebuffer": "c7f66ab7f4494ad0b9887f2947b4e9b44ad60a0e071895b3e0ef335a3f7a5199",
+          "audio": "a40bfb1500f2b33442a4c7353531e1c5348cdaf134c1c43057afe696781ea121",
+          "samples": 1761099
+        },
+        {
+          "frame": 3000,
+          "framebuffer": "835bc3110cb42fca4fe3e3983169367819c74500d074fcadb1643275bcadd842",
+          "audio": "4975258bef49e6c134fe026c48939ae569c528d624b0448b41dd0b4b1899ec35",
+          "samples": 2201374
+        }
+      ],
+      "actual_SDL_game_pixel_hash": "23dff1c478f15c85540afda219f913fb516b1cdb38c5d6626be39bed60118356"
+    },
+    {
+      "stable_id": "M0000-000773",
+      "catalog": {
+        "title": "Bootleg Singles\\Bung Game Doctor\\(P003) じゃりン子チエ꞉ ばくだん娘の幸せさがし.nes",
+        "pcb": {
+          "mapper": "561",
+          "submapper": "1",
+          "mirroring": "V",
+          "battery": "0"
+        },
+        "rom": "491918142610E9A56F06D26262ED7D5AE2885CF4",
+        "parts": {
+          "prgrom": {
+            "size": "393216",
+            "crc32": "E847151A",
+            "sha1": "79925261A44CEBE461F31DFA649285610CAE0746",
+            "sum16": "0C3D"
+          },
+          "miscrom": {
+            "size": "644",
+            "crc32": "D41153F3",
+            "sha1": "7ECF50218D750D13FF87E52D5D11B12A1D361384",
+            "number": "1"
+          },
+          "rom": {
+            "size": "393860",
+            "crc32": "AE16A490",
+            "sha1": "491918142610E9A56F06D26262ED7D5AE2885CF4"
+          }
+        }
+      },
+      "display": "Konami title with PRESS START and PASSWORD options after the storefront introduction.",
+      "source_sha256": "1e6d495b4e79ac92151e6655585e08836f78a4db63b34797a3c6086857b82197",
+      "canonical_sha256": "541ef6e9cec3c820ee80cbd76fdc7cfb712e19dff7a4b4e20e3ebe95acde777e",
+      "normal_file_and_memory": [
+        {
+          "frame": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "audio": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+          "samples": 733
+        },
+        {
+          "frame": 60,
+          "framebuffer": "1c20e9f1910fb0b17556e1e69921c74bef235483166e3bdb96c609c2991bdd20",
+          "audio": "84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096",
+          "samples": 44027
+        },
+        {
+          "frame": 180,
+          "framebuffer": "3c64480b77676d754799958f50c3848bd5b2eae09466f14e9f7bb50d245abd32",
+          "audio": "d1a0fedee93bfc10b10c66642aa59734f3c12e0885868ac43b42ae7ecb5873b8",
+          "samples": 132082
+        },
+        {
+          "frame": 300,
+          "framebuffer": "1c20e9f1910fb0b17556e1e69921c74bef235483166e3bdb96c609c2991bdd20",
+          "audio": "fbb536d4dc3e1d612de8a59f9d43a352f7a578f8c3962578078a20bd71dbde82",
+          "samples": 220137
+        },
+        {
+          "frame": 420,
+          "framebuffer": "1c20e9f1910fb0b17556e1e69921c74bef235483166e3bdb96c609c2991bdd20",
+          "audio": "e032da7f2ec4cff1998d27993b74b9ba16965ade3056d15360e2c10f9b4ddaee",
+          "samples": 308192
+        },
+        {
+          "frame": 600,
+          "framebuffer": "1c20e9f1910fb0b17556e1e69921c74bef235483166e3bdb96c609c2991bdd20",
+          "audio": "0c687a65086ee7c9a476fa197edb89ae3379b4aad4aec9109aaf813e97121113",
+          "samples": 440275
+        },
+        {
+          "frame": 780,
+          "framebuffer": "1c20e9f1910fb0b17556e1e69921c74bef235483166e3bdb96c609c2991bdd20",
+          "audio": "c8b74443e160621b15cc5dff20c1fec6b6ca9365c861b5cea3019b47ab89639c",
+          "samples": 572357
+        },
+        {
+          "frame": 900,
+          "framebuffer": "1c20e9f1910fb0b17556e1e69921c74bef235483166e3bdb96c609c2991bdd20",
+          "audio": "0b3c965af48946d9c19e2b3b02ab1abf4be7a63be5a45df4cfac71f92b72142c",
+          "samples": 660412
+        },
+        {
+          "frame": 1050,
+          "framebuffer": "1c20e9f1910fb0b17556e1e69921c74bef235483166e3bdb96c609c2991bdd20",
+          "audio": "fbc25245d772200568132a258016e5405769df87c54ed6d22aa0c1713c41af4d",
+          "samples": 770481
+        },
+        {
+          "frame": 1200,
+          "framebuffer": "1c20e9f1910fb0b17556e1e69921c74bef235483166e3bdb96c609c2991bdd20",
+          "audio": "ef4b2573d39b35c6471bdacc2a963423624e2d613bef4690d5452e2f3911a153",
+          "samples": 880550
+        },
+        {
+          "frame": 1320,
+          "framebuffer": "1c20e9f1910fb0b17556e1e69921c74bef235483166e3bdb96c609c2991bdd20",
+          "audio": "560c5ffe9f0617cbca31dfb5d42604416d227401bf63d08d3cf32088a270993a",
+          "samples": 968604
+        },
+        {
+          "frame": 1500,
+          "framebuffer": "1c20e9f1910fb0b17556e1e69921c74bef235483166e3bdb96c609c2991bdd20",
+          "audio": "d47fa9b4c1605ef67236693a17dfeb046e66536c3afd85bc54c2d05b6485c297",
+          "samples": 1100687
+        },
+        {
+          "frame": 1800,
+          "framebuffer": "1c20e9f1910fb0b17556e1e69921c74bef235483166e3bdb96c609c2991bdd20",
+          "audio": "45b4686781994dc53252ae06801a000c7c019480106396247b977567dc3c9a26",
+          "samples": 1320824
+        },
+        {
+          "frame": 2100,
+          "framebuffer": "1c20e9f1910fb0b17556e1e69921c74bef235483166e3bdb96c609c2991bdd20",
+          "audio": "7828baabc337dce618f4779ac1f0c9cfa3fc9617abfd751e83ed2babd62bbc6c",
+          "samples": 1540962
+        },
+        {
+          "frame": 2400,
+          "framebuffer": "1c20e9f1910fb0b17556e1e69921c74bef235483166e3bdb96c609c2991bdd20",
+          "audio": "8a24693775987785f5394f662f61b32816a8519b29cc901e1cd73a77d6130dfa",
+          "samples": 1761099
+        },
+        {
+          "frame": 3000,
+          "framebuffer": "1c20e9f1910fb0b17556e1e69921c74bef235483166e3bdb96c609c2991bdd20",
+          "audio": "099ca615ce9fb65801a6eb8f2f0ac7b41fe9364ffc13be19028fcf1bfcdd6ba2",
+          "samples": 2201374
+        }
+      ],
+      "actual_SDL_game_pixel_hash": "e2408c93a9ac38f86e8138b4bfcf8abf919c97b18d11cda9ddb37fa4a05be868"
+    },
+    {
+      "stable_id": "M0000-001378",
+      "catalog": {
+        "title": "Bootleg Singles\\Bung Game Doctor\\(P002) 三国志꞉ 中原の覇者.nes",
+        "pcb": {
+          "mapper": "561",
+          "submapper": "1",
+          "mirroring": "V",
+          "battery": "0"
+        },
+        "rom": "B0F0316FD0C6BD0AB638F2BD60A74C2736DDF282",
+        "parts": {
+          "prgrom": {
+            "size": "393216",
+            "crc32": "10D9C13D",
+            "sha1": "08D06CF4F808FF134A70DA7FEFACB134B3E723B7",
+            "sum16": "A829"
+          },
+          "miscrom": {
+            "size": "644",
+            "crc32": "205FAE53",
+            "sha1": "7FB0E140FF8ECC517BF1D8AD714F1EB503C08C65",
+            "number": "1"
+          },
+          "rom": {
+            "size": "393860",
+            "crc32": "BDDA85C9",
+            "sha1": "B0F0316FD0C6BD0AB638F2BD60A74C2736DDF282"
+          }
+        }
+      },
+      "display": "Namcot title and Japanese scenario menu; Start advances to the branching selection map.",
+      "source_sha256": "6f1c9fda3688a240931a82ea737b4d9a0f7859b8fdad8d1dd83ba34334ed3407",
+      "canonical_sha256": "6c80807234dca1357805ad5e0e018e23de95aa49ad9899eabf2d306769135a1f",
+      "normal_file_and_memory": [
+        {
+          "frame": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "audio": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+          "samples": 733
+        },
+        {
+          "frame": 60,
+          "framebuffer": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "audio": "995efefa0cdc02b38fc44de41e3b9f0219be7abb9b93d2dab286dd9d88e6db8f",
+          "samples": 44027
+        },
+        {
+          "frame": 180,
+          "framebuffer": "524e780d73018b98a4c32bbd431f85d0a5e4441f07410aac16abff9485c6301b",
+          "audio": "5192b76f440179d0a9f3f1c6b2d6fe264d91594e5404aed55a423b57ede26111",
+          "samples": 132082
+        },
+        {
+          "frame": 300,
+          "framebuffer": "f8becb5c89554dce8a15a10162e815a18ce6034692eca4d26d6739f7087443fb",
+          "audio": "8e4692f3956a58c33c5b3de108320b9524138da1cb7c153c735b045534425107",
+          "samples": 220137
+        },
+        {
+          "frame": 420,
+          "framebuffer": "f8becb5c89554dce8a15a10162e815a18ce6034692eca4d26d6739f7087443fb",
+          "audio": "0e9c77be4ac7d792c12b7afb9aee31b7b7264f190923a38859b32777f6865621",
+          "samples": 308192
+        },
+        {
+          "frame": 600,
+          "framebuffer": "7a3bff3244859cf49863f0f116e96267df57ae87020c6944bc504ceb3a08cb13",
+          "audio": "531fe2824e4871d8b95e72f8b1046f388b7be412c74ed0ab2afd3107d1340696",
+          "samples": 440275
+        },
+        {
+          "frame": 780,
+          "framebuffer": "7a3bff3244859cf49863f0f116e96267df57ae87020c6944bc504ceb3a08cb13",
+          "audio": "426c4a6fc6491f4de755620920b244caa1deb02a459d1010cafe9b1509c3a941",
+          "samples": 572357
+        },
+        {
+          "frame": 900,
+          "framebuffer": "7618e835fd65465ce83f72beac9b3724a6bfbd4f2ab84185dafbca3c6af02699",
+          "audio": "323bb2f4773f5e73dcc0c966bb55e2214193c5d7c643f1eee765aa594b599165",
+          "samples": 660412
+        },
+        {
+          "frame": 1050,
+          "framebuffer": "37bf629c47646fd85bfcb3d20c79be60dd6ce902f5332c382713722af98096a1",
+          "audio": "e8dc95eaf3f12f64cfccd71aaab1ba8825b665287ee04ad3f199b2ec4ec755df",
+          "samples": 770481
+        },
+        {
+          "frame": 1200,
+          "framebuffer": "37bf629c47646fd85bfcb3d20c79be60dd6ce902f5332c382713722af98096a1",
+          "audio": "e51f7bb29bb3cf1893370996390c0ccb45826e58ddf7d66066be9469f1134f5e",
+          "samples": 880550
+        },
+        {
+          "frame": 1320,
+          "framebuffer": "7618e835fd65465ce83f72beac9b3724a6bfbd4f2ab84185dafbca3c6af02699",
+          "audio": "0ebd66fa0075924eabe1ed3416a88b54cd48c0fee135c85cea111e8ffd47b9ba",
+          "samples": 968604
+        },
+        {
+          "frame": 1500,
+          "framebuffer": "4f8021c698d99aa5e0b2d0caffc0c7125bdc0ce898cde374ce6587904f8c23ea",
+          "audio": "4afdbab9169694390af5ba58ecd343c8482525155ddba727ed3aa4709bc0e6a4",
+          "samples": 1100687
+        },
+        {
+          "frame": 1800,
+          "framebuffer": "960d6b6cb1f9c904a5070f663680e1482031c63c5f544b9dd9a582eb8a435269",
+          "audio": "fbef3b8adf361230bdcc493987eca3127fba894d04a26aecd86c8fcaa97196c3",
+          "samples": 1320824
+        },
+        {
+          "frame": 2100,
+          "framebuffer": "48ddea37252f0438de0d06c7351c860e92e09993bb55697ef401355ade183a3a",
+          "audio": "4e93f7b3a9ffdfaaa6b1f19d15526a259db48f3ed1edb4a1c7f7e5d71ee48f0c",
+          "samples": 1540962
+        },
+        {
+          "frame": 2400,
+          "framebuffer": "48ddea37252f0438de0d06c7351c860e92e09993bb55697ef401355ade183a3a",
+          "audio": "3e00dd4da0ef0cfaf3c5d0fe4b6ed5791084dfbe75e46249c4d9f948c56f7390",
+          "samples": 1761099
+        },
+        {
+          "frame": 3000,
+          "framebuffer": "2fa8c00554eca11b776a2e7b24c1141fb8f981af1323bea215412f212f2b140b",
+          "audio": "99a7a982f194e1da4416ad1ac4a5216876871ba6bd7c12dc9ebf8d15e5053659",
+          "samples": 2201374
+        }
+      ],
+      "actual_SDL_game_pixel_hash": "2316c5e2130a4f8e1cd2e6fbad4a8108ea74ff28466d1af19fdea25acfcd8bdd"
+    }
+  ],
+  "catalog_references": [
+    "https://forums.nesdev.org/viewtopic.php?t=19940",
+    "https://github.com/Eggmansworld/Eggmans_NRSVault_Mini/blob/main/files/nes20db.xml",
+    "https://www.nesdev.org/wiki/NES_2.0_Mapper_561"
+  ],
+  "negative_guards": "PASS: three byte-exact catalog views; canonical/idempotent, header, trainer, program, tail, truncation, and extra-byte guards.\n",
+  "regression": {
+    "strict": "147/147",
+    "optional_unlisted": "147/147; same result RAM/framebuffer",
+    "native": "122 passed, two existing exclusions",
+    "desktop": "29/29 plus three matched original/canonical pairs"
+  }
+}

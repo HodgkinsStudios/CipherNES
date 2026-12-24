@@ -1,5 +1,8 @@
 #pragma once
 #include <cstdint>
+#include <cstddef>
+#include <cstring>
+#include "../image_identity.h"
 // Physical PCB metadata, not an execution workaround. Source: NES Directory
 // mapper 5 catalog (https://nesdir.github.io/mapper5.html), corroborated by
 // NesCartDB and https://www.nesdev.org/wiki/ExROM. CRC is PRG+CHR only.
@@ -26,4 +29,29 @@ inline Mmc5Board mmc5LegacyBoard(uint32_t crc) {
             return Mmc5Board::EWROM;
         default: return Mmc5Board::Unknown;
     }
+}
+
+// Metadata of the exact legacy ETROM archival variants independently
+// qualified by the physical catalog and real accesses to the second chip.
+// Requiring complete source bytes and the exact old header limits this data
+// to the documented archive identities. No run-time game behavior varies.
+inline Mmc5Board mmc5ExactLegacyBoard(const uint8_t* image, size_t bytes) {
+    if (!image || bytes < 16u || (image[7] & 0x0cu)) return Mmc5Board::Unknown;
+    struct Entry { size_t size; uint8_t prg, chr, flags; const char* sha256; };
+    constexpr Entry entries[] = {
+        {655376u,0x20,0x10,0x52,"173aacb6cef5d167dd2ee0dc1d70392ee27c0c69b0134780a55816ff69dba10b"},
+        {393232u,0x10,0x10,0x52,"d44928eb9c4c0cf0ac869eb845fe24967e428bc3b7bd82b9639ffc7bee16bd95"},
+        {393232u,0x10,0x10,0x50,"f13d77caac054b31a35993eaeeea0850768395923738656cdf3f0cc666f0f7ad"},
+        // Nobunaga's Ambition II archival variant. Physical ETROM-01
+        // retail board and this image's positive selection of WRAM bank 5.
+        {393232u,0x10,0x10,0x50,"7691046e3ed3caea9f8e4d4918bd7baced17c6f23348ea42e60284ec5d1babd2"},
+    };
+    for (const auto& e : entries) {
+        if (bytes != e.size) continue;
+        const uint8_t header[16] = { 'N', 'E', 'S', 0x1a, e.prg, e.chr, e.flags, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+        if (std::memcmp(image,header,sizeof(header)) == 0 &&
+            ciphernes_image::sha256(image,bytes) == e.sha256)
+            return Mmc5Board::ETROM;
+    }
+    return Mmc5Board::Unknown;
 }

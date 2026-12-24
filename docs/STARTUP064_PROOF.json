@@ -1,0 +1,50 @@
+{
+  "tag": "STARTUP064",
+  "previous": "STARTUP063",
+  "headline": "Documented user-deferred Demo Boy II and proved the broken Mahjong compilation archive receipt",
+  "last_qualified_production_engine": "STARTUP047",
+  "prior_capsule_sha256": "e326b62868464c383102e2dd2938b559ef9ed97637220f3e1c42c5e2f8c7b434",
+  "prior_source_sha256": "19e0c5c251331d908478f3f7eb71edae035aabe5bdb7ec65e5ac5cac4acfed2f",
+  "expected_prior_counts": {
+    "PASS": 10079,
+    "BAD_ROM": 620,
+    "INCONCLUSIVE": 82,
+    "GRAPHICS_FAIL": 2
+  },
+  "evidence_files": {
+    "qualified-evidence/SAFE_MULTICART_CHIP_PROVENANCE_AND_NATIVE_REPLAYS.json": "e70acef0345226efac1c0959b49900d6a9df992d54f690ad8daca9058d56db71"
+  },
+  "qualified_source_changes": {},
+  "verdict_changes": [
+    {
+      "stable_id": "M0001-002587",
+      "sha256": "f3eff3d6908a842c3c338ca22670baa8e06880f8e37d87d4a993a8aa99749f14",
+      "original_filename": "Unknown Multi Cart 4 [p1].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact file is a malformed 288-KiB PRG/144-KiB CHR MMC1 wrapper assembled from independently cataloged Mahjong, 4-nin Uchi Mahjong, Taiwan Mahjong, Jongbou and Mahjong Trap contents. Both physical Mahjong/4-nin Uchi chip pairs are identifiable by exact catalog hashes at disconnected offsets. The declared fixed reset bank in the supplied file has all three vectors at $FFFF, not a cartridge selection program. Both cold replays stay identical uniform and silent despite ordinary Start, while the exact hash-matching 4-nin Uchi program/graphics pair mapped as the independently identified NROM cart shows its title and enters the game. This proves the supplied cartridge-image layout is defective; its recoverable constituents are not defective, and no unknown original physical multicart board is asserted."
+    }
+  ],
+  "user_scope_deferrals": [
+    {
+      "stable_id": "M0000-000377",
+      "sha256": "f8f74803bd714a39f87713d47a0524a34469f42fb5b506211dc1f6d392ba5b0e",
+      "original_filename": "Demo Boy 2 [p1].nes",
+      "device_requirement": "Nintendo Demo Boy II kiosk wired Game Boy video source; actual MMC5-based device, not standalone NROM",
+      "resume_condition": "After CipherGB_GBC accuracy improves, with explicit new user authorization",
+      "ledger_note": "STARTUP064 USER-DEFERRED_DEVICE: Valid, independently hash-matched Nintendo Demo Boy II kiosk firmware. Requires the specialized linked Game Boy video capture hardware; do not include in actionable CipherNES ROM fixes. Revisit separately after CipherGB_GBC accuracy improves and Jacob reopens it. Not a BAD ROM or a boot PASS."
+    }
+  ],
+  "held_summary": "Do not count authentic Demo Boy II as bad or as actionable; the specialized capture device is explicitly deferred. New exact Pac-Mania/TMNT component evidence is stronger, but its unverified historical board and changed program tail remain held rather than inferred BAD. Back to the Future historical compound likewise has its independently published complete program embedded at a noncanonical offset and partly divergent graphics, not affirmative proof it cannot work as originally transported. No new production code, no fresh AccuracyCoin claim, no GitHub writes.",
+  "checkpoint": "STARTUP064",
+  "counts": {
+    "PASS": 10079,
+    "BAD_ROM": 621,
+    "INCONCLUSIVE": 81,
+    "GRAPHICS_FAIL": 2,
+    "OPEN": 83,
+    "ACTIONABLE_OPEN": 82,
+    "USER_DEFERRED": 1,
+    "LOAD_FAIL": 0
+  }
+}

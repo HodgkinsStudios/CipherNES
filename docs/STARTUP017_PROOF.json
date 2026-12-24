@@ -1,0 +1,2197 @@
+{
+  "sprite_zero_test_interactive_pass": {
+    "id": "M0000-001449",
+    "source_sha256": "1447ca2b5088a97c47d255ca764424ce5db605517d31f93d21652969715bea6d",
+    "scope": "Bounded demonstration of authored test startup, normal controller stimulus, actual guest/background response. Both RAM profiles exact; not a physical console fidelity certification or universal sprite timing verdict.",
+    "author_archive": "https://www.nesdev.org/archive.html",
+    "published_behavior_index": "https://www.nesdev.org/wiki/Projects",
+    "independent_ppu_data_decode": {
+      "96": {
+        "opaque_sprite_pixels": [
+          [
+            128,
+            129,
+            120,
+            1,
+            0
+          ]
+        ],
+        "background_and_sprite_opaque": []
+      },
+      "97": {
+        "opaque_sprite_pixels": [
+          [
+            128,
+            129,
+            120,
+            1,
+            0
+          ],
+          [
+            129,
+            129,
+            120,
+            1,
+            0
+          ],
+          [
+            128,
+            130,
+            120,
+            1,
+            1
+          ],
+          [
+            129,
+            130,
+            120,
+            1,
+            1
+          ]
+        ],
+        "background_and_sprite_opaque": [
+          [
+            128,
+            130
+          ],
+          [
+            129,
+            130
+          ]
+        ]
+      }
+    },
+    "status_event_ticks_are_pre_step_internal_observations": "Raw physical pixel coordinate is the first decoded actual background/sprite overlap, not the internal dot printed by the native PPU observer. The independent geometry makes no claim of a measured external hardware timing edge.",
+    "measured_routes": [
+      {
+        "ram_profile": "zero",
+        "normal_a_button_one_frame": false,
+        "end_summary": [
+          "136",
+          "0",
+          "0",
+          "326161"
+        ],
+        "initial_rises": [],
+        "initial_guest_hit_reads": [],
+        "first_active_background_disable_events": [],
+        "capture_trace_sha256": "a7ca9218f996fb292b1b047dd650fe35c98816e96bcce161ff7c137f29ea61c3",
+        "frame_ranges": 136
+      },
+      {
+        "ram_profile": "zero",
+        "normal_a_button_one_frame": true,
+        "end_summary": [
+          "136",
+          "35",
+          "27",
+          "275656"
+        ],
+        "initial_rises": [
+          [
+            "102",
+            "130",
+            "131",
+            "9067955",
+            "128",
+            "97",
+            "0",
+            "128"
+          ],
+          [
+            "103",
+            "130",
+            "131",
+            "9157296",
+            "128",
+            "97",
+            "0",
+            "128"
+          ],
+          [
+            "104",
+            "130",
+            "131",
+            "9246638",
+            "128",
+            "97",
+            "0",
+            "128"
+          ],
+          [
+            "105",
+            "130",
+            "131",
+            "9335979",
+            "128",
+            "97",
+            "0",
+            "128"
+          ]
+        ],
+        "initial_guest_hit_reads": [
+          [
+            "102",
+            "130",
+            "142",
+            "9067966",
+            "40"
+          ],
+          [
+            "103",
+            "130",
+            "153",
+            "9157318",
+            "40"
+          ],
+          [
+            "104",
+            "130",
+            "163",
+            "9246670",
+            "40"
+          ],
+          [
+            "105",
+            "130",
+            "150",
+            "9335998",
+            "40"
+          ]
+        ],
+        "first_active_background_disable_events": [
+          [
+            "102",
+            "130",
+            "175",
+            "9067999",
+            "14"
+          ],
+          [
+            "103",
+            "130",
+            "186",
+            "9157351",
+            "14"
+          ],
+          [
+            "104",
+            "130",
+            "196",
+            "9246703",
+            "14"
+          ],
+          [
+            "105",
+            "130",
+            "183",
+            "9336031",
+            "14"
+          ]
+        ],
+        "capture_trace_sha256": "3f8c78f6c62d7f0dd5174e1e8e16661a3af74e4ce5b5cac7f92984f46b39702f",
+        "frame_ranges": 136
+      },
+      {
+        "ram_profile": "patterned",
+        "normal_a_button_one_frame": false,
+        "end_summary": [
+          "136",
+          "0",
+          "0",
+          "326161"
+        ],
+        "initial_rises": [],
+        "initial_guest_hit_reads": [],
+        "first_active_background_disable_events": [],
+        "capture_trace_sha256": "a7ca9218f996fb292b1b047dd650fe35c98816e96bcce161ff7c137f29ea61c3",
+        "frame_ranges": 136
+      },
+      {
+        "ram_profile": "patterned",
+        "normal_a_button_one_frame": true,
+        "end_summary": [
+          "136",
+          "35",
+          "27",
+          "275656"
+        ],
+        "initial_rises": [
+          [
+            "102",
+            "130",
+            "131",
+            "9067955",
+            "128",
+            "97",
+            "0",
+            "128"
+          ],
+          [
+            "103",
+            "130",
+            "131",
+            "9157296",
+            "128",
+            "97",
+            "0",
+            "128"
+          ],
+          [
+            "104",
+            "130",
+            "131",
+            "9246638",
+            "128",
+            "97",
+            "0",
+            "128"
+          ],
+          [
+            "105",
+            "130",
+            "131",
+            "9335979",
+            "128",
+            "97",
+            "0",
+            "128"
+          ]
+        ],
+        "initial_guest_hit_reads": [
+          [
+            "102",
+            "130",
+            "142",
+            "9067966",
+            "40"
+          ],
+          [
+            "103",
+            "130",
+            "153",
+            "9157318",
+            "40"
+          ],
+          [
+            "104",
+            "130",
+            "163",
+            "9246670",
+            "40"
+          ],
+          [
+            "105",
+            "130",
+            "150",
+            "9335998",
+            "40"
+          ]
+        ],
+        "first_active_background_disable_events": [
+          [
+            "102",
+            "130",
+            "175",
+            "9067999",
+            "14"
+          ],
+          [
+            "103",
+            "130",
+            "186",
+            "9157351",
+            "14"
+          ],
+          [
+            "104",
+            "130",
+            "196",
+            "9246703",
+            "14"
+          ],
+          [
+            "105",
+            "130",
+            "183",
+            "9336031",
+            "14"
+          ]
+        ],
+        "capture_trace_sha256": "3f8c78f6c62d7f0dd5174e1e8e16661a3af74e4ce5b5cac7f92984f46b39702f",
+        "frame_ranges": 136
+      }
+    ],
+    "full_frame_captures": {
+      "98": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "differing_pixels_by_row": {}
+      },
+      "99": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "differing_pixels_by_row": {},
+        "two_normal_frame_api_captures_both_match": true
+      },
+      "100": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "differing_pixels_by_row": {},
+        "two_normal_frame_api_captures_both_match": true
+      },
+      "101": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "differing_pixels_by_row": {},
+        "two_normal_frame_api_captures_both_match": true
+      },
+      "102": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "46ae9ba10fadf6f7d92f3087c3438e30a218802a22e3423dc8f980c348a4572f",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 40,
+          "133": 128,
+          "134": 128,
+          "135": 128,
+          "138": 128,
+          "141": 128
+        },
+        "two_normal_frame_api_captures_both_match": true
+      },
+      "103": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "3633e6b2b2746d7f80b55af8c0bda785874ac0e53568824f0e12ef8be8a0fd1c",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 34,
+          "133": 128,
+          "134": 128,
+          "135": 128,
+          "138": 128,
+          "141": 128
+        },
+        "two_normal_frame_api_captures_both_match": true
+      },
+      "104": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "18f9aba4fc74a8776ab9fb2eb039fbb42ae3b5dcfa4ca1c5a9aa0dc7e8b12b3f",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 27,
+          "133": 128,
+          "134": 128,
+          "135": 128,
+          "138": 128,
+          "141": 128
+        },
+        "two_normal_frame_api_captures_both_match": true
+      },
+      "105": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "3633e6b2b2746d7f80b55af8c0bda785874ac0e53568824f0e12ef8be8a0fd1c",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 34,
+          "133": 128,
+          "134": 128,
+          "135": 128,
+          "138": 128,
+          "141": 128
+        }
+      },
+      "106": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "fce312e612161f24a0baf2fac9ba05b37d242cb47cb1e69985a6798f50787bf0",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 30,
+          "133": 128,
+          "134": 128,
+          "135": 128,
+          "138": 128,
+          "141": 128
+        }
+      },
+      "107": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "20c4fb941db70982c95e73534aca36b36247444c9074f8ed249b37bdb72983cb",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 2
+        }
+      },
+      "108": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "18f9aba4fc74a8776ab9fb2eb039fbb42ae3b5dcfa4ca1c5a9aa0dc7e8b12b3f",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 27,
+          "133": 128,
+          "134": 128,
+          "135": 128,
+          "138": 128,
+          "141": 128
+        }
+      },
+      "109": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "3633e6b2b2746d7f80b55af8c0bda785874ac0e53568824f0e12ef8be8a0fd1c",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 34,
+          "133": 128,
+          "134": 128,
+          "135": 128,
+          "138": 128,
+          "141": 128
+        }
+      },
+      "110": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "fce312e612161f24a0baf2fac9ba05b37d242cb47cb1e69985a6798f50787bf0",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 30,
+          "133": 128,
+          "134": 128,
+          "135": 128,
+          "138": 128,
+          "141": 128
+        },
+        "two_normal_frame_api_captures_both_match": true
+      },
+      "111": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "20c4fb941db70982c95e73534aca36b36247444c9074f8ed249b37bdb72983cb",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 2
+        }
+      },
+      "112": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "18f9aba4fc74a8776ab9fb2eb039fbb42ae3b5dcfa4ca1c5a9aa0dc7e8b12b3f",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 27,
+          "133": 128,
+          "134": 128,
+          "135": 128,
+          "138": 128,
+          "141": 128
+        }
+      },
+      "113": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "3633e6b2b2746d7f80b55af8c0bda785874ac0e53568824f0e12ef8be8a0fd1c",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 34,
+          "133": 128,
+          "134": 128,
+          "135": 128,
+          "138": 128,
+          "141": 128
+        }
+      },
+      "114": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "fce312e612161f24a0baf2fac9ba05b37d242cb47cb1e69985a6798f50787bf0",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 30,
+          "133": 128,
+          "134": 128,
+          "135": 128,
+          "138": 128,
+          "141": 128
+        }
+      },
+      "115": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "20c4fb941db70982c95e73534aca36b36247444c9074f8ed249b37bdb72983cb",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 2
+        }
+      },
+      "116": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "18f9aba4fc74a8776ab9fb2eb039fbb42ae3b5dcfa4ca1c5a9aa0dc7e8b12b3f",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 27,
+          "133": 128,
+          "134": 128,
+          "135": 128,
+          "138": 128,
+          "141": 128
+        }
+      },
+      "117": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "3633e6b2b2746d7f80b55af8c0bda785874ac0e53568824f0e12ef8be8a0fd1c",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 34,
+          "133": 128,
+          "134": 128,
+          "135": 128,
+          "138": 128,
+          "141": 128
+        }
+      },
+      "118": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "fce312e612161f24a0baf2fac9ba05b37d242cb47cb1e69985a6798f50787bf0",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 30,
+          "133": 128,
+          "134": 128,
+          "135": 128,
+          "138": 128,
+          "141": 128
+        }
+      },
+      "119": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "20c4fb941db70982c95e73534aca36b36247444c9074f8ed249b37bdb72983cb",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 2
+        }
+      },
+      "120": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "18f9aba4fc74a8776ab9fb2eb039fbb42ae3b5dcfa4ca1c5a9aa0dc7e8b12b3f",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 27,
+          "133": 128,
+          "134": 128,
+          "135": 128,
+          "138": 128,
+          "141": 128
+        },
+        "two_normal_frame_api_captures_both_match": true
+      },
+      "121": {
+        "neutral_sha256": "ff38309aab543a50aea2105b6544fe992a2f249f3e183ed916a8ea3d34fdf1c2",
+        "A_sha256": "3633e6b2b2746d7f80b55af8c0bda785874ac0e53568824f0e12ef8be8a0fd1c",
+        "differing_pixels_by_row": {
+          "129": 1,
+          "130": 34,
+          "133": 128,
+          "134": 128,
+          "135": 128,
+          "138": 128,
+          "141": 128
+        },
+        "two_normal_frame_api_captures_both_match": true
+      }
+    },
+    "native_frontend_neutral_state_round_trip": true,
+    "frame_number_input_cause": "A press during frame 101 changes tile through original guest input/DMA path, not any synthetic guest-state write."
+  },
+  "short_mask_rom_dumps": {
+    "M0001-001578": {
+      "reference": "M0001-001581",
+      "source_header": "4e45531a051010000000000000000000",
+      "reference_header": "4e45531a081010000000000000000000",
+      "original_declared_program_bytes": 81920,
+      "catalog_full_program_bytes": 131072,
+      "catalog_full_graphics_bytes": 131072,
+      "catalog_entry": "magicdrt",
+      "catalog_primary_url": "https://raw.githubusercontent.com/mamedev/mame/master/hash/nes.xml",
+      "board": "NES-SLRROM",
+      "catalog_program_sha1": "8309749506c804ebd9804326305419413dc75f18",
+      "catalog_graphics_sha1": "109e7ed6ec86355b712f49163d095a9dc2159b40",
+      "catalog_program_crc32": "c8a10b71",
+      "catalog_graphics_crc32": "06e760d1",
+      "reference_ignored_trailer_bytes": 0,
+      "program_banks_missing_anywhere": [],
+      "unavailable_expected_graphics_pages_by_sha256": [
+        "108bccb1016752c8503f7962b9895dae7e64a4508d6a937cfe8ba7aefd74e023",
+        "146295ebfa66572b72312b53e058e47b17ccc824133c6c7848d8b4f2c0c8d6c7",
+        "157104289c39990584ef6cb7525fc178944c5ca174e66b77a845af571fb5d65e",
+        "23711ffc5594492570ace8e033fa3383f99df3621e6137efd6ae161975f3e29a",
+        "2e21bd9425ab21fe318cd528ba57fbe58c13a0175a86fe77305c2b719b494e49",
+        "31bdc53f17d2bc94c561eecdf7344d2dc4a7c08e24d22bb865c52611655cb850",
+        "34e0ccc51623d2947131750fe5853c76ba442b6c9d1dc62df8f3d6fd37cb9a8f",
+        "58e254f7a4847958cc620fc4f97476d4e422e56dd905a759fbfd27ee33f956e4",
+        "5b52d0d89f0098df3e24992524ddd566df909d7b370ee390527ebee4b58adf0d",
+        "6344d1c535c11ab8c116fba1d4365750668af3e8e430c8a123e73cd6b7098a6c",
+        "6515dab61e56c756472a6a080b3e2469597b52a1ce149f68e094478133c2708c",
+        "6986e36321b6b33b09ae6d55f02a849410bb7ad445660bd097808f83387cb68e",
+        "718f42f337ef7faa1f32ba0e69b18c62f179155e0d1c2aa8c699b09c9512afdb",
+        "7d689278aa6927e88cba049da4f265ba1f3d35d942858d928ac27396be462de6",
+        "7fc8a1df2121e94800cef3e68c7665d359c18fc4b5694d37863f5ea8909bca95",
+        "8b135b77f5468180264277c12bc4c7ea806f35445b9a0f31cfbea51f0a5fdd2e",
+        "8c6d413d477686cfebb2769e4d6db262ee058c85ec655e25f074df6f9647c81c",
+        "8e5849da1042afa5ce5c07bc5e6f6bb60313051ea21fbbbece4f7ae4aad3c2fa",
+        "921ced490d674cc460900e87e23cc90a54958f6e319f454e66c5bad63528ff76",
+        "a99b518d0437626c9c8fbef89b7ae1462dc52b5f2e2316b75c21b4c3d6da4663",
+        "adf48387a6741535d6a0c4785e8aa6a979747e44df47efc25330c97682d0208a",
+        "ba99be6d35306f17fd324acf8d94eefcc7b57aea6fe67811e89862ec80a38c06",
+        "c85dc8ec3d1ab994e061feca10e1267a862896d247880ec68a446e6517b2b852",
+        "dac573ca6ec0b1527e32d288190d7c8984f5d1beb1b777c2ecb12235ec6edf24",
+        "de8a1c2c22bf4c7595955262f716d963ff95b70f62e7bacb781c3829ee8b84ca",
+        "e4640ac1fdd2abbcd2aab93c3c7ca2cfb4513771040fcc9405df6397ea864deb",
+        "f7c59df8d40d91bb1f9c913a25da685ccec38918275e713827aa518381dc59fb"
+      ],
+      "discrepant_graphics_slot_count": 35,
+      "normal_input": "Start down from frame 180 for eight frames",
+      "witness": "Catalog-matching control shows authentic Magic Darts title followed by mode selection.",
+      "native_observations": [
+        {
+          "original_id": "M0001-001578",
+          "exact_input_sha256": "fde9dec24f5ac67ab2a0f6ffb3691df080b3556d8790ed00006ac5f8f8ef9d00",
+          "startup_frames": {
+            "30": {
+              "rgba_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_colors": 1
+            },
+            "60": {
+              "rgba_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_colors": 1
+            },
+            "90": {
+              "rgba_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_colors": 1
+            },
+            "120": {
+              "rgba_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_colors": 1
+            },
+            "150": {
+              "rgba_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_colors": 1
+            },
+            "180": {
+              "rgba_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_colors": 1
+            },
+            "240": {
+              "rgba_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_colors": 1
+            },
+            "300": {
+              "rgba_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_colors": 1
+            },
+            "360": {
+              "rgba_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_colors": 1
+            }
+          },
+          "native_state_round_trip": true,
+          "startup_bus": [
+            {
+              "boot_ram": "zero",
+              "actual_bus_calls_and_initial_fetches": [
+                [
+                  "vector",
+                  "0",
+                  "fffc",
+                  "8a"
+                ],
+                [
+                  "vector",
+                  "1",
+                  "fffd",
+                  "ff"
+                ],
+                [
+                  "map",
+                  "1",
+                  "trainer_address",
+                  "0000",
+                  "rom_bytes",
+                  "81920"
+                ],
+                [
+                  "fetch",
+                  "24",
+                  "ff8a",
+                  "09"
+                ],
+                [
+                  "fetch",
+                  "30",
+                  "ff8c",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "42",
+                  "ff8f",
+                  "a9"
+                ],
+                [
+                  "fetch",
+                  "48",
+                  "ff91",
+                  "a2"
+                ],
+                [
+                  "fetch",
+                  "54",
+                  "ff93",
+                  "a0"
+                ],
+                [
+                  "fetch",
+                  "60",
+                  "ff95",
+                  "20"
+                ],
+                [
+                  "fetch",
+                  "78",
+                  "ffe0",
+                  "8e"
+                ],
+                [
+                  "fetch",
+                  "90",
+                  "ffe3",
+                  "8c"
+                ],
+                [
+                  "fetch",
+                  "102",
+                  "ffe6",
+                  "a0"
+                ],
+                [
+                  "fetch",
+                  "108",
+                  "ffe8",
+                  "a2"
+                ],
+                [
+                  "fetch",
+                  "114",
+                  "ffea",
+                  "91"
+                ],
+                [
+                  "fetch",
+                  "132",
+                  "ffec",
+                  "4a"
+                ]
+              ],
+              "sha256": "daf146ef3bea2a68ac4e5d9cf24c1c0c69ba9983e840e7845e5a8cbfb14daabe"
+            },
+            {
+              "boot_ram": "pattern",
+              "actual_bus_calls_and_initial_fetches": [
+                [
+                  "vector",
+                  "0",
+                  "fffc",
+                  "8a"
+                ],
+                [
+                  "vector",
+                  "1",
+                  "fffd",
+                  "ff"
+                ],
+                [
+                  "map",
+                  "1",
+                  "trainer_address",
+                  "0000",
+                  "rom_bytes",
+                  "81920"
+                ],
+                [
+                  "fetch",
+                  "24",
+                  "ff8a",
+                  "09"
+                ],
+                [
+                  "fetch",
+                  "30",
+                  "ff8c",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "42",
+                  "ff8f",
+                  "a9"
+                ],
+                [
+                  "fetch",
+                  "48",
+                  "ff91",
+                  "a2"
+                ],
+                [
+                  "fetch",
+                  "54",
+                  "ff93",
+                  "a0"
+                ],
+                [
+                  "fetch",
+                  "60",
+                  "ff95",
+                  "20"
+                ],
+                [
+                  "fetch",
+                  "78",
+                  "ffe0",
+                  "8e"
+                ],
+                [
+                  "fetch",
+                  "90",
+                  "ffe3",
+                  "8c"
+                ],
+                [
+                  "fetch",
+                  "102",
+                  "ffe6",
+                  "a0"
+                ],
+                [
+                  "fetch",
+                  "108",
+                  "ffe8",
+                  "a2"
+                ],
+                [
+                  "fetch",
+                  "114",
+                  "ffea",
+                  "91"
+                ],
+                [
+                  "fetch",
+                  "132",
+                  "ffec",
+                  "4a"
+                ]
+              ],
+              "sha256": "daf146ef3bea2a68ac4e5d9cf24c1c0c69ba9983e840e7845e5a8cbfb14daabe"
+            }
+          ]
+        },
+        {
+          "reference_id": "M0001-001581",
+          "exact_input_sha256": "2675fa20e79a6ab27fcce4bb50757a133af88563ac426f18b1089b63ba859631",
+          "startup_frames": {
+            "30": {
+              "rgba_sha256": "e622f2b0ab577c52e5cf36bb3b73fdcd9ca666bd4ba20c32ffebf9bf7424ca76",
+              "distinct_colors": 5
+            },
+            "60": {
+              "rgba_sha256": "e622f2b0ab577c52e5cf36bb3b73fdcd9ca666bd4ba20c32ffebf9bf7424ca76",
+              "distinct_colors": 5
+            },
+            "90": {
+              "rgba_sha256": "e622f2b0ab577c52e5cf36bb3b73fdcd9ca666bd4ba20c32ffebf9bf7424ca76",
+              "distinct_colors": 5
+            },
+            "120": {
+              "rgba_sha256": "e622f2b0ab577c52e5cf36bb3b73fdcd9ca666bd4ba20c32ffebf9bf7424ca76",
+              "distinct_colors": 5
+            },
+            "150": {
+              "rgba_sha256": "e622f2b0ab577c52e5cf36bb3b73fdcd9ca666bd4ba20c32ffebf9bf7424ca76",
+              "distinct_colors": 5
+            },
+            "180": {
+              "rgba_sha256": "5b547bea823353e9cbc94c39eadf1951cd11f079664b93bee47cede1d2919d66",
+              "distinct_colors": 5
+            },
+            "240": {
+              "rgba_sha256": "f21ce9e9338662a1c6845b295364bbfc1a503fce5a57eb3b9e86ddee01dd4117",
+              "distinct_colors": 5
+            },
+            "300": {
+              "rgba_sha256": "545db654beffefc028379d3c4937cde711353edb0e92baddf8455ea3cab8a9f9",
+              "distinct_colors": 5
+            },
+            "360": {
+              "rgba_sha256": "545db654beffefc028379d3c4937cde711353edb0e92baddf8455ea3cab8a9f9",
+              "distinct_colors": 5
+            }
+          },
+          "native_state_round_trip": true,
+          "startup_bus": [
+            {
+              "boot_ram": "zero",
+              "actual_bus_calls_and_initial_fetches": [
+                [
+                  "vector",
+                  "0",
+                  "fffc",
+                  "8a"
+                ],
+                [
+                  "vector",
+                  "1",
+                  "fffd",
+                  "ff"
+                ],
+                [
+                  "map",
+                  "1",
+                  "trainer_address",
+                  "0000",
+                  "rom_bytes",
+                  "131072"
+                ],
+                [
+                  "fetch",
+                  "24",
+                  "ff8a",
+                  "09"
+                ],
+                [
+                  "fetch",
+                  "30",
+                  "ff8c",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "42",
+                  "ff8f",
+                  "a9"
+                ],
+                [
+                  "fetch",
+                  "48",
+                  "ff91",
+                  "a2"
+                ],
+                [
+                  "fetch",
+                  "54",
+                  "ff93",
+                  "a0"
+                ],
+                [
+                  "fetch",
+                  "60",
+                  "ff95",
+                  "20"
+                ],
+                [
+                  "fetch",
+                  "78",
+                  "ffe0",
+                  "8e"
+                ],
+                [
+                  "fetch",
+                  "90",
+                  "ffe3",
+                  "8c"
+                ],
+                [
+                  "fetch",
+                  "102",
+                  "ffe6",
+                  "a0"
+                ],
+                [
+                  "fetch",
+                  "108",
+                  "ffe8",
+                  "a2"
+                ],
+                [
+                  "fetch",
+                  "114",
+                  "ffea",
+                  "91"
+                ],
+                [
+                  "fetch",
+                  "132",
+                  "ffec",
+                  "4a"
+                ]
+              ],
+              "sha256": "46f9c9be8e585fbaf0f0509ce5287d5ffb8ec1fce7be5af7d5bd0b7f3985c7b0"
+            },
+            {
+              "boot_ram": "pattern",
+              "actual_bus_calls_and_initial_fetches": [
+                [
+                  "vector",
+                  "0",
+                  "fffc",
+                  "8a"
+                ],
+                [
+                  "vector",
+                  "1",
+                  "fffd",
+                  "ff"
+                ],
+                [
+                  "map",
+                  "1",
+                  "trainer_address",
+                  "0000",
+                  "rom_bytes",
+                  "131072"
+                ],
+                [
+                  "fetch",
+                  "24",
+                  "ff8a",
+                  "09"
+                ],
+                [
+                  "fetch",
+                  "30",
+                  "ff8c",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "42",
+                  "ff8f",
+                  "a9"
+                ],
+                [
+                  "fetch",
+                  "48",
+                  "ff91",
+                  "a2"
+                ],
+                [
+                  "fetch",
+                  "54",
+                  "ff93",
+                  "a0"
+                ],
+                [
+                  "fetch",
+                  "60",
+                  "ff95",
+                  "20"
+                ],
+                [
+                  "fetch",
+                  "78",
+                  "ffe0",
+                  "8e"
+                ],
+                [
+                  "fetch",
+                  "90",
+                  "ffe3",
+                  "8c"
+                ],
+                [
+                  "fetch",
+                  "102",
+                  "ffe6",
+                  "a0"
+                ],
+                [
+                  "fetch",
+                  "108",
+                  "ffe8",
+                  "a2"
+                ],
+                [
+                  "fetch",
+                  "114",
+                  "ffea",
+                  "91"
+                ],
+                [
+                  "fetch",
+                  "132",
+                  "ffec",
+                  "4a"
+                ]
+              ],
+              "sha256": "46f9c9be8e585fbaf0f0509ce5287d5ffb8ec1fce7be5af7d5bd0b7f3985c7b0"
+            }
+          ]
+        }
+      ]
+    },
+    "M0001-002296": {
+      "reference": "M0001-002301",
+      "source_header": "4e45531a061010000000000000000000",
+      "reference_header": "4e45531a081010000000000000000000",
+      "original_declared_program_bytes": 98304,
+      "catalog_full_program_bytes": 131072,
+      "catalog_full_graphics_bytes": 131072,
+      "catalog_entry": "stealthu",
+      "catalog_primary_url": "https://raw.githubusercontent.com/mamedev/mame/master/hash/nes.xml",
+      "board": "NES-SLROM",
+      "catalog_program_sha1": "f1746813ab4f247e33448603908f2ebdfe2a693d",
+      "catalog_graphics_sha1": "4eb2f19e79dfa9d8d655bfa4d8c696161a7db62f",
+      "catalog_program_crc32": "21d7517a",
+      "catalog_graphics_crc32": "bba9a33d",
+      "reference_ignored_trailer_bytes": 128,
+      "program_banks_missing_anywhere": [
+        3,
+        4
+      ],
+      "unavailable_expected_graphics_pages_by_sha256": [],
+      "discrepant_graphics_slot_count": 0,
+      "normal_input": "Start down from frame 180 for eight frames",
+      "witness": "Catalog-matching control shows authentic Stealth ATF title and the one-/two-player menu.",
+      "native_observations": [
+        {
+          "original_id": "M0001-002296",
+          "exact_input_sha256": "5a5261b434805ae35b7ebd9fad955b60cfd6b4ac77e797eb3e4b3fff46588b03",
+          "startup_frames": {
+            "30": {
+              "rgba_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_colors": 1
+            },
+            "60": {
+              "rgba_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_colors": 1
+            },
+            "90": {
+              "rgba_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_colors": 1
+            },
+            "120": {
+              "rgba_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_colors": 1
+            },
+            "150": {
+              "rgba_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_colors": 1
+            },
+            "180": {
+              "rgba_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_colors": 1
+            },
+            "240": {
+              "rgba_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_colors": 1
+            },
+            "300": {
+              "rgba_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_colors": 1
+            },
+            "360": {
+              "rgba_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_colors": 1
+            }
+          },
+          "native_state_round_trip": true,
+          "startup_bus": [
+            {
+              "boot_ram": "zero",
+              "actual_bus_calls_and_initial_fetches": [
+                [
+                  "vector",
+                  "0",
+                  "fffc",
+                  "00"
+                ],
+                [
+                  "vector",
+                  "1",
+                  "fffd",
+                  "80"
+                ],
+                [
+                  "map",
+                  "1",
+                  "trainer_address",
+                  "0000",
+                  "rom_bytes",
+                  "98304"
+                ],
+                [
+                  "fetch",
+                  "24",
+                  "8000",
+                  "a9"
+                ],
+                [
+                  "fetch",
+                  "30",
+                  "8002",
+                  "a2"
+                ],
+                [
+                  "fetch",
+                  "36",
+                  "8004",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "48",
+                  "8007",
+                  "4a"
+                ],
+                [
+                  "fetch",
+                  "54",
+                  "8008",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "66",
+                  "800b",
+                  "4a"
+                ],
+                [
+                  "fetch",
+                  "72",
+                  "800c",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "84",
+                  "800f",
+                  "4a"
+                ],
+                [
+                  "fetch",
+                  "90",
+                  "8010",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "102",
+                  "8013",
+                  "4a"
+                ],
+                [
+                  "fetch",
+                  "108",
+                  "8014",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "120",
+                  "8017",
+                  "4c"
+                ]
+              ],
+              "sha256": "a4418002602cdbfdb5dab0113674792dcae3fc5f4305cc8310aba8e05db61189"
+            },
+            {
+              "boot_ram": "pattern",
+              "actual_bus_calls_and_initial_fetches": [
+                [
+                  "vector",
+                  "0",
+                  "fffc",
+                  "00"
+                ],
+                [
+                  "vector",
+                  "1",
+                  "fffd",
+                  "80"
+                ],
+                [
+                  "map",
+                  "1",
+                  "trainer_address",
+                  "0000",
+                  "rom_bytes",
+                  "98304"
+                ],
+                [
+                  "fetch",
+                  "24",
+                  "8000",
+                  "a9"
+                ],
+                [
+                  "fetch",
+                  "30",
+                  "8002",
+                  "a2"
+                ],
+                [
+                  "fetch",
+                  "36",
+                  "8004",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "48",
+                  "8007",
+                  "4a"
+                ],
+                [
+                  "fetch",
+                  "54",
+                  "8008",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "66",
+                  "800b",
+                  "4a"
+                ],
+                [
+                  "fetch",
+                  "72",
+                  "800c",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "84",
+                  "800f",
+                  "4a"
+                ],
+                [
+                  "fetch",
+                  "90",
+                  "8010",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "102",
+                  "8013",
+                  "4a"
+                ],
+                [
+                  "fetch",
+                  "108",
+                  "8014",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "120",
+                  "8017",
+                  "4c"
+                ]
+              ],
+              "sha256": "a4418002602cdbfdb5dab0113674792dcae3fc5f4305cc8310aba8e05db61189"
+            }
+          ]
+        },
+        {
+          "reference_id": "M0001-002301",
+          "exact_input_sha256": "9be89ff95231acbec5ae18fef32981bd099749c7aed412ad606dfbe17bfedbc3",
+          "startup_frames": {
+            "30": {
+              "rgba_sha256": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+              "distinct_colors": 1
+            },
+            "60": {
+              "rgba_sha256": "cc6d4edd0bd1ef4e67b265201f3b6bc366aa2e8965651189745dc818a0812c78",
+              "distinct_colors": 7
+            },
+            "90": {
+              "rgba_sha256": "cc6d4edd0bd1ef4e67b265201f3b6bc366aa2e8965651189745dc818a0812c78",
+              "distinct_colors": 7
+            },
+            "120": {
+              "rgba_sha256": "cc6d4edd0bd1ef4e67b265201f3b6bc366aa2e8965651189745dc818a0812c78",
+              "distinct_colors": 7
+            },
+            "150": {
+              "rgba_sha256": "cc6d4edd0bd1ef4e67b265201f3b6bc366aa2e8965651189745dc818a0812c78",
+              "distinct_colors": 7
+            },
+            "180": {
+              "rgba_sha256": "cc6d4edd0bd1ef4e67b265201f3b6bc366aa2e8965651189745dc818a0812c78",
+              "distinct_colors": 7
+            },
+            "240": {
+              "rgba_sha256": "1521d239cacb21be656ea8af48c8889df99562f8b54dc304f1836a6a3b11dd34",
+              "distinct_colors": 5
+            },
+            "300": {
+              "rgba_sha256": "1521d239cacb21be656ea8af48c8889df99562f8b54dc304f1836a6a3b11dd34",
+              "distinct_colors": 5
+            },
+            "360": {
+              "rgba_sha256": "1521d239cacb21be656ea8af48c8889df99562f8b54dc304f1836a6a3b11dd34",
+              "distinct_colors": 5
+            }
+          },
+          "native_state_round_trip": true,
+          "startup_bus": [
+            {
+              "boot_ram": "zero",
+              "actual_bus_calls_and_initial_fetches": [
+                [
+                  "vector",
+                  "0",
+                  "fffc",
+                  "00"
+                ],
+                [
+                  "vector",
+                  "1",
+                  "fffd",
+                  "80"
+                ],
+                [
+                  "map",
+                  "1",
+                  "trainer_address",
+                  "0000",
+                  "rom_bytes",
+                  "131072"
+                ],
+                [
+                  "fetch",
+                  "24",
+                  "8000",
+                  "a9"
+                ],
+                [
+                  "fetch",
+                  "30",
+                  "8002",
+                  "a2"
+                ],
+                [
+                  "fetch",
+                  "36",
+                  "8004",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "48",
+                  "8007",
+                  "4a"
+                ],
+                [
+                  "fetch",
+                  "54",
+                  "8008",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "66",
+                  "800b",
+                  "4a"
+                ],
+                [
+                  "fetch",
+                  "72",
+                  "800c",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "84",
+                  "800f",
+                  "4a"
+                ],
+                [
+                  "fetch",
+                  "90",
+                  "8010",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "102",
+                  "8013",
+                  "4a"
+                ],
+                [
+                  "fetch",
+                  "108",
+                  "8014",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "120",
+                  "8017",
+                  "4c"
+                ]
+              ],
+              "sha256": "24bd9023b8647e84b6d9d31df675a78376dc75d5179827c2d0ddaf881f82e8ae"
+            },
+            {
+              "boot_ram": "pattern",
+              "actual_bus_calls_and_initial_fetches": [
+                [
+                  "vector",
+                  "0",
+                  "fffc",
+                  "00"
+                ],
+                [
+                  "vector",
+                  "1",
+                  "fffd",
+                  "80"
+                ],
+                [
+                  "map",
+                  "1",
+                  "trainer_address",
+                  "0000",
+                  "rom_bytes",
+                  "131072"
+                ],
+                [
+                  "fetch",
+                  "24",
+                  "8000",
+                  "a9"
+                ],
+                [
+                  "fetch",
+                  "30",
+                  "8002",
+                  "a2"
+                ],
+                [
+                  "fetch",
+                  "36",
+                  "8004",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "48",
+                  "8007",
+                  "4a"
+                ],
+                [
+                  "fetch",
+                  "54",
+                  "8008",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "66",
+                  "800b",
+                  "4a"
+                ],
+                [
+                  "fetch",
+                  "72",
+                  "800c",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "84",
+                  "800f",
+                  "4a"
+                ],
+                [
+                  "fetch",
+                  "90",
+                  "8010",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "102",
+                  "8013",
+                  "4a"
+                ],
+                [
+                  "fetch",
+                  "108",
+                  "8014",
+                  "8d"
+                ],
+                [
+                  "fetch",
+                  "120",
+                  "8017",
+                  "4c"
+                ]
+              ],
+              "sha256": "24bd9023b8647e84b6d9d31df675a78376dc75d5179827c2d0ddaf881f82e8ae"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "held_NESmas": {
+    "id": "M0000-001126",
+    "exact_input_sha256": "12dff501f3fcfa6f6cc60e73b46521d9ce86377c35fd3630124707102f368e99",
+    "reference_expected_media": "https://www.nesdev.org/wiki/Projects",
+    "documented_acknowledgement": "https://www.nesdev.org/wiki/IRQ",
+    "observed_failure": "The guest enables IRQ with CLI while the frame IRQ is already asserted; its exact $C25F IRQ handler is just RTI. The repeated interrupt path prevents even the first normal $4015 initialization write, as well as NMI music calls. Quantified on NTSC, PAL and Dendy; not a defective authored-file verdict or proof of physical behavior at every initial APU phase. Further work requires an independent physical-reset comparison, not ignoring a real IRQ.",
+    "observations": [
+      {
+        "route": "0-0",
+        "final_summary": {
+          "frames": 205,
+          "executed_instructions": 948839,
+          "nmi_entry_opcodes": 0,
+          "bare_rti_irq_entry_fetches": 464389,
+          "audio_samples": 150428,
+          "nonzero_pcm": 0,
+          "CLI_count": 1,
+          "JSR_count": 1,
+          "entry_load_count": 464390,
+          "first_enable_store_count": 0,
+          "display_init_entry_count": 0,
+          "main_scroll_ppuctrl_count": 0
+        },
+        "first_interrupts_and_milestone_opcodes": [
+          [
+            "irq",
+            "89485",
+            "2",
+            "1",
+            "c04c",
+            "24"
+          ],
+          [
+            "opcode",
+            "203913",
+            "3",
+            "c00d",
+            "58",
+            "1"
+          ],
+          [
+            "opcode",
+            "203919",
+            "3",
+            "c00e",
+            "20",
+            "1"
+          ],
+          [
+            "opcode",
+            "203937",
+            "3",
+            "8555",
+            "a9",
+            "1"
+          ],
+          [
+            "irq-op",
+            "203958",
+            "3",
+            "74",
+            "40",
+            "1"
+          ],
+          [
+            "opcode",
+            "203976",
+            "3",
+            "8555",
+            "a9",
+            "1"
+          ],
+          [
+            "irq-op",
+            "203997",
+            "3",
+            "74",
+            "79",
+            "1"
+          ],
+          [
+            "opcode",
+            "204015",
+            "3",
+            "8555",
+            "a9",
+            "1"
+          ],
+          [
+            "irq-op",
+            "204036",
+            "3",
+            "74",
+            "118",
+            "1"
+          ],
+          [
+            "irq-op",
+            "204075",
+            "3",
+            "74",
+            "157",
+            "1"
+          ],
+          [
+            "irq-op",
+            "204114",
+            "3",
+            "74",
+            "196",
+            "1"
+          ]
+        ],
+        "trace_sha256": "0547fb3b368025b29e690b08bbc8b055589a11b773951ed4c323172536d4b074"
+      },
+      {
+        "route": "0-1",
+        "final_summary": {
+          "frames": 205,
+          "executed_instructions": 948839,
+          "nmi_entry_opcodes": 0,
+          "bare_rti_irq_entry_fetches": 464389,
+          "audio_samples": 150428,
+          "nonzero_pcm": 0,
+          "CLI_count": 1,
+          "JSR_count": 1,
+          "entry_load_count": 464390,
+          "first_enable_store_count": 0,
+          "display_init_entry_count": 0,
+          "main_scroll_ppuctrl_count": 0
+        },
+        "first_interrupts_and_milestone_opcodes": [
+          [
+            "irq",
+            "89485",
+            "2",
+            "1",
+            "c04c",
+            "24"
+          ],
+          [
+            "opcode",
+            "203913",
+            "3",
+            "c00d",
+            "58",
+            "1"
+          ],
+          [
+            "opcode",
+            "203919",
+            "3",
+            "c00e",
+            "20",
+            "1"
+          ],
+          [
+            "opcode",
+            "203937",
+            "3",
+            "8555",
+            "a9",
+            "1"
+          ],
+          [
+            "irq-op",
+            "203958",
+            "3",
+            "74",
+            "40",
+            "1"
+          ],
+          [
+            "opcode",
+            "203976",
+            "3",
+            "8555",
+            "a9",
+            "1"
+          ],
+          [
+            "irq-op",
+            "203997",
+            "3",
+            "74",
+            "79",
+            "1"
+          ],
+          [
+            "opcode",
+            "204015",
+            "3",
+            "8555",
+            "a9",
+            "1"
+          ],
+          [
+            "irq-op",
+            "204036",
+            "3",
+            "74",
+            "118",
+            "1"
+          ],
+          [
+            "irq-op",
+            "204075",
+            "3",
+            "74",
+            "157",
+            "1"
+          ],
+          [
+            "irq-op",
+            "204114",
+            "3",
+            "74",
+            "196",
+            "1"
+          ]
+        ],
+        "trace_sha256": "0547fb3b368025b29e690b08bbc8b055589a11b773951ed4c323172536d4b074"
+      },
+      {
+        "route": "1-0",
+        "final_summary": {
+          "frames": 205,
+          "executed_instructions": 1057952,
+          "nmi_entry_opcodes": 0,
+          "bare_rti_irq_entry_fetches": 519190,
+          "audio_samples": 180784,
+          "nonzero_pcm": 0,
+          "CLI_count": 1,
+          "JSR_count": 1,
+          "entry_load_count": 519190,
+          "first_enable_store_count": 0,
+          "display_init_entry_count": 0,
+          "main_scroll_ppuctrl_count": 0
+        },
+        "first_interrupts_and_milestone_opcodes": [
+          [
+            "irq",
+            "106408",
+            "2",
+            "1",
+            "c053",
+            "a4"
+          ],
+          [
+            "opcode",
+            "212042",
+            "2",
+            "c00d",
+            "58",
+            "1"
+          ],
+          [
+            "opcode",
+            "212048",
+            "2",
+            "c00e",
+            "20",
+            "1"
+          ],
+          [
+            "opcode",
+            "212068",
+            "2",
+            "8555",
+            "a9",
+            "1"
+          ],
+          [
+            "irq-op",
+            "212090",
+            "2",
+            "309",
+            "329",
+            "1"
+          ],
+          [
+            "opcode",
+            "212109",
+            "2",
+            "8555",
+            "a9",
+            "1"
+          ],
+          [
+            "irq-op",
+            "212132",
+            "2",
+            "310",
+            "30",
+            "1"
+          ],
+          [
+            "opcode",
+            "212151",
+            "2",
+            "8555",
+            "a9",
+            "1"
+          ],
+          [
+            "irq-op",
+            "212173",
+            "2",
+            "310",
+            "71",
+            "1"
+          ],
+          [
+            "irq-op",
+            "212215",
+            "2",
+            "310",
+            "113",
+            "1"
+          ],
+          [
+            "irq-op",
+            "212256",
+            "2",
+            "310",
+            "154",
+            "1"
+          ]
+        ],
+        "trace_sha256": "591dbd7f7e4886aa8397ac140d060056d2b2fcf9fc4f374866269d413512b7fd"
+      },
+      {
+        "route": "1-1",
+        "final_summary": {
+          "frames": 205,
+          "executed_instructions": 1057952,
+          "nmi_entry_opcodes": 0,
+          "bare_rti_irq_entry_fetches": 519190,
+          "audio_samples": 180784,
+          "nonzero_pcm": 0,
+          "CLI_count": 1,
+          "JSR_count": 1,
+          "entry_load_count": 519190,
+          "first_enable_store_count": 0,
+          "display_init_entry_count": 0,
+          "main_scroll_ppuctrl_count": 0
+        },
+        "first_interrupts_and_milestone_opcodes": [
+          [
+            "irq",
+            "106408",
+            "2",
+            "1",
+            "c053",
+            "a4"
+          ],
+          [
+            "opcode",
+            "212042",
+            "2",
+            "c00d",
+            "58",
+            "1"
+          ],
+          [
+            "opcode",
+            "212048",
+            "2",
+            "c00e",
+            "20",
+            "1"
+          ],
+          [
+            "opcode",
+            "212068",
+            "2",
+            "8555",
+            "a9",
+            "1"
+          ],
+          [
+            "irq-op",
+            "212090",
+            "2",
+            "309",
+            "329",
+            "1"
+          ],
+          [
+            "opcode",
+            "212109",
+            "2",
+            "8555",
+            "a9",
+            "1"
+          ],
+          [
+            "irq-op",
+            "212132",
+            "2",
+            "310",
+            "30",
+            "1"
+          ],
+          [
+            "opcode",
+            "212151",
+            "2",
+            "8555",
+            "a9",
+            "1"
+          ],
+          [
+            "irq-op",
+            "212173",
+            "2",
+            "310",
+            "71",
+            "1"
+          ],
+          [
+            "irq-op",
+            "212215",
+            "2",
+            "310",
+            "113",
+            "1"
+          ],
+          [
+            "irq-op",
+            "212256",
+            "2",
+            "310",
+            "154",
+            "1"
+          ]
+        ],
+        "trace_sha256": "591dbd7f7e4886aa8397ac140d060056d2b2fcf9fc4f374866269d413512b7fd"
+      },
+      {
+        "route": "2-1",
+        "final_summary": {
+          "frames": 205,
+          "executed_instructions": 1128832,
+          "nmi_entry_opcodes": 0,
+          "bare_rti_irq_entry_fetches": 553574,
+          "audio_samples": 180784,
+          "nonzero_pcm": 0,
+          "CLI_count": 1,
+          "JSR_count": 1,
+          "entry_load_count": 553574,
+          "first_enable_store_count": 0,
+          "display_init_entry_count": 0,
+          "main_scroll_ppuctrl_count": 0
+        },
+        "first_interrupts_and_milestone_opcodes": [
+          [
+            "irq",
+            "89485",
+            "1",
+            "1",
+            "c031",
+            "26"
+          ],
+          [
+            "opcode",
+            "220965",
+            "3",
+            "c00d",
+            "58",
+            "1"
+          ],
+          [
+            "opcode",
+            "220971",
+            "3",
+            "c00e",
+            "20",
+            "1"
+          ],
+          [
+            "opcode",
+            "220989",
+            "3",
+            "8555",
+            "a9",
+            "1"
+          ],
+          [
+            "irq-op",
+            "221010",
+            "3",
+            "24",
+            "42",
+            "1"
+          ],
+          [
+            "opcode",
+            "221028",
+            "3",
+            "8555",
+            "a9",
+            "1"
+          ],
+          [
+            "irq-op",
+            "221049",
+            "3",
+            "24",
+            "81",
+            "1"
+          ],
+          [
+            "opcode",
+            "221067",
+            "3",
+            "8555",
+            "a9",
+            "1"
+          ],
+          [
+            "irq-op",
+            "221088",
+            "3",
+            "24",
+            "120",
+            "1"
+          ],
+          [
+            "irq-op",
+            "221127",
+            "3",
+            "24",
+            "159",
+            "1"
+          ],
+          [
+            "irq-op",
+            "221166",
+            "3",
+            "24",
+            "198",
+            "1"
+          ]
+        ],
+        "trace_sha256": "2af46467056e10130415a29fea67092711eb4c263b1b4ef865df81a67c116ed7"
+      }
+    ]
+  },
+  "other_homebrew_holds": {
+    "Mouser": "Original shows varying raster and audible data but not a verified authentic mouse/cheese presentation; alternate copy shows flat raster and different program, not a confirmed defect.",
+    "Jumpy Demo": "Normal A/D-pad tests leave the same static, noisy-looking raster; no verified moving-jump equivalence.",
+    "Zero Pong": "Brief lines then flat output; no verified Pong playfield or dialogue.",
+    "GITS": "Some picture changes and audible data but no verified intended authored display."
+  }
+}

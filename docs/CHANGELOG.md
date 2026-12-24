@@ -1,5 +1,13 @@
 # CipherNES release notes
 
+## v0.3.8 — December 23, 2026 (source update; no new release)
+
+- STARTUP104 consolidates qualifying cartridge metadata, mapper, CPU and PPU improvements.
+- Default-off per-image Compatibility Mode matches the exact full-file SHA-256 and byte length. Optional workarounds are not strict startup passes.
+- Cumulative title/equivalent startup: 10,099 of 10,783, 633 proven damaged, 18 hardware-incompatible, 32 unresolved plus the deferred Demo Boy II kiosk. [Outstanding evidence](REMAINING_STARTUP.md). No claim of complete gameplay.
+- AccuracyCoin 147/147 in strict and unlisted opt-in modes; STARTUP104 native and desktop validation is documented in [accuracy](ACCURACY.md).
+- Correct the exact L146 Super Chinese 2 archival mapper identification; title remains unresolved. No ROMs or firmware included.
+
 ## v0.3.7 — December 19, 2026 (pre-release)
 
 - Improve PPU sprite evaluation, pattern fetching, rendering transitions and output tint timing, and MMC5 raster behavior; add targeted ROM-free regression tests. [Accuracy details](ACCURACY.md).

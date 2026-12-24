@@ -61,6 +61,7 @@ void Bus::clearPatches() {
 }
 
 void Bus::connectBusCartridge(const std::shared_ptr<Cartridge>& cart) {
+    boardWriteClockWindow = pendingBoardWrite = false;
     cartridge = cart;
     cartridgeUsesCpuClock = cart && cart->usesCpuClock();
     cartridgeUsesPpuClock = cart && cart->usesPpuClock();
@@ -133,6 +134,7 @@ void Bus::genieWrite(uint16_t addr, uint8_t data) {
 }
 
 void Bus::reset(bool hardReset) {
+    boardWriteClockWindow = pendingBoardWrite = false;
     vsUniCoinOutput=false;
     if (genieMenu) genieRegisters.fill(0xff);
     ffe4mTrainerPending=false;
@@ -352,6 +354,14 @@ void Bus::clock() {
             for (auto& gun : zappers) gun.observe(x, y, pixel, systemClockCounter);
         }
     } else ppu.clock();
+    // Nominal home NTSC M2 is active 15 half-master clocks, starting one
+    // half-master after the sampled PPU dot. At the next dot the old bank
+    // still supplies PPU data; the M2-falling strobe precedes the following
+    // dot's memory fetch. Preserve the CPU's registered data and address.
+    if (pendingBoardWrite) {
+        pendingBoardWrite = false;
+        if (cartridge) cartridge->cpuWrite(pendingBoardAddress, pendingBoardData);
+    }
     if (cartridgeUsesPpuClock) {
         cartridge->ppuClock(ppu.currentScanline(), ppu.currentCycle(), systemClockCounter);
     }
@@ -474,7 +484,11 @@ void Bus::clock() {
                 cpu->PC = uint16_t(lo | (uint16_t(hi) << 8));
                 ffe4mTrainerPending=false;
             }
+            // Direct untimed diagnostic Bus::cpuWrite calls represent a whole
+            // access; only the clock-driven CPU has a live M2 aperture.
+            boardWriteClockWindow = true;
             cpu->clock();
+            boardWriteClockWindow = false;
             if (ppuCtrlNmiDelay > 0) {
                 ppuCtrlNmiDelay--;
                 if (ppuCtrlNmiDelay == 0) {
@@ -716,6 +730,18 @@ void Bus::cpuWrite(uint16_t addr, uint8_t data) {
         dmcDmaHaltedLastRead=false;
         return;
     }
+    // MMC1 clocks serial data and the discrete Color Dreams register latches
+    // the ROMSEL rising edge at the end of M2. Other console timings/boards
+    // remain on their former access path until characterized separately.
+    if (boardWriteClockWindow && addr >= 0x8000 && cartridge && !palTiming && !dendyTiming &&
+        !cartridge->isVsUniSystem() && !cartridge->usesVsZapper() &&
+        (cartridge->mapperId() == 1 || cartridge->mapperId() == 11)) {
+        pendingBoardWrite = true;
+        pendingBoardAddress = addr;
+        pendingBoardData = data;
+        dmcDmaHaltedLastRead = false;
+        return;
+    }
     // Cartridge address space
     if (cartridge && cartridge->cpuWrite(addr, data)) {
         // Vs. System mapper 99 observes the $4016 write for CHR banking.
@@ -898,6 +924,13 @@ void Bus::saveState(std::vector<uint8_t>& out) const {
     // the two motherboard latches and retains its old nested payload.
     if (!vsDualLink && cartridge && (cartridge->isVsUniSystem() || cartridge->usesVsZapper()))
         write_bool(out,vsUniCoinOutput);
+    // v29 sparse trailer: a save between the two sampled PPU dots must
+    // retain the pending value. Quiescent v28 bodies are byte-identical.
+    if (pendingBoardWrite) {
+        write_u8(out, 0xB2u);
+        write_u16(out, pendingBoardAddress);
+        write_u8(out, pendingBoardData);
+    }
 }
 
 bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion) {
@@ -945,6 +978,7 @@ bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion
     dmaPreviousReadAddress = cpuAddressBus;
 
     if (!ppu.loadState(p,end)) return false;
+    if (ppu.hasPendingOamHalfCopy() != (stateVersion >= 30u)) return false;
     // Restore presentation-only subcarrier phase from the existing clock.
     ppu.restoreCompositePhase(systemClockCounter);
     if (!apu.loadState(p,end)) return false;
@@ -1033,6 +1067,16 @@ bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion
     if (stateVersion>=27u && cartridge && (cartridge->isVsUniSystem() || cartridge->usesVsZapper())) {
         uint8_t level=0; if(!read_u8(p,end,level)||level>1) return false;
         vsUniCoinOutput=level!=0;
+    }
+    boardWriteClockWindow = pendingBoardWrite = false;
+    if (stateVersion == 29u || (stateVersion >= 30u && p != end)) {
+        uint8_t tag=0;
+        if (!cartridge || cartridge->isVsUniSystem() || cartridge->usesVsZapper() ||
+            (cartridge->mapperId()!=1 && cartridge->mapperId()!=11) || palTiming || dendyTiming ||
+            size_t(end-p)!=4 || !read_u8(p,end,tag) || tag!=0xB2u ||
+            !read_u16(p,end,pendingBoardAddress) || pendingBoardAddress<0x8000 ||
+            !read_u8(p,end,pendingBoardData)) return false;
+        pendingBoardWrite = true;
     }
     return true;
 }

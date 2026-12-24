@@ -29,6 +29,11 @@ struct HeaderProfile {
     uint8_t prg, chr, flags6, flags7, flags8;
 };
 inline constexpr HeaderProfile additionalProfiles[] = {
+    // A Magic Card 2M archive carried a misleading MMC1 header. The stock
+    // $7003 entry writes $20 to $42FF; its stage loader selects stored 16 KiB
+    // PRG DRAM banks 8/9, then copies their data to the existing CHR RAM.
+    {164368u, "55923ca6b8b3a33e159cd8af49e76ea5f190262081a9e8dd7de7a642a6e93bbf",
+      {0x4e,0x45,0x53,0x1a,8,4,0x14,0,0,0,0,0,0,0,0,0}, 10,0,0x64u,8,0x10u},
     // Complete 32 KiB PRG and 16 KiB CHR, no separate trainer. The stored
     // reset entry itself selects Magic Card CNROM-128 via $42FE, then
     // selects single-screen banks during play. Do not change the PRG/CHR.

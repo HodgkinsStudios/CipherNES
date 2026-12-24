@@ -1,0 +1,95 @@
+{
+  "tag": "STARTUP056",
+  "previous": "STARTUP055",
+  "headline": "Seven exact archive defects isolated in fixed program windows, missing startup setup and lost graphics data",
+  "last_qualified_production_engine": "STARTUP047",
+  "prior_capsule_sha256": "aea7a53eb38150329e930285ad9fdfa3eddf07b5f9a34ea8097f65ec7e6d2679",
+  "prior_source_sha256": "0699f2df0b7a18cc207e308a61a324d6d2427b0575989d45eca8d6ffcda21da8",
+  "expected_prior_counts": {
+    "PASS": 10079,
+    "BAD_ROM": 607,
+    "INCONCLUSIVE": 94,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0002-000533",
+      "original_filename": "Jesus - Kyoufu no Bio Monster (J) [hM02].nes",
+      "sha256": "7f8199ac4d697862f9115e54018d39ed99349857db3f34eda7744c9720656d4c",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Two same-layout mapper-2 controls and the preserved genuine licensed board show the recognizable title and music. Transferring only this archive’s last 16 KiB fixed program window into the otherwise working mapper-2 alternate reproduces all 18 of the original blank frame signatures and all silent PCM samples across both power profiles. The reciprocal restores real title graphics and exactly all measured audio signatures of the working counterpart. The original executes empty lower memory; the swapped faulty bank separately induces a literal JAM on patterned power, and the same archive program on stock SGROM induces a literal JAM. This isolates a harmful byte difference in the supplied archival program, not unusual configuration or a timeout."
+    },
+    {
+      "stable_id": "M0004-000611",
+      "original_filename": "Fire Emblem Gaiden (J) [hM04].nes",
+      "sha256": "bd3a88876c4e578685860e1cc2116ba9bd3a92df6df3dc37e421a4e3a93f524e",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Both cold launches reach $60D0 from $CA76 at master tick 298,822, before any write to cartridge work RAM. The target contains literal $00 (BRK); execution enters that uninitialized area 12 times without any work-RAM write over the bounded trace. The same archive program on the photographed HVC-FKROM/MMC4 board with authentic graphics independently reproduces the identical first call and repeated uninitialized execution. The supplied image has no stored trainer to populate this entry. The licensed release and the independently verified matching English releases produce the expected title and actual Start prompt instead. The exact supplied archive program lacks the startup setup it needs; no game patch is proposed. Physical record: https://nescartdb.com/profile/view/1266/fire-emblem-gaiden."
+    },
+    {
+      "stable_id": "M0004-000612",
+      "original_filename": "Fire Emblem Gaiden (J) [hM04][T-Eng].nes",
+      "sha256": "71436c4008d2278eb6d829af18821be2744a0dfb63ff0d74c6aeaf80a07ee91b",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Both cold launches reach $60D0 from $CA76 at master tick 298,822, before any write to cartridge work RAM. The target contains literal $00 (BRK); execution enters that uninitialized area 12 times without any work-RAM write over the bounded trace. The same archive program on the photographed HVC-FKROM/MMC4 board with authentic graphics independently reproduces the identical first call and repeated uninitialized execution. The supplied image has no stored trainer to populate this entry. The licensed release and the independently verified matching English releases produce the expected title and actual Start prompt instead. The exact supplied archive program lacks the startup setup it needs; no game patch is proposed. Physical record: https://nescartdb.com/profile/view/1266/fire-emblem-gaiden."
+    },
+    {
+      "stable_id": "M0000-000019",
+      "original_filename": "24-in-1 [p1][a1].nes",
+      "sha256": "a27a6755400ca9fa0e7e76f91eb33ba89870f0f76f4d40a0e48a5f16f04ff74e",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Across this exact archive’s full graphics body, nearly all A4 address pairs alias; all four originals share the same 64 KiB program. The matching 16 KiB embedded game window in an independent same-game verified cartridge differs at just 68 bytes. Of 254 canonical unequally addressed tile pairs in the matching graphics bank, the archived image retains 253 correct even tiles, duplicates the even tile into all 254 corresponding odd slots, and contains zero correctly positioned odd tiles. At least 245 distinct-position nonconstant expected odd patterns are missing at every possible offset of the entire archived graphics body. This identifies lost native graphics content rather than a palette discrepancy or guess about the multicart’s outer mapper. No missing bytes borrowed, repaired or redistributed."
+    },
+    {
+      "stable_id": "M0001-000005",
+      "original_filename": "24-in-1 [p1].nes",
+      "sha256": "2dda0af1fd0a007801927ec7c0c8cd3adf03df715cd9e3c18e3d32664bf5c982",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Across this exact archive’s full graphics body, nearly all A4 address pairs alias; all four originals share the same 64 KiB program. The matching 16 KiB embedded game window in an independent same-game verified cartridge differs at just 68 bytes. Of 254 canonical unequally addressed tile pairs in the matching graphics bank, the archived image retains 253 correct even tiles, duplicates the even tile into all 254 corresponding odd slots, and contains zero correctly positioned odd tiles. At least 245 distinct-position nonconstant expected odd patterns are missing at every possible offset of the entire archived graphics body. This identifies lost native graphics content rather than a palette discrepancy or guess about the multicart’s outer mapper. No missing bytes borrowed, repaired or redistributed."
+    },
+    {
+      "stable_id": "M0001-000006",
+      "original_filename": "24-in-1 [p1][a2].nes",
+      "sha256": "a87c10fa44c81ce263f948694f1766dd0cb9ca5d629c6105faf7416ff6598106",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Across this exact archive’s full graphics body, nearly all A4 address pairs alias; all four originals share the same 64 KiB program. The matching 16 KiB embedded game window in an independent same-game verified cartridge differs at just 68 bytes. Of 254 canonical unequally addressed tile pairs in the matching graphics bank, the archived image retains 253 correct even tiles, duplicates the even tile into all 254 corresponding odd slots, and contains zero correctly positioned odd tiles. At least 245 distinct-position nonconstant expected odd patterns are missing at every possible offset of the entire archived graphics body. This identifies lost native graphics content rather than a palette discrepancy or guess about the multicart’s outer mapper. No missing bytes borrowed, repaired or redistributed."
+    },
+    {
+      "stable_id": "M0001-000007",
+      "original_filename": "24-in-1 [p1][a3].nes",
+      "sha256": "9220317f47917d985c294f330948454321786c1f2d7a0e07b90ec5c23c35029c",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Across this exact archive’s full graphics body, nearly all A4 address pairs alias; all four originals share the same 64 KiB program. The matching 16 KiB embedded game window in an independent same-game verified cartridge differs at just 68 bytes. Of 254 canonical unequally addressed tile pairs in the matching graphics bank, the archived image retains 253 correct even tiles, duplicates the even tile into all 254 corresponding odd slots, and contains zero correctly positioned odd tiles. At least 245 distinct-position nonconstant expected odd patterns are missing at every possible offset of the entire archived graphics body. This identifies lost native graphics content rather than a palette discrepancy or guess about the multicart’s outer mapper. No missing bytes borrowed, repaired or redistributed."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/SAFE_ALIGNED_ORDINARY_PROGRAM_AND_GRAPHICS_PARTITION_ROUTES.json": "4a0763628edd40c757d8ccd3441c4a134e86b0a823ad139e8418f92f9ccc13ab",
+    "qualified-evidence/SAFE_MULTICART_ARCHIVE_BYTE_LINE_REPEAT_COUNTS.json": "575e8de3fa819a4a90875448687eccb677b7edea945fca795ede809601b2484b",
+    "qualified-evidence/SAFE_MULTICART_AUTHENTIC_GAME_AND_NATIVE_STARTUP_EVIDENCE.json": "65bb0466466e007f2bcc129c264bb6ea688ab7cd2b4a7cb12805d73c385b25c1",
+    "qualified-evidence/SAFE_MULTICART_AUTHENTIC_GAME_MATCHED_GRAPHICS_DATA_LOSS.json": "ad4cd534ee79f42ee4eca58da43393e75ee415576b226b6f1ee37358c4d6ea6a",
+    "qualified-evidence/SAFE_MULTICART_LINKS_TO_EXISTING_VERIFIED_STOCK_SIBLINGS.json": "0e1112448ab0dcb8f3e9af334d4118e01ba0281712b9898f0687e614832c3c21",
+    "qualified-evidence/SAFE_ORDINARY_FE_GAIDEN_RAM_ENTRY_AND_PRIOR_WRITES.json": "af4a9fb0ac13c6d6b4c66417ad0b372f0af49067af4f4a15e5dce56ffe070acc",
+    "qualified-evidence/SAFE_ORDINARY_FIXED_WINDOW_COUNTERFACTUALS.json": "f0e69317f4ed86a672c4cb097889f375cd9578c300dc64910f5f85ca8b594375",
+    "qualified-evidence/SAFE_ORDINARY_FORMAT_BOUNDARY_FINGERPRINTS.json": "c7dbb1905f760325d8cabf0d8abc185389143e78042a9e2708e558d0577f0ba2",
+    "qualified-evidence/SAFE_PHYSICAL_CARTRIDGE_ORIGINAL_STARTUP_RESULTS.json": "daac2db4d721a18a54d3ede3eb78ae6a0ef07035d8c42e71baee0bfd8cb80d31",
+    "qualified-evidence/VERIFIED_NATIVE_VISUAL_INTERPRETATION.txt": "20a9b629317247510cb6713f30431b22b1f5c60a62cf35a18aa9e82af628f787"
+  },
+  "qualified_source_changes": {},
+  "held_summary": "Legacy Sky Shark packaging points the native reset at mirrored PPU I/O; ordinary reciprocal tests on the documented production circuit recover recognizable title and stage independently with candidate program or graphics aligned; the graphics-only control renders a documented alternate 1945 title, but the 256-byte extra prefix is not independently documented as an authorized transport profile for this exact identity, so no promotion or BAD verdict. Other archived FFE variants in Super Chinese 2, Jarinko Chie and Jajamaru Gekimaden still need validated original transport evidence; exact blank results alone do not qualify as defects. Authentic Crazy Climber on its physical board shows title and real response while four separately archived mapper-15 conversions remain blank; intended alternate configuration is unverified, so no game-specific fix or BAD verdict here. Three cold-RAM-sensitive Doraemon conversions remain conditional, not default passes. Diagnostics paused, no production change or GitHub writes.",
+  "checkpoint": "STARTUP056",
+  "counts": {
+    "PASS": 10079,
+    "BAD_ROM": 614,
+    "INCONCLUSIVE": 87,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 90,
+    "LOAD_FAIL": 0
+  }
+}

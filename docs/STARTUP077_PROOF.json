@@ -1,0 +1,85 @@
+{
+  "tag": "STARTUP077",
+  "previous": "STARTUP076",
+  "headline": "Distinguish two original-hardware-incompatible demos without changing strict emulation",
+  "last_qualified_production_engine": "STARTUP075",
+  "prior_capsule_sha256": "97ff8bbfb719407cd1e1774c3df679bc4e7d5e98542c41b20c84e92b41324672",
+  "prior_source_sha256": "6d4b4f2ebfb4569e9e48580b764ab8fee4e09d4f856f074712335b415ec42630",
+  "expected_prior_counts": {
+    "PASS": 10089,
+    "BAD_ROM": 628,
+    "INCONCLUSIVE": 59,
+    "GRAPHICS_FAIL": 7
+  },
+  "qualified_source_changes": {},
+  "documentation_tool_changes": {
+    "CipherNES/scripts/verify_startup_register.py": {
+      "path": "verified-evidence/verify_startup_register.py",
+      "before": "62c25792c8db5beb6c1a17b7895a2e8fec0cea64c15e8b82389855937ad155b5",
+      "after": "33a956ba97ce4c5ef446b4561dc3984f15893d6bdebcca41ab40e1f87b5eae9a"
+    }
+  },
+  "hardware_incompatible_registry_additions": [
+    {
+      "stable_id": "M0000-001490",
+      "original_filename": "Stars SE Demo (PD).nes",
+      "sha256": "8af02af3831f961bfb0606744c76d505c13817002980c8b4f5b31d7c7d96edb0",
+      "hardware_reason": "Under standard cold power-on the 2A03 APU's frame IRQ is asserted before the program enables CPU interrupts. The exact original handler simply returns and never acknowledges or disables that IRQ, indefinitely reentering the interrupt before rendering begins.",
+      "evidence_grade": "documented-standard-and-exact-trace",
+      "evidence_url": "https://www.nesdev.org/wiki/APU_Frame_Counter",
+      "evidence_and_limits": "Author-distributed file matches byte-for-byte. 288,070 IRQ vectors, no NMI and no render enable in 130 stock frames. An isolated pre-start IRQ inhibit allowed the CMC’99 title, stars and music; not shipped and not a normal strict PASS. Independent diagnosis https://forums.nesdev.org/viewtopic.php?t=26618 . The author-tested FDS conversion is a different release. No hash-matched physical cartridge bench run.",
+      "strict_pass": "no",
+      "workaround_shipped": "no"
+    },
+    {
+      "stable_id": "M0000-001870",
+      "original_filename": "Zero Pong V3.0 by Zero-Soul (PD).nes",
+      "sha256": "5768edd28da11bf6b61d1f2f9025db4f6e2a7a17d97bfdb1882414f7c8d0d738",
+      "hardware_reason": "The exact original leaves the background disabled throughout observed normal NTSC initialization. It repeatedly enables sprites for only 522 PPU dots (roughly one and a half scanlines) and blanks the screen again, never presenting the court.",
+      "evidence_grade": "release-catalog-and-exact-trace",
+      "evidence_url": "https://www.nesworld.com/article.php?data=neshomebrew&system=nes",
+      "evidence_and_limits": "All 80 display intervals in a passive 180-frame trace have that same measured length, matching the narrow output seen in independent cold/restart and real-controller-input tests. NESWorld names version 3.0 specifically as not playing on real NES. This catalog omits an exact hash, hardware configuration and recording. Another build displaying paddles is not evidence for this image. No successful workaround or physical retest claimed.",
+      "strict_pass": "no",
+      "workaround_shipped": "no"
+    }
+  ],
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-001490",
+      "original_filename": "Stars SE Demo (PD).nes",
+      "sha256": "8af02af3831f961bfb0606744c76d505c13817002980c8b4f5b31d7c7d96edb0",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "HARDWARE_INCOMPATIBLE",
+      "evidence": "Under standard cold power-on the 2A03 APU's frame IRQ is asserted before the program enables CPU interrupts. The exact original handler simply returns and never acknowledges or disables that IRQ, indefinitely reentering the interrupt before rendering begins. Author-distributed file matches byte-for-byte. 288,070 IRQ vectors, no NMI and no render enable in 130 stock frames. An isolated pre-start IRQ inhibit allowed the CMC’99 title, stars and music; not shipped and not a normal strict PASS. Independent diagnosis https://forums.nesdev.org/viewtopic.php?t=26618 . The author-tested FDS conversion is a different release. No hash-matched physical cartridge bench run."
+    },
+    {
+      "stable_id": "M0000-001870",
+      "original_filename": "Zero Pong V3.0 by Zero-Soul (PD).nes",
+      "sha256": "5768edd28da11bf6b61d1f2f9025db4f6e2a7a17d97bfdb1882414f7c8d0d738",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "HARDWARE_INCOMPATIBLE",
+      "evidence": "The exact original leaves the background disabled throughout observed normal NTSC initialization. It repeatedly enables sprites for only 522 PPU dots (roughly one and a half scanlines) and blanks the screen again, never presenting the court. All 80 display intervals in a passive 180-frame trace have that same measured length, matching the narrow output seen in independent cold/restart and real-controller-input tests. NESWorld names version 3.0 specifically as not playing on real NES. This catalog omits an exact hash, hardware configuration and recording. Another build displaying paddles is not evidence for this image. No successful workaround or physical retest claimed."
+    }
+  ],
+  "evidence_files": {
+    "verified-evidence/prepare077.py": "82b80fc09ef46454f351a176ee5ff95abc11dd9baea269f9da67c05d69e3ead2",
+    "verified-evidence/configure_status_schema.py": "acb6b0fb95adc885a4061196763f70b3a9ab6a1dd04b149b9b91bb069be4aa3f",
+    "verified-evidence/STARS_SE_QUALIFIED_DIAGNOSIS.json": "c5a9fd5e0471cad974bca038a16b32bdede1c016acc99f218b9f99b6316e846f",
+    "verified-evidence/ZERO_PONG_OBSERVED_RENDER_WINDOW.json": "cf9e81f18359d0b93688f756ffb645f89a1183753e86cca574240185d25b811a",
+    "verified-evidence/passive_register_observer.cpp": "8180524b51be1dfb7b0b5eab082e453bb799eb38146f3230f1c6c2a15f37435c",
+    "verified-evidence/verify_startup_register.py": "33a956ba97ce4c5ef446b4561dc3984f15893d6bdebcca41ab40e1f87b5eae9a"
+  },
+  "held_summary": "This new category records compatibility with standard hardware behavior, not a failed emulator, a corrupt file, a universal hardware certification, or a startup PASS. Both originals remain in the total denominator. Headline percentages are unchanged. Strict runtime did not change and no compatibility exception was implemented. The dedicated per-image hardware register includes cause, supporting evidence, limits and workaround status. Demo Boy II remains a separate user-deferred accessory, and DIAG042 remains paused.",
+  "checkpoint": "STARTUP077",
+  "counts": {
+    "PASS": 10089,
+    "BAD_ROM": 628,
+    "INCONCLUSIVE": 57,
+    "GRAPHICS_FAIL": 7,
+    "HARDWARE_INCOMPATIBLE": 2,
+    "OPEN": 64,
+    "ACTIONABLE_OPEN": 63,
+    "USER_DEFERRED": 1,
+    "LOAD_FAIL": 0
+  }
+}

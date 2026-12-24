@@ -1,0 +1,232 @@
+{
+  "matched_retail_id": "M0010-000011",
+  "matched_retail_sha256": "718770a459c4c1140efcddaa78c2d44eefc32de373692d9fdfcc3a032e1f1731",
+  "scope": "Only the verified genuine title/attract startup, never menu/gameplay viability.",
+  "start_condition_by_variant": {
+    "M0004-000609": "ordinary Start in exact image proves a BRK into the original reset routine; reference enters the genuine new-game and file-select sequence",
+    "M0004-000610": "only neutral title and attract assessed; it has exactly the same complete PRG bytes as the tested conversion, not claimed playable"
+  },
+  "measured_post_title_bug": {
+    "original_trace_sha256": "e76785dc180f149a6521f845f2e11bbee19bb3c83d09488bf5ccc817bdcf358e",
+    "retail_control_trace_sha256": "52f37175179568fbe2f1c91a6ad42a3c97cfce482b669e649d35c0472b0a7a3d",
+    "trace_excerpt": [
+      "mapper-write,1649,147168739,8000,20,9900",
+      "mapper-write,1649,147168871,8001,ee,9900",
+      "mapper-write,1649,147169003,8002,8e,9900",
+      "mapper-write,1649,147169135,8003,a9,9900",
+      "BRK-witness,1649,147169228,2a26,0,0,recent,9905:84,9907:c0,9909:90,9914:c6,9916:d0,98f8:a4,98fa:b1,98fc:a4,98fe:91,9900:15,9902:ed,9905:1b,9908:19,990b:20,2a24:f4,2a26:00",
+      "reset-entry,1,1649,147169261,c075,78"
+    ],
+    "rom_byte_independent_witness": {
+      "initial_r6_bank": 22,
+      "new_r6_bank": 9,
+      "cpu_9905_before": "84",
+      "cpu_9905_after": "1b",
+      "post_switch_990b_to_990d": "20 24 2a"
+    },
+    "mechanism": "The conversion writes sequentially into $8000-$8003 during the post-title path. $8002=$8E and $8003=$A9 are the mirrored MMC3 register-select/data pair. They select R6 and bank 9 on this 256 KiB PRG cart, replacing active bank 22. Exact raw PRG independently predicts the observed instructions change to the data-byte stream; accidental JSR $2A24 subsequently leads to BRK and vectors to the original reset routine. This is direct evidence of bank-register side effects, not a claim about why the preceding guest copy reached that range or authorization to ignore valid mapper writes.",
+    "standard_mmc3_mirror_reference": "https://www.nesdev.org/wiki/MMC3",
+    "optional_retail_detail": {
+      "sha256": "79b1f92817c4744d9141bee045e8b3d23f5f276f77e621086a89e8e6ee710adb",
+      "recorded_writes": [
+        "mapper-write,1648,147060802,a000,02,c9ad",
+        "mapper-write,1648,147060865,a000,06,c9ad",
+        "mapper-write,1648,147140470,a000,0e,c200",
+        "mapper-write,1648,147142279,a000,06,c208",
+        "mapper-write,1649,147147655,a000,02,c9ad",
+        "mapper-write,1649,147148246,a000,0b,c9ad",
+        "mapper-write,1649,147165394,a000,02,c9ad",
+        "mapper-write,1649,147165457,a000,06,c9ad",
+        "mapper-write,1649,147232765,a000,0e,c200",
+        "mapper-write,1649,147234574,a000,06,c208",
+        "mapper-write,1650,147240076,a000,02,c9ad",
+        "mapper-write,1650,147240667,a000,0b,c9ad",
+        "mapper-write,1650,147259084,a000,02,c9ad",
+        "mapper-write,1650,147259147,a000,06,c9ad",
+        "mapper-write,1650,147322105,a000,0e,c200",
+        "mapper-write,1650,147323914,a000,06,c208"
+      ],
+      "last_summary": "summary,1,0,0,0,0,0,0,972,153"
+    }
+  },
+  "title_and_attract": {
+    "M0004-000609": {
+      "sha256": "977569968c4122ee86a8d6c1fb6fbfe4ea6667fc3c34b24d464e188e2e36db42",
+      "comparison": [
+        {
+          "neutral_frame": 1610,
+          "entire_frame_pixels": 61440,
+          "same_region_comparator_pixel_differences": 307,
+          "variant_native_frame_sha256": "f13a20942676f8fdd989b3c6f4f1e0aa1df462e5d013635c9d9361f9a25b8b17",
+          "retail_native_frame_sha256": "b85aae1b7b7ad26d37a4d1046f44c8f8474a75762be3ba9f6f1d914a88a02b5f",
+          "nonbackdrop_pixels": 10036,
+          "diff_bounds": [
+            5,
+            0,
+            119,
+            175
+          ]
+        },
+        {
+          "neutral_frame": 1619,
+          "entire_frame_pixels": 61440,
+          "same_region_comparator_pixel_differences": 307,
+          "variant_native_frame_sha256": "f13a20942676f8fdd989b3c6f4f1e0aa1df462e5d013635c9d9361f9a25b8b17",
+          "retail_native_frame_sha256": "b85aae1b7b7ad26d37a4d1046f44c8f8474a75762be3ba9f6f1d914a88a02b5f",
+          "nonbackdrop_pixels": 10036,
+          "diff_bounds": [
+            5,
+            0,
+            119,
+            175
+          ]
+        },
+        {
+          "neutral_frame": 1630,
+          "entire_frame_pixels": 61440,
+          "same_region_comparator_pixel_differences": 307,
+          "variant_native_frame_sha256": "f13a20942676f8fdd989b3c6f4f1e0aa1df462e5d013635c9d9361f9a25b8b17",
+          "retail_native_frame_sha256": "b85aae1b7b7ad26d37a4d1046f44c8f8474a75762be3ba9f6f1d914a88a02b5f",
+          "nonbackdrop_pixels": 10036,
+          "diff_bounds": [
+            5,
+            0,
+            119,
+            175
+          ]
+        },
+        {
+          "neutral_frame": 1660,
+          "entire_frame_pixels": 61440,
+          "same_region_comparator_pixel_differences": 307,
+          "variant_native_frame_sha256": "f13a20942676f8fdd989b3c6f4f1e0aa1df462e5d013635c9d9361f9a25b8b17",
+          "retail_native_frame_sha256": "b85aae1b7b7ad26d37a4d1046f44c8f8474a75762be3ba9f6f1d914a88a02b5f",
+          "nonbackdrop_pixels": 10036,
+          "diff_bounds": [
+            5,
+            0,
+            119,
+            175
+          ]
+        },
+        {
+          "neutral_frame": 1760,
+          "entire_frame_pixels": 61440,
+          "same_region_comparator_pixel_differences": 0,
+          "variant_native_frame_sha256": "f341a5acc78ce14a25a6d2694de7a0b1f2692ee87ff15fcf348f077e6bee8bc1",
+          "retail_native_frame_sha256": "f341a5acc78ce14a25a6d2694de7a0b1f2692ee87ff15fcf348f077e6bee8bc1",
+          "nonbackdrop_pixels": 4184,
+          "diff_bounds": null
+        },
+        {
+          "neutral_frame": 1796,
+          "entire_frame_pixels": 61440,
+          "same_region_comparator_pixel_differences": 0,
+          "variant_native_frame_sha256": "f341a5acc78ce14a25a6d2694de7a0b1f2692ee87ff15fcf348f077e6bee8bc1",
+          "retail_native_frame_sha256": "f341a5acc78ce14a25a6d2694de7a0b1f2692ee87ff15fcf348f077e6bee8bc1",
+          "nonbackdrop_pixels": 4184,
+          "diff_bounds": null
+        },
+        {
+          "neutral_frame": 1840,
+          "entire_frame_pixels": 61440,
+          "same_region_comparator_pixel_differences": 0,
+          "variant_native_frame_sha256": "d459f37198ca0a8788b9f84dddb9e14a0dea568a9bd057a9c61b67b15c5435b5",
+          "retail_native_frame_sha256": "d459f37198ca0a8788b9f84dddb9e14a0dea568a9bd057a9c61b67b15c5435b5",
+          "nonbackdrop_pixels": 4197,
+          "diff_bounds": null
+        }
+      ],
+      "authentic_scene": "The sustained Japanese Fire Emblem title and sword are visible after the ordinary intro. The original knight character information attract scene is byte-exact to the independently passing MMC4 retail image. Copyright art differs."
+    },
+    "M0004-000610": {
+      "sha256": "f30f42b68505741950f670f9997cff4a8f20c64296f987784e7b9c64e09f47df",
+      "comparison": [
+        {
+          "neutral_frame": 1610,
+          "entire_frame_pixels": 61440,
+          "same_region_comparator_pixel_differences": 307,
+          "variant_native_frame_sha256": "f13a20942676f8fdd989b3c6f4f1e0aa1df462e5d013635c9d9361f9a25b8b17",
+          "retail_native_frame_sha256": "b85aae1b7b7ad26d37a4d1046f44c8f8474a75762be3ba9f6f1d914a88a02b5f",
+          "nonbackdrop_pixels": 10036,
+          "diff_bounds": [
+            5,
+            0,
+            119,
+            175
+          ]
+        },
+        {
+          "neutral_frame": 1619,
+          "entire_frame_pixels": 61440,
+          "same_region_comparator_pixel_differences": 307,
+          "variant_native_frame_sha256": "f13a20942676f8fdd989b3c6f4f1e0aa1df462e5d013635c9d9361f9a25b8b17",
+          "retail_native_frame_sha256": "b85aae1b7b7ad26d37a4d1046f44c8f8474a75762be3ba9f6f1d914a88a02b5f",
+          "nonbackdrop_pixels": 10036,
+          "diff_bounds": [
+            5,
+            0,
+            119,
+            175
+          ]
+        },
+        {
+          "neutral_frame": 1630,
+          "entire_frame_pixels": 61440,
+          "same_region_comparator_pixel_differences": 307,
+          "variant_native_frame_sha256": "f13a20942676f8fdd989b3c6f4f1e0aa1df462e5d013635c9d9361f9a25b8b17",
+          "retail_native_frame_sha256": "b85aae1b7b7ad26d37a4d1046f44c8f8474a75762be3ba9f6f1d914a88a02b5f",
+          "nonbackdrop_pixels": 10036,
+          "diff_bounds": [
+            5,
+            0,
+            119,
+            175
+          ]
+        },
+        {
+          "neutral_frame": 1660,
+          "entire_frame_pixels": 61440,
+          "same_region_comparator_pixel_differences": 307,
+          "variant_native_frame_sha256": "f13a20942676f8fdd989b3c6f4f1e0aa1df462e5d013635c9d9361f9a25b8b17",
+          "retail_native_frame_sha256": "b85aae1b7b7ad26d37a4d1046f44c8f8474a75762be3ba9f6f1d914a88a02b5f",
+          "nonbackdrop_pixels": 10036,
+          "diff_bounds": [
+            5,
+            0,
+            119,
+            175
+          ]
+        },
+        {
+          "neutral_frame": 1760,
+          "entire_frame_pixels": 61440,
+          "same_region_comparator_pixel_differences": 0,
+          "variant_native_frame_sha256": "f341a5acc78ce14a25a6d2694de7a0b1f2692ee87ff15fcf348f077e6bee8bc1",
+          "retail_native_frame_sha256": "f341a5acc78ce14a25a6d2694de7a0b1f2692ee87ff15fcf348f077e6bee8bc1",
+          "nonbackdrop_pixels": 4184,
+          "diff_bounds": null
+        },
+        {
+          "neutral_frame": 1796,
+          "entire_frame_pixels": 61440,
+          "same_region_comparator_pixel_differences": 0,
+          "variant_native_frame_sha256": "f341a5acc78ce14a25a6d2694de7a0b1f2692ee87ff15fcf348f077e6bee8bc1",
+          "retail_native_frame_sha256": "f341a5acc78ce14a25a6d2694de7a0b1f2692ee87ff15fcf348f077e6bee8bc1",
+          "nonbackdrop_pixels": 4184,
+          "diff_bounds": null
+        },
+        {
+          "neutral_frame": 1840,
+          "entire_frame_pixels": 61440,
+          "same_region_comparator_pixel_differences": 0,
+          "variant_native_frame_sha256": "d459f37198ca0a8788b9f84dddb9e14a0dea568a9bd057a9c61b67b15c5435b5",
+          "retail_native_frame_sha256": "d459f37198ca0a8788b9f84dddb9e14a0dea568a9bd057a9c61b67b15c5435b5",
+          "nonbackdrop_pixels": 4197,
+          "diff_bounds": null
+        }
+      ],
+      "authentic_scene": "The sustained Japanese Fire Emblem title and sword are visible after the ordinary intro. The original knight character information attract scene is byte-exact to the independently passing MMC4 retail image. Copyright art differs."
+    }
+  }
+}

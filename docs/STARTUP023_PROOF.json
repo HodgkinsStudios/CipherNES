@@ -1,0 +1,981 @@
+{
+  "checkpoint": "STARTUP023",
+  "prior": "STARTUP022",
+  "verdict_changes": [
+    {
+      "stable_id": "M0065-000010",
+      "original_filename": "Guerrilla War (U) [b1].nes",
+      "sha256": "dd564b2ac496839d997e36387d0da60b1a8ebdfbd670acc50144dacc15ccfeb1",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "Generic strict legacy stamp handling recognizes the exact zero-filled one-byte DiskDude! prefix with complete declared payload; original cartridge bytes were not modified. Guerrilla War reaches the original introductory portrait, the clean one/two-player menu, and the jungle gameplay. Late gameplay frames retain some original visual differences. Under the same native route, 7/9 sampled frames are pixel-identical to exact verified sibling M0001-001253, with the same final recorded nonzero audio sample count. The actual frontend frame 300 matches the native observer. Title/equivalent only, not full-game acceptance."
+    },
+    {
+      "stable_id": "M0065-000015",
+      "original_filename": "Muppet Adventure - Chaos at the Carnival (U) [b3].nes",
+      "sha256": "55ccff9147e8842e5d51c41030fa0fca7c1e36797827f75e27bad07da99469f9",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "Generic strict legacy stamp handling recognizes the exact zero-filled one-byte DiskDude! prefix with complete declared payload; original cartridge bytes were not modified. Muppet Adventure reaches Jim Henson’s recognizably authored title and original credit/intro sequence. Under the same native route, 9/9 sampled frames are pixel-identical to exact verified sibling M0001-001796, with the same final recorded nonzero audio sample count. The actual frontend frame 300 matches the native observer. Title/equivalent only, not full-game acceptance."
+    },
+    {
+      "stable_id": "M0065-000019",
+      "original_filename": "Phantom Fighter (U) [b3].nes",
+      "sha256": "cf05b20f701c9e85abc421976114e9d96a2c2f5ee095fb7e834182606b974e32",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "Generic strict legacy stamp handling recognizes the exact zero-filled one-byte DiskDude! prefix with complete declared payload; original cartridge bytes were not modified. Phantom Fighter reaches the full title and its authored New Game/Continue selection and difficulty screen. Under the same native route, 9/9 sampled frames are pixel-identical to exact verified sibling M0001-001936, with the same final recorded nonzero audio sample count. The actual frontend frame 300 matches the native observer. Title/equivalent only, not full-game acceptance."
+    },
+    {
+      "stable_id": "M0065-000030",
+      "original_filename": "Win, Lose or Draw (U) [b1].nes",
+      "sha256": "ce85a6240bedd6f855ffe04ff78dd01fb76f70ace0c6aa2e2891f6d756ab0ff1",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "Generic strict legacy stamp handling recognizes the exact zero-filled one-byte DiskDude! prefix with complete declared payload; original cartridge bytes were not modified. Win, Lose or Draw reaches its recognizable painted title and the interactive drawing/score interface; the interstitial text and palette retain visible differences from the corrected archival sibling. Under the same native route, 3/9 sampled frames are pixel-identical to exact verified sibling M0001-002634, with the same final recorded nonzero audio sample count. The actual frontend frame 300 matches the native observer. Title/equivalent only, not full-game acceptance."
+    },
+    {
+      "stable_id": "M0068-000017",
+      "original_filename": "Ring King (U) [b2].nes",
+      "sha256": "f3489f176d0c0d51fc3721ddde9b198c5aff1c54abb068baddba6394d8f4c68d",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "Generic strict legacy stamp handling recognizes the exact zero-filled one-byte DiskDude! prefix with complete declared payload; original cartridge bytes were not modified. Ring King reaches the authentic title, player-name/menu screens, training gym and a populated moving ring. Under the same native route, 9/9 sampled frames are pixel-identical to exact verified sibling M0004-001633, with the same final recorded nonzero audio sample count. The actual frontend frame 300 matches the native observer. Title/equivalent only, not full-game acceptance."
+    }
+  ],
+  "generic_format_source": "https://www.nesdev.org/wiki/INES",
+  "format_guard_author_legacy_reference": "https://github.com/thentenaar/nesasm/blob/master/documentation/neshdr20.txt",
+  "scope": "An exact DiskDude! prefix that is nonempty and short, zero-fill, and complete declared iNES payload are all necessary. Correct legacy high mapper flags and explicit NES2 remain unchanged. No new game-specific identity tables or renderer tweaks.",
+  "fresh_AccuracyCoin": {
+    "passed": 147,
+    "total": 147,
+    "skipped": 0,
+    "result_ram_sha256": "41a199cf8d412de309abaef875f64ea00f1c65a551b235c64673d600f23fd50e",
+    "final_frame_sha256": "ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f"
+  },
+  "direct_native_assertions": 124,
+  "fresh_desktop_regression_checks": 18,
+  "new_synthetic_header_controls": 18,
+  "known_siblings_and_visual_evidence": {
+    "M0065-000010": {
+      "known_sibling": {
+        "id": "M0001-001253",
+        "native_observer_rc": 0,
+        "exact_sha256": "07a16e83dc16934e0a678ae868fe8c863a56bfaaf1f17c28925cc1088a6fadbd",
+        "candidate_sha256": "2a9cb525c973d24d2933f59025f5fd3ad644fe96fab9f96eacc57a2e5186839d",
+        "samples": {
+          "frame_180.private": "dbb681d7da6a4ca9bbda993aeb0e9e8f3553331250222bef405c388b10d0a48b",
+          "frame_30.private": "dbb681d7da6a4ca9bbda993aeb0e9e8f3553331250222bef405c388b10d0a48b",
+          "frame_300.private": "dbb681d7da6a4ca9bbda993aeb0e9e8f3553331250222bef405c388b10d0a48b",
+          "frame_360.private": "47c547ca01d96304ecf7cc31fdbf6600f9fc9a91da56c15f0b71f3881aae048d",
+          "frame_520.private": "4111a0f54d5b297781ab66ba730800c3931adddaf3cb82ecdf706f9b1965a829",
+          "frame_600.private": "4111a0f54d5b297781ab66ba730800c3931adddaf3cb82ecdf706f9b1965a829",
+          "frame_740.private": "632eae3ee11036209a09e2061a5ec8acffbaf203a710c134ff4b59ef2fa76c56",
+          "frame_820.private": "2a040f65eb1a83cdbf417c5e961b48725e411778e2f8b0a3c1e48ee3989b5b56",
+          "frame_840.private": "2a040f65eb1a83cdbf417c5e961b48725e411778e2f8b0a3c1e48ee3989b5b56"
+        },
+        "route": [
+          "FRAME 30 nonzero_pcm_samples_cumulative 0",
+          "FRAME 180 nonzero_pcm_samples_cumulative 0",
+          "FRAME 300 nonzero_pcm_samples_cumulative 0",
+          "FRAME 360 nonzero_pcm_samples_cumulative 0",
+          "FRAME 520 nonzero_pcm_samples_cumulative 0",
+          "FRAME 600 nonzero_pcm_samples_cumulative 0",
+          "FRAME 740 nonzero_pcm_samples_cumulative 27103",
+          "FRAME 820 nonzero_pcm_samples_cumulative 83999",
+          "FRAME 840 nonzero_pcm_samples_cumulative 96867"
+        ]
+      },
+      "matching_frame_names": [
+        "frame_180.private",
+        "frame_30.private",
+        "frame_300.private",
+        "frame_360.private",
+        "frame_520.private",
+        "frame_600.private",
+        "frame_740.private"
+      ],
+      "actual_rgb32_pixel_delta_per_frame": {
+        "frame_180.private": 0,
+        "frame_30.private": 0,
+        "frame_300.private": 0,
+        "frame_360.private": 0,
+        "frame_520.private": 0,
+        "frame_600.private": 0,
+        "frame_740.private": 0,
+        "frame_820.private": 1004,
+        "frame_840.private": 1004
+      },
+      "actual_frontend_f300_private_png_sha256": "32138ea075caba0e3a265cc2fbe40106440fc9c1ef980e31ac76ededc605be2b",
+      "same_f300_RGB_in_desktop_and_core": true,
+      "previous_ordinary_loader": {
+        "stable_id": "M0065-000010",
+        "original_filename": "Guerrilla War (U) [b1].nes",
+        "exact_sha256": "dd564b2ac496839d997e36387d0da60b1a8ebdfbd670acc50144dacc15ccfeb1",
+        "old_ledger_status": "INCONCLUSIVE",
+        "declared_control_role": null,
+        "cap_frames": 620,
+        "setPal": false,
+        "power_profile": "default platform",
+        "controller": "normal original pulse frames 301–305; f361–365/f541–545 where timed repeats are enabled",
+        "test_build_sha256": "1aff63ecbb20ff332df99ea610bba42e53f141f5b2b79c0dae02e67375f5beb6",
+        "measurement_route": "phase1",
+        "native_rc": 0,
+        "actual_frame_sha256s": {
+          "120": "8a688825ab9645e6b9894cd7db535d80fe93d6a98a2d300c9e1c82f831c32b51",
+          "180": "8a688825ab9645e6b9894cd7db535d80fe93d6a98a2d300c9e1c82f831c32b51",
+          "240": "8a688825ab9645e6b9894cd7db535d80fe93d6a98a2d300c9e1c82f831c32b51",
+          "300": "8a688825ab9645e6b9894cd7db535d80fe93d6a98a2d300c9e1c82f831c32b51",
+          "360": "8a688825ab9645e6b9894cd7db535d80fe93d6a98a2d300c9e1c82f831c32b51",
+          "420": "8a688825ab9645e6b9894cd7db535d80fe93d6a98a2d300c9e1c82f831c32b51",
+          "480": "8a688825ab9645e6b9894cd7db535d80fe93d6a98a2d300c9e1c82f831c32b51",
+          "540": "8a688825ab9645e6b9894cd7db535d80fe93d6a98a2d300c9e1c82f831c32b51",
+          "60": "8a688825ab9645e6b9894cd7db535d80fe93d6a98a2d300c9e1c82f831c32b51",
+          "600": "8a688825ab9645e6b9894cd7db535d80fe93d6a98a2d300c9e1c82f831c32b51",
+          "620": "8a688825ab9645e6b9894cd7db535d80fe93d6a98a2d300c9e1c82f831c32b51"
+        },
+        "native_frame_metrics": {
+          "120": {
+            "nonblack": 61440,
+            "colors": 2
+          },
+          "180": {
+            "nonblack": 61440,
+            "colors": 2
+          },
+          "240": {
+            "nonblack": 61440,
+            "colors": 2
+          },
+          "300": {
+            "nonblack": 61440,
+            "colors": 2
+          },
+          "360": {
+            "nonblack": 61440,
+            "colors": 2
+          },
+          "420": {
+            "nonblack": 61440,
+            "colors": 2
+          },
+          "480": {
+            "nonblack": 61440,
+            "colors": 2
+          },
+          "540": {
+            "nonblack": 61440,
+            "colors": 2
+          },
+          "60": {
+            "nonblack": 61440,
+            "colors": 2
+          },
+          "600": {
+            "nonblack": 61440,
+            "colors": 2
+          },
+          "620": {
+            "nonblack": 61440,
+            "colors": 2
+          }
+        },
+        "actual_frame_count": 11,
+        "classification": "Pending original visual/technical adjudication; this receipt is not a verdict by itself."
+      },
+      "visual_genuine_route": "Guerrilla War reaches the original introductory portrait, the clean one/two-player menu, and the jungle gameplay. Late gameplay frames retain some original visual differences."
+    },
+    "M0065-000015": {
+      "known_sibling": {
+        "id": "M0001-001796",
+        "native_observer_rc": 0,
+        "exact_sha256": "70da1ab5ad5b189bcd02a06c912ebc6d3ddcf3b8fb2d1f166f17ce5d5e97968c",
+        "candidate_sha256": "2a9cb525c973d24d2933f59025f5fd3ad644fe96fab9f96eacc57a2e5186839d",
+        "samples": {
+          "frame_180.private": "4289a0397c8f4f4ca2a2a9debab25d98b5617e8ea42a5a72f4b1b25620891b56",
+          "frame_30.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "frame_300.private": "655ad92b96c7af189a74407687276d7f41e30348a19925b24118507afd771e76",
+          "frame_360.private": "1aa7ef0083a5602625553ec46e17fac755db02aa99b322d5ffde5bcb449c8379",
+          "frame_520.private": "1aa7ef0083a5602625553ec46e17fac755db02aa99b322d5ffde5bcb449c8379",
+          "frame_600.private": "1aa7ef0083a5602625553ec46e17fac755db02aa99b322d5ffde5bcb449c8379",
+          "frame_740.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "frame_820.private": "40756fdb2936ee78af4190535b653be3694c06ac7c9ea5bcb1f22e0972bab571",
+          "frame_840.private": "c806375e61e9cbe1b80a19ba079b0751b181b869d72baee1a2e89833918d248a"
+        },
+        "route": [
+          "FRAME 30 nonzero_pcm_samples_cumulative 16877",
+          "FRAME 180 nonzero_pcm_samples_cumulative 123209",
+          "FRAME 300 nonzero_pcm_samples_cumulative 209359",
+          "FRAME 360 nonzero_pcm_samples_cumulative 249612",
+          "FRAME 520 nonzero_pcm_samples_cumulative 365091",
+          "FRAME 600 nonzero_pcm_samples_cumulative 421936",
+          "FRAME 740 nonzero_pcm_samples_cumulative 524590",
+          "FRAME 820 nonzero_pcm_samples_cumulative 581420",
+          "FRAME 840 nonzero_pcm_samples_cumulative 596087"
+        ]
+      },
+      "matching_frame_names": [
+        "frame_180.private",
+        "frame_30.private",
+        "frame_300.private",
+        "frame_360.private",
+        "frame_520.private",
+        "frame_600.private",
+        "frame_740.private",
+        "frame_820.private",
+        "frame_840.private"
+      ],
+      "actual_rgb32_pixel_delta_per_frame": {
+        "frame_180.private": 0,
+        "frame_30.private": 0,
+        "frame_300.private": 0,
+        "frame_360.private": 0,
+        "frame_520.private": 0,
+        "frame_600.private": 0,
+        "frame_740.private": 0,
+        "frame_820.private": 0,
+        "frame_840.private": 0
+      },
+      "actual_frontend_f300_private_png_sha256": "f890d48c4cef4a08dfe22a6adc6ebf3590f2572746e371651db6560d2b68a2ff",
+      "same_f300_RGB_in_desktop_and_core": true,
+      "previous_ordinary_loader": {
+        "stable_id": "M0065-000015",
+        "original_filename": "Muppet Adventure - Chaos at the Carnival (U) [b3].nes",
+        "exact_sha256": "55ccff9147e8842e5d51c41030fa0fca7c1e36797827f75e27bad07da99469f9",
+        "old_ledger_status": "INCONCLUSIVE",
+        "declared_control_role": null,
+        "cap_frames": 620,
+        "setPal": false,
+        "power_profile": "default platform",
+        "controller": "normal original pulse frames 301–305; f361–365/f541–545 where timed repeats are enabled",
+        "test_build_sha256": "1aff63ecbb20ff332df99ea610bba42e53f141f5b2b79c0dae02e67375f5beb6",
+        "measurement_route": "phase1",
+        "native_rc": 0,
+        "actual_frame_sha256s": {
+          "120": "e9f33caade9b25550c8445352a5e06c88fd868ef19b8b29ae2681596896503c1",
+          "180": "e9f33caade9b25550c8445352a5e06c88fd868ef19b8b29ae2681596896503c1",
+          "240": "e9f33caade9b25550c8445352a5e06c88fd868ef19b8b29ae2681596896503c1",
+          "300": "e9f33caade9b25550c8445352a5e06c88fd868ef19b8b29ae2681596896503c1",
+          "360": "e9f33caade9b25550c8445352a5e06c88fd868ef19b8b29ae2681596896503c1",
+          "420": "e9f33caade9b25550c8445352a5e06c88fd868ef19b8b29ae2681596896503c1",
+          "480": "e9f33caade9b25550c8445352a5e06c88fd868ef19b8b29ae2681596896503c1",
+          "540": "e9f33caade9b25550c8445352a5e06c88fd868ef19b8b29ae2681596896503c1",
+          "60": "e9f33caade9b25550c8445352a5e06c88fd868ef19b8b29ae2681596896503c1",
+          "600": "e9f33caade9b25550c8445352a5e06c88fd868ef19b8b29ae2681596896503c1",
+          "620": "e9f33caade9b25550c8445352a5e06c88fd868ef19b8b29ae2681596896503c1"
+        },
+        "native_frame_metrics": {
+          "120": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "180": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "240": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "300": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "360": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "420": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "480": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "540": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "60": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "600": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "620": {
+            "nonblack": 61440,
+            "colors": 1
+          }
+        },
+        "actual_frame_count": 11,
+        "classification": "Pending original visual/technical adjudication; this receipt is not a verdict by itself."
+      },
+      "visual_genuine_route": "Muppet Adventure reaches Jim Henson’s recognizably authored title and original credit/intro sequence."
+    },
+    "M0065-000019": {
+      "known_sibling": {
+        "id": "M0001-001936",
+        "native_observer_rc": 0,
+        "exact_sha256": "c0a8cbe0b2fe86b9779e4d70de28e1a7a0656d2e48da904c6ecb5e68417bc671",
+        "candidate_sha256": "2a9cb525c973d24d2933f59025f5fd3ad644fe96fab9f96eacc57a2e5186839d",
+        "samples": {
+          "frame_180.private": "4a5b9dabf4c6ebce5c8d35dc3b266c367753dc1bddeab48b85c5060a3698c3f4",
+          "frame_30.private": "4a5b9dabf4c6ebce5c8d35dc3b266c367753dc1bddeab48b85c5060a3698c3f4",
+          "frame_300.private": "034bce7d463c0ad4d455c9211c49e5f5584eb22d8e04c7488167d3e746e3c6af",
+          "frame_360.private": "e8d19298063659f0da0a120ec170f9c09bf32d0f249800b05d383462f57ed5a1",
+          "frame_520.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "frame_600.private": "435e66fd5dee8fdefa3137ff3714d2e0ea88141812b91a3430d0d7b61df634b2",
+          "frame_740.private": "4c1571d1c9899e885720aedcfde01479042ef9487cd18475fdaafaf91d35a0d6",
+          "frame_820.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "frame_840.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18"
+        },
+        "route": [
+          "FRAME 30 nonzero_pcm_samples_cumulative 0",
+          "FRAME 180 nonzero_pcm_samples_cumulative 0",
+          "FRAME 300 nonzero_pcm_samples_cumulative 0",
+          "FRAME 360 nonzero_pcm_samples_cumulative 0",
+          "FRAME 520 nonzero_pcm_samples_cumulative 45700",
+          "FRAME 600 nonzero_pcm_samples_cumulative 104365",
+          "FRAME 740 nonzero_pcm_samples_cumulative 113754",
+          "FRAME 820 nonzero_pcm_samples_cumulative 113754",
+          "FRAME 840 nonzero_pcm_samples_cumulative 113754"
+        ]
+      },
+      "matching_frame_names": [
+        "frame_180.private",
+        "frame_30.private",
+        "frame_300.private",
+        "frame_360.private",
+        "frame_520.private",
+        "frame_600.private",
+        "frame_740.private",
+        "frame_820.private",
+        "frame_840.private"
+      ],
+      "actual_rgb32_pixel_delta_per_frame": {
+        "frame_180.private": 0,
+        "frame_30.private": 0,
+        "frame_300.private": 0,
+        "frame_360.private": 0,
+        "frame_520.private": 0,
+        "frame_600.private": 0,
+        "frame_740.private": 0,
+        "frame_820.private": 0,
+        "frame_840.private": 0
+      },
+      "actual_frontend_f300_private_png_sha256": "0d2b9d3ae7e865abc2cd8416cbd8c5f3ec33a3e6c0e2cc8830e293eec1856c28",
+      "same_f300_RGB_in_desktop_and_core": true,
+      "previous_ordinary_loader": {
+        "stable_id": "M0065-000019",
+        "original_filename": "Phantom Fighter (U) [b3].nes",
+        "exact_sha256": "cf05b20f701c9e85abc421976114e9d96a2c2f5ee095fb7e834182606b974e32",
+        "old_ledger_status": "INCONCLUSIVE",
+        "declared_control_role": null,
+        "cap_frames": 620,
+        "setPal": false,
+        "power_profile": "default platform",
+        "controller": "normal original pulse frames 301–305; f361–365/f541–545 where timed repeats are enabled",
+        "test_build_sha256": "1aff63ecbb20ff332df99ea610bba42e53f141f5b2b79c0dae02e67375f5beb6",
+        "measurement_route": "phase1",
+        "native_rc": 0,
+        "actual_frame_sha256s": {
+          "120": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "180": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "240": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "300": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "360": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "420": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "480": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "540": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "60": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "600": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "620": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        "native_frame_metrics": {
+          "120": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "180": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "240": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "300": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "360": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "420": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "480": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "540": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "60": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "600": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "620": {
+            "nonblack": 61440,
+            "colors": 1
+          }
+        },
+        "actual_frame_count": 11,
+        "classification": "Pending original visual/technical adjudication; this receipt is not a verdict by itself."
+      },
+      "visual_genuine_route": "Phantom Fighter reaches the full title and its authored New Game/Continue selection and difficulty screen."
+    },
+    "M0065-000030": {
+      "known_sibling": {
+        "id": "M0001-002634",
+        "native_observer_rc": 0,
+        "exact_sha256": "c9cfbb5b79e1ce9c45a525120bde85a7673ce01928dcf83f3a311315155e6a46",
+        "candidate_sha256": "2a9cb525c973d24d2933f59025f5fd3ad644fe96fab9f96eacc57a2e5186839d",
+        "samples": {
+          "frame_180.private": "97ebe33fe1a7a7bfb6dd3e4a6e0ae5ac04b38751da4d2f156c6bc6ddae69bc4f",
+          "frame_30.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "frame_300.private": "97ebe33fe1a7a7bfb6dd3e4a6e0ae5ac04b38751da4d2f156c6bc6ddae69bc4f",
+          "frame_360.private": "a304c807501d56738c9186c8ac34b405996af54e73a784bf41cc8deb086d0056",
+          "frame_520.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "frame_600.private": "0c6b67ac6172182e3895efa110b4d6e393db2d628f55946c9f3fed440fbb6ce9",
+          "frame_740.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+          "frame_820.private": "1dde150bc020827b56629ae9aa3e3ceb18d5a5443c08c3ea92dc4fe5dcaa9618",
+          "frame_840.private": "5a15f6ff9375b462e5000baff726415b78f98d7c69cc6c3f2bdf2076bf41eb3a"
+        },
+        "route": [
+          "FRAME 30 nonzero_pcm_samples_cumulative 16510",
+          "FRAME 180 nonzero_pcm_samples_cumulative 121218",
+          "FRAME 300 nonzero_pcm_samples_cumulative 200750",
+          "FRAME 360 nonzero_pcm_samples_cumulative 243351",
+          "FRAME 520 nonzero_pcm_samples_cumulative 347600",
+          "FRAME 600 nonzero_pcm_samples_cumulative 404812",
+          "FRAME 740 nonzero_pcm_samples_cumulative 478966",
+          "FRAME 820 nonzero_pcm_samples_cumulative 483568",
+          "FRAME 840 nonzero_pcm_samples_cumulative 497215"
+        ]
+      },
+      "matching_frame_names": [
+        "frame_30.private",
+        "frame_520.private",
+        "frame_740.private"
+      ],
+      "actual_rgb32_pixel_delta_per_frame": {
+        "frame_180.private": 2911,
+        "frame_30.private": 0,
+        "frame_300.private": 2911,
+        "frame_360.private": 14763,
+        "frame_520.private": 0,
+        "frame_600.private": 14269,
+        "frame_740.private": 0,
+        "frame_820.private": 1393,
+        "frame_840.private": 1200
+      },
+      "actual_frontend_f300_private_png_sha256": "c6d7be71f5dab7e62e2038b6b0fae96b4ea277bdd1f25f01ce7256426351a047",
+      "same_f300_RGB_in_desktop_and_core": true,
+      "previous_ordinary_loader": {
+        "stable_id": "M0065-000030",
+        "original_filename": "Win, Lose or Draw (U) [b1].nes",
+        "exact_sha256": "ce85a6240bedd6f855ffe04ff78dd01fb76f70ace0c6aa2e2891f6d756ab0ff1",
+        "old_ledger_status": "INCONCLUSIVE",
+        "declared_control_role": null,
+        "cap_frames": 620,
+        "setPal": false,
+        "power_profile": "default platform",
+        "controller": "normal original pulse frames 301–305; f361–365/f541–545 where timed repeats are enabled",
+        "test_build_sha256": "1aff63ecbb20ff332df99ea610bba42e53f141f5b2b79c0dae02e67375f5beb6",
+        "measurement_route": "phase1",
+        "native_rc": 0,
+        "actual_frame_sha256s": {
+          "120": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "180": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "240": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "300": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "360": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "420": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "480": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "540": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "60": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "600": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "620": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        "native_frame_metrics": {
+          "120": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "180": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "240": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "300": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "360": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "420": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "480": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "540": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "60": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "600": {
+            "nonblack": 61440,
+            "colors": 1
+          },
+          "620": {
+            "nonblack": 61440,
+            "colors": 1
+          }
+        },
+        "actual_frame_count": 11,
+        "classification": "Pending original visual/technical adjudication; this receipt is not a verdict by itself."
+      },
+      "visual_genuine_route": "Win, Lose or Draw reaches its recognizable painted title and the interactive drawing/score interface; the interstitial text and palette retain visible differences from the corrected archival sibling."
+    },
+    "M0068-000017": {
+      "known_sibling": {
+        "id": "M0004-001633",
+        "native_observer_rc": 0,
+        "exact_sha256": "ba06925832ecefe0c70184c4f65e4cab4cabb7dff05352020e10538b4daa0e3f",
+        "candidate_sha256": "2a9cb525c973d24d2933f59025f5fd3ad644fe96fab9f96eacc57a2e5186839d",
+        "samples": {
+          "frame_180.private": "29b5e268e0f3b9d90a7d7302e71591a93807c0afec57c3bb528ebb3f2a315131",
+          "frame_30.private": "f1cc909da7806b542b631d37973b1153a03dd4b0f2d60dd728418bb7fb4ca1c7",
+          "frame_300.private": "29b5e268e0f3b9d90a7d7302e71591a93807c0afec57c3bb528ebb3f2a315131",
+          "frame_360.private": "698a976a5b948879bdea4b35aaf570613686a00b316ddbf3aeed83f14c5b6e32",
+          "frame_520.private": "259cfed6ce8a960d5327e6b673e7d4bc7c4b113007a2edd2ac504dc7972d0c39",
+          "frame_600.private": "20ade1d5171fee12fed7e6774923fca2f83044148e4d70f4690f95586fd21935",
+          "frame_740.private": "a4b8286de2d61618ffc107e3672500171612d46e8aaa0f53ca4361b99573fc9b",
+          "frame_820.private": "6f603e08a071372b05da15e03887504118a5f1585590f9489341d1e0f2281768",
+          "frame_840.private": "a671a890c64a873363eed2e9062fb45f32db93a0db3fc391847ecc766c0a3fe4"
+        },
+        "route": [
+          "FRAME 30 nonzero_pcm_samples_cumulative 17970",
+          "FRAME 180 nonzero_pcm_samples_cumulative 126990",
+          "FRAME 300 nonzero_pcm_samples_cumulative 214092",
+          "FRAME 360 nonzero_pcm_samples_cumulative 256420",
+          "FRAME 520 nonzero_pcm_samples_cumulative 361557",
+          "FRAME 600 nonzero_pcm_samples_cumulative 382493",
+          "FRAME 740 nonzero_pcm_samples_cumulative 396720",
+          "FRAME 820 nonzero_pcm_samples_cumulative 405545",
+          "FRAME 840 nonzero_pcm_samples_cumulative 415733"
+        ]
+      },
+      "matching_frame_names": [
+        "frame_180.private",
+        "frame_30.private",
+        "frame_300.private",
+        "frame_360.private",
+        "frame_520.private",
+        "frame_600.private",
+        "frame_740.private",
+        "frame_820.private",
+        "frame_840.private"
+      ],
+      "actual_rgb32_pixel_delta_per_frame": {
+        "frame_180.private": 0,
+        "frame_30.private": 0,
+        "frame_300.private": 0,
+        "frame_360.private": 0,
+        "frame_520.private": 0,
+        "frame_600.private": 0,
+        "frame_740.private": 0,
+        "frame_820.private": 0,
+        "frame_840.private": 0
+      },
+      "actual_frontend_f300_private_png_sha256": "fb9be062ea2dee0235f8b986cfa61ec1daa73fa7e8c6e2326f2681af0c948ce8",
+      "same_f300_RGB_in_desktop_and_core": true,
+      "previous_ordinary_loader": null,
+      "visual_genuine_route": "Ring King reaches the authentic title, player-name/menu screens, training gym and a populated moving ring."
+    }
+  },
+  "all_11_measured_but_not_universally_promoted": {
+    "M0000-001221": {
+      "id": "M0000-001221",
+      "original_name": "Peach & Daisy - The Royal Quest (Alpha) (SMB1 Hack) [o1].nes",
+      "native_outcome_not_a_verdict": 0,
+      "original_header": "4e45531a0201054469736b0000000000",
+      "exact_sha256": "ee2d86fddf2dc04f8dd6b4d8158c1bf3cd2d2216f6119c039002634451a49411",
+      "candidate_sha256": "2a9cb525c973d24d2933f59025f5fd3ad644fe96fab9f96eacc57a2e5186839d",
+      "samples": {
+        "frame_180.private": "9d0cbb30a5f5451434ce00b9d13a32b1cf49f03bc6240ed62b15031967ec72e4",
+        "frame_30.private": "703d34d3719afe1d509cdf6702dafcd9a3fb54a0a030785cb539a8aa7a1c4ce6",
+        "frame_300.private": "eefdf1d59f1b2963d1d9c9581a1edff67b88f782b0dc833e582035e44f3dfc0c",
+        "frame_360.private": "6a0ca347e1eba0a2bc5a6513d0402f116182cce232607febda0be7d62ea565fa",
+        "frame_520.private": "c9cd425be316603f673269188e950f33f1b76cd3aa639bc866ce8861fe5cbb92",
+        "frame_600.private": "c9cd425be316603f673269188e950f33f1b76cd3aa639bc866ce8861fe5cbb92",
+        "frame_740.private": "edbaa4ff4778f518b800362cde71c2f954122adfa80e5b784af0830455eed0aa",
+        "frame_820.private": "1c9d822763927fc38da87746f9a5278084ff4909e952bc395d08167fe044accb",
+        "frame_840.private": "f1f9246bc894a9a15d131c6f1eea0de5e0cc0de9dee2d9ac8c08d896613557f3"
+      },
+      "route": [
+        "FRAME 30 nonzero_pcm_samples_cumulative 0",
+        "FRAME 180 nonzero_pcm_samples_cumulative 0",
+        "FRAME 300 nonzero_pcm_samples_cumulative 0",
+        "FRAME 360 nonzero_pcm_samples_cumulative 0",
+        "FRAME 520 nonzero_pcm_samples_cumulative 35745",
+        "FRAME 600 nonzero_pcm_samples_cumulative 49949",
+        "FRAME 740 nonzero_pcm_samples_cumulative 77216",
+        "FRAME 820 nonzero_pcm_samples_cumulative 113645",
+        "FRAME 840 nonzero_pcm_samples_cumulative 119456"
+      ]
+    },
+    "M0065-000010": {
+      "id": "M0065-000010",
+      "original_name": "Guerrilla War (U) [b1].nes",
+      "native_outcome_not_a_verdict": 0,
+      "original_header": "4e45531a081010440000000000000000",
+      "exact_sha256": "dd564b2ac496839d997e36387d0da60b1a8ebdfbd670acc50144dacc15ccfeb1",
+      "candidate_sha256": "2a9cb525c973d24d2933f59025f5fd3ad644fe96fab9f96eacc57a2e5186839d",
+      "samples": {
+        "frame_180.private": "dbb681d7da6a4ca9bbda993aeb0e9e8f3553331250222bef405c388b10d0a48b",
+        "frame_30.private": "dbb681d7da6a4ca9bbda993aeb0e9e8f3553331250222bef405c388b10d0a48b",
+        "frame_300.private": "dbb681d7da6a4ca9bbda993aeb0e9e8f3553331250222bef405c388b10d0a48b",
+        "frame_360.private": "47c547ca01d96304ecf7cc31fdbf6600f9fc9a91da56c15f0b71f3881aae048d",
+        "frame_520.private": "4111a0f54d5b297781ab66ba730800c3931adddaf3cb82ecdf706f9b1965a829",
+        "frame_600.private": "4111a0f54d5b297781ab66ba730800c3931adddaf3cb82ecdf706f9b1965a829",
+        "frame_740.private": "632eae3ee11036209a09e2061a5ec8acffbaf203a710c134ff4b59ef2fa76c56",
+        "frame_820.private": "71103fa8329f583098e9b3dc79adffe8b6ff2bba88109d02a968542432384b18",
+        "frame_840.private": "71103fa8329f583098e9b3dc79adffe8b6ff2bba88109d02a968542432384b18"
+      },
+      "route": [
+        "FRAME 30 nonzero_pcm_samples_cumulative 0",
+        "FRAME 180 nonzero_pcm_samples_cumulative 0",
+        "FRAME 300 nonzero_pcm_samples_cumulative 0",
+        "FRAME 360 nonzero_pcm_samples_cumulative 0",
+        "FRAME 520 nonzero_pcm_samples_cumulative 0",
+        "FRAME 600 nonzero_pcm_samples_cumulative 0",
+        "FRAME 740 nonzero_pcm_samples_cumulative 27103",
+        "FRAME 820 nonzero_pcm_samples_cumulative 83999",
+        "FRAME 840 nonzero_pcm_samples_cumulative 96867"
+      ]
+    },
+    "M0000-001222": {
+      "id": "M0000-001222",
+      "original_name": "Peach & Daisy - The Royal Quest (Alpha) (SMB1 Hack).nes",
+      "native_outcome_not_a_verdict": 0,
+      "original_header": "4e45531a0201054469736b0000000000",
+      "exact_sha256": "dacdfeb8d9289f816a01b33b400604dd6bb6b8922ec8c03413e56f59c2c34a8c",
+      "candidate_sha256": "2a9cb525c973d24d2933f59025f5fd3ad644fe96fab9f96eacc57a2e5186839d",
+      "samples": {
+        "frame_180.private": "5a415b09ef9d105848c163ec7d6d0499e1112dcdc3bd89cf6a8dc75493bb9fa4",
+        "frame_30.private": "142e9e95cb55fca311b207b3946969bcfb3ae4a29211f60544f8d5de164ef81a",
+        "frame_300.private": "741c11d1f638cfc55f6355c8183276739f1f2e4e525b74aab5055248eb44e078",
+        "frame_360.private": "06fcbafffcb9477988f3c24026920bca40c83a1f53db863748a7244af0431da3",
+        "frame_520.private": "88d1a39dcc1d103388e5fa30af283a4cfc8006c0f106fdf94b0c4716d63e1b82",
+        "frame_600.private": "88d1a39dcc1d103388e5fa30af283a4cfc8006c0f106fdf94b0c4716d63e1b82",
+        "frame_740.private": "1ec3d46290869334074a02a4e71f567179769b198e82be80b947c4e3a077db53",
+        "frame_820.private": "95d3b38886a7a5c857f1d7c9235bbeaf0bdbd838ca8c4e77115d3fd56b00f6f6",
+        "frame_840.private": "09dc5bdc95443062261d8d157b6bf18e0890656624d1bb8353b349da93a2e1b4"
+      },
+      "route": [
+        "FRAME 30 nonzero_pcm_samples_cumulative 0",
+        "FRAME 180 nonzero_pcm_samples_cumulative 0",
+        "FRAME 300 nonzero_pcm_samples_cumulative 0",
+        "FRAME 360 nonzero_pcm_samples_cumulative 0",
+        "FRAME 520 nonzero_pcm_samples_cumulative 35745",
+        "FRAME 600 nonzero_pcm_samples_cumulative 49949",
+        "FRAME 740 nonzero_pcm_samples_cumulative 77216",
+        "FRAME 820 nonzero_pcm_samples_cumulative 113645",
+        "FRAME 840 nonzero_pcm_samples_cumulative 119456"
+      ]
+    },
+    "M0065-000015": {
+      "id": "M0065-000015",
+      "original_name": "Muppet Adventure - Chaos at the Carnival (U) [b3].nes",
+      "native_outcome_not_a_verdict": 0,
+      "original_header": "4e45531a080019440000000000000000",
+      "exact_sha256": "55ccff9147e8842e5d51c41030fa0fca7c1e36797827f75e27bad07da99469f9",
+      "candidate_sha256": "2a9cb525c973d24d2933f59025f5fd3ad644fe96fab9f96eacc57a2e5186839d",
+      "samples": {
+        "frame_180.private": "4289a0397c8f4f4ca2a2a9debab25d98b5617e8ea42a5a72f4b1b25620891b56",
+        "frame_30.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "frame_300.private": "655ad92b96c7af189a74407687276d7f41e30348a19925b24118507afd771e76",
+        "frame_360.private": "1aa7ef0083a5602625553ec46e17fac755db02aa99b322d5ffde5bcb449c8379",
+        "frame_520.private": "1aa7ef0083a5602625553ec46e17fac755db02aa99b322d5ffde5bcb449c8379",
+        "frame_600.private": "1aa7ef0083a5602625553ec46e17fac755db02aa99b322d5ffde5bcb449c8379",
+        "frame_740.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "frame_820.private": "40756fdb2936ee78af4190535b653be3694c06ac7c9ea5bcb1f22e0972bab571",
+        "frame_840.private": "c806375e61e9cbe1b80a19ba079b0751b181b869d72baee1a2e89833918d248a"
+      },
+      "route": [
+        "FRAME 30 nonzero_pcm_samples_cumulative 16877",
+        "FRAME 180 nonzero_pcm_samples_cumulative 123209",
+        "FRAME 300 nonzero_pcm_samples_cumulative 209359",
+        "FRAME 360 nonzero_pcm_samples_cumulative 249612",
+        "FRAME 520 nonzero_pcm_samples_cumulative 365091",
+        "FRAME 600 nonzero_pcm_samples_cumulative 421936",
+        "FRAME 740 nonzero_pcm_samples_cumulative 524590",
+        "FRAME 820 nonzero_pcm_samples_cumulative 581420",
+        "FRAME 840 nonzero_pcm_samples_cumulative 596087"
+      ]
+    },
+    "M0068-000017": {
+      "id": "M0068-000017",
+      "original_name": "Ring King (U) [b2].nes",
+      "native_outcome_not_a_verdict": 0,
+      "original_header": "4e45531a041041440000000000000000",
+      "exact_sha256": "f3489f176d0c0d51fc3721ddde9b198c5aff1c54abb068baddba6394d8f4c68d",
+      "candidate_sha256": "2a9cb525c973d24d2933f59025f5fd3ad644fe96fab9f96eacc57a2e5186839d",
+      "samples": {
+        "frame_180.private": "29b5e268e0f3b9d90a7d7302e71591a93807c0afec57c3bb528ebb3f2a315131",
+        "frame_30.private": "f1cc909da7806b542b631d37973b1153a03dd4b0f2d60dd728418bb7fb4ca1c7",
+        "frame_300.private": "29b5e268e0f3b9d90a7d7302e71591a93807c0afec57c3bb528ebb3f2a315131",
+        "frame_360.private": "698a976a5b948879bdea4b35aaf570613686a00b316ddbf3aeed83f14c5b6e32",
+        "frame_520.private": "259cfed6ce8a960d5327e6b673e7d4bc7c4b113007a2edd2ac504dc7972d0c39",
+        "frame_600.private": "20ade1d5171fee12fed7e6774923fca2f83044148e4d70f4690f95586fd21935",
+        "frame_740.private": "a4b8286de2d61618ffc107e3672500171612d46e8aaa0f53ca4361b99573fc9b",
+        "frame_820.private": "6f603e08a071372b05da15e03887504118a5f1585590f9489341d1e0f2281768",
+        "frame_840.private": "a671a890c64a873363eed2e9062fb45f32db93a0db3fc391847ecc766c0a3fe4"
+      },
+      "route": [
+        "FRAME 30 nonzero_pcm_samples_cumulative 17970",
+        "FRAME 180 nonzero_pcm_samples_cumulative 126990",
+        "FRAME 300 nonzero_pcm_samples_cumulative 214092",
+        "FRAME 360 nonzero_pcm_samples_cumulative 256420",
+        "FRAME 520 nonzero_pcm_samples_cumulative 361557",
+        "FRAME 600 nonzero_pcm_samples_cumulative 382493",
+        "FRAME 740 nonzero_pcm_samples_cumulative 396720",
+        "FRAME 820 nonzero_pcm_samples_cumulative 405545",
+        "FRAME 840 nonzero_pcm_samples_cumulative 415733"
+      ]
+    },
+    "M0064-000003": {
+      "id": "M0064-000003",
+      "original_name": "Darkwing Duck (U) [b4].nes",
+      "native_outcome_not_a_verdict": 0,
+      "original_header": "4e45531a080001440000000000000000",
+      "exact_sha256": "c5639eb77d10318c7b71282854e8580d49844c90d641e1ea7c1de97248167c6e",
+      "candidate_sha256": "2a9cb525c973d24d2933f59025f5fd3ad644fe96fab9f96eacc57a2e5186839d",
+      "samples": {
+        "frame_180.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "frame_30.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "frame_300.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "frame_360.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "frame_520.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "frame_600.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "frame_740.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "frame_820.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "frame_840.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+      },
+      "route": [
+        "FRAME 30 nonzero_pcm_samples_cumulative 0",
+        "FRAME 180 nonzero_pcm_samples_cumulative 0",
+        "FRAME 300 nonzero_pcm_samples_cumulative 0",
+        "FRAME 360 nonzero_pcm_samples_cumulative 0",
+        "FRAME 520 nonzero_pcm_samples_cumulative 0",
+        "FRAME 600 nonzero_pcm_samples_cumulative 0",
+        "FRAME 740 nonzero_pcm_samples_cumulative 0",
+        "FRAME 820 nonzero_pcm_samples_cumulative 0",
+        "FRAME 840 nonzero_pcm_samples_cumulative 0"
+      ]
+    },
+    "M0065-000030": {
+      "id": "M0065-000030",
+      "original_name": "Win, Lose or Draw (U) [b1].nes",
+      "native_outcome_not_a_verdict": 0,
+      "original_header": "4e45531a080010440000000000000000",
+      "exact_sha256": "ce85a6240bedd6f855ffe04ff78dd01fb76f70ace0c6aa2e2891f6d756ab0ff1",
+      "candidate_sha256": "2a9cb525c973d24d2933f59025f5fd3ad644fe96fab9f96eacc57a2e5186839d",
+      "samples": {
+        "frame_180.private": "c2b71a531818a2a08b4dce92b78d394d07c721f9d0a938da7b5fc8d1d26f5c2b",
+        "frame_30.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "frame_300.private": "c2b71a531818a2a08b4dce92b78d394d07c721f9d0a938da7b5fc8d1d26f5c2b",
+        "frame_360.private": "bb4cfb7d2abbcf2dad71c3dfd0e7a48798b7e5cfbf93d091201f2a85b281bd5a",
+        "frame_520.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "frame_600.private": "e5837678e6c2ff391997cfae7b712dc675e7a62f669ead11124842ef51ed0010",
+        "frame_740.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "frame_820.private": "2a8874a11f8e7fc9134a5dbbadda17ca802adca64d6967a27538cf07885d2919",
+        "frame_840.private": "d258cccac90b0eee9fcd2de085c03984f4d5e0a6de553a83c4f652bb28972283"
+      },
+      "route": [
+        "FRAME 30 nonzero_pcm_samples_cumulative 16510",
+        "FRAME 180 nonzero_pcm_samples_cumulative 121218",
+        "FRAME 300 nonzero_pcm_samples_cumulative 200750",
+        "FRAME 360 nonzero_pcm_samples_cumulative 243351",
+        "FRAME 520 nonzero_pcm_samples_cumulative 347600",
+        "FRAME 600 nonzero_pcm_samples_cumulative 404812",
+        "FRAME 740 nonzero_pcm_samples_cumulative 478966",
+        "FRAME 820 nonzero_pcm_samples_cumulative 483568",
+        "FRAME 840 nonzero_pcm_samples_cumulative 497215"
+      ]
+    },
+    "M0065-000019": {
+      "id": "M0065-000019",
+      "original_name": "Phantom Fighter (U) [b3].nes",
+      "native_outcome_not_a_verdict": 0,
+      "original_header": "4e45531a100011440000000000000000",
+      "exact_sha256": "cf05b20f701c9e85abc421976114e9d96a2c2f5ee095fb7e834182606b974e32",
+      "candidate_sha256": "2a9cb525c973d24d2933f59025f5fd3ad644fe96fab9f96eacc57a2e5186839d",
+      "samples": {
+        "frame_180.private": "4a5b9dabf4c6ebce5c8d35dc3b266c367753dc1bddeab48b85c5060a3698c3f4",
+        "frame_30.private": "4a5b9dabf4c6ebce5c8d35dc3b266c367753dc1bddeab48b85c5060a3698c3f4",
+        "frame_300.private": "034bce7d463c0ad4d455c9211c49e5f5584eb22d8e04c7488167d3e746e3c6af",
+        "frame_360.private": "e8d19298063659f0da0a120ec170f9c09bf32d0f249800b05d383462f57ed5a1",
+        "frame_520.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "frame_600.private": "435e66fd5dee8fdefa3137ff3714d2e0ea88141812b91a3430d0d7b61df634b2",
+        "frame_740.private": "4c1571d1c9899e885720aedcfde01479042ef9487cd18475fdaafaf91d35a0d6",
+        "frame_820.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+        "frame_840.private": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18"
+      },
+      "route": [
+        "FRAME 30 nonzero_pcm_samples_cumulative 0",
+        "FRAME 180 nonzero_pcm_samples_cumulative 0",
+        "FRAME 300 nonzero_pcm_samples_cumulative 0",
+        "FRAME 360 nonzero_pcm_samples_cumulative 0",
+        "FRAME 520 nonzero_pcm_samples_cumulative 45700",
+        "FRAME 600 nonzero_pcm_samples_cumulative 104365",
+        "FRAME 740 nonzero_pcm_samples_cumulative 113754",
+        "FRAME 820 nonzero_pcm_samples_cumulative 113754",
+        "FRAME 840 nonzero_pcm_samples_cumulative 113754"
+      ]
+    },
+    "M0064-000002": {
+      "id": "M0064-000002",
+      "original_name": "Darkwing Duck (U) [b2].nes",
+      "native_outcome_not_a_verdict": 0,
+      "original_header": "4e45531a080001440000000000000000",
+      "exact_sha256": "c2edcc379e40b6ff998805ffb0880cd9d284907145665af0a58db18f8ab30ed0",
+      "candidate_sha256": "2a9cb525c973d24d2933f59025f5fd3ad644fe96fab9f96eacc57a2e5186839d",
+      "samples": {
+        "frame_180.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "frame_30.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "frame_300.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "frame_360.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "frame_520.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "frame_600.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "frame_740.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "frame_820.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+        "frame_840.private": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+      },
+      "route": [
+        "FRAME 30 nonzero_pcm_samples_cumulative 0",
+        "FRAME 180 nonzero_pcm_samples_cumulative 0",
+        "FRAME 300 nonzero_pcm_samples_cumulative 0",
+        "FRAME 360 nonzero_pcm_samples_cumulative 0",
+        "FRAME 520 nonzero_pcm_samples_cumulative 0",
+        "FRAME 600 nonzero_pcm_samples_cumulative 0",
+        "FRAME 740 nonzero_pcm_samples_cumulative 0",
+        "FRAME 820 nonzero_pcm_samples_cumulative 0",
+        "FRAME 840 nonzero_pcm_samples_cumulative 0"
+      ]
+    },
+    "M0001-002327": {
+      "id": "M0001-002327",
+      "original_name": "Super Castlevania 2 V0.8 (Hack) [o1].nes",
+      "native_outcome_not_a_verdict": 0,
+      "original_header": "4e45531a0808114469736b0000000000",
+      "exact_sha256": "6f63c50ba6fef3132b96b7b128679f8b43564c442422103e3fc0ead256c97b6d",
+      "candidate_sha256": "2a9cb525c973d24d2933f59025f5fd3ad644fe96fab9f96eacc57a2e5186839d",
+      "samples": {
+        "frame_180.private": "6152c2c47c7a1a69824b697fe3d62a9cd4fdd1158967ae3383712d648aea9a88",
+        "frame_30.private": "6152c2c47c7a1a69824b697fe3d62a9cd4fdd1158967ae3383712d648aea9a88",
+        "frame_300.private": "d3c79fa2f509b0b54b2794c24296b8a4ca1f123bef92fca90f16963da732806a",
+        "frame_360.private": "6152c2c47c7a1a69824b697fe3d62a9cd4fdd1158967ae3383712d648aea9a88",
+        "frame_520.private": "6152c2c47c7a1a69824b697fe3d62a9cd4fdd1158967ae3383712d648aea9a88",
+        "frame_600.private": "6152c2c47c7a1a69824b697fe3d62a9cd4fdd1158967ae3383712d648aea9a88",
+        "frame_740.private": "6152c2c47c7a1a69824b697fe3d62a9cd4fdd1158967ae3383712d648aea9a88",
+        "frame_820.private": "6152c2c47c7a1a69824b697fe3d62a9cd4fdd1158967ae3383712d648aea9a88",
+        "frame_840.private": "6152c2c47c7a1a69824b697fe3d62a9cd4fdd1158967ae3383712d648aea9a88"
+      },
+      "route": [
+        "FRAME 30 nonzero_pcm_samples_cumulative 0",
+        "FRAME 180 nonzero_pcm_samples_cumulative 0",
+        "FRAME 300 nonzero_pcm_samples_cumulative 0",
+        "FRAME 360 nonzero_pcm_samples_cumulative 0",
+        "FRAME 520 nonzero_pcm_samples_cumulative 0",
+        "FRAME 600 nonzero_pcm_samples_cumulative 0",
+        "FRAME 740 nonzero_pcm_samples_cumulative 0",
+        "FRAME 820 nonzero_pcm_samples_cumulative 0",
+        "FRAME 840 nonzero_pcm_samples_cumulative 0"
+      ]
+    },
+    "M0001-002328": {
+      "id": "M0001-002328",
+      "original_name": "Super Castlevania 2 V0.8 (Hack).nes",
+      "native_outcome_not_a_verdict": 0,
+      "original_header": "4e45531a0808114469736b0000000000",
+      "exact_sha256": "21089b9a58e430648eace4f2ccaaca4f2355103499a9d1408a74478fa9b7af64",
+      "candidate_sha256": "2a9cb525c973d24d2933f59025f5fd3ad644fe96fab9f96eacc57a2e5186839d",
+      "samples": {
+        "frame_180.private": "6152c2c47c7a1a69824b697fe3d62a9cd4fdd1158967ae3383712d648aea9a88",
+        "frame_30.private": "6152c2c47c7a1a69824b697fe3d62a9cd4fdd1158967ae3383712d648aea9a88",
+        "frame_300.private": "d3c79fa2f509b0b54b2794c24296b8a4ca1f123bef92fca90f16963da732806a",
+        "frame_360.private": "6152c2c47c7a1a69824b697fe3d62a9cd4fdd1158967ae3383712d648aea9a88",
+        "frame_520.private": "6152c2c47c7a1a69824b697fe3d62a9cd4fdd1158967ae3383712d648aea9a88",
+        "frame_600.private": "6152c2c47c7a1a69824b697fe3d62a9cd4fdd1158967ae3383712d648aea9a88",
+        "frame_740.private": "6152c2c47c7a1a69824b697fe3d62a9cd4fdd1158967ae3383712d648aea9a88",
+        "frame_820.private": "6152c2c47c7a1a69824b697fe3d62a9cd4fdd1158967ae3383712d648aea9a88",
+        "frame_840.private": "6152c2c47c7a1a69824b697fe3d62a9cd4fdd1158967ae3383712d648aea9a88"
+      },
+      "route": [
+        "FRAME 30 nonzero_pcm_samples_cumulative 0",
+        "FRAME 180 nonzero_pcm_samples_cumulative 0",
+        "FRAME 300 nonzero_pcm_samples_cumulative 0",
+        "FRAME 360 nonzero_pcm_samples_cumulative 0",
+        "FRAME 520 nonzero_pcm_samples_cumulative 0",
+        "FRAME 600 nonzero_pcm_samples_cumulative 0",
+        "FRAME 740 nonzero_pcm_samples_cumulative 0",
+        "FRAME 820 nonzero_pcm_samples_cumulative 0",
+        "FRAME 840 nonzero_pcm_samples_cumulative 0"
+      ]
+    }
+  },
+  "archive_status": "Completed verified original source qualification before pause; consolidation repaired interrupted Markdown and created archive. No emulator tests or source build were rerun.",
+  "exact_tested_source_sha256": "675dd809465c9ed51d59da3dcd221eaa741aaab64d247233d77224b1fa0b8cf8",
+  "exact_qualified_cartridge_object_sha256": "3fa2eb71c6f909f514a5f0a25701ee177a0bcadb7d994db7dd081afa0ae4a20b",
+  "qualification_binary_fingerprints_not_bundled": {
+    "native_observer": "2a9cb525c973d24d2933f59025f5fd3ad644fe96fab9f96eacc57a2e5186839d",
+    "actual_desktop": "2e82b23cb21b72132583e69ed2ac3526159147765485f6dd589f42f3d9509b1a",
+    "AccuracyCoin_observer": "4dd5660fdb2ffbbfd061141adfa60f04661197975522ab09f0771fe1b618148b"
+  },
+  "direct_diag041_differing_core_files": [
+    "CipherNES/CipherNES_Core/Mappers/LegacyDiskCatalog.h",
+    "CipherNES/CipherNES_Core/cartridge.cpp"
+  ],
+  "commercial_source_counts": {
+    "PASS": 10062,
+    "INCONCLUSIVE": 228,
+    "BAD_ROM": 483,
+    "GRAPHICS_FAIL": 9,
+    "LOAD_FAIL": 1
+  },
+  "latest_only_source_policy": "The tested generic header addition and its already authored test are included, without change. Experimental ETROM, sprite, raster and audio source is not part of this source archive."
+}

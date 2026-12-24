@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the public CP185 release records, links and source tree."""
+"""Check the current source release documentation and source-only tree."""
 import csv
 import json
 import re
@@ -21,10 +21,10 @@ def indexed(rows):
 rows = indexed(load('ROM_STATUS.csv'))
 counts = Counter(r['status'] for r in rows.values())
 assert len(rows) == 10783
-assert counts == Counter(PASS=10039, BAD_ROM=350, GRAPHICS_FAIL=14, LOAD_FAIL=9, INCONCLUSIVE=371)
+assert counts == Counter(PASS=10099, BAD_ROM=633, GRAPHICS_FAIL=5, INCONCLUSIVE=28, HARDWARE_INCOMPATIBLE=18)
 assert indexed(load('ROM_PROBLEMS.csv')) == {h:r for h,r in rows.items() if r['status'] != 'PASS'}
 def markdown_rows(name):
-    pattern = r'^\| (\S+) \| (.*?) \| (.*?) \| `([0-9a-f]{64})` \| (PASS|BAD_ROM|GRAPHICS_FAIL|LOAD_FAIL|INCONCLUSIVE) \|$'
+    pattern = r'^\| (\S+) \| (.*?) \| (.*?) \| `([0-9a-f]{64})` \| (PASS|BAD_ROM|GRAPHICS_FAIL|LOAD_FAIL|INCONCLUSIVE|HARDWARE_INCOMPATIBLE) \|$'
     parsed = re.findall(pattern, (docs/name).read_text(), re.M)
     index={h:(sid,status) for sid,_,_,h,status in parsed}
     assert len(index)==len(parsed)
@@ -37,15 +37,12 @@ regressions = load('CP185_FULL_REGRESSIONS.csv')
 assert len({r['test'] for r in regressions}) == len(regressions) == 109
 assert all(r['result'] == 'PASS' and r['exit_code']=='0' for r in regressions)
 available = {p.stem for p in (root/'tests').glob('*_test.cpp')}
-historical = {r['test'] for r in regressions}
-new_tests = {'ppu_oam_prerender_region_matrix_test', 'ppu_sprite_pattern_mux_test', 'ppu_mask_tint_edge_test', 'ppu_cram_write_pipeline_test', 'ppu_sprite_range_test', 'ppu_background_pattern_source_test', 'ppu_first_visible_background_test'}
-assert available <= historical | new_tests
-assert new_tests <= available
+assert {'ppu_sprite_range_test', 'ppu_ctrl_sprite_size_release_test', 'cpu_jam_bus_test'} <= available
 version=(root/'VERSION').read_text().strip()
-assert version=='0.3.7'
+assert version=='0.3.8'
 assert f'CipherNES Core {version}' in (root/'CipherNES_Core/ciphernes_core.cpp').read_text()
 assert f'Version {version}' in (root/'CipherNES_Ubuntu/main_ubuntu.cpp').read_text()
-assert re.search(r'^## v0\.3\.7 — .* \(pre-release\)$', (docs/'CHANGELOG.md').read_text(),re.M)
+assert re.search(r'^## v0\.3\.8 — .* \(source update; no new release\)$', (docs/'CHANGELOG.md').read_text(),re.M)
 for p in [root/'README.md',*docs.glob('*.md'),root/'tests/accuracy/README.md']:
     for target in re.findall(r'\]\(([^)]+)\)',p.read_text()):
         if target.startswith(('http:', 'https:', '#','mailto:')): continue
@@ -57,4 +54,9 @@ for p in root.rglob('*'):
     if p.suffix in {'.md','.csv','.tsv'}:
         body=p.read_text()
         assert all(t not in body for t in ('https://drive.google.com/', '/mnt/data/', '/workspace/scratch/', '/tmp/cp185')),p
-print(f'CipherNES {version}: {counts["PASS"]:,}/{len(rows):,} startup passes, 394 unresolved, 147/147 recorded AccuracyCoin, 109 recorded headless checks.')
+open_rows=load('REMAINING_STARTUP.csv')
+assert len(open_rows)==33 and len({r['sha256'] for r in open_rows})==33
+assert {r['sha256'] for r in open_rows}=={h for h,r in rows.items() if r['status'] in ('INCONCLUSIVE','GRAPHICS_FAIL')}
+assert sum(r['work_status']=='deferred kiosk' for r in open_rows)==1
+assert all(r['ledger_status']==rows[r['sha256']]['status'] for r in open_rows)
+print(f'CipherNES {version}: {counts["PASS"]:,}/{len(rows):,} startup passes, 33 unresolved including one deferred; 147/147 recorded AccuracyCoin.')

@@ -11,7 +11,7 @@ typedef struct CIPHERNES_Handle CIPHERNES_Handle;
 // Increment CIPHERNES_API_VERSION whenever you change any exported function signature
 // or exported struct layout.
 #define CIPHERNES_API_VERSION 24
-#define CIPHERNES_STATE_VERSION 28
+#define CIPHERNES_STATE_VERSION 30
 
 // Buttons bitmask (per controller port)
 enum CIPHERNES_Button : uint8_t {
@@ -48,6 +48,16 @@ CIPHERNES_API void ciphernes_unload_rom(CIPHERNES_Handle* h);
 // Soft reset = like pressing reset button; Hard reset = power-cycle-ish
 CIPHERNES_API void ciphernes_reset_soft(CIPHERNES_Handle* h);
 CIPHERNES_API void ciphernes_reset_hard(CIPHERNES_Handle* h);
+
+// Optional exact-image workarounds. OFF by default. A change affecting the
+// currently loaded cartridge power-cycles it; all unlisted cartridges are untouched.
+// Strict and assisted snapshots for a matched cartridge are not interchangeable.
+CIPHERNES_API int ciphernes_get_compatibility_mode(const CIPHERNES_Handle* h);
+CIPHERNES_API int ciphernes_set_compatibility_mode(CIPHERNES_Handle* h, int enabled);
+CIPHERNES_API int ciphernes_active_compatibility_profile(const CIPHERNES_Handle* h);
+CIPHERNES_API int ciphernes_compatibility_entry_count();
+CIPHERNES_API const char* ciphernes_compatibility_entry_title(int index);
+CIPHERNES_API const char* ciphernes_compatibility_entry_description(int index);
 
 // CPU SRAM contents are undefined at physical power-on. Select a deterministic
 // profile for the next cartridge install or hard reset. Soft reset preserves RAM.

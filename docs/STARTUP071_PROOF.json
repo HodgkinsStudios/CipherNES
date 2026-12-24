@@ -1,0 +1,49 @@
+{
+  "tag": "STARTUP071",
+  "previous": "STARTUP070",
+  "headline": "Verified the authored one-shot audio-only demo startup",
+  "last_qualified_production_engine": "STARTUP070",
+  "prior_capsule_sha256": "2f63f8e35e26829f3c8adf809123925007c385131c05c95ec7da95a0b48fd2ea",
+  "prior_source_sha256": "f0c2612ad746cb76ae92a473062c89ea6a4b7f496a3975a537461f409b798df0",
+  "expected_prior_counts": {
+    "PASS": 10084,
+    "BAD_ROM": 625,
+    "INCONCLUSIVE": 72,
+    "GRAPHICS_FAIL": 2
+  },
+  "qualified_source_changes": {},
+  "verdict_changes": [
+    {
+      "stable_id": "M0017-000001",
+      "sha256": "05cc4623eaf9db0adfa1e11d8f4d7f70cebe6d0776782198c40f0b5b8c58f080",
+      "original_filename": "B00DaW's Pokemon Demo (PD).nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "Audio-only startup equivalent. The exact program clears control and rendering registers, never polls controllers, and issues one non-looping DMC sample start and no other sound-channel writes. All 4,081 expected sample bytes are read in order and exactly match the original bytes at the verified file offset; program board mapping, raw payload and core are unchanged. Four ordinary real file and memory runs across two cold profiles produce identical 1,350-frame observations. The actual native executable emits 67,880 nonzero samples, reports a one-color framebuffer as expected, and passes its state round-trip. Independent Nestopia also renders one-color video and temporally varying audio; no cross-core exact audio or physical-output claim."
+    }
+  ],
+  "evidence_files": {
+    "verified-evidence/SAFE_AUTHORED_DMC_STARTUP_EQUIVALENT.json": "4103f8514dd512015e297c080d8d33785fe2e4d07c088c6e87da06cfeea689fa",
+    "verified-evidence/SAFE_INDEPENDENT_AUDIO_TRANSITIONS.json": "bec9428caccbbacfe186e9048a3f58ff2da16a3b59cda6dc293f904145537f51",
+    "verified-evidence/SAFE_PHYSICAL_RESET_DIFFERENTIAL_HOLD.json": "2964b196fe7cccc3dce928022e4327a247eff0690645e6936d3f7565a2d71d6c",
+    "verified-evidence/SAFE_TWO_VARIANT_GRAPHICS_CAUSE_HOLD.json": "3c5eb1cfaf5bcebe4c71dee77909f61c6e1df84affa234e142329e41b0af2185",
+    "verified-evidence/bounded_virtual_chr_population_control.cpp": "a9d4ff9cb478c3aa31f0a95a1c600b49696fa3067f1f96e4570a1e96421f7f4b",
+    "verified-evidence/cpu_reset_only_observer.cpp": "c8921f63104d1178a4e57370fb553fce53340a2c0f57c969f4d11e7461ff1503",
+    "verified-evidence/independent_audio_transition_observer.py": "69d78d70902a6beadbf0e1ac75be814f00db576f852e3ab1422d678f9e8dde8b",
+    "verified-evidence/ordinary_audio_only_intent.cpp": "588235703f5e06b51d4e90b5debf164cf89c17c13fda6355e56d6b0ea4450376",
+    "verified-evidence/ordinary_complete_dmc_transfer.cpp": "d4b2e15580571a4d936d2e3ddb240f6abf35d220fc2eec2514271c6f90954e0b",
+    "verified-evidence/prepare_semantic_audio_equivalence.py": "ef49417c06207ae22102b43e77054facf0faddc03d1bc9a40174fcf008cf6621"
+  },
+  "held_summary": "Negative differential controls tested the physically documented Famicom/NES-101 style CPU-only reset: none of the three ordinary demos The Duel, Jumpy or Zero Pong 3.0 was recovered; the standard SMB1 control still reaches World 1-1. No new reset setting or behavior. The two unindexed Crazy Climber variants’ visibly garbled intro follows their shared exact last 16 KiB even with the same ordinary RAM, but the diagnosis does not prove archive intent or justify a BAD/PASS. Chinese Odyssey, the user-deferred kiosk and paused DIAG042 retain their earlier dispositions. No runtime change; the existing exact 147/147 qualification still applies. No GitHub and no raw media or ROMs.",
+  "checkpoint": "STARTUP071",
+  "counts": {
+    "PASS": 10085,
+    "BAD_ROM": 625,
+    "INCONCLUSIVE": 71,
+    "GRAPHICS_FAIL": 2,
+    "OPEN": 73,
+    "ACTIONABLE_OPEN": 72,
+    "USER_DEFERRED": 1,
+    "LOAD_FAIL": 0
+  }
+}

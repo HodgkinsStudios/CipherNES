@@ -1,0 +1,126 @@
+{
+  "id": "M0000-000905",
+  "name": "MMX Demo (PD).nes",
+  "sha256": "0747fa7e9e0c0f17298dc6195517d5c28357452eed9fe4000014867c51e82ba0",
+  "reference_description": "https://www.nesdev.org/wiki/Projects",
+  "recognized_authored_output": "The released graphics demo is intended to show the recognizable Mega Man X sprite, not a game or title menu. The original shows a complete recognizable stationary figure, and its controller polling branches have no movement operations in this assembled demo.",
+  "bounded_ordinary_control": "9 sampled native frames match both ordinary-input and no-input controls; no gameplay claimed.",
+  "snapshot_oracle_caution": "Simple sprite-only post-render OAM composition still differs at 102 pixels from the real produced picture, not an exact rendering fidelity claim. Bounded startup only; preserves the residual diagnostic difference.",
+  "comparisons": [
+    {
+      "frame": 20,
+      "control_frame_equal": true,
+      "native_argb_sha256": "b1caf4aa0f7c53469a5350f2814231b1f47cf8e4247aab1a1bcdf4e1680cce12",
+      "sprite_pixels": 368,
+      "bounds": [
+        9,
+        11,
+        37,
+        48
+      ]
+    },
+    {
+      "frame": 40,
+      "control_frame_equal": true,
+      "native_argb_sha256": "b1caf4aa0f7c53469a5350f2814231b1f47cf8e4247aab1a1bcdf4e1680cce12",
+      "sprite_pixels": 368,
+      "bounds": [
+        9,
+        11,
+        37,
+        48
+      ]
+    },
+    {
+      "frame": 70,
+      "control_frame_equal": true,
+      "native_argb_sha256": "b1caf4aa0f7c53469a5350f2814231b1f47cf8e4247aab1a1bcdf4e1680cce12",
+      "sprite_pixels": 368,
+      "bounds": [
+        9,
+        11,
+        37,
+        48
+      ]
+    },
+    {
+      "frame": 100,
+      "control_frame_equal": true,
+      "native_argb_sha256": "b1caf4aa0f7c53469a5350f2814231b1f47cf8e4247aab1a1bcdf4e1680cce12",
+      "sprite_pixels": 368,
+      "bounds": [
+        9,
+        11,
+        37,
+        48
+      ]
+    },
+    {
+      "frame": 120,
+      "control_frame_equal": true,
+      "native_argb_sha256": "b1caf4aa0f7c53469a5350f2814231b1f47cf8e4247aab1a1bcdf4e1680cce12",
+      "sprite_pixels": 368,
+      "bounds": [
+        9,
+        11,
+        37,
+        48
+      ]
+    },
+    {
+      "frame": 155,
+      "control_frame_equal": true,
+      "native_argb_sha256": "b1caf4aa0f7c53469a5350f2814231b1f47cf8e4247aab1a1bcdf4e1680cce12",
+      "sprite_pixels": 368,
+      "bounds": [
+        9,
+        11,
+        37,
+        48
+      ]
+    },
+    {
+      "frame": 180,
+      "control_frame_equal": true,
+      "native_argb_sha256": "b1caf4aa0f7c53469a5350f2814231b1f47cf8e4247aab1a1bcdf4e1680cce12",
+      "sprite_pixels": 368,
+      "bounds": [
+        9,
+        11,
+        37,
+        48
+      ]
+    },
+    {
+      "frame": 210,
+      "control_frame_equal": true,
+      "native_argb_sha256": "b1caf4aa0f7c53469a5350f2814231b1f47cf8e4247aab1a1bcdf4e1680cce12",
+      "sprite_pixels": 368,
+      "bounds": [
+        9,
+        11,
+        37,
+        48
+      ]
+    },
+    {
+      "frame": 245,
+      "control_frame_equal": true,
+      "native_argb_sha256": "b1caf4aa0f7c53469a5350f2814231b1f47cf8e4247aab1a1bcdf4e1680cce12",
+      "sprite_pixels": 368,
+      "bounds": [
+        9,
+        11,
+        37,
+        48
+      ]
+    }
+  ],
+  "verified_frontend": [
+    "Frames: 100",
+    "Master clocks: 8934151",
+    "Framebuffer CRC32: 2ABBF287",
+    "Framebuffer distinct colors: 14",
+    "State round-trip: PASS"
+  ]
+}

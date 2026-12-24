@@ -1,0 +1,37 @@
+{
+  "id": "M0000-000189",
+  "name": "Bill World V0.1 by Abonetochew (PD).nes",
+  "sha256": "2c422bbd429f3c376ec0bc5089a6edd02221a8d43fe97f463dcb3fa6cc20f497",
+  "reference_description": "https://www.nesdev.org/wiki/Projects",
+  "recognized_authored_output": "A playable game is not expected; its released demo presents a coherent level background. Exact cartridge emits mountains, foreground ledges, blocks and a raised dirt column.",
+  "held_prior_assumption_corrected": "The prior immobile screen was not a missing title; it matches the documented graphics-demo scope.",
+  "comparisons": [
+    {
+      "frame": 60,
+      "native_argb_sha256": "ff18f3529926074555c874baeb52bd3b785d2ca68e753aba92c5fb96477e05b9",
+      "expected_equal_pixels": 61440,
+      "palette_colors": 12
+    },
+    {
+      "frame": 90,
+      "native_argb_sha256": "ff18f3529926074555c874baeb52bd3b785d2ca68e753aba92c5fb96477e05b9",
+      "expected_equal_pixels": 61440,
+      "palette_colors": 12
+    },
+    {
+      "frame": 120,
+      "native_argb_sha256": "ff18f3529926074555c874baeb52bd3b785d2ca68e753aba92c5fb96477e05b9",
+      "expected_equal_pixels": 61440,
+      "palette_colors": 12
+    }
+  ],
+  "total_exact_verified_native_pixels": 184320,
+  "verified_frontend": [
+    "Frames: 100",
+    "Master clocks: 8934155",
+    "Framebuffer CRC32: 3F4D4E4D",
+    "Framebuffer distinct colors: 12",
+    "State round-trip: PASS"
+  ],
+  "model": "Independent composition from original CHR and observed CIRAM name/attribute values; the guest explicitly selects PPUMASK $18, leaving the leftmost 8 visible pixels blank and explaining the previous unclipped-model discrepancy."
+}

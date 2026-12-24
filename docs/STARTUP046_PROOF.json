@@ -1,0 +1,47 @@
+{
+  "tag": "STARTUP046",
+  "previous": "STARTUP045",
+  "headline": "two exact zero-geometry cartridge archives proven defective",
+  "last_qualified_production_engine": "STARTUP044",
+  "prior_capsule_sha256": "f9d6ebf1422d817ba9852a421a8a9438a10d27ef97ea4c45b4337dfa94d5fc51",
+  "prior_source_sha256": "8affa87d8cb59822eac5d37ecda47362111a1c804fe234ca30efbb8ecb9009bc",
+  "expected_prior_counts": {
+    "PASS": 10077,
+    "INCONCLUSIVE": 138,
+    "BAD_ROM": 565,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-000694",
+      "original_filename": "Hissatsu Shigoto Nin (J) [b2].nes",
+      "sha256": "c29ceb2189050697767409cb90a4a1fa6fb31cdea4b51547b37b4f1a0df3213f",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This exact file has zeroed cartridge geometry fields, 1,119 changed program byte positions, and a single damaged CHR byte (offset 2), against a working independent physical TKROM dump whose exact body CRC matches the photographed cartridge record. On that correct board the untouched archived spans still produce blank output through nine observations on both cold profiles. Using the healthy program while retaining only the archive’s CHR data reaches recognizable artwork with repeat-tile stripe corruption; the authenticated complete cartridge reaches the genuine scene without it. Both delivery metadata and independently isolated data defects are documented."
+    },
+    {
+      "stable_id": "M0000-000918",
+      "original_filename": "Magic John (J) [b1].nes",
+      "sha256": "bd39c708823ddd270ff4a6ba875bdbce384e70294640c140b9bcc45d9ee99839",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This exact zero-geometry archive has two different 128 KiB program spans, neither of which starts the authenticated JF-24 cartridge with the byte-identical graphics. The near-authentic first span differs only in its final 8 KiB (188 bytes), including six cleared interrupt-vector bytes. That final bank alone stops the genuine program; restoring the authenticated bank reconstructs the genuine title and opening, matching all nine native frames on each cold profile. Published physical-board body CRC matches the exact healthy control. The original remains untouched."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/PARTIAL_QUALIFIED_DEFAULT_OBSERVATIONS.json": "db3c68be9c6f4df7f54c141e13ef375020691dc0cabb874e050531955c15e694",
+    "qualified-evidence/PROVEN_TWO_ZERO_HEADER_ARCHIVES.json": "2204465a4c15baee218187c0cce5ee2f56ead400cfe8b9e7eeca6a70b4c39d38"
+  },
+  "qualified_source_changes": {},
+  "held_summary": "No core source changes. The two verified repairs for ordinary Fire Hawk and Nobunaga II cartridge entry are isolated until the final candidate AccuracyCoin replay finishes with the exact accepted protocol. Existing 147/147 pertains to the last qualified engine. The independent Dragon Ball conversion is not classified: it has an authored trainer call and special I/O, so ordinary GNROM comparisons alone cannot decide its intended board. DIAG042 remains paused.",
+  "checkpoint": "STARTUP046",
+  "counts": {
+    "PASS": 10077,
+    "INCONCLUSIVE": 136,
+    "BAD_ROM": 567,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 139,
+    "LOAD_FAIL": 0
+  }
+}

@@ -1,0 +1,406 @@
+{
+  "confirmed_exact_BAD_ROM": {
+    "M0001-001029": {
+      "original_name": "Faxanadu (U) [b1].nes",
+      "original_sha256": "1d8f3338019524eeffaa0962c61f8cde39b4a14c17a7b7dfb6098a2128692872",
+      "claim": "The stored reset bytes point into the CPU register mirror at $3585, not cartridge code. The authenticated lineage resets to $C913. CHR matches exactly and the wrong cold fetch enters BRK/register behavior.",
+      "source_offset_range": [
+        259981,
+        262159
+      ],
+      "first_source_program_change_offsets": [
+        259981,
+        259982,
+        259983,
+        259984,
+        259985,
+        259986,
+        259987,
+        259988,
+        259989,
+        259990,
+        259991,
+        259992,
+        259993,
+        259994,
+        259995,
+        259996
+      ],
+      "exact_common_PRG_bytes": 259987,
+      "exact_common_CHR_bytes": 0,
+      "strongest_same_lineage_reset_evidence": {
+        "control": "M0001-001033",
+        "control_sha": "fc4f1bd2b861361ee5df2a4eb164881b46d04b6a45f6a953aa6077dd40f9b944",
+        "control_name": "Faxanadu (U) [o1].nes",
+        "active_bank_end": 262144,
+        "original_header": "4e45531a100010000000000000000000",
+        "control_header": "4e45531a100013000000000000000000",
+        "raw_original_vector": "1acc85352842",
+        "raw_control_vector": "99c913c9d5c9",
+        "original_reset": "$3585",
+        "control_reset": "$c913",
+        "program_differing_bytes": 2157,
+        "prg_bytes": 262144,
+        "chr_differing_bytes": 0,
+        "chr_bytes": 0,
+        "vector_pre_window_diffs": 249,
+        "actual_first": [
+          "INSTRUCTION,1,24,3585,00",
+          "INSTRUCTION,2,45,4228,42"
+        ],
+        "probe_target_sha": "27b571e8f1f1266bf823b0e52dfcdb28251e9819c7c778c88b075f893ba29040",
+        "probe_control_sha": "20559c820e6c47ee9b3fa94f113b46b1eb667226f00ca9b5dd6c22d86eae3017"
+      },
+      "other_compatible_comparators": [
+        {
+          "id": "M0001-001034",
+          "sha256": "85ac7fe350b1d785892aac833db827c87c4896657e037ccb2c1e18ac49881f1e",
+          "good_vector": "99c913c9d5c9",
+          "same_prg": 259987,
+          "same_chr": 0
+        },
+        {
+          "id": "M0001-001035",
+          "sha256": "c1872cd357087adb89e446c3eb6189c53b5809c36168fd4b0574559f135c83d7",
+          "good_vector": "99c913c9d5c9",
+          "same_prg": 259987,
+          "same_chr": 0
+        }
+      ]
+    },
+    "M0001-002616": {
+      "original_name": "Viva! Las Vegas (J) [b1].nes",
+      "original_sha256": "87136486398548f79e2dc2ddc4ab0c274b9bb6a98fe71bb6186de520b10367ab",
+      "claim": "The only two program-byte differences are the two reset-vector bytes. The unchanged original starts inside a subroutine at $C201, executes RTS on the boot stack and enters RAM/BRK. The intact sibling starts at $FF00.",
+      "source_offset_range": [
+        131084,
+        131085
+      ],
+      "first_source_program_change_offsets": [
+        131084,
+        131085
+      ],
+      "exact_common_PRG_bytes": 131070,
+      "exact_common_CHR_bytes": 131071,
+      "strongest_same_lineage_reset_evidence": {
+        "control": "M0001-002617",
+        "control_sha": "350cec59713c662b4cb0a126c3824080f56f1beb4c9b4c59c0b6f5f0c7510d6f",
+        "control_name": "Viva! Las Vegas (J).nes",
+        "active_bank_end": 131072,
+        "original_header": "4e45531a081010000000000000000000",
+        "control_header": "4e45531a081010000000000000000000",
+        "raw_original_vector": "fec301c2b1c4",
+        "raw_control_vector": "fec300ffb1c4",
+        "original_reset": "$c201",
+        "control_reset": "$ff00",
+        "program_differing_bytes": 2,
+        "prg_bytes": 131072,
+        "chr_differing_bytes": 1,
+        "chr_bytes": 131072,
+        "vector_pre_window_diffs": 0,
+        "actual_first": [
+          "INSTRUCTION,1,24,c201,85",
+          "INSTRUCTION,2,33,c203,a9",
+          "INSTRUCTION,3,39,c205,85",
+          "INSTRUCTION,4,48,c207,60",
+          "INSTRUCTION,5,66,0100,00",
+          "INSTRUCTION,6,87,c4b1,40",
+          "INSTRUCTION,7,105,0102,00",
+          "INSTRUCTION,8,126,c4b1,40",
+          "INSTRUCTION,9,144,0104,00",
+          "INSTRUCTION,10,165,c4b1,40"
+        ],
+        "probe_target_sha": "db54edd50aff4c78a379483e6e90a9d0b538a743e562fc00439efc54cbe06d88",
+        "probe_control_sha": "2f33affd8d53edf7b9466790c217a4f562bf9609b9bd6669e70c93982f1a153c"
+      },
+      "other_compatible_comparators": []
+    },
+    "M0002-000754": {
+      "original_name": "Prince of Persia (U) [b1].nes",
+      "original_sha256": "09814e02a7f6830ac5f600aa24542614e00fcdb78ece06e50bea2e0f9b36de8f",
+      "claim": "The exact original vector pair at RESET and IRQ repeats the matched sibling\u2019s NMI and RESET words displaced by two bytes. Its claimed reset instead executes a non-reset prologue at $FF13. All CHR bytes match the working sibling and 130,726 program bytes match at their native positions.",
+      "source_offset_range": [
+        130602,
+        131087
+      ],
+      "first_source_program_change_offsets": [
+        130602,
+        130603,
+        130604,
+        130605,
+        130606,
+        130607,
+        130608,
+        130609,
+        130610,
+        130611,
+        130612,
+        130613,
+        130614,
+        130615,
+        130616,
+        130617
+      ],
+      "exact_common_PRG_bytes": 130726,
+      "exact_common_CHR_bytes": 0,
+      "strongest_same_lineage_reset_evidence": {
+        "control": "M0002-000757",
+        "control_sha": "1167b7a4e8acb737df7e446f0ef1af500bf391f61bac11f31f74dd3219f85ef9",
+        "control_name": "Prince of Persia (U) [o1].nes",
+        "active_bank_end": 131072,
+        "original_header": "4e45531a080021000000000000000000",
+        "control_header": "4e45531a080021000000000000000000",
+        "raw_original_vector": "00ff13ff08c0",
+        "raw_control_vector": "13ff08c0efff",
+        "original_reset": "$ff13",
+        "control_reset": "$c008",
+        "program_differing_bytes": 346,
+        "prg_bytes": 131072,
+        "chr_differing_bytes": 0,
+        "chr_bytes": 0,
+        "vector_pre_window_diffs": 191,
+        "actual_first": [
+          "INSTRUCTION,1,24,ff13,09",
+          "INSTRUCTION,2,30,ff15,48",
+          "INSTRUCTION,3,39,ff16,8a",
+          "INSTRUCTION,4,45,ff17,48",
+          "INSTRUCTION,5,54,ff18,a9",
+          "INSTRUCTION,6,60,ff1a,a2",
+          "INSTRUCTION,7,66,ff1c,8d",
+          "INSTRUCTION,8,78,ff1f,ad",
+          "INSTRUCTION,9,90,ff22,4c",
+          "INSTRUCTION,10,99,fc02,ad"
+        ],
+        "probe_target_sha": "f134899e0d0957a72f3eb6c814f68f1e5ea7adf9c2357e84ee7fe791787b537a",
+        "probe_control_sha": "17a3c13581ac5a674d4ce59443b5234c51ead683599e8f205e11874aebc827ea"
+      },
+      "other_compatible_comparators": [
+        {
+          "id": "M0002-000758",
+          "sha256": "072e443618846788c112ff8a454f89427314ba5931d36479146f47d0184a3181",
+          "good_vector": "13ff08c0efff",
+          "same_prg": 130726,
+          "same_chr": 0
+        },
+        {
+          "id": "M0002-000753",
+          "sha256": "5d7189504f81f7b1ca69e68c9a825ef23c63b88421d2375089a05f5a3bab54e8",
+          "good_vector": "13ff08c0efff",
+          "same_prg": 130725,
+          "same_chr": 0
+        },
+        {
+          "id": "M0002-000752",
+          "sha256": "afa84f1f58980f264ea6ed5561cc849e02f72aaa8aee70f0b89d404ef52c7c60",
+          "good_vector": "13ff08c0efff",
+          "same_prg": 130434,
+          "same_chr": 0
+        }
+      ]
+    },
+    "M0009-000006": {
+      "original_name": "Mike Tyson's Punch-Out!! (U) (PRG0) [b1].nes",
+      "original_sha256": "dafed8da805f34eb057bd8fb11a2349d182f7edd3c189a53984b1667cb3acd82",
+      "claim": "The CPU reset vector is redirected to $5810, an external/open-bus address on this intact descriptor\u2019s MMC2 cartridge, rather than $A000. Initial opcode fetches repeat the open-bus $58 and no trainer exists. In the matched PRG0 control every CHR byte and 131,016 program bytes match.",
+      "source_offset_range": [
+        58459,
+        131085
+      ],
+      "first_source_program_change_offsets": [
+        58459,
+        58460,
+        58461,
+        58472,
+        58473,
+        58474,
+        108007,
+        108008,
+        108009,
+        108023,
+        108024,
+        108025,
+        109046,
+        109047,
+        109048,
+        109146
+      ],
+      "exact_common_PRG_bytes": 131016,
+      "exact_common_CHR_bytes": 131072,
+      "strongest_same_lineage_reset_evidence": {
+        "control": "M0009-000008",
+        "control_sha": "0435f6d9bcfeb474a592c3a950530a99c03a6f6cacff793dc88f822bb8cc6952",
+        "control_name": "Mike Tyson's Punch-Out!! (U) (PRG0).nes",
+        "active_bank_end": 131072,
+        "original_header": "4e45531a081090000000000000000000",
+        "control_header": "4e45531a081090000000000000000000",
+        "raw_original_vector": "08a0105800a0",
+        "raw_control_vector": "08a000a000a0",
+        "original_reset": "$5810",
+        "control_reset": "$a000",
+        "program_differing_bytes": 56,
+        "prg_bytes": 131072,
+        "chr_differing_bytes": 0,
+        "chr_bytes": 131072,
+        "vector_pre_window_diffs": 0,
+        "actual_first": [
+          "INSTRUCTION,1,24,5810,58",
+          "INSTRUCTION,2,30,5811,58",
+          "INSTRUCTION,3,36,5812,58",
+          "INSTRUCTION,4,42,5813,58",
+          "INSTRUCTION,5,48,5814,58",
+          "INSTRUCTION,6,54,5815,58",
+          "INSTRUCTION,7,60,5816,58",
+          "INSTRUCTION,8,66,5817,58",
+          "INSTRUCTION,9,72,5818,58",
+          "INSTRUCTION,10,78,5819,58"
+        ],
+        "probe_target_sha": "8799e70d12dd46248777bd9992b857476a273761757ab02a7791d0b9052f5b73",
+        "probe_control_sha": "b186e69b1b4bf039302add6030983ac8d54374e735b3fa21b162561cf1d3b65d"
+      },
+      "other_compatible_comparators": [
+        {
+          "id": "M0009-000007",
+          "sha256": "39ea6aca2d874b34deec66f8a487ef09ae0f7113da1ab71986530c3a94df5b12",
+          "good_vector": "08a000a000a0",
+          "same_prg": 130254,
+          "same_chr": 131072
+        }
+      ]
+    },
+    "M0022-000005": {
+      "original_name": "TwinBee 3 - Poko Poko Dai Maou (J) [T+Eng1.02_Demiforce][b1].nes",
+      "original_sha256": "0768ab13b4836e992a19182918b2dc71ee6c397bbf01fa47e80c588a6f5a33a0",
+      "claim": "The active reset vector is redirected to $5810, outside the described VRC2 cartridge program range, while otherwise closely matching the release lineage and every CHR byte. Stock cold instruction fetches repeat open bus instead of the $F0D0 game init.",
+      "source_offset_range": [
+        67444,
+        131085
+      ],
+      "first_source_program_change_offsets": [
+        67444,
+        67445,
+        67446,
+        69481,
+        69482,
+        69483,
+        72414,
+        72415,
+        72416,
+        72455,
+        72456,
+        72457,
+        75904,
+        75905,
+        75906,
+        75982
+      ],
+      "exact_common_PRG_bytes": 131001,
+      "exact_common_CHR_bytes": 131072,
+      "strongest_same_lineage_reset_evidence": {
+        "control": "M0022-000007",
+        "control_sha": "73e235c42f954bd256e7bbcce0e603f7a7a4efd88d52927b8ae390c97c8a6f0d",
+        "control_name": "TwinBee 3 - Poko Poko Dai Maou (J) [o1].nes",
+        "active_bank_end": 131072,
+        "original_header": "4e45531a081060100000000000000000",
+        "control_header": "4e45531a081060100000000000000000",
+        "raw_original_vector": "76f11058f0f1",
+        "raw_control_vector": "76f1d0f0f0f1",
+        "original_reset": "$5810",
+        "control_reset": "$f0d0",
+        "program_differing_bytes": 71,
+        "prg_bytes": 131072,
+        "chr_differing_bytes": 0,
+        "chr_bytes": 131072,
+        "vector_pre_window_diffs": 0,
+        "actual_first": [
+          "INSTRUCTION,1,24,5810,58",
+          "INSTRUCTION,2,30,5811,58",
+          "INSTRUCTION,3,36,5812,58",
+          "INSTRUCTION,4,42,5813,58",
+          "INSTRUCTION,5,48,5814,58",
+          "INSTRUCTION,6,54,5815,58",
+          "INSTRUCTION,7,60,5816,58",
+          "INSTRUCTION,8,66,5817,58",
+          "INSTRUCTION,9,72,5818,58",
+          "INSTRUCTION,10,78,5819,58"
+        ],
+        "probe_target_sha": "049db4a096b8a587d27df3635acf202266a37146e48fd43bdf58761c3631c911",
+        "probe_control_sha": "8cce3e9b42d3e214182fe2bcb66c9d491574cb12fe0ceae5a33edef96b836acd"
+      },
+      "other_compatible_comparators": [
+        {
+          "id": "M0022-000009",
+          "sha256": "d8067b7d51a9cf5bdc202bada8a4a2ea507fb122969ab2fe462304a75a141674",
+          "good_vector": "76f1d0f0f0f1",
+          "same_prg": 131001,
+          "same_chr": 131072
+        }
+      ]
+    },
+    "M0232-000004": {
+      "original_name": "Quattro Arcade (U) [b1].nes",
+      "original_sha256": "be6b2be5b686630dc04372199f7d5a3f68b3bd88d968ca1578fa6a1cc1cd7d60",
+      "claim": "The declared cart\u2019s reset vector points to $388C, a PPU-register mirror in CPU space, while two verified same-lineage alternatives start at $C01A. All CHR and 262,108 PRG bytes match; the unchanged original fetch is not cartridge code.",
+      "source_offset_range": [
+        262124,
+        262159
+      ],
+      "first_source_program_change_offsets": [
+        262124,
+        262125,
+        262126,
+        262127,
+        262128,
+        262129,
+        262130,
+        262131,
+        262132,
+        262133,
+        262134,
+        262135,
+        262136,
+        262137,
+        262138,
+        262139
+      ],
+      "exact_common_PRG_bytes": 262108,
+      "exact_common_CHR_bytes": 0,
+      "strongest_same_lineage_reset_evidence": {
+        "control": "M0232-000005",
+        "control_sha": "2c83ec4ba352600871a5582270c28f8e3aaf21690369e5911e794a7143baeee4",
+        "control_name": "Quattro Arcade (U) [o1].nes",
+        "active_bank_end": 262144,
+        "original_header": "4e45531a100081e00000000000000000",
+        "control_header": "4e45531a100081e00000000000000000",
+        "raw_original_vector": "018f8c380da0",
+        "raw_control_vector": "07c01ac0f9ff",
+        "original_reset": "$388c",
+        "control_reset": "$c01a",
+        "program_differing_bytes": 36,
+        "prg_bytes": 262144,
+        "chr_differing_bytes": 0,
+        "chr_bytes": 0,
+        "vector_pre_window_diffs": 30,
+        "actual_first": [
+          "INSTRUCTION,1,24,388c,00",
+          "INSTRUCTION,2,45,a00d,ff",
+          "INSTRUCTION,3,66,a010,02"
+        ],
+        "probe_target_sha": "ac24ed1fabd47936f8660befcc6c6efd23c8ad16c500de63174efec4de0133db",
+        "probe_control_sha": "09bc622b076899f6669994558d801bad81ccabec324858055c98f076e733d3dc"
+      },
+      "other_compatible_comparators": [
+        {
+          "id": "M0232-000006",
+          "sha256": "a0f31523e909fd98c744f86d87287b60b26cb4fca4150d803da20c11ee8f100b",
+          "good_vector": "07c01ac0f9ff",
+          "same_prg": 262108,
+          "same_chr": 0
+        }
+      ]
+    }
+  },
+  "held_other_differences": {
+    "M0002-000533": "Different vector reaches a credible mapper-conversion bootstrap at $FFD3, then the authentic retail reset code. This is not proven damage.",
+    "M0232-000009": "Vector uses the RAM area on a Plug-Thru-labelled variant. Correct external boot/setup interpretation is not independently known; not declared BAD on a plausible loader dependency."
+  }
+}

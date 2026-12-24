@@ -24,8 +24,19 @@ public:
 
     void setTimingRegion(uint8_t region) { palTiming = region == 1; dendyTiming = region == 2; }
     void setPalTiming(bool enabled) { setTimingRegion(enabled ? 1 : 0); }
+    bool hasPendingOamHalfCopy() const { return (sprite_eval_tick & 0x80u) != 0; }
     int preRenderLine() const { return (palTiming || dendyTiming) ? 311 : 261; }
     int vblankStartLine() const { return dendyTiming ? 291 : 241; }
+    // Isolated opt-in legacy CPU write port; never part of a strict NES state.
+    struct LegacyVideoWriter { uint16_t address=0, high=0; bool latched=false; };
+    // A compatibility-mode power cycle must not leave nonphysical writes in
+    // strict video memory. Normal strict loads and resets retain the usual RAM.
+    void clearAssistedDisplayMemory() {
+        tbl_name={}; tbl_palette=PowerOnPalette; oam={}; rebuildPaletteColorCache();
+    }
+    void enableLegacyVideoWriter() { legacyWriterEnabled=true; legacyWriter={}; }
+    const LegacyVideoWriter& legacyVideoWriter()const { return legacyWriter; }
+    void restoreLegacyVideoWriter(LegacyVideoWriter value) { legacyWriter=value; }
     void reset();
     void clock();
     int16_t currentScanline() const { return scanline; }
@@ -61,6 +72,8 @@ public:
     bool loadVideoPipeline(const uint8_t*& p, const uint8_t* end, bool present);
 
 private:
+    bool legacyWriterEnabled=false;
+    LegacyVideoWriter legacyWriter;
     bool palTiming = false;
     bool dendyTiming = false;
     bool vsRgbTiming = false;
@@ -186,12 +199,13 @@ private:
     // NTSC 2C02 power-up palette observed by the Blargg hardware test.
     // Palette RAM is not cleared by reset, so these values are used only for
     // construction/power-up and then persist across soft resets.
-    std::array<uint8_t, 32> tbl_palette{{
+    inline static constexpr std::array<uint8_t, 32> PowerOnPalette{{
         0x09,0x01,0x00,0x01,0x00,0x02,0x02,0x0D,
         0x08,0x10,0x08,0x24,0x00,0x00,0x04,0x2C,
         0x09,0x01,0x34,0x03,0x00,0x04,0x00,0x14,
         0x08,0x3A,0x00,0x02,0x00,0x20,0x2C,0x08
     }};
+    std::array<uint8_t, 32> tbl_palette=PowerOnPalette;
     // Host-side decoded ARGB values for the 32 palette RAM entries. This is
     // derived from tbl_palette + the grayscale mask and is never serialized.
     std::array<uint32_t, 32> palette_color_cache{};
@@ -277,6 +291,11 @@ private:
     int16_t cycle = 0;
     bool odd_frame = false;
     bool odd_frame_skip_pending = false;
+    // RP2C02G control-port output phases; O8_16 and CHR PA12 use independent latches.
+    // These two bytes also occupy a pre-existing in-memory alignment gap.
+    uint8_t pending_sprite_size_steps = 0;
+    uint8_t pending_sprite_size_value = 0;
+
 
 private:
     // Helpers
@@ -292,7 +311,7 @@ private:
 
     void loadBackgroundShifters();
     void updateShifters(bool shiftSprites);
-    void clockSpriteEvaluation(int16_t sl);
+    void clockSpriteEvaluation(int16_t sl, bool sizeRose);
     void clockPpuDataBus(int16_t sl);
     void clockRenderingDataBus(int16_t sl);
     uint8_t fetchExternalPpuBus(uint8_t fetchKind = 0);

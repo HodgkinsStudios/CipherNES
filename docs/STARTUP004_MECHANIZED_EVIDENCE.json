@@ -1,0 +1,104 @@
+{
+  "stable_id": "M0001-001633",
+  "sha256": "7201b7bc9041b6ea2ad34dcd31b9c8e8c07319cec1eff7a4fb17d1cd1891016b",
+  "control_id": "M0001-001636",
+  "control_sha256": "83251e65ef3b01ccb5ce52cb85ca843957060fada1b49fb83e2d0ce695528734",
+  "frames": {
+    "0": {
+      "300": {
+        "candidate_sha256": "4dbfcef3e59eee31448c0ef086f7ed731e65b518bd2031fb2dbd8664b0cc9227",
+        "control_sha256": "05af5b0d90ab54b1aa3c5c14ea7c3d8dfda80e062f835da0f4d6a54da6545283",
+        "mismatches": 21
+      },
+      "360": {
+        "candidate_sha256": "4dbfcef3e59eee31448c0ef086f7ed731e65b518bd2031fb2dbd8664b0cc9227",
+        "control_sha256": "05af5b0d90ab54b1aa3c5c14ea7c3d8dfda80e062f835da0f4d6a54da6545283",
+        "mismatches": 21
+      },
+      "450": {
+        "candidate_sha256": "4dbfcef3e59eee31448c0ef086f7ed731e65b518bd2031fb2dbd8664b0cc9227",
+        "control_sha256": "05af5b0d90ab54b1aa3c5c14ea7c3d8dfda80e062f835da0f4d6a54da6545283",
+        "mismatches": 21
+      },
+      "600": {
+        "candidate_sha256": "4dbfcef3e59eee31448c0ef086f7ed731e65b518bd2031fb2dbd8664b0cc9227",
+        "control_sha256": "05af5b0d90ab54b1aa3c5c14ea7c3d8dfda80e062f835da0f4d6a54da6545283",
+        "mismatches": 21
+      },
+      "640": {
+        "candidate_sha256": "4dbfcef3e59eee31448c0ef086f7ed731e65b518bd2031fb2dbd8664b0cc9227",
+        "control_sha256": "05af5b0d90ab54b1aa3c5c14ea7c3d8dfda80e062f835da0f4d6a54da6545283",
+        "mismatches": 21
+      },
+      "690": {
+        "candidate_sha256": "4dbfcef3e59eee31448c0ef086f7ed731e65b518bd2031fb2dbd8664b0cc9227",
+        "control_sha256": "05af5b0d90ab54b1aa3c5c14ea7c3d8dfda80e062f835da0f4d6a54da6545283",
+        "mismatches": 21
+      },
+      "760": {
+        "candidate_sha256": "4dbfcef3e59eee31448c0ef086f7ed731e65b518bd2031fb2dbd8664b0cc9227",
+        "control_sha256": "05af5b0d90ab54b1aa3c5c14ea7c3d8dfda80e062f835da0f4d6a54da6545283",
+        "mismatches": 21
+      },
+      "810": {
+        "candidate_sha256": "4dbfcef3e59eee31448c0ef086f7ed731e65b518bd2031fb2dbd8664b0cc9227",
+        "control_sha256": "05af5b0d90ab54b1aa3c5c14ea7c3d8dfda80e062f835da0f4d6a54da6545283",
+        "mismatches": 21
+      },
+      "900": {
+        "candidate_sha256": "4dbfcef3e59eee31448c0ef086f7ed731e65b518bd2031fb2dbd8664b0cc9227",
+        "control_sha256": "05af5b0d90ab54b1aa3c5c14ea7c3d8dfda80e062f835da0f4d6a54da6545283",
+        "mismatches": 21
+      }
+    },
+    "1": {
+      "300": {
+        "candidate_sha256": "4dbfcef3e59eee31448c0ef086f7ed731e65b518bd2031fb2dbd8664b0cc9227",
+        "control_sha256": "05af5b0d90ab54b1aa3c5c14ea7c3d8dfda80e062f835da0f4d6a54da6545283",
+        "mismatches": 21
+      },
+      "360": {
+        "candidate_sha256": "ddef18ac38da3c7a2fdb5b23e60d61a0b9fbf91272d29a99a0f64aad125e7ce4",
+        "control_sha256": "de63f7fed2ccc9fe6ac05b7da4691ffbe6dec4bb978bc7fb12bb12ef3e9ff71e",
+        "mismatches": 12
+      },
+      "450": {
+        "candidate_sha256": "ddef18ac38da3c7a2fdb5b23e60d61a0b9fbf91272d29a99a0f64aad125e7ce4",
+        "control_sha256": "de63f7fed2ccc9fe6ac05b7da4691ffbe6dec4bb978bc7fb12bb12ef3e9ff71e",
+        "mismatches": 12
+      },
+      "600": {
+        "candidate_sha256": "ddef18ac38da3c7a2fdb5b23e60d61a0b9fbf91272d29a99a0f64aad125e7ce4",
+        "control_sha256": "de63f7fed2ccc9fe6ac05b7da4691ffbe6dec4bb978bc7fb12bb12ef3e9ff71e",
+        "mismatches": 12
+      },
+      "640": {
+        "candidate_sha256": "ddef18ac38da3c7a2fdb5b23e60d61a0b9fbf91272d29a99a0f64aad125e7ce4",
+        "control_sha256": "de63f7fed2ccc9fe6ac05b7da4691ffbe6dec4bb978bc7fb12bb12ef3e9ff71e",
+        "mismatches": 12
+      },
+      "690": {
+        "candidate_sha256": "ddef18ac38da3c7a2fdb5b23e60d61a0b9fbf91272d29a99a0f64aad125e7ce4",
+        "control_sha256": "de63f7fed2ccc9fe6ac05b7da4691ffbe6dec4bb978bc7fb12bb12ef3e9ff71e",
+        "mismatches": 12
+      },
+      "760": {
+        "candidate_sha256": "ddef18ac38da3c7a2fdb5b23e60d61a0b9fbf91272d29a99a0f64aad125e7ce4",
+        "control_sha256": "de63f7fed2ccc9fe6ac05b7da4691ffbe6dec4bb978bc7fb12bb12ef3e9ff71e",
+        "mismatches": 12
+      },
+      "810": {
+        "candidate_sha256": "ddef18ac38da3c7a2fdb5b23e60d61a0b9fbf91272d29a99a0f64aad125e7ce4",
+        "control_sha256": "de63f7fed2ccc9fe6ac05b7da4691ffbe6dec4bb978bc7fb12bb12ef3e9ff71e",
+        "mismatches": 12
+      },
+      "900": {
+        "candidate_sha256": "ddef18ac38da3c7a2fdb5b23e60d61a0b9fbf91272d29a99a0f64aad125e7ce4",
+        "control_sha256": "de63f7fed2ccc9fe6ac05b7da4691ffbe6dec4bb978bc7fb12bb12ef3e9ff71e",
+        "mismatches": 12
+      }
+    }
+  },
+  "input": "Matched cold starts; no input vs Start held frames 301\u2013305 (and A 451\u2013455, after measured stage transition)",
+  "scope": "Both genuine titles shown on frame 300, with recognizable logo and text. Native Start transitions at frame 360; no-input retains title. Not complete play or light-gun test."
+}

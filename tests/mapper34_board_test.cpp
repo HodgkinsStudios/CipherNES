@@ -41,6 +41,34 @@ int main(){
         assert(restored.loadState(p,p+state.size())&&p==state.data()+state.size());
         assert(restored.cpuMapRead(0xffff,a)&&a==count/2*32768u-1u);
     }
+    // A BNROM variant can expose WRAM and electrically avoid contention on PRG writes.
+    Mapper034 board(64,0,2,8192u,false,false);
+    assert((board.capabilities()&MAPPER_CAP_BUS_CONFLICT)==0);
+    uint32_t boardAddr=0;
+    assert(board.cpuMapWrite(0x6037,boardAddr,0x93)&&boardAddr==(Mapper::PRG_RAM_FLAG|0x37u));
+    assert(board.cpuMapRead(0x6037,boardAddr)&&boardAddr==(Mapper::PRG_RAM_FLAG|0x37u));
+    assert(board.cpuMapWrite(0x8000,boardAddr,0x1d));
+    assert(board.cpuMapRead(0xffff,boardAddr)&&boardAddr==30u*32768u-1u);
+    std::vector<uint8_t> plainBusState;board.saveState(plainBusState);
+    Mapper034 loadedBoard(64,0,2,8192u,false,false);
+    const uint8_t* restorePtr=plainBusState.data();
+    assert(loadedBoard.loadState(restorePtr,restorePtr+plainBusState.size())&&restorePtr==plainBusState.data()+plainBusState.size());
+    assert(loadedBoard.cpuMapRead(0xffff,boardAddr)&&boardAddr==30u*32768u-1u);
+    // Requiring an exact catalogued board prevents a matching header/size
+    // on an unrelated image from enabling its electrical profile.
+    std::vector<uint8_t> unknown1MiB(16+(1u<<20),0);
+    unknown1MiB[0]='N';unknown1MiB[1]='E';unknown1MiB[2]='S';unknown1MiB[3]=26;
+    unknown1MiB[4]=64;unknown1MiB[6]=0x22;unknown1MiB[7]=0x20;
+    unknown1MiB[16+32768]=0x8a;
+    {std::ofstream plain("anonymous-m34.nes",std::ios::binary);
+     plain.write((const char*)unknown1MiB.data(),unknown1MiB.size());}
+    Cartridge unrelated("anonymous-m34.nes");
+    std::remove("anonymous-m34.nes");
+    assert(unrelated.imageValid());
+    uint8_t erased=0xff;
+    assert(!unrelated.cpuWrite(0x6000,0x9f)&&!unrelated.cpuRead(0x6000,erased));
+    assert(unrelated.cpuWrite(0x8000,1)&&unrelated.cpuRead(0x8000,erased)&&erased==0);
+
     // The software-conversion mode must not alter real NINA register decoding.
     Mapper034 physical(8,4,1,8192), historical(8,4,1,8192,true);
     for(unsigned v=0;v<256;++v){

@@ -1,0 +1,72 @@
+{
+  "status_change": false,
+  "cases": {
+    "M0000-000274": {
+      "sha256": "d30111794116a37a05170af2323061a24cf06ffef57aecab31626fca83e4490c",
+      "ledger_status": "INCONCLUSIVE",
+      "frames": {
+        "180": {
+          "sprite_nonzero": 0,
+          "background_nonzero": 26,
+          "overlap": 0
+        },
+        "299": {
+          "sprite_nonzero": 0,
+          "background_nonzero": 26,
+          "overlap": 0
+        }
+      }
+    },
+    "M0000-000680": {
+      "sha256": "71406f1c00d3c8590f783ce3abc19fdf4005209149ff9e1be97703af300355f6",
+      "ledger_status": "INCONCLUSIVE",
+      "frames": {
+        "180": {
+          "sprite_nonzero": 0,
+          "background_nonzero": 33,
+          "overlap": 0
+        },
+        "299": {
+          "sprite_nonzero": 0,
+          "background_nonzero": 33,
+          "overlap": 0
+        }
+      }
+    },
+    "M0000-001022": {
+      "sha256": "6d0d5554b0d3a2f91d753c82866d59fba6c35c158874bb008e901a3c325a2e40",
+      "ledger_status": "PASS",
+      "frames": {
+        "180": {
+          "sprite_nonzero": 8,
+          "background_nonzero": 22,
+          "overlap": 3
+        },
+        "299": {
+          "sprite_nonzero": 8,
+          "background_nonzero": 22,
+          "overlap": 3
+        }
+      }
+    },
+    "M0000-001551": {
+      "sha256": "9cc559996779a429e91bb8f23c23fe0e60304e38f674ed0762f8b66b313267ee",
+      "ledger_status": "PASS",
+      "frames": {
+        "180": {
+          "sprite_nonzero": 8,
+          "background_nonzero": 34,
+          "overlap": 3
+        },
+        "299": {
+          "sprite_nonzero": 8,
+          "background_nonzero": 34,
+          "overlap": 3
+        }
+      }
+    }
+  },
+  "selected_sprite_tile": "pattern table $0000 tile $FF",
+  "observable": "both stalled ROMs spin at the unchanged $8150/$8153/$8155 status-poll instructions waiting for sprite-zero hit",
+  "bounds": "Snapshot positions are for sampled unscrolled menu states only. This is not proof of archival damage, a statement about the author\u2019s intent, or a justification for special-casing sprite zero."
+}

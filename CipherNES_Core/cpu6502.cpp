@@ -100,6 +100,7 @@ void CPU6502::interrupt(uint16_t vectorAddr) {
 }
 
 void CPU6502::irq() {
+    if (cycles == JammedCycles) return;
     // IRQ is a level sampled at instruction boundaries, not an edge that
     // remains latched while interrupts are masked or an interrupt sequence is
     // already in progress. If the source remains asserted after RTI/CLI, the
@@ -110,6 +111,7 @@ void CPU6502::irq() {
 }
 
 void CPU6502::nmi() {
+    if (cycles == JammedCycles) return;
     // Non-maskable interrupt
     nmiPending = true;
 }
@@ -137,6 +139,11 @@ void CPU6502::clock() {
         lookupInitialized = true;
     }
 
+    if (cycles == JammedCycles) {
+        read(jamBusAddress());
+        if (microCycle < 5) ++microCycle;
+        return;
+    }
     if (cycles == 0) {
         if (interruptArmed) {
             interruptArmed = false;
@@ -147,6 +154,17 @@ void CPU6502::clock() {
         } else {
             setFlag(U, true);
             opcode = read(PC++);
+            if (isJamOpcode(opcode)) {
+                // There is no next instruction boundary; only RESET clears
+                // the latch. See the synthetic cpu_jam_bus_test.
+                cycles = JammedCycles;
+                microCycle = 1;
+                irqPending = nmiPending = interruptArmed = false;
+                interruptArmedVector = 0;
+                microInterrupt = false;
+                microVector = 0;
+                return;
+            }
             cycles = lookup[opcode].cycles > 0 ? uint8_t(lookup[opcode].cycles - 1) : 0;
             microCycle = 1;
             microLo = microHi = microData = 0;
@@ -261,7 +279,10 @@ void CPU6502::finishMicroInstruction() {
 bool CPU6502::upcomingBusAccess(uint16_t& addr, bool& isWrite) const {
     addr = PC;
     isWrite = false;
-
+    if (cycles == JammedCycles) {
+        addr = jamBusAddress();
+        return true;
+    }
     if (cycles == 0 || microCycle == 0) return true;
     if (microInterrupt) {
         isWrite = microCycle >= 3 && microCycle <= 5;
@@ -748,7 +769,7 @@ int CPU6502::step() {
     do {
         clock();
         used++;
-    } while (!complete());
+    } while (!complete() && !(cycles == JammedCycles && microCycle == 5));
     return used;
 }
 
@@ -1771,7 +1792,7 @@ void CPU6502::initLookup() {
     // ILLEGAL / UNDOCUMENTED (commonly emulated; many NES titles tolerate them)
     // =========================================================
 
-    // "KIL" / "JAM" opcodes (halt CPU on real 6502). We treat as XXX.
+    // KIL/JAM bus behavior is entered directly by the opcode fetch in clock().
     for (uint8_t op : {0x02,0x12,0x22,0x32,0x42,0x52,0x62,0x72,0x92,0xB2,0xD2,0xF2})
         S(op, "KIL", &CPU6502::XXX, &CPU6502::IMP, 2);
 
@@ -2038,6 +2059,9 @@ bool CPU6502::loadState(const uint8_t*& p, const uint8_t* end) {
         interruptArmed = false;
         interruptArmedVector = 0;
     }
+    if (cycles == JammedCycles &&
+        (!isJamOpcode(opcode) || microCycle < 1 || microCycle > 5 ||
+         microInterrupt || irqPending || nmiPending || interruptArmed)) return false;
     if (!lookupInitialized) {
         initLookup();
         lookupInitialized = true;

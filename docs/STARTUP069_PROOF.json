@@ -1,0 +1,74 @@
+{
+  "tag": "STARTUP069",
+  "previous": "STARTUP068",
+  "headline": "Qualified exact cataloged Pac-Mania and Crazy Climber archive startups",
+  "last_qualified_production_engine": "STARTUP069",
+  "prior_capsule_sha256": "1ffae3e6d46ec2600e671a276f9574d4d04e849b5f47dbe86a95509abf6d33ae",
+  "prior_source_sha256": "32b55560d79820dc131909be130fb632843bcb219338c94b796ec038c918c4e4",
+  "expected_prior_counts": {
+    "PASS": 10081,
+    "BAD_ROM": 625,
+    "INCONCLUSIVE": 75,
+    "GRAPHICS_FAIL": 2
+  },
+  "qualified_source_changes": {
+    "CipherNES/CipherNES_Core/cartridge.cpp": {
+      "path": "qualified-evidence/Qualified_cartridge.cpp",
+      "candidate_sha256": "3717197ee50a77e3804c085ebb8495b6403332c3207c91a2d85f227f02a60bf0",
+      "baseline_sha256": "c1debdeba4eb596228d6b00b7838648d092cc8b8e3af98fa449938c7b77057b9"
+    },
+    "CipherNES/CipherNES_Core/Mappers/LegacyEmbeddedProfiles.h": {
+      "path": "qualified-evidence/Qualified_LegacyEmbeddedProfiles.h",
+      "candidate_sha256": "0c16061132c672d87ba93fca9a90333fcf59d5139116268f3364d4bb8d1f341a",
+      "baseline_sha256": "ec9e869d048eeda701fa56cf2e157db2e4cf73a17fc31778cabcd44c19466dc3"
+    }
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-001770",
+      "sha256": "bf5b884647adc66f1ef3dd983d9ce6458ecb12ee4a986baaba426b32e6f65149",
+      "original_filename": "Unknown Multi Cart w-Pac-Mania [p1].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The 524,560-byte archive has a legacy wrapper. Beginning at byte 272, its complete 256 KiB PRG and 256 KiB CHR match the independent published R168 Pac-Mania MMC3 record and both chip digests. A read-only exact whole-identity container interpretation leaves both payloads untouched. Both cold profiles on normal file and memory paths exactly match separately expressed published catalog geometry, including PCM. Opening the original in the actual application reproduces the independently captured Pac-Mania logo and one/two player menu, with state round-trip and SDL preview. The pass is only for Pac-Mania startup, not any other embedded game or full gameplay."
+    },
+    {
+      "stable_id": "M0015-000016",
+      "sha256": "25d345c5ba360a434a3ac1b2db1ab8d02d1d3a77d98d02409fac2787fde22665",
+      "original_filename": "Crazy Climber (J) [hM15].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The complete 256 KiB authored m015 program exactly matches the independent published NES 2.0 data, which specifies 8 KiB video RAM and no CPU work RAM. A whole-identity loader profile selects the pre-existing historical virtual board wiring, without a new physical-board rule or any changes to the original bytes or other variants. Both ordinary load routes and both cold RAM profiles show matching startup/PCM evidence. The native original shows the recognizable title and menu; ordinary Start proceeds into Normal Pattern and climbing, with state round-trip and SDL preview."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/ACCURACYCOIN_EXACT_PARITY_SHA256.txt": "def9c8e6ea752408e6d91b557ffe20dc7751aaaa14973547716c8b5d7baaea46",
+    "qualified-evidence/ACCURACYCOIN_RESULT.txt": "49baee76446212e1847b05a0d338a421b7e04911541c12a529aa3cfef2293b3c",
+    "qualified-evidence/ENTRY_GATES.txt": "9a1a47e6e43f3e68c2f3e0ceb505d94831218c3179ab1bfeb6ef2754e460c5fb",
+    "qualified-evidence/ORDINARY_NATIVE_REGRESSIONS.json": "342014906e3dd04bbfeeee999e7b1979dc5e8b198681194e11a0e6b0b5bece14",
+    "qualified-evidence/Qualified_LegacyEmbeddedProfiles.h": "0c16061132c672d87ba93fca9a90333fcf59d5139116268f3364d4bb8d1f341a",
+    "qualified-evidence/Qualified_cartridge.cpp": "3717197ee50a77e3804c085ebb8495b6403332c3207c91a2d85f227f02a60bf0",
+    "qualified-evidence/SAFE_EXACT_PUBLISHED_ARCHIVE_METADATA.json": "e399cd52aa7833c244fa4e576399699707feb4e8bf1cc2f9b74b0b38f73aff8c",
+    "qualified-evidence/SAFE_NATIVE_STARTUP_FILE_MEMORY_AUDIO_AND_SDL.json": "7ecfe06aff0fd647c0ca461bef2fcdf78a3815bc2e4934a3b32867b7cc20e56f",
+    "qualified-evidence/SAFE_UNINDEXED_CRAZY_CLIMBER_VARIANTS_HOLD.json": "47a6eccb0ca22ba12ca948fc8cc2c385c6e230cb575d26d68d4df88708ef3660",
+    "qualified-evidence/catalog_geometry_scope_guards.cpp": "ae8dfda19dc9e9c1bae4c174df32b19dd2cec02ff59f3271e663dc2e0b8d8379",
+    "qualified-evidence/catalog_geometry_scope_guards.log": "726ac02909ceb1a7d0c6f23a70336ef6e71d77f8998525938ac7d6360ff24097",
+    "qualified-evidence/drive_ordinary_entry_checks.sh": "e795fbc7937cb34b5ed6c711e3e35a03580716b910a2a7a2c0d1a7e06cc891be",
+    "qualified-evidence/fresh-native-build.log": "bc92c6a1a16fd9b7e16e64a01d76fd7fa0ea9392b3cab16c1253eda8809987eb",
+    "qualified-evidence/ordinary_controller_replay.cpp": "2de7c3869cd20b4986e72ec333394d22f66756edd4d443298122a2fef60a3cf1",
+    "qualified-evidence/qualifying_board_identity.patch": "68df05231ca546481eb699398d74e4a5d4339365a06847a2d78da536cac2e5d4",
+    "qualified-evidence/prepare_qualification.py": "fbf503f6686410f4a01cf7af3368374dc1e6d2f2db49841a8b52d2a80ee4ba6c"
+  },
+  "held_summary": "The two Chinese Odyssey exact archives remain open: the documented board geometry produces genuine startup in differential controls, but the exact PRG variants are absent from the independent catalog record, which describes a different checksum; no production assumption. Other Crazy Climber variants do not inherit the matched record. The 128 KiB alias loops on its mixed block layout, and two later altered aliases show visibly damaged title tiles but distinct early gameplay under isolated ordinary CHR population; keep all three open. AccuracyCoin preserves exact f6000 pixels and result RAM at 147/147, 0 skips, and 122 ordinary native regressions pass (2 unrelated protection cases out of scope). Demo Boy II remains a valid deferred kiosk title and DIAG042 remains paused.",
+  "checkpoint": "STARTUP069",
+  "counts": {
+    "PASS": 10083,
+    "BAD_ROM": 625,
+    "INCONCLUSIVE": 73,
+    "GRAPHICS_FAIL": 2,
+    "OPEN": 75,
+    "ACTIONABLE_OPEN": 74,
+    "USER_DEFERRED": 1,
+    "LOAD_FAIL": 0
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "tag": "STARTUP074",
+  "previous": "STARTUP073",
+  "headline": "Pinned two exact startup graphics failures and reconciled the compatibility summaries",
+  "last_qualified_production_engine": "STARTUP073",
+  "prior_capsule_sha256": "5bdfe67411049b8da4a4b7558f5085c857d5faa45c8bc5cb05274d0dbec81d2e",
+  "prior_source_sha256": "3b26d68f6718c6c065e25c1c2e82e374f0f16ba3285f40a2390dbd89ab43169d",
+  "expected_prior_counts": {
+    "PASS": 10087,
+    "BAD_ROM": 625,
+    "INCONCLUSIVE": 69,
+    "GRAPHICS_FAIL": 2
+  },
+  "qualified_source_changes": {},
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-000789",
+      "sha256": "caefffc990a2786e68943d091065108fe0b5972cfce8700601d56ff90755105b",
+      "original_filename": "Jumpy Demo (PD).nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "GRAPHICS_FAIL",
+      "evidence": "The exact native file and memory routes repeat an automatic sprite arc but do not display the author’s intact jumping-sprite heading, credit and patterned floor. The exact original writes those intended elements directly, confirmed by read-only reconstruction of its logical display destinations: 137 of its 138 data writes are requested while the native raster is active. Two cold RAM profiles and all tested NTSC alignments retain material corruption; an independent emulator does not animate its settled output. This records concrete graphics failure, not a damaged dump, an emulator-wide timing claim, or a startup pass."
+    },
+    {
+      "stable_id": "M0000-001763",
+      "sha256": "cab6df4b80db3aabce1cfe1a0b0d4a7548412e226f1ff4603e843bb49c067e04",
+      "original_filename": "Unknown Demo (PD).nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "GRAPHICS_FAIL",
+      "evidence": "A read-only interpretation of the supplied program’s exact intended video writes produces a coherent Mario-style DEMO / WORLD 1-1 / TIME overlay, clouds, bricks and foreground. The exact normal NTSC, PAL and Dendy executions instead have materially corrupted backgrounds; PAL becomes static, while Dendy continues corrupted movement and audio. Native traces count 11,924 of 14,036 requested data writes during active display. Various cold phases alter the corruption but never yield the actual expected startup. The reconstructed image is not an actual boot, a claim of original title ownership, a workaround, or proof of a bad dump."
+    }
+  ],
+  "evidence_files": {
+    "verified-evidence/M0000-000356-logical-receipt.json": "d91fc60bb2bd038b55b54a768ab1e0042b667634506753e01f9d360fb24d1b49",
+    "verified-evidence/M0000-000789-logical-receipt.json": "0374560db28e2cae3d7a6eac2df02c6efbade31cf6edd4d8416da085237a1fe8",
+    "verified-evidence/M0000-001763-logical-receipt.json": "9066e4c48ca370d698830fe86462b7a1605f62ba702d2d60d78e30a4e953cdf2",
+    "verified-evidence/SAFE_AUTHORED_DEMO_ORDINARY_PROGRAM_LINEAGE.json": "c43435477386628be519e2958a3b04e66f0905a9b788420e31825e6f995927f4",
+    "verified-evidence/SAFE_AUTHORED_INPUT_AND_VISIBLE_SPRITE_COMPARISON.json": "6e8d1197a3e2b5b98ad02673378cf510d951ef9b03b1111e8acddbdc4b83181a",
+    "verified-evidence/SAFE_EXACT_UNKNOWN_DEMO_PAL_AND_DENDY.json": "142d631d7ccb9dca39be952840ccf5032085871044bb82946c58acb3d23b86e0",
+    "verified-evidence/SAFE_INDEPENDENT_JANDAR_DISPLAY_COMPARISON.json": "086038cc9da73e372c073748f65dbf8dc99d103769e06d41cbfc9dd24c191fdb",
+    "verified-evidence/SAFE_NTSC_ORDINARY_ALIGNMENT_DIAGNOSTIC.json": "f39f64c08a3c66410b6ddfb0d5d91eac10b254a6a2625c469b1515cd6e8f9371",
+    "verified-evidence/SAFE_ORDINARY_TILE_PROVENANCE_SEARCH.json": "2c9bddb1473cbb98ee055c2da7bdac9562a729ed4021a3eb659df558452aa222",
+    "verified-evidence/SAFE_SCENE_ATTRIBUTION_AND_DOCS_CHECK.json": "9ee46d03542bd8ed5c9278ba2164edc2cf449a76e8746a88e51c07f056734445",
+    "verified-evidence/apply_startup_verdicts.py": "9c7a9dc1fbb60c463607221d4b352b325abdc7b8d1cdba602883dea5a95ddc7a",
+    "verified-evidence/create_qualified_case_spec.py": "43b8ba5b8ff922a127a71c295e60af95fd1498eb0c358bd2194a6278eddb823b",
+    "verified-evidence/ordinary_authored_demo_observer.cpp": "68c9ac058eca33bf71b3c049207afc68be9ac1fe60694bc011318df2325fe65a",
+    "verified-evidence/ordinary_cold_alignment_observer.cpp": "62f0a0038a412f3484c864698e7d153429b8e8ce0e352aa95829c33b0b88ae65",
+    "verified-evidence/ordinary_independent_demo.py": "7d827a238b6fff463789041ff60afb61520013ec9d931d161f0152c8a0d6f3d0",
+    "verified-evidence/read_only_ordinary_video_observer.cpp": "8180524b51be1dfb7b0b5eab082e453bb799eb38146f3230f1c6c2a15f37435c",
+    "verified-evidence/read_only_transfer_recipient_map.py": "d9a81250ecabdf5f2527b0fe76614616ecbfa122d8b54292852a74c70684a420",
+    "verified-evidence/show-demo.cpp": "c3a6675048e6f15b7932aa2e734954c8813870d25ea48092d3ec076448819d80"
+  },
+  "held_summary": "PASS, proven defective and open totals are unchanged; two formerly inconclusive rows now record demonstrated material graphics failure, not BAD. This also reconciles the README current counts, compatibility limits, archive-group table, and special-format statuses against all exact ledger rows (historical counts remain historical). Jandar remains inconclusive: both left and right change the programmed sprite coordinates without changing its displayed startup frames in the matched native inputs; no independently verified complete scene. The healthy ordinary comparison remains intact. Users’ Demo Boy II deferral and DIAG042 pause remain unchanged. STARTUP073 is still the qualified engine, with previously verified 147/147 AccuracyCoin. No ROMs, firmware, screen/audio payloads, binaries or GitHub edits.",
+  "checkpoint": "STARTUP074",
+  "counts": {
+    "PASS": 10087,
+    "BAD_ROM": 625,
+    "INCONCLUSIVE": 67,
+    "GRAPHICS_FAIL": 4,
+    "OPEN": 71,
+    "ACTIONABLE_OPEN": 70,
+    "USER_DEFERRED": 1,
+    "LOAD_FAIL": 0
+  }
+}

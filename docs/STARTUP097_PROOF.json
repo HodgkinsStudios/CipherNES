@@ -1,0 +1,308 @@
+{
+  "checkpoint": "STARTUP097",
+  "previous": "STARTUP096",
+  "counts": {
+    "region_aware_pass": 10098,
+    "proven_bad": 632,
+    "hardware_incompatible": 13,
+    "inconclusive": 36,
+    "graphics_fail": 4,
+    "actionable": 39,
+    "user_deferred": 1,
+    "total": 10783
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0004-000319",
+      "sha256": "0592e242609df48f025af9e591c015cac0f77a9f12be6ff1e05e7d86a44aa2c2",
+      "original_filename": "Colour 2001 Streetfighter II (Unl) [!].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "HARDWARE_INCOMPATIBLE",
+      "evidence": "The file contains a mapper-4 conversion of King of Fighters '97. On the normal 2A03 cold-start path the program enables CPU interrupts, never acknowledges the APU frame interrupt, and its interrupt handler acknowledges the cartridge IRQ instead. A CPU-bus trace over 18,000,000 master clocks found no APU status read or frame-counter write and 5,970,171 CPU clocks with APU IRQ asserted, with no cartridge IRQ asserted. The supplied image stayed visually blank in strict mode for 3,000 frames. Initializing just the frame IRQ inhibit before the first CPU instruction yielded the boot announcement, selectable menu and fighters, followed by a rendered bout. Public hardware documentation independently records this issue with the MMC3 conversions; this concerns standard cold boot, not every possible clone or reset history. Neither an emulator-wide IRQ change nor evidence of damaged bytes; no physical testing or whole-game claim."
+    },
+    {
+      "stable_id": "M0004-000968",
+      "sha256": "83f4720296265365e7d8229b25a321119f96028fed0c28d194f90bd2130fd884",
+      "original_filename": "King of Fighters 99 [p1].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "HARDWARE_INCOMPATIBLE",
+      "evidence": "The file contains a mapper-4 conversion of King of Fighters '97. On the normal 2A03 cold-start path the program enables CPU interrupts, never acknowledges the APU frame interrupt, and its interrupt handler acknowledges the cartridge IRQ instead. A CPU-bus trace over 18,000,000 master clocks found no APU status read or frame-counter write and 5,970,171 CPU clocks with APU IRQ asserted, with no cartridge IRQ asserted. The supplied image stayed visually blank in strict mode for 3,000 frames. Initializing just the frame IRQ inhibit before the first CPU instruction yielded the boot announcement, selectable menu and fighters, followed by a rendered bout. Public hardware documentation independently records this issue with the MMC3 conversions; this concerns standard cold boot, not every possible clone or reset history. Neither an emulator-wide IRQ change nor evidence of damaged bytes; no physical testing or whole-game claim."
+    }
+  ],
+  "hardware_incompatible_registry_additions": [
+    {
+      "stable_id": "M0004-000319",
+      "sha256": "0592e242609df48f025af9e591c015cac0f77a9f12be6ff1e05e7d86a44aa2c2",
+      "original_filename": "Colour 2001 Streetfighter II (Unl) [!].nes",
+      "hardware_reason": "The file contains a mapper-4 conversion of King of Fighters '97. On the normal 2A03 cold-start path the program enables CPU interrupts, never acknowledges the APU frame interrupt, and its interrupt handler acknowledges the cartridge IRQ instead. A CPU-bus trace over 18,000,000 master clocks found no APU status read or frame-counter write and 5,970,171 CPU clocks with APU IRQ asserted, with no cartridge IRQ asserted. The supplied image stayed visually blank in strict mode for 3,000 frames. Initializing just the frame IRQ inhibit before the first CPU instruction yielded the boot announcement, selectable menu and fighters, followed by a rendered bout. Public hardware documentation independently records this issue with the MMC3 conversions; this concerns standard cold boot, not every possible clone or reset history. Neither an emulator-wide IRQ change nor evidence of damaged bytes; no physical testing or whole-game claim.",
+      "evidence_grade": "documented-standard-and-exact-trace",
+      "evidence_url": "https://www.nesdev.org/wiki/NES_2.0_Mapper_263#Notes",
+      "evidence_and_limits": "Compatibility Mode is off by default. The two independently identified images have distinct stable IDs; each matches the full original size and SHA-256. For the specific matched image the ordinary cold boot writes $40 once to $4017; all later program writes remain effective. Strict and unlisted behavior, renamed matching, related state rejection and reset/reload are tested. No ROM patches and no passthrough-session workaround.",
+      "strict_pass": "no",
+      "workaround_shipped": "optional"
+    },
+    {
+      "stable_id": "M0004-000968",
+      "sha256": "83f4720296265365e7d8229b25a321119f96028fed0c28d194f90bd2130fd884",
+      "original_filename": "King of Fighters 99 [p1].nes",
+      "hardware_reason": "The file contains a mapper-4 conversion of King of Fighters '97. On the normal 2A03 cold-start path the program enables CPU interrupts, never acknowledges the APU frame interrupt, and its interrupt handler acknowledges the cartridge IRQ instead. A CPU-bus trace over 18,000,000 master clocks found no APU status read or frame-counter write and 5,970,171 CPU clocks with APU IRQ asserted, with no cartridge IRQ asserted. The supplied image stayed visually blank in strict mode for 3,000 frames. Initializing just the frame IRQ inhibit before the first CPU instruction yielded the boot announcement, selectable menu and fighters, followed by a rendered bout. Public hardware documentation independently records this issue with the MMC3 conversions; this concerns standard cold boot, not every possible clone or reset history. Neither an emulator-wide IRQ change nor evidence of damaged bytes; no physical testing or whole-game claim.",
+      "evidence_grade": "documented-standard-and-exact-trace",
+      "evidence_url": "https://www.nesdev.org/wiki/NES_2.0_Mapper_263#Notes",
+      "evidence_and_limits": "Compatibility Mode is off by default. The two independently identified images have distinct stable IDs; each matches the full original size and SHA-256. For the specific matched image the ordinary cold boot writes $40 once to $4017; all later program writes remain effective. Strict and unlisted behavior, renamed matching, related state rejection and reset/reload are tested. No ROM patches and no passthrough-session workaround.",
+      "strict_pass": "no",
+      "workaround_shipped": "optional"
+    }
+  ],
+  "evidence": {
+    "references": [
+      "https://www.nesdev.org/wiki/NES_2.0_Mapper_263#Notes",
+      "https://www.nesdev.org/wiki/APU_Frame_Counter",
+      "https://forums.nesdev.org/viewtopic.php?t=19940"
+    ],
+    "originals": {
+      "M0004-000319": {
+        "apu_trace": [
+          "W t45 pce006 2000 00",
+          "W t57 pce009 2001 00",
+          "W t89568 pcfb16 e000 00",
+          "W t90294 pcfb29 c000 00",
+          "W t90306 pcfb2c c001 00",
+          "W t90318 pcfb2f e001 00",
+          "W t90390 pcfb41 2000 ff",
+          "W t90771 pcfb16 e000 00",
+          "W t91560 pcfb41 2000 00",
+          "W t91941 pcfb16 e000 00",
+          "W t92667 pcfb29 c000 00",
+          "W t92679 pcfb2c c001 00",
+          "W t92691 pcfb2f e001 00",
+          "W t95040 pcfb29 c000 00",
+          "W t95052 pcfb2c c001 00",
+          "W t95064 pcfb2f e001 00",
+          "T t1999999 pcfb1c APUirq=636838 cartirq=0 NMIs=51 status=40 mask=00",
+          "T t3999999 pcfb1a APUirq=1303505 cartirq=0 NMIs=104 status=40 mask=00",
+          "T t5999999 pcd728 APUirq=1970171 cartirq=0 NMIs=171 status=40 mask=00",
+          "T t7999999 pcfb1a APUirq=2636838 cartirq=0 NMIs=233 status=40 mask=00",
+          "T t9999999 pcfb4d APUirq=3303505 cartirq=0 NMIs=296 status=40 mask=00",
+          "T t11999999 pcfb1b APUirq=3970171 cartirq=0 NMIs=351 status=40 mask=00",
+          "T t13999999 pcc1b8 APUirq=4636838 cartirq=0 NMIs=406 status=40 mask=00",
+          "T t15999999 pcc1a9 APUirq=5303505 cartirq=0 NMIs=464 status=40 mask=00",
+          "T t17999999 pcfb18 APUirq=5970171 cartirq=0 NMIs=519 status=40 mask=00",
+          "WCOUNT 2000 14966",
+          "WCOUNT 2001 1",
+          "WCOUNT c000 7540",
+          "WCOUNT c001 7540",
+          "WCOUNT e000 14966",
+          "WCOUNT e001 7540"
+        ],
+        "reference_strict": [
+          "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db 733",
+          "60 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096 44027",
+          "180 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 fffac3ebb067bc250b18085dc3e76343a7772ded762d8f8654cdd0c053b658d3 132083",
+          "300 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 5c5ad022a306a0db0edb90f2f79b09232259d3d4f63024eb44ad0b63af53ecf7 220138",
+          "420 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 e7a8b52bbf315f160c46b0d7f360533bef0f09f5e727ab6aac4da35e07181613 308194",
+          "600 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 f8b3640f47c8c49b59b97a1a39fca403125ed1b42261598646e59ad8f4039fe0 440277",
+          "780 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 c3b064b127c18296b4d4a418f9d1b00fe79ea7a4c450efd24d34bbfce6961cf0 572360",
+          "900 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 154a7c59c5494c073ca31f7ec98e88c1f7b41d2a2e386c230c0d2a95ff7e083f 660415",
+          "1050 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 4671a49a9e56117cc7c53dbc081608ec9668c7032df5d0b02e864787981beb67 770485",
+          "1200 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 a5b19b853d135a515724461be0ea5f47d31af07db391847b57c73d81bf584c9e 880554",
+          "1320 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 d838a9350241f85be34457bc0107c3896cd678b3480e9ee62a833fcc94f08224 968610",
+          "1500 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 b53ffd63ef209257cd2b29d76e29bccdf606e12f3b4b81fdba8ca7a54ae41a7b 1100693",
+          "1800 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 86fed6f36d61b91bc1270177aaa95fbbe41867ddb37dc08bbab1b0b0febd547d 1320831",
+          "2100 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 596eb3879c5d21d449602cf238bbed76f478ad90cbf2c56cefbdfecdda365ce5 1540970",
+          "2400 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 d705d19242a6d0a3387496a4a2bd04d222371c36e5994a1c738ebc16c11f33e4 1761109",
+          "3000 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 364edc541925afd8a9b38462b47a63af247b0382af1681ed0ba4d56af88ad2a3 2201386"
+        ],
+        "reference_assisted": [
+          "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db 733",
+          "60 38bca8b7e28959fe13ab013d6d3df3ae81cd3e40467b4d15ae5fc157f310ff9f 84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096 44027",
+          "180 077140b8901f2ce7ad9402306c9f3df4e68a4c4983e9c4d13d229859062d03e5 e94eee805b2a36be76d4f956ad3f17201a0ec507c2d5edebd200c56ca1baca5c 132082",
+          "300 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 f1a1ef136a173ba445d75be7512ac48c76ad77ea39f07d5b8798f5f8037819dc 220137",
+          "420 c7a536188bdf3bd6bb6f936199dcbd81dea9e5ff064a91a393ba863a037384fb 9c2288722ff9dc7213cdbf8fe0a4008d0745d95bd3e059b48beaa75483bad7b6 308192",
+          "600 40e4afe767cfa61a9224ce5245dd0134fc36b3f7ba0d0c789738cd408706b0ac be6262f40149c2caee92601d240469380b4e4407f85e7b45701b533668b618fa 440275",
+          "780 ebfc74f8e8cc7cb217bc3bd4bff8dde286d10c7c5aa3beab671923141f34c15b 5495e45585663bf6d7b650df37768b66562fa2aeaa1a9a30e3405a0b33ad469e 572357",
+          "900 28d28754a5031fdd8edb63b9aa3d9f1f0b7ad3468738e8dc0af168a36d6881e2 b0f6e13c807141073f93e7def9de5cb2bc03a25044c45b29e2e0573c7a9c52b4 660412",
+          "1050 443d1ed9a257a96b941acccb5531a07cfc56ee961b8a6e8ee874c3cc6a91d731 08e59ca7b4a1e2ae4f9714ae2cf4d2d848af155cd926ff6b668a4cad4071ab0b 770481",
+          "1200 443d1ed9a257a96b941acccb5531a07cfc56ee961b8a6e8ee874c3cc6a91d731 8641eeba6ef173d740944c2e2880cb8d0bb2fa80962b85f37f8d5798c79ed8a4 880549",
+          "1320 443d1ed9a257a96b941acccb5531a07cfc56ee961b8a6e8ee874c3cc6a91d731 6f28e0fd948b9e2e16db07357b1bf7938ddf9dd25a7949933ecc49c8e6edc63d 968604",
+          "1500 da44dcd167c66150965df6901e2912567e5a357a0850f29d03b79bcec1addc72 25f632487d9f2681781fc2b6fd38f90b91ad6f8b1d5865fb96c266590bb3dbc2 1100687",
+          "1800 5613be12a993e22d25f2d819031a6c47c71cb973679eebaffe898f545e9bf176 52cef93beb35f6410bbe5ecf42ede083385cdcdf11701741a65a22feae9422f4 1320824",
+          "2100 33a529f5007758bd28e8a5a4643ec51f5fc8340174eb6f3ad23c0a909cc72d99 163fba6d7e1fe096ab61bda34b2984551c214904578c1ae1184afda4ab7f0d31 1540962",
+          "2400 328e07814cebc1165db22e5782f5c0b483efcadfb511517322c8a57466206615 7adb8ed4e8afc8cb1b04af004b40f3dba551f5208e869f37359b00bffab069fa 1761099",
+          "3000 bc8f8e6e41208f430415440184c4ea4fd74fde1e56332fb848b2e2d01e6cf9ac d519bb47c18e36a87f30837507af6907eb39fe067a0ed1ff651e5912117a3171 2201374"
+        ],
+        "desktop": {
+          "strict": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "a120713156ed41d223eb10448d3975849510f62a0e05996c283f3f1b4a6fb943",
+            "game_rgb": "022f0064b6e48d61c69eda4f04aa569179577d97567a9804b115df40b55beec3"
+          },
+          "on": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "4b261e35db1f273894b987902d4d115aecce5e2dafa24d4bc7bd39ac573622e2",
+            "game_rgb": "9231e6cd322e8f5fa47405c34c79c537c8ec50f638a7df051aa3057c33ee14de"
+          },
+          "renamed": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "4cf3617d1a682f0d08156dd76b1bad2cf2a578c6ed9d7a5ee5a15eb4d2fff606",
+            "game_rgb": "9231e6cd322e8f5fa47405c34c79c537c8ec50f638a7df051aa3057c33ee14de"
+          },
+          "negative-on": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "eebc937b1239f4c820974bc10c8f09bc730ea4eb08c59b6bcc8a40b359cd38a8",
+            "game_rgb": "022f0064b6e48d61c69eda4f04aa569179577d97567a9804b115df40b55beec3"
+          },
+          "negative-off": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "eebc937b1239f4c820974bc10c8f09bc730ea4eb08c59b6bcc8a40b359cd38a8",
+            "game_rgb": "022f0064b6e48d61c69eda4f04aa569179577d97567a9804b115df40b55beec3"
+          }
+        },
+        "source_body_sha1": "0FB55130EF5677A0133E384B4260A35CB0C907F2"
+      },
+      "M0004-000968": {
+        "apu_trace": [
+          "W t45 pce006 2000 00",
+          "W t57 pce009 2001 00",
+          "W t89568 pcfb16 e000 00",
+          "W t90294 pcfb29 c000 00",
+          "W t90306 pcfb2c c001 00",
+          "W t90318 pcfb2f e001 00",
+          "W t90390 pcfb41 2000 ff",
+          "W t90771 pcfb16 e000 00",
+          "W t91560 pcfb41 2000 00",
+          "W t91941 pcfb16 e000 00",
+          "W t92667 pcfb29 c000 00",
+          "W t92679 pcfb2c c001 00",
+          "W t92691 pcfb2f e001 00",
+          "W t95040 pcfb29 c000 00",
+          "W t95052 pcfb2c c001 00",
+          "W t95064 pcfb2f e001 00",
+          "T t1999999 pcfb1c APUirq=636838 cartirq=0 NMIs=51 status=40 mask=00",
+          "T t3999999 pcfb1a APUirq=1303505 cartirq=0 NMIs=104 status=40 mask=00",
+          "T t5999999 pcd728 APUirq=1970171 cartirq=0 NMIs=171 status=40 mask=00",
+          "T t7999999 pcfb1a APUirq=2636838 cartirq=0 NMIs=233 status=40 mask=00",
+          "T t9999999 pcfb4d APUirq=3303505 cartirq=0 NMIs=296 status=40 mask=00",
+          "T t11999999 pcfb1b APUirq=3970171 cartirq=0 NMIs=351 status=40 mask=00",
+          "T t13999999 pcc1b8 APUirq=4636838 cartirq=0 NMIs=406 status=40 mask=00",
+          "T t15999999 pcc1a9 APUirq=5303505 cartirq=0 NMIs=464 status=40 mask=00",
+          "T t17999999 pcfb18 APUirq=5970171 cartirq=0 NMIs=519 status=40 mask=00",
+          "WCOUNT 2000 14966",
+          "WCOUNT 2001 1",
+          "WCOUNT c000 7540",
+          "WCOUNT c001 7540",
+          "WCOUNT e000 14966",
+          "WCOUNT e001 7540"
+        ],
+        "reference_strict": [
+          "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db 733",
+          "60 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096 44027",
+          "180 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 fffac3ebb067bc250b18085dc3e76343a7772ded762d8f8654cdd0c053b658d3 132083",
+          "300 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 5c5ad022a306a0db0edb90f2f79b09232259d3d4f63024eb44ad0b63af53ecf7 220138",
+          "420 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 e7a8b52bbf315f160c46b0d7f360533bef0f09f5e727ab6aac4da35e07181613 308194",
+          "600 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 f8b3640f47c8c49b59b97a1a39fca403125ed1b42261598646e59ad8f4039fe0 440277",
+          "780 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 c3b064b127c18296b4d4a418f9d1b00fe79ea7a4c450efd24d34bbfce6961cf0 572360",
+          "900 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 154a7c59c5494c073ca31f7ec98e88c1f7b41d2a2e386c230c0d2a95ff7e083f 660415",
+          "1050 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 4671a49a9e56117cc7c53dbc081608ec9668c7032df5d0b02e864787981beb67 770485",
+          "1200 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 a5b19b853d135a515724461be0ea5f47d31af07db391847b57c73d81bf584c9e 880554",
+          "1320 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 d838a9350241f85be34457bc0107c3896cd678b3480e9ee62a833fcc94f08224 968610",
+          "1500 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 b53ffd63ef209257cd2b29d76e29bccdf606e12f3b4b81fdba8ca7a54ae41a7b 1100693",
+          "1800 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 86fed6f36d61b91bc1270177aaa95fbbe41867ddb37dc08bbab1b0b0febd547d 1320831",
+          "2100 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 596eb3879c5d21d449602cf238bbed76f478ad90cbf2c56cefbdfecdda365ce5 1540970",
+          "2400 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 d705d19242a6d0a3387496a4a2bd04d222371c36e5994a1c738ebc16c11f33e4 1761109",
+          "3000 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 364edc541925afd8a9b38462b47a63af247b0382af1681ed0ba4d56af88ad2a3 2201386"
+        ],
+        "reference_assisted": [
+          "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db 733",
+          "60 38bca8b7e28959fe13ab013d6d3df3ae81cd3e40467b4d15ae5fc157f310ff9f 84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096 44027",
+          "180 077140b8901f2ce7ad9402306c9f3df4e68a4c4983e9c4d13d229859062d03e5 e94eee805b2a36be76d4f956ad3f17201a0ec507c2d5edebd200c56ca1baca5c 132082",
+          "300 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 f1a1ef136a173ba445d75be7512ac48c76ad77ea39f07d5b8798f5f8037819dc 220137",
+          "420 df32381ab2fdc571c76cd988c253637a4f68ab5847cfc8aeb48c3ac49a0fa6ee 9c2288722ff9dc7213cdbf8fe0a4008d0745d95bd3e059b48beaa75483bad7b6 308192",
+          "600 abda6309e186c2b1874be55177c3129833ff163e36c4eb50e98377fa6880def8 be6262f40149c2caee92601d240469380b4e4407f85e7b45701b533668b618fa 440275",
+          "780 ebfc74f8e8cc7cb217bc3bd4bff8dde286d10c7c5aa3beab671923141f34c15b 5495e45585663bf6d7b650df37768b66562fa2aeaa1a9a30e3405a0b33ad469e 572357",
+          "900 28d28754a5031fdd8edb63b9aa3d9f1f0b7ad3468738e8dc0af168a36d6881e2 b0f6e13c807141073f93e7def9de5cb2bc03a25044c45b29e2e0573c7a9c52b4 660412",
+          "1050 443d1ed9a257a96b941acccb5531a07cfc56ee961b8a6e8ee874c3cc6a91d731 08e59ca7b4a1e2ae4f9714ae2cf4d2d848af155cd926ff6b668a4cad4071ab0b 770481",
+          "1200 443d1ed9a257a96b941acccb5531a07cfc56ee961b8a6e8ee874c3cc6a91d731 8641eeba6ef173d740944c2e2880cb8d0bb2fa80962b85f37f8d5798c79ed8a4 880549",
+          "1320 443d1ed9a257a96b941acccb5531a07cfc56ee961b8a6e8ee874c3cc6a91d731 6f28e0fd948b9e2e16db07357b1bf7938ddf9dd25a7949933ecc49c8e6edc63d 968604",
+          "1500 da44dcd167c66150965df6901e2912567e5a357a0850f29d03b79bcec1addc72 25f632487d9f2681781fc2b6fd38f90b91ad6f8b1d5865fb96c266590bb3dbc2 1100687",
+          "1800 5613be12a993e22d25f2d819031a6c47c71cb973679eebaffe898f545e9bf176 52cef93beb35f6410bbe5ecf42ede083385cdcdf11701741a65a22feae9422f4 1320824",
+          "2100 33a529f5007758bd28e8a5a4643ec51f5fc8340174eb6f3ad23c0a909cc72d99 163fba6d7e1fe096ab61bda34b2984551c214904578c1ae1184afda4ab7f0d31 1540962",
+          "2400 328e07814cebc1165db22e5782f5c0b483efcadfb511517322c8a57466206615 7adb8ed4e8afc8cb1b04af004b40f3dba551f5208e869f37359b00bffab069fa 1761099",
+          "3000 bc8f8e6e41208f430415440184c4ea4fd74fde1e56332fb848b2e2d01e6cf9ac d519bb47c18e36a87f30837507af6907eb39fe067a0ed1ff651e5912117a3171 2201374"
+        ],
+        "desktop": {
+          "strict": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "179fec3d496ac2996f84223229d86b60968885daf8314f7e0d4e7d231110cd9a",
+            "game_rgb": "022f0064b6e48d61c69eda4f04aa569179577d97567a9804b115df40b55beec3"
+          },
+          "on": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "6e6f4271b8c04e588713d2a4b8441841c5cd3dbd698c4ecf8629df82fa5f0ea6",
+            "game_rgb": "3e0c7f16d026f41b5ac0574eb368443989047ad0ded02e17eac38ce2ccffd694"
+          },
+          "renamed": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "4e3a20199e9f1d3c55900097119e03a8b3c3708de81382425eef4595ffba2e81",
+            "game_rgb": "3e0c7f16d026f41b5ac0574eb368443989047ad0ded02e17eac38ce2ccffd694"
+          },
+          "negative-on": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "eebc937b1239f4c820974bc10c8f09bc730ea4eb08c59b6bcc8a40b359cd38a8",
+            "game_rgb": "022f0064b6e48d61c69eda4f04aa569179577d97567a9804b115df40b55beec3"
+          },
+          "negative-off": {
+            "size": [
+              1280,
+              820
+            ],
+            "rgb": "eebc937b1239f4c820974bc10c8f09bc730ea4eb08c59b6bcc8a40b359cd38a8",
+            "game_rgb": "022f0064b6e48d61c69eda4f04aa569179577d97567a9804b115df40b55beec3"
+          }
+        },
+        "source_body_sha1": "6E68DFB5E094407F18C37E65EDB0BAD321DE0B4E"
+      }
+    },
+    "checks": [
+      "PASS: 16 independent video and cumulative sound checks to 3000 frames each in strict file, optional file and anonymous image; retail/hash/length negatives; save-state isolation and replay; hard/soft reset, disable, unload, and unlisted parity.\n",
+      "PASS: 16 independent video and cumulative sound checks to 3000 frames each in strict file, optional file and anonymous image; retail/hash/length negatives; save-state isolation and replay; hard/soft reset, disable, unload, and unlisted parity.\n",
+      "PASS: 16 independent video and cumulative sound checks to 3000 frames each in strict file, optional file and anonymous image; retail/hash/length negatives; save-state isolation and replay; hard/soft reset, disable, unload, and unlisted parity.\n",
+      "PASS: 16 independent video and cumulative sound checks to 3000 frames each in strict file, optional file and anonymous image; retail/hash/length negatives; save-state isolation and replay; hard/soft reset, disable, unload, and unlisted parity.\n",
+      "PASS independent strict chip/mirrored/unaltered archive; disk file and anonymous memory, 96 sampled routes, 3,000 frames each\n",
+      "profile 6 f180 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=cb683461a3fe47e894f51f043ea7d0c300d1309692a73b417845352110948b55\nprofile 6 f300 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=28ada30c723ffc9d0c36b7574b05b5cd95cbf962980e0cc36c9c0e59764fe0e7\nprofile 6 f420 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=28ada30c723ffc9d0c36b7574b05b5cd95cbf962980e0cc36c9c0e59764fe0e7\nprofile 6 f600 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=05eb5d19bb34a96d8e2a8c3d47351b4631051d26303c8917d30160d197c2cb86\nprofile 6 f780 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=db3cf79cd660722dab243b0da91d17008a981ccac86d86b88e5c3850f1b271ba\nprofile 6 f900 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18\nprofile 6 f1050 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3\nprofile 6 f1200 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3\nPASS: real file vs anonymous; exact hashes vs mutation/length; eight matched strict/optional snapshots; deterministic route; cross-profile state guards, reset, unload, unlisted state/video/audio parity.\nprofile 7 f180 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=69606ea65c082d3f47d9bfe55677f9a34e55c38ab75af64d5f4bc2d6ed78cc36\nprofile 7 f300 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=16ef0f9e4d629f8ad69a63e550734f91ead351a2314a03df102a475c28d7a1f1\nprofile 7 f420 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=16ef0f9e4d629f8ad69a63e550734f91ead351a2314a03df102a475c28d7a1f1\nprofile 7 f600 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=ca7e2d4230f686a24b45241798d316e74b286b6d668f4814621171edcf4ca383\nprofile 7 f780 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=1f8f873843368efa68746dbdd42112720398a301c543be6836cb2aa2f16c513d\nprofile 7 f900 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18\nprofile 7 f1050 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3\nprofile 7 f1200 strict=a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 assisted=41674fc26d75c0f88bbc4555495341f21782e7d69cbc158ebe09e0d8cefe5bb3\nPASS: real file vs anonymous; exact hashes vs mutation/length; eight matched strict/optional snapshots; deterministic route; cross-profile state guards, reset, unload, unlisted state/video/audio parity.\n"
+    ]
+  },
+  "guards": "Compatibility Mode is off by default. The two independently identified images have distinct stable IDs; each matches the full original size and SHA-256. For the specific matched image the ordinary cold boot writes $40 once to $4017; all later program writes remain effective. Strict and unlisted behavior, renamed matching, related state rejection and reset/reload are tested. No ROM patches and no passthrough-session workaround.",
+  "regression": {
+    "strict": "147/147",
+    "optional_unlisted": "147/147; identical result RAM and final framebuffer",
+    "native": "123 passed, two existing exclusions",
+    "desktop": "33/33"
+  }
+}

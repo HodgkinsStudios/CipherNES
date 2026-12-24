@@ -1,0 +1,371 @@
+{
+  "checkpoint": "STARTUP095",
+  "previous": "STARTUP094",
+  "verdict_changes": [
+    {
+      "stable_id": "M0006-000012",
+      "sha256": "040824baf6851ad8704d084436633c06f116892bcfa588f53c371a1a1b51abf6",
+      "original_filename": "Booby Kids (J) [b4].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Confirmed misassembled wrong-title dump, not a judgment based on its [b4] label. The declared 128 KiB program is one unrelated 32 KiB program repeated three times plus the exact 32 KiB graphics chip of Tui Dao Hu Mahjong (JY043). The graphics area repeats that chip then contains 32 KiB byte-identical to the supplied Japanese Gun Nac cartridge. Both independently catalogued Booby Kids programs (Japanese retail and FFE F2020) show the same title in CipherNES; the unchanged archive is one color in normal file and memory runs through frame 3,000. A diagnostic using only its own trainer, repeated program and Mahjong graphics displays a mahjong scene with tiles, a table and the scoring interface. This image cannot represent either known Booby Kids dump. No replacement ROM, emulator change or new gameplay PASS; whether a complete alternate mahjong program could be restored is outside this finding."
+    }
+  ],
+  "counts": {
+    "total": 10783,
+    "region_aware_pass": 10098,
+    "proven_bad": 632,
+    "hardware_incompatible": 10,
+    "inconclusive": 39,
+    "graphics_fail": 4,
+    "load_fail": 0,
+    "actionable": 42,
+    "user_deferred": 1
+  },
+  "layout_and_controls": {
+    "target_full_sha256": "040824baf6851ad8704d084436633c06f116892bcfa588f53c371a1a1b51abf6",
+    "declared_sizes": [
+      131072,
+      65536
+    ],
+    "retail_catalog_and_supplied": "f1b35efdecc98f52a560b32acb75ebd719cbc9de",
+    "ffe_catalog_and_supplied": "2698730034e6f575c59aabe0ee87e48ecb85eb01",
+    "window_test": "48-byte nontrivial windows sampled every 16 bytes, >=15 distinct byte values, searched at every target byte offset",
+    "n_retail_windows": 4486,
+    "n_ffe_windows": 4486,
+    "matched_retail_vs_ffe": 4483,
+    "matched_ffe_vs_retail": 4483,
+    "matched_retail_vs_target": 129,
+    "matched_ffe_vs_target": 129,
+    "blocks": [
+      [
+        0,
+        "e920968c46e688f21840fa9b3598dbfef242823f"
+      ],
+      [
+        32768,
+        "e920968c46e688f21840fa9b3598dbfef242823f"
+      ],
+      [
+        65536,
+        "e920968c46e688f21840fa9b3598dbfef242823f"
+      ],
+      [
+        98304,
+        "426fdb89d3256f75124a49f48251f4575c9af97f"
+      ],
+      [
+        131072,
+        "426fdb89d3256f75124a49f48251f4575c9af97f"
+      ],
+      [
+        163840,
+        "33e0393c9a226882e3512f30fc707e3fe462ef88"
+      ]
+    ],
+    "mahjong_CHR_chip": "426fdb89d3256f75124a49f48251f4575c9af97f",
+    "gun_nac_ref_full_hash": "74bdbff9c7614555470ca531e5cc993df994861826fece1464e4489a946c4d78",
+    "gun_nac_exact_32768_segment_SHA256": "7a554163bde9e565f0a4ce6c5e328ba4dfce37ec930e0989adbc4e5410737f91",
+    "screens": {
+      "retail": "f3dc0dfa1e61cab028d9786c498563bdbddbcf21272896be819bc76e1442eacd",
+      "ffe": "f3dc0dfa1e61cab028d9786c498563bdbddbcf21272896be819bc76e1442eacd"
+    }
+  },
+  "normal_file_memory_and_controls": {
+    "original-file": {
+      "1": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "60": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "180": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "300": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "420": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "600": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "780": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "900": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "1050": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "1200": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "1320": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "1500": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "1800": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "2100": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "2400": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "3000": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      }
+    },
+    "original-memory": {
+      "1": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "60": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "180": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "300": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "420": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "600": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "780": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "900": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "1050": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "1200": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "1320": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "1500": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "1800": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "2100": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "2400": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "3000": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      }
+    },
+    "retail": {
+      "1": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "60": {
+        "colors": 12,
+        "image": "6e5546182f2a7cb52122b6a7a577af168036bcb1a83ae4c60aaf10f31bc0b976"
+      },
+      "180": {
+        "colors": 12,
+        "image": "f3dc0dfa1e61cab028d9786c498563bdbddbcf21272896be819bc76e1442eacd"
+      },
+      "300": {
+        "colors": 12,
+        "image": "f3dc0dfa1e61cab028d9786c498563bdbddbcf21272896be819bc76e1442eacd"
+      },
+      "420": {
+        "colors": 12,
+        "image": "2b1ac31ee0d0918ec8e9e1fc0c17a182ee3abec86583c3506546be9c09c0361b"
+      },
+      "600": {
+        "colors": 12,
+        "image": "a7f76da7585e434691679bcc7faa65712bc17174b55198a9112da503dea4e7cf"
+      },
+      "780": {
+        "colors": 12,
+        "image": "a7f76da7585e434691679bcc7faa65712bc17174b55198a9112da503dea4e7cf"
+      },
+      "900": {
+        "colors": 2,
+        "image": "87c507c085c02c47ca7ecfaf3acc018f9340124b37e8fc35f7d4ffcc79b64151"
+      },
+      "1050": {
+        "colors": 11,
+        "image": "37184922481e191d27d7e3d2e2d9261ef1e4d84ed315582afb7f761fc7577f8c"
+      },
+      "1200": {
+        "colors": 11,
+        "image": "2bc3762f8f1d396000a9dac44152670b417a16242b973a57f41723959c9eec32"
+      },
+      "1320": {
+        "colors": 12,
+        "image": "afdc834d270aa2ca2da262dfd2f9285036d91516133b82f49199a5ffc0a2bc47"
+      },
+      "1500": {
+        "colors": 12,
+        "image": "2bd2c8d532f01923c29b1d1fcd6169883910b1b2683efd6ed5a1fa8c8c362a06"
+      },
+      "1800": {
+        "colors": 12,
+        "image": "2ad884c2ba66df2eeea73f1944c811a1b02e147f1ea3eff2696642bc42a7d3c7"
+      },
+      "2100": {
+        "colors": 2,
+        "image": "87c507c085c02c47ca7ecfaf3acc018f9340124b37e8fc35f7d4ffcc79b64151"
+      },
+      "2400": {
+        "colors": 11,
+        "image": "39fc27ca3270e4730cfc2b233f69168508b6bb95f3f89ff7f40f590a1e506e8a"
+      },
+      "3000": {
+        "colors": 12,
+        "image": "f3cfd4ba1188df866de64c7f112835fedda834c6df2a01ae6999873de7249573"
+      }
+    },
+    "ffe-control": {
+      "1": {
+        "colors": 1,
+        "image": "a7a9553da2e6d36a4cbf3f3779ccc70ad83dccc47e54fdd206445e2540c97be9"
+      },
+      "60": {
+        "colors": 12,
+        "image": "6e5546182f2a7cb52122b6a7a577af168036bcb1a83ae4c60aaf10f31bc0b976"
+      },
+      "180": {
+        "colors": 12,
+        "image": "f3dc0dfa1e61cab028d9786c498563bdbddbcf21272896be819bc76e1442eacd"
+      },
+      "300": {
+        "colors": 12,
+        "image": "f3dc0dfa1e61cab028d9786c498563bdbddbcf21272896be819bc76e1442eacd"
+      },
+      "420": {
+        "colors": 12,
+        "image": "2b1ac31ee0d0918ec8e9e1fc0c17a182ee3abec86583c3506546be9c09c0361b"
+      },
+      "600": {
+        "colors": 12,
+        "image": "a7f76da7585e434691679bcc7faa65712bc17174b55198a9112da503dea4e7cf"
+      },
+      "780": {
+        "colors": 12,
+        "image": "a7f76da7585e434691679bcc7faa65712bc17174b55198a9112da503dea4e7cf"
+      },
+      "900": {
+        "colors": 2,
+        "image": "87c507c085c02c47ca7ecfaf3acc018f9340124b37e8fc35f7d4ffcc79b64151"
+      },
+      "1050": {
+        "colors": 11,
+        "image": "37184922481e191d27d7e3d2e2d9261ef1e4d84ed315582afb7f761fc7577f8c"
+      },
+      "1200": {
+        "colors": 11,
+        "image": "2bc3762f8f1d396000a9dac44152670b417a16242b973a57f41723959c9eec32"
+      },
+      "1320": {
+        "colors": 12,
+        "image": "afdc834d270aa2ca2da262dfd2f9285036d91516133b82f49199a5ffc0a2bc47"
+      },
+      "1500": {
+        "colors": 12,
+        "image": "36529889d817f690aba3f549e5018efcf48282eb1712636892c21005b46aa990"
+      },
+      "1800": {
+        "colors": 12,
+        "image": "7343afde4ec39e0b0c713644c6685ec680770a841e396cb982e81d01674b097d"
+      },
+      "2100": {
+        "colors": 10,
+        "image": "4450ba062ccd3d003da85b2c46acbc032dba68aec0e24595cf0e6f6aac7fc6c9"
+      },
+      "2400": {
+        "colors": 12,
+        "image": "7afcd2eea48b9c7ff38f9529694649b797989af93e1ee7b829acb09b61c2a867"
+      },
+      "3000": {
+        "colors": 2,
+        "image": "87c507c085c02c47ca7ecfaf3acc018f9340124b37e8fc35f7d4ffcc79b64151"
+      }
+    }
+  },
+  "diagnostic_views": {
+    "archive": {
+      "60": 1,
+      "300": 1,
+      "900": 1,
+      "1800": 1
+    },
+    "mirror32": {
+      "60": 8,
+      "300": 8,
+      "900": 1,
+      "1800": 1
+    },
+    "mapper1-with-trainer": {
+      "60": 9,
+      "300": 9,
+      "900": 3,
+      "1800": 4
+    },
+    "fixed-with-trainer": {
+      "60": 8,
+      "300": 4,
+      "900": 1,
+      "1800": 1
+    }
+  },
+  "references": [
+    "NES 2.0 XML Database by NewRisingSun: https://forums.nesdev.org/viewtopic.php?t=19940",
+    "Published retail PRG SHA1 F1B35EFDECC98F52A560B32ACB75EBD719CBC9DE; FFE F2020 PRG SHA1 2698730034E6F575C59AABE0EE87E48ECB85EB01; JY043 full CHR SHA1 426FDB89D3256F75124A49F48251F4575C9AF97F. Exact 32 KiB Gun Nac Japan comparison was independently performed on the supplied cartridge."
+  ],
+  "checks": "Evidence/documentation only. The runtime remains byte-identical to STARTUP093/094. Qualification inherited: 147/147 strict and optional-unlisted, 123 native PASS (2 out of scope), and 30/30 desktop regressions."
+}

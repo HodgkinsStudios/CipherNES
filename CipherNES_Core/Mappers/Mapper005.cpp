@@ -195,7 +195,7 @@ uint16_t Mapper005::chrBankForAddress(uint16_t addr, uint8_t source) const {
     // 4 KiB bank substitution still works in 8x8 mode. PPUDATA (LAST) never
     // receives this substitution.
     if (!extendedBg && source != CHR_SOURCE_LAST &&
-        (!ppuSubstitutionsEnabled() || !largeSpritesEnabled())) {
+        (!ppuSubstitutionsEnabled() || (!largeSpritesEnabled() && !legacyDemoRendering))) {
         selected = CHR_SOURCE_OBJ;
     }
 
@@ -664,7 +664,7 @@ void Mapper005::detectScanlineStart(uint16_t addr) {
         if (!inFrame) {
             inFrame = true;
             scanlineCounter = 0;
-            irqPending = false;
+            irqPending = legacyDemoRendering && irqTarget == 0;
         } else if (++scanlineCounter == 240u) {
             resetScanlineDetector();
         } else if (irqTarget != 0 && scanlineCounter == irqTarget) {

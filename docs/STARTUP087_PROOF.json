@@ -1,0 +1,140 @@
+{
+  "checkpoint": "STARTUP087",
+  "previous": "STARTUP086",
+  "counts": {
+    "strict_pass": 10094,
+    "proven_bad": 631,
+    "hardware_incompatible": 6,
+    "inconclusive": 47,
+    "graphics_fail": 5,
+    "actionable": 51,
+    "user_deferred": 1,
+    "total": 10783
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0064-000016",
+      "sha256": "034b6dc9d814f397b15f207bbf820f6bf856933e1575c9e3633091b43e0a4180",
+      "original_filename": "Peach's Nightmare - No Mercy (Beta) (SMB1 Hack).nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The original beta now reaches its legible Peach's Nightmare: No Mercy preview title, 1/2-player menu, and playable first level. A stale RAMBO-1 upper mapper nibble misdescribes a 32K fixed PRG/8K CHR board; the working sibling has the identical trainer and reset-vector set, and a reciprocal wrong-board control loses the picture just like the original. Native file and memory video/audio match the one-byte NROM header control at 16 samples through frame 3,000; desktop matches too."
+    }
+  ],
+  "evidence": {
+    "sibling": "af42f6f9fdb97fc43cebdadd94362c558c7543573473c841107f713a7e7316f2",
+    "trainer_sha256": "24394e8cb551d78713b0361c6c4e1e99ecc3df3eeb25d1e3d38f16de9452a666",
+    "PRG_CHR_geometry": "32 KiB PRG, 8 KiB CHR, original 512-byte trainer",
+    "reciprocal_control_16_samples_match": true,
+    "guard": [
+      "PASS file/memory identity, genuine NROM control, reset, save replay, opt-in independence, one-byte/header/appended data/NES2 negatives and reload isolation"
+    ],
+    "native_bus": "No writes into cartridge registers (8000–FFFF) over 34,000,000 PPU ticks on either normally operating NROM; both reset at $8000."
+  },
+  "guards": "The private NROM and sibling traces span 34 million PPU ticks each with no cartridge-register writes. The beta retains every trainer, PRG and CHR byte; a SHA-256 guard excludes every unrelated ROM.",
+  "normal_file_memory_hashes": [
+    {
+      "frame": 1,
+      "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+      "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+      "samples": 733
+    },
+    {
+      "frame": 60,
+      "framebuffer": "c6891075d1f748a477b222ab27ef339ae405dfac774dc666de934cbcdf6be45d",
+      "pcm": "84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096",
+      "samples": 44027
+    },
+    {
+      "frame": 180,
+      "framebuffer": "0a5a8b9d887269480aa61d09c54a499c5365ea4f8554b165a0e0431e84a6b58e",
+      "pcm": "d1a0fedee93bfc10b10c66642aa59734f3c12e0885868ac43b42ae7ecb5873b8",
+      "samples": 132082
+    },
+    {
+      "frame": 300,
+      "framebuffer": "d998a068590056723fd6234e1a2587bc9059198322b318922548d45c077417a9",
+      "pcm": "55b2723d15006eb5019ee1168006d4fe89a81ac001f52d3bd481480230f5a507",
+      "samples": 220137
+    },
+    {
+      "frame": 420,
+      "framebuffer": "aa7c607df4b72c338bc8a791350b9a56dbd2f66446510355ea372ca7dff8aea3",
+      "pcm": "993648d1b171c99c053f8fbd0f4cd1445dbd656d7632bb2ea2a2b2539bb37063",
+      "samples": 308192
+    },
+    {
+      "frame": 600,
+      "framebuffer": "bc09a57a31a44037a81f8fa8db08e460dbcc4435df7d6c1970f99ea6531b1824",
+      "pcm": "3fbd64a7dccca8fc4a2f5b6823dbde438174485a5eed8cd35a8884a9acd67068",
+      "samples": 440275
+    },
+    {
+      "frame": 780,
+      "framebuffer": "bc09a57a31a44037a81f8fa8db08e460dbcc4435df7d6c1970f99ea6531b1824",
+      "pcm": "cace9bc03512b934dd29045743bd2821ec762fc221e1e314adb5c4855167afcf",
+      "samples": 572357
+    },
+    {
+      "frame": 900,
+      "framebuffer": "8d67a1eb7408eb7388d7857d229f993a4b4deba8fb6f9ec157b9d3b2c5933699",
+      "pcm": "e5af4df98b001ba2564280fada3d408b9e5b79a0aa4d76f44acd6c93c8663371",
+      "samples": 660412
+    },
+    {
+      "frame": 1050,
+      "framebuffer": "0eb76f6af2d9bf05eddbcffa74072121b20fe7899ea4a60be3952ee16c474898",
+      "pcm": "1b22e6c1b1510daf64f1ccdd0a6482a526b3a2c17c0cae3f57fa9d6c4a45f49a",
+      "samples": 770481
+    },
+    {
+      "frame": 1200,
+      "framebuffer": "46a8972d685414b038cf0a0ba1f861c3c376c99549cdc29d5e755df5223a4122",
+      "pcm": "fac5198baf26e82084e4e3412cf8d03d8331016f68761665607e8b840c5152fe",
+      "samples": 880549
+    },
+    {
+      "frame": 1320,
+      "framebuffer": "46a8972d685414b038cf0a0ba1f861c3c376c99549cdc29d5e755df5223a4122",
+      "pcm": "b1b5ccc5ad50f81ada9167fe0a874890c737009397fd9a9be37b6bf107bff6ec",
+      "samples": 968604
+    },
+    {
+      "frame": 1500,
+      "framebuffer": "a2f405cd9c570f11c12813eab9faeb263f4f778b944811e254d85257d4855599",
+      "pcm": "da72fd320c56c865b2427c97a65bd7419878437c439f3e7d5a6ce3657dc2a627",
+      "samples": 1100687
+    },
+    {
+      "frame": 1800,
+      "framebuffer": "db22bf8e1828d513699d70dabb2d93a43f4f070ddde5a5addcc50d4489ebc190",
+      "pcm": "13ddcfecfd6f34d38da26bd9503249f2050985e77da4ef7691dc0972b167e242",
+      "samples": 1320824
+    },
+    {
+      "frame": 2100,
+      "framebuffer": "59c150ef86c57957c3f12e11165784fab0cc53dd1715f4259bfda2ff38eff487",
+      "pcm": "020da36256d21080d1d1535d9f27667f50d595b9d417cafbf0f2d07903ea839a",
+      "samples": 1540962
+    },
+    {
+      "frame": 2400,
+      "framebuffer": "b8060551ffcc00697330d0457036cba2803bc9dab4faf2b7b564df33cb6ac103",
+      "pcm": "b3f12372f4ff66d09c34421da4380967bfffe3d247383a29ebe9fc5b0563a15b",
+      "samples": 1761099
+    },
+    {
+      "frame": 3000,
+      "framebuffer": "0bb1e38d9251e11e5e4e54d3363303d59a52ffe98eac74c2ea506c461e210823",
+      "pcm": "22e432b48aec21dadbd058a52bd937c448442899c84ef8f4af3462dacbb594e2",
+      "samples": 2201374
+    }
+  ],
+  "desktop_png_sha256": "71efbdd5cb30cdb140b0c463526a8789dacc29513a154bbfe0125ab18601c615",
+  "regression": {
+    "strict": "147/147",
+    "optional_unlisted": "147/147; bit-identical frame and result RAM",
+    "native": "122, with 2 existing exclusions",
+    "desktop": "26/26"
+  }
+}

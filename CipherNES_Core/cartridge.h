@@ -23,6 +23,12 @@ public:
     Cartridge(const std::string& nesFilePath, const std::string& saveIdentityPath);
     ~Cartridge();
 
+    uint8_t compatibilityImageId() const { return compatibilityId; }
+    void selectLegacyDemoRendering(bool on);
+    void selectLogicalLastBank(bool on);
+    void selectHybridConversion(bool on);
+    void selectShenLongConversion(bool on);
+    void selectAssistedMapper15(bool on);
     bool imageValid() const { return valid; }
     CIPHERNES_RomLoadDiagnostic loadDiagnostic() const {
         if (valid) return {};
@@ -117,6 +123,7 @@ public:
     std::string mapperDebugText() const;
 
 private:
+    uint8_t compatibilityId = 0;
     friend class VsDualMachine;
     Cartridge(const Cartridge&) = default;
     bool loadStateInternal(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion);

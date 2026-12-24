@@ -1,0 +1,711 @@
+{
+  "checkpoint": "STARTUP025",
+  "parent_checkpoint": "STARTUP024",
+  "parent_source_sha256": "2a0e723824a957d994d50a185a2bae427ba0d7bb48fb92582385ca029a42bd2e",
+  "verdict_changes": [
+    {
+      "stable_id": "M0002-000278",
+      "original_filename": "Dragon Quest II (J) [a1].nes",
+      "sha256": "1931cea700e5776a998084e712d5acef205054468d2108e8e407e29433d260b7",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Exact archived program replaces the documented acknowledge instruction at IRQ vector $C49D with RTI. Two ordinary cold profiles agreed. Untouched hardware path accumulated 927,525 IRQ-vector reads and zero frame-IRQ acknowledgements in 420 frames, leaving startup blank. A known exact same-family control took 414 vector reads, acknowledged 414 and rendered 8,203 non-background pixels. Replacing only its first IRQ instruction with this archive’s RTI reproduced 946,706 repeated IRQ vectors, zero acknowledgements and an entirely blank display. A separate in-memory BIT $4015 counterfactual reduced the original to 414 vector reads (frame count observed, normal title route through actual relevant input; extended game not certified). This verifies a fault in the immutable stored program, not an unsupported emulator hypothesis or ROM-loader fix."
+    },
+    {
+      "stable_id": "M0003-000163",
+      "original_filename": "Dragon Quest (J) [b2].nes",
+      "sha256": "3f791607660beef541ca0eae5f7df386fec62fb2be6a2956880b14e150cd78b9",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Exact archived program replaces the documented acknowledge instruction at IRQ vector $F2BB with RTI. Two ordinary cold profiles agreed. Untouched hardware path accumulated 928,013 IRQ-vector reads and zero frame-IRQ acknowledgements in 420 frames, leaving startup blank. A known exact same-family control took 416 vector reads, acknowledged 416 and rendered 6,887 non-background pixels. Replacing only its first IRQ instruction with this archive’s RTI reproduced 931,390 repeated IRQ vectors, zero acknowledgements and an entirely blank display. A separate in-memory BIT $4015 counterfactual reduced the original to 416 vector reads (frame count observed, normal title route through actual relevant input; extended game not certified). This verifies a fault in the immutable stored program, not an unsupported emulator hypothesis or ROM-loader fix."
+    },
+    {
+      "stable_id": "M0000-001284",
+      "original_filename": "Portopia Renzoku Satsujin Jiken (J) [h1].nes",
+      "sha256": "ba119a0f69556f8109ef717d31e73ce48f553fd092ccb6ac300cdd1c29aa93e5",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Exact archived program replaces the documented acknowledge instruction at IRQ vector $FCA8 with RTI. Two ordinary cold profiles agreed. Untouched hardware path accumulated 955,980 IRQ-vector reads and zero frame-IRQ acknowledgements in 420 frames, leaving startup blank. A known exact same-family control took 417 vector reads, acknowledged 417 and rendered 15,221 non-background pixels. Replacing only its first IRQ instruction with this archive’s RTI reproduced 955,980 repeated IRQ vectors, zero acknowledgements and an entirely blank display. A separate in-memory BIT $4015 counterfactual reduced the original to 252 vector reads (the inverse resolves the interrupt storm but is not a working image, because the archive changes additional handler bytes). This verifies a fault in the immutable stored program, not an unsupported emulator hypothesis or ROM-loader fix."
+    },
+    {
+      "stable_id": "M0000-001286",
+      "original_filename": "Portopia Renzoku Satsujin Jiken (J) [h3].nes",
+      "sha256": "75cf874ba0c347e6a213f3c7e8b0d8c798c55ade1d0d6e4fc3b730fafedd869c",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Exact archived program replaces the documented acknowledge instruction at IRQ vector $FCA8 with RTI. Two ordinary cold profiles agreed. Untouched hardware path accumulated 955,980 IRQ-vector reads and zero frame-IRQ acknowledgements in 420 frames, leaving startup blank. A known exact same-family control took 417 vector reads, acknowledged 417 and rendered 15,221 non-background pixels. Replacing only its first IRQ instruction with this archive’s RTI reproduced 955,980 repeated IRQ vectors, zero acknowledgements and an entirely blank display. A separate in-memory BIT $4015 counterfactual reduced the original to 252 vector reads (the inverse resolves the interrupt storm but is not a working image, because the archive changes additional handler bytes). This verifies a fault in the immutable stored program, not an unsupported emulator hypothesis or ROM-loader fix."
+    },
+    {
+      "stable_id": "M0245-000013",
+      "original_filename": "Yong Zhe Dou E Long - Dragon Quest V (As) [b1].nes",
+      "sha256": "e4095284b3554073f5707010cf246ceeeb5c0aa61d3816f2b05581809e2165d3",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This exact archive is labeled as a Dragon Quest V variant and declares mapper 245, but every one of its 262,144 PRG bytes matches the first half of the independently catalogued 524,288-byte Dragon Quest IV Japan Rev A HVC-SUROM chip. The retained working comparator contains the full chip, matching MAME CRC 0794f2a5 and SHA-1 4f5c643e6b2c960c3a9e010cb76499aed8408a7a. The distinct second half (262,144 missing bytes) is absent altogether. Ordinary file and metadata-only input controls remain blank/silent, while the full known chip starts normally. Proven truncated/wrong archived image; do not alter mapper or supply missing program bytes."
+    }
+  ],
+  "unchanged_core_qualification": {
+    "AccuracyCoin": [
+      147,
+      147,
+      0
+    ],
+    "assertion_enabled_native": 124,
+    "SDL_virtual_desktop": 18,
+    "method": "Same complete previously qualified core and desktop source, verified member-by-member. No core files changed. An unnecessary full AccuracyCoin repeat was not run."
+  },
+  "hardware_references": {
+    "APU_frame_irq_acknowledge": "https://www.nesdev.org/wiki/APU_registers",
+    "IRQ_signal_and_vector": "https://www.nesdev.org/wiki/IRQ",
+    "MAME_Dragon_Quest_IV_Japan_Rev_A_HVC_SUROM": "https://raw.githubusercontent.com/mamedev/mame/master/hash/nes.xml"
+  },
+  "IRQ_causality": {
+    "M0002-000278": {
+      "control": "M0002-000280",
+      "actual_fault": "C49D",
+      "same_normal_failure_in_two_cold_profiles": [
+        [
+          "frame,180,c509,0",
+          "summary,c06f,176,176,0,0,0,0000,353,2051,0",
+          "vector,fffe,9d,389818,533703,6,180",
+          "vector,ffff,c4,389818,533706,6,180"
+        ],
+        [
+          "frame,180,c509,0",
+          "summary,c06f,176,176,0,0,0,0000,353,2051,0",
+          "vector,fffe,9d,389818,533703,6,180",
+          "vector,ffff,c4,389818,533706,6,180"
+        ]
+      ],
+      "numeric_control_trace": {
+        "M0002-000278/untouched": {
+          "id": "M0002-000278",
+          "sha256": "1931cea700e5776a998084e712d5acef205054468d2108e8e407e29433d260b7",
+          "exit": 0,
+          "observer_sha256": "6f8bb7743613aaf6f02550fc2f5894a26e6a03b224799dccac3198ece877fe5c",
+          "role": "original",
+          "route": "untouched",
+          "irq_handler_address": "c49d",
+          "numeric_trace": [
+            "handler,c49d,immutable_file_offset,115885,original_opcode,40,diagnostic_effective_opcode,40,cold,0",
+            "mark,1,c4c7,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,3,c4e7,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,4,c368,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,118,irqcfg,0,nonbg_pixels,0",
+            "mark,8,c49e,irq_vec_count,4461,status_reads,0,flag_acks,0,ppu_data_writes,2051,irqcfg,1,nonbg_pixels,0",
+            "mark,30,c509,irq_vec_count,53755,status_reads,0,flag_acks,0,ppu_data_writes,2051,irqcfg,1,nonbg_pixels,0",
+            "mark,130,c509,irq_vec_count,277802,status_reads,0,flag_acks,0,ppu_data_writes,2051,irqcfg,1,nonbg_pixels,0",
+            "mark,300,c509,irq_vec_count,658668,status_reads,0,flag_acks,0,ppu_data_writes,2051,irqcfg,1,nonbg_pixels,0",
+            "mark,360,c49e,irq_vec_count,793097,status_reads,0,flag_acks,0,ppu_data_writes,2051,irqcfg,1,nonbg_pixels,0",
+            "mark,420,c509,irq_vec_count,927525,status_reads,0,flag_acks,0,ppu_data_writes,2051,irqcfg,1,nonbg_pixels,0",
+            "vector_target,c49d,firstIRQframe,6,firstRealFlagAckframe,0"
+          ],
+          "frames": {
+            "f130": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "f300": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "f360": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "f420": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18"
+          }
+        },
+        "M0002-000278/one-byte-counterfactual": {
+          "id": "M0002-000278",
+          "sha256": "1931cea700e5776a998084e712d5acef205054468d2108e8e407e29433d260b7",
+          "exit": 0,
+          "observer_sha256": "6f8bb7743613aaf6f02550fc2f5894a26e6a03b224799dccac3198ece877fe5c",
+          "role": "original",
+          "route": "one-byte-counterfactual",
+          "irq_handler_address": "c49d",
+          "numeric_trace": [
+            "handler,c49d,immutable_file_offset,115885,original_opcode,40,diagnostic_effective_opcode,2c,cold,0",
+            "mark,1,c4c7,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,3,c4e7,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,4,c368,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,118,irqcfg,0,nonbg_pixels,0",
+            "mark,8,80b9,irq_vec_count,3,status_reads,3,flag_acks,3,ppu_data_writes,2085,irqcfg,1,nonbg_pixels,0",
+            "mark,30,c0e8,irq_vec_count,24,status_reads,24,flag_acks,24,ppu_data_writes,4283,irqcfg,1,nonbg_pixels,0",
+            "mark,130,c0e8,irq_vec_count,124,status_reads,124,flag_acks,124,ppu_data_writes,8279,irqcfg,1,nonbg_pixels,366",
+            "mark,300,b8fd,irq_vec_count,294,status_reads,294,flag_acks,294,ppu_data_writes,11009,irqcfg,1,nonbg_pixels,5094",
+            "mark,360,c2ba,irq_vec_count,354,status_reads,354,flag_acks,354,ppu_data_writes,11315,irqcfg,1,nonbg_pixels,8203",
+            "mark,420,c2b9,irq_vec_count,414,status_reads,414,flag_acks,414,ppu_data_writes,11503,irqcfg,1,nonbg_pixels,8203",
+            "vector_target,c49d,firstIRQframe,6,firstRealFlagAckframe,6"
+          ],
+          "frames": {
+            "f130": "3d8360ac08b4293c0fe80d5e2b1f56d4c2c4594766db5d7883ea30724da99085",
+            "f300": "3f7312e7da1a0b7c6ce0a51e48af8d2ca4435256b7289bc9b5660fd1d928300e",
+            "f360": "655535c72559e5ec0d433f41280f07f2d9b0f3b70a35e4f8c3fdf470a938f1fb",
+            "f420": "655535c72559e5ec0d433f41280f07f2d9b0f3b70a35e4f8c3fdf470a938f1fb"
+          }
+        },
+        "M0002-000280/untouched": {
+          "id": "M0002-000280",
+          "sha256": "6ce93be054d4d48b268510dc939681bddd4b9a7f360aac6fb693f899a95b86ac",
+          "exit": 0,
+          "observer_sha256": "6f8bb7743613aaf6f02550fc2f5894a26e6a03b224799dccac3198ece877fe5c",
+          "role": "control",
+          "route": "untouched",
+          "irq_handler_address": "c49d",
+          "numeric_trace": [
+            "handler,c49d,immutable_file_offset,115885,original_opcode,2c,diagnostic_effective_opcode,2c,cold,0",
+            "mark,1,c4c7,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,3,c4e7,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,4,c367,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,184,irqcfg,0,nonbg_pixels,0",
+            "mark,8,c0e8,irq_vec_count,3,status_reads,3,flag_acks,3,ppu_data_writes,2085,irqcfg,1,nonbg_pixels,0",
+            "mark,30,804d,irq_vec_count,25,status_reads,25,flag_acks,25,ppu_data_writes,4283,irqcfg,1,nonbg_pixels,0",
+            "mark,130,c0e8,irq_vec_count,124,status_reads,124,flag_acks,124,ppu_data_writes,8279,irqcfg,1,nonbg_pixels,366",
+            "mark,300,b907,irq_vec_count,294,status_reads,294,flag_acks,294,ppu_data_writes,11009,irqcfg,1,nonbg_pixels,5094",
+            "mark,360,c0e9,irq_vec_count,354,status_reads,354,flag_acks,354,ppu_data_writes,11315,irqcfg,1,nonbg_pixels,8203",
+            "mark,420,c0ea,irq_vec_count,414,status_reads,414,flag_acks,414,ppu_data_writes,11503,irqcfg,1,nonbg_pixels,8203",
+            "vector_target,c49d,firstIRQframe,6,firstRealFlagAckframe,6"
+          ],
+          "frames": {
+            "f130": "3d8360ac08b4293c0fe80d5e2b1f56d4c2c4594766db5d7883ea30724da99085",
+            "f300": "3f7312e7da1a0b7c6ce0a51e48af8d2ca4435256b7289bc9b5660fd1d928300e",
+            "f360": "655535c72559e5ec0d433f41280f07f2d9b0f3b70a35e4f8c3fdf470a938f1fb",
+            "f420": "655535c72559e5ec0d433f41280f07f2d9b0f3b70a35e4f8c3fdf470a938f1fb"
+          }
+        },
+        "M0002-000280/one-byte-counterfactual": {
+          "id": "M0002-000280",
+          "sha256": "6ce93be054d4d48b268510dc939681bddd4b9a7f360aac6fb693f899a95b86ac",
+          "exit": 0,
+          "observer_sha256": "6f8bb7743613aaf6f02550fc2f5894a26e6a03b224799dccac3198ece877fe5c",
+          "role": "control",
+          "route": "one-byte-counterfactual",
+          "irq_handler_address": "c49d",
+          "numeric_trace": [
+            "handler,c49d,immutable_file_offset,115885,original_opcode,2c,diagnostic_effective_opcode,40,cold,0",
+            "mark,1,c4c7,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,3,c4e7,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,4,c367,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,184,irqcfg,0,nonbg_pixels,0",
+            "mark,8,c509,irq_vec_count,4668,status_reads,0,flag_acks,0,ppu_data_writes,2051,irqcfg,1,nonbg_pixels,0",
+            "mark,30,c509,irq_vec_count,54971,status_reads,0,flag_acks,0,ppu_data_writes,2051,irqcfg,1,nonbg_pixels,0",
+            "mark,130,c509,irq_vec_count,283621,status_reads,0,flag_acks,0,ppu_data_writes,2051,irqcfg,1,nonbg_pixels,0",
+            "mark,300,c509,irq_vec_count,672326,status_reads,0,flag_acks,0,ppu_data_writes,2051,irqcfg,1,nonbg_pixels,0",
+            "mark,360,c509,irq_vec_count,809516,status_reads,0,flag_acks,0,ppu_data_writes,2051,irqcfg,1,nonbg_pixels,0",
+            "mark,420,c509,irq_vec_count,946706,status_reads,0,flag_acks,0,ppu_data_writes,2051,irqcfg,1,nonbg_pixels,0",
+            "vector_target,c49d,firstIRQframe,6,firstRealFlagAckframe,0"
+          ],
+          "frames": {
+            "f130": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "f300": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "f360": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "f420": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18"
+          }
+        }
+      }
+    },
+    "M0003-000163": {
+      "control": "M0003-000160",
+      "actual_fault": "F2BB",
+      "same_normal_failure_in_two_cold_profiles": [
+        [
+          "frame,180,f2bc,0",
+          "summary,ab30,178,178,0,0,0,0000,0,0,0",
+          "vector,fffe,bb,392693,352587,4,180",
+          "vector,ffff,f2,392693,352590,4,180"
+        ],
+        [
+          "frame,180,f2bc,0",
+          "summary,ab30,178,178,0,0,0,0000,0,0,0",
+          "vector,fffe,bb,392693,352587,4,180",
+          "vector,ffff,f2,392693,352590,4,180"
+        ]
+      ],
+      "numeric_control_trace": {
+        "M0003-000163/untouched": {
+          "id": "M0003-000163",
+          "sha256": "3f791607660beef541ca0eae5f7df386fec62fb2be6a2956880b14e150cd78b9",
+          "exit": 0,
+          "observer_sha256": "6f8bb7743613aaf6f02550fc2f5894a26e6a03b224799dccac3198ece877fe5c",
+          "role": "original",
+          "route": "untouched",
+          "irq_handler_address": "f2bb",
+          "numeric_trace": [
+            "handler,f2bb,immutable_file_offset,29387,original_opcode,40,diagnostic_effective_opcode,40,cold,0",
+            "mark,1,c792,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,3,b272,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,4,c7ac,irq_vec_count,123,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,8,c7ac,irq_vec_count,9051,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,30,c7ac,irq_vec_count,58122,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,130,c7ac,irq_vec_count,281169,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,300,c7ac,irq_vec_count,660356,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,360,f2bc,irq_vec_count,794185,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,420,c7ac,irq_vec_count,928013,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "vector_target,f2bb,firstIRQframe,4,firstRealFlagAckframe,0"
+          ],
+          "frames": {
+            "f130": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f300": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f360": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f420": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+          }
+        },
+        "M0003-000163/one-byte-counterfactual": {
+          "id": "M0003-000163",
+          "sha256": "3f791607660beef541ca0eae5f7df386fec62fb2be6a2956880b14e150cd78b9",
+          "exit": 0,
+          "observer_sha256": "6f8bb7743613aaf6f02550fc2f5894a26e6a03b224799dccac3198ece877fe5c",
+          "role": "original",
+          "route": "one-byte-counterfactual",
+          "irq_handler_address": "f2bb",
+          "numeric_trace": [
+            "handler,f2bb,immutable_file_offset,29387,original_opcode,40,diagnostic_effective_opcode,2c,cold,0",
+            "mark,1,c792,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,3,b272,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,4,f134,irq_vec_count,1,status_reads,1,flag_acks,1,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,8,f2c9,irq_vec_count,5,status_reads,5,flag_acks,5,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,30,abc2,irq_vec_count,27,status_reads,27,flag_acks,27,ppu_data_writes,608,irqcfg,1,nonbg_pixels,0",
+            "mark,130,b8e3,irq_vec_count,126,status_reads,126,flag_acks,126,ppu_data_writes,1073,irqcfg,1,nonbg_pixels,5093",
+            "mark,300,b0dc,irq_vec_count,296,status_reads,296,flag_acks,296,ppu_data_writes,1073,irqcfg,1,nonbg_pixels,5093",
+            "mark,360,041d,irq_vec_count,356,status_reads,356,flag_acks,356,ppu_data_writes,1091,irqcfg,1,nonbg_pixels,6887",
+            "mark,420,0425,irq_vec_count,416,status_reads,416,flag_acks,416,ppu_data_writes,1091,irqcfg,1,nonbg_pixels,6887",
+            "vector_target,f2bb,firstIRQframe,4,firstRealFlagAckframe,4"
+          ],
+          "frames": {
+            "f130": "c910f5d40a2226a7beb64074e4edfdfe00a7ba29eb495104c6f366f4057389c8",
+            "f300": "c910f5d40a2226a7beb64074e4edfdfe00a7ba29eb495104c6f366f4057389c8",
+            "f360": "1a5a6826b5f0c622972464e9a5072d0f3198006623954ace7d2b21904b07eba7",
+            "f420": "6bcb3dbd081422c389ab219027d728d018e50ad8921521b4307e1272ce7f42f6"
+          }
+        },
+        "M0003-000160/untouched": {
+          "id": "M0003-000160",
+          "sha256": "1073b9ada4aa630cf576fa4215718512a79a5561f99332571371e2e26f1ea9e4",
+          "exit": 0,
+          "observer_sha256": "6f8bb7743613aaf6f02550fc2f5894a26e6a03b224799dccac3198ece877fe5c",
+          "role": "control",
+          "route": "untouched",
+          "irq_handler_address": "f2bb",
+          "numeric_trace": [
+            "handler,f2bb,immutable_file_offset,29387,original_opcode,2c,diagnostic_effective_opcode,2c,cold,0",
+            "mark,1,c792,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,3,b271,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,4,f135,irq_vec_count,1,status_reads,1,flag_acks,1,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,8,f322,irq_vec_count,5,status_reads,5,flag_acks,5,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,30,abab,irq_vec_count,27,status_reads,27,flag_acks,27,ppu_data_writes,608,irqcfg,1,nonbg_pixels,0",
+            "mark,130,b8e9,irq_vec_count,126,status_reads,126,flag_acks,126,ppu_data_writes,1073,irqcfg,1,nonbg_pixels,5093",
+            "mark,300,b8cb,irq_vec_count,296,status_reads,296,flag_acks,296,ppu_data_writes,1073,irqcfg,1,nonbg_pixels,5093",
+            "mark,360,0420,irq_vec_count,356,status_reads,356,flag_acks,356,ppu_data_writes,1091,irqcfg,1,nonbg_pixels,6887",
+            "mark,420,0420,irq_vec_count,416,status_reads,416,flag_acks,416,ppu_data_writes,1091,irqcfg,1,nonbg_pixels,6887",
+            "vector_target,f2bb,firstIRQframe,4,firstRealFlagAckframe,4"
+          ],
+          "frames": {
+            "f130": "c910f5d40a2226a7beb64074e4edfdfe00a7ba29eb495104c6f366f4057389c8",
+            "f300": "c910f5d40a2226a7beb64074e4edfdfe00a7ba29eb495104c6f366f4057389c8",
+            "f360": "1a5a6826b5f0c622972464e9a5072d0f3198006623954ace7d2b21904b07eba7",
+            "f420": "6bcb3dbd081422c389ab219027d728d018e50ad8921521b4307e1272ce7f42f6"
+          }
+        },
+        "M0003-000160/one-byte-counterfactual": {
+          "id": "M0003-000160",
+          "sha256": "1073b9ada4aa630cf576fa4215718512a79a5561f99332571371e2e26f1ea9e4",
+          "exit": 0,
+          "observer_sha256": "6f8bb7743613aaf6f02550fc2f5894a26e6a03b224799dccac3198ece877fe5c",
+          "role": "control",
+          "route": "one-byte-counterfactual",
+          "irq_handler_address": "f2bb",
+          "numeric_trace": [
+            "handler,f2bb,immutable_file_offset,29387,original_opcode,2c,diagnostic_effective_opcode,40,cold,0",
+            "mark,1,c792,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,3,b271,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,4,f2bc,irq_vec_count,125,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,8,c7ac,irq_vec_count,9079,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,30,f2bc,irq_vec_count,58329,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,130,f2bc,irq_vec_count,282191,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,300,c7ac,irq_vec_count,662756,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,360,c7ac,irq_vec_count,797073,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,420,c7ac,irq_vec_count,931390,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "vector_target,f2bb,firstIRQframe,4,firstRealFlagAckframe,0"
+          ],
+          "frames": {
+            "f130": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f300": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f360": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f420": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+          }
+        }
+      }
+    },
+    "M0000-001284": {
+      "control": "M0000-001285",
+      "actual_fault": "FCA8",
+      "same_normal_failure_in_two_cold_profiles": [
+        [
+          "frame,180,fca9,0",
+          "summary,0000,0,0,0,0,0,0000,0,0,0",
+          "vector,fffe,a8,406183,240447,3,180",
+          "vector,ffff,fc,406183,240450,3,180"
+        ],
+        [
+          "frame,180,fca9,0",
+          "summary,0000,0,0,0,0,0,0000,0,0,0",
+          "vector,fffe,a8,406183,240447,3,180",
+          "vector,ffff,fc,406183,240450,3,180"
+        ]
+      ],
+      "numeric_control_trace": {
+        "M0000-001284/untouched": {
+          "id": "M0000-001284",
+          "sha256": "ba119a0f69556f8109ef717d31e73ce48f553fd092ccb6ac300cdd1c29aa93e5",
+          "exit": 0,
+          "observer_sha256": "308c3dbd6ac2ad0f95ee445ec60b561c36307b4867cf843e011f90bb4efdb2a7",
+          "role": "original",
+          "route": "untouched",
+          "irq_handler_address": "fca8",
+          "numeric_trace": [
+            "handler,fca8,immutable_file_offset,31928,original_opcode,40,diagnostic_effective_opcode,40,cold,0",
+            "mark,1,e37e,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,3,fca8,irq_vec_count,708,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,4,e32f,irq_vec_count,2998,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,8,fca9,irq_vec_count,12162,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,30,fca9,irq_vec_count,62560,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,130,fca9,irq_vec_count,291642,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,300,e32f,irq_vec_count,681081,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,360,e32f,irq_vec_count,818531,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,420,fca9,irq_vec_count,955980,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "vector_target,fca8,firstIRQframe,3,firstRealFlagAckframe,0"
+          ],
+          "frames": {
+            "f130": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f300": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f360": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f420": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+          }
+        },
+        "M0000-001284/one-byte-counterfactual": {
+          "id": "M0000-001284",
+          "sha256": "ba119a0f69556f8109ef717d31e73ce48f553fd092ccb6ac300cdd1c29aa93e5",
+          "exit": 0,
+          "observer_sha256": "308c3dbd6ac2ad0f95ee445ec60b561c36307b4867cf843e011f90bb4efdb2a7",
+          "role": "original",
+          "route": "one-byte-counterfactual",
+          "irq_handler_address": "fca8",
+          "numeric_trace": [
+            "handler,fca8,immutable_file_offset,31928,original_opcode,40,diagnostic_effective_opcode,2c,cold,0",
+            "mark,1,e37e,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,3,fcc5,irq_vec_count,64,status_reads,64,flag_acks,1,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,4,ff05,irq_vec_count,252,status_reads,250,flag_acks,2,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,8,ff05,irq_vec_count,252,status_reads,250,flag_acks,2,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,30,ff05,irq_vec_count,252,status_reads,250,flag_acks,2,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,130,ff05,irq_vec_count,252,status_reads,250,flag_acks,2,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,300,ff05,irq_vec_count,252,status_reads,250,flag_acks,2,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,360,ff05,irq_vec_count,252,status_reads,250,flag_acks,2,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,420,ff05,irq_vec_count,252,status_reads,250,flag_acks,2,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "vector_target,fca8,firstIRQframe,3,firstRealFlagAckframe,3"
+          ],
+          "frames": {
+            "f130": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f300": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f360": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f420": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+          }
+        },
+        "M0000-001285/untouched": {
+          "id": "M0000-001285",
+          "sha256": "eb3d0abf3554e2e94f4ff890b5f8544b58728942c2f5b4b3a8cacdbd0f29b0fe",
+          "exit": 0,
+          "observer_sha256": "6f8bb7743613aaf6f02550fc2f5894a26e6a03b224799dccac3198ece877fe5c",
+          "role": "control",
+          "route": "untouched",
+          "irq_handler_address": "fca8",
+          "numeric_trace": [
+            "handler,fca8,immutable_file_offset,31928,original_opcode,2c,diagnostic_effective_opcode,2c,cold,0",
+            "mark,1,e37e,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,3,ce02,irq_vec_count,1,status_reads,2,flag_acks,1,ppu_data_writes,659,irqcfg,1,nonbg_pixels,0",
+            "mark,4,e37f,irq_vec_count,2,status_reads,4,flag_acks,2,ppu_data_writes,2112,irqcfg,1,nonbg_pixels,0",
+            "mark,8,cd4f,irq_vec_count,6,status_reads,12,flag_acks,6,ppu_data_writes,2402,irqcfg,1,nonbg_pixels,14982",
+            "mark,30,e3d7,irq_vec_count,28,status_reads,56,flag_acks,28,ppu_data_writes,2402,irqcfg,1,nonbg_pixels,14982",
+            "mark,130,e3d8,irq_vec_count,128,status_reads,256,flag_acks,128,ppu_data_writes,2402,irqcfg,1,nonbg_pixels,14982",
+            "mark,300,d0f2,irq_vec_count,297,status_reads,594,flag_acks,297,ppu_data_writes,2408,irqcfg,1,nonbg_pixels,15024",
+            "mark,360,d0f6,irq_vec_count,357,status_reads,714,flag_acks,357,ppu_data_writes,2415,irqcfg,1,nonbg_pixels,15127",
+            "mark,420,d0f4,irq_vec_count,417,status_reads,834,flag_acks,417,ppu_data_writes,2423,irqcfg,1,nonbg_pixels,15221",
+            "vector_target,fca8,firstIRQframe,3,firstRealFlagAckframe,3"
+          ],
+          "frames": {
+            "f130": "a98435614f20bdb98f652e02cf275a5f3d70ad2fe0518d505958bc67183f185c",
+            "f300": "15dc6ac90c4e914eeabd60b7239faf1650d633fe8effb4f54cabd4fb785293e0",
+            "f360": "ea8157144a38d1956491f6ebeb012e10c0ebbe05c60c420fb960151419616f93",
+            "f420": "df7d7211a791d7c29c3203502d36dcdfcbcfd686c290acde6bb28a60dc6aee7a"
+          }
+        },
+        "M0000-001285/one-byte-counterfactual": {
+          "id": "M0000-001285",
+          "sha256": "eb3d0abf3554e2e94f4ff890b5f8544b58728942c2f5b4b3a8cacdbd0f29b0fe",
+          "exit": 0,
+          "observer_sha256": "6f8bb7743613aaf6f02550fc2f5894a26e6a03b224799dccac3198ece877fe5c",
+          "role": "control",
+          "route": "one-byte-counterfactual",
+          "irq_handler_address": "fca8",
+          "numeric_trace": [
+            "handler,fca8,immutable_file_offset,31928,original_opcode,2c,diagnostic_effective_opcode,40,cold,0",
+            "mark,1,e37e,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,3,fca8,irq_vec_count,708,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,4,e32f,irq_vec_count,2998,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,8,fca9,irq_vec_count,12162,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,30,fca9,irq_vec_count,62560,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,130,fca9,irq_vec_count,291642,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,300,e32f,irq_vec_count,681081,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,360,e32f,irq_vec_count,818531,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,420,fca9,irq_vec_count,955980,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "vector_target,fca8,firstIRQframe,3,firstRealFlagAckframe,0"
+          ],
+          "frames": {
+            "f130": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f300": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f360": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f420": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+          }
+        }
+      }
+    },
+    "M0000-001286": {
+      "control": "M0000-001287",
+      "actual_fault": "FCA8",
+      "same_normal_failure_in_two_cold_profiles": [
+        [
+          "frame,180,fca9,0",
+          "summary,0000,0,0,0,0,0,0000,0,0,0",
+          "vector,fffe,a8,406183,240447,3,180",
+          "vector,ffff,fc,406183,240450,3,180"
+        ],
+        [
+          "frame,180,fca9,0",
+          "summary,0000,0,0,0,0,0,0000,0,0,0",
+          "vector,fffe,a8,406183,240447,3,180",
+          "vector,ffff,fc,406183,240450,3,180"
+        ]
+      ],
+      "numeric_control_trace": {
+        "M0000-001286/untouched": {
+          "id": "M0000-001286",
+          "sha256": "75cf874ba0c347e6a213f3c7e8b0d8c798c55ade1d0d6e4fc3b730fafedd869c",
+          "exit": 0,
+          "observer_sha256": "308c3dbd6ac2ad0f95ee445ec60b561c36307b4867cf843e011f90bb4efdb2a7",
+          "role": "original",
+          "route": "untouched",
+          "irq_handler_address": "fca8",
+          "numeric_trace": [
+            "handler,fca8,immutable_file_offset,31928,original_opcode,40,diagnostic_effective_opcode,40,cold,0",
+            "mark,1,e37e,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,3,fca8,irq_vec_count,708,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,4,e32f,irq_vec_count,2998,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,8,fca9,irq_vec_count,12162,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,30,fca9,irq_vec_count,62560,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,130,fca9,irq_vec_count,291642,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,300,e32f,irq_vec_count,681081,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,360,e32f,irq_vec_count,818531,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,420,fca9,irq_vec_count,955980,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "vector_target,fca8,firstIRQframe,3,firstRealFlagAckframe,0"
+          ],
+          "frames": {
+            "f130": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f300": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f360": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f420": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+          }
+        },
+        "M0000-001286/one-byte-counterfactual": {
+          "id": "M0000-001286",
+          "sha256": "75cf874ba0c347e6a213f3c7e8b0d8c798c55ade1d0d6e4fc3b730fafedd869c",
+          "exit": 0,
+          "observer_sha256": "308c3dbd6ac2ad0f95ee445ec60b561c36307b4867cf843e011f90bb4efdb2a7",
+          "role": "original",
+          "route": "one-byte-counterfactual",
+          "irq_handler_address": "fca8",
+          "numeric_trace": [
+            "handler,fca8,immutable_file_offset,31928,original_opcode,40,diagnostic_effective_opcode,2c,cold,0",
+            "mark,1,e37e,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,3,fcc5,irq_vec_count,64,status_reads,64,flag_acks,1,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,4,ff05,irq_vec_count,252,status_reads,250,flag_acks,2,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,8,ff05,irq_vec_count,252,status_reads,250,flag_acks,2,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,30,ff05,irq_vec_count,252,status_reads,250,flag_acks,2,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,130,ff05,irq_vec_count,252,status_reads,250,flag_acks,2,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,300,ff05,irq_vec_count,252,status_reads,250,flag_acks,2,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,360,ff05,irq_vec_count,252,status_reads,250,flag_acks,2,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,420,ff05,irq_vec_count,252,status_reads,250,flag_acks,2,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "vector_target,fca8,firstIRQframe,3,firstRealFlagAckframe,3"
+          ],
+          "frames": {
+            "f130": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f300": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f360": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f420": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+          }
+        },
+        "M0000-001287/untouched": {
+          "id": "M0000-001287",
+          "sha256": "fbb85d0baf543e4d492ed74a95b28c3d7f51849d09a053ce6dcfe9a9ef07ec16",
+          "exit": 0,
+          "observer_sha256": "308c3dbd6ac2ad0f95ee445ec60b561c36307b4867cf843e011f90bb4efdb2a7",
+          "role": "control",
+          "route": "untouched",
+          "irq_handler_address": "fca8",
+          "numeric_trace": [
+            "handler,fca8,immutable_file_offset,31928,original_opcode,2c,diagnostic_effective_opcode,2c,cold,0",
+            "mark,1,e37e,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,3,ce02,irq_vec_count,1,status_reads,2,flag_acks,1,ppu_data_writes,659,irqcfg,1,nonbg_pixels,0",
+            "mark,4,e37f,irq_vec_count,2,status_reads,4,flag_acks,2,ppu_data_writes,2112,irqcfg,1,nonbg_pixels,0",
+            "mark,8,cd4f,irq_vec_count,6,status_reads,12,flag_acks,6,ppu_data_writes,2402,irqcfg,1,nonbg_pixels,14982",
+            "mark,30,e3d7,irq_vec_count,28,status_reads,56,flag_acks,28,ppu_data_writes,2402,irqcfg,1,nonbg_pixels,14982",
+            "mark,130,e3d8,irq_vec_count,128,status_reads,256,flag_acks,128,ppu_data_writes,2402,irqcfg,1,nonbg_pixels,14982",
+            "mark,300,d0f2,irq_vec_count,297,status_reads,594,flag_acks,297,ppu_data_writes,2408,irqcfg,1,nonbg_pixels,15024",
+            "mark,360,d0f6,irq_vec_count,357,status_reads,714,flag_acks,357,ppu_data_writes,2415,irqcfg,1,nonbg_pixels,15127",
+            "mark,420,d0f4,irq_vec_count,417,status_reads,834,flag_acks,417,ppu_data_writes,2423,irqcfg,1,nonbg_pixels,15221",
+            "vector_target,fca8,firstIRQframe,3,firstRealFlagAckframe,3"
+          ],
+          "frames": {
+            "f130": "a98435614f20bdb98f652e02cf275a5f3d70ad2fe0518d505958bc67183f185c",
+            "f300": "15dc6ac90c4e914eeabd60b7239faf1650d633fe8effb4f54cabd4fb785293e0",
+            "f360": "ea8157144a38d1956491f6ebeb012e10c0ebbe05c60c420fb960151419616f93",
+            "f420": "df7d7211a791d7c29c3203502d36dcdfcbcfd686c290acde6bb28a60dc6aee7a"
+          }
+        },
+        "M0000-001287/one-byte-counterfactual": {
+          "id": "M0000-001287",
+          "sha256": "fbb85d0baf543e4d492ed74a95b28c3d7f51849d09a053ce6dcfe9a9ef07ec16",
+          "exit": 0,
+          "observer_sha256": "308c3dbd6ac2ad0f95ee445ec60b561c36307b4867cf843e011f90bb4efdb2a7",
+          "role": "control",
+          "route": "one-byte-counterfactual",
+          "irq_handler_address": "fca8",
+          "numeric_trace": [
+            "handler,fca8,immutable_file_offset,31928,original_opcode,2c,diagnostic_effective_opcode,40,cold,0",
+            "mark,1,e37e,irq_vec_count,0,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,0,nonbg_pixels,0",
+            "mark,3,fca8,irq_vec_count,708,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,4,e32f,irq_vec_count,2998,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,8,fca9,irq_vec_count,12162,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,30,fca9,irq_vec_count,62560,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,130,fca9,irq_vec_count,291642,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,300,e32f,irq_vec_count,681081,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,360,e32f,irq_vec_count,818531,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "mark,420,fca9,irq_vec_count,955980,status_reads,0,flag_acks,0,ppu_data_writes,0,irqcfg,1,nonbg_pixels,0",
+            "vector_target,fca8,firstIRQframe,3,firstRealFlagAckframe,0"
+          ],
+          "frames": {
+            "f130": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f300": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f360": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "f420": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+          }
+        }
+      }
+    }
+  },
+  "known_full_Dragon_Quest_IV_chip": {
+    "original_hash": "e4095284b3554073f5707010cf246ceeeb5c0aa61d3816f2b05581809e2165d3",
+    "known_full_control_hash": "d6674e5a53ebe1dbf7d06bca367257ceda19b736c7a17dc3977782eab190665a",
+    "known_chips_sha256": "2c9786c4fc04fe476e83c0e3e06b1577dc244a6c388cd4b31c86f045ef146d12",
+    "prg_bytes_present": 262144,
+    "prg_bytes_missing": 262144,
+    "MAME_PRG_crc": "0794f2a5",
+    "MAME_PRG_sha1": "4f5c643e6b2c960c3a9e010cb76499aed8408a7a",
+    "boot_controls": {
+      "original-file": {
+        "rc": 0,
+        "route": [
+          "FRAME 30 nonzero_pcm_samples_cumulative 0",
+          "FRAME 180 nonzero_pcm_samples_cumulative 0",
+          "FRAME 300 nonzero_pcm_samples_cumulative 0",
+          "FRAME 360 nonzero_pcm_samples_cumulative 0",
+          "FRAME 520 nonzero_pcm_samples_cumulative 0",
+          "FRAME 600 nonzero_pcm_samples_cumulative 0",
+          "FRAME 740 nonzero_pcm_samples_cumulative 0",
+          "FRAME 820 nonzero_pcm_samples_cumulative 0",
+          "FRAME 840 nonzero_pcm_samples_cumulative 0"
+        ],
+        "frames": {
+          "f_180": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "f_30": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "f_300": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "f_360": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "f_520": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "f_600": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "f_740": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "f_820": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "f_840": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        }
+      },
+      "disclosed-uxrom": {
+        "rc": 0,
+        "route": [
+          "FRAME 30 nonzero_pcm_samples_cumulative 0",
+          "FRAME 180 nonzero_pcm_samples_cumulative 0",
+          "FRAME 300 nonzero_pcm_samples_cumulative 0",
+          "FRAME 360 nonzero_pcm_samples_cumulative 0",
+          "FRAME 520 nonzero_pcm_samples_cumulative 0",
+          "FRAME 600 nonzero_pcm_samples_cumulative 0",
+          "FRAME 740 nonzero_pcm_samples_cumulative 0",
+          "FRAME 820 nonzero_pcm_samples_cumulative 0",
+          "FRAME 840 nonzero_pcm_samples_cumulative 0"
+        ],
+        "frames": {
+          "f_180": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+          "f_30": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+          "f_300": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+          "f_360": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+          "f_520": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+          "f_600": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+          "f_740": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+          "f_820": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+          "f_840": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b"
+        }
+      },
+      "opposite-mmc3": {
+        "rc": 0,
+        "route": [
+          "FRAME 30 nonzero_pcm_samples_cumulative 0",
+          "FRAME 180 nonzero_pcm_samples_cumulative 0",
+          "FRAME 300 nonzero_pcm_samples_cumulative 0",
+          "FRAME 360 nonzero_pcm_samples_cumulative 0",
+          "FRAME 520 nonzero_pcm_samples_cumulative 0",
+          "FRAME 600 nonzero_pcm_samples_cumulative 0",
+          "FRAME 740 nonzero_pcm_samples_cumulative 0",
+          "FRAME 820 nonzero_pcm_samples_cumulative 0",
+          "FRAME 840 nonzero_pcm_samples_cumulative 0"
+        ],
+        "frames": {
+          "f_180": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "f_30": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "f_300": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "f_360": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "f_520": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "f_600": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "f_740": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "f_820": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "f_840": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        }
+      },
+      "verified-uxrom": {
+        "rc": 0,
+        "route": [
+          "FRAME 30 nonzero_pcm_samples_cumulative 0",
+          "FRAME 180 nonzero_pcm_samples_cumulative 0",
+          "FRAME 300 nonzero_pcm_samples_cumulative 0",
+          "FRAME 360 nonzero_pcm_samples_cumulative 11689",
+          "FRAME 520 nonzero_pcm_samples_cumulative 128943",
+          "FRAME 600 nonzero_pcm_samples_cumulative 187586",
+          "FRAME 740 nonzero_pcm_samples_cumulative 290125",
+          "FRAME 820 nonzero_pcm_samples_cumulative 348807",
+          "FRAME 840 nonzero_pcm_samples_cumulative 363469"
+        ],
+        "frames": {
+          "f_180": "23d1c8f2ee1438704f11ce83f62fe852c87520bcf4eaebc81013603eb4fc9b57",
+          "f_30": "43baee39821abe3a02de479713fa2c3755825e7ac7d1d20016de6022dbea0ed5",
+          "f_300": "e3782570ad626856d9ea733d4c58b763f2752b41823db0fa3c5cae5ed4940801",
+          "f_360": "ecf25dcc69a9bdbcd0cb9148a310c8d675011041875887d0714c0ab3fabf2dfd",
+          "f_520": "ecf25dcc69a9bdbcd0cb9148a310c8d675011041875887d0714c0ab3fabf2dfd",
+          "f_600": "8fe245731bee376336e3aff10fdbdcbec00d2326767c29c707d5e78eccc8b8c6",
+          "f_740": "db4058b40c67aefc3a434f9758ddc964aad3efac9d7aece35165a82317cee4b3",
+          "f_820": "f35a3c4001159ce5f4d51025d9e416df389a8762d1a40660681655e6cb869321",
+          "f_840": "19e48c02f152ae80df2b6b78b5e6ae38d24338b7dafd170bc9a5b58f2b7322aa"
+        }
+      }
+    }
+  },
+  "new_totals": {
+    "PASS": 10069,
+    "INCONCLUSIVE": 215,
+    "BAD_ROM": 489,
+    "GRAPHICS_FAIL": 9,
+    "LOAD_FAIL": 1,
+    "OPEN": 225
+  }
+}

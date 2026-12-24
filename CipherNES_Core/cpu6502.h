@@ -61,7 +61,7 @@ struct CPU6502 {
     // cycles for the current instruction/interrupt).
     bool complete() const { return cycles == 0; }
 
-    // Execute a single instruction. Returns cycles used; returns -1 on bus null.
+    // Execute one instruction or tick the JAM bus. Returns -1 on bus null.
     int step();
 
     // Save-state support
@@ -92,6 +92,16 @@ private:
     uint16_t addr_rel = 0x0000;
     uint8_t  opcode   = 0x00;
 
+    // An otherwise unreachable cycle value stores the JAM latch without
+    // changing the snapshot layout. microCycle holds the bus phase.
+    static constexpr uint8_t JammedCycles=0xff;
+    static constexpr bool isJamOpcode(uint8_t op) {
+        return (op & 0x0f)==0x02 && op!=0x82 && op!=0xa2 && op!=0xc2 && op!=0xe2;
+    }
+    uint16_t jamBusAddress() const {
+        if(microCycle==1) return PC;
+        return (microCycle==3 || microCycle==4) ? 0xfffe : 0xffff;
+    }
     // Remaining cycles for the current instruction/interrupt sequence
     uint8_t  cycles   = 0x00;
     uint8_t  microCycle = 0x00;

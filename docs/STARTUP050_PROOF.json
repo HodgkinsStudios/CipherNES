@@ -1,0 +1,65 @@
+{
+  "tag": "STARTUP050",
+  "previous": "STARTUP049",
+  "headline": "Four exact cartridge defects isolated from the emulator through same-board or physical controls",
+  "last_qualified_production_engine": "STARTUP047",
+  "prior_capsule_sha256": "00e54120a973d70630fe0e2723431d5b4a9cc0366c3ddf74bb25f15b2878e635",
+  "prior_source_sha256": "8686bbab7213d316e8f64d8a4520660ce951b548a234efb5e46259f3f94e3012",
+  "expected_prior_counts": {
+    "PASS": 10079,
+    "INCONCLUSIVE": 120,
+    "BAD_ROM": 581,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0004-000866",
+      "original_filename": "Jarinko Chie - Bakudan Musume no Shiawase Sagashi (J) [hM04].nes",
+      "sha256": "7c2c2c808f143fec35cefc88b54481304ac7a466d7e20e28d40361c1130a63c8",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The supplied MMC3 conversion’s fixed reset points at $5810, an unpopulated CPU expansion address on its declared board, not at cartridge program or its supplied $7000 trainer. Its graphics ROM matches the photographed Konami VRC2 board exactly, but its program is independently 32 bytes altered. Placing those same altered program bytes on the documented board keeps the wrong $5810 reset and all nine blank observations in each cold profile. The checksum-confirmed physical program resets at $C001 and reaches the genuine title and opening scene. This exact conversion, not the licensed game or the separate old FFE wrapper, is defective."
+    },
+    {
+      "stable_id": "M0075-000007",
+      "original_filename": "Ganbare Goemon! - Karakuri Douchuu (J) [b1][T-Eng1.01_NeoDemiforce].nes",
+      "sha256": "1bdfc38887a56eedf5b383e0e796a74ebc808dd3fda4d33ed431acecd4015107",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This exact older English variant briefly shows corrupted title art and then blanks instead of reaching the game after ordinary Start. With the same verified physical VRC1 configuration, replacing only its graphics restores the title artwork but cannot restore gameplay, reproducing eight of nine original frames in both cold profiles. Giving the original graphics a verified same-version working program causes the genuine playable opening area to return while some artwork remains corrupted. The two independent pre-existing asset defects are isolated to this file, not the emulator or the translator’s working release."
+    },
+    {
+      "stable_id": "M0006-000036",
+      "original_filename": "Ganbare Goemon! - Karakuri Douchuu (J) [hFFE][b4].nes",
+      "sha256": "e2ff28d198ceaeedd10f7c33f837369dba0574ab628d5a81ada75f3a1be1f361",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact supplied FFE copy has a byte-identical 512-byte trainer to a working same-board reference, but 2,172 differences in the first 128 KiB and 2,743 in the second. Swapping trainer alone leaves all nine observations unchanged under both cold conditions. The original first half on the healthy video transport restores art only, then stalls, while the reciprocal first half restores the true gameplay scene even with the archive’s still damaged video layout. Genuine scene and native Start were verified on working same-board controls."
+    },
+    {
+      "stable_id": "M0075-000008",
+      "original_filename": "Ganbare Goemon! - Karakuri Douchuu (J) [b1][o1][T-Eng1.01_NeoDemiforce].nes",
+      "sha256": "965f8ad7788387a2832e8eca12dfe23429caec309da1785b2b8a0ffd5ada7a43",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The entire mapped cartridge is byte-for-byte identical to the independently proved defective earlier English image; this archive appends only 128 unused bytes. Loading this exact longer file separately in both cold profiles reproduces all nine original framebuffer hashes and PCM fingerprints. The appended tail neither provides new program/graphics bytes to the mapper nor repairs the startup defect."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/SAFE_EXACT_JOVIAL_ARCHIVE_LAYOUT_AND_ORDINARY_ROUTES.json": "24c5e18184049c2bcd8d1f9316c8489bad17906a94586a5d0cd4d8565b6a2649",
+    "qualified-evidence/SAFE_INDEPENDENT_EXACT_TRAILER_ALIAS_PROOF.json": "21969ba815674e5c3654c6814d79a69bb72cea46f1b2505b44b227e5fcd18327",
+    "qualified-evidence/SAFE_RECIPROCAL_PARTITIONS.json": "1b4b72978868900e7629ccafc68b5843b3d396ae5dc15f52008e0eddb333988c",
+    "qualified-evidence/SAFE_VRC2_EXACT_ORIGINAL_AND_LAYOUT_OBSERVATIONS.json": "ebe447849d06e4516cb41e25f2dad3be1ca618921d43ebdc373f27eff934c280"
+  },
+  "qualified_source_changes": {},
+  "held_summary": "Native entry uses unchanged STARTUP047, qualified at 147/147 AccuracyCoin with zero skips. The previous full 124-case commercial replay and 106-case default reset report remain in the capsule. Exact archive experiments are private probes, not installed changes. The separate old FFE Jarinko variant stays open: its cartridge is not physically attested as a standalone valid conversion, and the candidate retag does not establish an intended loader. No diagnostic resumption, no GitHub and no bundling actual image files. The three archived Jovial wrappers contain a common program/graphics set 18 program bytes distinct from the photographed original. Physically reproduced identity and actual canonical input are preserved separately; diagnostic container results do not by themselves authorize a production alias.",
+  "checkpoint": "STARTUP050",
+  "counts": {
+    "PASS": 10079,
+    "INCONCLUSIVE": 116,
+    "BAD_ROM": 585,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 119,
+    "LOAD_FAIL": 0
+  }
+}

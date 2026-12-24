@@ -1,0 +1,116 @@
+{
+  "cases": {
+    "M0000-001177": {
+      "sha256": "24293bf81984dc8c9b501433b98ef359e5777b8b25754a834e0385a2474782b0",
+      "counts": {
+        "pc_e18b": 112,
+        "pc_e1c5": 985654,
+        "pc_f56e": 0,
+        "pc_f577": 0,
+        "pc_f580": 0,
+        "pc_ee24": 1,
+        "pc_e7a4": 0,
+        "pc_lower": 0,
+        "pc_game_window": 0,
+        "pc_firmware": 2228461,
+        "nmi_edges": 112,
+        "first_nmi_tick": 528894,
+        "nmi_vector_reads": 112,
+        "irq_vector_reads": 0,
+        "callback_40ff_predicted_writes": 0,
+        "callback_40ff_bus_writes": 0,
+        "hook_03ff_predicted_writes": 0
+      }
+    },
+    "M0000-001423": {
+      "sha256": "4ff11337f285ee61dba6879f1baa67994bd09c78daac0b4f758699dbd376e913",
+      "counts": {
+        "pc_e18b": 112,
+        "pc_e1c5": 985654,
+        "pc_f56e": 0,
+        "pc_f577": 0,
+        "pc_f580": 0,
+        "pc_ee24": 1,
+        "pc_e7a4": 0,
+        "pc_lower": 0,
+        "pc_game_window": 0,
+        "pc_firmware": 2228461,
+        "nmi_edges": 112,
+        "first_nmi_tick": 528894,
+        "nmi_vector_reads": 112,
+        "irq_vector_reads": 0,
+        "callback_40ff_predicted_writes": 0,
+        "callback_40ff_bus_writes": 0,
+        "hook_03ff_predicted_writes": 0
+      }
+    },
+    "M0000-001597": {
+      "sha256": "66367a875bb31acbcef128ec68e5ce59936af71e68d748a9c21ff91b22d76798",
+      "counts": {
+        "pc_e18b": 112,
+        "pc_e1c5": 985654,
+        "pc_f56e": 0,
+        "pc_f577": 0,
+        "pc_f580": 0,
+        "pc_ee24": 1,
+        "pc_e7a4": 0,
+        "pc_lower": 0,
+        "pc_game_window": 0,
+        "pc_firmware": 2228461,
+        "nmi_edges": 112,
+        "first_nmi_tick": 528894,
+        "nmi_vector_reads": 112,
+        "irq_vector_reads": 0,
+        "callback_40ff_predicted_writes": 0,
+        "callback_40ff_bus_writes": 0,
+        "hook_03ff_predicted_writes": 0
+      }
+    },
+    "M0000-001790": {
+      "sha256": "424fb23e64c96aff70e9fb3d7f27b8c6e023048ae25c07b43fc13800aca75c17",
+      "counts": {
+        "pc_e18b": 112,
+        "pc_e1c5": 985654,
+        "pc_f56e": 0,
+        "pc_f577": 0,
+        "pc_f580": 0,
+        "pc_ee24": 1,
+        "pc_e7a4": 0,
+        "pc_lower": 0,
+        "pc_game_window": 0,
+        "pc_firmware": 2228461,
+        "nmi_edges": 112,
+        "first_nmi_tick": 528894,
+        "nmi_vector_reads": 112,
+        "irq_vector_reads": 0,
+        "callback_40ff_predicted_writes": 0,
+        "callback_40ff_bus_writes": 0,
+        "hook_03ff_predicted_writes": 0
+      }
+    },
+    "M0003-000569": {
+      "sha256": "7f307a53d5704ae3e5291cf665b041767e2f26ef5b325377499ba79f08311254",
+      "counts": {
+        "pc_e18b": 112,
+        "pc_e1c5": 985654,
+        "pc_f56e": 0,
+        "pc_f577": 0,
+        "pc_f580": 0,
+        "pc_ee24": 1,
+        "pc_e7a4": 0,
+        "pc_lower": 0,
+        "pc_game_window": 0,
+        "pc_firmware": 2228461,
+        "nmi_edges": 112,
+        "first_nmi_tick": 528894,
+        "nmi_vector_reads": 112,
+        "irq_vector_reads": 0,
+        "callback_40ff_predicted_writes": 0,
+        "callback_40ff_bus_writes": 0,
+        "hook_03ff_predicted_writes": 0
+      }
+    }
+  },
+  "master_ticks": 18000000,
+  "finding": "All five delivered 112 NMI edges and vector reads. No game-window fetch, disk IRQ vector read, or execution of the observed patched callback occurred. No verdict or hardware override."
+}

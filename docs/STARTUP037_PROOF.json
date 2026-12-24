@@ -1,0 +1,53 @@
+{
+  "checkpoint": "STARTUP037",
+  "parent": "STARTUP036",
+  "verdict_changes": [
+    {
+      "stable_id": "M0001-002529",
+      "original_filename": "Top Rider (J) [t1].nes",
+      "sha256": "55923ca6b8b3a33e159cd8af49e76ea5f190262081a9e8dd7de7a642a6e93bbf",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The archived Top Rider [t1] is a complete FFE Magic Card conversion, not an MMC1 image or a bad dump. Its original $7003 trainer path actually writes $20 to $42FF, then reads the two additional stored PRG DRAM banks into writable CHR RAM. The exact metadata profile preserves all 512 trainer bytes and all 160 KiB of stored payload, with no replacements. Ordinary file, unrelated-name in-memory load, and actual SDL frame/state checks reached the authentic logo, scene selection, and opening road route. The old MMC1 loader entered a PRG bank with a filled interrupt routine; treating the last 32 KiB as separate CHR storage also remained blank."
+    },
+    {
+      "stable_id": "M0004-001455",
+      "original_filename": "North & South (U) [b2].nes",
+      "sha256": "4b028f1238bbfa03860ad5e25dea34dbd53cc8931d0328f3fb1774309f2d5afb",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The original North & South [b2] exactly equals the verified same-title payload with all 1,108 line-feed bytes replaced by carriage returns and one additional changed graphics byte. Native reciprocal controls reproduce the observed blank startup with the line-ending substitutions alone. The additional CHR byte alone is not sufficient to prevent the genuine startup. This is archive corruption, not a generic MMC3 fault or merely a failed attempt. The original has not been modified."
+    }
+  ],
+  "qualification": {
+    "accuracycoin": [
+      147,
+      147,
+      0
+    ],
+    "native_assertion_suites": 124,
+    "SDL_profiles": 18,
+    "native_frontend_sha256": "5654c52747e0170553c8112b9a4bf30ae7347a6d3d56ebb735ba541f85860a62",
+    "metadata_only": true,
+    "source_sha256_of_known_changed_paths": {
+      "CipherNES_Core/Mappers/LegacyFfeProfiles.h": "f2edb1659eb51b2d6632b44b22d39b66bbbb55133c342dd55865508a4d5fe4da",
+      "tests/ffe_archival_mislabeled_mmc1_test.cpp": "cae26c6f57a073edc3ecde633728bc7c27cf50646d93e56023970387f4a95520"
+    }
+  },
+  "exact_structural_proof": {
+    "ffe-trainer-exact-metadata/qualification/FFE-2M/receipt.json": "24b28485e69fffc04e1742aaac98b67737ccd2fb46024a1d756495c09582d0a8",
+    "top-rider-ordinary-trainer/FFE_VOLATILE_STORAGE_EXPERIMENT.json": "1be834862bea473531a1e6f2e48e29d582a153eea1e1e80ad8429f9730939faa",
+    "confirmed-second-line-ending-archive/ARCHIVED_TEXT_SUBSTITUTION_AND_ONE_EXTRA_BYTE.json": "e64535e1aab550095738a8592243ac0241f3b3c71e82a290cf6c20ff29c3a045"
+  },
+  "preserved_open_cases": [
+    "Super Chinese 2 archival FFE converter has partial sprite/render evidence but neither a valid full title nor conclusive damage. DIAG042 is separately paused with 17 open."
+  ],
+  "counts": {
+    "PASS": 10075,
+    "INCONCLUSIVE": 166,
+    "BAD_ROM": 539,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 169,
+    "LOAD_FAIL": 0
+  }
+}

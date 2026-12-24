@@ -1,0 +1,530 @@
+{
+  "id": "M0000-000104",
+  "sha256": "e915e2ebc5f1e93661c01ddc75933c2ab3fdd0db410dd3ef851196be35f35537",
+  "status": "PASS",
+  "scope": "Intentional controller-driven solid-color homebrew startup equivalent, not a game/title or hardware analog fidelity witness.",
+  "independent_program": "The original reset entry disables rendering. Main waits for a vblank polling $2002, samples the serial controller at $4016 and increments zero-page value $01 mod 64 on the high accumulator bit, writing it to the universal backdrop address $3F00 with forced blank still active. In the tested stable one-poll-per-frame interval the original ROL loop produces B in the current poll or A latched across the previous poll. It does not test Right. The initial nonuniform power-up frame is outside steady period.",
+  "result": "The reference timeline for all three original input schedules matched cartridge RAM, PPU palette latch, and visible flat scanout for each of 206 steady frame captures; all 24 button-driven increments plus hold periods were witnessed.",
+  "modes": [
+    {
+      "mode": 0,
+      "button_timeline": [],
+      "unrelated_right_198_203": false,
+      "completed_frames": 210,
+      "uniform_pixels_checked": 12656640,
+      "advance_events": [],
+      "initial_code": 63,
+      "final_code": 63,
+      "samples": {
+        "5": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "119": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "120": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "121": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "122": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "124": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "129": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "149": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "150": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "155": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "175": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "176": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "185": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "197": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "198": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "203": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "210": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        }
+      },
+      "trace_sha256": "e8582390151bd0368e8005cff1643e1fc49e372e464241c8939f0571baf0dc32"
+    },
+    {
+      "mode": 1,
+      "button_timeline": [
+        [
+          120,
+          128,
+          128
+        ],
+        [
+          150,
+          154,
+          64
+        ],
+        [
+          175,
+          184,
+          128
+        ]
+      ],
+      "unrelated_right_198_203": false,
+      "completed_frames": 210,
+      "uniform_pixels_checked": 12656640,
+      "advance_events": [
+        [
+          121,
+          0
+        ],
+        [
+          122,
+          1
+        ],
+        [
+          123,
+          2
+        ],
+        [
+          124,
+          3
+        ],
+        [
+          125,
+          4
+        ],
+        [
+          126,
+          5
+        ],
+        [
+          127,
+          6
+        ],
+        [
+          128,
+          7
+        ],
+        [
+          129,
+          8
+        ],
+        [
+          150,
+          9
+        ],
+        [
+          151,
+          10
+        ],
+        [
+          152,
+          11
+        ],
+        [
+          153,
+          12
+        ],
+        [
+          154,
+          13
+        ],
+        [
+          176,
+          14
+        ],
+        [
+          177,
+          15
+        ],
+        [
+          178,
+          16
+        ],
+        [
+          179,
+          17
+        ],
+        [
+          180,
+          18
+        ],
+        [
+          181,
+          19
+        ],
+        [
+          182,
+          20
+        ],
+        [
+          183,
+          21
+        ],
+        [
+          184,
+          22
+        ],
+        [
+          185,
+          23
+        ]
+      ],
+      "initial_code": 63,
+      "final_code": 23,
+      "samples": {
+        "5": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "119": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "120": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "121": {
+          "code": 0,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "122": {
+          "code": 1,
+          "rgb": "545454",
+          "rgb888_sha256": "a4260f3d0372c92bb8a8c8866b138d8d3e5bf783987aa842ffb31d2dac7c693c"
+        },
+        "124": {
+          "code": 3,
+          "rgb": "081090",
+          "rgb888_sha256": "d1069ab59c7631cad7e96b87b8bf73d97f7b7bad9dbfbaafa19788f331bb5d81"
+        },
+        "129": {
+          "code": 8,
+          "rgb": "3c1800",
+          "rgb888_sha256": "f9e53237edc760fb7cc6e03899c0a3e7de938f435786e3a6f41825765e99fb01"
+        },
+        "149": {
+          "code": 8,
+          "rgb": "202a00",
+          "rgb888_sha256": "819fd4bcc8c52ca100f10a1d41e1c4c18bc34c0d4e3398975d094a06e69ccb45"
+        },
+        "150": {
+          "code": 9,
+          "rgb": "202a00",
+          "rgb888_sha256": "819fd4bcc8c52ca100f10a1d41e1c4c18bc34c0d4e3398975d094a06e69ccb45"
+        },
+        "155": {
+          "code": 13,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "175": {
+          "code": 13,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "176": {
+          "code": 14,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "185": {
+          "code": 23,
+          "rgb": "982220",
+          "rgb888_sha256": "15e410183ec55b36b99c25c9e91a4d589cacaeb5c0dc04b94680052ca07cb369"
+        },
+        "197": {
+          "code": 23,
+          "rgb": "783c00",
+          "rgb888_sha256": "8644b75efc9b72febf2045f22ecfa50845ee828a35fb49f3ffac92d1137a5230"
+        },
+        "198": {
+          "code": 23,
+          "rgb": "783c00",
+          "rgb888_sha256": "8644b75efc9b72febf2045f22ecfa50845ee828a35fb49f3ffac92d1137a5230"
+        },
+        "203": {
+          "code": 23,
+          "rgb": "783c00",
+          "rgb888_sha256": "8644b75efc9b72febf2045f22ecfa50845ee828a35fb49f3ffac92d1137a5230"
+        },
+        "210": {
+          "code": 23,
+          "rgb": "783c00",
+          "rgb888_sha256": "8644b75efc9b72febf2045f22ecfa50845ee828a35fb49f3ffac92d1137a5230"
+        }
+      },
+      "trace_sha256": "7ecdc7c140e619c6ff7c2bd28811c48d48ca0e74a765da3342618341b06727fc"
+    },
+    {
+      "mode": 2,
+      "button_timeline": [
+        [
+          120,
+          128,
+          128
+        ],
+        [
+          150,
+          154,
+          64
+        ],
+        [
+          175,
+          184,
+          128
+        ]
+      ],
+      "unrelated_right_198_203": true,
+      "completed_frames": 210,
+      "uniform_pixels_checked": 12656640,
+      "advance_events": [
+        [
+          121,
+          0
+        ],
+        [
+          122,
+          1
+        ],
+        [
+          123,
+          2
+        ],
+        [
+          124,
+          3
+        ],
+        [
+          125,
+          4
+        ],
+        [
+          126,
+          5
+        ],
+        [
+          127,
+          6
+        ],
+        [
+          128,
+          7
+        ],
+        [
+          129,
+          8
+        ],
+        [
+          150,
+          9
+        ],
+        [
+          151,
+          10
+        ],
+        [
+          152,
+          11
+        ],
+        [
+          153,
+          12
+        ],
+        [
+          154,
+          13
+        ],
+        [
+          176,
+          14
+        ],
+        [
+          177,
+          15
+        ],
+        [
+          178,
+          16
+        ],
+        [
+          179,
+          17
+        ],
+        [
+          180,
+          18
+        ],
+        [
+          181,
+          19
+        ],
+        [
+          182,
+          20
+        ],
+        [
+          183,
+          21
+        ],
+        [
+          184,
+          22
+        ],
+        [
+          185,
+          23
+        ]
+      ],
+      "initial_code": 63,
+      "final_code": 23,
+      "samples": {
+        "5": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "119": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "120": {
+          "code": 63,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "121": {
+          "code": 0,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "122": {
+          "code": 1,
+          "rgb": "545454",
+          "rgb888_sha256": "a4260f3d0372c92bb8a8c8866b138d8d3e5bf783987aa842ffb31d2dac7c693c"
+        },
+        "124": {
+          "code": 3,
+          "rgb": "081090",
+          "rgb888_sha256": "d1069ab59c7631cad7e96b87b8bf73d97f7b7bad9dbfbaafa19788f331bb5d81"
+        },
+        "129": {
+          "code": 8,
+          "rgb": "3c1800",
+          "rgb888_sha256": "f9e53237edc760fb7cc6e03899c0a3e7de938f435786e3a6f41825765e99fb01"
+        },
+        "149": {
+          "code": 8,
+          "rgb": "202a00",
+          "rgb888_sha256": "819fd4bcc8c52ca100f10a1d41e1c4c18bc34c0d4e3398975d094a06e69ccb45"
+        },
+        "150": {
+          "code": 9,
+          "rgb": "202a00",
+          "rgb888_sha256": "819fd4bcc8c52ca100f10a1d41e1c4c18bc34c0d4e3398975d094a06e69ccb45"
+        },
+        "155": {
+          "code": 13,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "175": {
+          "code": 13,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "176": {
+          "code": 14,
+          "rgb": "000000",
+          "rgb888_sha256": "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+        },
+        "185": {
+          "code": 23,
+          "rgb": "982220",
+          "rgb888_sha256": "15e410183ec55b36b99c25c9e91a4d589cacaeb5c0dc04b94680052ca07cb369"
+        },
+        "197": {
+          "code": 23,
+          "rgb": "783c00",
+          "rgb888_sha256": "8644b75efc9b72febf2045f22ecfa50845ee828a35fb49f3ffac92d1137a5230"
+        },
+        "198": {
+          "code": 23,
+          "rgb": "783c00",
+          "rgb888_sha256": "8644b75efc9b72febf2045f22ecfa50845ee828a35fb49f3ffac92d1137a5230"
+        },
+        "203": {
+          "code": 23,
+          "rgb": "783c00",
+          "rgb888_sha256": "8644b75efc9b72febf2045f22ecfa50845ee828a35fb49f3ffac92d1137a5230"
+        },
+        "210": {
+          "code": 23,
+          "rgb": "783c00",
+          "rgb888_sha256": "8644b75efc9b72febf2045f22ecfa50845ee828a35fb49f3ffac92d1137a5230"
+        }
+      },
+      "trace_sha256": "d99bf69c92fec15ff545c0b9734f80f6ce4e2a00d403e1097c22dc0ac3804d00"
+    }
+  ]
+}

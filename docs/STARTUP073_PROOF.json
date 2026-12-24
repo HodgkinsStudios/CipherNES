@@ -1,0 +1,54 @@
+{
+  "tag": "STARTUP073",
+  "previous": "STARTUP072",
+  "headline": "Verified the exact archive’s ordinary Back to the Future title screen",
+  "last_qualified_production_engine": "STARTUP073",
+  "prior_capsule_sha256": "de95cb53270242b8ccfaf8208da1202b5ffe4ca059851bbb5bebb0ed50e2c38e",
+  "prior_source_sha256": "100f86c14677625b4ebe023f54f8b91fcc27ca8f6b233ad183c64ee5c2da09ba",
+  "expected_prior_counts": {
+    "PASS": 10086,
+    "BAD_ROM": 625,
+    "INCONCLUSIVE": 70,
+    "GRAPHICS_FAIL": 2
+  },
+  "qualified_source_changes": {
+    "CipherNES/CipherNES_Core/Mappers/LegacyEmbeddedProfiles.h": {
+      "path": "verified-evidence/LegacyEmbeddedProfiles.h",
+      "baseline_sha256": "1fd9e77121bc2430c6f30a04a4bd930fe3e9a36ae1f6f114e883c8260580cf9b",
+      "candidate_sha256": "b82e596050ca245a88eaac43fc7ebc6395b0ed3739efd7b162f1aa5193b61278"
+    }
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-001767",
+      "sha256": "fbafc596b8c080009e66aca08f6fe142b258a512f77e5304eb16322d112032de",
+      "original_filename": "Unknown Multi Cart w-Back to the Future [hFFE][p1].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The exact complete 64 KiB independently catalogued Back to the Future CNROM window contains every byte of the stock cartridge program and the catalogue-identical graphics. Native loading selects only those original retained bytes, preserving the supplied archive and not running any other content. The ordinary release reaches the legible title and Press Start to Play in direct native headless and SDL loads; state round-trip passes. Native file and arbitrary-name memory opening match 36 frame and corresponding PCM observations on two cold memory profiles; 18 near/other inputs are excluded. This is the title-screen scope for Back to the Future only, not proof of any other contents or full gameplay."
+    }
+  ],
+  "evidence_files": {
+    "verified-evidence/LegacyEmbeddedProfiles.h": "b82e596050ca245a88eaac43fc7ebc6395b0ed3739efd7b162f1aa5193b61278",
+    "verified-evidence/ORDINARY_ASSERTION_RESULTS.json": "24b6a494c4cf55ac8fdc972b9df8a6a824e00397fca3dccd4f499ef55e90d80d",
+    "verified-evidence/SAFE_BRANCH_PHASE_REPLAY_RECEIPTS.json": "b058c9da5ddff91d782cd05cd2ebfa6f12d9757a181e89ee78ceea482ac8bc36",
+    "verified-evidence/SAFE_EXACT_PUBLISHED_BTTF_ORDINARY_WINDOW.json": "9d937ff42b20b093de6e6b99dca5e5817b85fc5a730139865acb3461307eac7e",
+    "verified-evidence/SAFE_NATIVE_QUALIFICATION.json": "f70727dbbfdd7819906055ea363ba2e7c2a54a9be1af258e004f6759ede59012",
+    "verified-evidence/SAFE_ORDINARY_INTERIOR_WINDOW_CATALOG_RESULTS.json": "1f4fc9f6818028fe24d52a1b7996cfd185110f1cdc53e72ea74037fad40e2ae2",
+    "verified-evidence/ordinary_catalog_window_scope.cpp": "e3b1aedb4f11624875aa37f99e024d8d82ed72a0d6333983f64b4275e8952e38",
+    "verified-evidence/verify_release_evidence.py": "690cdfe6e2870b3e5d239cfc5e956ec1c398cd8f769b6b4bf18c03fd65164787",
+    "verified-evidence/verify_with_rebuilt_header_consumers.py": "60aaca9fea948d1a86d29847d9bc8f83d88163b58756bcf37db18e737b2023ab"
+  },
+  "held_summary": "Fresh ordinary no-LTO release: all 122 ordinary assertions, actual SDL desktop smoke, and exact 147/147 AccuracyCoin with neither skips nor framebuffer/result RAM change. Two specialized protected-device assertions were not run and are outside this pass. An exact unrelated Magic Jewelry window in the Dragon Buster II archive is not a Dragon Buster title or proof of a bad original; other catalogue matches already have known unmet startup conditions. A bounded extension of the CPU/APU-only warm reset checks at 13 PPU positions on four unprotected homebrew files did not recover a genuine expected startup; no new hardware claim or bad dump verdict. The two conditional Chinese Odyssey images, deferred kiosk and paused DIAG042 retain prior dispositions. No original images/firmware, game captures, state, executable or GitHub writes.",
+  "checkpoint": "STARTUP073",
+  "counts": {
+    "PASS": 10087,
+    "BAD_ROM": 625,
+    "INCONCLUSIVE": 69,
+    "GRAPHICS_FAIL": 2,
+    "OPEN": 71,
+    "ACTIONABLE_OPEN": 70,
+    "USER_DEFERRED": 1,
+    "LOAD_FAIL": 0
+  }
+}

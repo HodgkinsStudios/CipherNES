@@ -47,8 +47,11 @@ int main(){
     b.cpuWrite(0x8000,0);assert(b.cpuRead(0x8000)==0x55&&b.geniePatchCount==3);
     // Only the old persistent-patch list is serialized, not the boot firmware,
     // temporary registers, patches or session flag.
+    // These bare Bus snapshots contain no version header or in-flight M2 write trailer.
+    assert(!b.pendingBoardWrite);
+    constexpr uint32_t quiescentStateVersion=28u;
     std::vector<uint8_t> state1,state2;b.saveState(state1);b.geniePatchCount=0;b.saveState(state2);assert(state1==state2);b.geniePatchCount=3;
-    const uint8_t* ptr=state1.data();assert(b.loadState(ptr,state1.data()+state1.size(),CIPHERNES_STATE_VERSION));assert(b.geniePatchCount==3&&b.cpuRead(0x8002)==0x56);
+    const uint8_t* ptr=state1.data();assert(b.loadState(ptr,state1.data()+state1.size(),quiescentStateVersion));assert(b.geniePatchCount==3&&b.cpuRead(0x8002)==0x56);
     b.reset(false);assert(b.geniePatchCount==3&&b.cpuRead(0x8002)==0x56);
     b.insertCartridge(cart);assert(!b.genieMenu&&!b.genieSession&&b.geniePatchCount==0&&b.cpuRead(0x8002)==0x77);
     assert(b.beginGenieBoot(fw.data()));slot(0,0x8000,0,0x21);slot(1,0x8000,0,0x43);slot(2,0x8001,0,0x65);

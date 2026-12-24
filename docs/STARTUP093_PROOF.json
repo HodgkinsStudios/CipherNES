@@ -1,0 +1,185 @@
+{
+  "checkpoint": "STARTUP093",
+  "direct_parent": "STARTUP091",
+  "counts": {
+    "PASS": 10097,
+    "BAD_ROM": 631,
+    "INCONCLUSIVE": 41,
+    "HARDWARE_INCOMPATIBLE": 10,
+    "GRAPHICS_FAIL": 4
+  },
+  "actionable": 44,
+  "deferred": 1,
+  "scope": "Native NES 2.0 NROM file loading now accepts a physical 8 KiB PRG chip (exponent 13, multiplier 1) on standard mapper 0/submapper 0. CPU A13 and A14 are not decoded on those boards: the physical chip repeats four times over $8000–$FFFF. The loader reads the actual 8,192 program bytes and their following CHR data; its second 8 KiB internal view is a mirror, not data read from the file. Geometry is validated before mirroring. No title identification, firmware or cartridge bytes are patched.",
+  "tests": "Magic Jewelry and Galaxian each matched all 16 framebuffer and cumulative audio digests through 3,000 frames against their independently supplied mirror-layout cartridge. Normal file and anonymous memory loads agreed. Synthetic checks covered 131,072 CPU addresses and 32,768 CHR addresses across four geometries, four truncated payloads, and five unrelated size/board/console negatives. Desktop Magic Jewelry comparisons also matched. A supplied different mapper-4 archive remains unresolved: its container lacks the catalogued 512-byte R192 disk component, despite containing intact original retail cartridge chips. Booting the complete recovered chip layout is not a pass or bad-dump finding for that archive.",
+  "boot_verdict_changes": [],
+  "physical_chip_tests": {
+    "source": "Published physical PRG/CHR chip sizes and hashes: NewRisingSun NES 2.0 XML. Independently supplied 16 KiB mirrored cartridges, with exact chip identities before construction of header-only views. These are not new corpus games.",
+    "specification": [
+      "https://www.nesdev.org/wiki/NROM",
+      "https://www.nesdev.org/wiki/NES_2.0",
+      "https://forums.nesdev.org/viewtopic.php?t=19940"
+    ],
+    "magic_jewelry": {
+      "chips": [
+        "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db 733",
+        "60 7ea4b8b182e6bb627aacef65d217edc41e60be4db131206a6664e153a9cd3295 84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096 44027",
+        "180 249ca6c56dac421258d82e3bd7d13b071aea1c1e5c8949f57afbc826c3b72b96 d1a0fedee93bfc10b10c66642aa59734f3c12e0885868ac43b42ae7ecb5873b8 132082",
+        "300 6ba67233ed3c3b926156427990912787aefc3db12b0e9ea0ec7a91228d921e24 55b2723d15006eb5019ee1168006d4fe89a81ac001f52d3bd481480230f5a507 220137",
+        "420 bac6436026c4221df83b96dca6015b016d614336e5131d2a6d93eebfd75a3d7f 9a6ee6971f52c14ac9952af54d23b92dd43d212d65a21bce56c349fcaac028cd 308192",
+        "600 499d72b933acadbdd64c7e3d66ef385eee3dc9268e5340c6322fa4ffb7e26629 13ad60a622fc848d79d4780347dd11c7845de1325b855d319f07b484cf25652f 440274",
+        "780 f05c21c687340146345e976e30b443490a229263100501f725c0f98cfe933cf4 813f649189dd3461fd925534ed336eb120a8dfde15830dd255adf39891eedf27 572357",
+        "900 c0118a2f080c7d5e58af21cf55bb7871158184fe7239082b141830a3cf4c00f2 2f9a9ddb04f9d46f93cb606ae6bd14e727e7d54aba0ebf464e72f49282f9832d 660412",
+        "1050 ec913a2446dbaf058f3962cef2432705c15402b18feeaec64c68f9d95d2453c7 9c91afa7e05dd5d51b495a4a7e14dc2fc8914cf87869c03a6f8fc327df175d9e 770481",
+        "1200 e89453f87937f70cfe3d292ade892795dccb704b648e0f68f32934970a1aa3e5 451c92d0cb24acb866cf38feddddace625652ffb03547c1112ef22980cae3305 880549",
+        "1320 5bf3b33500e91f3fa10e0251bf9da38d1176cd1c1897ac78d8dea24bd473ff0f 3713ee039fba3904b4e089f05e66a3fce4b29f1d03a1656a6793dc72419d252b 968604",
+        "1500 dbda924cd9fe5ffc9e89fa6795b16df2bbf76ae7e92bff25030ddac72b34f5ca 4276561b9ea12dea6d12a92f922051c1e3f26cd9fca8505d07e57cf26aff6291 1100687",
+        "1800 8c7f98ea0f4d40e9a857930af831ee2e91ee0358d6f3832a7e7e59a7b33d8cf2 a370a3023e1f3f8a5c94ee0212eb661bdabeb23fb71b7bd39e6eea7df7d53b0d 1320824",
+        "2100 0ad716432d35c6685f5fa5a01d59c2dfe5ac65b3f8d0ac13c1f1f8c6857d8ad3 6b86f651435f923d3aedd3871d6cf38c6afb5d77248ca421dccd906323bff184 1540962",
+        "2400 f38a127552096efb309dd1b85849c95ab922abcecdc9685f59d40017034793f0 b11521dffa8291d063f78785f2aff0799b11bd458615dbfae033856566c6f430 1761099",
+        "3000 4ac99818ca5a872ba76ea237a324394a53a896616bc3d7679db181a92919c103 835a6e3c6e149bb276d972874dc16e57c02fa6f1d38e2c0e30cf0a78a5cfe0f9 2201374"
+      ],
+      "mirrored": [
+        "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db 733",
+        "60 7ea4b8b182e6bb627aacef65d217edc41e60be4db131206a6664e153a9cd3295 84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096 44027",
+        "180 249ca6c56dac421258d82e3bd7d13b071aea1c1e5c8949f57afbc826c3b72b96 d1a0fedee93bfc10b10c66642aa59734f3c12e0885868ac43b42ae7ecb5873b8 132082",
+        "300 6ba67233ed3c3b926156427990912787aefc3db12b0e9ea0ec7a91228d921e24 55b2723d15006eb5019ee1168006d4fe89a81ac001f52d3bd481480230f5a507 220137",
+        "420 bac6436026c4221df83b96dca6015b016d614336e5131d2a6d93eebfd75a3d7f 9a6ee6971f52c14ac9952af54d23b92dd43d212d65a21bce56c349fcaac028cd 308192",
+        "600 499d72b933acadbdd64c7e3d66ef385eee3dc9268e5340c6322fa4ffb7e26629 13ad60a622fc848d79d4780347dd11c7845de1325b855d319f07b484cf25652f 440274",
+        "780 f05c21c687340146345e976e30b443490a229263100501f725c0f98cfe933cf4 813f649189dd3461fd925534ed336eb120a8dfde15830dd255adf39891eedf27 572357",
+        "900 c0118a2f080c7d5e58af21cf55bb7871158184fe7239082b141830a3cf4c00f2 2f9a9ddb04f9d46f93cb606ae6bd14e727e7d54aba0ebf464e72f49282f9832d 660412",
+        "1050 ec913a2446dbaf058f3962cef2432705c15402b18feeaec64c68f9d95d2453c7 9c91afa7e05dd5d51b495a4a7e14dc2fc8914cf87869c03a6f8fc327df175d9e 770481",
+        "1200 e89453f87937f70cfe3d292ade892795dccb704b648e0f68f32934970a1aa3e5 451c92d0cb24acb866cf38feddddace625652ffb03547c1112ef22980cae3305 880549",
+        "1320 5bf3b33500e91f3fa10e0251bf9da38d1176cd1c1897ac78d8dea24bd473ff0f 3713ee039fba3904b4e089f05e66a3fce4b29f1d03a1656a6793dc72419d252b 968604",
+        "1500 dbda924cd9fe5ffc9e89fa6795b16df2bbf76ae7e92bff25030ddac72b34f5ca 4276561b9ea12dea6d12a92f922051c1e3f26cd9fca8505d07e57cf26aff6291 1100687",
+        "1800 8c7f98ea0f4d40e9a857930af831ee2e91ee0358d6f3832a7e7e59a7b33d8cf2 a370a3023e1f3f8a5c94ee0212eb661bdabeb23fb71b7bd39e6eea7df7d53b0d 1320824",
+        "2100 0ad716432d35c6685f5fa5a01d59c2dfe5ac65b3f8d0ac13c1f1f8c6857d8ad3 6b86f651435f923d3aedd3871d6cf38c6afb5d77248ca421dccd906323bff184 1540962",
+        "2400 f38a127552096efb309dd1b85849c95ab922abcecdc9685f59d40017034793f0 b11521dffa8291d063f78785f2aff0799b11bd458615dbfae033856566c6f430 1761099",
+        "3000 4ac99818ca5a872ba76ea237a324394a53a896616bc3d7679db181a92919c103 835a6e3c6e149bb276d972874dc16e57c02fa6f1d38e2c0e30cf0a78a5cfe0f9 2201374"
+      ],
+      "archive": [
+        "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db 733",
+        "60 0f994cc779c44434f3fae8c5470e66a75a71197b9237c3eebb53f8ef252d8756 84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096 44027",
+        "180 0e824f1a6c3851f4bfa2ce430fc5a57a499e50b123fd371dd647cbf9a0fe910c d1a0fedee93bfc10b10c66642aa59734f3c12e0885868ac43b42ae7ecb5873b8 132082",
+        "300 05360913bdb1504004af813fdbf6db55b5da0da4728aa0621fcb1ee01637eef0 55b2723d15006eb5019ee1168006d4fe89a81ac001f52d3bd481480230f5a507 220137",
+        "420 b240330daebe0c9ab77958ab5a6b28a23afa0207141e8b80d3860f2e020460e8 9a6ee6971f52c14ac9952af54d23b92dd43d212d65a21bce56c349fcaac028cd 308192",
+        "600 f6bb910f76bcf09cacb95ddbf2a936f69ca8514d635ecc9747c03dc9e0274e50 13ad60a622fc848d79d4780347dd11c7845de1325b855d319f07b484cf25652f 440274",
+        "780 6cf006d6d04dfab964d171d71fd059b723bedab7b4a82f1c188f7d179e5b02f5 813f649189dd3461fd925534ed336eb120a8dfde15830dd255adf39891eedf27 572357",
+        "900 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 cdf807e44f316d8846db7f92b9d46c2e5b38251320975b7478dce2ab7df1043d 660412",
+        "1050 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 7963098409cacf5576a489bda7774a556678904a8c6de03c354eb6156bfd5cb2 770481",
+        "1200 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 42a71d0b857b936390c42dc78b925a357d1bba9bc43a300e8ba1f7a40ef8414d 880551",
+        "1320 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 332ce9105a2a231a00176a2c5281e97952eba3f00740cc86919456f82da68a5a 968606",
+        "1500 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 9766f8b2c8680cad9b175974d2b65b202a8ff7b79aa8026db6844f1f73dbe2a3 1100689",
+        "1800 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 97fc9c78cc5e5898d93078a38ce2d0a7ff3dc6e4714533489d36915369a7b6f9 1320828",
+        "2100 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 9580b36f14512f5f575b214b8688ab2740989305ee0fb5632b5f4b2ebefd4b19 1540967",
+        "2400 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 1a0db41ef5ba49d6dbb63b66a0f1c6eb693f580ec42b1bb86dc366c80191773b 1761105",
+        "3000 2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18 a7ae8224ce1c05b5965b325196b89fecc10a0ba08d59fa45cf70cc6b68395807 2201383"
+      ]
+    },
+    "galaxian": {
+      "supplied_id": "M0000-000623",
+      "supplied_sha256": "b7f4fbe8459e8819031a8b571deb12589bd2c69208197be060a6086f91555ea9",
+      "prg_sha1": "1976F2DA2208405F0FCC2914BA09117980E01AA8",
+      "chr_sha1": "6A6CD9A2372EF07FBB473BCEE81EF976153219F4",
+      "chip_layout_sha256": "45b588d958e4a9aaba9168c1ee4cf6de198e84733832ddea1590ce7b3d68b79d",
+      "catalog_rom_sha1": "44BC6C4E8B3F6C635281B4C05382E8F316D8269E",
+      "three_routes_through_frame_3000": [
+        "1 a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1 2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db 733",
+        "60 f0973a57601c6be9b36aba7ff0457ee626238376e90829ad4f3526404130734c 84ecf8ef573d9d3f8919322dcc8c907f3dfed8db4f7a12759bbb4ab5f0a83096 44027",
+        "180 664bfd72e838f333e0576a925e89ff8940fd2f9edbae08ec2c31efc05943fa48 d1a0fedee93bfc10b10c66642aa59734f3c12e0885868ac43b42ae7ecb5873b8 132082",
+        "300 156169ea0d146872b3874359cffc990efb09bee5582412469f1c30fa20e08c55 55b2723d15006eb5019ee1168006d4fe89a81ac001f52d3bd481480230f5a507 220137",
+        "420 92cd844dfb179214f92b1ad71e0f7d04ba32948f1f45775a3f2243221fe19b21 9a6ee6971f52c14ac9952af54d23b92dd43d212d65a21bce56c349fcaac028cd 308192",
+        "600 a1627f79734334fe3a641cd6bbe39ccaf450d3a66cd691d477aa4fb0592b698c 13ad60a622fc848d79d4780347dd11c7845de1325b855d319f07b484cf25652f 440274",
+        "780 430d9d7ad2a39e63b15ed8be469e9a61025205a8a174f9bb684d286daed6a1a1 813f649189dd3461fd925534ed336eb120a8dfde15830dd255adf39891eedf27 572357",
+        "900 944cb64fdade7845abb5de3d04db7c35288da69dcf923a1cbea3de6e197f1eee cdf807e44f316d8846db7f92b9d46c2e5b38251320975b7478dce2ab7df1043d 660412",
+        "1050 c6844c3b75c3aa2c732f7d0a9946bd423fbf47de2492cb5322a983f2e2322a59 77d79a849039cc4a7f76492ce4274927d493bd012fd6df3e1ac4781a24a3030b 770481",
+        "1200 353968089951900a34d55868991283d49f94d7fcf8fbbd256f3169c75c4f4d81 693b40c3104be2a0ee8b94402bfca338b97a1a357ca639340ab7e14c0feba712 880549",
+        "1320 598e2965162dbba1ee0bf18fbc478c01f8695e6fbe442653f8561d1cedbf5433 3edf3cab6461f01906b621a4d783d5be36ce4f46e3612fce9bc109c44917ce9b 968604",
+        "1500 3cfcfa8bbc2471aeaeabcbdfb2b2d6a0a92b7bee79fbb440e9d9b745c9a9b224 8c8fab24f06c4ec204dd27278bb202fd446425a8c8bbfdd7ae833cd5ca3f8a91 1100687",
+        "1800 bea74f58541b29a38a56ee3ca899faec49d8321713f008ca467b46c55947c54f 58fc02d0ff86d3b28ef10898906f68cbdf22de3fae16025bebd47f43febdab0d 1320824",
+        "2100 7ffc51c7a419c7a2110704612de19e57ebb1d5992fad769ca7bde468f117b6b5 ee61186b8e3673d46ed91cc11c5473acf49d291108418f1f57d664caf0c24ff3 1540961",
+        "2400 05e2564b748ccbf5f2b5b677b967fcd900f0bc3a294cccab16868363e6a01aed 0c69f16f187aa632d7aef071c6cafa29e43bb4efdc4967bf04c4b906e5af71ed 1761099",
+        "3000 0641a69ea54091971d98030850084e69477e0ca60dfeabcb959a9935a771ce12 802f6f214661fa6a2d6e47ec01bc719b51eb9e447e205b0dd4800a1f694e2c15 2201374"
+      ]
+    },
+    "desktop_magic_jewelry": {
+      "genuine-small": {
+        "420": {
+          "sha256": "731bd670d4bf3807a9159973ea232a5b04065f1b305a1dc5e5370773f6619cba",
+          "colors": 7
+        },
+        "1500": {
+          "sha256": "c26955058186cd8bb07bcc8eb3d23271f1d3d3126fc64f50c95c5f34a55f405c",
+          "colors": 19
+        }
+      },
+      "ordinary-mirrored": {
+        "420": {
+          "sha256": "731bd670d4bf3807a9159973ea232a5b04065f1b305a1dc5e5370773f6619cba",
+          "colors": 7
+        },
+        "1500": {
+          "sha256": "c26955058186cd8bb07bcc8eb3d23271f1d3d3126fc64f50c95c5f34a55f405c",
+          "colors": 19
+        }
+      },
+      "unresolved-archive": {
+        "420": {
+          "sha256": "693be016263c7177e789424082c7352bdbb7a6e3a15bd4d62417df68c89e4e63",
+          "colors": 9
+        },
+        "1500": {
+          "sha256": "4cf19014c8fc86590089fc8c462f45c549eacfced14afb0e84ca2ed71c1377de",
+          "colors": 1
+        }
+      }
+    }
+  },
+  "archive_analysis": {
+    "stable_id": "M0004-000871",
+    "source_sha256": "24dadd7dd415e9d6ebc55c3701e1cea7aa8bc58f6e14cceec89f9dbddfc1195f",
+    "catalog_matching_complete_prg_records": 1,
+    "match": "Bootleg Singles\\Venus Turbo Game Doctor\\(R192) Magic Jewelry.nes",
+    "published": {
+      "prgrom": {
+        "size": "131072",
+        "crc32": "30A2F96B",
+        "sha1": "93A908816517634288A12EFE38AA3A12BBA43515",
+        "sum16": "14BA"
+      },
+      "chrrom": {
+        "size": "32768",
+        "crc32": "33D9EC9F",
+        "sha1": "D980E5D4F19F13C4AEC2B5BC93493C7E64F929FA",
+        "sum16": "23C7"
+      },
+      "trainer": {
+        "size": "512",
+        "crc32": "E045528C",
+        "sha1": "0ED9A8079F3785E484C76FB70A7D01B9671305D2"
+      },
+      "rom": {
+        "size": "164352",
+        "crc32": "C2D40E5C",
+        "sha1": "0860657A411FCC803B726DCE43627E285733AE76"
+      },
+      "pcb": {
+        "mapper": "562",
+        "submapper": "1",
+        "mirroring": "V",
+        "battery": "0"
+      }
+    },
+    "tail_is_exact_duplicate_of_complete_chr": true,
+    "examined_512_byte_windows": 196113,
+    "matching_documented_trainer_windows": 0
+  },
+  "regressions": {
+    "current": 123,
+    "preexisting": 122,
+    "new": 1,
+    "out_of_scope_unchanged": 2,
+    "accuracycoin": "147/147 strict and opt-in-unlisted; identical RAM/framebuffer",
+    "desktop_existing": "30/30"
+  }
+}

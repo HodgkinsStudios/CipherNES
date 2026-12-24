@@ -1,0 +1,348 @@
+{
+  "checkpoint": "STARTUP088",
+  "previous": "STARTUP087",
+  "counts": {
+    "strict_pass": 10094,
+    "proven_bad": 631,
+    "hardware_incompatible": 7,
+    "inconclusive": 47,
+    "graphics_fail": 4,
+    "actionable": 50,
+    "user_deferred": 1,
+    "total": 10783
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-000789",
+      "sha256": "caefffc990a2786e68943d091065108fe0b5972cfce8700601d56ff90755105b",
+      "original_filename": "Jumpy Demo (PD).nes",
+      "previous_status": "GRAPHICS_FAIL",
+      "new_status": "HARDWARE_INCOMPATIBLE",
+      "evidence": "The original writes PPUMASK once, 37 CPU cycles into execution; on a documented warm-reset write-inhibit profile it never enables display again. When the initial write is accepted, its palette and nametable writes run across visible rendering and the intended caption and floor are scrambled. A nonstandard linear CPU video-write port restores the authored jumping-sprite display; it is opt-in only. This is a documented hardware incompatibility, not a bad dump, strict pass, or proof that an individual physical console was tested."
+    }
+  ],
+  "hardware_incompatible_registry_additions": [
+    {
+      "stable_id": "M0000-000789",
+      "sha256": "caefffc990a2786e68943d091065108fe0b5972cfce8700601d56ff90755105b",
+      "original_filename": "Jumpy Demo (PD).nes",
+      "hardware_reason": "The original writes PPUMASK once, 37 CPU cycles into execution; on a documented warm-reset write-inhibit profile it never enables display again. When the initial write is accepted, its palette and nametable writes run across visible rendering and the intended caption and floor are scrambled. A nonstandard linear CPU video-write port restores the authored jumping-sprite display; it is opt-in only. This is a documented hardware incompatibility, not a bad dump, strict pass, or proof that an individual physical console was tested.",
+      "evidence_grade": "documented-standard-and-exact-trace",
+      "evidence_url": "https://www.nesdev.org/wiki/PPU_programmer_reference",
+      "evidence_and_limits": "THIS IS A JUMPING SPRITE, Rwin, 4/7/2002; floor, moving sprite and authored lettering in opt-in render. Catalog date may differ; no published physical test of this exact SHA is claimed.",
+      "strict_pass": "no",
+      "workaround_shipped": "optional"
+    }
+  ],
+  "evidence": {
+    "author_catalog": "https://www.nesdev.org/wiki/Projects",
+    "documented_hardware": [
+      "https://www.nesdev.org/wiki/PPU_programmer_reference",
+      "https://www.nesdev.org/wiki/PPU_scrolling"
+    ],
+    "title_and_attribution": "THIS IS A JUMPING SPRITE, Rwin, 4/7/2002; floor, moving sprite and authored lettering in opt-in render. Catalog date may differ; no published physical test of this exact SHA is claimed.",
+    "direct_trace": "32 palette writes and 106 nametable writes during visible rendering; only PPUMASK write during 34M PPU dots.",
+    "native_target_guards": [
+      "30 off=67e01e8b40b55dbca8a755a142006fee8f57bf8997fa216e4bb33c56de2740c1 on=89b278d47c896b2b698f6ecdd14013efcf207a4a68b146a243660d03bf7cde35",
+      "105 off=a4c809636e93f0465f76c2504068ed9df772c3ebcc7893d7e1c0fdfa57f39ec8 on=60bb39a99c27c73377501942eca2a7894e5157a20370c32c615f1f4d554361cc",
+      "180 off=0b715ca9bf67eca0a2b46b16378355dc5772914d6b386348c53bfdcc6eef35f8 on=b7e5e112625f3504ba351af686bc60287dd292c1c11d944c5c3bb8378c5bae7c",
+      "290 off=86f132b2431b8438b15863998ab36e75e45269ab9fb7e50037afd0ff83d69737 on=be0339c2dbbfe415ab851dc30035aea1bbe275ed7e8fa092a3ec4141480341c9",
+      "385 off=a92a2a0507a054e41f9fd7f3547b46b9eb134f163bed10655a4c7fa298c81b1a on=2ec521b13a4f85e85ffaee6e47e505e7031d52a395e126470e4d70a36011bedf",
+      "455 off=93ea58644253c4922a6791582206a3127a7ec569195fd320246a514744d8bb7f on=a64ec2914f604dfc18047baad23fdfa12808e7649f5ef9038bebba0c45b861a0",
+      "580 off=86d0fea90a5da8e7fb295a7189f75efe81f5f1e87020322a4ca20e0205c02101 on=079f463a30dfdb3873541cc6b67550310524277c1b18bf0968998c0aa541cae7",
+      "PASS: seven exact strict/optional framebuffer captures, normal file/anonymous memory, deterministic animated character, replay states and strict isolation, reset/reload, negative hashes and unlisted state/video/audio parity."
+    ],
+    "actual_SDL": {
+      "strict": {
+        "size": [
+          1280,
+          820
+        ],
+        "rgb": "10fbcf78777849b84bf4937a10d8a3791bcc1f14714be1c6b77ec0a19528f562",
+        "game_rgb": "e39578356c312bb10d3543bd17c91e6c90309f8ff7066d2dc06804e3b804a998"
+      },
+      "on": {
+        "size": [
+          1280,
+          820
+        ],
+        "rgb": "e9311b5514e06345f0055ce594c986125f480d0dba0df61255815f039e690d03",
+        "game_rgb": "22e31e061022c5a5ec069b9b049cdfd018682d388f58a7cb2e33677ecf176ddb"
+      },
+      "renamed": {
+        "size": [
+          1280,
+          820
+        ],
+        "rgb": "d79cca68635b7ecf101c730c179569e1a441439a0674e75fa6e5afa2eae0f577",
+        "game_rgb": "22e31e061022c5a5ec069b9b049cdfd018682d388f58a7cb2e33677ecf176ddb"
+      },
+      "negative-on": {
+        "size": [
+          1280,
+          820
+        ],
+        "rgb": "097ebd46af6c6936fb4ff71df324ae44720f804029352a8eaa7b80211c7d3057",
+        "game_rgb": "e39578356c312bb10d3543bd17c91e6c90309f8ff7066d2dc06804e3b804a998"
+      },
+      "negative-off": {
+        "size": [
+          1280,
+          820
+        ],
+        "rgb": "097ebd46af6c6936fb4ff71df324ae44720f804029352a8eaa7b80211c7d3057",
+        "game_rgb": "e39578356c312bb10d3543bd17c91e6c90309f8ff7066d2dc06804e3b804a998"
+      }
+    },
+    "strict_and_assisted_hashes": {
+      "000": [
+        {
+          "colors": 12,
+          "framebuffer": "67e01e8b40b55dbca8a755a142006fee8f57bf8997fa216e4bb33c56de2740c1"
+        },
+        {
+          "colors": 12,
+          "framebuffer": "a4c809636e93f0465f76c2504068ed9df772c3ebcc7893d7e1c0fdfa57f39ec8"
+        },
+        {
+          "colors": 12,
+          "framebuffer": "0b715ca9bf67eca0a2b46b16378355dc5772914d6b386348c53bfdcc6eef35f8"
+        },
+        {
+          "colors": 12,
+          "framebuffer": "86f132b2431b8438b15863998ab36e75e45269ab9fb7e50037afd0ff83d69737"
+        },
+        {
+          "colors": 12,
+          "framebuffer": "a92a2a0507a054e41f9fd7f3547b46b9eb134f163bed10655a4c7fa298c81b1a"
+        },
+        {
+          "colors": 12,
+          "framebuffer": "93ea58644253c4922a6791582206a3127a7ec569195fd320246a514744d8bb7f"
+        },
+        {
+          "colors": 12,
+          "framebuffer": "86d0fea90a5da8e7fb295a7189f75efe81f5f1e87020322a4ca20e0205c02101"
+        }
+      ],
+      "001": [
+        {
+          "colors": 12,
+          "framebuffer": "67e01e8b40b55dbca8a755a142006fee8f57bf8997fa216e4bb33c56de2740c1"
+        },
+        {
+          "colors": 12,
+          "framebuffer": "a4c809636e93f0465f76c2504068ed9df772c3ebcc7893d7e1c0fdfa57f39ec8"
+        },
+        {
+          "colors": 12,
+          "framebuffer": "0b715ca9bf67eca0a2b46b16378355dc5772914d6b386348c53bfdcc6eef35f8"
+        },
+        {
+          "colors": 12,
+          "framebuffer": "86f132b2431b8438b15863998ab36e75e45269ab9fb7e50037afd0ff83d69737"
+        },
+        {
+          "colors": 12,
+          "framebuffer": "a92a2a0507a054e41f9fd7f3547b46b9eb134f163bed10655a4c7fa298c81b1a"
+        },
+        {
+          "colors": 12,
+          "framebuffer": "93ea58644253c4922a6791582206a3127a7ec569195fd320246a514744d8bb7f"
+        },
+        {
+          "colors": 12,
+          "framebuffer": "86d0fea90a5da8e7fb295a7189f75efe81f5f1e87020322a4ca20e0205c02101"
+        }
+      ],
+      "010": [
+        {
+          "colors": 7,
+          "framebuffer": "89b278d47c896b2b698f6ecdd14013efcf207a4a68b146a243660d03bf7cde35"
+        },
+        {
+          "colors": 7,
+          "framebuffer": "60bb39a99c27c73377501942eca2a7894e5157a20370c32c615f1f4d554361cc"
+        },
+        {
+          "colors": 7,
+          "framebuffer": "b7e5e112625f3504ba351af686bc60287dd292c1c11d944c5c3bb8378c5bae7c"
+        },
+        {
+          "colors": 7,
+          "framebuffer": "be0339c2dbbfe415ab851dc30035aea1bbe275ed7e8fa092a3ec4141480341c9"
+        },
+        {
+          "colors": 7,
+          "framebuffer": "2ec521b13a4f85e85ffaee6e47e505e7031d52a395e126470e4d70a36011bedf"
+        },
+        {
+          "colors": 7,
+          "framebuffer": "a64ec2914f604dfc18047baad23fdfa12808e7649f5ef9038bebba0c45b861a0"
+        },
+        {
+          "colors": 7,
+          "framebuffer": "079f463a30dfdb3873541cc6b67550310524277c1b18bf0968998c0aa541cae7"
+        }
+      ],
+      "011": [
+        {
+          "colors": 7,
+          "framebuffer": "89b278d47c896b2b698f6ecdd14013efcf207a4a68b146a243660d03bf7cde35"
+        },
+        {
+          "colors": 7,
+          "framebuffer": "60bb39a99c27c73377501942eca2a7894e5157a20370c32c615f1f4d554361cc"
+        },
+        {
+          "colors": 7,
+          "framebuffer": "b7e5e112625f3504ba351af686bc60287dd292c1c11d944c5c3bb8378c5bae7c"
+        },
+        {
+          "colors": 7,
+          "framebuffer": "be0339c2dbbfe415ab851dc30035aea1bbe275ed7e8fa092a3ec4141480341c9"
+        },
+        {
+          "colors": 7,
+          "framebuffer": "2ec521b13a4f85e85ffaee6e47e505e7031d52a395e126470e4d70a36011bedf"
+        },
+        {
+          "colors": 7,
+          "framebuffer": "a64ec2914f604dfc18047baad23fdfa12808e7649f5ef9038bebba0c45b861a0"
+        },
+        {
+          "colors": 7,
+          "framebuffer": "079f463a30dfdb3873541cc6b67550310524277c1b18bf0968998c0aa541cae7"
+        }
+      ],
+      "100": [
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        }
+      ],
+      "101": [
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        }
+      ],
+      "110": [
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        }
+      ],
+      "111": [
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        },
+        {
+          "colors": 1,
+          "framebuffer": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        }
+      ]
+    },
+    "other_cases": "Crap Demo Shooter: altered writing only produces inadequate fragments; unresolved. Nintendo Test Cart: provisional independently published Power Pad CHR match alone does not establish identity or prove damaged PRG."
+  },
+  "guards": "Exact original file length plus SHA-256 only. The mode writes no ROM bytes, changes no CHR banks, and does not reposition sprites. Turning it off power-cycles the profile and drops its nonstandard display-memory residue. Unlisted strict/optional captures are byte-identical. Strict regional counts stay unchanged.",
+  "regression": {
+    "strict": "147/147",
+    "optional_unlisted": "147/147; bit-identical frame and result RAM",
+    "native": "122, with 2 existing exclusions",
+    "desktop": "27/27"
+  }
+}

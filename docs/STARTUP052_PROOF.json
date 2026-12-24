@@ -1,0 +1,67 @@
+{
+  "tag": "STARTUP052",
+  "previous": "STARTUP051",
+  "headline": "Four exact archive defects proved against real startup controls",
+  "last_qualified_production_engine": "STARTUP047",
+  "prior_capsule_sha256": "4256f11a0ce27485c3c27df532fc54a5d4dad5926a6bcf132e8f14ed788de44a",
+  "prior_source_sha256": "6f776ac2715d12a455522e0efc8fb7059ba6fe4293e3999b73d6bf044eac0c3d",
+  "expected_prior_counts": {
+    "PASS": 10079,
+    "BAD_ROM": 593,
+    "INCONCLUSIVE": 108,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0019-000055",
+      "original_filename": "Mindseeker (J) [a1].nes",
+      "sha256": "5ab8b0d332f9e96d0c02e254629082fa9f92fc3f4d3e6dd800b7d0399d9946a8",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The photographed Japanese Namcot-163 board supplies a 128 KiB program CRC AF15338F and 128 KiB graphics CRC ABEB7736. The exact archived variant keeps all genuine graphics but changes 950 byte positions in the program. Transferring just the archived program into the working physical configuration transfers its nine single-color frames and zero nonzero PCM samples in each of two cold profiles. Retaining the original archived header and graphics while using the physically verified program restores all nine matching frames and PCM blocks in each profile. The physical reference visibly reaches the Mindseeker title and menu, so the independent failure source is the archived program."
+    },
+    {
+      "stable_id": "M0003-000440",
+      "original_filename": "Mindseeker (J) [a1][o1].nes",
+      "sha256": "45b341780e16e10d3445fa6cdb5b23f033cb41b3010808c686ec4d8b1eea2134",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact CNROM-tagged file wraps the same program and graphics as the other proved-defective Mindseeker alternate and appends 16 KiB. Its current header selects a blank vector, but recreating the documented Namcot-163 configuration around the identical mapped program still reproduces all 18 frame samples and both audio streams. The authentic cartridge program restores the real title and menu in both cold profiles. This is not merely a header typo on an authentic payload."
+    },
+    {
+      "stable_id": "M0064-000028",
+      "original_filename": "Volleyball (U) [b1].nes",
+      "sha256": "3132a40970303651a21747e3d4ae6ab019c4a0d5e7e68ceb60cbbe501a9a7a02",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The physically photographed U.S. NROM-256 Volleyball has a 32 KiB program CRC 0A2490AF and 8 KiB graphics CRC 2415DCE2; it renders the authentic Volleyball Game/Training menu. This exact archived mapper-64 variant instead has 32 KiB of graphics and a program with 29,202 changed positions and an $8412 reset instead of $8000. The unmodified archived program still transfers all nine blank renderings and all silent PCM checkpoints in both cold profiles onto the documented normal board. Installing the authentic program alone on the archive header cannot reconstruct the incompatible graphics and board."
+    },
+    {
+      "stable_id": "M0004-000806",
+      "original_filename": "Ikinari Musician (J) [b3].nes",
+      "sha256": "578af4f31ad31534fd890c3b2e6459387d25d76b76906d98f28cfc1595c57cff",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The photographed and checksum-matched TKS-G1 physical Ikinari Musician is CNROM with a 32 KiB program CRC 8AA7CCE1 and 16 KiB graphics CRC C20BEFC5, and demonstrates its authored title/menu then keyboard editor. The exact archived MMC3-tagged file declares 64 KiB of different program with reset $FF7F, zero graphics, and contains no complete authentic 32 KiB program. Each of its two 32 KiB program halves on the actual CNROM configuration separately reproduces all 18 archived blank renderings and corresponding PCM results. The exact file lacks both authentic cartridge partitions, rather than merely having an unsupported mapper."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/SAFE_AUTHENTIC_PHYSICAL_FAMILY_AND_SOURCE_PARTITIONS.json": "af08ff2d344228a9a7234b1b4cb55f35c8a58ee4cabd028435bd076b6ae51d26",
+    "qualified-evidence/SAFE_EXACT_HISTORICAL_MODE_DIAGNOSTIC_WITNESS.json": "3aa940aa596b2893afd59a65fa39dc00e64fc42f9f065ceed44cd26b556de33c",
+    "qualified-evidence/SAFE_EXACT_LEGACY_CONVENTION_CONTRACT.json": "ea2a65daba813a103a1122b5338180e216a364ad8c164e609ea50ca80473178e",
+    "qualified-evidence/SAFE_PHYSICAL_PARTITION_NATIVE_FOLLOWUP.json": "f5123c3ce9a2a7f018084cd20ef0ed49941ccd62bd799419e9e8b30208898ceb",
+    "qualified-evidence/SAFE_STANDARD_MMC1_PHYSICAL_BANK_AND_WRAM_OBSERVATIONS.json": "1e0168cbb4af3796af5bd09781e191861e289f21209c1133c24d37b4a97cfeef",
+    "qualified-evidence/SAFE_VISIBLE_AND_AUDIO_REGION_WITNESSES.json": "eed8744318fba1c1c6c6bc13a2b075787375ed85b28488e87f21ccac63487829"
+  },
+  "qualified_source_changes": {},
+  "held_summary": "AccuracyCoin remains at the unchanged STARTUP047 engine qualification of 147/147 with zero skips. Exact Dezaemon 0.6a remains inconclusive: its black, nearly silent startup follows the altered program onto the documented physical configuration with all 18 screenshots and PCM blocks identical; the authentic program recovers the original on the same configuration, and a later separately authored translation also boots. The early translation and its 134,576 extra bytes are not independently authenticated, so the evidence does not prove low-level damage or make it safe to discard. The two Chinese Top Secret variants quickly execute uninitialized lower RAM in both ordinary cold profiles, while the original stays in proper PRG and enters actual code; historical expanded arrangement remains unidentified. Six exact homebrew programs were observed independently in NTSC, PAL, and Dendy at 17 snapshots each; no new authentic title or proof of a defective original. Exact Bio Senshi Dan legacy-mode diagnostic renders a garbled recognizable title in both file and memory routes, not a pass; no archive-catalog promotion. Physical Jaleco control is unchanged. Four newly proved cartridge defects only; no code, diagnostic, publication, or GitHub work.",
+  "checkpoint": "STARTUP052",
+  "counts": {
+    "PASS": 10079,
+    "INCONCLUSIVE": 104,
+    "BAD_ROM": 597,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 107,
+    "LOAD_FAIL": 0
+  }
+}

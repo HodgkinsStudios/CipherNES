@@ -32,8 +32,8 @@ bool Mapper034::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
     if (addr >= 0x6000 && addr <= 0x7FFF) {
         // The latch and work RAM see the same write; RAM retains all eight bits.
         if (nina && addr == 0x7FFD) prgBankSelect = data & 1u;
-        if (nina && addr == 0x7FFE) chrBank0 = data & 0x0Fu;
-        if (nina && addr == 0x7FFF) chrBank1 = data & 0x0Fu;
+        if (nina && addr == 0x7FFE) chrBank0 = data & (hybridConversion ? 0xFFu : 0x0Fu);
+        if (nina && addr == 0x7FFF) chrBank1 = data & (hybridConversion ? 0xFFu : 0x0Fu);
         if (prgRamBytes) {
             mappedAddr = Mapper::PRG_RAM_FLAG | (uint32_t(addr & 0x1FFF) % prgRamBytes);
             return true;
@@ -43,7 +43,7 @@ bool Mapper034::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
     }
     // Old emulator-targeted conversions combine the NINA CHR ports with
     // BNROM-style PRG writes. Genuine NINA boards never decode this window.
-    if ((!nina || combined) && addr >= 0x8000) {
+    if ((!nina || combined || hybridConversion) && addr >= 0x8000) {
         // Original BNROM uses two address bits. Larger BxROM images
         // describe the documented oversize extension; retain all eight
         // latch bits and let the ROM geometry mirror unused lines.

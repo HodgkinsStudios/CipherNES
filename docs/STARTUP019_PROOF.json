@@ -1,0 +1,1236 @@
+{
+  "top_rider_exact_missing_trainer": {
+    "original_id": "M0001-002528",
+    "trainer_present_variant": "M0001-002529",
+    "commercial_control": "M0001-002530",
+    "complete_unmodified_maskrom_payload_sha256": "a3a402ac3e26a1129f7b2a92202e4e3b5ca997e3727b01d9d0f901839e096a84",
+    "exact_512_byte_trainer_sha256": "1b5a715ca98c9332f8407ebb6f59517afacc494f5a5b958b3350f2db18884a47",
+    "observations": {
+      "M0001-002528": {
+        "exact_archive_sha256": "2ba98fe0cc1f583b0ae5dab22d85418dc0b314fbb38a39610c711eb4536c6854",
+        "cold_routes": [
+          {
+            "ram": "zero",
+            "first_wram_opcode": [
+              "wram-fetch",
+              "171606",
+              "1",
+              "7006",
+              "00",
+              "e704",
+              "20",
+              "0",
+              "0"
+            ],
+            "measured_summary": [
+              "end",
+              "190",
+              "20550",
+              "2045",
+              "2045",
+              "0",
+              "16345"
+            ],
+            "trace_sha256": "7047b0bc19296d52357a052797a38b73a614e0a7303440e6bda47526fdf0fca5"
+          },
+          {
+            "ram": "patterned",
+            "first_wram_opcode": [
+              "wram-fetch",
+              "171606",
+              "1",
+              "7006",
+              "00",
+              "e704",
+              "20",
+              "0",
+              "0"
+            ],
+            "measured_summary": [
+              "end",
+              "190",
+              "20550",
+              "2045",
+              "2045",
+              "0",
+              "16345"
+            ],
+            "trace_sha256": "7047b0bc19296d52357a052797a38b73a614e0a7303440e6bda47526fdf0fca5"
+          }
+        ],
+        "frame_metrics": {
+          "30": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "60": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "90": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "120": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "180": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "240": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "300": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "360": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "420": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "490": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          }
+        }
+      },
+      "M0001-002529": {
+        "exact_archive_sha256": "55923ca6b8b3a33e159cd8af49e76ea5f190262081a9e8dd7de7a642a6e93bbf",
+        "cold_routes": [
+          {
+            "ram": "zero",
+            "first_wram_opcode": [
+              "wram-fetch",
+              "171606",
+              "1",
+              "7006",
+              "4c",
+              "e704",
+              "20",
+              "0",
+              "0"
+            ],
+            "measured_summary": [
+              "end",
+              "190",
+              "72306",
+              "36677",
+              "36677",
+              "91",
+              "16345"
+            ],
+            "trace_sha256": "6281015d253285f4f942013cacb47c4d7dedb3f57830b4afcd6e667cf8dd0d5e"
+          },
+          {
+            "ram": "patterned",
+            "first_wram_opcode": [
+              "wram-fetch",
+              "171606",
+              "1",
+              "7006",
+              "4c",
+              "e704",
+              "20",
+              "0",
+              "0"
+            ],
+            "measured_summary": [
+              "end",
+              "190",
+              "72306",
+              "36677",
+              "36677",
+              "91",
+              "16345"
+            ],
+            "trace_sha256": "6281015d253285f4f942013cacb47c4d7dedb3f57830b4afcd6e667cf8dd0d5e"
+          }
+        ],
+        "frame_metrics": {
+          "30": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "60": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "90": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "120": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "180": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "240": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "300": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "360": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "420": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "490": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          }
+        }
+      },
+      "M0001-002530": {
+        "exact_archive_sha256": "6244d83d411a4d7400c04d1d062ad6aa0427970f212212aa484355a26815c998",
+        "cold_routes": [
+          {
+            "ram": "zero",
+            "first_wram_opcode": null,
+            "measured_summary": [
+              "end",
+              "190",
+              "1332424",
+              "0",
+              "0",
+              "0",
+              "-1"
+            ],
+            "trace_sha256": "2911f9ab77db53ed35e52285f68d0012b73d356401b86ccfcaf35258edd44855"
+          },
+          {
+            "ram": "patterned",
+            "first_wram_opcode": null,
+            "measured_summary": [
+              "end",
+              "190",
+              "1332424",
+              "0",
+              "0",
+              "0",
+              "-1"
+            ],
+            "trace_sha256": "2911f9ab77db53ed35e52285f68d0012b73d356401b86ccfcaf35258edd44855"
+          }
+        ],
+        "frame_metrics": {
+          "30": {
+            "sha256": "61fbd9a05b29f09a4f708bca637d13a5c59d313363dd7a1acc789a2209bf8f31",
+            "distinct_colors": 7
+          },
+          "60": {
+            "sha256": "61fbd9a05b29f09a4f708bca637d13a5c59d313363dd7a1acc789a2209bf8f31",
+            "distinct_colors": 7
+          },
+          "90": {
+            "sha256": "61fbd9a05b29f09a4f708bca637d13a5c59d313363dd7a1acc789a2209bf8f31",
+            "distinct_colors": 7
+          },
+          "120": {
+            "sha256": "61fbd9a05b29f09a4f708bca637d13a5c59d313363dd7a1acc789a2209bf8f31",
+            "distinct_colors": 7
+          },
+          "180": {
+            "sha256": "61fbd9a05b29f09a4f708bca637d13a5c59d313363dd7a1acc789a2209bf8f31",
+            "distinct_colors": 7
+          },
+          "240": {
+            "sha256": "099ba05376b28adb066c349c8566f554d1d6de47128fb7b5487415a9ecb51214",
+            "distinct_colors": 6
+          },
+          "300": {
+            "sha256": "099ba05376b28adb066c349c8566f554d1d6de47128fb7b5487415a9ecb51214",
+            "distinct_colors": 6
+          },
+          "360": {
+            "sha256": "099ba05376b28adb066c349c8566f554d1d6de47128fb7b5487415a9ecb51214",
+            "distinct_colors": 6
+          },
+          "420": {
+            "sha256": "099ba05376b28adb066c349c8566f554d1d6de47128fb7b5487415a9ecb51214",
+            "distinct_colors": 6
+          },
+          "490": {
+            "sha256": "099ba05376b28adb066c349c8566f554d1d6de47128fb7b5487415a9ecb51214",
+            "distinct_colors": 6
+          }
+        }
+      }
+    },
+    "remaining_different_case": "Trainer-bearing mate executes the actual stored code but still does not prove a usable title. Keep it held independently; the clean retail control reaches the title with no trainer dependency. No tests of the real bicycle peripheral are claimed."
+  },
+  "fast_break_identical_mask_roms_wrong_metadata": {
+    "original_id": "M0002-000614",
+    "original_sha256": "7d65b57881342946101418a42d136cfb7be62b3aa7d1165506e73d17a4df1c6b",
+    "catalog_source": "https://raw.githubusercontent.com/mamedev/mame/master/hash/nes.xml",
+    "catalog_name": "magicjfb",
+    "independent_usa_original_board": "NES-SCROM, MMC1B2",
+    "declared_header": "4e45531a080824000000000000000000",
+    "verified_full_chip_payload_offsets": [
+      528,
+      66064
+    ],
+    "program_sha1": "34088d87a91a96e2999d22e0b1c7f51e5a9ab59a",
+    "graphics_sha1": "a7cf5e449aa57957b39aacb433dce160a842d161",
+    "diagnostic_scope": "Header-only trial preserves every originally stored data byte. Separate control excludes the first 512 non-chip bytes using the verified physical chip geometry. Eight complete frames match including title and one/two/four-player mode selection. This proves original header misrepresentation, not source gameplay acceptance or four physical controller verification.",
+    "observations": {
+      "source": {
+        "frames": {
+          "30": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "60": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "90": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "120": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "150": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "210": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "300": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          },
+          "420": {
+            "sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+            "distinct_colors": 1
+          }
+        },
+        "native_loaded_regions": [
+          "mapper,2,valid_program_bytes,131072,crc,42d8f0fd,valid_graphics_bytes,65536,crc,de4242e2",
+          "actual_reset_pc,0000,trainer_entry,0000"
+        ]
+      },
+      "metadata": {
+        "frames": {
+          "30": {
+            "sha256": "c661ec19b27794d1a949568e2af7f4462c2ae9c5796062d80c4b9512db004ec3",
+            "distinct_colors": 6
+          },
+          "60": {
+            "sha256": "8e5faf207bd15667b082ab5df4c579f013e61cedbf14621b8cd80ec303ccf9b7",
+            "distinct_colors": 14
+          },
+          "90": {
+            "sha256": "8e5faf207bd15667b082ab5df4c579f013e61cedbf14621b8cd80ec303ccf9b7",
+            "distinct_colors": 14
+          },
+          "120": {
+            "sha256": "8e5faf207bd15667b082ab5df4c579f013e61cedbf14621b8cd80ec303ccf9b7",
+            "distinct_colors": 14
+          },
+          "150": {
+            "sha256": "8e5faf207bd15667b082ab5df4c579f013e61cedbf14621b8cd80ec303ccf9b7",
+            "distinct_colors": 14
+          },
+          "210": {
+            "sha256": "6734bc04b8c5550b55457da476c07b6354d07402acd357304cf7144cc9b6fe12",
+            "distinct_colors": 2
+          },
+          "300": {
+            "sha256": "e1804c5b6249265f43e6b7d7ec0e9163a63b4a7c13305ad0a77fa6e69f56d2ad",
+            "distinct_colors": 10
+          },
+          "420": {
+            "sha256": "e1804c5b6249265f43e6b7d7ec0e9163a63b4a7c13305ad0a77fa6e69f56d2ad",
+            "distinct_colors": 10
+          }
+        },
+        "native_loaded_regions": [
+          "mapper,1,valid_program_bytes,65536,crc,3a9dd55c,valid_graphics_bytes,131072,crc,2c8c2d3e",
+          "actual_reset_pc,ff00,trainer_entry,0000"
+        ]
+      },
+      "catalog": {
+        "frames": {
+          "30": {
+            "sha256": "c661ec19b27794d1a949568e2af7f4462c2ae9c5796062d80c4b9512db004ec3",
+            "distinct_colors": 6
+          },
+          "60": {
+            "sha256": "8e5faf207bd15667b082ab5df4c579f013e61cedbf14621b8cd80ec303ccf9b7",
+            "distinct_colors": 14
+          },
+          "90": {
+            "sha256": "8e5faf207bd15667b082ab5df4c579f013e61cedbf14621b8cd80ec303ccf9b7",
+            "distinct_colors": 14
+          },
+          "120": {
+            "sha256": "8e5faf207bd15667b082ab5df4c579f013e61cedbf14621b8cd80ec303ccf9b7",
+            "distinct_colors": 14
+          },
+          "150": {
+            "sha256": "8e5faf207bd15667b082ab5df4c579f013e61cedbf14621b8cd80ec303ccf9b7",
+            "distinct_colors": 14
+          },
+          "210": {
+            "sha256": "6734bc04b8c5550b55457da476c07b6354d07402acd357304cf7144cc9b6fe12",
+            "distinct_colors": 2
+          },
+          "300": {
+            "sha256": "e1804c5b6249265f43e6b7d7ec0e9163a63b4a7c13305ad0a77fa6e69f56d2ad",
+            "distinct_colors": 10
+          },
+          "420": {
+            "sha256": "e1804c5b6249265f43e6b7d7ec0e9163a63b4a7c13305ad0a77fa6e69f56d2ad",
+            "distinct_colors": 10
+          }
+        },
+        "native_loaded_regions": [
+          "mapper,1,valid_program_bytes,65536,crc,3a9dd55c,valid_graphics_bytes,131072,crc,2c8c2d3e",
+          "actual_reset_pc,ff00,trainer_entry,0000"
+        ]
+      }
+    }
+  },
+  "zelda_cold_irq_causal_tests": {
+    "catalog_source": "https://raw.githubusercontent.com/mamedev/mame/master/hash/nes.xml",
+    "control_sha256": "ad8c0fbcf092bf84b48e69fd3964eea4ed91bfe62abc352943d537979782680c",
+    "program_sha1": "52bf22c47d86dbd1e09a9179edd593b19e43115b",
+    "graphics_sha1": "73e7c1819d473c0d59ecc7a9a0ce30eda9a63ba3",
+    "unchanged_title_controls": {
+      "M0001-002735": {
+        "exact_sha256": "ad8c0fbcf092bf84b48e69fd3964eea4ed91bfe62abc352943d537979782680c",
+        "real_cpu_sequences": [
+          [
+            "active",
+            "269",
+            "2662209",
+            "c010",
+            "0"
+          ],
+          [
+            "active",
+            "269",
+            "2663952",
+            "c017",
+            "0"
+          ]
+        ],
+        "trace_hash": "65cbd4ca9319fce24bb49d33c0abc6791779d49f54e735bdd867266541ae9226"
+      },
+      "M0001-002708": {
+        "exact_sha256": "5b044b0f7bf455209668e1608479795c57e80138d6b5c8fcc76687c50d286c45",
+        "real_cpu_sequences": [
+          [
+            "active",
+            "269",
+            "2662209",
+            "c010",
+            "0"
+          ],
+          [
+            "active",
+            "269",
+            "2663952",
+            "c017",
+            "0"
+          ]
+        ],
+        "trace_hash": "65cbd4ca9319fce24bb49d33c0abc6791779d49f54e735bdd867266541ae9226"
+      }
+    },
+    "source_observations": {
+      "M0001-002722": {
+        "original_sha256": "863242ec41107c0140e109dbb1b18237b8af6e1c5435fe3caf31b8b7ce379e21",
+        "one_and_only_diagnostic_diff_offset": 130944,
+        "real_opcode_path_tail": [
+          [
+            "f",
+            "89502",
+            "ff7b",
+            "10",
+            "00",
+            "00",
+            "00",
+            "22",
+            "fd"
+          ],
+          [
+            "r",
+            "89505",
+            "ff7b",
+            "10"
+          ],
+          [
+            "r",
+            "89517",
+            "fffe",
+            "f0"
+          ],
+          [
+            "r",
+            "89520",
+            "ffff",
+            "ff"
+          ],
+          [
+            "f",
+            "89523",
+            "fff0",
+            "98",
+            "00",
+            "00",
+            "00",
+            "26",
+            "fa"
+          ],
+          [
+            "f",
+            "89529",
+            "fff1",
+            "f2",
+            "00",
+            "00",
+            "00",
+            "26",
+            "fa"
+          ],
+          [
+            "r",
+            "89532",
+            "fff2",
+            "dd"
+          ],
+          [
+            "r",
+            "89535",
+            "ffff",
+            "ff"
+          ],
+          [
+            "r",
+            "89538",
+            "fffe",
+            "f0"
+          ]
+        ],
+        "original_start_opcode": [
+          "f",
+          "24",
+          "ff70",
+          "58",
+          "00",
+          "00",
+          "00",
+          "24",
+          "fd"
+        ],
+        "diagnostic_start_opcode": [
+          "f",
+          "24",
+          "ff70",
+          "78",
+          "00",
+          "00",
+          "00",
+          "24",
+          "fd"
+        ],
+        "both_original_cold_fetches": [
+          [
+            "lock",
+            "89529",
+            "2",
+            "fff1",
+            "f2",
+            "1",
+            "8527"
+          ],
+          [
+            "lock",
+            "89529",
+            "2",
+            "fff1",
+            "f2",
+            "1",
+            "8527"
+          ]
+        ],
+        "both_diagnostic_cold_sequences": [
+          [
+            "active",
+            "269",
+            "2662209",
+            "c010",
+            "0"
+          ],
+          [
+            "active",
+            "269",
+            "2663952",
+            "c017",
+            "0"
+          ]
+        ],
+        "original_bus_path_sha256": "c70b06887cea1a844b6f329516bf3db68a03c8bb8cc01721fc5bd524421bb5e7",
+        "temporary_diagnostic_bus_path_sha256": "65cbd4ca9319fce24bb49d33c0abc6791779d49f54e735bdd867266541ae9226"
+      },
+      "M0001-002723": {
+        "original_sha256": "c62dbc93661bc88742e7885500cf53e99baf6c49e70a1648a5bcb0066e3cc2fb",
+        "one_and_only_diagnostic_diff_offset": 130944,
+        "real_opcode_path_tail": [
+          [
+            "f",
+            "89502",
+            "ff7b",
+            "10",
+            "00",
+            "00",
+            "00",
+            "22",
+            "fd"
+          ],
+          [
+            "r",
+            "89505",
+            "ff7b",
+            "10"
+          ],
+          [
+            "r",
+            "89517",
+            "fffe",
+            "f0"
+          ],
+          [
+            "r",
+            "89520",
+            "ffff",
+            "ff"
+          ],
+          [
+            "f",
+            "89523",
+            "fff0",
+            "98",
+            "00",
+            "00",
+            "00",
+            "26",
+            "fa"
+          ],
+          [
+            "f",
+            "89529",
+            "fff1",
+            "f2",
+            "00",
+            "00",
+            "00",
+            "26",
+            "fa"
+          ],
+          [
+            "r",
+            "89532",
+            "fff2",
+            "dd"
+          ],
+          [
+            "r",
+            "89535",
+            "ffff",
+            "ff"
+          ],
+          [
+            "r",
+            "89538",
+            "fffe",
+            "f0"
+          ]
+        ],
+        "original_start_opcode": [
+          "f",
+          "24",
+          "ff70",
+          "58",
+          "00",
+          "00",
+          "00",
+          "24",
+          "fd"
+        ],
+        "diagnostic_start_opcode": [
+          "f",
+          "24",
+          "ff70",
+          "78",
+          "00",
+          "00",
+          "00",
+          "24",
+          "fd"
+        ],
+        "both_original_cold_fetches": [
+          [
+            "lock",
+            "89529",
+            "2",
+            "fff1",
+            "f2",
+            "1",
+            "8527"
+          ],
+          [
+            "lock",
+            "89529",
+            "2",
+            "fff1",
+            "f2",
+            "1",
+            "8527"
+          ]
+        ],
+        "both_diagnostic_cold_sequences": [
+          [
+            "active",
+            "269",
+            "2662209",
+            "c010",
+            "0"
+          ],
+          [
+            "active",
+            "269",
+            "2663952",
+            "c017",
+            "0"
+          ]
+        ],
+        "original_bus_path_sha256": "c70b06887cea1a844b6f329516bf3db68a03c8bb8cc01721fc5bd524421bb5e7",
+        "temporary_diagnostic_bus_path_sha256": "65cbd4ca9319fce24bb49d33c0abc6791779d49f54e735bdd867266541ae9226"
+      },
+      "M0001-002725": {
+        "original_sha256": "ba0f85b22800d30005c801c5693aa5d532545ad240e40a8fe3c264acc145acb1",
+        "one_and_only_diagnostic_diff_offset": 130944,
+        "real_opcode_path_tail": [
+          [
+            "f",
+            "89502",
+            "ff7b",
+            "10",
+            "00",
+            "00",
+            "00",
+            "22",
+            "fd"
+          ],
+          [
+            "r",
+            "89505",
+            "ff7b",
+            "10"
+          ],
+          [
+            "r",
+            "89517",
+            "fffe",
+            "f0"
+          ],
+          [
+            "r",
+            "89520",
+            "ffff",
+            "ff"
+          ],
+          [
+            "f",
+            "89523",
+            "fff0",
+            "98",
+            "00",
+            "00",
+            "00",
+            "26",
+            "fa"
+          ],
+          [
+            "f",
+            "89529",
+            "fff1",
+            "f2",
+            "00",
+            "00",
+            "00",
+            "26",
+            "fa"
+          ],
+          [
+            "r",
+            "89532",
+            "fff2",
+            "dd"
+          ],
+          [
+            "r",
+            "89535",
+            "ffff",
+            "ff"
+          ],
+          [
+            "r",
+            "89538",
+            "fffe",
+            "f0"
+          ]
+        ],
+        "original_start_opcode": [
+          "f",
+          "24",
+          "ff70",
+          "58",
+          "00",
+          "00",
+          "00",
+          "24",
+          "fd"
+        ],
+        "diagnostic_start_opcode": [
+          "f",
+          "24",
+          "ff70",
+          "78",
+          "00",
+          "00",
+          "00",
+          "24",
+          "fd"
+        ],
+        "both_original_cold_fetches": [
+          [
+            "lock",
+            "89529",
+            "2",
+            "fff1",
+            "f2",
+            "1",
+            "8527"
+          ],
+          [
+            "lock",
+            "89529",
+            "2",
+            "fff1",
+            "f2",
+            "1",
+            "8527"
+          ]
+        ],
+        "both_diagnostic_cold_sequences": [
+          [
+            "active",
+            "269",
+            "2662209",
+            "c010",
+            "0"
+          ],
+          [
+            "active",
+            "269",
+            "2663952",
+            "c017",
+            "0"
+          ]
+        ],
+        "original_bus_path_sha256": "c70b06887cea1a844b6f329516bf3db68a03c8bb8cc01721fc5bd524421bb5e7",
+        "temporary_diagnostic_bus_path_sha256": "65cbd4ca9319fce24bb49d33c0abc6791779d49f54e735bdd867266541ae9226"
+      }
+    },
+    "diagnostic_note": "The fixed-bank JAM instruction value is not itself corrupt; it is authentically unused vector/data material. The bad archives differ at the first reset operation, clear CPU I early and enter it through the ordinary APU frame interrupt. Restoring that one reference startup byte only in isolated local copies removes the recorded lock; no title result is inferred for any altered copy."
+  },
+  "held_graphics_phase_split": {
+    "nesdev_hardware_reference": "https://www.nesdev.org/wiki/PPU_programmer_reference",
+    "meaning": "Counts are bounded activity, not global hardware proof; expected intended visuals not certified. In active scanout OAMDATA is not a normal OAM update and PPUDATA stores compete with fetch addressing. This limits three old authored demo/graphics cases. The Simpsons and Yoda remain different: their measured PPUDATA writes were outside active scanout. Do not retrofit an old-emulator assumption as strict PPU behavior or mark an authentic homebrew archive corrupt.",
+    "observations": {
+      "M0000-000356-0-0": {
+        "exact_input_sha256": "c408c78de15a3696cb2a2a0c3f2643286e00630a08e298cbaac29e0a60443e35",
+        "ordered_counts": [
+          "all_guest_write_events",
+          "during_visible_scanline_with_rendering_enabled",
+          "dots_lt_257_of_visible_rendering",
+          "frames_with_any_write"
+        ],
+        "register_indexed_counts": {
+          "0": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "1": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "2": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "3": [
+            3182,
+            2908,
+            2203,
+            62
+          ],
+          "4": [
+            3186,
+            2911,
+            2191,
+            62
+          ],
+          "5": [
+            648,
+            6,
+            5,
+            320
+          ],
+          "6": [
+            18,
+            16,
+            11,
+            2
+          ],
+          "7": [
+            4128,
+            3873,
+            2926,
+            3
+          ]
+        },
+        "bounded_trace_hash": "3b8c57b8618352d93d2a2c2e27a5568f5ff5a0dbf73c16d66e3fd295672792cd"
+      },
+      "M0000-000789-0-0": {
+        "exact_input_sha256": "caefffc990a2786e68943d091065108fe0b5972cfce8700601d56ff90755105b",
+        "ordered_counts": [
+          "all_guest_write_events",
+          "during_visible_scanline_with_rendering_enabled",
+          "dots_lt_257_of_visible_rendering",
+          "frames_with_any_write"
+        ],
+        "register_indexed_counts": {
+          "0": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "1": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "2": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "3": [
+            1890,
+            1734,
+            1290,
+            320
+          ],
+          "4": [
+            3780,
+            3466,
+            2613,
+            320
+          ],
+          "5": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "6": [
+            8,
+            8,
+            7,
+            1
+          ],
+          "7": [
+            138,
+            138,
+            99,
+            1
+          ]
+        },
+        "bounded_trace_hash": "2549eb76b32e9289d2dfe887844ad8eaae5fb2757601f441f6863d6b23164f99"
+      },
+      "M0001-002042-0-0": {
+        "exact_input_sha256": "abe0bf1639272712bddffee99f75eda7eeb740cbf2a9e5cc6c784173e6520747",
+        "ordered_counts": [
+          "all_guest_write_events",
+          "during_visible_scanline_with_rendering_enabled",
+          "dots_lt_257_of_visible_rendering",
+          "frames_with_any_write"
+        ],
+        "register_indexed_counts": {
+          "0": [
+            1749,
+            384,
+            164,
+            316
+          ],
+          "1": [
+            628,
+            0,
+            0,
+            315
+          ],
+          "2": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "3": [
+            313,
+            0,
+            0,
+            313
+          ],
+          "4": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "5": [
+            1258,
+            0,
+            0,
+            313
+          ],
+          "6": [
+            2868,
+            164,
+            164,
+            314
+          ],
+          "7": [
+            12369,
+            0,
+            0,
+            231
+          ]
+        },
+        "bounded_trace_hash": "0c627895310f059ce518f6944a2632b96fe711a21615f4f05a7a1cc9c2e8b5c1"
+      },
+      "M0001-002193-0-0": {
+        "exact_input_sha256": "ad028f786f5d8ec4a33e3f374e2775c6a1e2aebc63e7c09a6fff0edbfeed512e",
+        "ordered_counts": [
+          "all_guest_write_events",
+          "during_visible_scanline_with_rendering_enabled",
+          "dots_lt_257_of_visible_rendering",
+          "frames_with_any_write"
+        ],
+        "register_indexed_counts": {
+          "0": [
+            1274,
+            0,
+            0,
+            319
+          ],
+          "1": [
+            320,
+            0,
+            0,
+            319
+          ],
+          "2": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "3": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "4": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "5": [
+            636,
+            0,
+            0,
+            318
+          ],
+          "6": [
+            1298,
+            0,
+            0,
+            318
+          ],
+          "7": [
+            11414,
+            0,
+            0,
+            318
+          ]
+        },
+        "bounded_trace_hash": "426d6f03304e9dbbb4bf2c652d255e81fa4af7680662ef916b8297fe28ba205f"
+      },
+      "M0016-000004-0-0": {
+        "exact_input_sha256": "716f4ed5ffdb48621c06b64c4c5f0bdf6ac3ec2a93282d05f015ab3cebfbbe44",
+        "ordered_counts": [
+          "all_guest_write_events",
+          "during_visible_scanline_with_rendering_enabled",
+          "dots_lt_257_of_visible_rendering",
+          "frames_with_any_write"
+        ],
+        "register_indexed_counts": {
+          "0": [
+            2,
+            0,
+            0,
+            2
+          ],
+          "1": [
+            2,
+            0,
+            0,
+            2
+          ],
+          "2": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "3": [
+            1256,
+            1100,
+            836,
+            47
+          ],
+          "4": [
+            1064,
+            921,
+            694,
+            47
+          ],
+          "5": [
+            52,
+            0,
+            0,
+            26
+          ],
+          "6": [
+            122,
+            0,
+            0,
+            26
+          ],
+          "7": [
+            2849,
+            1557,
+            1186,
+            26
+          ]
+        },
+        "bounded_trace_hash": "fa3c128c86d043731e185b0fb34c80e2a46c316862a6bc933487b2425e9bf8ae"
+      },
+      "M0016-000004-1-0": {
+        "exact_input_sha256": "716f4ed5ffdb48621c06b64c4c5f0bdf6ac3ec2a93282d05f015ab3cebfbbe44",
+        "ordered_counts": [
+          "all_guest_write_events",
+          "during_visible_scanline_with_rendering_enabled",
+          "dots_lt_257_of_visible_rendering",
+          "frames_with_any_write"
+        ],
+        "register_indexed_counts": {
+          "0": [
+            2,
+            0,
+            0,
+            2
+          ],
+          "1": [
+            2,
+            0,
+            0,
+            2
+          ],
+          "2": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "3": [
+            1256,
+            1096,
+            824,
+            47
+          ],
+          "4": [
+            1064,
+            918,
+            691,
+            47
+          ],
+          "5": [
+            52,
+            0,
+            0,
+            26
+          ],
+          "6": [
+            122,
+            0,
+            0,
+            26
+          ],
+          "7": [
+            2849,
+            1557,
+            1186,
+            26
+          ]
+        },
+        "bounded_trace_hash": "36acabbc24d140f476b8e167e994d15385edb3f6fc0c2c42aa83cc33fce963f0"
+      }
+    }
+  }
+}

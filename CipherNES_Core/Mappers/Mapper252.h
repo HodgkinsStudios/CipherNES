@@ -6,7 +6,7 @@
 // 1 KiB CHR pages, and a Konami-style VRC IRQ counter.
 class Mapper252 final : public Mapper {
 public:
-    Mapper252(uint16_t prgBanks16k, uint16_t chrBanks8k);
+    Mapper252(uint16_t prgBanks16k, uint16_t chrBanks8k, uint32_t workRamBytes);
 
     uint32_t capabilities() const override { return MAPPER_CAP_IRQ; }
     void reset() override;
@@ -25,6 +25,7 @@ public:
     bool loadState(const uint8_t*& p, const uint8_t* end) override;
 
 private:
+    const uint32_t workRamBytes;
     uint32_t prgPages8k = 0;
     uint32_t chrPages1k = 0;
     uint8_t prg[2]{0, 1};

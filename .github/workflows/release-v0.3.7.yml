@@ -1,9 +1,6 @@
 name: Publish CipherNES v0.3.7 pre-release
 
 on:
-  push:
-    branches: [main]
-    paths: ['VERSION', '.github/workflows/release-v0.3.7.yml']
   workflow_dispatch:
     inputs:
       confirm_release:

@@ -1,0 +1,137 @@
+{
+  "checkpoint": "STARTUP084",
+  "previous": "STARTUP083",
+  "counts": {
+    "strict_pass": 10090,
+    "proven_bad": 629,
+    "hardware_incompatible": 6,
+    "inconclusive": 53,
+    "graphics_fail": 5,
+    "load_fail": 0,
+    "actionable": 57,
+    "user_deferred": 1,
+    "total": 10783
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0034-000004",
+      "sha256": "c79d6268a31ad0291a4d9af947b45dfe4eede9a62960a33f34565716ee75ab66",
+      "original_filename": "Darkseed (Unl).nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The exact archived image loads through the normal file and anonymous memory paths using its independently catalogued cartridge board (mapper 241). With default preferences, both traversals reproduce the alien illustration, first bedroom scene with the avatar and a controller-advanced Chinese dialogue menu. Sixteen sampled video and PCM hashes match the no-payload-change reference through frame 3,000; a renamed SDL load matched too. This is a strict startup/equivalent verdict, not a complete-game test."
+    }
+  ],
+  "independent_board_record": {
+    "source": "https://github.com/libretro/libretro-fceumm/blob/master/src/ines-correct.h",
+    "body_crc32": "11611E89",
+    "mapper": 241,
+    "note": "The catalogue label is not independent evidence of a bad dump. This is the archived board conversion, not a claim about all releases of Dark Seed."
+  },
+  "guard": "PASS file/memory identity, genuine 241 control, reset, save replay, opt-in independence, one-byte/header/appended data/NES2 negatives and reload isolation",
+  "normal_replay": [
+    {
+      "frame": 1,
+      "video": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+      "pcm": "2b3a221b78dc280503d681e2e93206ce1914dd75392deb3d17a219fe974301db",
+      "samples": 733
+    },
+    {
+      "frame": 60,
+      "video": "da052c107997c0040efd537036c3e5e7c3dc5980965ec5208bda05d6e665df26",
+      "pcm": "324a950e67f06b25d2d49c412bae7c8b84d61f53ec3ce1547e472c2d34976658",
+      "samples": 44027
+    },
+    {
+      "frame": 180,
+      "video": "da052c107997c0040efd537036c3e5e7c3dc5980965ec5208bda05d6e665df26",
+      "pcm": "4eabecef63b5d8bf0e9bb0614783aded3b2168a9835f500913f82e7c1290145a",
+      "samples": 132082
+    },
+    {
+      "frame": 300,
+      "video": "873d80a7f19bede49e91fb8d0fa33a124a3a2ddafb5fdb2c21620c541851487b",
+      "pcm": "b59b89f7628336a7d4fd8b5a534bd6f71919ec000768eb8b7b7021df3dc0b850",
+      "samples": 220137
+    },
+    {
+      "frame": 420,
+      "video": "d308b8d0400bd71987b31dd03e0c84da83dd3c8d1f130f765cc45bc6f668a16f",
+      "pcm": "06a982b31dad6bf5483d71aa22c1505060b25c236425f0335ddd028e3b88776d",
+      "samples": 308192
+    },
+    {
+      "frame": 600,
+      "video": "e960f70a6e64a3165de7627d36cb3d0e06b3c366b3ddcb28f96564cdce27cc78",
+      "pcm": "be504e807f83873b8fdc9a6706ac751c9c804fc2d91ef94b9489c4f5ab15863e",
+      "samples": 440275
+    },
+    {
+      "frame": 780,
+      "video": "ea0b83d3e54fc3b8588f6ff9a3cf468f19a6d553c18fc5bc645a0f6215001341",
+      "pcm": "167ae92e5142646c9e619a765748b99538ab98a4fb4a94982eb33a4b801f7985",
+      "samples": 572357
+    },
+    {
+      "frame": 900,
+      "video": "c696453f4829c655d5fb3de70408814b4f858354b21889149c2a9e819f3f29bc",
+      "pcm": "07390a3589dc75e804b7f25c6cc92df3acde27b84e48f9a5959473ae3a602716",
+      "samples": 660412
+    },
+    {
+      "frame": 1050,
+      "video": "125bca74b936a98a64b74b7a8cdbdc0b965bcde38d8a136d8574e991c27e1b3c",
+      "pcm": "8d5c29a455e0e3ae02eb9d8f2334e35d6340e0ae965d80411e15d27e62195ebe",
+      "samples": 770481
+    },
+    {
+      "frame": 1200,
+      "video": "db8fcf5141a9e009973ca62e817f9ff4035f16c1b321d474dc776f60f9698298",
+      "pcm": "17729eb569e7ed3678a82ce8e473b20b42765f010b688e83df5c74aab6f79720",
+      "samples": 880549
+    },
+    {
+      "frame": 1320,
+      "video": "36f0b8e45e27c3f619698b01edf88a03919c32733e12fd1b869255a5acab78d7",
+      "pcm": "cd808aa97e8ef3e714235049982f5318356393847457d4d9050e348705dbd93b",
+      "samples": 968604
+    },
+    {
+      "frame": 1500,
+      "video": "dfc53fae73b54d1c7a9c30efdce1ed213a3502e993398610a49870a5334f08f8",
+      "pcm": "09a20cf26a37c6f03efbbf3d2b44a0a176b1e9b854d558115ee88676e90d8727",
+      "samples": 1100687
+    },
+    {
+      "frame": 1800,
+      "video": "42cc96bed938622292df0fdf8372afdb6e2f297cd480e4e50fafadab69e19dc2",
+      "pcm": "831301fed8e7dabf9fb71d70c2af680520ec895410c5c9d5adea58e0ba532161",
+      "samples": 1320824
+    },
+    {
+      "frame": 2100,
+      "video": "cffd77faad19e464218dbc78c16868b53e96297b68fc7255a4f6326d7eb8d18f",
+      "pcm": "0c22392c90f7b05f3eccca9e81851f48e5119f4e3fcedf35e638cb2c5fa3c6ee",
+      "samples": 1540962
+    },
+    {
+      "frame": 2400,
+      "video": "ee3eafa22e56df594422cf9005c889bff45bf8abbcea81560906605424b1c76e",
+      "pcm": "93e42f16c99fffec61ff8a64c11ed66854ce57791b97cb94047b17fcf00a8b2f",
+      "samples": 1761099
+    },
+    {
+      "frame": 3000,
+      "video": "ee3eafa22e56df594422cf9005c889bff45bf8abbcea81560906605424b1c76e",
+      "pcm": "28d5f8b1ad5cf5e3818ae557f7f1b1251515e2b9c18958a9132cfa7f9e93d22a",
+      "samples": 2201374
+    }
+  ],
+  "runtime_checks": {
+    "AccuracyCoin_default": "147/147",
+    "AccuracyCoin_opt_in_unlisted": "147/147; identical result RAM and framebuffer",
+    "native": "122 passed, 2 previously out-of-scope",
+    "SDL": "26/26 virtual desktop plus two normal desktop loads; frame 300 screenshot SHA-256 22cff1bc928358cc71a8aeaa4ba022af7c548475e1359b00bc234c968fcbab2f"
+  },
+  "limitations": "No cartridge payload, board timing or global mapper implementation is changed. No proof of physical play or full-game completion is claimed. The loader identification is gated by the original file digest, exact size, legacy format, declared mapper and absence of trainer."
+}

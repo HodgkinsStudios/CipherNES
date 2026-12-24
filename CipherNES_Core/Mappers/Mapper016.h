@@ -11,6 +11,7 @@ public:
     // Old constructor kept compatible with test and source callers.
     Mapper016(uint16_t prgBanks,uint16_t chrBanks,uint8_t submapper=0,
               bool eepromPresent=false,uint16_t board=16,bool externalEeprom=false);
+    void selectShenLongConversion(bool enabled) { decodedConversion=enabled; }
     uint32_t capabilities() const override;
     void reset() override;
     bool cpuReadDirect(uint16_t addr,uint8_t& data) override;
@@ -39,6 +40,7 @@ public:
     void saveState(std::vector<uint8_t>& out) const override;
     bool loadState(const uint8_t*& p,const uint8_t* end) override;
 private:
+    bool decodedConversion=false; // host-selected profile; state header guards its identity
     uint8_t submapper;
     uint16_t board;
     bool hasEeprom,hasExternal;

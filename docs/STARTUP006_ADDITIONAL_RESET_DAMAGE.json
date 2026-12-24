@@ -1,0 +1,2102 @@
+{
+  "proved": {
+    "M0000-001616": {
+      "id": "M0000-001616",
+      "original_filename": "Super Mario Bros. (JU) (PRG0) [b1].nes",
+      "sha256": "1081020db7885fc70477d56d1661f017f3af1057ddd467664298493a646c36ab",
+      "mapper": "0",
+      "measured_original_reset_vector": "959697989091",
+      "original_reset_pc": "$9897",
+      "verified_sibling_reset_pc": "$8000",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,9897,f8",
+        "INSTRUCTION,2,30,9898,b9",
+        "INSTRUCTION,3,42,989b,8d",
+        "INSTRUCTION,4,54,989e,60",
+        "INSTRUCTION,5,72,0100,00",
+        "INSTRUCTION,6,93,9190,07",
+        "INSTRUCTION,7,108,9192,57",
+        "INSTRUCTION,8,126,9194,8d"
+      ],
+      "matched_control_count": 23,
+      "best": {
+        "control": "M0000-001602",
+        "control_sha": "72766f44b351af2fb205dbc7c732cab0312d586ccd6c573179bab9821450d27b",
+        "end": 32768,
+        "delta": 92,
+        "consistent_64byte_chunks": 38,
+        "informative_64byte_chunks": 511,
+        "same_bytes_directly_before_vector": 6,
+        "control_cart_vector": "82800080f0ff",
+        "file_default_expected_vector": "959697989091",
+        "first_matching_chunk": 25408,
+        "last_matching_chunk": 32640,
+        "mapped_trace_sha256": "1c3470702ac62507a981b6a39734b93a847b1b1229dcae46401dd716ebb88714",
+        "control_trace_sha256": "da1fb613e502c5d8dda394cc2cdd9283d75fd12acef2246b32f26b8c50351e12",
+        "authenticated_control_name": "Super Mario Bros. (JU) (PRG0) [T+Chi].nes",
+        "affine_displacement_unique_informative_chunks": 38,
+        "first_reference_file_offset": 25424,
+        "last_reference_file_offset_exclusive": 32720,
+        "exact_contiguous_pre_vector_bytes": 6,
+        "pre_vector_distinct_byte_values": 5,
+        "strength": [
+          38,
+          6,
+          5
+        ],
+        "target_vector_occurrences": [
+          32870
+        ],
+        "nominal_target_file_vector_offset": 32778,
+        "derived_shifted_target_file_vector_offset": 32870
+      },
+      "additional_controls": [
+        {
+          "control": "M0000-001603",
+          "control_sha": "6b6f3872cbd846843e16b0cc3b0a5ba4a0eff9a9e65b47bcc0c34d321d43fbaa",
+          "authenticated_control_name": "Super Mario Bros. (JU) (PRG0) [T+Chi][a1].nes",
+          "control_trace_sha256": "da1fb613e502c5d8dda394cc2cdd9283d75fd12acef2246b32f26b8c50351e12",
+          "exact_contiguous_pre_vector_bytes": 6,
+          "affine_displacement_unique_informative_chunks": 38
+        },
+        {
+          "control": "M0000-001615",
+          "control_sha": "c91eee258311b750c42b277b8eb007d849d4a2eff77272fac834b6324369e978",
+          "authenticated_control_name": "Super Mario Bros. (JU) (PRG0) [T-Spa].nes",
+          "control_trace_sha256": "da1fb613e502c5d8dda394cc2cdd9283d75fd12acef2246b32f26b8c50351e12",
+          "exact_contiguous_pre_vector_bytes": 6,
+          "affine_displacement_unique_informative_chunks": 38
+        },
+        {
+          "control": "M0000-001618",
+          "control_sha": "fac86ec81aa86bd3f637b674569266966992b845f3df22bf7aad18eb9381f671",
+          "authenticated_control_name": "Super Mario Bros. (JU) (PRG0) [b4].nes",
+          "control_trace_sha256": "da1fb613e502c5d8dda394cc2cdd9283d75fd12acef2246b32f26b8c50351e12",
+          "exact_contiguous_pre_vector_bytes": 6,
+          "affine_displacement_unique_informative_chunks": 38
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0001-000078": {
+      "id": "M0001-000078",
+      "original_filename": "Adventures of Bayou Billy, The (U) [b1].nes",
+      "sha256": "f4c7369ec8885a11b568d76ddf637a1f36a71a960037150c2e4e2bd732b12bc0",
+      "mapper": "1",
+      "measured_original_reset_vector": "ffffffffffff",
+      "original_reset_pc": "$ffff",
+      "verified_sibling_reset_pc": "$fff2",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,ffff,ff",
+        "INSTRUCTION,2,45,0002,00",
+        "INSTRUCTION,3,66,ffff,ff",
+        "INSTRUCTION,4,87,0002,00",
+        "INSTRUCTION,5,108,ffff,ff",
+        "INSTRUCTION,6,129,0002,00",
+        "INSTRUCTION,7,150,ffff,ff",
+        "INSTRUCTION,8,171,0002,00"
+      ],
+      "matched_control_count": 7,
+      "best": {
+        "control": "M0001-000079",
+        "control_sha": "c2e9121d44f9237613e81e6924287730dea4f5469efb04c69f083af70169fa67",
+        "end": 131072,
+        "delta": 76,
+        "consistent_64byte_chunks": 461,
+        "informative_64byte_chunks": 461,
+        "same_bytes_directly_before_vector": 4096,
+        "control_cart_vector": "1adcf2ffd2dc",
+        "file_default_expected_vector": "ffffffffffff",
+        "first_matching_chunk": 98304,
+        "last_matching_chunk": 128640,
+        "mapped_trace_sha256": "c266a3ee77e3f75be1580f2d77187ba4f784843324a094323d2db620ebffc228",
+        "control_trace_sha256": "893ce5cd32af76cb8f7c8881af01825f8d9bc24f82bb02083498798cf47a6e8b",
+        "authenticated_control_name": "Adventures of Bayou Billy, The (U) [b2].nes",
+        "affine_displacement_unique_informative_chunks": 458,
+        "first_reference_file_offset": 98320,
+        "last_reference_file_offset_exclusive": 128720,
+        "exact_contiguous_pre_vector_bytes": 8192,
+        "pre_vector_distinct_byte_values": 245,
+        "strength": [
+          458,
+          8192,
+          245
+        ],
+        "target_vector_occurrences": [
+          16394,
+          131158
+        ],
+        "nominal_target_file_vector_offset": 131082,
+        "derived_shifted_target_file_vector_offset": 131158
+      },
+      "additional_controls": [
+        {
+          "control": "M0001-000080",
+          "control_sha": "23b2bfeade4f5172c097a2329131401a658066a4206cef4bcf3b915c90b44b6b",
+          "authenticated_control_name": "Adventures of Bayou Billy, The (U) [b3].nes",
+          "control_trace_sha256": "893ce5cd32af76cb8f7c8881af01825f8d9bc24f82bb02083498798cf47a6e8b",
+          "exact_contiguous_pre_vector_bytes": 8192,
+          "affine_displacement_unique_informative_chunks": 458
+        },
+        {
+          "control": "M0001-000081",
+          "control_sha": "8a0668fe8de0ad57030e5ad2d10a089420d1976e883c9119feb91bcaf71fa6c6",
+          "authenticated_control_name": "Adventures of Bayou Billy, The (U) [o1].nes",
+          "control_trace_sha256": "893ce5cd32af76cb8f7c8881af01825f8d9bc24f82bb02083498798cf47a6e8b",
+          "exact_contiguous_pre_vector_bytes": 8192,
+          "affine_displacement_unique_informative_chunks": 458
+        },
+        {
+          "control": "M0001-000082",
+          "control_sha": "d1ee6669feeef8ecec636478596b6214975325b8035ea1ede0f2e2d578705574",
+          "authenticated_control_name": "Adventures of Bayou Billy, The (U) [o2].nes",
+          "control_trace_sha256": "893ce5cd32af76cb8f7c8881af01825f8d9bc24f82bb02083498798cf47a6e8b",
+          "exact_contiguous_pre_vector_bytes": 8192,
+          "affine_displacement_unique_informative_chunks": 458
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0001-000817": {
+      "id": "M0001-000817",
+      "original_filename": "Double Dragon (U) [b2].nes",
+      "sha256": "7c921ade4d77d5a50f0b0948dc1dcb31e617eb0b0c1fd58ba796656e808480a8",
+      "mapper": "1",
+      "measured_original_reset_vector": "fb4c9ef44c8b",
+      "original_reset_pc": "$f49e",
+      "verified_sibling_reset_pc": "$ffe8",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,f49e,c0",
+        "INSTRUCTION,2,30,f4a0,90",
+        "INSTRUCTION,3,39,f498,b1",
+        "INSTRUCTION,4,54,f49a,99",
+        "INSTRUCTION,5,69,f49d,c8",
+        "INSTRUCTION,6,75,f49e,c0",
+        "INSTRUCTION,7,81,f4a0,90",
+        "INSTRUCTION,8,90,f498,b1"
+      ],
+      "matched_control_count": 11,
+      "best": {
+        "control": "M0001-000816",
+        "control_sha": "cf32c08106c43ad5c129b0f8ca980ec7bb56388870340a581877814630f73fe1",
+        "end": 131072,
+        "delta": 32,
+        "consistent_64byte_chunks": 455,
+        "informative_64byte_chunks": 500,
+        "same_bytes_directly_before_vector": 2727,
+        "control_cart_vector": "16ffe8ff65e1",
+        "file_default_expected_vector": "fb4c9ef44c8b",
+        "first_matching_chunk": 98304,
+        "last_matching_chunk": 130944,
+        "mapped_trace_sha256": "35ce7a87eb4dfa7e10d6148579c6ae78ad629d0e310619592467077456a63e54",
+        "control_trace_sha256": "a1434b67d47a34ba181ee9b4f8ce4ff6166326ed08f292799149618d1abbc51a",
+        "authenticated_control_name": "Double Dragon (U) [b1].nes",
+        "affine_displacement_unique_informative_chunks": 453,
+        "first_reference_file_offset": 98320,
+        "last_reference_file_offset_exclusive": 131024,
+        "exact_contiguous_pre_vector_bytes": 2727,
+        "pre_vector_distinct_byte_values": 216,
+        "strength": [
+          453,
+          2727,
+          216
+        ],
+        "target_vector_occurrences": [
+          131114
+        ],
+        "nominal_target_file_vector_offset": 131082,
+        "derived_shifted_target_file_vector_offset": 131114
+      },
+      "additional_controls": [
+        {
+          "control": "M0001-000819",
+          "control_sha": "f17ce1ac097ed555bda1f4fa27ec9ec4ee72e507e2114e8dabcdcc7218ef6a1c",
+          "authenticated_control_name": "Double Dragon (U) [h1].nes",
+          "control_trace_sha256": "a1434b67d47a34ba181ee9b4f8ce4ff6166326ed08f292799149618d1abbc51a",
+          "exact_contiguous_pre_vector_bytes": 2727,
+          "affine_displacement_unique_informative_chunks": 453
+        },
+        {
+          "control": "M0001-000820",
+          "control_sha": "24f0895f07a9c5ec460ce0cf17b4c57789f1355a5ed8487fac24021673d753c6",
+          "authenticated_control_name": "Double Dragon (U) [h2].nes",
+          "control_trace_sha256": "a1434b67d47a34ba181ee9b4f8ce4ff6166326ed08f292799149618d1abbc51a",
+          "exact_contiguous_pre_vector_bytes": 2727,
+          "affine_displacement_unique_informative_chunks": 453
+        },
+        {
+          "control": "M0001-000821",
+          "control_sha": "fc0dc29fe2b0c738ce7ae584ccafb1bcd6770bc694045aeac1809351176257f9",
+          "authenticated_control_name": "Double Dragon (U) [o1].nes",
+          "control_trace_sha256": "a1434b67d47a34ba181ee9b4f8ce4ff6166326ed08f292799149618d1abbc51a",
+          "exact_contiguous_pre_vector_bytes": 2727,
+          "affine_displacement_unique_informative_chunks": 453
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0001-000915": {
+      "id": "M0001-000915",
+      "original_filename": "Dragon Warrior III (U) [b6].nes",
+      "sha256": "754f17e09da75b619cb5b620915d7226b6fd669041cc61b0368e093ae678210a",
+      "mapper": "1",
+      "measured_original_reset_vector": "1f60add50648",
+      "original_reset_pc": "$d5ad",
+      "verified_sibling_reset_pc": "$ffd8",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,d5ad,20",
+        "INSTRUCTION,2,42,c427,e8",
+        "INSTRUCTION,3,48,c428,a5",
+        "INSTRUCTION,4,57,c42a,9d",
+        "INSTRUCTION,5,72,c42d,e8",
+        "INSTRUCTION,6,78,c42e,a5",
+        "INSTRUCTION,7,87,c430,9d",
+        "INSTRUCTION,8,102,c433,e8"
+      ],
+      "matched_control_count": 7,
+      "best": {
+        "control": "M0001-000913",
+        "control_sha": "99b7c369bb5666bbc5307c1318240d0ed9c417dd8c5159cb7608aeb6032e9e09",
+        "end": 262144,
+        "delta": 256,
+        "consistent_64byte_chunks": 489,
+        "informative_64byte_chunks": 490,
+        "same_bytes_directly_before_vector": 6,
+        "control_cart_vector": "6cc9d8ff64e8",
+        "file_default_expected_vector": "1f60add50648",
+        "first_matching_chunk": 229376,
+        "last_matching_chunk": 262016,
+        "mapped_trace_sha256": "abc54cd51d62d296068edb1493b41873c16a26819f344d6bbbe37ab0b632aed5",
+        "control_trace_sha256": "5b59a78863881317c6c69701dc32ecd3d69aa0a9658c30f992aa4150b324ff0e",
+        "authenticated_control_name": "Dragon Warrior III (U) [b4].nes",
+        "affine_displacement_unique_informative_chunks": 311,
+        "first_reference_file_offset": 229392,
+        "last_reference_file_offset_exclusive": 262096,
+        "exact_contiguous_pre_vector_bytes": 6,
+        "pre_vector_distinct_byte_values": 6,
+        "strength": [
+          311,
+          6,
+          6
+        ],
+        "target_vector_occurrences": [
+          262410
+        ],
+        "nominal_target_file_vector_offset": 262154,
+        "derived_shifted_target_file_vector_offset": 262410
+      },
+      "additional_controls": [
+        {
+          "control": "M0001-000916",
+          "control_sha": "e6e41e9aa2c275422dc41127f07e1427c2750d7588ae2c99f1c1ba93299fb11e",
+          "authenticated_control_name": "Dragon Warrior III (U) [o1].nes",
+          "control_trace_sha256": "5b59a78863881317c6c69701dc32ecd3d69aa0a9658c30f992aa4150b324ff0e",
+          "exact_contiguous_pre_vector_bytes": 6,
+          "affine_displacement_unique_informative_chunks": 311
+        },
+        {
+          "control": "M0001-000917",
+          "control_sha": "d8ff35ac25ce70eeb61ec5b324e45c126095b78f4b2faa49639e1cfb7bf7366b",
+          "authenticated_control_name": "Dragon Warrior III (U) [o2].nes",
+          "control_trace_sha256": "5b59a78863881317c6c69701dc32ecd3d69aa0a9658c30f992aa4150b324ff0e",
+          "exact_contiguous_pre_vector_bytes": 6,
+          "affine_displacement_unique_informative_chunks": 311
+        },
+        {
+          "control": "M0001-000918",
+          "control_sha": "7c965051ffa461969df7d7b56d6ce03a8c85eb485ebdfa65a716269087dbf969",
+          "authenticated_control_name": "Dragon Warrior III (U).nes",
+          "control_trace_sha256": "5b59a78863881317c6c69701dc32ecd3d69aa0a9658c30f992aa4150b324ff0e",
+          "exact_contiguous_pre_vector_bytes": 6,
+          "affine_displacement_unique_informative_chunks": 311
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0001-001218": {
+      "id": "M0001-001218",
+      "original_filename": "Golf Grand Slam (U) [b4].nes",
+      "sha256": "b5dbd899a4fcf73e607889462f648d3f04aa825e5838ac7aeffc80b0ca962bc0",
+      "mapper": "1",
+      "measured_original_reset_vector": "000003077707",
+      "original_reset_pc": "$0703",
+      "verified_sibling_reset_pc": "$eff1",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,0703,ff",
+        "INSTRUCTION,2,45,0706,00",
+        "INSTRUCTION,3,66,0777,ff",
+        "INSTRUCTION,4,87,077a,ff",
+        "INSTRUCTION,5,108,077d,00",
+        "INSTRUCTION,6,129,0777,ff",
+        "INSTRUCTION,7,150,077a,ff",
+        "INSTRUCTION,8,171,077d,00"
+      ],
+      "matched_control_count": 3,
+      "best": {
+        "control": "M0001-001216",
+        "control_sha": "295e73bfac563d5e6c2bd366ad60068253c9e8ae1b82874fdd9f7878763e7b7b",
+        "end": 131072,
+        "delta": -9958,
+        "consistent_64byte_chunks": 460,
+        "informative_64byte_chunks": 508,
+        "same_bytes_directly_before_vector": 113,
+        "control_cart_vector": "05c0f1ef00c0",
+        "file_default_expected_vector": "000003077707",
+        "first_matching_chunk": 98304,
+        "last_matching_chunk": 130880,
+        "mapped_trace_sha256": "a9882e645604aeeac437043c44d87eebe207cf3474fcafebf8317ac5a5df7ffe",
+        "control_trace_sha256": "c4cc91d0d272667420a4caeecd2f16ebf193e7a6208f72dcbf4cfdcabad9dc12",
+        "authenticated_control_name": "Golf Grand Slam (U) [b1].nes",
+        "affine_displacement_unique_informative_chunks": 451,
+        "first_reference_file_offset": 98320,
+        "last_reference_file_offset_exclusive": 130960,
+        "exact_contiguous_pre_vector_bytes": 113,
+        "pre_vector_distinct_byte_values": 29,
+        "strength": [
+          451,
+          113,
+          29
+        ],
+        "target_vector_occurrences": [
+          6436,
+          22820,
+          39204,
+          55588,
+          71972,
+          88356,
+          104740,
+          121124
+        ],
+        "nominal_target_file_vector_offset": 131082,
+        "derived_shifted_target_file_vector_offset": 121124
+      },
+      "additional_controls": [
+        {
+          "control": "M0001-001217",
+          "control_sha": "f1ee144167f6c0f9c1500fc6b5785d9b4ceb8d7dcfc3651065b2e833c638ed2d",
+          "authenticated_control_name": "Golf Grand Slam (U) [b2].nes",
+          "control_trace_sha256": "c4cc91d0d272667420a4caeecd2f16ebf193e7a6208f72dcbf4cfdcabad9dc12",
+          "exact_contiguous_pre_vector_bytes": 113,
+          "affine_displacement_unique_informative_chunks": 451
+        },
+        {
+          "control": "M0001-001219",
+          "control_sha": "90f43a8930eae3889906ce6a5af536b25fda0275e50b6cde2a6a52049c0dd6e2",
+          "authenticated_control_name": "Golf Grand Slam (U).nes",
+          "control_trace_sha256": "c4cc91d0d272667420a4caeecd2f16ebf193e7a6208f72dcbf4cfdcabad9dc12",
+          "exact_contiguous_pre_vector_bytes": 113,
+          "affine_displacement_unique_informative_chunks": 451
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0001-001254": {
+      "id": "M0001-001254",
+      "original_filename": "Guevara (J) [b1].nes",
+      "sha256": "e0223268b44cb908eabc4f7ff20e8d76afd71e6e8031cd6491a038acffea534b",
+      "mapper": "1",
+      "measured_original_reset_vector": "ffffffffffff",
+      "original_reset_pc": "$ffff",
+      "verified_sibling_reset_pc": "$c000",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,ffff,ff",
+        "INSTRUCTION,2,45,0002,00",
+        "INSTRUCTION,3,66,ffff,ff",
+        "INSTRUCTION,4,87,0002,00",
+        "INSTRUCTION,5,108,ffff,ff",
+        "INSTRUCTION,6,129,0002,00",
+        "INSTRUCTION,7,150,ffff,ff",
+        "INSTRUCTION,8,171,0002,00"
+      ],
+      "matched_control_count": 1,
+      "best": {
+        "control": "M0001-001257",
+        "control_sha": "5871c0bc3a06cfa2e1d9360a651025855d965fa3a9b77bcaeb331d2378ba1afb",
+        "end": 131072,
+        "delta": 20,
+        "consistent_64byte_chunks": 511,
+        "informative_64byte_chunks": 511,
+        "same_bytes_directly_before_vector": 4096,
+        "control_cart_vector": "f1c700c05cc8",
+        "file_default_expected_vector": "ffffffffffff",
+        "first_matching_chunk": 98304,
+        "last_matching_chunk": 130944,
+        "mapped_trace_sha256": "c266a3ee77e3f75be1580f2d77187ba4f784843324a094323d2db620ebffc228",
+        "control_trace_sha256": "51b5f1b7fe045f4fe20030d5944d4965f554be3fadb940faeb61529a60bd88a3",
+        "authenticated_control_name": "Guevara (J).nes",
+        "affine_displacement_unique_informative_chunks": 509,
+        "first_reference_file_offset": 98320,
+        "last_reference_file_offset_exclusive": 131024,
+        "exact_contiguous_pre_vector_bytes": 8192,
+        "pre_vector_distinct_byte_values": 232,
+        "strength": [
+          509,
+          8192,
+          232
+        ],
+        "target_vector_occurrences": [
+          131102
+        ],
+        "nominal_target_file_vector_offset": 131082,
+        "derived_shifted_target_file_vector_offset": 131102
+      },
+      "additional_controls": [],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0001-001389": {
+      "id": "M0001-001389",
+      "original_filename": "Ikari III (J) [b1].nes",
+      "sha256": "075be4b0dc8cec785d65d307b053241ab94beb5404987aa1fd95cac8a4818b80",
+      "mapper": "1",
+      "measured_original_reset_vector": "010101010101",
+      "original_reset_pc": "$0101",
+      "verified_sibling_reset_pc": "$c000",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,0101,ff",
+        "INSTRUCTION,2,45,0104,00",
+        "INSTRUCTION,3,66,0101,ff",
+        "INSTRUCTION,4,87,0104,00",
+        "INSTRUCTION,5,108,0101,ff",
+        "INSTRUCTION,6,129,0104,00",
+        "INSTRUCTION,7,150,0101,ff",
+        "INSTRUCTION,8,171,0104,00"
+      ],
+      "matched_control_count": 1,
+      "best": {
+        "control": "M0001-001391",
+        "control_sha": "d1b4a77913c7030a9d703cdc19ecb52ee2866f4154cf14038ff35e2cf3cea2e3",
+        "end": 131072,
+        "delta": 10,
+        "consistent_64byte_chunks": 22,
+        "informative_64byte_chunks": 457,
+        "same_bytes_directly_before_vector": 0,
+        "control_cart_vector": "48c000c0c4c0",
+        "file_default_expected_vector": "010101010101",
+        "first_matching_chunk": 121344,
+        "last_matching_chunk": 130688,
+        "mapped_trace_sha256": "1f6fba8db81aabab23aff00240be4ac995ce686a51c5a4df85a6f11fbef66159",
+        "control_trace_sha256": "37bb4ff5620bf2805521dfcecda8f5e790dc3872a02374e90caaa4ef20072bd1",
+        "authenticated_control_name": "Ikari III (J) [b3].nes",
+        "affine_displacement_unique_informative_chunks": 22,
+        "first_reference_file_offset": 121360,
+        "last_reference_file_offset_exclusive": 130768,
+        "exact_contiguous_pre_vector_bytes": 0,
+        "pre_vector_distinct_byte_values": 0,
+        "strength": [
+          22,
+          0,
+          0
+        ],
+        "target_vector_occurrences": [
+          131092
+        ],
+        "nominal_target_file_vector_offset": 131082,
+        "derived_shifted_target_file_vector_offset": 131092
+      },
+      "additional_controls": [],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0001-001498": {
+      "id": "M0001-001498",
+      "original_filename": "Lee Trevino's Fighting Golf (U) [b1].nes",
+      "sha256": "840c536afc072389fd45546e2a59ae9d98077fec0bfd1e33f8787baaf2b68d5a",
+      "mapper": "1",
+      "measured_original_reset_vector": "c1a910206ec3",
+      "original_reset_pc": "$2010",
+      "verified_sibling_reset_pc": "$c000",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,2010,00",
+        "INSTRUCTION,2,45,c36e,8f",
+        "INSTRUCTION,3,57,c371,82",
+        "INSTRUCTION,4,63,c373,85",
+        "INSTRUCTION,5,72,c375,a0",
+        "INSTRUCTION,6,78,c377,8d",
+        "INSTRUCTION,7,90,c37a,4a",
+        "INSTRUCTION,8,96,c37b,88"
+      ],
+      "matched_control_count": 5,
+      "best": {
+        "control": "M0001-001499",
+        "control_sha": "fcf3d6b301339e48bdd379132bb8ae0e2897f97d0e5a99d017720f09827f4cea",
+        "end": 131072,
+        "delta": 31,
+        "consistent_64byte_chunks": 416,
+        "informative_64byte_chunks": 463,
+        "same_bytes_directly_before_vector": 290,
+        "control_cart_vector": "79c000c0b7c0",
+        "file_default_expected_vector": "c1a910206ec3",
+        "first_matching_chunk": 98304,
+        "last_matching_chunk": 130944,
+        "mapped_trace_sha256": "d1f61246bef44a751be84be0e76b94d3f9445099db49a924e440286a6373f026",
+        "control_trace_sha256": "a2d0677eedc93c47a435443b9a172e33bc811cf36be9f68b2c2ca296aedafdeb",
+        "authenticated_control_name": "Lee Trevino's Fighting Golf (U) [h1].nes",
+        "affine_displacement_unique_informative_chunks": 392,
+        "first_reference_file_offset": 98320,
+        "last_reference_file_offset_exclusive": 131024,
+        "exact_contiguous_pre_vector_bytes": 290,
+        "pre_vector_distinct_byte_values": 77,
+        "strength": [
+          392,
+          290,
+          77
+        ],
+        "target_vector_occurrences": [
+          131113
+        ],
+        "nominal_target_file_vector_offset": 131082,
+        "derived_shifted_target_file_vector_offset": 131113
+      },
+      "additional_controls": [
+        {
+          "control": "M0001-001500",
+          "control_sha": "5797a582a14cbaff0253562dc01ca70f022ee335516ff1080474928afdea5f68",
+          "authenticated_control_name": "Lee Trevino's Fighting Golf (U) [h1][o1].nes",
+          "control_trace_sha256": "a2d0677eedc93c47a435443b9a172e33bc811cf36be9f68b2c2ca296aedafdeb",
+          "exact_contiguous_pre_vector_bytes": 290,
+          "affine_displacement_unique_informative_chunks": 392
+        },
+        {
+          "control": "M0001-001501",
+          "control_sha": "9b59ab69dac8e7d203e6447a70bc06e8ea1f7f6eeb32d22bf8eeee1ac830f37f",
+          "authenticated_control_name": "Lee Trevino's Fighting Golf (U) [o1].nes",
+          "control_trace_sha256": "a2d0677eedc93c47a435443b9a172e33bc811cf36be9f68b2c2ca296aedafdeb",
+          "exact_contiguous_pre_vector_bytes": 290,
+          "affine_displacement_unique_informative_chunks": 392
+        },
+        {
+          "control": "M0001-001502",
+          "control_sha": "9ac8155684f6a3d06b68c17646144f178e42da9471d7c9f0601e20cd29be27c3",
+          "authenticated_control_name": "Lee Trevino's Fighting Golf (U) [o2].nes",
+          "control_trace_sha256": "a2d0677eedc93c47a435443b9a172e33bc811cf36be9f68b2c2ca296aedafdeb",
+          "exact_contiguous_pre_vector_bytes": 290,
+          "affine_displacement_unique_informative_chunks": 392
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0001-002555": {
+      "id": "M0001-002555",
+      "original_filename": "Triathron, The (J) [b2].nes",
+      "sha256": "b856af90407018a5fd14c552ecbd086a0898ca73b919b7b11a5a3516a1ed8c21",
+      "mapper": "1",
+      "measured_original_reset_vector": "094509430941",
+      "original_reset_pc": "$4309",
+      "verified_sibling_reset_pc": "$c000",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,4309,43",
+        "INSTRUCTION,2,48,430b,00",
+        "INSTRUCTION,3,69,4109,41",
+        "INSTRUCTION,4,87,410b,00",
+        "INSTRUCTION,5,108,4109,41",
+        "INSTRUCTION,6,126,410b,00",
+        "INSTRUCTION,7,147,4109,41",
+        "INSTRUCTION,8,165,410b,00"
+      ],
+      "matched_control_count": 5,
+      "best": {
+        "control": "M0001-002554",
+        "control_sha": "634299226a5f2bbf350ff7e76d4f38a80f42a3642a9404d9d31b8029c5af069b",
+        "end": 131072,
+        "delta": 398,
+        "consistent_64byte_chunks": 35,
+        "informative_64byte_chunks": 466,
+        "same_bytes_directly_before_vector": 0,
+        "control_cart_vector": "8acd00c000c0",
+        "file_default_expected_vector": "094509430941",
+        "first_matching_chunk": 119232,
+        "last_matching_chunk": 130560,
+        "mapped_trace_sha256": "0284ea8a098494bf1c81bb2530031645d08e37c0b549e90c16978597e660e704",
+        "control_trace_sha256": "da849482f8f98125e1f88c15d1c687809640d14edc8860664a2bf589b26d375b",
+        "authenticated_control_name": "Triathron, The (J) [b1].nes",
+        "affine_displacement_unique_informative_chunks": 34,
+        "first_reference_file_offset": 119248,
+        "last_reference_file_offset_exclusive": 130640,
+        "exact_contiguous_pre_vector_bytes": 0,
+        "pre_vector_distinct_byte_values": 0,
+        "strength": [
+          34,
+          0,
+          0
+        ],
+        "target_vector_occurrences": [
+          131480
+        ],
+        "nominal_target_file_vector_offset": 131082,
+        "derived_shifted_target_file_vector_offset": 131480
+      },
+      "additional_controls": [
+        {
+          "control": "M0001-002556",
+          "control_sha": "9ff6b7ced04dba25b2e7c5e7f9cd026fb4aab6a6262ddfd426ec4e5e5b8fc00b",
+          "authenticated_control_name": "Triathron, The (J) [b3].nes",
+          "control_trace_sha256": "da849482f8f98125e1f88c15d1c687809640d14edc8860664a2bf589b26d375b",
+          "exact_contiguous_pre_vector_bytes": 0,
+          "affine_displacement_unique_informative_chunks": 34
+        },
+        {
+          "control": "M0001-002557",
+          "control_sha": "4d2f79fb72ea6a7b5c87c39305c1e419d7ac012fc24f76d33a11eee114cbd9d6",
+          "authenticated_control_name": "Triathron, The (J) [b4].nes",
+          "control_trace_sha256": "da849482f8f98125e1f88c15d1c687809640d14edc8860664a2bf589b26d375b",
+          "exact_contiguous_pre_vector_bytes": 0,
+          "affine_displacement_unique_informative_chunks": 34
+        },
+        {
+          "control": "M0001-002558",
+          "control_sha": "b73b006783da596b95d3076ec5f1687c6f5908469ad52b81358820c1b9764f9b",
+          "authenticated_control_name": "Triathron, The (J) [h1].nes",
+          "control_trace_sha256": "da849482f8f98125e1f88c15d1c687809640d14edc8860664a2bf589b26d375b",
+          "exact_contiguous_pre_vector_bytes": 0,
+          "affine_displacement_unique_informative_chunks": 34
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0001-002664": {
+      "id": "M0001-002664",
+      "original_filename": "Yo! Noid (U) [b4].nes",
+      "sha256": "1def75e3c15701debd55dd3779410d40d601d31880dbc4be82c10f10863d14a5",
+      "mapper": "1",
+      "measured_original_reset_vector": "ffffffffffff",
+      "original_reset_pc": "$ffff",
+      "verified_sibling_reset_pc": "$ffd1",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,ffff,ff",
+        "INSTRUCTION,2,45,0002,00",
+        "INSTRUCTION,3,66,ffff,ff",
+        "INSTRUCTION,4,87,0002,00",
+        "INSTRUCTION,5,108,ffff,ff",
+        "INSTRUCTION,6,129,0002,00",
+        "INSTRUCTION,7,150,ffff,ff",
+        "INSTRUCTION,8,171,0002,00"
+      ],
+      "matched_control_count": 8,
+      "best": {
+        "control": "M0001-002660",
+        "control_sha": "81e97b3eeceac44becaa218e35de78c73efd242102fd49cc01244ae22cdb6268",
+        "end": 131072,
+        "delta": 377,
+        "consistent_64byte_chunks": 23,
+        "informative_64byte_chunks": 469,
+        "same_bytes_directly_before_vector": 3812,
+        "control_cart_vector": "3bc3d1ff13c4",
+        "file_default_expected_vector": "ffffffffffff",
+        "first_matching_chunk": 127296,
+        "last_matching_chunk": 128704,
+        "mapped_trace_sha256": "c266a3ee77e3f75be1580f2d77187ba4f784843324a094323d2db620ebffc228",
+        "control_trace_sha256": "57d338fe79c767f87d452d58119a1982b3c71bf7678606ac7b8273a15ccbf271",
+        "authenticated_control_name": "Yo! Noid (U) [T-Por].nes",
+        "affine_displacement_unique_informative_chunks": 23,
+        "first_reference_file_offset": 127312,
+        "last_reference_file_offset_exclusive": 128784,
+        "exact_contiguous_pre_vector_bytes": 3812,
+        "pre_vector_distinct_byte_values": 179,
+        "strength": [
+          23,
+          3812,
+          179
+        ],
+        "target_vector_occurrences": [
+          131459
+        ],
+        "nominal_target_file_vector_offset": 131082,
+        "derived_shifted_target_file_vector_offset": 131459
+      },
+      "additional_controls": [
+        {
+          "control": "M0001-002661",
+          "control_sha": "a55ddb0356808161fb6e3543d3f8953daaec0a3adb1d7283830263473ce2f1d0",
+          "authenticated_control_name": "Yo! Noid (U) [b1].nes",
+          "control_trace_sha256": "57d338fe79c767f87d452d58119a1982b3c71bf7678606ac7b8273a15ccbf271",
+          "exact_contiguous_pre_vector_bytes": 3812,
+          "affine_displacement_unique_informative_chunks": 23
+        },
+        {
+          "control": "M0001-002662",
+          "control_sha": "21727b98dda5f3bae08c50bb502d2a222d5a4ea7c585b2c3b3b02735baa9f1a0",
+          "authenticated_control_name": "Yo! Noid (U) [b2].nes",
+          "control_trace_sha256": "57d338fe79c767f87d452d58119a1982b3c71bf7678606ac7b8273a15ccbf271",
+          "exact_contiguous_pre_vector_bytes": 3812,
+          "affine_displacement_unique_informative_chunks": 23
+        },
+        {
+          "control": "M0001-002665",
+          "control_sha": "689576cbcf6fd79925d953f923a3657e5a27f7d88f15b789f716da0f002629d6",
+          "authenticated_control_name": "Yo! Noid (U) [b5].nes",
+          "control_trace_sha256": "57d338fe79c767f87d452d58119a1982b3c71bf7678606ac7b8273a15ccbf271",
+          "exact_contiguous_pre_vector_bytes": 3812,
+          "affine_displacement_unique_informative_chunks": 23
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0002-000520": {
+      "id": "M0002-000520",
+      "original_filename": "Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [b4].nes",
+      "sha256": "c74c7cc8542a34d13bfccb915697cec097b1238153503c09e1ef9bc736bbfa87",
+      "mapper": "2",
+      "measured_original_reset_vector": "c0c0c0ff00ff",
+      "original_reset_pc": "$ffc0",
+      "verified_sibling_reset_pc": "$c001",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,ffc0,ff",
+        "INSTRUCTION,2,45,ffc3,ff",
+        "INSTRUCTION,3,66,ffc6,ff",
+        "INSTRUCTION,4,87,ffc9,ff",
+        "INSTRUCTION,5,108,ffcc,ff",
+        "INSTRUCTION,6,129,ffcf,02"
+      ],
+      "matched_control_count": 6,
+      "best": {
+        "control": "M0002-000519",
+        "control_sha": "94b6fd64b7142d7f94d6078048f42615ce63ef090fec1199bea069d18e408539",
+        "end": 131072,
+        "delta": -3,
+        "consistent_64byte_chunks": 396,
+        "informative_64byte_chunks": 483,
+        "same_bytes_directly_before_vector": 376,
+        "control_cart_vector": "4ac001c0c0c0",
+        "file_default_expected_vector": "c0c0c0ff00ff",
+        "first_matching_chunk": 98304,
+        "last_matching_chunk": 130944,
+        "mapped_trace_sha256": "2ed135479a24a4e569fafcabc8352cbf2bcc06df6d33d465b8d135ed8a392f72",
+        "control_trace_sha256": "4eda6539e9843b1b2e96aa67bc59f63bff0907c353700287c1e198e778956133",
+        "authenticated_control_name": "Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [b3].nes",
+        "affine_displacement_unique_informative_chunks": 395,
+        "first_reference_file_offset": 100304,
+        "last_reference_file_offset_exclusive": 131024,
+        "exact_contiguous_pre_vector_bytes": 376,
+        "pre_vector_distinct_byte_values": 120,
+        "strength": [
+          395,
+          376,
+          120
+        ],
+        "target_vector_occurrences": [
+          131079
+        ],
+        "nominal_target_file_vector_offset": 131082,
+        "derived_shifted_target_file_vector_offset": 131079
+      },
+      "additional_controls": [
+        {
+          "control": "M0002-000521",
+          "control_sha": "a8ef5aaa4be61d5be19b0e641280bda6daa6b27ac610bd02d2c932ba96640103",
+          "authenticated_control_name": "Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [o1].nes",
+          "control_trace_sha256": "4eda6539e9843b1b2e96aa67bc59f63bff0907c353700287c1e198e778956133",
+          "exact_contiguous_pre_vector_bytes": 376,
+          "affine_displacement_unique_informative_chunks": 395
+        },
+        {
+          "control": "M0002-000522",
+          "control_sha": "92d99dd046514a84797a442e1334014c199c747137159d3389ff9da2cfb242d3",
+          "authenticated_control_name": "Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [o2].nes",
+          "control_trace_sha256": "4eda6539e9843b1b2e96aa67bc59f63bff0907c353700287c1e198e778956133",
+          "exact_contiguous_pre_vector_bytes": 376,
+          "affine_displacement_unique_informative_chunks": 395
+        },
+        {
+          "control": "M0002-000523",
+          "control_sha": "cc6d3e117bb8b0764c5f7a69d6c2b5ceeb2ff3fed849578bb0c7582161015b09",
+          "authenticated_control_name": "Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [o3].nes",
+          "control_trace_sha256": "4eda6539e9843b1b2e96aa67bc59f63bff0907c353700287c1e198e778956133",
+          "exact_contiguous_pre_vector_bytes": 376,
+          "affine_displacement_unique_informative_chunks": 395
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0002-000668": {
+      "id": "M0002-000668",
+      "original_filename": "Mega Man (U) [b3].nes",
+      "sha256": "ceabe164b228a3fd1f98d6d99a2463ab9ccd59b0468706d36c3d861fe7638928",
+      "mapper": "2",
+      "measured_original_reset_vector": "020000000000",
+      "original_reset_pc": "$0000",
+      "verified_sibling_reset_pc": "$c008",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,0000,00",
+        "INSTRUCTION,2,45,0000,00",
+        "INSTRUCTION,3,66,0000,00",
+        "INSTRUCTION,4,87,0000,00",
+        "INSTRUCTION,5,108,0000,00",
+        "INSTRUCTION,6,129,0000,00",
+        "INSTRUCTION,7,150,0000,00",
+        "INSTRUCTION,8,171,0000,00"
+      ],
+      "matched_control_count": 1,
+      "best": {
+        "control": "M0002-000670",
+        "control_sha": "2b443e9b1de0c2ca32b5ab63b89af7e2e37871af5c36b2399c6dcd4279c2a099",
+        "end": 131072,
+        "delta": 411,
+        "consistent_64byte_chunks": 17,
+        "informative_64byte_chunks": 497,
+        "same_bytes_directly_before_vector": 1957,
+        "control_cart_vector": "a8d408c008c0",
+        "file_default_expected_vector": "020000000000",
+        "first_matching_chunk": 129152,
+        "last_matching_chunk": 130688,
+        "mapped_trace_sha256": "2ff15e1ec71cb27042c9930b0c156a1fa52c04d6e210425a0511688447a0ac5e",
+        "control_trace_sha256": "2890182206219c0eb796fb6fe20fd71b8e9bd82ac985f62faae71511754da151",
+        "authenticated_control_name": "Mega Man (U) [h1].nes",
+        "affine_displacement_unique_informative_chunks": 14,
+        "first_reference_file_offset": 129168,
+        "last_reference_file_offset_exclusive": 130768,
+        "exact_contiguous_pre_vector_bytes": 1957,
+        "pre_vector_distinct_byte_values": 129,
+        "strength": [
+          14,
+          1957,
+          129
+        ],
+        "target_vector_occurrences": [
+          131493
+        ],
+        "nominal_target_file_vector_offset": 131082,
+        "derived_shifted_target_file_vector_offset": 131493
+      },
+      "additional_controls": [],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0004-000655": {
+      "id": "M0004-000655",
+      "original_filename": "Galaxy 5000 (U) [b2].nes",
+      "sha256": "bfe189d5ef6b003b9187786b0cbe665cfebbb5c12976fc5735f6b2cbc33046cf",
+      "mapper": "4",
+      "measured_original_reset_vector": "746976697369",
+      "original_reset_pc": "$6976",
+      "verified_sibling_reset_pc": "$f400",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,6976,00",
+        "INSTRUCTION,2,45,6973,00",
+        "INSTRUCTION,3,66,6973,00",
+        "INSTRUCTION,4,87,6973,00",
+        "INSTRUCTION,5,108,6973,00",
+        "INSTRUCTION,6,129,6973,00",
+        "INSTRUCTION,7,150,6973,00",
+        "INSTRUCTION,8,171,6973,00"
+      ],
+      "matched_control_count": 5,
+      "best": {
+        "control": "M0004-000654",
+        "control_sha": "09cb8e7b3045a9031c987526818171110f30030a67c80334afbb4345c262e101",
+        "end": 131072,
+        "delta": 34,
+        "consistent_64byte_chunks": 372,
+        "informative_64byte_chunks": 509,
+        "same_bytes_directly_before_vector": 360,
+        "control_cart_vector": "96fe00f48fff",
+        "file_default_expected_vector": "746976697369",
+        "first_matching_chunk": 98304,
+        "last_matching_chunk": 130944,
+        "mapped_trace_sha256": "da847b28e7f103d3cd4ebd1b81bcba656ff421a91a6811636ea94cdbd67e8d8b",
+        "control_trace_sha256": "5f5e8cbe56511449e0f7903cb8b978dcf485f3e596867fc0ddf10d02c88f82ec",
+        "authenticated_control_name": "Galaxy 5000 (U) [b1].nes",
+        "affine_displacement_unique_informative_chunks": 371,
+        "first_reference_file_offset": 98320,
+        "last_reference_file_offset_exclusive": 131024,
+        "exact_contiguous_pre_vector_bytes": 360,
+        "pre_vector_distinct_byte_values": 104,
+        "strength": [
+          371,
+          360,
+          104
+        ],
+        "target_vector_occurrences": [
+          131116
+        ],
+        "nominal_target_file_vector_offset": 131082,
+        "derived_shifted_target_file_vector_offset": 131116
+      },
+      "additional_controls": [
+        {
+          "control": "M0004-000656",
+          "control_sha": "ffa999b67e154b25ebd25609c57422f85bb93efa3e8d8ff5773f4930282df9e4",
+          "authenticated_control_name": "Galaxy 5000 (U) [b3].nes",
+          "control_trace_sha256": "5f5e8cbe56511449e0f7903cb8b978dcf485f3e596867fc0ddf10d02c88f82ec",
+          "exact_contiguous_pre_vector_bytes": 360,
+          "affine_displacement_unique_informative_chunks": 371
+        },
+        {
+          "control": "M0004-000658",
+          "control_sha": "538fbd1c9e4f187f1901bc93921010a86b0a9ee8d6e0a76b53508887888be975",
+          "authenticated_control_name": "Galaxy 5000 (U) [b4].nes",
+          "control_trace_sha256": "5f5e8cbe56511449e0f7903cb8b978dcf485f3e596867fc0ddf10d02c88f82ec",
+          "exact_contiguous_pre_vector_bytes": 360,
+          "affine_displacement_unique_informative_chunks": 371
+        },
+        {
+          "control": "M0004-000659",
+          "control_sha": "4ca1efa0d75cdf88aec2cd2d09e85fac98024ffdfbc6996a505cdce2ab17df5a",
+          "authenticated_control_name": "Galaxy 5000 (U) [o1].nes",
+          "control_trace_sha256": "5f5e8cbe56511449e0f7903cb8b978dcf485f3e596867fc0ddf10d02c88f82ec",
+          "exact_contiguous_pre_vector_bytes": 360,
+          "affine_displacement_unique_informative_chunks": 371
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0004-000856": {
+      "id": "M0004-000856",
+      "original_filename": "Jackie Chan's Action Kung Fu (U) [b2].nes",
+      "sha256": "9d9c00be4e1a13e33baa053b841490961ec0605522352fb8066806c2789d2334",
+      "mapper": "4",
+      "measured_original_reset_vector": "18c6a8e0ddff",
+      "original_reset_pc": "$e0a8",
+      "verified_sibling_reset_pc": "$ffdd",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,e0a8,90",
+        "INSTRUCTION,2,33,e08a,a9",
+        "INSTRUCTION,3,39,e08c,85",
+        "INSTRUCTION,4,48,e08e,20",
+        "INSTRUCTION,5,66,e315,85",
+        "INSTRUCTION,6,75,e317,a9",
+        "INSTRUCTION,7,81,e319,8d",
+        "INSTRUCTION,8,93,e31c,20"
+      ],
+      "matched_control_count": 3,
+      "best": {
+        "control": "M0004-000855",
+        "control_sha": "f086eea358a19abd0ee0246732d6730aa7a82b0ad7d53fcb471c87a35d739ff8",
+        "end": 131072,
+        "delta": 2,
+        "consistent_64byte_chunks": 196,
+        "informative_64byte_chunks": 510,
+        "same_bytes_directly_before_vector": 64,
+        "control_cart_vector": "a8e0ddffdae1",
+        "file_default_expected_vector": "18c6a8e0ddff",
+        "first_matching_chunk": 98304,
+        "last_matching_chunk": 130880,
+        "mapped_trace_sha256": "63b571f8db067c805f97b11009a39ed80fe5b800eacfb280286084e685a5037c",
+        "control_trace_sha256": "1e1561a0b5fbccf6bf00b43b213cc35453211b330caf0fb9f92f69a411859ab8",
+        "authenticated_control_name": "Jackie Chan's Action Kung Fu (U) [b1].nes",
+        "affine_displacement_unique_informative_chunks": 194,
+        "first_reference_file_offset": 98320,
+        "last_reference_file_offset_exclusive": 130960,
+        "exact_contiguous_pre_vector_bytes": 64,
+        "pre_vector_distinct_byte_values": 35,
+        "strength": [
+          194,
+          64,
+          35
+        ],
+        "target_vector_occurrences": [
+          131084
+        ],
+        "nominal_target_file_vector_offset": 131082,
+        "derived_shifted_target_file_vector_offset": 131084
+      },
+      "additional_controls": [
+        {
+          "control": "M0004-000857",
+          "control_sha": "14ec4a9101028c7b59a625076765d65a638a6b6c43b8f224a95cbd11ec438106",
+          "authenticated_control_name": "Jackie Chan's Action Kung Fu (U) [o1].nes",
+          "control_trace_sha256": "1e1561a0b5fbccf6bf00b43b213cc35453211b330caf0fb9f92f69a411859ab8",
+          "exact_contiguous_pre_vector_bytes": 64,
+          "affine_displacement_unique_informative_chunks": 194
+        },
+        {
+          "control": "M0004-000859",
+          "control_sha": "9b7c2675f0e0d13634048ae4fe34182f7a1aeaf63e04104d3ec682204084d977",
+          "authenticated_control_name": "Jackie Chan's Action Kung Fu (U).nes",
+          "control_trace_sha256": "1e1561a0b5fbccf6bf00b43b213cc35453211b330caf0fb9f92f69a411859ab8",
+          "exact_contiguous_pre_vector_bytes": 64,
+          "affine_displacement_unique_informative_chunks": 194
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0004-001199": {
+      "id": "M0004-001199",
+      "original_filename": "Mega Man 5 (U) [b2].nes",
+      "sha256": "68ae6977fa49c0ba1bb74d3c8cb5071c2df0f98b9bde036b868509f9bb990f30",
+      "mapper": "4",
+      "measured_original_reset_vector": "004000001a00",
+      "original_reset_pc": "$0000",
+      "verified_sibling_reset_pc": "$fe00",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,0000,00",
+        "INSTRUCTION,2,45,001a,ff",
+        "INSTRUCTION,3,66,001d,00",
+        "INSTRUCTION,4,87,001a,ff",
+        "INSTRUCTION,5,108,001d,00",
+        "INSTRUCTION,6,129,001a,ff",
+        "INSTRUCTION,7,150,001d,00",
+        "INSTRUCTION,8,171,001a,ff"
+      ],
+      "matched_control_count": 13,
+      "best": {
+        "control": "M0004-001192",
+        "control_sha": "b314422909b594fdc8753e8b8a8eb1c2b30580aa076538fcaad8cf2cee3511b5",
+        "end": 262144,
+        "delta": 896,
+        "consistent_64byte_chunks": 47,
+        "informative_64byte_chunks": 489,
+        "same_bytes_directly_before_vector": 3450,
+        "control_cart_vector": "00c000fe69c1",
+        "file_default_expected_vector": "004000001a00",
+        "first_matching_chunk": 258688,
+        "last_matching_chunk": 262016,
+        "mapped_trace_sha256": "e40a8433ada0faf2f3d97166d1f2dcb0307431a4541e12ff84ce70c25547d4cf",
+        "control_trace_sha256": "6a671a9683691b74f2905a792ab966e6ab302c596e1581bb8c8ad17ce0a9834c",
+        "authenticated_control_name": "Mega Man 5 (U) [T+FreBetaBossNames_Generation IX].nes",
+        "affine_displacement_unique_informative_chunks": 39,
+        "first_reference_file_offset": 258704,
+        "last_reference_file_offset_exclusive": 262096,
+        "exact_contiguous_pre_vector_bytes": 3450,
+        "pre_vector_distinct_byte_values": 206,
+        "strength": [
+          39,
+          3450,
+          206
+        ],
+        "target_vector_occurrences": [
+          263050
+        ],
+        "nominal_target_file_vector_offset": 262154,
+        "derived_shifted_target_file_vector_offset": 263050
+      },
+      "additional_controls": [
+        {
+          "control": "M0004-001193",
+          "control_sha": "1cc614a2c5561633bdcb9bce661e223e395fadd6e5ad443c3ee5c410c28dc492",
+          "authenticated_control_name": "Mega Man 5 (U) [T+Fre_Nanard].nes",
+          "control_trace_sha256": "6a671a9683691b74f2905a792ab966e6ab302c596e1581bb8c8ad17ce0a9834c",
+          "exact_contiguous_pre_vector_bytes": 3450,
+          "affine_displacement_unique_informative_chunks": 39
+        },
+        {
+          "control": "M0004-001194",
+          "control_sha": "308579d2dd9f6068be7ad8571a0adcb0fcdbce235f3923fede54c7c52766a24b",
+          "authenticated_control_name": "Mega Man 5 (U) [T+Ita1.0_Vecna].nes",
+          "control_trace_sha256": "6a671a9683691b74f2905a792ab966e6ab302c596e1581bb8c8ad17ce0a9834c",
+          "exact_contiguous_pre_vector_bytes": 3450,
+          "affine_displacement_unique_informative_chunks": 39
+        },
+        {
+          "control": "M0004-001195",
+          "control_sha": "3baf73ccfd77a74df0dd3a7c2274a9b05a38843d071509813624a94b2a203084",
+          "authenticated_control_name": "Mega Man 5 (U) [T+Nor0.90a_Just4fun].nes",
+          "control_trace_sha256": "6a671a9683691b74f2905a792ab966e6ab302c596e1581bb8c8ad17ce0a9834c",
+          "exact_contiguous_pre_vector_bytes": 3450,
+          "affine_displacement_unique_informative_chunks": 39
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0004-001200": {
+      "id": "M0004-001200",
+      "original_filename": "Mega Man 5 (U) [b3].nes",
+      "sha256": "c9fec214baf98115c6ffd6c2ea3bada043d11e55cc6346c49e50f186774c388a",
+      "mapper": "4",
+      "measured_original_reset_vector": "004000001a00",
+      "original_reset_pc": "$0000",
+      "verified_sibling_reset_pc": "$fe00",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,0000,00",
+        "INSTRUCTION,2,45,001a,ff",
+        "INSTRUCTION,3,66,001d,00",
+        "INSTRUCTION,4,87,001a,ff",
+        "INSTRUCTION,5,108,001d,00",
+        "INSTRUCTION,6,129,001a,ff",
+        "INSTRUCTION,7,150,001d,00",
+        "INSTRUCTION,8,171,001a,ff"
+      ],
+      "matched_control_count": 13,
+      "best": {
+        "control": "M0004-001192",
+        "control_sha": "b314422909b594fdc8753e8b8a8eb1c2b30580aa076538fcaad8cf2cee3511b5",
+        "end": 262144,
+        "delta": 896,
+        "consistent_64byte_chunks": 47,
+        "informative_64byte_chunks": 489,
+        "same_bytes_directly_before_vector": 3450,
+        "control_cart_vector": "00c000fe69c1",
+        "file_default_expected_vector": "004000001a00",
+        "first_matching_chunk": 258688,
+        "last_matching_chunk": 262016,
+        "mapped_trace_sha256": "e40a8433ada0faf2f3d97166d1f2dcb0307431a4541e12ff84ce70c25547d4cf",
+        "control_trace_sha256": "6a671a9683691b74f2905a792ab966e6ab302c596e1581bb8c8ad17ce0a9834c",
+        "authenticated_control_name": "Mega Man 5 (U) [T+FreBetaBossNames_Generation IX].nes",
+        "affine_displacement_unique_informative_chunks": 39,
+        "first_reference_file_offset": 258704,
+        "last_reference_file_offset_exclusive": 262096,
+        "exact_contiguous_pre_vector_bytes": 3450,
+        "pre_vector_distinct_byte_values": 206,
+        "strength": [
+          39,
+          3450,
+          206
+        ],
+        "target_vector_occurrences": [
+          263050
+        ],
+        "nominal_target_file_vector_offset": 262154,
+        "derived_shifted_target_file_vector_offset": 263050
+      },
+      "additional_controls": [
+        {
+          "control": "M0004-001193",
+          "control_sha": "1cc614a2c5561633bdcb9bce661e223e395fadd6e5ad443c3ee5c410c28dc492",
+          "authenticated_control_name": "Mega Man 5 (U) [T+Fre_Nanard].nes",
+          "control_trace_sha256": "6a671a9683691b74f2905a792ab966e6ab302c596e1581bb8c8ad17ce0a9834c",
+          "exact_contiguous_pre_vector_bytes": 3450,
+          "affine_displacement_unique_informative_chunks": 39
+        },
+        {
+          "control": "M0004-001194",
+          "control_sha": "308579d2dd9f6068be7ad8571a0adcb0fcdbce235f3923fede54c7c52766a24b",
+          "authenticated_control_name": "Mega Man 5 (U) [T+Ita1.0_Vecna].nes",
+          "control_trace_sha256": "6a671a9683691b74f2905a792ab966e6ab302c596e1581bb8c8ad17ce0a9834c",
+          "exact_contiguous_pre_vector_bytes": 3450,
+          "affine_displacement_unique_informative_chunks": 39
+        },
+        {
+          "control": "M0004-001195",
+          "control_sha": "3baf73ccfd77a74df0dd3a7c2274a9b05a38843d071509813624a94b2a203084",
+          "authenticated_control_name": "Mega Man 5 (U) [T+Nor0.90a_Just4fun].nes",
+          "control_trace_sha256": "6a671a9683691b74f2905a792ab966e6ab302c596e1581bb8c8ad17ce0a9834c",
+          "exact_contiguous_pre_vector_bytes": 3450,
+          "affine_displacement_unique_informative_chunks": 39
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0004-001204": {
+      "id": "M0004-001204",
+      "original_filename": "Mega Man 5 (U) [b7].nes",
+      "sha256": "fa2c0b44ac2c93c6adf2567ad3d2034dbfe3c1d08fb9bb7ef79f1006306db9ab",
+      "mapper": "4",
+      "measured_original_reset_vector": "004000001a00",
+      "original_reset_pc": "$0000",
+      "verified_sibling_reset_pc": "$fe00",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,0000,00",
+        "INSTRUCTION,2,45,001a,ff",
+        "INSTRUCTION,3,66,001d,00",
+        "INSTRUCTION,4,87,001a,ff",
+        "INSTRUCTION,5,108,001d,00",
+        "INSTRUCTION,6,129,001a,ff",
+        "INSTRUCTION,7,150,001d,00",
+        "INSTRUCTION,8,171,001a,ff"
+      ],
+      "matched_control_count": 13,
+      "best": {
+        "control": "M0004-001192",
+        "control_sha": "b314422909b594fdc8753e8b8a8eb1c2b30580aa076538fcaad8cf2cee3511b5",
+        "end": 262144,
+        "delta": 896,
+        "consistent_64byte_chunks": 47,
+        "informative_64byte_chunks": 489,
+        "same_bytes_directly_before_vector": 3450,
+        "control_cart_vector": "00c000fe69c1",
+        "file_default_expected_vector": "004000001a00",
+        "first_matching_chunk": 258688,
+        "last_matching_chunk": 262016,
+        "mapped_trace_sha256": "e40a8433ada0faf2f3d97166d1f2dcb0307431a4541e12ff84ce70c25547d4cf",
+        "control_trace_sha256": "6a671a9683691b74f2905a792ab966e6ab302c596e1581bb8c8ad17ce0a9834c",
+        "authenticated_control_name": "Mega Man 5 (U) [T+FreBetaBossNames_Generation IX].nes",
+        "affine_displacement_unique_informative_chunks": 39,
+        "first_reference_file_offset": 258704,
+        "last_reference_file_offset_exclusive": 262096,
+        "exact_contiguous_pre_vector_bytes": 3450,
+        "pre_vector_distinct_byte_values": 206,
+        "strength": [
+          39,
+          3450,
+          206
+        ],
+        "target_vector_occurrences": [
+          263050
+        ],
+        "nominal_target_file_vector_offset": 262154,
+        "derived_shifted_target_file_vector_offset": 263050
+      },
+      "additional_controls": [
+        {
+          "control": "M0004-001193",
+          "control_sha": "1cc614a2c5561633bdcb9bce661e223e395fadd6e5ad443c3ee5c410c28dc492",
+          "authenticated_control_name": "Mega Man 5 (U) [T+Fre_Nanard].nes",
+          "control_trace_sha256": "6a671a9683691b74f2905a792ab966e6ab302c596e1581bb8c8ad17ce0a9834c",
+          "exact_contiguous_pre_vector_bytes": 3450,
+          "affine_displacement_unique_informative_chunks": 39
+        },
+        {
+          "control": "M0004-001194",
+          "control_sha": "308579d2dd9f6068be7ad8571a0adcb0fcdbce235f3923fede54c7c52766a24b",
+          "authenticated_control_name": "Mega Man 5 (U) [T+Ita1.0_Vecna].nes",
+          "control_trace_sha256": "6a671a9683691b74f2905a792ab966e6ab302c596e1581bb8c8ad17ce0a9834c",
+          "exact_contiguous_pre_vector_bytes": 3450,
+          "affine_displacement_unique_informative_chunks": 39
+        },
+        {
+          "control": "M0004-001195",
+          "control_sha": "3baf73ccfd77a74df0dd3a7c2274a9b05a38843d071509813624a94b2a203084",
+          "authenticated_control_name": "Mega Man 5 (U) [T+Nor0.90a_Just4fun].nes",
+          "control_trace_sha256": "6a671a9683691b74f2905a792ab966e6ab302c596e1581bb8c8ad17ce0a9834c",
+          "exact_contiguous_pre_vector_bytes": 3450,
+          "affine_displacement_unique_informative_chunks": 39
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0004-001440": {
+      "id": "M0004-001440",
+      "original_filename": "Nintendo World Cup (U) [b3].nes",
+      "sha256": "636e091eac3018e4470e3ad21861c0f4dea281796058d12b9fe79ff736ab3fec",
+      "mapper": "4",
+      "measured_original_reset_vector": "82ff5bff82ff",
+      "original_reset_pc": "$ff5b",
+      "verified_sibling_reset_pc": "$ff82",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,ff5b,80",
+        "INSTRUCTION,2,30,ff5d,2c",
+        "INSTRUCTION,3,42,ff60,10",
+        "INSTRUCTION,4,48,ff62,50",
+        "INSTRUCTION,5,54,ff64,4c",
+        "INSTRUCTION,6,63,e2ac,9e",
+        "INSTRUCTION,7,78,e2af,8a",
+        "INSTRUCTION,8,84,e2b0,48"
+      ],
+      "matched_control_count": 6,
+      "best": {
+        "control": "M0004-001437",
+        "control_sha": "0ac337951065af4c8fe713d5d0e4797e34bef952e8bbee65a9f72f72d8368328",
+        "end": 131072,
+        "delta": 2,
+        "consistent_64byte_chunks": 499,
+        "informative_64byte_chunks": 501,
+        "same_bytes_directly_before_vector": 2865,
+        "control_cart_vector": "5bff82ffafe3",
+        "file_default_expected_vector": "82ff5bff82ff",
+        "first_matching_chunk": 98304,
+        "last_matching_chunk": 130944,
+        "mapped_trace_sha256": "350f3e0b13694e16a83aa90c477414ec17057ca7e2c912f13a11cec77a144bcc",
+        "control_trace_sha256": "0e442842dda0257962779cf54e3eca00f5409259f97222e0d0b77440aec66684",
+        "authenticated_control_name": "Nintendo World Cup (U) [T+Fre99%_YF06].nes",
+        "affine_displacement_unique_informative_chunks": 487,
+        "first_reference_file_offset": 98320,
+        "last_reference_file_offset_exclusive": 131024,
+        "exact_contiguous_pre_vector_bytes": 2865,
+        "pre_vector_distinct_byte_values": 219,
+        "strength": [
+          487,
+          2865,
+          219
+        ],
+        "target_vector_occurrences": [
+          131084
+        ],
+        "nominal_target_file_vector_offset": 131082,
+        "derived_shifted_target_file_vector_offset": 131084
+      },
+      "additional_controls": [
+        {
+          "control": "M0004-001438",
+          "control_sha": "5437ae797981b3697052b75db416b5ad1cefcb053edb2019b99bf7ca3fb25dd0",
+          "authenticated_control_name": "Nintendo World Cup (U) [b1].nes",
+          "control_trace_sha256": "0e442842dda0257962779cf54e3eca00f5409259f97222e0d0b77440aec66684",
+          "exact_contiguous_pre_vector_bytes": 2865,
+          "affine_displacement_unique_informative_chunks": 487
+        },
+        {
+          "control": "M0004-001441",
+          "control_sha": "6f6ce3c8cc0040d518f140fcd94e8c9358301da641adbf4bd7a1af65686737a3",
+          "authenticated_control_name": "Nintendo World Cup (U) [b4].nes",
+          "control_trace_sha256": "0e442842dda0257962779cf54e3eca00f5409259f97222e0d0b77440aec66684",
+          "exact_contiguous_pre_vector_bytes": 2865,
+          "affine_displacement_unique_informative_chunks": 487
+        },
+        {
+          "control": "M0004-001442",
+          "control_sha": "8680863d7a42e1198f2c9ccb2d0f9cc869399489d05be819a99fcbdf4e85d9cf",
+          "authenticated_control_name": "Nintendo World Cup (U) [b5].nes",
+          "control_trace_sha256": "0e442842dda0257962779cf54e3eca00f5409259f97222e0d0b77440aec66684",
+          "exact_contiguous_pre_vector_bytes": 2865,
+          "affine_displacement_unique_informative_chunks": 487
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0004-001449": {
+      "id": "M0004-001449",
+      "original_filename": "Noah's Ark (E) [b1].nes",
+      "sha256": "eb65c82cf173547c51e82bcb5f0481a051865db52389b5cd73cc9c4a5796e372",
+      "mapper": "4",
+      "measured_original_reset_vector": "56cddde99cff",
+      "original_reset_pc": "$e9dd",
+      "verified_sibling_reset_pc": "$ff9c",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,e9dd,38",
+        "INSTRUCTION,2,30,e9de,60",
+        "INSTRUCTION,3,48,0100,00",
+        "INSTRUCTION,4,69,ff9c,ea",
+        "INSTRUCTION,5,75,ff9d,ea",
+        "INSTRUCTION,6,81,ff9e,a9",
+        "INSTRUCTION,7,87,ffa0,8d",
+        "INSTRUCTION,8,99,ffa3,78"
+      ],
+      "matched_control_count": 1,
+      "best": {
+        "control": "M0004-001448",
+        "control_sha": "f9bfe12a119bfe6211c2ed4010280daca2f66f94679ea82cf55ebad9a4810208",
+        "end": 131072,
+        "delta": 2,
+        "consistent_64byte_chunks": 227,
+        "informative_64byte_chunks": 466,
+        "same_bytes_directly_before_vector": 36,
+        "control_cart_vector": "dde99cffc2eb",
+        "file_default_expected_vector": "56cddde99cff",
+        "first_matching_chunk": 98816,
+        "last_matching_chunk": 130752,
+        "mapped_trace_sha256": "176d59895ccf02e7e35ba3da97310e60ef33c91a25a2d8dd855e69d4e6adab24",
+        "control_trace_sha256": "90abd4db7957c48704553c1d2da3735b0b12ac086aaa33653fa489bf440dda29",
+        "authenticated_control_name": "Noah's Ark (E) [!].nes",
+        "affine_displacement_unique_informative_chunks": 214,
+        "first_reference_file_offset": 98832,
+        "last_reference_file_offset_exclusive": 130832,
+        "exact_contiguous_pre_vector_bytes": 36,
+        "pre_vector_distinct_byte_values": 24,
+        "strength": [
+          214,
+          36,
+          24
+        ],
+        "target_vector_occurrences": [
+          131084
+        ],
+        "nominal_target_file_vector_offset": 131082,
+        "derived_shifted_target_file_vector_offset": 131084
+      },
+      "additional_controls": [],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0004-001450": {
+      "id": "M0004-001450",
+      "original_filename": "Noah's Ark (E) [b2].nes",
+      "sha256": "37cd9c02abbcb25ec53572165b92fbbe67a1a96bd6e9b9c675c324e3e9f325c4",
+      "mapper": "4",
+      "measured_original_reset_vector": "56cddde99cff",
+      "original_reset_pc": "$e9dd",
+      "verified_sibling_reset_pc": "$ff9c",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,e9dd,38",
+        "INSTRUCTION,2,30,e9de,60",
+        "INSTRUCTION,3,48,0100,00",
+        "INSTRUCTION,4,69,ff9c,ea",
+        "INSTRUCTION,5,75,ff9d,ea",
+        "INSTRUCTION,6,81,ff9e,a9",
+        "INSTRUCTION,7,87,ffa0,8d",
+        "INSTRUCTION,8,99,ffa3,78"
+      ],
+      "matched_control_count": 1,
+      "best": {
+        "control": "M0004-001448",
+        "control_sha": "f9bfe12a119bfe6211c2ed4010280daca2f66f94679ea82cf55ebad9a4810208",
+        "end": 131072,
+        "delta": 2,
+        "consistent_64byte_chunks": 227,
+        "informative_64byte_chunks": 466,
+        "same_bytes_directly_before_vector": 36,
+        "control_cart_vector": "dde99cffc2eb",
+        "file_default_expected_vector": "56cddde99cff",
+        "first_matching_chunk": 98816,
+        "last_matching_chunk": 130752,
+        "mapped_trace_sha256": "176d59895ccf02e7e35ba3da97310e60ef33c91a25a2d8dd855e69d4e6adab24",
+        "control_trace_sha256": "90abd4db7957c48704553c1d2da3735b0b12ac086aaa33653fa489bf440dda29",
+        "authenticated_control_name": "Noah's Ark (E) [!].nes",
+        "affine_displacement_unique_informative_chunks": 214,
+        "first_reference_file_offset": 98832,
+        "last_reference_file_offset_exclusive": 130832,
+        "exact_contiguous_pre_vector_bytes": 36,
+        "pre_vector_distinct_byte_values": 24,
+        "strength": [
+          214,
+          36,
+          24
+        ],
+        "target_vector_occurrences": [
+          131084
+        ],
+        "nominal_target_file_vector_offset": 131082,
+        "derived_shifted_target_file_vector_offset": 131084
+      },
+      "additional_controls": [],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0004-001649": {
+      "id": "M0004-001649",
+      "original_filename": "Road Runner (U) [b3].nes",
+      "sha256": "0734b833bc837a2c04812e690ddd6075d8664d7d990e6ab1140439baa471892c",
+      "mapper": "4",
+      "measured_original_reset_vector": "2ba900857360",
+      "original_reset_pc": "$8500",
+      "verified_sibling_reset_pc": "$e000",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,8500,03",
+        "INSTRUCTION,2,48,8502,65",
+        "INSTRUCTION,3,57,8504,03",
+        "INSTRUCTION,4,81,8506,67",
+        "INSTRUCTION,5,96,8508,18",
+        "INSTRUCTION,6,102,8509,01",
+        "INSTRUCTION,7,120,850b,77",
+        "INSTRUCTION,8,138,850d,01"
+      ],
+      "matched_control_count": 4,
+      "best": {
+        "control": "M0004-001647",
+        "control_sha": "7087cc893c090a062d21ba8447947f61170b2e04618652a9f745c86876069983",
+        "end": 65536,
+        "delta": 51,
+        "consistent_64byte_chunks": 21,
+        "informative_64byte_chunks": 328,
+        "same_bytes_directly_before_vector": 16,
+        "control_cart_vector": "40fe00e0bdfe",
+        "file_default_expected_vector": "2ba900857360",
+        "first_matching_chunk": 53888,
+        "last_matching_chunk": 65280,
+        "mapped_trace_sha256": "f0e2aaf54c8e2ba9e8fdbd88e032a6d3bd3542dcab82f176cf18d44b8abb58d1",
+        "control_trace_sha256": "9266bbc39d34e0edbda3f00e0183aa869cf5e4068756ce2494ed237eb5f5d4ea",
+        "authenticated_control_name": "Road Runner (U) [b1].nes",
+        "affine_displacement_unique_informative_chunks": 21,
+        "first_reference_file_offset": 53904,
+        "last_reference_file_offset_exclusive": 65360,
+        "exact_contiguous_pre_vector_bytes": 16,
+        "pre_vector_distinct_byte_values": 12,
+        "strength": [
+          21,
+          16,
+          12
+        ],
+        "target_vector_occurrences": [
+          65597
+        ],
+        "nominal_target_file_vector_offset": 65546,
+        "derived_shifted_target_file_vector_offset": 65597
+      },
+      "additional_controls": [
+        {
+          "control": "M0004-001648",
+          "control_sha": "02ac17c5f80cdee3dd0fc7a9c37a4b888323c71429601a2bc90a754952787ecc",
+          "authenticated_control_name": "Road Runner (U) [b2].nes",
+          "control_trace_sha256": "9266bbc39d34e0edbda3f00e0183aa869cf5e4068756ce2494ed237eb5f5d4ea",
+          "exact_contiguous_pre_vector_bytes": 16,
+          "affine_displacement_unique_informative_chunks": 21
+        },
+        {
+          "control": "M0004-001650",
+          "control_sha": "2d51110e6687eae36f6b343a0c561ab2dfe9ebdb5b6b955e5e93af758d99a0e3",
+          "authenticated_control_name": "Road Runner (U) [o1].nes",
+          "control_trace_sha256": "9266bbc39d34e0edbda3f00e0183aa869cf5e4068756ce2494ed237eb5f5d4ea",
+          "exact_contiguous_pre_vector_bytes": 16,
+          "affine_displacement_unique_informative_chunks": 21
+        },
+        {
+          "control": "M0004-001651",
+          "control_sha": "22fc93a507babd23d971dc34e6534e7c1388ab30aa6d3d03858341118dad33c6",
+          "authenticated_control_name": "Road Runner (U).nes",
+          "control_trace_sha256": "9266bbc39d34e0edbda3f00e0183aa869cf5e4068756ce2494ed237eb5f5d4ea",
+          "exact_contiguous_pre_vector_bytes": 16,
+          "affine_displacement_unique_informative_chunks": 21
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0004-002069": {
+      "id": "M0004-002069",
+      "original_filename": "Super Mario Bros. 3 (U) (PRG0) [b1].nes",
+      "sha256": "a0ae8d5fd1899c5ad1e530900137eebc5b1e42d53f6746871e3a370e0cca862d",
+      "mapper": "4",
+      "measured_original_reset_vector": "a020a204ad02",
+      "original_reset_pc": "$04a2",
+      "verified_sibling_reset_pc": "$ff40",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,04a2,00",
+        "INSTRUCTION,2,45,02ad,00",
+        "INSTRUCTION,3,66,02ad,00",
+        "INSTRUCTION,4,87,02ad,00",
+        "INSTRUCTION,5,108,02ad,00",
+        "INSTRUCTION,6,129,02ad,00",
+        "INSTRUCTION,7,150,02ad,00",
+        "INSTRUCTION,8,171,02ad,00"
+      ],
+      "matched_control_count": 12,
+      "best": {
+        "control": "M0004-002065",
+        "control_sha": "3daa06cd0cb4fe6ddfb231edaec8c1156096c9ec9036784b79641853cd0bc415",
+        "end": 262144,
+        "delta": 422,
+        "consistent_64byte_chunks": 431,
+        "informative_64byte_chunks": 465,
+        "same_bytes_directly_before_vector": 4096,
+        "control_cart_vector": "86f440ff95f7",
+        "file_default_expected_vector": "a020a204ad02",
+        "first_matching_chunk": 229376,
+        "last_matching_chunk": 262016,
+        "mapped_trace_sha256": "fa87c6fbdf4538570e364212ae4f6830d2a032d447876dc918afce7755d60c12",
+        "control_trace_sha256": "294bda905d203f922fac0d5ea3ae4887bcaf417c70c948b522426f631fcd2bac",
+        "authenticated_control_name": "Super Mario Bros. 3 (U) (PRG0) [T+Spa_Traducciones Nemo].nes",
+        "affine_displacement_unique_informative_chunks": 418,
+        "first_reference_file_offset": 229392,
+        "last_reference_file_offset_exclusive": 262096,
+        "exact_contiguous_pre_vector_bytes": 6256,
+        "pre_vector_distinct_byte_values": 243,
+        "strength": [
+          418,
+          6256,
+          243
+        ],
+        "target_vector_occurrences": [
+          262576
+        ],
+        "nominal_target_file_vector_offset": 262154,
+        "derived_shifted_target_file_vector_offset": 262576
+      },
+      "additional_controls": [
+        {
+          "control": "M0004-002061",
+          "control_sha": "4b9d9c9f683c9e3690e3f49c2e9f05ad5c9d9ac5d2ccee2c8cb97511630ce9da",
+          "authenticated_control_name": "Super Mario Bros. 3 (U) (PRG0) [T+Rus].nes",
+          "control_trace_sha256": "294bda905d203f922fac0d5ea3ae4887bcaf417c70c948b522426f631fcd2bac",
+          "exact_contiguous_pre_vector_bytes": 6256,
+          "affine_displacement_unique_informative_chunks": 416
+        },
+        {
+          "control": "M0004-002063",
+          "control_sha": "2c058638bd62374e7ddb69c5b8f4d594bf799340a83d37e2614c80e42f431d87",
+          "authenticated_control_name": "Super Mario Bros. 3 (U) (PRG0) [T+Spa_Djt].nes",
+          "control_trace_sha256": "294bda905d203f922fac0d5ea3ae4887bcaf417c70c948b522426f631fcd2bac",
+          "exact_contiguous_pre_vector_bytes": 6256,
+          "affine_displacement_unique_informative_chunks": 416
+        },
+        {
+          "control": "M0004-002055",
+          "control_sha": "6ea0777ca520ba7ad7b0ea0f6452140d59aa0b1dffe5045cb1e8020dde10c267",
+          "authenticated_control_name": "Super Mario Bros. 3 (U) (PRG0) [!].nes",
+          "control_trace_sha256": "294bda905d203f922fac0d5ea3ae4887bcaf417c70c948b522426f631fcd2bac",
+          "exact_contiguous_pre_vector_bytes": 208,
+          "affine_displacement_unique_informative_chunks": 391
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0004-002267": {
+      "id": "M0004-002267",
+      "original_filename": "Teenage Mutant Ninja Turtles III - The Manhattan Project (U) [b2].nes",
+      "sha256": "5d4f607a479c1946aab81ae67a2523ad9fff9119369ec1cf7dd2799b2541f490",
+      "mapper": "4",
+      "measured_original_reset_vector": "303814f8a8f7",
+      "original_reset_pc": "$f814",
+      "verified_sibling_reset_pc": "$f7a8",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,f814,f1",
+        "INSTRUCTION,2,39,f816,48",
+        "INSTRUCTION,3,48,f817,8a",
+        "INSTRUCTION,4,54,f818,48",
+        "INSTRUCTION,5,63,f819,98",
+        "INSTRUCTION,6,69,f81a,48",
+        "INSTRUCTION,7,78,f81b,ad",
+        "INSTRUCTION,8,90,f81e,a4"
+      ],
+      "matched_control_count": 16,
+      "best": {
+        "control": "M0004-002262",
+        "control_sha": "f38c275a5f9e9cbfe0a64b154cc259cd1dce58ddc7ec1187f99d9b1a404ee3c9",
+        "end": 262144,
+        "delta": 2,
+        "consistent_64byte_chunks": 499,
+        "informative_64byte_chunks": 499,
+        "same_bytes_directly_before_vector": 4096,
+        "control_cart_vector": "14f8a8f7e300",
+        "file_default_expected_vector": "303814f8a8f7",
+        "first_matching_chunk": 229376,
+        "last_matching_chunk": 261760,
+        "mapped_trace_sha256": "605a733688a4bda70405e106f689576961efb751a200a8f84d788c9f6ecd631f",
+        "control_trace_sha256": "863d1767cc7ab5254c0699870e2910c59f0b0ccaf96e7875ca7b9d45682d96b8",
+        "authenticated_control_name": "Teenage Mutant Ninja Turtles III - The Manhattan Project (U) [T+Fre_Terminus].nes",
+        "affine_displacement_unique_informative_chunks": 491,
+        "first_reference_file_offset": 229392,
+        "last_reference_file_offset_exclusive": 261456,
+        "exact_contiguous_pre_vector_bytes": 8192,
+        "pre_vector_distinct_byte_values": 255,
+        "strength": [
+          491,
+          8192,
+          255
+        ],
+        "target_vector_occurrences": [
+          65549,
+          131084,
+          196620,
+          262156
+        ],
+        "nominal_target_file_vector_offset": 262154,
+        "derived_shifted_target_file_vector_offset": 262156
+      },
+      "additional_controls": [
+        {
+          "control": "M0004-002263",
+          "control_sha": "4e4baa29cba3cda8ab9006d9844d225c49b0cc94bd9d2a730a6996845677c6a4",
+          "authenticated_control_name": "Teenage Mutant Ninja Turtles III - The Manhattan Project (U) [T+Por1.0_GTC].nes",
+          "control_trace_sha256": "863d1767cc7ab5254c0699870e2910c59f0b0ccaf96e7875ca7b9d45682d96b8",
+          "exact_contiguous_pre_vector_bytes": 8192,
+          "affine_displacement_unique_informative_chunks": 491
+        },
+        {
+          "control": "M0004-002264",
+          "control_sha": "3e0bb522a20ebd926905e28184b0e0ce943582bc471f435c118f0aa4697e72c6",
+          "authenticated_control_name": "Teenage Mutant Ninja Turtles III - The Manhattan Project (U) [T+Spa_Tanero].nes",
+          "control_trace_sha256": "863d1767cc7ab5254c0699870e2910c59f0b0ccaf96e7875ca7b9d45682d96b8",
+          "exact_contiguous_pre_vector_bytes": 8192,
+          "affine_displacement_unique_informative_chunks": 491
+        },
+        {
+          "control": "M0004-002265",
+          "control_sha": "61660df634803724378f4097948cf9a3555a13fdcc79d77bf0c563e374a82e82",
+          "authenticated_control_name": "Teenage Mutant Ninja Turtles III - The Manhattan Project (U) [T+Spa_Tanero][a1].nes",
+          "control_trace_sha256": "863d1767cc7ab5254c0699870e2910c59f0b0ccaf96e7875ca7b9d45682d96b8",
+          "exact_contiguous_pre_vector_bytes": 8192,
+          "affine_displacement_unique_informative_chunks": 491
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0005-000004": {
+      "id": "M0005-000004",
+      "original_filename": "Bandit Kings of Ancient China (U) [b1].nes",
+      "sha256": "ea2d7e8a3017d68f76d4ccb9f1f9fc5b8fcaef3d4d889e324a86100f72f308a4",
+      "mapper": "5",
+      "measured_original_reset_vector": "8554a9006555",
+      "original_reset_pc": "$00a9",
+      "verified_sibling_reset_pc": "$f500",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,00a9,00",
+        "INSTRUCTION,2,45,5565,55",
+        "INSTRUCTION,3,57,5567,ff",
+        "INSTRUCTION,4,78,556a,56",
+        "INSTRUCTION,5,96,556c,00",
+        "INSTRUCTION,6,117,5565,55",
+        "INSTRUCTION,7,129,5567,ff",
+        "INSTRUCTION,8,150,556a,56"
+      ],
+      "matched_control_count": 2,
+      "best": {
+        "control": "M0005-000007",
+        "control_sha": "0b2da441f5a707a90a12f485374e7800a676acc42cda0e55b910e99799efc034",
+        "end": 262144,
+        "delta": 225,
+        "consistent_64byte_chunks": 418,
+        "informative_64byte_chunks": 418,
+        "same_bytes_directly_before_vector": 4096,
+        "control_cart_vector": "41f600f5d6ff",
+        "file_default_expected_vector": "8554a9006555",
+        "first_matching_chunk": 229376,
+        "last_matching_chunk": 262016,
+        "mapped_trace_sha256": "88b429c0fdda63c1402072aa54b1dd4e30999774699a2440bae1df4738f57303",
+        "control_trace_sha256": "62fe9859b983e82e62348b037d70dcd930fd4cc0ef83abed6b0067d3908cfd6b",
+        "authenticated_control_name": "Bandit Kings of Ancient China (U) [o1].nes",
+        "affine_displacement_unique_informative_chunks": 412,
+        "first_reference_file_offset": 229392,
+        "last_reference_file_offset_exclusive": 262096,
+        "exact_contiguous_pre_vector_bytes": 8192,
+        "pre_vector_distinct_byte_values": 254,
+        "strength": [
+          412,
+          8192,
+          254
+        ],
+        "target_vector_occurrences": [
+          262379
+        ],
+        "nominal_target_file_vector_offset": 262154,
+        "derived_shifted_target_file_vector_offset": 262379
+      },
+      "additional_controls": [
+        {
+          "control": "M0005-000008",
+          "control_sha": "0fdf23e58b2409edf0a1372b109b47afcc935c7a7a38961519a188599f931257",
+          "authenticated_control_name": "Bandit Kings of Ancient China (U).nes",
+          "control_trace_sha256": "62fe9859b983e82e62348b037d70dcd930fd4cc0ef83abed6b0067d3908cfd6b",
+          "exact_contiguous_pre_vector_bytes": 8192,
+          "affine_displacement_unique_informative_chunks": 412
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0021-000003": {
+      "id": "M0021-000003",
+      "original_filename": "Ganbare Goemon Gaiden 2 - Tenka no Zaihou (J) [b2].nes",
+      "sha256": "4a06cc7d27d0357acb1d1cea00cb9e0eca3431508fbf604c73bf0bbc3976c367",
+      "mapper": "21",
+      "measured_original_reset_vector": "37ddfb77fbf4",
+      "original_reset_pc": "$77fb",
+      "verified_sibling_reset_pc": "$fb77",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,77fb,00",
+        "INSTRUCTION,2,45,f4fb,01",
+        "INSTRUCTION,3,63,f4fd,41",
+        "INSTRUCTION,4,81,f4ff,01",
+        "INSTRUCTION,5,99,f501,01",
+        "INSTRUCTION,6,117,f503,03",
+        "INSTRUCTION,7,141,f505,03",
+        "INSTRUCTION,8,165,f507,43"
+      ],
+      "matched_control_count": 4,
+      "best": {
+        "control": "M0021-000002",
+        "control_sha": "99f99b4d3bb19b1e5ecc0458d842b665a88373c562a8486529b7ef102918e46e",
+        "end": 262144,
+        "delta": 1,
+        "consistent_64byte_chunks": 478,
+        "informative_64byte_chunks": 505,
+        "same_bytes_directly_before_vector": 2078,
+        "control_cart_vector": "ddfb77fbf4f8",
+        "file_default_expected_vector": "37ddfb77fbf4",
+        "first_matching_chunk": 229376,
+        "last_matching_chunk": 262016,
+        "mapped_trace_sha256": "4c84f33d605d0dfc7531ffaafd62f1038318bd0dcd50f88255a7524e6d4b53b7",
+        "control_trace_sha256": "4e52a544662183d37dd6573f474ad005ea0b5420bdd9aa70e8172d2e5f7d5547",
+        "authenticated_control_name": "Ganbare Goemon Gaiden 2 - Tenka no Zaihou (J) [b1].nes",
+        "affine_displacement_unique_informative_chunks": 476,
+        "first_reference_file_offset": 229392,
+        "last_reference_file_offset_exclusive": 262096,
+        "exact_contiguous_pre_vector_bytes": 2078,
+        "pre_vector_distinct_byte_values": 203,
+        "strength": [
+          476,
+          2078,
+          203
+        ],
+        "target_vector_occurrences": [
+          65546,
+          131082,
+          196618,
+          262155
+        ],
+        "nominal_target_file_vector_offset": 262154,
+        "derived_shifted_target_file_vector_offset": 262155
+      },
+      "additional_controls": [
+        {
+          "control": "M0021-000005",
+          "control_sha": "16c6a97d2ba5eb216eb55a5ce1c6e4b229415bc37532b02a1fc8f0fdedd4bd1b",
+          "authenticated_control_name": "Ganbare Goemon Gaiden 2 - Tenka no Zaihou (J) [b4].nes",
+          "control_trace_sha256": "4e52a544662183d37dd6573f474ad005ea0b5420bdd9aa70e8172d2e5f7d5547",
+          "exact_contiguous_pre_vector_bytes": 2078,
+          "affine_displacement_unique_informative_chunks": 476
+        },
+        {
+          "control": "M0021-000006",
+          "control_sha": "1d46e7137bbf0745ec09ad01cb4aee96b26d0041473e67beb0a92128410a9dd7",
+          "authenticated_control_name": "Ganbare Goemon Gaiden 2 - Tenka no Zaihou (J) [o1].nes",
+          "control_trace_sha256": "4e52a544662183d37dd6573f474ad005ea0b5420bdd9aa70e8172d2e5f7d5547",
+          "exact_contiguous_pre_vector_bytes": 2078,
+          "affine_displacement_unique_informative_chunks": 476
+        },
+        {
+          "control": "M0021-000007",
+          "control_sha": "fcf434724ae95193744ef203e66d742b69717767c117e05b12836e63ab572ff1",
+          "authenticated_control_name": "Ganbare Goemon Gaiden 2 - Tenka no Zaihou (J).nes",
+          "control_trace_sha256": "4e52a544662183d37dd6573f474ad005ea0b5420bdd9aa70e8172d2e5f7d5547",
+          "exact_contiguous_pre_vector_bytes": 2078,
+          "affine_displacement_unique_informative_chunks": 476
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0021-000004": {
+      "id": "M0021-000004",
+      "original_filename": "Ganbare Goemon Gaiden 2 - Tenka no Zaihou (J) [b3].nes",
+      "sha256": "c47c9595e64923fe4cf390432c0922706c18fd2d0c7550354886cd9cb4d316c1",
+      "mapper": "21",
+      "measured_original_reset_vector": "37ddfb77fbf4",
+      "original_reset_pc": "$77fb",
+      "verified_sibling_reset_pc": "$fb77",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,77fb,00",
+        "INSTRUCTION,2,45,f4fb,01",
+        "INSTRUCTION,3,63,f4fd,41",
+        "INSTRUCTION,4,81,f4ff,01",
+        "INSTRUCTION,5,99,f501,01",
+        "INSTRUCTION,6,117,f503,03",
+        "INSTRUCTION,7,141,f505,03",
+        "INSTRUCTION,8,165,f507,43"
+      ],
+      "matched_control_count": 4,
+      "best": {
+        "control": "M0021-000002",
+        "control_sha": "99f99b4d3bb19b1e5ecc0458d842b665a88373c562a8486529b7ef102918e46e",
+        "end": 262144,
+        "delta": 1,
+        "consistent_64byte_chunks": 478,
+        "informative_64byte_chunks": 505,
+        "same_bytes_directly_before_vector": 2078,
+        "control_cart_vector": "ddfb77fbf4f8",
+        "file_default_expected_vector": "37ddfb77fbf4",
+        "first_matching_chunk": 229376,
+        "last_matching_chunk": 262016,
+        "mapped_trace_sha256": "4c84f33d605d0dfc7531ffaafd62f1038318bd0dcd50f88255a7524e6d4b53b7",
+        "control_trace_sha256": "4e52a544662183d37dd6573f474ad005ea0b5420bdd9aa70e8172d2e5f7d5547",
+        "authenticated_control_name": "Ganbare Goemon Gaiden 2 - Tenka no Zaihou (J) [b1].nes",
+        "affine_displacement_unique_informative_chunks": 476,
+        "first_reference_file_offset": 229392,
+        "last_reference_file_offset_exclusive": 262096,
+        "exact_contiguous_pre_vector_bytes": 2078,
+        "pre_vector_distinct_byte_values": 203,
+        "strength": [
+          476,
+          2078,
+          203
+        ],
+        "target_vector_occurrences": [
+          65546,
+          131082,
+          196618,
+          262155
+        ],
+        "nominal_target_file_vector_offset": 262154,
+        "derived_shifted_target_file_vector_offset": 262155
+      },
+      "additional_controls": [
+        {
+          "control": "M0021-000005",
+          "control_sha": "16c6a97d2ba5eb216eb55a5ce1c6e4b229415bc37532b02a1fc8f0fdedd4bd1b",
+          "authenticated_control_name": "Ganbare Goemon Gaiden 2 - Tenka no Zaihou (J) [b4].nes",
+          "control_trace_sha256": "4e52a544662183d37dd6573f474ad005ea0b5420bdd9aa70e8172d2e5f7d5547",
+          "exact_contiguous_pre_vector_bytes": 2078,
+          "affine_displacement_unique_informative_chunks": 476
+        },
+        {
+          "control": "M0021-000006",
+          "control_sha": "1d46e7137bbf0745ec09ad01cb4aee96b26d0041473e67beb0a92128410a9dd7",
+          "authenticated_control_name": "Ganbare Goemon Gaiden 2 - Tenka no Zaihou (J) [o1].nes",
+          "control_trace_sha256": "4e52a544662183d37dd6573f474ad005ea0b5420bdd9aa70e8172d2e5f7d5547",
+          "exact_contiguous_pre_vector_bytes": 2078,
+          "affine_displacement_unique_informative_chunks": 476
+        },
+        {
+          "control": "M0021-000007",
+          "control_sha": "fcf434724ae95193744ef203e66d742b69717767c117e05b12836e63ab572ff1",
+          "authenticated_control_name": "Ganbare Goemon Gaiden 2 - Tenka no Zaihou (J).nes",
+          "control_trace_sha256": "4e52a544662183d37dd6573f474ad005ea0b5420bdd9aa70e8172d2e5f7d5547",
+          "exact_contiguous_pre_vector_bytes": 2078,
+          "affine_displacement_unique_informative_chunks": 476
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0021-000009": {
+      "id": "M0021-000009",
+      "original_filename": "Wai Wai World 2 - SOS!! Paseri Jou (J) [T+Eng100%].nes",
+      "sha256": "49771d5d5e9083c1baf584b3aac95d5e9eda943c51abdba22f0cd3ac5fa77b3b",
+      "mapper": "21",
+      "measured_original_reset_vector": "ffffffffff4d",
+      "original_reset_pc": "$ffff",
+      "verified_sibling_reset_pc": "$f7b3",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,ffff,4d",
+        "INSTRUCTION,2,36,0002,00",
+        "INSTRUCTION,3,57,4dff,4d",
+        "INSTRUCTION,4,69,4e02,4d",
+        "INSTRUCTION,5,81,4e05,4d",
+        "INSTRUCTION,6,93,4e08,4d",
+        "INSTRUCTION,7,105,4e0b,4d",
+        "INSTRUCTION,8,117,4e0e,4d"
+      ],
+      "matched_control_count": 6,
+      "best": {
+        "control": "M0021-000008",
+        "control_sha": "071c24a9f6ef97738e89b77ae405c432c4485c31f07c2ed6741adbcbb6651081",
+        "end": 262144,
+        "delta": 15,
+        "consistent_64byte_chunks": 440,
+        "informative_64byte_chunks": 440,
+        "same_bytes_directly_before_vector": 4096,
+        "control_cart_vector": "0df8b3f728fa",
+        "file_default_expected_vector": "ffffffffff4d",
+        "first_matching_chunk": 229376,
+        "last_matching_chunk": 262016,
+        "mapped_trace_sha256": "617e91e44989d4bd57404d87e03080768309994bcec2ca2af4476f6086418eb3",
+        "control_trace_sha256": "12c28c9216fb8e802d82f42b784ea53457c936cb3a050f53a55eedc67f1d7b43",
+        "authenticated_control_name": "Wai Wai World 2 - SOS!! Paseri Jou (J) [T+Eng1.01_Vice].nes",
+        "affine_displacement_unique_informative_chunks": 428,
+        "first_reference_file_offset": 229392,
+        "last_reference_file_offset_exclusive": 261520,
+        "exact_contiguous_pre_vector_bytes": 8192,
+        "pre_vector_distinct_byte_values": 254,
+        "strength": [
+          428,
+          8192,
+          254
+        ],
+        "target_vector_occurrences": [
+          65546,
+          131097,
+          196633,
+          262169
+        ],
+        "nominal_target_file_vector_offset": 262154,
+        "derived_shifted_target_file_vector_offset": 262169
+      },
+      "additional_controls": [
+        {
+          "control": "M0021-000010",
+          "control_sha": "e16d8634b9943509b44b4cad9037ec96ddad30b6e5f8fae00787f46f5a70ed02",
+          "authenticated_control_name": "Wai Wai World 2 - SOS!! Paseri Jou (J) [T-Eng1.00_Vice].nes",
+          "control_trace_sha256": "12c28c9216fb8e802d82f42b784ea53457c936cb3a050f53a55eedc67f1d7b43",
+          "exact_contiguous_pre_vector_bytes": 8192,
+          "affine_displacement_unique_informative_chunks": 428
+        },
+        {
+          "control": "M0021-000014",
+          "control_sha": "e3a721eb3f7a3e7db3d663f93c0cf5a915c509be946948c661acacd5533a04d5",
+          "authenticated_control_name": "Wai Wai World 2 - SOS!! Paseri Jou (J) [o1][T-Eng1.00_Vice].nes",
+          "control_trace_sha256": "12c28c9216fb8e802d82f42b784ea53457c936cb3a050f53a55eedc67f1d7b43",
+          "exact_contiguous_pre_vector_bytes": 8192,
+          "affine_displacement_unique_informative_chunks": 428
+        },
+        {
+          "control": "M0021-000012",
+          "control_sha": "b48e3668a81b6efadc7b6f15d99b7323f6ab98e1a0c92133688298fb05163bc6",
+          "authenticated_control_name": "Wai Wai World 2 - SOS!! Paseri Jou (J) [b1].nes",
+          "control_trace_sha256": "12c28c9216fb8e802d82f42b784ea53457c936cb3a050f53a55eedc67f1d7b43",
+          "exact_contiguous_pre_vector_bytes": 8192,
+          "affine_displacement_unique_informative_chunks": 425
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    },
+    "M0021-000011": {
+      "id": "M0021-000011",
+      "original_filename": "Wai Wai World 2 - SOS!! Paseri Jou (J) [a1].nes",
+      "sha256": "81b5e50a4a7e1d66be8abf4242582982a8276cced0273028a87f0475ffe10291",
+      "mapper": "21",
+      "measured_original_reset_vector": "523930313032",
+      "original_reset_pc": "$3130",
+      "verified_sibling_reset_pc": "$f7b3",
+      "actual_initial_original_instruction_fetches": [
+        "INSTRUCTION,1,24,3130,00",
+        "INSTRUCTION,2,45,3230,00",
+        "INSTRUCTION,3,66,3230,00",
+        "INSTRUCTION,4,87,3230,00",
+        "INSTRUCTION,5,108,3230,00",
+        "INSTRUCTION,6,129,3230,00",
+        "INSTRUCTION,7,150,3230,00",
+        "INSTRUCTION,8,171,3230,00"
+      ],
+      "matched_control_count": 6,
+      "best": {
+        "control": "M0021-000012",
+        "control_sha": "b48e3668a81b6efadc7b6f15d99b7323f6ab98e1a0c92133688298fb05163bc6",
+        "end": 262144,
+        "delta": 7,
+        "consistent_64byte_chunks": 267,
+        "informative_64byte_chunks": 440,
+        "same_bytes_directly_before_vector": 281,
+        "control_cart_vector": "0df8b3f728fa",
+        "file_default_expected_vector": "523930313032",
+        "first_matching_chunk": 229568,
+        "last_matching_chunk": 262016,
+        "mapped_trace_sha256": "3f22e022dc57893e0d9ae2bebaea76e0485cebb017b19c2987b04c22cfa247bf",
+        "control_trace_sha256": "12c28c9216fb8e802d82f42b784ea53457c936cb3a050f53a55eedc67f1d7b43",
+        "authenticated_control_name": "Wai Wai World 2 - SOS!! Paseri Jou (J) [b1].nes",
+        "affine_displacement_unique_informative_chunks": 259,
+        "first_reference_file_offset": 229584,
+        "last_reference_file_offset_exclusive": 260880,
+        "exact_contiguous_pre_vector_bytes": 281,
+        "pre_vector_distinct_byte_values": 81,
+        "strength": [
+          259,
+          281,
+          81
+        ],
+        "target_vector_occurrences": [
+          65546,
+          131082,
+          196625,
+          262161
+        ],
+        "nominal_target_file_vector_offset": 262154,
+        "derived_shifted_target_file_vector_offset": 262161
+      },
+      "additional_controls": [
+        {
+          "control": "M0021-000013",
+          "control_sha": "39d486c10dcd185bd718e92bdc21af9a225379cde3b0365bc5b8df7c65740616",
+          "authenticated_control_name": "Wai Wai World 2 - SOS!! Paseri Jou (J) [b2].nes",
+          "control_trace_sha256": "12c28c9216fb8e802d82f42b784ea53457c936cb3a050f53a55eedc67f1d7b43",
+          "exact_contiguous_pre_vector_bytes": 281,
+          "affine_displacement_unique_informative_chunks": 259
+        },
+        {
+          "control": "M0021-000015",
+          "control_sha": "575b0346e5e2ed7186d95c2b5f67fe7b51f18514edc0cf84b745b31688443587",
+          "authenticated_control_name": "Wai Wai World 2 - SOS!! Paseri Jou (J).nes",
+          "control_trace_sha256": "12c28c9216fb8e802d82f42b784ea53457c936cb3a050f53a55eedc67f1d7b43",
+          "exact_contiguous_pre_vector_bytes": 281,
+          "affine_displacement_unique_informative_chunks": 259
+        },
+        {
+          "control": "M0021-000008",
+          "control_sha": "071c24a9f6ef97738e89b77ae405c432c4485c31f07c2ed6741adbcbb6651081",
+          "authenticated_control_name": "Wai Wai World 2 - SOS!! Paseri Jou (J) [T+Eng1.01_Vice].nes",
+          "control_trace_sha256": "12c28c9216fb8e802d82f42b784ea53457c936cb3a050f53a55eedc67f1d7b43",
+          "exact_contiguous_pre_vector_bytes": 281,
+          "affine_displacement_unique_informative_chunks": 256
+        }
+      ],
+      "status": "Proves a malformed exact image: restored displacement is not used or applied; verdict is independent of frame/UI result."
+    }
+  },
+  "unresolved_leads": {
+    "M0000-001776": {
+      "id": "M0000-001776",
+      "name": "Urban Champion (JU) [b3].nes",
+      "reason": "Insufficient independent unique layout or actual cold reset-vector correspondence; no verdict.",
+      "measured": "ffffffffffff"
+    },
+    "M0001-000242": {
+      "id": "M0001-000242",
+      "name": "Bad News Baseball (U) [b2].nes",
+      "reason": "Insufficient independent unique layout or actual cold reset-vector correspondence; no verdict.",
+      "measured": "5a69953655ab"
+    },
+    "M0001-000879": {
+      "id": "M0001-000879",
+      "name": "Dragon Quest IV (J) [b1].nes",
+      "reason": "Insufficient independent unique layout or actual cold reset-vector correspondence; no verdict.",
+      "measured": "0ed820b1d3bf"
+    },
+    "M0004-000708": {
+      "id": "M0004-000708",
+      "name": "Golgo 13 - The Riddle of Icarus (J) [b2].nes",
+      "reason": "Insufficient independent unique layout or actual cold reset-vector correspondence; no verdict.",
+      "measured": "2073e4eaea20"
+    },
+    "M0004-001439": {
+      "id": "M0004-001439",
+      "name": "Nintendo World Cup (U) [b2].nes",
+      "reason": "Insufficient independent unique layout or actual cold reset-vector correspondence; no verdict.",
+      "measured": "a9028d00018d"
+    },
+    "M0004-002487": {
+      "id": "M0004-002487",
+      "name": "Wario's Woods (U) [b3].nes",
+      "reason": "Insufficient independent unique layout or actual cold reset-vector correspondence; no verdict.",
+      "measured": "000000000000"
+    },
+    "M0004-002508": {
+      "id": "M0004-002508",
+      "name": "Where's Waldo (U) [b3].nes",
+      "reason": "Insufficient independent unique layout or actual cold reset-vector correspondence; no verdict.",
+      "measured": "010000000000"
+    },
+    "M0011-000089": {
+      "id": "M0011-000089",
+      "name": "Robodemons (U) [b1].nes",
+      "reason": "Insufficient independent unique layout or actual cold reset-vector correspondence; no verdict.",
+      "measured": "4c008006000f"
+    }
+  }
+}

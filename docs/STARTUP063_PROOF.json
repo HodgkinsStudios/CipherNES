@@ -1,0 +1,40 @@
+{
+  "tag": "STARTUP063",
+  "previous": "STARTUP062",
+  "headline": "Physically authenticated Vs. Castlevania archive has a stuck data line",
+  "last_qualified_production_engine": "STARTUP047",
+  "prior_capsule_sha256": "f0957643240007b8cd2c6a5085a4ea52fd7db0bde3d0625956c03725d9da88d3",
+  "prior_source_sha256": "ed45d9f447651015f4f13c8d7dd43ce22e9e252f2c3a6d878b5890dc61cc503f",
+  "expected_prior_counts": {
+    "PASS": 10079,
+    "BAD_ROM": 619,
+    "INCONCLUSIVE": 83,
+    "GRAPHICS_FAIL": 2
+  },
+  "qualified_source_changes": {},
+  "verdict_changes": [
+    {
+      "stable_id": "M0002-001036",
+      "sha256": "47807d6cc472cffb880d3411ab9f2d3fc8c3dd392649787d34d230b166b2c0fc",
+      "original_filename": "VS Castlevania (VS) [b1].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "STARTUP063: All 131,072 mapped program bytes in the exact archive equal the physically cataloged Konami mds-cv.u7 program with data bit D3 forced high, changing 74,133 byte positions across all eight banks. Two separate previously passing archive containers have the identical complete authentic payload; it matches the physical EPROM CRC32 and SHA-1 recorded by MAME. Both exact cold runs of the defective copy stay one-color through frame 1,060, while the untouched physical program yields ROM OK and the unmistakable Vs. Castlevania title/credit display under the same standard runner and power profiles. This is device-style archive corruption, not an inference from the bad label or an emulator timeout."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/SAFE_VS_CASTLEVANIA_AUTHENTIC_EPROM_AND_STUCK_DATA_BIT.json": "cc9f1cea03eb284795265485b1c92dfa5c1b3a6672bff3d0cf46c311b63208fe",
+    "qualified-evidence/SAFE_EXACT_STUCK_DEVICE_LINE_FORENSIC_CANDIDATES.json": "54a3d81d730876b2cd3727d2d58cace275e090207516f48902d22824e6db86bc",
+    "qualified-evidence/probe_stuck_lines.py": "f1cf1806a8921bd67a87b0d284885746a95e1a966695df5a01493b6cb9a9826a"
+  },
+  "held_summary": "Checked mapped program/graphics integrity using 16 classic stuck-data-line conditions against 239 same-size independently passing local controls. Only the two verified physical Castlevania-related containers identify an exact unresolved payload with all-byte parity under a failed data-line pattern. Other archives are not ruled out defective and no existing verdict or core change is promoted. Arcade pass is only title-stage on the authentic control, no additional palette/coin assertion. Previous private diagnostic pause and 147/147-qualified engine retained.",
+  "checkpoint": "STARTUP063",
+  "counts": {
+    "PASS": 10079,
+    "BAD_ROM": 620,
+    "INCONCLUSIVE": 82,
+    "GRAPHICS_FAIL": 2,
+    "OPEN": 84,
+    "LOAD_FAIL": 0
+  }
+}

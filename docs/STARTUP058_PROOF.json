@@ -1,0 +1,43 @@
+{
+  "tag": "STARTUP058",
+  "previous": "STARTUP057",
+  "headline": "Archived Dezaemon startup failure isolated to lost APU IRQ initialization in two independent cores",
+  "last_qualified_production_engine": "STARTUP047",
+  "prior_capsule_sha256": "8c8535d4f64c4e72fab7894aad8fa0ae527e42f18028b04a6c033812d7349cfe",
+  "prior_source_sha256": "6da271ba28645a15a5d60eeacd5f11581583263e3dbf93aec4507447125ec24f",
+  "expected_prior_counts": {
+    "PASS": 10079,
+    "BAD_ROM": 616,
+    "INCONCLUSIVE": 85,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0001-000775",
+      "original_filename": "Dezaemon (J) [T-Eng0.6a_AGTP].nes",
+      "sha256": "d615ccd887572b47ae12ab10f3fc03a8755b5d6099fe5f74defb1a8d764d273a",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact purported 0.6a artifact changes five bytes in the fixed CPU startup and omits the standard $4017=$40 initialization in the Japanese physical release and the published Aeon Genesis 1.1 patch. The author’s independently retrieved patch produces the existing working translation file byte-for-byte; none of its 40 complete hunks matches this older artifact. A passive trace through 3.6 million master ticks confirms zero frame-sequencer writes and 85,975 IRQ-vector entries, versus one ordinary inhibit write and 32 entries on the licensed control; both cold profiles and both isolated reciprocal controls match their relevant counterparts. Transferring exactly the five affected bytes to the otherwise working licensed data reproduces all 18 of the original uniform images, all recorded PCM digests and the IRQ signature. The converse recovers the authentic title, edit/menu transition and the exact measured licensed sound. The independently pinned Nestopia also matches all 12 reference file snapshots including exact alternate failures and successes in both directions; this is a causally broken archived startup on standard hardware behavior, not bad because it is unofficial or old. No archive bytes or new compatibility hacks distributed. https://aeongenesis.net/projects/dezaemon and https://www.nesdev.org/wiki/APU_Frame_Counter."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/SAFE_AUTHENTIC_BOARD_BOTH_CHIP_ROUTE_EVIDENCE.json": "18f7aa28045cd0f5fd1a6d1dc7a3789be011c8ccf3a5ee9d4174a940d0be7f8a",
+    "qualified-evidence/SAFE_DEZAEMON_AUTHOR_CONTROL_AND_ORDINARY_APU_RECIPROCALS.json": "df5f5347affcb3424c825fef5436a5d5737e0a47c3bc66f6cfe5c2f86c053e23",
+    "qualified-evidence/SAFE_DEZAEMON_INDEPENDENT_APU_STARTUP_CONTROLS.json": "728918d99ec1b99ad12a1c6e47f921b0aec2e728b5b96a3382730ed4a3658f42",
+    "qualified-evidence/SAFE_DEZAEMON_READ_ONLY_APU_PIN_AND_SEQUENCER_EVIDENCE.json": "435017e2707f7e6a09c3f9b39076a80d5403aadf4c74f2ae493f80f9b0374b23",
+    "qualified-evidence/SAFE_DUEL_ORIGINAL_AUTHOR_EXPECTATIONS_AND_PUBLIC_ARCHIVE_IDENTITY.json": "26664eb532606d6f19c530e76f214024428247e0c974d709f6a20e842e817716",
+    "qualified-evidence/VERIFIED_NATIVE_VISUAL_INTERPRETATION.txt": "32f638077358adf9dc131afefe4deb2bc5d8bc907940a6d051be87d5e7a4ea70"
+  },
+  "qualified_source_changes": {},
+  "held_summary": "Saiyuuki World 2 and Gozonji passed their original documented board and existing alternate control routes; the affected archival programs have 69 and 91 changed bytes respectively and exact full graphics, fail on their raw headers and on isolated stock geometry. These results do not establish that a historic alternate is defective; leave both open. The Duel's exact author archive is identified and known to have a historical emulator-specific visual expectation. Neither an intentional authored behavior nor a graphics mismatch is a bad dump. Preserve diagnostics paused and no production or GitHub changes.",
+  "checkpoint": "STARTUP058",
+  "counts": {
+    "PASS": 10079,
+    "BAD_ROM": 617,
+    "INCONCLUSIVE": 84,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 87,
+    "LOAD_FAIL": 0
+  }
+}

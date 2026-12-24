@@ -1,0 +1,1815 @@
+{
+  "scope": "All inputs independently SHA-256 matched to existing register. No ROM was edited. BAD_ROM identifies these exact defective files, not every variant, and does not infer every byte is corrupt. NROM has no means of addressing past 32 KiB of PRG. Native raster hashes are bounded measurements, not gameplay verdicts.",
+  "hardware_references": {
+    "NROM hardware addressing": "https://www.nesdev.org/wiki/NROM",
+    "UxROM fixed upper bank": "https://www.nesdev.org/wiki/UxROM",
+    "Mapper 245 Waixing hardware": "https://www.nesdev.org/wiki/INES_Mapper_245",
+    "iNES metadata and trainer": "https://www.nesdev.org/wiki/INES",
+    "Physical FFE mapper and trainer execution": "https://www.nesdev.org/wiki/INES_Mapper_006"
+  },
+  "proven_defects": [
+    {
+      "mechanism": "PROVEN_WRONG_BOARD_HEADER",
+      "original": {
+        "id": "M0000-000312",
+        "filename": "Chu Han Zheng Ba - The War Between Chu & Han (As) [b1].nes",
+        "sha256": "dd65bd4299daf8281ab796ee440858c5c1747d64aad1e8c1639496c676e389f0",
+        "bytes": 524304,
+        "header": "4e45531a102002010000000000000000",
+        "native_mapper": 0,
+        "reset_first_pc": "0000",
+        "native_reset_trace": {
+          "digest": "a5c062aadf439861f468d3adba4dd5baaae450ada1a8c5645b1faf15a687b4ac",
+          "vector_nmi_reset_irq_hex": "000000000000",
+          "first_eight_instruction_samples": [
+            [
+              "INSTRUCTION",
+              "1",
+              "24",
+              "0000",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "2",
+              "45",
+              "0000",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "3",
+              "66",
+              "0000",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "4",
+              "87",
+              "0000",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "5",
+              "108",
+              "0000",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "6",
+              "129",
+              "0000",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "7",
+              "150",
+              "0000",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "8",
+              "171",
+              "0000",
+              "00"
+            ]
+          ],
+          "sample_count": 48
+        },
+        "replay": {
+          "emulated_frames": 900,
+          "master_ticks": 80407800,
+          "native_region": 0,
+          "anchor_samples": [
+            {
+              "frame": 90,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 180,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 300,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 540,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 900,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            }
+          ]
+        }
+      },
+      "passing_control": {
+        "id": "M0245-000001",
+        "filename": "Chu Han Zheng Ba - The War Between Chu & Han (As).nes",
+        "sha256": "51159aaf7a2fe97a4327333baa2e3dd64cfebb6fd16c0347b1b91d3d9223a3ef",
+        "bytes": 524304,
+        "header": "4e45531a102052f00000000000000000",
+        "native_mapper": 245,
+        "reset_first_pc": "e000",
+        "native_reset_trace": {
+          "digest": "2cd823094c26359d303ae6b6054d2c2f91e64c3ea5611b9c66311c1c114a3df5",
+          "vector_nmi_reset_irq_hex": "74e100e0ffe1",
+          "first_eight_instruction_samples": [
+            [
+              "INSTRUCTION",
+              "1",
+              "24",
+              "e000",
+              "78"
+            ],
+            [
+              "INSTRUCTION",
+              "2",
+              "30",
+              "e001",
+              "d8"
+            ],
+            [
+              "INSTRUCTION",
+              "3",
+              "36",
+              "e002",
+              "a2"
+            ],
+            [
+              "INSTRUCTION",
+              "4",
+              "42",
+              "e004",
+              "9a"
+            ],
+            [
+              "INSTRUCTION",
+              "5",
+              "48",
+              "e005",
+              "a9"
+            ],
+            [
+              "INSTRUCTION",
+              "6",
+              "54",
+              "e007",
+              "8d"
+            ],
+            [
+              "INSTRUCTION",
+              "7",
+              "66",
+              "e00a",
+              "8d"
+            ],
+            [
+              "INSTRUCTION",
+              "8",
+              "78",
+              "e00d",
+              "8d"
+            ]
+          ],
+          "sample_count": 48
+        },
+        "replay": {
+          "emulated_frames": 900,
+          "master_ticks": 80407354,
+          "native_region": 0,
+          "anchor_samples": [
+            {
+              "frame": 90,
+              "framebuffer_sha256": "b6c6adb63541a7af9d25dff8db097ac1e2988baf8226b066956687b12c7419ab",
+              "distinct_argb_pixels": 10
+            },
+            {
+              "frame": 180,
+              "framebuffer_sha256": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 300,
+              "framebuffer_sha256": "f3e6c7df4ba8c93506c6a336f9d05b749fbd373fa1816ad91b22319e1da686e0",
+              "distinct_argb_pixels": 8
+            },
+            {
+              "frame": 540,
+              "framebuffer_sha256": "80b996d089d170d08ead05a4efcecb65d17e39bf8eef2e844bd61e6133717a2f",
+              "distinct_argb_pixels": 8
+            },
+            {
+              "frame": 900,
+              "framebuffer_sha256": "522ac37794782fa34078cf41ab59f919e2acbc0ccbf37e8c27cf524646785eb6",
+              "distinct_argb_pixels": 11
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "declared_prg_bytes": 262144,
+        "declared_chr_bytes": 262144,
+        "mapped_first_32KiB_vector_payload_offset": 32762,
+        "original_boot_vector_prg_offset": 262138,
+        "original_boot_code_prg_offset": 253952,
+        "unreachable_exact_entry_slice_length": 24,
+        "unreachable_exact_entry_slice_sha256": "32b6d3b1b01b67a91c11d177ba37927e4ab72c5d0353533f67b5c545fa703717",
+        "same_length_control_prg_difference_bytes": 81611
+      }
+    },
+    {
+      "mechanism": "PROVEN_WRONG_BOARD_HEADER",
+      "original": {
+        "id": "M0000-000472",
+        "filename": "Dragon Quest II (J) [b2].nes",
+        "sha256": "9344b8ab1310fc48e8af6c301083779d4f6d6817bc6ed38027ac02de3673086c",
+        "bytes": 139280,
+        "header": "4e45531a080100000000000000000000",
+        "native_mapper": 0,
+        "reset_first_pc": "ffff",
+        "native_reset_trace": {
+          "digest": "5a9c28fc748edbfe38cd66c87d99f02fbc7cc93d1c028fa5fda174596cd43381",
+          "vector_nmi_reset_irq_hex": "ffffffffffff",
+          "first_eight_instruction_samples": [
+            [
+              "INSTRUCTION",
+              "1",
+              "24",
+              "ffff",
+              "ff"
+            ],
+            [
+              "INSTRUCTION",
+              "2",
+              "45",
+              "0002",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "3",
+              "66",
+              "ffff",
+              "ff"
+            ],
+            [
+              "INSTRUCTION",
+              "4",
+              "87",
+              "0002",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "5",
+              "108",
+              "ffff",
+              "ff"
+            ],
+            [
+              "INSTRUCTION",
+              "6",
+              "129",
+              "0002",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "7",
+              "150",
+              "ffff",
+              "ff"
+            ],
+            [
+              "INSTRUCTION",
+              "8",
+              "171",
+              "0002",
+              "00"
+            ]
+          ],
+          "sample_count": 48
+        },
+        "replay": {
+          "emulated_frames": 900,
+          "master_ticks": 80407800,
+          "native_region": 0,
+          "anchor_samples": [
+            {
+              "frame": 90,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 180,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 300,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 540,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 900,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            }
+          ]
+        }
+      },
+      "passing_control": {
+        "id": "M0002-000281",
+        "filename": "Dragon Quest II (J).nes",
+        "sha256": "24bf2e619f9561ffbc608ddfd0896f8536000254d291aaf5a156fe5969abac6d",
+        "bytes": 131088,
+        "header": "4e45531a080021000000000000000000",
+        "native_mapper": 2,
+        "reset_first_pc": "c4bb",
+        "native_reset_trace": {
+          "digest": "c49d5ccd77c689cf9fe733e0a3489a3f60ac7114fbe426160bcba7ea09a434e3",
+          "vector_nmi_reset_irq_hex": "00c0bbc49dc4",
+          "first_eight_instruction_samples": [
+            [
+              "INSTRUCTION",
+              "1",
+              "24",
+              "c4bb",
+              "78"
+            ],
+            [
+              "INSTRUCTION",
+              "2",
+              "30",
+              "c4bc",
+              "d8"
+            ],
+            [
+              "INSTRUCTION",
+              "3",
+              "36",
+              "c4bd",
+              "ad"
+            ],
+            [
+              "INSTRUCTION",
+              "4",
+              "48",
+              "c4c0",
+              "10"
+            ],
+            [
+              "INSTRUCTION",
+              "5",
+              "57",
+              "c4bd",
+              "ad"
+            ],
+            [
+              "INSTRUCTION",
+              "6",
+              "69",
+              "c4c0",
+              "10"
+            ],
+            [
+              "INSTRUCTION",
+              "7",
+              "78",
+              "c4bd",
+              "ad"
+            ],
+            [
+              "INSTRUCTION",
+              "8",
+              "90",
+              "c4c0",
+              "10"
+            ]
+          ],
+          "sample_count": 48
+        },
+        "replay": {
+          "emulated_frames": 900,
+          "master_ticks": 80407357,
+          "native_region": 0,
+          "anchor_samples": [
+            {
+              "frame": 90,
+              "framebuffer_sha256": "3d8360ac08b4293c0fe80d5e2b1f56d4c2c4594766db5d7883ea30724da99085",
+              "distinct_argb_pixels": 2
+            },
+            {
+              "frame": 180,
+              "framebuffer_sha256": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 300,
+              "framebuffer_sha256": "3f7312e7da1a0b7c6ce0a51e48af8d2ca4435256b7289bc9b5660fd1d928300e",
+              "distinct_argb_pixels": 4
+            },
+            {
+              "frame": 540,
+              "framebuffer_sha256": "3249a69b52281873a2cc11ed562673721dccbdb5a81925ef5602e591980b21ff",
+              "distinct_argb_pixels": 7
+            },
+            {
+              "frame": 900,
+              "framebuffer_sha256": "655535c72559e5ec0d433f41280f07f2d9b0f3b70a35e4f8c3fdf470a938f1fb",
+              "distinct_argb_pixels": 8
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "declared_prg_bytes": 131072,
+        "declared_chr_bytes": 8192,
+        "mapped_first_32KiB_vector_payload_offset": 32762,
+        "original_boot_vector_prg_offset": 131066,
+        "original_boot_code_prg_offset": 115899,
+        "unreachable_exact_entry_slice_length": 24,
+        "unreachable_exact_entry_slice_sha256": "c64991147b5d9d7cf7b28ad7edae2b26b2938eba1d6f485a14c5915084d8dee3",
+        "same_length_control_prg_difference_bytes": 15
+      }
+    },
+    {
+      "mechanism": "PROVEN_WRONG_BOARD_HEADER",
+      "original": {
+        "id": "M0000-001322",
+        "filename": "Rambo (J) [b2].nes",
+        "sha256": "8a6a89279012acb5d92d2a3a2c0ee149425e852f61897a3d7b344b3298fe1092",
+        "bytes": 131088,
+        "header": "4e45531a080000000000000000000000",
+        "native_mapper": 0,
+        "reset_first_pc": "ffff",
+        "native_reset_trace": {
+          "digest": "5a9c28fc748edbfe38cd66c87d99f02fbc7cc93d1c028fa5fda174596cd43381",
+          "vector_nmi_reset_irq_hex": "ffffffffffff",
+          "first_eight_instruction_samples": [
+            [
+              "INSTRUCTION",
+              "1",
+              "24",
+              "ffff",
+              "ff"
+            ],
+            [
+              "INSTRUCTION",
+              "2",
+              "45",
+              "0002",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "3",
+              "66",
+              "ffff",
+              "ff"
+            ],
+            [
+              "INSTRUCTION",
+              "4",
+              "87",
+              "0002",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "5",
+              "108",
+              "ffff",
+              "ff"
+            ],
+            [
+              "INSTRUCTION",
+              "6",
+              "129",
+              "0002",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "7",
+              "150",
+              "ffff",
+              "ff"
+            ],
+            [
+              "INSTRUCTION",
+              "8",
+              "171",
+              "0002",
+              "00"
+            ]
+          ],
+          "sample_count": 48
+        },
+        "replay": {
+          "emulated_frames": 900,
+          "master_ticks": 80407800,
+          "native_region": 0,
+          "anchor_samples": [
+            {
+              "frame": 90,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 180,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 300,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 540,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 900,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            }
+          ]
+        }
+      },
+      "passing_control": {
+        "id": "M0002-000798",
+        "filename": "Rambo (J).nes",
+        "sha256": "f38c296236b4755a3b8d885d8f706a72cf11d2588842c840bca88ba0562360de",
+        "bytes": 131088,
+        "header": "4e45531a080021000000000000000000",
+        "native_mapper": 2,
+        "reset_first_pc": "c000",
+        "native_reset_trace": {
+          "digest": "dcfce248b280bddc30ecb260e54a7e34936e807bf703a1c1825640e931bfccba",
+          "vector_nmi_reset_irq_hex": "55ee00c000c0",
+          "first_eight_instruction_samples": [
+            [
+              "INSTRUCTION",
+              "1",
+              "24",
+              "c000",
+              "4c"
+            ],
+            [
+              "INSTRUCTION",
+              "2",
+              "33",
+              "c0d8",
+              "d8"
+            ],
+            [
+              "INSTRUCTION",
+              "3",
+              "39",
+              "c0d9",
+              "a2"
+            ],
+            [
+              "INSTRUCTION",
+              "4",
+              "45",
+              "c0db",
+              "9a"
+            ],
+            [
+              "INSTRUCTION",
+              "5",
+              "51",
+              "c0dc",
+              "ad"
+            ],
+            [
+              "INSTRUCTION",
+              "6",
+              "63",
+              "c0df",
+              "30"
+            ],
+            [
+              "INSTRUCTION",
+              "7",
+              "69",
+              "c0e1",
+              "ad"
+            ],
+            [
+              "INSTRUCTION",
+              "8",
+              "81",
+              "c0e4",
+              "30"
+            ]
+          ],
+          "sample_count": 48
+        },
+        "replay": {
+          "emulated_frames": 900,
+          "master_ticks": 80407375,
+          "native_region": 0,
+          "anchor_samples": [
+            {
+              "frame": 90,
+              "framebuffer_sha256": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 180,
+              "framebuffer_sha256": "6632f13a0dab70156d81b375cc83ba16349062933f21bab663885a8ee854093d",
+              "distinct_argb_pixels": 5
+            },
+            {
+              "frame": 300,
+              "framebuffer_sha256": "bd5621b2dacfc683feb60fe9a807a70c8dab15b954cf8da6429a27938ca24f08",
+              "distinct_argb_pixels": 3
+            },
+            {
+              "frame": 540,
+              "framebuffer_sha256": "2f6af9d748540ed7ad1f1d85ab3e238a0857cbf69805d6dc741bfba5f050a817",
+              "distinct_argb_pixels": 4
+            },
+            {
+              "frame": 900,
+              "framebuffer_sha256": "8a8dc8dc10f29e6bdec69afcfd49d3e979be47ce0d16f40c4ee675d0c1f71e59",
+              "distinct_argb_pixels": 6
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "declared_prg_bytes": 131072,
+        "declared_chr_bytes": 0,
+        "mapped_first_32KiB_vector_payload_offset": 32762,
+        "original_boot_vector_prg_offset": 131066,
+        "original_boot_code_prg_offset": 114688,
+        "unreachable_exact_entry_slice_length": 24,
+        "unreachable_exact_entry_slice_sha256": "7965ec1b869624a4679590457d74d3a40a4d1188e47c62a27910b03e203160e7",
+        "same_length_control_prg_difference_bytes": 1
+      }
+    },
+    {
+      "mechanism": "PROVEN_WRONG_BOARD_HEADER",
+      "original": {
+        "id": "M0000-001847",
+        "filename": "Xing Ji Wu Shi - Super Fighter (As) [b1].nes",
+        "sha256": "f882e29efd1a700041b494f661b932e0fdc1d3090aae69365a7ae7b5df29cd44",
+        "bytes": 524304,
+        "header": "4e45531a102000010000000000000000",
+        "native_mapper": 0,
+        "reset_first_pc": "5186",
+        "native_reset_trace": {
+          "digest": "e879dc672de7585acfc3bfd1f7e3e4b50fc6a95fc4476dcd79ca3e366a68d666",
+          "vector_nmi_reset_irq_hex": "5c7d8651fee0",
+          "first_eight_instruction_samples": [
+            [
+              "INSTRUCTION",
+              "1",
+              "24",
+              "5186",
+              "51"
+            ],
+            [
+              "INSTRUCTION",
+              "2",
+              "39",
+              "5188",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "3",
+              "60",
+              "e0fe",
+              "e9"
+            ],
+            [
+              "INSTRUCTION",
+              "4",
+              "66",
+              "e100",
+              "7c"
+            ],
+            [
+              "INSTRUCTION",
+              "5",
+              "78",
+              "e103",
+              "92"
+            ],
+            [
+              "DONE",
+              "5"
+            ]
+          ],
+          "sample_count": 5
+        },
+        "replay": {
+          "emulated_frames": 900,
+          "master_ticks": 80407800,
+          "native_region": 0,
+          "anchor_samples": [
+            {
+              "frame": 90,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 180,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 300,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 540,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 900,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            }
+          ]
+        }
+      },
+      "passing_control": {
+        "id": "M0245-000008",
+        "filename": "Xing Ji Wu Shi - Super Fighter (As).nes",
+        "sha256": "313dc47b0b672e6d067bd1dbc861f4c0e95b4d00b5a9b78b7d968bf2247faf64",
+        "bytes": 524304,
+        "header": "4e45531a102050f00000000000000000",
+        "native_mapper": 245,
+        "reset_first_pc": "f47a",
+        "native_reset_trace": {
+          "digest": "83b7bb6d22a868a9a80e121563947a90a959f4af3fb3c44e3ecd53d4bcf3edc6",
+          "vector_nmi_reset_irq_hex": "15f07af4b1f0",
+          "first_eight_instruction_samples": [
+            [
+              "INSTRUCTION",
+              "1",
+              "24",
+              "f47a",
+              "d8"
+            ],
+            [
+              "INSTRUCTION",
+              "2",
+              "30",
+              "f47b",
+              "78"
+            ],
+            [
+              "INSTRUCTION",
+              "3",
+              "36",
+              "f47c",
+              "a9"
+            ],
+            [
+              "INSTRUCTION",
+              "4",
+              "42",
+              "f47e",
+              "8d"
+            ],
+            [
+              "INSTRUCTION",
+              "5",
+              "54",
+              "f481",
+              "a9"
+            ],
+            [
+              "INSTRUCTION",
+              "6",
+              "60",
+              "f483",
+              "8d"
+            ],
+            [
+              "INSTRUCTION",
+              "7",
+              "72",
+              "f486",
+              "4c"
+            ],
+            [
+              "INSTRUCTION",
+              "8",
+              "81",
+              "bf00",
+              "d8"
+            ]
+          ],
+          "sample_count": 48
+        },
+        "replay": {
+          "emulated_frames": 900,
+          "master_ticks": 80407353,
+          "native_region": 0,
+          "anchor_samples": [
+            {
+              "frame": 90,
+              "framebuffer_sha256": "d4152b899eb33369043025432c3fcaad288cece4ce2edd0c961e689f465d5bf8",
+              "distinct_argb_pixels": 10
+            },
+            {
+              "frame": 180,
+              "framebuffer_sha256": "f0de13dd74aec6b09a2f0f0bf1fc9f7666848905c250f321828922f9e7a25348",
+              "distinct_argb_pixels": 10
+            },
+            {
+              "frame": 300,
+              "framebuffer_sha256": "5a2da7e066a9fe8b5808231cc044f3fc79db40834558a9de5f91309c98261469",
+              "distinct_argb_pixels": 10
+            },
+            {
+              "frame": 540,
+              "framebuffer_sha256": "cd7b6d1feb5d926d19ef8d5413e4eaf9ef5a846c1f2604b909ea0c5a215a3aa0",
+              "distinct_argb_pixels": 10
+            },
+            {
+              "frame": 900,
+              "framebuffer_sha256": "392c5d1d82bceff223e7fbdf5eee6e6875bff3649df95f10fc6fa9f721975fc1",
+              "distinct_argb_pixels": 10
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "declared_prg_bytes": 262144,
+        "declared_chr_bytes": 262144,
+        "mapped_first_32KiB_vector_payload_offset": 32762,
+        "original_boot_vector_prg_offset": 262138,
+        "original_boot_code_prg_offset": 259194,
+        "unreachable_exact_entry_slice_length": 24,
+        "unreachable_exact_entry_slice_sha256": "fd05653a4d622d36e198a0e1ef53dad9f6b6dac4a4b45b21a3d2b8ec3a57ab62",
+        "same_length_control_prg_difference_bytes": 146847
+      }
+    },
+    {
+      "mechanism": "PROVEN_WRONG_BOARD_HEADER",
+      "original": {
+        "id": "M0000-001853",
+        "filename": "Yang Jia Jiang - Yang's Troops (As) [b1].nes",
+        "sha256": "4360b3b130946696b63e81eceb3fea634eff496cda88eb184781553fb34aa6c0",
+        "bytes": 524304,
+        "header": "4e45531a102002010000000000000000",
+        "native_mapper": 0,
+        "reset_first_pc": "0000",
+        "native_reset_trace": {
+          "digest": "5395a9f81a93f2b1b4e073fcb2c6354ec7b1984d2e3560076df1765bc66c438c",
+          "vector_nmi_reset_irq_hex": "000000000200",
+          "first_eight_instruction_samples": [
+            [
+              "INSTRUCTION",
+              "1",
+              "24",
+              "0000",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "2",
+              "45",
+              "0002",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "3",
+              "66",
+              "0002",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "4",
+              "87",
+              "0002",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "5",
+              "108",
+              "0002",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "6",
+              "129",
+              "0002",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "7",
+              "150",
+              "0002",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "8",
+              "171",
+              "0002",
+              "00"
+            ]
+          ],
+          "sample_count": 48
+        },
+        "replay": {
+          "emulated_frames": 900,
+          "master_ticks": 80407800,
+          "native_region": 0,
+          "anchor_samples": [
+            {
+              "frame": 90,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 180,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 300,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 540,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 900,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            }
+          ]
+        }
+      },
+      "passing_control": {
+        "id": "M0245-000009",
+        "filename": "Yang Jia Jiang - Yang's Troops (As).nes",
+        "sha256": "c961e00966fc09a93bd4b5b7df2457a80aa458ad51477403e21fab6f7f21a7d3",
+        "bytes": 524304,
+        "header": "4e45531a102052f00000000000000000",
+        "native_mapper": 245,
+        "reset_first_pc": "e164",
+        "native_reset_trace": {
+          "digest": "e5a46451cbc7e5a66d254bc52a6908732391aab487a258a82c63ba93bf6a8930",
+          "vector_nmi_reset_irq_hex": "00e064e108e2",
+          "first_eight_instruction_samples": [
+            [
+              "INSTRUCTION",
+              "1",
+              "24",
+              "e164",
+              "78"
+            ],
+            [
+              "INSTRUCTION",
+              "2",
+              "30",
+              "e165",
+              "d8"
+            ],
+            [
+              "INSTRUCTION",
+              "3",
+              "36",
+              "e166",
+              "a2"
+            ],
+            [
+              "INSTRUCTION",
+              "4",
+              "42",
+              "e168",
+              "9a"
+            ],
+            [
+              "INSTRUCTION",
+              "5",
+              "48",
+              "e169",
+              "20"
+            ],
+            [
+              "INSTRUCTION",
+              "6",
+              "66",
+              "e18b",
+              "a9"
+            ],
+            [
+              "INSTRUCTION",
+              "7",
+              "72",
+              "e18d",
+              "8d"
+            ],
+            [
+              "INSTRUCTION",
+              "8",
+              "84",
+              "e190",
+              "8d"
+            ]
+          ],
+          "sample_count": 48
+        },
+        "replay": {
+          "emulated_frames": 900,
+          "master_ticks": 80407353,
+          "native_region": 0,
+          "anchor_samples": [
+            {
+              "frame": 90,
+              "framebuffer_sha256": "258cc7a1786ced5eec719cfb23373397332c0363a875fb17c4e4dd9545545ac5",
+              "distinct_argb_pixels": 5
+            },
+            {
+              "frame": 180,
+              "framebuffer_sha256": "258cc7a1786ced5eec719cfb23373397332c0363a875fb17c4e4dd9545545ac5",
+              "distinct_argb_pixels": 5
+            },
+            {
+              "frame": 300,
+              "framebuffer_sha256": "258cc7a1786ced5eec719cfb23373397332c0363a875fb17c4e4dd9545545ac5",
+              "distinct_argb_pixels": 5
+            },
+            {
+              "frame": 540,
+              "framebuffer_sha256": "5f744b066bfd027dfb70e728f0ee852c5fee2da074183daed1f15a1081adbf31",
+              "distinct_argb_pixels": 4
+            },
+            {
+              "frame": 900,
+              "framebuffer_sha256": "370fed0c6b7d1d732b74066048a367820c96dc349f8bb67f81591d0669f6012d",
+              "distinct_argb_pixels": 9
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "declared_prg_bytes": 262144,
+        "declared_chr_bytes": 262144,
+        "mapped_first_32KiB_vector_payload_offset": 32762,
+        "original_boot_vector_prg_offset": 262138,
+        "original_boot_code_prg_offset": 254308,
+        "unreachable_exact_entry_slice_length": 24,
+        "unreachable_exact_entry_slice_sha256": "8dbf46151deb111470ee190c3f3b9ec8f6ff6d3ed1b28b2506f443afbeaf1739",
+        "same_length_control_prg_difference_bytes": 97924
+      }
+    },
+    {
+      "mechanism": "PROVEN_MISSING_PRG_TAIL_AFTER_INTACT_COPIER_TRAINER",
+      "original": {
+        "id": "M0000-001294",
+        "filename": "Pro Yakyuu - Family Stadium '87 (J) [b2].nes",
+        "sha256": "a389a8dd0f4fdea2aa1aa8a64cff1481e4e78bf4f232e502836f5f524d4558eb",
+        "bytes": 131088,
+        "header": "4e45531a080000000000000000000000",
+        "native_mapper": 0,
+        "reset_first_pc": "ffff",
+        "native_reset_trace": {
+          "digest": "5a9c28fc748edbfe38cd66c87d99f02fbc7cc93d1c028fa5fda174596cd43381",
+          "vector_nmi_reset_irq_hex": "ffffffffffff",
+          "first_eight_instruction_samples": [
+            [
+              "INSTRUCTION",
+              "1",
+              "24",
+              "ffff",
+              "ff"
+            ],
+            [
+              "INSTRUCTION",
+              "2",
+              "45",
+              "0002",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "3",
+              "66",
+              "ffff",
+              "ff"
+            ],
+            [
+              "INSTRUCTION",
+              "4",
+              "87",
+              "0002",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "5",
+              "108",
+              "ffff",
+              "ff"
+            ],
+            [
+              "INSTRUCTION",
+              "6",
+              "129",
+              "0002",
+              "00"
+            ],
+            [
+              "INSTRUCTION",
+              "7",
+              "150",
+              "ffff",
+              "ff"
+            ],
+            [
+              "INSTRUCTION",
+              "8",
+              "171",
+              "0002",
+              "00"
+            ]
+          ],
+          "sample_count": 48
+        },
+        "replay": {
+          "emulated_frames": 900,
+          "master_ticks": 80407800,
+          "native_region": 0,
+          "anchor_samples": [
+            {
+              "frame": 90,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 180,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 300,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 540,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            },
+            {
+              "frame": 900,
+              "framebuffer_sha256": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+              "distinct_argb_pixels": 1
+            }
+          ]
+        }
+      },
+      "passing_control": {
+        "id": "M0000-001293",
+        "filename": "Pro Yakyuu - Family Stadium '87 (J) [b1].nes",
+        "sha256": "5f548af6a28f985c71258fa0abcff58c6f1f4cad3b31f3c0bb0844b04d056c14",
+        "bytes": 131600,
+        "header": "4e45531a080000000000000000000000",
+        "native_mapper": 6,
+        "reset_first_pc": "7003",
+        "native_reset_trace": {
+          "digest": "7f6f99d726e9de2cb8a1f37693ef768d78492d1e8429f8c33bab1152b04c7eca",
+          "vector_nmi_reset_irq_hex": "007000f0f8ff",
+          "first_eight_instruction_samples": [
+            [
+              "INSTRUCTION",
+              "1",
+              "24",
+              "7003",
+              "4c"
+            ],
+            [
+              "INSTRUCTION",
+              "2",
+              "33",
+              "700c",
+              "a9"
+            ],
+            [
+              "INSTRUCTION",
+              "3",
+              "39",
+              "700e",
+              "8d"
+            ],
+            [
+              "INSTRUCTION",
+              "4",
+              "51",
+              "7011",
+              "a9"
+            ],
+            [
+              "INSTRUCTION",
+              "5",
+              "57",
+              "7013",
+              "8d"
+            ],
+            [
+              "INSTRUCTION",
+              "6",
+              "69",
+              "7016",
+              "a9"
+            ],
+            [
+              "INSTRUCTION",
+              "7",
+              "75",
+              "7018",
+              "8d"
+            ],
+            [
+              "INSTRUCTION",
+              "8",
+              "87",
+              "701b",
+              "a9"
+            ]
+          ],
+          "sample_count": 48
+        },
+        "replay": {
+          "emulated_frames": 900,
+          "master_ticks": 80407358,
+          "native_region": 0,
+          "anchor_samples": [
+            {
+              "frame": 90,
+              "framebuffer_sha256": "f6a60200535633ac5f3eefdcc240b0ac801544092f8307cf755873aa6103f41a",
+              "distinct_argb_pixels": 6
+            },
+            {
+              "frame": 180,
+              "framebuffer_sha256": "765f952c33e97249b1ce0f4cbce7685ebcec53e3526d4737efd1880760d40e62",
+              "distinct_argb_pixels": 6
+            },
+            {
+              "frame": 300,
+              "framebuffer_sha256": "813ec28d3c5cacefabcaccf4ed75897fddc0bc477d90af5f5802ab9d5ef47851",
+              "distinct_argb_pixels": 8
+            },
+            {
+              "frame": 540,
+              "framebuffer_sha256": "574b0c33824ab30b748f274502228b5f648f2149a3d00296fbad1ff18aa911a3",
+              "distinct_argb_pixels": 9
+            },
+            {
+              "frame": 900,
+              "framebuffer_sha256": "76b2322fe7b146cfb58b16f7dd5e5ec82a9a349e88f2e69156de3cf15a1d5647",
+              "distinct_argb_pixels": 9
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "prefix_identical_bytes_including_header": 131088,
+        "stored_trainer_bytes": 512,
+        "trainer_startup_pc": "7003",
+        "trainer_sha256": "7d514347bd454bec27eff23cdb09cb0b54b4ec2edbe6333a8c597a45e475d251",
+        "control_normalized_prg_bytes": 131072,
+        "target_available_prg_after_intact_trainer": 130560,
+        "missing_prg_tail_bytes": 512,
+        "absent_control_suffix_sha256": "9ba9947b531924d2fad22f255f554a81088fd9efd2256924ce348ae4bdae4f0c"
+      }
+    },
+    {
+      "mechanism": "PROVEN_DISPLACED_FIXED_STARTUP_VECTOR",
+      "original": {
+        "id": "M0001-000911",
+        "filename": "Dragon Warrior III (U) [b1].nes",
+        "sha256": "075eaea608fbc87d9113b83358e797ceb72f7c08c87ac248a60ef04526ee2a77",
+        "bytes": 507920,
+        "header": "4e45531a1f0010000000000000000000",
+        "native_mapper": 1,
+        "reset_first_pc": "d5ad",
+        "native_reset_trace": {
+          "digest": "7f2335458ad38e47bb3615311c772d9a6b7ce282cab1fb5accc4ac37576a1c6b",
+          "vector_nmi_reset_irq_hex": "1f60add50648",
+          "first_eight_instruction_samples": [
+            [
+              "INSTRUCTION",
+              "1",
+              "24",
+              "d5ad",
+              "20"
+            ],
+            [
+              "INSTRUCTION",
+              "2",
+              "42",
+              "c427",
+              "e8"
+            ],
+            [
+              "INSTRUCTION",
+              "3",
+              "48",
+              "c428",
+              "a5"
+            ],
+            [
+              "INSTRUCTION",
+              "4",
+              "57",
+              "c42a",
+              "9d"
+            ],
+            [
+              "INSTRUCTION",
+              "5",
+              "72",
+              "c42d",
+              "e8"
+            ],
+            [
+              "INSTRUCTION",
+              "6",
+              "78",
+              "c42e",
+              "a5"
+            ],
+            [
+              "INSTRUCTION",
+              "7",
+              "87",
+              "c430",
+              "9d"
+            ],
+            [
+              "INSTRUCTION",
+              "8",
+              "102",
+              "c433",
+              "e8"
+            ]
+          ],
+          "sample_count": 48
+        },
+        "replay": null
+      },
+      "passing_control": {
+        "id": "M0001-000918",
+        "filename": "Dragon Warrior III (U).nes",
+        "sha256": "7c965051ffa461969df7d7b56d6ce03a8c85eb485ebdfa65a716269087dbf969",
+        "bytes": 524304,
+        "header": "4e45531a200012000000000000000000",
+        "native_mapper": 1,
+        "reset_first_pc": "ffd8",
+        "native_reset_trace": {
+          "digest": "94a7b1ace2a46155fefadc209a6b162ad6d7e55cafda066f810839120463e51b",
+          "vector_nmi_reset_irq_hex": "6cc9d8ff64e8",
+          "first_eight_instruction_samples": [
+            [
+              "INSTRUCTION",
+              "1",
+              "24",
+              "ffd8",
+              "78"
+            ],
+            [
+              "INSTRUCTION",
+              "2",
+              "30",
+              "ffd9",
+              "ee"
+            ],
+            [
+              "INSTRUCTION",
+              "3",
+              "48",
+              "ffdc",
+              "4c"
+            ],
+            [
+              "INSTRUCTION",
+              "4",
+              "57",
+              "e7e8",
+              "78"
+            ],
+            [
+              "INSTRUCTION",
+              "5",
+              "63",
+              "e7e9",
+              "d8"
+            ],
+            [
+              "INSTRUCTION",
+              "6",
+              "69",
+              "e7ea",
+              "a2"
+            ],
+            [
+              "INSTRUCTION",
+              "7",
+              "75",
+              "e7ec",
+              "8e"
+            ],
+            [
+              "INSTRUCTION",
+              "8",
+              "87",
+              "e7ef",
+              "8e"
+            ]
+          ],
+          "sample_count": 48
+        },
+        "replay": null
+      },
+      "evidence": {
+        "authentic_prg_entry_relative_to_256KiB_window": 262104,
+        "actual_embedded_authentic_prg_entry": 262360,
+        "authentic_prg_vector_base": 262138,
+        "actual_embedded_authentic_vector": 262394,
+        "displacement_bytes": 250,
+        "embedded_vector_unique_occurrences": 1,
+        "embedded_entry_unique_occurrences": 1,
+        "embedded_entry_slice_sha256": "aae6b4e30a0fbea84df2379e05c34fc08ea23b27f7075e5ffdfa4789b1056d3e",
+        "shorter_correctly_aligned_control": {
+          "id": "M0001-000912",
+          "sha256": "edf5aef667681719e5fbfa1d134541eddf8cd173e9cb4ed43a684a3fc934bab7",
+          "trace": {
+            "digest": "94a7b1ace2a46155fefadc209a6b162ad6d7e55cafda066f810839120463e51b",
+            "vector_nmi_reset_irq_hex": "6cc9d8ff64e8",
+            "first_eight_instruction_samples": [
+              [
+                "INSTRUCTION",
+                "1",
+                "24",
+                "ffd8",
+                "78"
+              ],
+              [
+                "INSTRUCTION",
+                "2",
+                "30",
+                "ffd9",
+                "ee"
+              ],
+              [
+                "INSTRUCTION",
+                "3",
+                "48",
+                "ffdc",
+                "4c"
+              ],
+              [
+                "INSTRUCTION",
+                "4",
+                "57",
+                "e7e8",
+                "78"
+              ],
+              [
+                "INSTRUCTION",
+                "5",
+                "63",
+                "e7e9",
+                "d8"
+              ],
+              [
+                "INSTRUCTION",
+                "6",
+                "69",
+                "e7ea",
+                "a2"
+              ],
+              [
+                "INSTRUCTION",
+                "7",
+                "75",
+                "e7ec",
+                "8e"
+              ],
+              [
+                "INSTRUCTION",
+                "8",
+                "87",
+                "e7ef",
+                "8e"
+              ]
+            ],
+            "sample_count": 48
+          }
+        },
+        "bounded_target_frame_sha256": {
+          "180": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "360": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1",
+          "540": "a5fbbba387f20f9e2a97e496e4f9ae08970ca9eb363c239ef058dd616fdbe4c1"
+        }
+      }
+    }
+  ],
+  "held_additional_board_hypotheses": [
+    "M0000-000195",
+    "M0000-000474",
+    "M0000-001358",
+    "M0000-001359",
+    "M0000-001872",
+    "M0001-000879",
+    "M0002-000291"
+  ],
+  "regional_profiles_not_verdicts": [
+    {
+      "id": "M0000-000222",
+      "sha256": "26378df619b93429d14e242c0ac939007628d50008f35a8a1f1971c1d53795d3",
+      "retained_status": "INCONCLUSIVE",
+      "region_provenance_established": false,
+      "profiles": {
+        "1": {
+          "timing": "240,25534080,1",
+          "anchor_frame_sha256": {
+            "120": "96cf5c11df0be0fc4c06a4944e66a5363853831b3a4c3a55563e9d65f5b012e5",
+            "150": "c4f9ba475e2ae30d1135a7f0d425f37883e9e465e10081b9ea97ddc7fa60236a",
+            "180": "8a1c7f19e82fa8023c192987d25f98772effa92785808b07ae8918ee6a67875d",
+            "210": "286eb89503e32b73754dabb1052d9da36dcf154e35ca5a6b736f39aa223d7585",
+            "24": "6e1e6be3e830ea7c5443d2c67ceff2e661a7d6e298d3fa7ecf7a8b2fd0df0919",
+            "240": "0a11ad27a10515ed6c286b540b6beb911aaa9a95b8a14406ecad57fc7c766c08",
+            "48": "c1058aa745ffba4db52ea9e53fdafe0b3825dd2264238e6b289908587435c53e",
+            "60": "dff037af5063c78980a0b1d5586e32baa585c9a6f0b59abf087dc80f5404a710",
+            "90": "9211523edb69a3c4be98db2d82fcce47f3d860589c51ab9f36f796f4921f9d15"
+          }
+        },
+        "2": {
+          "timing": "240,25534080,2",
+          "anchor_frame_sha256": {
+            "120": "c54a7e2eeae5d3f681e82cd67a7ac95072f77e0f9115616cefdc2bac5107c1ce",
+            "150": "4fb1918ee0d036026ca6784d8016ae67c16d5b68d868580f5d6ce27207ae06bb",
+            "180": "d5db4afc91811a7b98407d014ca5b07f12dd6681d7fa315dcd05e01574f67f44",
+            "210": "52d71a5cdfce82dabe14aae8828382d872addaae5edcdb8a4acf57a215943b55",
+            "24": "4ead042219405853c41148aab28ae719e5b274cf9fa014ad326515aee63b5510",
+            "240": "2b308befb7027b790b478a96a42f7cfa90328ed8051dda646b54c25f996476b5",
+            "48": "381a151af0d6ab2371900e416ca83d31c4273d3c572538d190f9233d794ce2fc",
+            "60": "ac0b833031b9ecb2c03ded151d20d12de509378a4a1baec6fbf985f0cc1209d8",
+            "90": "77b9b91ca5f82ab0a8eb412876c445db597c2a2d91518c812ee91f488c2a0130"
+          }
+        }
+      }
+    },
+    {
+      "id": "M0000-000356",
+      "sha256": "c408c78de15a3696cb2a2a0c3f2643286e00630a08e298cbaac29e0a60443e35",
+      "retained_status": "INCONCLUSIVE",
+      "region_provenance_established": false,
+      "profiles": {
+        "1": {
+          "timing": "240,25534080,1",
+          "anchor_frame_sha256": {
+            "120": "00550c5a9b2e3692c265c491e0b543500db7f9a2104591df8104e7a0bcde868b",
+            "150": "c5d49e501f8cc534dbf0b8d2a7d793027b59492c89a64fddf457b63eeab30f83",
+            "180": "6d430de001a969e88ad642c7aabbcaef033dfbaf9ea7593fb35014b7a24407d5",
+            "210": "b65880cfbf220e9c116e412da49a8d37a7e8c76c1f89c0916d0ae43a4441c7c4",
+            "24": "429adf8b80431d362e48614fdff8c7d29e9e669c68eb04d06fda7657cddf23fc",
+            "240": "c28b5c15559889f6ede891792b0cb84618388ec3430e9ffccbc626af39a19c57",
+            "48": "029c5bfe741a61414584e2d43782c8e857951b1215fee04bc3570cfe1d1a2ccf",
+            "60": "f0f953e5c27fe732f6b3488137aa52d182f8d0a7b3585102afccd7810e2da928",
+            "90": "1bf4ef479ac9e2556856a5d35b8fb86dd54a1157f5b3aab3308bc571e304d66a"
+          }
+        },
+        "2": {
+          "timing": "240,25534080,2",
+          "anchor_frame_sha256": {
+            "120": "a3c89f8a2e7058040cbb0ec850c38f94f281ea88229676e93a8c33e87d5bbb2c",
+            "150": "5d626fea95931cd2ee18e766e0cfeccb29530b504a7f670e775451e969d3b62a",
+            "180": "507232de66c55ed786f5b8dea3c56e59ae738133ce095496ab361e60604123ba",
+            "210": "18c6a5c2eb8ae3605ca8ae361fd655c9e631447d727b1f532bb6ddb8fdfedf55",
+            "24": "4306774a992420e623ff9fedcded13e01c715ea847e804403850c2f8f7659884",
+            "240": "3ced11d6f5235c3882d541481ed9cfde5d19ac2146185f95b5edb5898512e8d5",
+            "48": "3284150ee51672b063b21629a99f4dc6f0a76a0de2f918be40f1da53d8116748",
+            "60": "feccc11ccb23bfa307439f06b384779e659a70d7dd71237347cc007671aeab74",
+            "90": "05b45c813346aa0250eafda4ee435a21ebfc8d6181034176d8ccc33a54c32182"
+          }
+        }
+      }
+    },
+    {
+      "id": "M0000-000601",
+      "sha256": "a795e7e0c8713cdb42a8ec6bac2041399b068977a9590313bcef280aaf02730b",
+      "retained_status": "INCONCLUSIVE",
+      "region_provenance_established": false,
+      "profiles": {
+        "1": {
+          "timing": "240,25534080,1",
+          "anchor_frame_sha256": {
+            "120": "429adf8b80431d362e48614fdff8c7d29e9e669c68eb04d06fda7657cddf23fc",
+            "150": "c3aa25159994ec729153808f2abee1b0986185b6f6e1bf3f4c0f689d41f410df",
+            "180": "c3aa25159994ec729153808f2abee1b0986185b6f6e1bf3f4c0f689d41f410df",
+            "210": "c39f07e8578edd8e9ceae80a9a21fe430f67b3fc97f28330077fc8b176150220",
+            "24": "429adf8b80431d362e48614fdff8c7d29e9e669c68eb04d06fda7657cddf23fc",
+            "240": "dfe10d65eb90d22e0760e471b94428573a51c1a50ad9c6c5c98d6784d628e26b",
+            "48": "429adf8b80431d362e48614fdff8c7d29e9e669c68eb04d06fda7657cddf23fc",
+            "60": "429adf8b80431d362e48614fdff8c7d29e9e669c68eb04d06fda7657cddf23fc",
+            "90": "429adf8b80431d362e48614fdff8c7d29e9e669c68eb04d06fda7657cddf23fc"
+          }
+        },
+        "2": {
+          "timing": "240,25534080,2",
+          "anchor_frame_sha256": {
+            "120": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+            "150": "178d8fb30c28239c98f31f4016e94650d2f65aa15c59fa28a4adc6806c77bc30",
+            "180": "178d8fb30c28239c98f31f4016e94650d2f65aa15c59fa28a4adc6806c77bc30",
+            "210": "b87be9831a0c9dbee7752e36cf49e82f28f1e1ac6584ea9cc0bbf0972b6239d2",
+            "24": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+            "240": "dea655ad562db0375509b3cfebc988ca6879b197fe512b2fe0e8172c52354a2c",
+            "48": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+            "60": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b",
+            "90": "887a6948996ead2afc9e88415001436d14d8d68d3799bb0d5d9b197920933e0b"
+          }
+        }
+      }
+    },
+    {
+      "id": "M0000-001126",
+      "sha256": "12dff501f3fcfa6f6cc60e73b46521d9ce86377c35fd3630124707102f368e99",
+      "retained_status": "INCONCLUSIVE",
+      "region_provenance_established": false,
+      "profiles": {
+        "1": {
+          "timing": "240,25534080,1",
+          "anchor_frame_sha256": {
+            "120": "1dd40953d28cb79cdf81931ac9637382421927fc4e6bf89c6ab91ebad7f4864b",
+            "150": "1dd40953d28cb79cdf81931ac9637382421927fc4e6bf89c6ab91ebad7f4864b",
+            "180": "1dd40953d28cb79cdf81931ac9637382421927fc4e6bf89c6ab91ebad7f4864b",
+            "210": "1dd40953d28cb79cdf81931ac9637382421927fc4e6bf89c6ab91ebad7f4864b",
+            "24": "1dd40953d28cb79cdf81931ac9637382421927fc4e6bf89c6ab91ebad7f4864b",
+            "240": "1dd40953d28cb79cdf81931ac9637382421927fc4e6bf89c6ab91ebad7f4864b",
+            "48": "1dd40953d28cb79cdf81931ac9637382421927fc4e6bf89c6ab91ebad7f4864b",
+            "60": "1dd40953d28cb79cdf81931ac9637382421927fc4e6bf89c6ab91ebad7f4864b",
+            "90": "1dd40953d28cb79cdf81931ac9637382421927fc4e6bf89c6ab91ebad7f4864b"
+          }
+        },
+        "2": {
+          "timing": "240,25534080,2",
+          "anchor_frame_sha256": {
+            "120": "142e9e95cb55fca311b207b3946969bcfb3ae4a29211f60544f8d5de164ef81a",
+            "150": "142e9e95cb55fca311b207b3946969bcfb3ae4a29211f60544f8d5de164ef81a",
+            "180": "142e9e95cb55fca311b207b3946969bcfb3ae4a29211f60544f8d5de164ef81a",
+            "210": "142e9e95cb55fca311b207b3946969bcfb3ae4a29211f60544f8d5de164ef81a",
+            "24": "142e9e95cb55fca311b207b3946969bcfb3ae4a29211f60544f8d5de164ef81a",
+            "240": "142e9e95cb55fca311b207b3946969bcfb3ae4a29211f60544f8d5de164ef81a",
+            "48": "142e9e95cb55fca311b207b3946969bcfb3ae4a29211f60544f8d5de164ef81a",
+            "60": "142e9e95cb55fca311b207b3946969bcfb3ae4a29211f60544f8d5de164ef81a",
+            "90": "142e9e95cb55fca311b207b3946969bcfb3ae4a29211f60544f8d5de164ef81a"
+          }
+        }
+      }
+    },
+    {
+      "id": "M0000-001449",
+      "sha256": "1447ca2b5088a97c47d255ca764424ce5db605517d31f93d21652969715bea6d",
+      "retained_status": "INCONCLUSIVE",
+      "region_provenance_established": false,
+      "profiles": {
+        "1": {
+          "timing": "240,25534080,1",
+          "anchor_frame_sha256": {
+            "120": "2457ec802a2ea7456f6a294c0aaf5c787c25939116efc50ac870827ad4d752da",
+            "150": "c533d680a94e6c7a3579ae6f101e5e3e9178d8d03d6cdf5febf8b94c797bdb05",
+            "180": "3a0dedb54a01174fd3f37d05d8c5106e6b7308bc22128d2d5d6ca58bb445402b",
+            "210": "b97149b421f83a72f6ff0dbfce4ead3449420e782d773532ef1d769ba1f9ff9b",
+            "24": "2457ec802a2ea7456f6a294c0aaf5c787c25939116efc50ac870827ad4d752da",
+            "240": "b97149b421f83a72f6ff0dbfce4ead3449420e782d773532ef1d769ba1f9ff9b",
+            "48": "2457ec802a2ea7456f6a294c0aaf5c787c25939116efc50ac870827ad4d752da",
+            "60": "2457ec802a2ea7456f6a294c0aaf5c787c25939116efc50ac870827ad4d752da",
+            "90": "2457ec802a2ea7456f6a294c0aaf5c787c25939116efc50ac870827ad4d752da"
+          }
+        },
+        "2": {
+          "timing": "240,25534080,2",
+          "anchor_frame_sha256": {
+            "120": "173050d38820729b9cc1d6c803e0de0c5e6b48058cbab403e271ec0e363d6ae5",
+            "150": "cee226a857633d265d40b53f3488d13f59df98d866dc5d042f041df4cf1b32f9",
+            "180": "089153b5e869ba97781a376c06f91f6084974c615095f0de7dbc92c55e110619",
+            "210": "09b5602f864041a7e7904426f083c353b08c5dbc05d4a7e416862ba7695a16ee",
+            "24": "173050d38820729b9cc1d6c803e0de0c5e6b48058cbab403e271ec0e363d6ae5",
+            "240": "8e3c155b777859e6f0ed54e1e55b59809b63934c80ae8a7ee398257bb9adb124",
+            "48": "173050d38820729b9cc1d6c803e0de0c5e6b48058cbab403e271ec0e363d6ae5",
+            "60": "173050d38820729b9cc1d6c803e0de0c5e6b48058cbab403e271ec0e363d6ae5",
+            "90": "173050d38820729b9cc1d6c803e0de0c5e6b48058cbab403e271ec0e363d6ae5"
+          }
+        }
+      }
+    },
+    {
+      "id": "M0000-001870",
+      "sha256": "5768edd28da11bf6b61d1f2f9025db4f6e2a7a17d97bfdb1882414f7c8d0d738",
+      "retained_status": "INCONCLUSIVE",
+      "region_provenance_established": false,
+      "profiles": {
+        "1": {
+          "timing": "240,25534080,1",
+          "anchor_frame_sha256": {
+            "120": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "150": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "180": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "210": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "24": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "240": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "48": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "60": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "90": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18"
+          }
+        },
+        "2": {
+          "timing": "240,25534080,2",
+          "anchor_frame_sha256": {
+            "120": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "150": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "180": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "210": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "24": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "240": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "48": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "60": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "90": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18"
+          }
+        }
+      }
+    },
+    {
+      "id": "M0001-002136",
+      "sha256": "b64d32acfbb60015a3f9956392bf0ad6e64c8c891f662483eb981c81c5dc82c2",
+      "retained_status": "INCONCLUSIVE",
+      "region_provenance_established": false,
+      "profiles": {
+        "1": {
+          "timing": "240,25534080,1",
+          "anchor_frame_sha256": {
+            "120": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+            "150": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+            "180": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+            "210": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+            "24": "0a944277cb39f2e10ec5de295f5b8fdac62985c85185610dbc51eb1db99284d2",
+            "240": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+            "48": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+            "60": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "90": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09"
+          }
+        },
+        "2": {
+          "timing": "240,25534080,2",
+          "anchor_frame_sha256": {
+            "120": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+            "150": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+            "180": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "210": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "24": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+            "240": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "48": "2c335930bd55d9b1bbf48f8cc871cd170d889dde9137b1265505cd007e4eda18",
+            "60": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09",
+            "90": "b90cdadee89737ba908a4857d0aa84b8c38d5036d78d96f521a4a63f8dfe5e09"
+          }
+        }
+      }
+    }
+  ]
+}

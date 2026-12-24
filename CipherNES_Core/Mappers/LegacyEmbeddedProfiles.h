@@ -10,6 +10,9 @@
 namespace legacy_embedded_profiles {
 struct Entry { std::size_t size; const char* sha; uint8_t original[16]; uint8_t canonical[16]; std::size_t offset, payloadBytes; };
 inline constexpr Entry entries[]={
+    {197136u,"fbafc596b8c080009e66aca08f6fe142b258a512f77e5304eb16322d112032de",{0x4e,0x45,0x53,0x1a,0x08,0x08,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},{0x4e,0x45,0x53,0x1a,0x02,0x04,0x30,0x08,0x20,0x00,0x00,0x00,0x00,0x00,0x00,0x01},98832u,65536u}, // M0000-001767: exact independently cataloged ordinary CNROM Back to the Future view; extra material outside the proved payload is not used.
+    {524560u,"bf5b884647adc66f1ef3dd983d9ce6458ecb12ee4a986baaba426b32e6f65149",{0x4e,0x45,0x53,0x1a,0x04,0x38,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},{0x4e,0x45,0x53,0x1a,0x10,0x20,0x40,0x08,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01},272u,524288u}, // M0000-001770: exact cataloged R168 Pac-Mania normal MMC3 wrapper; no guarantee for other embedded data.
+    {102672u,"63a33784ba6a9bd28110c48a9bded185d1987ea19d53f1b1a928db46ac25b8dc",{0x4e,0x45,0x53,0x1a,0x06,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},{0x4e,0x45,0x53,0x1a,0x02,0x08,0x31,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},4368u,98304u}, // M0000-001771: complete physical UNL-3019/SA-004 CNROM chips; identical to M0003-000514.
     {262288u,"81ae25c748c009bc590deadb4d9b31630ed2bc882e19718728adbf98b46525bc",{0x4e,0x45,0x53,0x1a,0x08,0x10,0x02,0x44,0x69,0x73,0x6b,0x44,0x75,0x64,0x65,0x21},{0x4e,0x45,0x53,0x1a,0x08,0x10,0x12,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},16u,262144u}, // M0000-000354: all physical Cosmic Wars MMC1B2/HVC-SKROM PRG + CHR, including retail reset vector.
     {164368u,"1393d5c7062d82f9d99fc112524321ec78a6cd9ff7692464cf90448804811e64",{0x4e,0x45,0x53,0x1a,0x08,0x04,0x89,0x70,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},{0x4e,0x45,0x53,0x1a,0x08,0x04,0x21,0x40,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},16u,163840u}, // M0120-000001: both physical Doraemon HFC-DO-0 GNROM chips; retained input has a 512-byte trailing field.
     {393232u,"9a1a9171bb20dc2ceadb1c7cfa45091af8f2b7cb55aec0c0e40dbb20c848e6ad",{0x4e,0x45,0x53,0x1a,0x10,0x10,0x42,0x40,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},{0x4e,0x45,0x53,0x1a,0x08,0x10,0x42,0x40,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},131088u,262144u}, // M0068-000012: leading 128 KiB is vacant; authentic SUNSOFT-DCS program and graphics remain intact.
@@ -131,6 +134,12 @@ inline bool selectArchivalBankOrder(const uint8_t* bytes,std::size_t size,std::v
         unsigned order[256];
     };
     static constexpr Layout layouts[]={
+        // SC-01: exact historical 3 MiB PRG-only wrapper. Both published chip digests
+        // independently match after reordering its own 256 KiB physical banks.
+        {3145744u,"a3d68ece75f009133e8b9c8210d95cb50cc4a00aaef9c1d7629fb9b48c9eb935",
+         {0x4e,0x45,0x53,0x1a,0xc0,0,0xb0,0xf0,0,0,0,0,0,0,0,0},
+         {0x4e,0x45,0x53,0x1a,0x40,0,0xd0,0x28,0,0x10,0,0,0,0,0,1},
+         262144u,12u,12u,{0,1,2,3,4,6,7,5,8,9,10,11}},
         {524304u,"b18d0c3bad600bb8bde141413e6afcdbe1a43297c9d05b980ec0739f347fb7b6",{0x4e,0x45,0x53,0x1a,0x10,0x20,0x11,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},{0x4e,0x45,0x53,0x1a,0x10,0x20,0x00,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},65536u,8u,8u,{0,1,2,3,7,4,5,6}}, // M0001-000864: intact program and every CHR socket; authentic file equals M0016-000037 on documented order.
         {163856u,"8a1041666663a9dd3dcf835ff3cc16f835824d35f54331faaa4144766e5c7f14",{0x4e,0x45,0x53,0x1a,0x08,0x10,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},{0x4e,0x45,0x53,0x1a,0x08,0x10,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},8192u,20u,32u,{0,1,2,3,2,3,4,5,6,1,2,3,2,3,4,5,8,9,10,11,12,13,14,15,16,17,8,18,16,19,8,18}}, // M0001-001585 -> M0001-001587, exact repeated sockets
         // JF-09: the original PRG and 0,2,1,3 CHR sockets match the physically catalogued chip hashes.
@@ -231,9 +240,18 @@ inline bool selectArchivalStoredRanges(const uint8_t* bytes, std::size_t size, s
         const char* sourceSha; const char* verifiedViewSha;
         uint8_t header[16]; uint8_t canonical[16];
         struct Range { std::size_t offset, length; };
-        unsigned count; Range ranges[4];
+        unsigned count; Range ranges[16];
     };
     static constexpr Layout layouts[] = {
+        // M0015-000017 compact bank view: all distinct bytes repeated as in exact independently cataloged m015 source.
+        {131088u,"0d79c180e39452d141c594512df03c65b1c3b69a56e5d2a6c69dc6928a023414","25d345c5ba360a434a3ac1b2db1ab8d02d1d3a77d98d02409fac2787fde22665",
+         {0x4e,0x45,0x53,0x1a,0x08,0x00,0xf0,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}, {0x4e,0x45,0x53,0x1a,0x10,0x00,0xf0,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},
+         16u,{{16u,16384u},{16u,16384u},{16u,16384u},{16400u,16384u},{16u,16384u},{32784u,16384u},{16u,16384u},{49168u,16384u},{16u,16384u},{65552u,16384u},{16u,16384u},{81936u,16384u},{16u,16384u},{98320u,16384u},{16u,16384u},{114704u,16384u}}},
+        // Archived eight 32 KiB windows interleave a switchable 16 KiB bank with a duplicate fixed bank.
+        // The exact preserved ranges describe a physical HVC-UNROM with writable CHR-RAM.
+        {270352u,"377bf3cbfc764b2ea8bcccab5033081592c9633d29d796e31ef7302acdd39639","6afef0b6451ecd40b6812ac8b25dc676eb9089eb3c1b76940dfcc8a872cb12af",
+         {0x4e,0x45,0x53,0x1a,0x10,0x01,0x31,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}, {0x4e,0x45,0x53,0x1a,0x08,0x00,0x21,0x08,0x20,0x00,0x00,0x07,0x00,0x00,0x00,0x00},
+         8u,{{16u,16384u},{32784u,16384u},{65552u,16384u},{98320u,16384u},{131088u,16384u},{163856u,16384u},{196624u,16384u},{229392u,16384u}}},
         {65552u,"009c61911be55b1708cf0b36c3abe3724827704c67a4b12a6965eb5a50840f0e","d8bc4f31d62168cc2c5bd50c3b09252d8fbb8ca86900364692ef43f2cd1c9323",{0x4e,0x45,0x53,0x1a,0x02,0x04,0x34,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},{0x4e,0x45,0x53,0x1a,0x02,0x04,0x35,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},2,{{16u,65536u},{57360u,512u}}}, // M0003-000049 -> M0003-000051
         {262160u,"c93c09b85723fe438c4666da5e47d31e5077ffddcf021ecfddb6caf0694ccf9c","312f6c12014d9ffb26128c9a9f90cca3563f362f1cab35478f4bfdc044ece727",{0x4e,0x45,0x53,0x1a,0x10,0x00,0x64,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},{0x4e,0x45,0x53,0x1a,0x10,0x00,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},2,{{16u,262144u},{245776u,512u}}}, // M0006-000077 -> M0006-000076
         {106512u,"ce29ef5123bdfa845147f6bff300fdfd4de345cc3c72a97dc4c0f721e45d325e","d6d4ce984a03739bceb333eb9691802d4c5fea576e82a5fcde8459c02bbaaca9",
@@ -256,7 +274,7 @@ inline bool selectArchivalStoredRanges(const uint8_t* bytes, std::size_t size, s
     if (!bytes || size<16u) return false;
     for (const auto& e:layouts) {
         if (size!=e.size || std::memcmp(bytes,e.header,16u)!=0 ||
-            !e.count || e.count>4u ||
+            !e.count || e.count > sizeof(e.ranges) / sizeof(e.ranges[0]) ||
             ciphernes_image::sha256(bytes,size)!=e.sourceSha) continue;
         std::vector<uint8_t> view(e.canonical,e.canonical+16u);
         for (unsigned i=0;i<e.count;++i) {
@@ -342,14 +360,25 @@ inline bool selectTransportRepeatedTail(const uint8_t* bytes,std::size_t size,st
     }
     return false;
 }
-// One verified archival 128 KiB PRG stores its two byte lanes consecutively.
+// Known transport copies store the same 128 KiB program as split even/odd
+// byte lanes. One archival capture repeats each complete 64 KiB lane.
 inline bool selectSplitByteLanes(const uint8_t* bytes,std::size_t size,std::vector<uint8_t>& out) {
     constexpr std::size_t half=65536u, head=16u;
     static constexpr uint8_t header[16]={0x4e,0x45,0x53,0x1a,0x08,0x00,0x70,0x40,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00};
-    if (!bytes || size!=head+2u*half || std::memcmp(bytes,header,head)!=0 ||
-        ciphernes_image::sha256(bytes,size)!="57fed78fa7397854e0f2f85df55d4317dab66459c359ff2048f81cb865723555") return false;
-    std::vector<uint8_t> view(bytes,bytes+head); view.resize(size);
-    for (std::size_t i=0;i<half;++i) {view[head+2u*i]=bytes[head+i];view[head+2u*i+1u]=bytes[head+half+i];}
+    static constexpr uint8_t repeatedHeader[16]={0x4e,0x45,0x53,0x1a,0x08,0x10,0xf0,0x44,0x69,0x73,0x6b,0x44,0x75,0x64,0x65,0x21};
+    if (!bytes) return false;
+    std::size_t odd=head+half;
+    if (size==head+2u*half && std::memcmp(bytes,header,head)==0 &&
+        ciphernes_image::sha256(bytes,size)=="57fed78fa7397854e0f2f85df55d4317dab66459c359ff2048f81cb865723555") {
+        // Two on-file lanes, already in the canonical legacy metadata.
+    } else if (size==head+4u*half && std::memcmp(bytes,repeatedHeader,head)==0 &&
+        ciphernes_image::sha256(bytes,size)=="664300d03510a977e7898a2a9f441f57d799abb432479c8fa1334a762a611408") {
+        odd=head+2u*half;
+        if (std::memcmp(bytes+head,bytes+head+half,half)!=0 ||
+            std::memcmp(bytes+odd,bytes+odd+half,half)!=0) return false;
+    } else return false;
+    std::vector<uint8_t> view(header,header+head); view.resize(head+2u*half);
+    for (std::size_t i=0;i<half;++i) {view[head+2u*i]=bytes[head+i];view[head+2u*i+1u]=bytes[odd+i];}
     if (ciphernes_image::sha256(view.data(),view.size())!="66848b312fd174101b5be07cb536cbfbd34a4a3fa43dbdd491386d1259b77ccf") return false;
     out.swap(view);return true;
 }

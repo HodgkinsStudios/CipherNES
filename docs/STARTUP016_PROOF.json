@@ -1,0 +1,4799 @@
+{
+  "reset_bus_proof": {
+    "method": "Read physically clocked vector and opcode bus events in separately zero/pattern-initialized 2A03; no trainer, parsed standard boards only. Tie each case independently to an already verified base title through informative program blocks, and require control PC in cartridge PRG. Signals are startup scope, not reverse-engineering security properties.",
+    "verified": {
+      "M0000-001703": {
+        "id": "M0000-001703",
+        "original_sha256": "bb51ddd6d7b9dc7481ae22ce26352de5fec4fef230d8e2a03bf2f2e850d4e50e",
+        "clean_control_id": "M0003-000639",
+        "control_sha256": "b158e76c62ce72cbb082eac629eff09661dbf94e932b2bfd9b7853a2c7fbd85c",
+        "control_compatibility_verdict": "PASS",
+        "target_entry_physical_device": "internal CPU RAM/mirrors",
+        "original_header": "4e45531a010101000000000000000000",
+        "control_header": "4e45531a020431000000000000000000",
+        "original_observations": [
+          {
+            "actual_mapper": 0,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 16384,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "02"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "10"
+              ]
+            ],
+            "actual_reset_pc": "1002",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "1002",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "a533",
+                "ff"
+              ],
+              [
+                "fetch",
+                "66",
+                "a536",
+                "01"
+              ],
+              [
+                "fetch",
+                "84",
+                "a538",
+                "40"
+              ],
+              [
+                "fetch",
+                "102",
+                "1004",
+                "00"
+              ],
+              [
+                "fetch",
+                "123",
+                "a533",
+                "ff"
+              ],
+              [
+                "fetch",
+                "144",
+                "a536",
+                "01"
+              ],
+              [
+                "fetch",
+                "162",
+                "a538",
+                "40"
+              ],
+              [
+                "fetch",
+                "180",
+                "1006",
+                "00"
+              ],
+              [
+                "fetch",
+                "201",
+                "a533",
+                "ff"
+              ],
+              [
+                "fetch",
+                "222",
+                "a536",
+                "01"
+              ],
+              [
+                "fetch",
+                "240",
+                "a538",
+                "40"
+              ]
+            ],
+            "trace_sha256": "8be23e76904bdcf3a544ced628fd2b32a66b16d8e8a405ce32c324fb39d5eab3"
+          },
+          {
+            "actual_mapper": 0,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 16384,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "02"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "10"
+              ]
+            ],
+            "actual_reset_pc": "1002",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "1002",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "a533",
+                "ff"
+              ],
+              [
+                "fetch",
+                "66",
+                "a536",
+                "01"
+              ],
+              [
+                "fetch",
+                "84",
+                "a538",
+                "40"
+              ],
+              [
+                "fetch",
+                "102",
+                "1004",
+                "00"
+              ],
+              [
+                "fetch",
+                "123",
+                "a533",
+                "ff"
+              ],
+              [
+                "fetch",
+                "144",
+                "a536",
+                "01"
+              ],
+              [
+                "fetch",
+                "162",
+                "a538",
+                "40"
+              ],
+              [
+                "fetch",
+                "180",
+                "1006",
+                "00"
+              ],
+              [
+                "fetch",
+                "201",
+                "a533",
+                "ff"
+              ],
+              [
+                "fetch",
+                "222",
+                "a536",
+                "01"
+              ],
+              [
+                "fetch",
+                "240",
+                "a538",
+                "40"
+              ]
+            ],
+            "trace_sha256": "8be23e76904bdcf3a544ced628fd2b32a66b16d8e8a405ce32c324fb39d5eab3"
+          }
+        ],
+        "clean_control_observations": [
+          {
+            "actual_mapper": 3,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 32768,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "80"
+              ]
+            ],
+            "actual_reset_pc": "8000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "8000",
+                "78"
+              ],
+              [
+                "fetch",
+                "30",
+                "8001",
+                "d8"
+              ],
+              [
+                "fetch",
+                "36",
+                "8002",
+                "a2"
+              ],
+              [
+                "fetch",
+                "42",
+                "8004",
+                "9a"
+              ],
+              [
+                "fetch",
+                "48",
+                "8005",
+                "a9"
+              ],
+              [
+                "fetch",
+                "54",
+                "8007",
+                "8d"
+              ],
+              [
+                "fetch",
+                "66",
+                "800a",
+                "a9"
+              ],
+              [
+                "fetch",
+                "72",
+                "800c",
+                "8d"
+              ],
+              [
+                "fetch",
+                "84",
+                "800f",
+                "ad"
+              ],
+              [
+                "fetch",
+                "96",
+                "8012",
+                "10"
+              ],
+              [
+                "fetch",
+                "105",
+                "800f",
+                "ad"
+              ],
+              [
+                "fetch",
+                "117",
+                "8012",
+                "10"
+              ]
+            ],
+            "trace_sha256": "1debf7304a3771e7df66e32bc8f24f03c468b8289d98885fa72faf0db3a8a408"
+          },
+          {
+            "actual_mapper": 3,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 32768,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "80"
+              ]
+            ],
+            "actual_reset_pc": "8000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "8000",
+                "78"
+              ],
+              [
+                "fetch",
+                "30",
+                "8001",
+                "d8"
+              ],
+              [
+                "fetch",
+                "36",
+                "8002",
+                "a2"
+              ],
+              [
+                "fetch",
+                "42",
+                "8004",
+                "9a"
+              ],
+              [
+                "fetch",
+                "48",
+                "8005",
+                "a9"
+              ],
+              [
+                "fetch",
+                "54",
+                "8007",
+                "8d"
+              ],
+              [
+                "fetch",
+                "66",
+                "800a",
+                "a9"
+              ],
+              [
+                "fetch",
+                "72",
+                "800c",
+                "8d"
+              ],
+              [
+                "fetch",
+                "84",
+                "800f",
+                "ad"
+              ],
+              [
+                "fetch",
+                "96",
+                "8012",
+                "10"
+              ],
+              [
+                "fetch",
+                "105",
+                "800f",
+                "ad"
+              ],
+              [
+                "fetch",
+                "117",
+                "8012",
+                "10"
+              ]
+            ],
+            "trace_sha256": "1debf7304a3771e7df66e32bc8f24f03c468b8289d98885fa72faf0db3a8a408"
+          }
+        ],
+        "original_reset_vector_prg_offset_candidates": [
+          16380
+        ],
+        "clean_reset_vector_prg_offset_candidates": [
+          32764
+        ],
+        "exact_shared_distinct_128_byte_program_blocks": 124,
+        "largest_offsets": [
+          [
+            0,
+            124
+          ]
+        ]
+      },
+      "M0001-001604": {
+        "id": "M0001-001604",
+        "original_sha256": "651b674386f76ce78cb1554a760f7e97dea912eda474c23aaf3bcfe91ab69bc9",
+        "clean_control_id": "M0001-001606",
+        "control_sha256": "6d910fe1db9c458bf584d2c49f655c40ae0e0fb9e00c025debbc923b4145e93e",
+        "control_compatibility_verdict": "PASS",
+        "target_entry_physical_device": "internal CPU RAM/mirrors",
+        "original_header": "4e45531a100012000000000000000000",
+        "control_header": "4e45531a100012000000000000000000",
+        "original_observations": [
+          {
+            "actual_mapper": 1,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 262144,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "28"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "06"
+              ]
+            ],
+            "actual_reset_pc": "0628",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "0628",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "ada0",
+                "81"
+              ],
+              [
+                "fetch",
+                "63",
+                "ada2",
+                "81"
+              ],
+              [
+                "fetch",
+                "81",
+                "ada4",
+                "10"
+              ],
+              [
+                "fetch",
+                "90",
+                "adb6",
+                "9c"
+              ],
+              [
+                "fetch",
+                "105",
+                "adb9",
+                "d4"
+              ],
+              [
+                "fetch",
+                "117",
+                "adbb",
+                "00"
+              ],
+              [
+                "fetch",
+                "138",
+                "ada0",
+                "81"
+              ],
+              [
+                "fetch",
+                "156",
+                "ada2",
+                "81"
+              ],
+              [
+                "fetch",
+                "174",
+                "ada4",
+                "10"
+              ],
+              [
+                "fetch",
+                "183",
+                "adb6",
+                "9c"
+              ],
+              [
+                "fetch",
+                "198",
+                "adb9",
+                "d4"
+              ]
+            ],
+            "trace_sha256": "068c3ee1ca401131324bf738c23f611435e1809f23961b86197525ff4c0f1129"
+          },
+          {
+            "actual_mapper": 1,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 262144,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "28"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "06"
+              ]
+            ],
+            "actual_reset_pc": "0628",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "0628",
+                "ff"
+              ],
+              [
+                "fetch",
+                "45",
+                "062b",
+                "00"
+              ],
+              [
+                "fetch",
+                "66",
+                "ada0",
+                "81"
+              ],
+              [
+                "fetch",
+                "84",
+                "ada2",
+                "81"
+              ],
+              [
+                "fetch",
+                "102",
+                "ada4",
+                "10"
+              ],
+              [
+                "fetch",
+                "108",
+                "ada6",
+                "10"
+              ],
+              [
+                "fetch",
+                "114",
+                "ada8",
+                "7e"
+              ],
+              [
+                "fetch",
+                "135",
+                "adab",
+                "00"
+              ],
+              [
+                "fetch",
+                "156",
+                "ada0",
+                "81"
+              ],
+              [
+                "fetch",
+                "174",
+                "ada2",
+                "81"
+              ],
+              [
+                "fetch",
+                "192",
+                "ada4",
+                "10"
+              ],
+              [
+                "fetch",
+                "201",
+                "adb6",
+                "9c"
+              ]
+            ],
+            "trace_sha256": "4224be142c42be748d0ae5fd468b2197f79827bb9e920fbc2f7d4686ab441068"
+          }
+        ],
+        "clean_control_observations": [
+          {
+            "actual_mapper": 1,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 262144,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "d0"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "ff"
+              ]
+            ],
+            "actual_reset_pc": "ffd0",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "ffd0",
+                "78"
+              ],
+              [
+                "fetch",
+                "30",
+                "ffd1",
+                "a9"
+              ],
+              [
+                "fetch",
+                "36",
+                "ffd3",
+                "8d"
+              ],
+              [
+                "fetch",
+                "48",
+                "ffd6",
+                "ee"
+              ],
+              [
+                "fetch",
+                "66",
+                "ffd9",
+                "4c"
+              ],
+              [
+                "fetch",
+                "75",
+                "ffc0",
+                "a9"
+              ],
+              [
+                "fetch",
+                "81",
+                "ffc2",
+                "a2"
+              ],
+              [
+                "fetch",
+                "87",
+                "ffc4",
+                "8d"
+              ],
+              [
+                "fetch",
+                "99",
+                "ffc7",
+                "4a"
+              ],
+              [
+                "fetch",
+                "105",
+                "ffc8",
+                "ca"
+              ],
+              [
+                "fetch",
+                "111",
+                "ffc9",
+                "d0"
+              ],
+              [
+                "fetch",
+                "120",
+                "ffc4",
+                "8d"
+              ]
+            ],
+            "trace_sha256": "ea09803434871d988df38e3da3c5b06e0f0fdf7680244c0ebde17a6d792b06ab"
+          },
+          {
+            "actual_mapper": 1,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 262144,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "d0"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "ff"
+              ]
+            ],
+            "actual_reset_pc": "ffd0",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "ffd0",
+                "78"
+              ],
+              [
+                "fetch",
+                "30",
+                "ffd1",
+                "a9"
+              ],
+              [
+                "fetch",
+                "36",
+                "ffd3",
+                "8d"
+              ],
+              [
+                "fetch",
+                "48",
+                "ffd6",
+                "ee"
+              ],
+              [
+                "fetch",
+                "66",
+                "ffd9",
+                "4c"
+              ],
+              [
+                "fetch",
+                "75",
+                "ffc0",
+                "a9"
+              ],
+              [
+                "fetch",
+                "81",
+                "ffc2",
+                "a2"
+              ],
+              [
+                "fetch",
+                "87",
+                "ffc4",
+                "8d"
+              ],
+              [
+                "fetch",
+                "99",
+                "ffc7",
+                "4a"
+              ],
+              [
+                "fetch",
+                "105",
+                "ffc8",
+                "ca"
+              ],
+              [
+                "fetch",
+                "111",
+                "ffc9",
+                "d0"
+              ],
+              [
+                "fetch",
+                "120",
+                "ffc4",
+                "8d"
+              ]
+            ],
+            "trace_sha256": "ea09803434871d988df38e3da3c5b06e0f0fdf7680244c0ebde17a6d792b06ab"
+          }
+        ],
+        "original_reset_vector_prg_offset_candidates": [
+          262140
+        ],
+        "clean_reset_vector_prg_offset_candidates": [
+          16380,
+          32764,
+          49148,
+          65532,
+          81916,
+          98300,
+          114684,
+          131068,
+          147452,
+          163836,
+          180220,
+          196604,
+          212988,
+          229372,
+          245756,
+          262140
+        ],
+        "exact_shared_distinct_128_byte_program_blocks": 1194,
+        "largest_offsets": [
+          [
+            0,
+            1194
+          ]
+        ]
+      },
+      "M0002-001017": {
+        "id": "M0002-001017",
+        "original_sha256": "d9146b7782ee031c53ad8209c4a428ce1f09e0641d29fceb5120a8db15a364e6",
+        "clean_control_id": "M0002-001020",
+        "control_sha256": "804a8d2e3a0708d8398ee56305ac3fe4cf045297b8cdf7b446c0fc1c974da8cc",
+        "control_compatibility_verdict": "PASS",
+        "target_entry_physical_device": "internal CPU RAM/mirrors",
+        "original_header": "4e45531a080021000000000000000000",
+        "control_header": "4e45531a080021000000000000000000",
+        "original_observations": [
+          {
+            "actual_mapper": 2,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 131072,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "80"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "18"
+              ]
+            ],
+            "actual_reset_pc": "1880",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "1880",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "66",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "87",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "108",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "129",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "150",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "171",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "192",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "213",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "234",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "255",
+                "3ca2",
+                "00"
+              ]
+            ],
+            "trace_sha256": "0c26888c59685361683e43b006181632f9a9ab8bbe3accd00f52131e9516e5f6"
+          },
+          {
+            "actual_mapper": 2,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 131072,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "80"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "18"
+              ]
+            ],
+            "actual_reset_pc": "1880",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "1880",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "66",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "87",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "108",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "129",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "150",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "171",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "192",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "213",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "234",
+                "3ca2",
+                "00"
+              ],
+              [
+                "fetch",
+                "255",
+                "3ca2",
+                "00"
+              ]
+            ],
+            "trace_sha256": "0c26888c59685361683e43b006181632f9a9ab8bbe3accd00f52131e9516e5f6"
+          }
+        ],
+        "clean_control_observations": [
+          {
+            "actual_mapper": 2,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 131072,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "f5"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "c0"
+              ]
+            ],
+            "actual_reset_pc": "c0f5",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "c0f5",
+                "d8"
+              ],
+              [
+                "fetch",
+                "30",
+                "c0f6",
+                "a9"
+              ],
+              [
+                "fetch",
+                "36",
+                "c0f8",
+                "8d"
+              ],
+              [
+                "fetch",
+                "48",
+                "c0fb",
+                "8d"
+              ],
+              [
+                "fetch",
+                "60",
+                "c0fe",
+                "ad"
+              ],
+              [
+                "fetch",
+                "72",
+                "c101",
+                "10"
+              ],
+              [
+                "fetch",
+                "84",
+                "c0fe",
+                "ad"
+              ],
+              [
+                "fetch",
+                "96",
+                "c101",
+                "10"
+              ],
+              [
+                "fetch",
+                "108",
+                "c0fe",
+                "ad"
+              ],
+              [
+                "fetch",
+                "120",
+                "c101",
+                "10"
+              ],
+              [
+                "fetch",
+                "132",
+                "c0fe",
+                "ad"
+              ],
+              [
+                "fetch",
+                "144",
+                "c101",
+                "10"
+              ]
+            ],
+            "trace_sha256": "2e4785f458218add57e5335dd7b48bf9db1c6cad3acaefdf716dba327b4dcdb6"
+          },
+          {
+            "actual_mapper": 2,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 131072,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "f5"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "c0"
+              ]
+            ],
+            "actual_reset_pc": "c0f5",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "c0f5",
+                "d8"
+              ],
+              [
+                "fetch",
+                "30",
+                "c0f6",
+                "a9"
+              ],
+              [
+                "fetch",
+                "36",
+                "c0f8",
+                "8d"
+              ],
+              [
+                "fetch",
+                "48",
+                "c0fb",
+                "8d"
+              ],
+              [
+                "fetch",
+                "60",
+                "c0fe",
+                "ad"
+              ],
+              [
+                "fetch",
+                "72",
+                "c101",
+                "10"
+              ],
+              [
+                "fetch",
+                "84",
+                "c0fe",
+                "ad"
+              ],
+              [
+                "fetch",
+                "96",
+                "c101",
+                "10"
+              ],
+              [
+                "fetch",
+                "108",
+                "c0fe",
+                "ad"
+              ],
+              [
+                "fetch",
+                "120",
+                "c101",
+                "10"
+              ],
+              [
+                "fetch",
+                "132",
+                "c0fe",
+                "ad"
+              ],
+              [
+                "fetch",
+                "144",
+                "c101",
+                "10"
+              ]
+            ],
+            "trace_sha256": "2e4785f458218add57e5335dd7b48bf9db1c6cad3acaefdf716dba327b4dcdb6"
+          }
+        ],
+        "original_reset_vector_prg_offset_candidates": [
+          131068
+        ],
+        "clean_reset_vector_prg_offset_candidates": [
+          131068
+        ],
+        "exact_shared_distinct_128_byte_program_blocks": 163,
+        "largest_offsets": [
+          [
+            41,
+            80
+          ],
+          [
+            0,
+            63
+          ],
+          [
+            103,
+            9
+          ],
+          [
+            57,
+            6
+          ],
+          [
+            -4,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      },
+      "M0004-002487": {
+        "id": "M0004-002487",
+        "original_sha256": "6cf555027929b0a54e54ee712ea6aa94d600edd9672910c9383bc924d3cc163c",
+        "clean_control_id": "M0004-002484",
+        "control_sha256": "5ad9a8222ca01f80bb902d48df0a22d56dc37e8c495fa224b00acc1d023ed85d",
+        "control_compatibility_verdict": "PASS",
+        "target_entry_physical_device": "internal CPU RAM/mirrors",
+        "original_header": "4e45531a102040000000000000000000",
+        "control_header": "4e45531a102043000000000000000000",
+        "original_observations": [
+          {
+            "actual_mapper": 4,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 262144,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "00"
+              ]
+            ],
+            "actual_reset_pc": "0000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "66",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "87",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "108",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "129",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "150",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "171",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "192",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "213",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "234",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "255",
+                "0000",
+                "00"
+              ]
+            ],
+            "trace_sha256": "31772900200a8b3e99a81199310691dd3217d924113ae8dcae8fbd80940075cb"
+          },
+          {
+            "actual_mapper": 4,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 262144,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "00"
+              ]
+            ],
+            "actual_reset_pc": "0000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "66",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "87",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "108",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "129",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "150",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "171",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "192",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "213",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "234",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "255",
+                "0000",
+                "00"
+              ]
+            ],
+            "trace_sha256": "31772900200a8b3e99a81199310691dd3217d924113ae8dcae8fbd80940075cb"
+          }
+        ],
+        "clean_control_observations": [
+          {
+            "actual_mapper": 4,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 262144,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "b0"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "ff"
+              ]
+            ],
+            "actual_reset_pc": "ffb0",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "ffb0",
+                "78"
+              ],
+              [
+                "fetch",
+                "30",
+                "ffb1",
+                "d8"
+              ],
+              [
+                "fetch",
+                "36",
+                "ffb2",
+                "a2"
+              ],
+              [
+                "fetch",
+                "42",
+                "ffb4",
+                "8e"
+              ],
+              [
+                "fetch",
+                "54",
+                "ffb7",
+                "8e"
+              ],
+              [
+                "fetch",
+                "66",
+                "ffba",
+                "2c"
+              ],
+              [
+                "fetch",
+                "78",
+                "ffbd",
+                "10"
+              ],
+              [
+                "fetch",
+                "87",
+                "ffba",
+                "2c"
+              ],
+              [
+                "fetch",
+                "99",
+                "ffbd",
+                "10"
+              ],
+              [
+                "fetch",
+                "108",
+                "ffba",
+                "2c"
+              ],
+              [
+                "fetch",
+                "120",
+                "ffbd",
+                "10"
+              ],
+              [
+                "fetch",
+                "129",
+                "ffba",
+                "2c"
+              ]
+            ],
+            "trace_sha256": "dd4e4ea857763548d89f4484be4cfddb1881462ff169a8c62c5601815b4ecf8e"
+          },
+          {
+            "actual_mapper": 4,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 262144,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "b0"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "ff"
+              ]
+            ],
+            "actual_reset_pc": "ffb0",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "ffb0",
+                "78"
+              ],
+              [
+                "fetch",
+                "30",
+                "ffb1",
+                "d8"
+              ],
+              [
+                "fetch",
+                "36",
+                "ffb2",
+                "a2"
+              ],
+              [
+                "fetch",
+                "42",
+                "ffb4",
+                "8e"
+              ],
+              [
+                "fetch",
+                "54",
+                "ffb7",
+                "8e"
+              ],
+              [
+                "fetch",
+                "66",
+                "ffba",
+                "2c"
+              ],
+              [
+                "fetch",
+                "78",
+                "ffbd",
+                "10"
+              ],
+              [
+                "fetch",
+                "87",
+                "ffba",
+                "2c"
+              ],
+              [
+                "fetch",
+                "99",
+                "ffbd",
+                "10"
+              ],
+              [
+                "fetch",
+                "108",
+                "ffba",
+                "2c"
+              ],
+              [
+                "fetch",
+                "120",
+                "ffbd",
+                "10"
+              ],
+              [
+                "fetch",
+                "129",
+                "ffba",
+                "2c"
+              ]
+            ],
+            "trace_sha256": "dd4e4ea857763548d89f4484be4cfddb1881462ff169a8c62c5601815b4ecf8e"
+          }
+        ],
+        "original_reset_vector_prg_offset_candidates": [
+          8188,
+          16380,
+          32764,
+          40956,
+          49148,
+          57340,
+          65532,
+          73724,
+          81916,
+          90108,
+          98300,
+          139260,
+          155644,
+          163836,
+          172028,
+          180220,
+          188412,
+          196604,
+          204796,
+          212988,
+          221180,
+          229372,
+          262140
+        ],
+        "clean_reset_vector_prg_offset_candidates": [
+          262140
+        ],
+        "exact_shared_distinct_128_byte_program_blocks": 1028,
+        "largest_offsets": [
+          [
+            342,
+            42
+          ],
+          [
+            110,
+            39
+          ],
+          [
+            652,
+            38
+          ],
+          [
+            647,
+            37
+          ],
+          [
+            591,
+            29
+          ],
+          [
+            478,
+            25
+          ]
+        ]
+      },
+      "M0004-002508": {
+        "id": "M0004-002508",
+        "original_sha256": "0694dedaf3e4d4bf2ea08fd1890028822dea6e8f8589fd9986ba45c11641403e",
+        "clean_control_id": "M0004-002510",
+        "control_sha256": "41ce0a0c31a8aad1d604e4e85a91b45656af18006d9cb699e4decf6eaab6ed58",
+        "control_compatibility_verdict": "PASS",
+        "target_entry_physical_device": "internal CPU RAM/mirrors",
+        "original_header": "4e45531a081040000000000000000000",
+        "control_header": "4e45531a081041000000000000000000",
+        "original_observations": [
+          {
+            "actual_mapper": 4,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 131072,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "00"
+              ]
+            ],
+            "actual_reset_pc": "0000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "66",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "87",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "108",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "129",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "150",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "171",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "192",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "213",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "234",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "255",
+                "0000",
+                "00"
+              ]
+            ],
+            "trace_sha256": "a266a4385e67049db0fd5a822ddf831a40595dd19686f99ecd096ee4f6dd3e16"
+          },
+          {
+            "actual_mapper": 4,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 131072,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "00"
+              ]
+            ],
+            "actual_reset_pc": "0000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "66",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "87",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "108",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "129",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "150",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "171",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "192",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "213",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "234",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "255",
+                "0000",
+                "00"
+              ]
+            ],
+            "trace_sha256": "a266a4385e67049db0fd5a822ddf831a40595dd19686f99ecd096ee4f6dd3e16"
+          }
+        ],
+        "clean_control_observations": [
+          {
+            "actual_mapper": 4,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 131072,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "e0"
+              ]
+            ],
+            "actual_reset_pc": "e000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "e000",
+                "78"
+              ],
+              [
+                "fetch",
+                "30",
+                "e001",
+                "d8"
+              ],
+              [
+                "fetch",
+                "36",
+                "e002",
+                "a2"
+              ],
+              [
+                "fetch",
+                "42",
+                "e004",
+                "ad"
+              ],
+              [
+                "fetch",
+                "54",
+                "e007",
+                "10"
+              ],
+              [
+                "fetch",
+                "63",
+                "e004",
+                "ad"
+              ],
+              [
+                "fetch",
+                "75",
+                "e007",
+                "10"
+              ],
+              [
+                "fetch",
+                "84",
+                "e004",
+                "ad"
+              ],
+              [
+                "fetch",
+                "96",
+                "e007",
+                "10"
+              ],
+              [
+                "fetch",
+                "105",
+                "e004",
+                "ad"
+              ],
+              [
+                "fetch",
+                "117",
+                "e007",
+                "10"
+              ],
+              [
+                "fetch",
+                "126",
+                "e004",
+                "ad"
+              ]
+            ],
+            "trace_sha256": "e386ceca69222461583d60582c412a1a1af5d17b9d860227024d682e97c68c6f"
+          },
+          {
+            "actual_mapper": 4,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 131072,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "e0"
+              ]
+            ],
+            "actual_reset_pc": "e000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "e000",
+                "78"
+              ],
+              [
+                "fetch",
+                "30",
+                "e001",
+                "d8"
+              ],
+              [
+                "fetch",
+                "36",
+                "e002",
+                "a2"
+              ],
+              [
+                "fetch",
+                "42",
+                "e004",
+                "ad"
+              ],
+              [
+                "fetch",
+                "54",
+                "e007",
+                "10"
+              ],
+              [
+                "fetch",
+                "63",
+                "e004",
+                "ad"
+              ],
+              [
+                "fetch",
+                "75",
+                "e007",
+                "10"
+              ],
+              [
+                "fetch",
+                "84",
+                "e004",
+                "ad"
+              ],
+              [
+                "fetch",
+                "96",
+                "e007",
+                "10"
+              ],
+              [
+                "fetch",
+                "105",
+                "e004",
+                "ad"
+              ],
+              [
+                "fetch",
+                "117",
+                "e007",
+                "10"
+              ],
+              [
+                "fetch",
+                "126",
+                "e004",
+                "ad"
+              ]
+            ],
+            "trace_sha256": "e386ceca69222461583d60582c412a1a1af5d17b9d860227024d682e97c68c6f"
+          }
+        ],
+        "original_reset_vector_prg_offset_candidates": [
+          8188,
+          24572,
+          40956,
+          57340,
+          65532,
+          81916,
+          114684,
+          131068
+        ],
+        "clean_reset_vector_prg_offset_candidates": [
+          131068
+        ],
+        "exact_shared_distinct_128_byte_program_blocks": 694,
+        "largest_offsets": [
+          [
+            49,
+            26
+          ],
+          [
+            74,
+            25
+          ],
+          [
+            82,
+            20
+          ],
+          [
+            98,
+            20
+          ],
+          [
+            138,
+            18
+          ],
+          [
+            89,
+            17
+          ]
+        ]
+      },
+      "M0033-000007": {
+        "id": "M0033-000007",
+        "original_sha256": "7d0d3de329b4f4402ca2e969d0ec0d366887227b3f837f11087577d70cf97c23",
+        "clean_control_id": "M0033-000011",
+        "control_sha256": "4a1796840acc0d0856d4bd20ca4b5bada1122b8d4eac6c71aba1733c83a35227",
+        "control_compatibility_verdict": "PASS",
+        "target_entry_physical_device": "internal CPU RAM/mirrors",
+        "original_header": "4e45531a101010200000000000000000",
+        "control_header": "4e45531a101010200000000000000000",
+        "original_observations": [
+          {
+            "actual_mapper": 33,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 262144,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "01"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "1c"
+              ]
+            ],
+            "actual_reset_pc": "1c01",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "1c01",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "0103",
+                "00"
+              ],
+              [
+                "fetch",
+                "66",
+                "0103",
+                "00"
+              ],
+              [
+                "fetch",
+                "87",
+                "0103",
+                "00"
+              ],
+              [
+                "fetch",
+                "108",
+                "0103",
+                "00"
+              ],
+              [
+                "fetch",
+                "129",
+                "0103",
+                "00"
+              ],
+              [
+                "fetch",
+                "150",
+                "0103",
+                "00"
+              ],
+              [
+                "fetch",
+                "171",
+                "0103",
+                "00"
+              ],
+              [
+                "fetch",
+                "192",
+                "0103",
+                "00"
+              ],
+              [
+                "fetch",
+                "213",
+                "0103",
+                "00"
+              ],
+              [
+                "fetch",
+                "234",
+                "0103",
+                "00"
+              ],
+              [
+                "fetch",
+                "255",
+                "0103",
+                "00"
+              ]
+            ],
+            "trace_sha256": "b6e82a00a2c576ce1599afc1ae0b9b4963b287da9115f7d339f45a2d9c7fbe36"
+          },
+          {
+            "actual_mapper": 33,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 262144,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "01"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "1c"
+              ]
+            ],
+            "actual_reset_pc": "1c01",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "1c01",
+                "ff"
+              ],
+              [
+                "fetch",
+                "45",
+                "1c04",
+                "00"
+              ],
+              [
+                "fetch",
+                "66",
+                "0103",
+                "ff"
+              ],
+              [
+                "fetch",
+                "87",
+                "0106",
+                "00"
+              ],
+              [
+                "fetch",
+                "108",
+                "0103",
+                "ff"
+              ],
+              [
+                "fetch",
+                "129",
+                "0106",
+                "00"
+              ],
+              [
+                "fetch",
+                "150",
+                "0103",
+                "ff"
+              ],
+              [
+                "fetch",
+                "171",
+                "0106",
+                "00"
+              ],
+              [
+                "fetch",
+                "192",
+                "0103",
+                "ff"
+              ],
+              [
+                "fetch",
+                "213",
+                "0106",
+                "00"
+              ],
+              [
+                "fetch",
+                "234",
+                "0103",
+                "ff"
+              ],
+              [
+                "fetch",
+                "255",
+                "0106",
+                "00"
+              ]
+            ],
+            "trace_sha256": "3f438c150d86ef39177f2d8f9b797577b74817504f7b1319eae5b26c9b7765c0"
+          }
+        ],
+        "clean_control_observations": [
+          {
+            "actual_mapper": 33,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 262144,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "c0"
+              ]
+            ],
+            "actual_reset_pc": "c000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "c000",
+                "4c"
+              ],
+              [
+                "fetch",
+                "33",
+                "c58d",
+                "78"
+              ],
+              [
+                "fetch",
+                "39",
+                "c58e",
+                "d8"
+              ],
+              [
+                "fetch",
+                "45",
+                "c58f",
+                "a9"
+              ],
+              [
+                "fetch",
+                "51",
+                "c591",
+                "8d"
+              ],
+              [
+                "fetch",
+                "63",
+                "c594",
+                "a9"
+              ],
+              [
+                "fetch",
+                "69",
+                "c596",
+                "8d"
+              ],
+              [
+                "fetch",
+                "81",
+                "c599",
+                "a2"
+              ],
+              [
+                "fetch",
+                "87",
+                "c59b",
+                "9a"
+              ],
+              [
+                "fetch",
+                "93",
+                "c59c",
+                "20"
+              ],
+              [
+                "fetch",
+                "111",
+                "c683",
+                "ad"
+              ],
+              [
+                "fetch",
+                "123",
+                "c686",
+                "10"
+              ]
+            ],
+            "trace_sha256": "6e98b4cb67b5cfd2b97abfaef1fdc5265ac8a779e13aa04b49e9d6bdef860f32"
+          },
+          {
+            "actual_mapper": 33,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 262144,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "c0"
+              ]
+            ],
+            "actual_reset_pc": "c000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "c000",
+                "4c"
+              ],
+              [
+                "fetch",
+                "33",
+                "c58d",
+                "78"
+              ],
+              [
+                "fetch",
+                "39",
+                "c58e",
+                "d8"
+              ],
+              [
+                "fetch",
+                "45",
+                "c58f",
+                "a9"
+              ],
+              [
+                "fetch",
+                "51",
+                "c591",
+                "8d"
+              ],
+              [
+                "fetch",
+                "63",
+                "c594",
+                "a9"
+              ],
+              [
+                "fetch",
+                "69",
+                "c596",
+                "8d"
+              ],
+              [
+                "fetch",
+                "81",
+                "c599",
+                "a2"
+              ],
+              [
+                "fetch",
+                "87",
+                "c59b",
+                "9a"
+              ],
+              [
+                "fetch",
+                "93",
+                "c59c",
+                "20"
+              ],
+              [
+                "fetch",
+                "111",
+                "c683",
+                "ad"
+              ],
+              [
+                "fetch",
+                "123",
+                "c686",
+                "10"
+              ]
+            ],
+            "trace_sha256": "6e98b4cb67b5cfd2b97abfaef1fdc5265ac8a779e13aa04b49e9d6bdef860f32"
+          }
+        ],
+        "original_reset_vector_prg_offset_candidates": [
+          262140
+        ],
+        "clean_reset_vector_prg_offset_candidates": [
+          262140
+        ],
+        "exact_shared_distinct_128_byte_program_blocks": 1516,
+        "largest_offsets": [
+          [
+            0,
+            1222
+          ],
+          [
+            -65508,
+            75
+          ],
+          [
+            -65505,
+            61
+          ],
+          [
+            -65510,
+            39
+          ],
+          [
+            -65532,
+            28
+          ],
+          [
+            -65506,
+            15
+          ]
+        ]
+      },
+      "M0064-000027": {
+        "id": "M0064-000027",
+        "original_sha256": "7782daadd65ca04e7b6d4a5b76938fbb7f6381464519cff6540d63aa941745d8",
+        "clean_control_id": "M0000-001789",
+        "control_sha256": "2430e69c5e8bf9d64c719bc696efa8d7453c4273d4776e3fee07181115a51298",
+        "control_compatibility_verdict": "PASS",
+        "target_entry_physical_device": "internal CPU RAM/mirrors",
+        "original_header": "4e45531a020101400000000000000000",
+        "control_header": "4e45531a020101000000000000000000",
+        "original_observations": [
+          {
+            "actual_mapper": 64,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 32768,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "87"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "18"
+              ]
+            ],
+            "actual_reset_pc": "1887",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "1887",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "4432",
+                "44"
+              ],
+              [
+                "fetch",
+                "54",
+                "4434",
+                "00"
+              ],
+              [
+                "fetch",
+                "75",
+                "4432",
+                "44"
+              ],
+              [
+                "fetch",
+                "84",
+                "4434",
+                "00"
+              ],
+              [
+                "fetch",
+                "105",
+                "4432",
+                "44"
+              ],
+              [
+                "fetch",
+                "114",
+                "4434",
+                "00"
+              ],
+              [
+                "fetch",
+                "135",
+                "4432",
+                "44"
+              ],
+              [
+                "fetch",
+                "144",
+                "4434",
+                "00"
+              ],
+              [
+                "fetch",
+                "165",
+                "4432",
+                "44"
+              ],
+              [
+                "fetch",
+                "174",
+                "4434",
+                "00"
+              ],
+              [
+                "fetch",
+                "195",
+                "4432",
+                "44"
+              ]
+            ],
+            "trace_sha256": "d9bfa1b284444b929c1025d72acfb52adbfc631862014d76386f97d7156e0937"
+          },
+          {
+            "actual_mapper": 64,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 32768,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "87"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "18"
+              ]
+            ],
+            "actual_reset_pc": "1887",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "1887",
+                "ff"
+              ],
+              [
+                "fetch",
+                "45",
+                "188a",
+                "ff"
+              ],
+              [
+                "fetch",
+                "66",
+                "188d",
+                "00"
+              ],
+              [
+                "fetch",
+                "87",
+                "4432",
+                "44"
+              ],
+              [
+                "fetch",
+                "96",
+                "4434",
+                "00"
+              ],
+              [
+                "fetch",
+                "117",
+                "4432",
+                "44"
+              ],
+              [
+                "fetch",
+                "126",
+                "4434",
+                "00"
+              ],
+              [
+                "fetch",
+                "147",
+                "4432",
+                "44"
+              ],
+              [
+                "fetch",
+                "156",
+                "4434",
+                "00"
+              ],
+              [
+                "fetch",
+                "177",
+                "4432",
+                "44"
+              ],
+              [
+                "fetch",
+                "186",
+                "4434",
+                "00"
+              ],
+              [
+                "fetch",
+                "207",
+                "4432",
+                "44"
+              ]
+            ],
+            "trace_sha256": "5062da2bda8296a4822c37a0e4ba5b18ef1c2d47a28322220d489e72eeed3189"
+          }
+        ],
+        "clean_control_observations": [
+          {
+            "actual_mapper": 0,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 32768,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "80"
+              ]
+            ],
+            "actual_reset_pc": "8000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "8000",
+                "d8"
+              ],
+              [
+                "fetch",
+                "30",
+                "8001",
+                "78"
+              ],
+              [
+                "fetch",
+                "36",
+                "8002",
+                "a9"
+              ],
+              [
+                "fetch",
+                "42",
+                "8004",
+                "8d"
+              ],
+              [
+                "fetch",
+                "54",
+                "8007",
+                "8d"
+              ],
+              [
+                "fetch",
+                "66",
+                "800a",
+                "a9"
+              ],
+              [
+                "fetch",
+                "72",
+                "800c",
+                "f0"
+              ],
+              [
+                "fetch",
+                "81",
+                "8010",
+                "8d"
+              ],
+              [
+                "fetch",
+                "93",
+                "8013",
+                "a2"
+              ],
+              [
+                "fetch",
+                "99",
+                "8015",
+                "9a"
+              ],
+              [
+                "fetch",
+                "105",
+                "8016",
+                "a0"
+              ],
+              [
+                "fetch",
+                "111",
+                "8018",
+                "ad"
+              ]
+            ],
+            "trace_sha256": "7144ef25604a688860470404acd5fcfcf24009cd664b20f2171b577f31a2b107"
+          },
+          {
+            "actual_mapper": 0,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 32768,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "80"
+              ]
+            ],
+            "actual_reset_pc": "8000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "8000",
+                "d8"
+              ],
+              [
+                "fetch",
+                "30",
+                "8001",
+                "78"
+              ],
+              [
+                "fetch",
+                "36",
+                "8002",
+                "a9"
+              ],
+              [
+                "fetch",
+                "42",
+                "8004",
+                "8d"
+              ],
+              [
+                "fetch",
+                "54",
+                "8007",
+                "8d"
+              ],
+              [
+                "fetch",
+                "66",
+                "800a",
+                "a9"
+              ],
+              [
+                "fetch",
+                "72",
+                "800c",
+                "f0"
+              ],
+              [
+                "fetch",
+                "81",
+                "8010",
+                "8d"
+              ],
+              [
+                "fetch",
+                "93",
+                "8013",
+                "a2"
+              ],
+              [
+                "fetch",
+                "99",
+                "8015",
+                "9a"
+              ],
+              [
+                "fetch",
+                "105",
+                "8016",
+                "a0"
+              ],
+              [
+                "fetch",
+                "111",
+                "8018",
+                "ad"
+              ]
+            ],
+            "trace_sha256": "7144ef25604a688860470404acd5fcfcf24009cd664b20f2171b577f31a2b107"
+          }
+        ],
+        "original_reset_vector_prg_offset_candidates": [
+          32764
+        ],
+        "clean_reset_vector_prg_offset_candidates": [
+          32764
+        ],
+        "exact_shared_distinct_128_byte_program_blocks": 187,
+        "largest_offsets": [
+          [
+            28,
+            20
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            56,
+            15
+          ],
+          [
+            63,
+            14
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            62,
+            13
+          ]
+        ]
+      },
+      "M0065-000031": {
+        "id": "M0065-000031",
+        "original_sha256": "789df9c4224a7916e3ab8ced012d4dd3d664aec5a115c51d3675516124781509",
+        "clean_control_id": "M0000-001878",
+        "control_sha256": "ff9ccf26902995b0bb4b1695bca6b60a1990cf6fb5198176d7d96b9f54d91859",
+        "control_compatibility_verdict": "PASS",
+        "target_entry_physical_device": "PPU register mirror $2000",
+        "original_header": "4e45531a020111400000000000000000",
+        "control_header": "4e45531a010101000000000000000000",
+        "original_observations": [
+          {
+            "actual_mapper": 65,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 32768,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "f8"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "39"
+              ]
+            ],
+            "actual_reset_pc": "39f8",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "39f8",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "66",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "87",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "108",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "129",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "150",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "171",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "192",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "213",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "234",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "255",
+                "3af9",
+                "00"
+              ]
+            ],
+            "trace_sha256": "a9167cf8602d1ce8b1149bebd5947edc16215ab8810f34788bc1a51504f7c84e"
+          },
+          {
+            "actual_mapper": 65,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 32768,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "f8"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "39"
+              ]
+            ],
+            "actual_reset_pc": "39f8",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "39f8",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "66",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "87",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "108",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "129",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "150",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "171",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "192",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "213",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "234",
+                "3af9",
+                "00"
+              ],
+              [
+                "fetch",
+                "255",
+                "3af9",
+                "00"
+              ]
+            ],
+            "trace_sha256": "a9167cf8602d1ce8b1149bebd5947edc16215ab8810f34788bc1a51504f7c84e"
+          }
+        ],
+        "clean_control_observations": [
+          {
+            "actual_mapper": 0,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 16384,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "80"
+              ]
+            ],
+            "actual_reset_pc": "8000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "8000",
+                "78"
+              ],
+              [
+                "fetch",
+                "30",
+                "8001",
+                "a9"
+              ],
+              [
+                "fetch",
+                "36",
+                "8003",
+                "8d"
+              ],
+              [
+                "fetch",
+                "48",
+                "8006",
+                "85"
+              ],
+              [
+                "fetch",
+                "57",
+                "8008",
+                "85"
+              ],
+              [
+                "fetch",
+                "66",
+                "800a",
+                "85"
+              ],
+              [
+                "fetch",
+                "75",
+                "800c",
+                "d8"
+              ],
+              [
+                "fetch",
+                "81",
+                "800d",
+                "ad"
+              ],
+              [
+                "fetch",
+                "93",
+                "8010",
+                "10"
+              ],
+              [
+                "fetch",
+                "102",
+                "800d",
+                "ad"
+              ],
+              [
+                "fetch",
+                "114",
+                "8010",
+                "10"
+              ],
+              [
+                "fetch",
+                "123",
+                "800d",
+                "ad"
+              ]
+            ],
+            "trace_sha256": "6795551c6c917b1d1d53d6967b17ce9b82d7ee2367950564c7fa95070c5fa104"
+          },
+          {
+            "actual_mapper": 0,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 16384,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "80"
+              ]
+            ],
+            "actual_reset_pc": "8000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "8000",
+                "78"
+              ],
+              [
+                "fetch",
+                "30",
+                "8001",
+                "a9"
+              ],
+              [
+                "fetch",
+                "36",
+                "8003",
+                "8d"
+              ],
+              [
+                "fetch",
+                "48",
+                "8006",
+                "85"
+              ],
+              [
+                "fetch",
+                "57",
+                "8008",
+                "85"
+              ],
+              [
+                "fetch",
+                "66",
+                "800a",
+                "85"
+              ],
+              [
+                "fetch",
+                "75",
+                "800c",
+                "d8"
+              ],
+              [
+                "fetch",
+                "81",
+                "800d",
+                "ad"
+              ],
+              [
+                "fetch",
+                "93",
+                "8010",
+                "10"
+              ],
+              [
+                "fetch",
+                "102",
+                "800d",
+                "ad"
+              ],
+              [
+                "fetch",
+                "114",
+                "8010",
+                "10"
+              ],
+              [
+                "fetch",
+                "123",
+                "800d",
+                "ad"
+              ]
+            ],
+            "trace_sha256": "6795551c6c917b1d1d53d6967b17ce9b82d7ee2367950564c7fa95070c5fa104"
+          }
+        ],
+        "original_reset_vector_prg_offset_candidates": [
+          32764
+        ],
+        "clean_reset_vector_prg_offset_candidates": [
+          16380
+        ],
+        "exact_shared_distinct_128_byte_program_blocks": 100,
+        "largest_offsets": [
+          [
+            20,
+            18
+          ],
+          [
+            21,
+            13
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            24,
+            8
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      "M0066-000035": {
+        "id": "M0066-000035",
+        "original_sha256": "698741297a5904377b4eeef9dff04b20816ad51ba945a6f2840893584dfa61a6",
+        "clean_control_id": "M0002-000608",
+        "control_sha256": "ac2b38dd9a6004feb7d56220ab5f00213090d1bd1ddc04dbbac3e9aefde6d3b6",
+        "control_compatibility_verdict": "PASS",
+        "target_entry_physical_device": "internal CPU RAM/mirrors",
+        "original_header": "4e45531a080020440000000000000000",
+        "control_header": "4e45531a080020000000000000000000",
+        "original_observations": [
+          {
+            "actual_mapper": 66,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 131072,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "00"
+              ]
+            ],
+            "actual_reset_pc": "0000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "66",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "87",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "108",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "129",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "150",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "171",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "192",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "213",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "234",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "255",
+                "0000",
+                "00"
+              ]
+            ],
+            "trace_sha256": "eec3ddf4f2e35e769961066176a31eca3310cc618afef7559364084d8168943a"
+          },
+          {
+            "actual_mapper": 66,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 131072,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "00"
+              ]
+            ],
+            "actual_reset_pc": "0000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "66",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "87",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "108",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "129",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "150",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "171",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "192",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "213",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "234",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "255",
+                "0000",
+                "00"
+              ]
+            ],
+            "trace_sha256": "eec3ddf4f2e35e769961066176a31eca3310cc618afef7559364084d8168943a"
+          }
+        ],
+        "clean_control_observations": [
+          {
+            "actual_mapper": 2,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 131072,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "c0"
+              ]
+            ],
+            "actual_reset_pc": "c000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "c000",
+                "78"
+              ],
+              [
+                "fetch",
+                "30",
+                "c001",
+                "d8"
+              ],
+              [
+                "fetch",
+                "36",
+                "c002",
+                "a2"
+              ],
+              [
+                "fetch",
+                "42",
+                "c004",
+                "9a"
+              ],
+              [
+                "fetch",
+                "48",
+                "c005",
+                "a9"
+              ],
+              [
+                "fetch",
+                "54",
+                "c007",
+                "8d"
+              ],
+              [
+                "fetch",
+                "66",
+                "c00a",
+                "ad"
+              ],
+              [
+                "fetch",
+                "78",
+                "c00d",
+                "10"
+              ],
+              [
+                "fetch",
+                "87",
+                "c00a",
+                "ad"
+              ],
+              [
+                "fetch",
+                "99",
+                "c00d",
+                "10"
+              ],
+              [
+                "fetch",
+                "108",
+                "c00a",
+                "ad"
+              ],
+              [
+                "fetch",
+                "120",
+                "c00d",
+                "10"
+              ]
+            ],
+            "trace_sha256": "88409e2062e4ee097867110a07e223c8b2ca728aed7bf3b03124eca667bb087a"
+          },
+          {
+            "actual_mapper": 2,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 131072,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "c0"
+              ]
+            ],
+            "actual_reset_pc": "c000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "c000",
+                "78"
+              ],
+              [
+                "fetch",
+                "30",
+                "c001",
+                "d8"
+              ],
+              [
+                "fetch",
+                "36",
+                "c002",
+                "a2"
+              ],
+              [
+                "fetch",
+                "42",
+                "c004",
+                "9a"
+              ],
+              [
+                "fetch",
+                "48",
+                "c005",
+                "a9"
+              ],
+              [
+                "fetch",
+                "54",
+                "c007",
+                "8d"
+              ],
+              [
+                "fetch",
+                "66",
+                "c00a",
+                "ad"
+              ],
+              [
+                "fetch",
+                "78",
+                "c00d",
+                "10"
+              ],
+              [
+                "fetch",
+                "87",
+                "c00a",
+                "ad"
+              ],
+              [
+                "fetch",
+                "99",
+                "c00d",
+                "10"
+              ],
+              [
+                "fetch",
+                "108",
+                "c00a",
+                "ad"
+              ],
+              [
+                "fetch",
+                "120",
+                "c00d",
+                "10"
+              ]
+            ],
+            "trace_sha256": "88409e2062e4ee097867110a07e223c8b2ca728aed7bf3b03124eca667bb087a"
+          }
+        ],
+        "original_reset_vector_prg_offset_candidates": [
+          8188,
+          16380,
+          24572,
+          32764,
+          40956,
+          49148,
+          57340,
+          65532,
+          106492
+        ],
+        "clean_reset_vector_prg_offset_candidates": [
+          131068
+        ],
+        "exact_shared_distinct_128_byte_program_blocks": 466,
+        "largest_offsets": [
+          [
+            0,
+            432
+          ],
+          [
+            -576,
+            16
+          ],
+          [
+            -2368,
+            8
+          ],
+          [
+            -192,
+            4
+          ],
+          [
+            -64,
+            2
+          ],
+          [
+            -1856,
+            2
+          ]
+        ]
+      },
+      "M0066-000048": {
+        "id": "M0066-000048",
+        "original_sha256": "333861a1bd076ade9593b3dc398f4b5009a1c601a4ef9234dd93dc85ecf499e3",
+        "clean_control_id": "M0002-000822",
+        "control_sha256": "e5bbc798798a0f5ae6e6d22a35df2fc3d08cefe6a1b278ed7f1cc325e8ee19e0",
+        "control_compatibility_verdict": "PASS",
+        "target_entry_physical_device": "internal CPU RAM/mirrors",
+        "original_header": "4e45531a080021440000000000000000",
+        "control_header": "4e45531a080021000000000000000000",
+        "original_observations": [
+          {
+            "actual_mapper": 66,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 131072,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "9f"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "1f"
+              ]
+            ],
+            "actual_reset_pc": "1f9f",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "1f9f",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "fe3f",
+                "07"
+              ],
+              [
+                "fetch",
+                "60",
+                "fe41",
+                "f9"
+              ],
+              [
+                "fetch",
+                "72",
+                "fe44",
+                "cd"
+              ],
+              [
+                "fetch",
+                "84",
+                "fe47",
+                "71"
+              ],
+              [
+                "fetch",
+                "99",
+                "fe49",
+                "7e"
+              ],
+              [
+                "fetch",
+                "120",
+                "fe4c",
+                "32"
+              ]
+            ],
+            "trace_sha256": "95f9faa4e5050ab5c94a9ab813d62032006bc330e27d61aa60f1fa38d397fffe"
+          },
+          {
+            "actual_mapper": 66,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 131072,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "9f"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "1f"
+              ]
+            ],
+            "actual_reset_pc": "1f9f",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "1f9f",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "fe3f",
+                "07"
+              ],
+              [
+                "fetch",
+                "60",
+                "fe41",
+                "f9"
+              ],
+              [
+                "fetch",
+                "72",
+                "fe44",
+                "cd"
+              ],
+              [
+                "fetch",
+                "84",
+                "fe47",
+                "71"
+              ],
+              [
+                "fetch",
+                "99",
+                "fe49",
+                "7e"
+              ],
+              [
+                "fetch",
+                "120",
+                "fe4c",
+                "32"
+              ]
+            ],
+            "trace_sha256": "95f9faa4e5050ab5c94a9ab813d62032006bc330e27d61aa60f1fa38d397fffe"
+          }
+        ],
+        "clean_control_observations": [
+          {
+            "actual_mapper": 2,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 131072,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "08"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "c0"
+              ]
+            ],
+            "actual_reset_pc": "c008",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "c008",
+                "78"
+              ],
+              [
+                "fetch",
+                "30",
+                "c009",
+                "a9"
+              ],
+              [
+                "fetch",
+                "36",
+                "c00b",
+                "8d"
+              ],
+              [
+                "fetch",
+                "48",
+                "c00e",
+                "a9"
+              ],
+              [
+                "fetch",
+                "54",
+                "c010",
+                "8d"
+              ],
+              [
+                "fetch",
+                "66",
+                "c013",
+                "a9"
+              ],
+              [
+                "fetch",
+                "72",
+                "c015",
+                "8d"
+              ],
+              [
+                "fetch",
+                "84",
+                "c018",
+                "4c"
+              ],
+              [
+                "fetch",
+                "93",
+                "9000",
+                "a2"
+              ],
+              [
+                "fetch",
+                "99",
+                "9002",
+                "9a"
+              ],
+              [
+                "fetch",
+                "105",
+                "9003",
+                "a2"
+              ],
+              [
+                "fetch",
+                "111",
+                "9005",
+                "ad"
+              ]
+            ],
+            "trace_sha256": "27e892f8051f1b5d16eb95e6249d2b63516e2ec303b53f16437196c137d65086"
+          },
+          {
+            "actual_mapper": 2,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 131072,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "08"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "c0"
+              ]
+            ],
+            "actual_reset_pc": "c008",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "c008",
+                "78"
+              ],
+              [
+                "fetch",
+                "30",
+                "c009",
+                "a9"
+              ],
+              [
+                "fetch",
+                "36",
+                "c00b",
+                "8d"
+              ],
+              [
+                "fetch",
+                "48",
+                "c00e",
+                "a9"
+              ],
+              [
+                "fetch",
+                "54",
+                "c010",
+                "8d"
+              ],
+              [
+                "fetch",
+                "66",
+                "c013",
+                "a9"
+              ],
+              [
+                "fetch",
+                "72",
+                "c015",
+                "8d"
+              ],
+              [
+                "fetch",
+                "84",
+                "c018",
+                "4c"
+              ],
+              [
+                "fetch",
+                "93",
+                "9000",
+                "a2"
+              ],
+              [
+                "fetch",
+                "99",
+                "9002",
+                "9a"
+              ],
+              [
+                "fetch",
+                "105",
+                "9003",
+                "a2"
+              ],
+              [
+                "fetch",
+                "111",
+                "9005",
+                "ad"
+              ]
+            ],
+            "trace_sha256": "27e892f8051f1b5d16eb95e6249d2b63516e2ec303b53f16437196c137d65086"
+          }
+        ],
+        "original_reset_vector_prg_offset_candidates": [
+          32764
+        ],
+        "clean_reset_vector_prg_offset_candidates": [
+          131068
+        ],
+        "exact_shared_distinct_128_byte_program_blocks": 886,
+        "largest_offsets": [
+          [
+            0,
+            877
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            -52,
+            3
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "M0067-000008": {
+        "id": "M0067-000008",
+        "original_sha256": "44b2a0c7df02dae3501808b9a154dcef431f8c3477de0830ef4b88078a6a4b2f",
+        "clean_control_id": "M0003-000708",
+        "control_sha256": "e0591a1d8a47d55cf7ab21646e7fe1155dd00f8c8c174447f7a4f177393a4be9",
+        "control_compatibility_verdict": "PASS",
+        "target_entry_physical_device": "internal CPU RAM/mirrors",
+        "original_header": "4e45531a020431400000000000000000",
+        "control_header": "4e45531a020431000000000000000000",
+        "original_observations": [
+          {
+            "actual_mapper": 67,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 32768,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "00"
+              ]
+            ],
+            "actual_reset_pc": "0000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "0501",
+                "00"
+              ],
+              [
+                "fetch",
+                "66",
+                "0501",
+                "00"
+              ],
+              [
+                "fetch",
+                "87",
+                "0501",
+                "00"
+              ],
+              [
+                "fetch",
+                "108",
+                "0501",
+                "00"
+              ],
+              [
+                "fetch",
+                "129",
+                "0501",
+                "00"
+              ],
+              [
+                "fetch",
+                "150",
+                "0501",
+                "00"
+              ],
+              [
+                "fetch",
+                "171",
+                "0501",
+                "00"
+              ],
+              [
+                "fetch",
+                "192",
+                "0501",
+                "00"
+              ],
+              [
+                "fetch",
+                "213",
+                "0501",
+                "00"
+              ],
+              [
+                "fetch",
+                "234",
+                "0501",
+                "00"
+              ],
+              [
+                "fetch",
+                "255",
+                "0501",
+                "00"
+              ]
+            ],
+            "trace_sha256": "010e6537433222ae0676aad0729a478b424bfe1dfcdf8bb72061fc22917c0e04"
+          },
+          {
+            "actual_mapper": 67,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 32768,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "00"
+              ]
+            ],
+            "actual_reset_pc": "0000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "0000",
+                "00"
+              ],
+              [
+                "fetch",
+                "45",
+                "0501",
+                "ff"
+              ],
+              [
+                "fetch",
+                "66",
+                "0504",
+                "00"
+              ],
+              [
+                "fetch",
+                "87",
+                "0501",
+                "ff"
+              ],
+              [
+                "fetch",
+                "108",
+                "0504",
+                "00"
+              ],
+              [
+                "fetch",
+                "129",
+                "0501",
+                "ff"
+              ],
+              [
+                "fetch",
+                "150",
+                "0504",
+                "00"
+              ],
+              [
+                "fetch",
+                "171",
+                "0501",
+                "ff"
+              ],
+              [
+                "fetch",
+                "192",
+                "0504",
+                "00"
+              ],
+              [
+                "fetch",
+                "213",
+                "0501",
+                "ff"
+              ],
+              [
+                "fetch",
+                "234",
+                "0504",
+                "00"
+              ],
+              [
+                "fetch",
+                "255",
+                "0501",
+                "ff"
+              ]
+            ],
+            "trace_sha256": "12f2143785c229bf807f1060e1d4bb25aef639ee07848b04802b583ee95f49b1"
+          }
+        ],
+        "clean_control_observations": [
+          {
+            "actual_mapper": 3,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 32768,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "80"
+              ]
+            ],
+            "actual_reset_pc": "8000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "8000",
+                "78"
+              ],
+              [
+                "fetch",
+                "30",
+                "8001",
+                "a9"
+              ],
+              [
+                "fetch",
+                "36",
+                "8003",
+                "8d"
+              ],
+              [
+                "fetch",
+                "48",
+                "8006",
+                "8d"
+              ],
+              [
+                "fetch",
+                "60",
+                "8009",
+                "8d"
+              ],
+              [
+                "fetch",
+                "72",
+                "800c",
+                "d8"
+              ],
+              [
+                "fetch",
+                "78",
+                "800d",
+                "ad"
+              ],
+              [
+                "fetch",
+                "90",
+                "8010",
+                "30"
+              ],
+              [
+                "fetch",
+                "96",
+                "8012",
+                "ea"
+              ],
+              [
+                "fetch",
+                "102",
+                "8013",
+                "ad"
+              ],
+              [
+                "fetch",
+                "114",
+                "8016",
+                "10"
+              ],
+              [
+                "fetch",
+                "123",
+                "8013",
+                "ad"
+              ]
+            ],
+            "trace_sha256": "8c54a6bff24d1d11528882313eb1a74be840150f47a6de2c356cf60db1073c4f"
+          },
+          {
+            "actual_mapper": 3,
+            "trainer_entry": "0000",
+            "loaded_prg_bytes": 32768,
+            "actual_reset_vector_reads": [
+              [
+                "vector",
+                "0",
+                "fffc",
+                "00"
+              ],
+              [
+                "vector",
+                "1",
+                "fffd",
+                "80"
+              ]
+            ],
+            "actual_reset_pc": "8000",
+            "opcode_fetches": [
+              [
+                "fetch",
+                "24",
+                "8000",
+                "78"
+              ],
+              [
+                "fetch",
+                "30",
+                "8001",
+                "a9"
+              ],
+              [
+                "fetch",
+                "36",
+                "8003",
+                "8d"
+              ],
+              [
+                "fetch",
+                "48",
+                "8006",
+                "8d"
+              ],
+              [
+                "fetch",
+                "60",
+                "8009",
+                "8d"
+              ],
+              [
+                "fetch",
+                "72",
+                "800c",
+                "d8"
+              ],
+              [
+                "fetch",
+                "78",
+                "800d",
+                "ad"
+              ],
+              [
+                "fetch",
+                "90",
+                "8010",
+                "30"
+              ],
+              [
+                "fetch",
+                "96",
+                "8012",
+                "ea"
+              ],
+              [
+                "fetch",
+                "102",
+                "8013",
+                "ad"
+              ],
+              [
+                "fetch",
+                "114",
+                "8016",
+                "10"
+              ],
+              [
+                "fetch",
+                "123",
+                "8013",
+                "ad"
+              ]
+            ],
+            "trace_sha256": "8c54a6bff24d1d11528882313eb1a74be840150f47a6de2c356cf60db1073c4f"
+          }
+        ],
+        "original_reset_vector_prg_offset_candidates": [
+          32764
+        ],
+        "clean_reset_vector_prg_offset_candidates": [
+          32764
+        ],
+        "exact_shared_distinct_128_byte_program_blocks": 189,
+        "largest_offsets": [
+          [
+            14,
+            25
+          ],
+          [
+            64,
+            24
+          ],
+          [
+            48,
+            18
+          ],
+          [
+            50,
+            14
+          ],
+          [
+            74,
+            14
+          ],
+          [
+            54,
+            10
+          ]
+        ]
+      }
+    },
+    "held": [],
+    "memory_map_source": "https://www.nesdev.org/wiki/CPU_memory_map"
+  },
+  "catalog_layout_proof": {
+    "gremlins_archive": {
+      "id": "M0000-001768",
+      "original_sha256": "ccd1ed63ae181704ce9d1ea0f5ed6c66ea011ea0271e26092a34dcc1324ef98c",
+      "original_header": "4e45531a043800000000000000000000",
+      "diagnostic_header": "4e45531a043804000000000000000000",
+      "first_program_offset": 528,
+      "source_program_sha1": "3553a6566a923a4027b10621806fb8a95d635894",
+      "source_graphics_sha1": "d27b0589a6e9014c3e925c3791cfaf408118b3ad",
+      "expected_program_crc32": "aad519f1",
+      "expected_graphics_crc32": "2fedfde0",
+      "physical_board_hypothesis": "unknown per MAME; no claim of a functioning multicart",
+      "native_routes": {
+        "source": [
+          "mapper,0,valid_program_bytes,65536,crc,52a8a45e,valid_graphics_bytes,458752,crc,97a46c0a",
+          "actual_reset_pc,0c08,trainer_entry,0000"
+        ],
+        "trainer-flag-only": [
+          "mapper,0,valid_program_bytes,65536,crc,aad519f1,valid_graphics_bytes,458752,crc,2fedfde0",
+          "actual_reset_pc,ffff,trainer_entry,0000"
+        ]
+      }
+    },
+    "pacmania_archive": {
+      "id": "M0000-001770",
+      "original_sha256": "bf5b884647adc66f1ef3dd983d9ce6458ecb12ee4a986baaba426b32e6f65149",
+      "trailing_bytes": 256,
+      "both_declared_chip_contents_match_catalog": true,
+      "held": "Different evidence: no missing trainer flag or displaced body. Extra tail alone is not corruption; no confirmed alternative board wiring.",
+      "program_sha1": "5dcf723bca495e8cc82aae4772e25e4a8ae7fe68",
+      "graphics_sha1": "6b7cf391cb3b8b0736cf84b9e3d6fea41c7ad2df",
+      "program_crc32": "05c7662e",
+      "graphics_crc32": "abc699d2"
+    },
+    "other_multicart_2": {
+      "id": "M0000-001764",
+      "original_sha256": "60d7e1d092b9e4415b272cbeb6e045d7714fa123d140851b8be5cfe3a14eb9e3",
+      "held": "Separate similarly named image did not match either documented chip fingerprint."
+    },
+    "reference": "https://raw.githubusercontent.com/mamedev/mame/master/hash/nes.xml",
+    "catalog_software_items": {
+      "gremlins": "unk2",
+      "pacmania": "unk5"
+    }
+  },
+  "bounded_homebrew_holds": {
+    "M0000-001102-0-0": {
+      "id": "M0000-001102",
+      "sha256": "40bf806b2cf9021b8d6f4ae5a367fd5d6d94780010af4077c4409d789c425c37",
+      "region": "NTSC",
+      "boot_ram": "zero",
+      "frames": 527,
+      "measurements": {
+        "maxpix": 61275,
+        "hits": 384,
+        "guest_status_clear": 0,
+        "guest_status_hit": 0,
+        "audio_samples": 385974,
+        "nonzero_audio": 256973
+      },
+      "trace_sha256": "07e06a5ac2d7eaf1c80e4208bf6b43ab718a2b6ea46e72da4e883e0d4b6f7242",
+      "held": "Changing raster, audible samples, and sprite overlap events are not a verified mouse/cheese interaction or terminal launch-equivalent proof."
+    },
+    "M0000-001126-0-1": {
+      "id": "M0000-001126",
+      "sha256": "12dff501f3fcfa6f6cc60e73b46521d9ce86377c35fd3630124707102f368e99",
+      "region": "NTSC",
+      "boot_ram": "patterned",
+      "frames": 448,
+      "measurements": {
+        "maxpix": 22373,
+        "hits": 0,
+        "guest_status_clear": 3911,
+        "guest_status_hit": 0,
+        "audio_samples": 328006,
+        "nonzero_audio": 0
+      },
+      "trace_sha256": "b249fea944968acba66b0220f5312329c7a229935a045294167b1d22001091f9",
+      "held": "Regional startup comparisons differ visually; all PCM samples remain zero over this bounded run and the authored audiovisual condition was not demonstrated."
+    },
+    "M0000-001126-1-1": {
+      "id": "M0000-001126",
+      "sha256": "12dff501f3fcfa6f6cc60e73b46521d9ce86377c35fd3630124707102f368e99",
+      "region": "PAL",
+      "boot_ram": "patterned",
+      "frames": 376,
+      "measurements": {
+        "maxpix": 60228,
+        "hits": 0,
+        "guest_status_clear": 3667,
+        "guest_status_hit": 0,
+        "audio_samples": 330703,
+        "nonzero_audio": 0
+      },
+      "trace_sha256": "eae4d28a14ac15f8f1df01e77698c8845a02979b0ddc0ba6f5907220548c7f18",
+      "held": "Regional startup comparisons differ visually; all PCM samples remain zero over this bounded run and the authored audiovisual condition was not demonstrated."
+    },
+    "M0000-001126-2-1": {
+      "id": "M0000-001126",
+      "sha256": "12dff501f3fcfa6f6cc60e73b46521d9ce86377c35fd3630124707102f368e99",
+      "region": "Dendy",
+      "boot_ram": "patterned",
+      "frames": 376,
+      "measurements": {
+        "maxpix": 22374,
+        "hits": 0,
+        "guest_status_clear": 4723,
+        "guest_status_hit": 0,
+        "audio_samples": 330703,
+        "nonzero_audio": 0
+      },
+      "trace_sha256": "4d0dfaa5cea4a0781034cebd163cd38d8e4b5d28e73e99b3c9875a68c337601b",
+      "held": "Regional startup comparisons differ visually; all PCM samples remain zero over this bounded run and the authored audiovisual condition was not demonstrated."
+    },
+    "M0000-001449-0-0": {
+      "id": "M0000-001449",
+      "sha256": "1447ca2b5088a97c47d255ca764424ce5db605517d31f93d21652969715bea6d",
+      "region": "NTSC",
+      "boot_ram": "zero",
+      "frames": 196,
+      "measurements": {
+        "maxpix": 15361,
+        "hits": 0,
+        "guest_status_clear": 482177,
+        "guest_status_hit": 0,
+        "audio_samples": 143089,
+        "nonzero_audio": 0
+      },
+      "trace_sha256": "a588ccdfaac7c46ad5a621e4d3700d3b7321184d3791eda7bc638f8940192b97",
+      "held": "Sprite-zero negative only. Native observed no overlap status; ordinary OAM/CHR decoding locates its sole opaque sprite pixel on transparent background in the sampled scene. No positive author stimulus verified yet."
+    },
+    "M0000-001449-0-1": {
+      "id": "M0000-001449",
+      "sha256": "1447ca2b5088a97c47d255ca764424ce5db605517d31f93d21652969715bea6d",
+      "region": "NTSC",
+      "boot_ram": "patterned",
+      "frames": 196,
+      "measurements": {
+        "maxpix": 15361,
+        "hits": 0,
+        "guest_status_clear": 482177,
+        "guest_status_hit": 0,
+        "audio_samples": 143089,
+        "nonzero_audio": 0
+      },
+      "trace_sha256": "a588ccdfaac7c46ad5a621e4d3700d3b7321184d3791eda7bc638f8940192b97",
+      "held": "Sprite-zero negative only. Native observed no overlap status; ordinary OAM/CHR decoding locates its sole opaque sprite pixel on transparent background in the sampled scene. No positive author stimulus verified yet."
+    }
+  }
+}

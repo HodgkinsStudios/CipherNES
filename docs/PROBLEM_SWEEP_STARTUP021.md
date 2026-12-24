@@ -1,0 +1,5 @@
+# CipherNES STARTUP021 — proven standalone cartridge defect
+
+One exact input, **Moe Pro! '90 - Kandou Hen (J) [b2].nes**, is reclassified from INCONCLUSIVE to BAD_ROM on affirmative evidence. It is complete in length but advertises a normal trainerless archival cartridge, then calls uninitialized, unbacked work RAM at $71A0 as part of reset. There were zero writes into that region or into PPU tile data and the same terminal CPU JAM in two cold power profiles. Both sibling controls reach nonflat game graphics and execute 198 vblank NMIs in the same bounded route. The retail control's two chip digests match the independent [MAME catalog](https://raw.githubusercontent.com/mamedev/mame/master/hash/nes.xml); see the [Jaleco board implementation](https://raw.githubusercontent.com/mamedev/mame/master/src/devices/bus/nes/jaleco.cpp). The result applies to this stored standalone identity, not to the title or an unrealized external copier setup. No input or production code was modified.
+
+**10,055 PASS, 483 proven defective, 245 open** (235 inconclusive, nine graphics, one loader) out of 10,783. [Machine-readable evidence](STARTUP021_PROOF.json).

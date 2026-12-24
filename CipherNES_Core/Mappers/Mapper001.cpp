@@ -150,7 +150,7 @@ uint32_t Mapper001::mapPrgRom(uint16_t addr, bool a12) const {
         return uint32_t(bank16k % std::max<uint16_t>(1u, prgBanks)) * 0x4000u + (addr & 0x3FFFu);
     }
     // $C000-$FFFF fixed to last bank
-    const uint16_t last = uint16_t(outerPrgBase | (prgBanks > 16 ? 15u : (prgBanks ? prgBanks - 1u : 0u)));
+    const uint16_t last = logicalLastBank ? 17u : uint16_t(outerPrgBase | (prgBanks > 16 ? 15u : (prgBanks ? prgBanks - 1u : 0u)));
     return uint32_t(fixedBankA17(last) % std::max<uint16_t>(1u, prgBanks)) * 0x4000u + (addr & 0x3FFFu);
 }
 

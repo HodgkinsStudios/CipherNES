@@ -1,0 +1,1404 @@
+{
+  "boing": {
+    "id": "M0000-000222",
+    "sha256": "26378df619b93429d14e242c0ac939007628d50008f35a8a1f1971c1d53795d3",
+    "public_authored_scope_source": "https://www.nesdev.org/wiki/Projects",
+    "scope": "Native animated intro equivalent; the six source glyphs curve and visibly display. Original CHR and the startup\u2019s explicit sprite-table and blue-emphasis settings were modeled from preframe OAM, without fitting offsets. This is a targeted foreground check, not whole-frame/hardware-perfect validation. Residual differences are retained. Only production runtime, with two explicit power RAM controls; no ROM writes or alterations.",
+    "total_preframe_expected": 8346,
+    "total_preframe_matched": 8318,
+    "total_held_out_wrong_position_matches": 442,
+    "stale_postframe_position_matches": 1916,
+    "powerup_controls": [
+      {
+        "profile": "zero-filled",
+        "rasters_exact_against_independent_repeat": 13,
+        "frames": [
+          {
+            "frame": 30,
+            "native_frame_sha256": "8d7af5f013ceee791463d7e9a43c85ce0625ae8a602a05c6fd1010d819561b99",
+            "preframe_oam_sha256": "6f7ba869c3480e9e58aa9c5bfe0f7368954a9a19ddc5ccf8327d5e5c0788e0c3",
+            "coordinates": [
+              [
+                193,
+                165
+              ],
+              [
+                167,
+                165
+              ],
+              [
+                136,
+                159
+              ],
+              [
+                193,
+                173
+              ],
+              [
+                167,
+                173
+              ],
+              [
+                136,
+                167
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 77,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 69,
+              "negative_positional_control": 78,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 60,
+            "native_frame_sha256": "ebbc879d2933405667274ea21837db9ec49e32c786e4d7b3fdda84a53029dfa4",
+            "preframe_oam_sha256": "3c57892b910fc78710b582cf0e8d91352e920722c733bcf469293ce1e6a242ff",
+            "coordinates": [
+              [
+                136,
+                131
+              ],
+              [
+                103,
+                112
+              ],
+              [
+                73,
+                95
+              ],
+              [
+                136,
+                139
+              ],
+              [
+                103,
+                120
+              ],
+              [
+                73,
+                103
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 0,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 19,
+              "negative_positional_control": 0,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 89,
+            "native_frame_sha256": "0e998508ee088a9de13fad9a777749a60bb7e16fbcab11fc5218061ca3274a5b",
+            "preframe_oam_sha256": "b77ba705691901ea2c86b85e46325c2ea0301730a21c2911eeb6584660a0c804",
+            "coordinates": [
+              [
+                75,
+                71
+              ],
+              [
+                51,
+                66
+              ],
+              [
+                36,
+                68
+              ],
+              [
+                75,
+                79
+              ],
+              [
+                51,
+                74
+              ],
+              [
+                36,
+                76
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 28,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 91,
+              "negative_positional_control": 31,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 120,
+            "native_frame_sha256": "b5e8cdee2c2422c39458dc74d2536d75226b7eeff7166d79992e664ef3895937",
+            "preframe_oam_sha256": "6d1d45f9c17d6e64806e3ee2a91193e59147914051cee59063ac7bdcd161c1a6",
+            "coordinates": [
+              [
+                36,
+                92
+              ],
+              [
+                34,
+                110
+              ],
+              [
+                44,
+                128
+              ],
+              [
+                36,
+                100
+              ],
+              [
+                34,
+                118
+              ],
+              [
+                44,
+                136
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 10,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 110,
+              "negative_positional_control": 19,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 180,
+            "native_frame_sha256": "35be3fd7e683fbbfc764fe0560523eb699a5b837ffffac243f1d0fc018ae9b69",
+            "preframe_oam_sha256": "2478ba253f54150564210f75b96230b85e64ea964f39ab4658b0359ffa67892b",
+            "coordinates": [
+              [
+                93,
+                148
+              ],
+              [
+                125,
+                132
+              ],
+              [
+                157,
+                114
+              ],
+              [
+                93,
+                156
+              ],
+              [
+                125,
+                140
+              ],
+              [
+                157,
+                122
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 0,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 30,
+              "negative_positional_control": 5,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 240,
+            "native_frame_sha256": "de94c1f288208f965ce5502a948f348ccef2daee3a1b7a7d138ca5204b523e84",
+            "preframe_oam_sha256": "64409122a8ec4f4659154cecf74ba2b409eb2c000322fe8b970a57db31ca98a3",
+            "coordinates": [
+              [
+                204,
+                77
+              ],
+              [
+                213,
+                91
+              ],
+              [
+                209,
+                109
+              ],
+              [
+                204,
+                85
+              ],
+              [
+                213,
+                99
+              ],
+              [
+                209,
+                117
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 24,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 102,
+              "negative_positional_control": 33,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 300,
+            "native_frame_sha256": "8221610c9913ffb80b084a697ca19a2a0a8e255e79710e9dd2477a4a5b9030d7",
+            "preframe_oam_sha256": "e33610eea6794ad8e24cb56d55d9785c868f3f2dcd2c16397a5e494af4b0147f",
+            "coordinates": [
+              [
+                169,
+                160
+              ],
+              [
+                138,
+                149
+              ],
+              [
+                105,
+                133
+              ],
+              [
+                169,
+                168
+              ],
+              [
+                138,
+                157
+              ],
+              [
+                105,
+                141
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 7,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 25,
+              "negative_positional_control": 10,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 360,
+            "native_frame_sha256": "c5bbf277152c00031173da1d37dca819403ce44c9e9d7f01acaa6153127b117b",
+            "preframe_oam_sha256": "f0147d738c64c8550bb613f330c9095dd038cd7e8825f6ddc33a68d8ee003329",
+            "coordinates": [
+              [
+                51,
+                68
+              ],
+              [
+                36,
+                77
+              ],
+              [
+                33,
+                90
+              ],
+              [
+                51,
+                76
+              ],
+              [
+                36,
+                85
+              ],
+              [
+                33,
+                98
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 312,
+              "negative_positional_control": 20,
+              "matched_full_sprite": 5
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 122,
+              "negative_positional_control": 9,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 420,
+            "native_frame_sha256": "4241578d9caebfe28bd9d6a6435b6a38bebc9dfd1ea4ae47f1b02eb590275cf5",
+            "preframe_oam_sha256": "38dc66f8986b9dbc5474d9a1d1950fa742d4cec615aa90000e1c257b6f7dd944",
+            "coordinates": [
+              [
+                63,
+                166
+              ],
+              [
+                91,
+                161
+              ],
+              [
+                123,
+                150
+              ],
+              [
+                63,
+                174
+              ],
+              [
+                91,
+                169
+              ],
+              [
+                123,
+                158
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 27,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 49,
+              "negative_positional_control": 37,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 480,
+            "native_frame_sha256": "ef72c16cbef87b642e1affa28850d6a5d8891b41042c0b8d9897e3a246389224",
+            "preframe_oam_sha256": "31d485b798b338a2fc0db811fbef14355749a23405873fc2e8bce99ac3fcbd6b",
+            "coordinates": [
+              [
+                183,
+                66
+              ],
+              [
+                203,
+                68
+              ],
+              [
+                213,
+                76
+              ],
+              [
+                183,
+                74
+              ],
+              [
+                203,
+                76
+              ],
+              [
+                213,
+                84
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 32,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 127,
+              "negative_positional_control": 29,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 530,
+            "native_frame_sha256": "358e536fc15f290f106cc95978c8c5ad7871abd63795c7998a4a0cac6fde2bfd",
+            "preframe_oam_sha256": "d632b8aa423234a705861f61419381cbde3f2d928866901fade50bd992bc4729",
+            "coordinates": [
+              [
+                206,
+                151
+              ],
+              [
+                188,
+                162
+              ],
+              [
+                161,
+                166
+              ],
+              [
+                206,
+                159
+              ],
+              [
+                188,
+                170
+              ],
+              [
+                161,
+                174
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 21,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 75,
+              "negative_positional_control": 40,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 575,
+            "native_frame_sha256": "53f18f199a5d516b394e576c2ee4a0d71ff41c53ea64619ee590abc70f42547d",
+            "preframe_oam_sha256": "7d06bba16e8a0d7e4b565bacf4d49595624c2f6358b95d6888ed0e9e4d712934",
+            "coordinates": [
+              [
+                130,
+                123
+              ],
+              [
+                97,
+                105
+              ],
+              [
+                68,
+                88
+              ],
+              [
+                130,
+                131
+              ],
+              [
+                97,
+                113
+              ],
+              [
+                68,
+                96
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 0,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 18,
+              "negative_positional_control": 0,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 610,
+            "native_frame_sha256": "14fb4cb4a211fa78b02c26b73296523ee4b3a0f9d481e71b7b88e2504854f38a",
+            "preframe_oam_sha256": "63c2ea4d0515773ab6bed6696c947f3a891b9c7f449cedf315016ae64ab2470c",
+            "coordinates": [
+              [
+                59,
+                66
+              ],
+              [
+                41,
+                69
+              ],
+              [
+                33,
+                79
+              ],
+              [
+                59,
+                74
+              ],
+              [
+                41,
+                77
+              ],
+              [
+                33,
+                87
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 11,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 136,
+              "negative_positional_control": 11,
+              "matched_full_sprite": 0
+            }
+          }
+        ],
+        "preframe_opaque_match": {
+          "sampled_nontransparent_pixels": 4173,
+          "matched": 4164,
+          "negative_positional_control": 257,
+          "matched_full_sprite": 77
+        },
+        "negative_late_snapshot": {
+          "sampled_nontransparent_pixels": 4173,
+          "matched": 973,
+          "negative_positional_control": 302,
+          "matched_full_sprite": 0
+        },
+        "animated_noncollinear_first_sprite_positions": [
+          [
+            193,
+            165
+          ],
+          [
+            136,
+            131
+          ],
+          [
+            75,
+            71
+          ],
+          [
+            36,
+            92
+          ],
+          [
+            93,
+            148
+          ],
+          [
+            204,
+            77
+          ],
+          [
+            169,
+            160
+          ],
+          [
+            51,
+            68
+          ],
+          [
+            63,
+            166
+          ],
+          [
+            183,
+            66
+          ],
+          [
+            206,
+            151
+          ],
+          [
+            130,
+            123
+          ],
+          [
+            59,
+            66
+          ]
+        ]
+      },
+      {
+        "profile": "patterned",
+        "rasters_exact_against_independent_repeat": 13,
+        "frames": [
+          {
+            "frame": 30,
+            "native_frame_sha256": "67794080dec32ca1d01c0e13c9403c505dbb0796acc50a761f1c3486c564b40a",
+            "preframe_oam_sha256": "fe9180e633f955608ed1a16349321bc5e71a2420586b15700bf58e6d4bf98271",
+            "coordinates": [
+              [
+                193,
+                165
+              ],
+              [
+                167,
+                165
+              ],
+              [
+                136,
+                160
+              ],
+              [
+                193,
+                173
+              ],
+              [
+                167,
+                173
+              ],
+              [
+                136,
+                168
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 44,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 63,
+              "negative_positional_control": 58,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 60,
+            "native_frame_sha256": "2aa809707992afa5885c954d1d097cf135ea67a921a1d93902c85e969da258f0",
+            "preframe_oam_sha256": "c2ef19c4a5a6cc3c5e6f84b56bc0493489492d2286273f060884f1c558204dc3",
+            "coordinates": [
+              [
+                136,
+                132
+              ],
+              [
+                103,
+                114
+              ],
+              [
+                73,
+                96
+              ],
+              [
+                136,
+                140
+              ],
+              [
+                103,
+                122
+              ],
+              [
+                73,
+                104
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 0,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 17,
+              "negative_positional_control": 0,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 89,
+            "native_frame_sha256": "226b44e48f96ad71e1fd863020d77ba23145c57dbdf6d9d1296097648f3576f2",
+            "preframe_oam_sha256": "e5cba9656e47898b909572d61b543b5cbd87cc3102ac37baa9e83a6b34d8e496",
+            "coordinates": [
+              [
+                75,
+                71
+              ],
+              [
+                51,
+                66
+              ],
+              [
+                36,
+                68
+              ],
+              [
+                75,
+                79
+              ],
+              [
+                51,
+                74
+              ],
+              [
+                36,
+                76
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 23,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 83,
+              "negative_positional_control": 24,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 120,
+            "native_frame_sha256": "3daa5a39e2c744acf1c06545637d94af9aad985efc5daf095d1dd4fe9e1a73b7",
+            "preframe_oam_sha256": "5d69a45376423a28e8d0ed51e6f60dcf81d55b7a4a93a11888b3b4f6c81f5a8e",
+            "coordinates": [
+              [
+                36,
+                91
+              ],
+              [
+                34,
+                109
+              ],
+              [
+                44,
+                127
+              ],
+              [
+                36,
+                99
+              ],
+              [
+                34,
+                117
+              ],
+              [
+                44,
+                135
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 10,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 103,
+              "negative_positional_control": 17,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 180,
+            "native_frame_sha256": "949af13fcae3597e9dd5cc0cd6d0e0ee9ed1e1cea47a1ba083ac17a651523e09",
+            "preframe_oam_sha256": "28200d68a11b292032a93c35caaac3aa0fe6da3f9e071c96e0253bfb94dc5266",
+            "coordinates": [
+              [
+                93,
+                149
+              ],
+              [
+                125,
+                133
+              ],
+              [
+                157,
+                115
+              ],
+              [
+                93,
+                157
+              ],
+              [
+                125,
+                141
+              ],
+              [
+                157,
+                123
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 320,
+              "negative_positional_control": 0,
+              "matched_full_sprite": 5
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 27,
+              "negative_positional_control": 4,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 240,
+            "native_frame_sha256": "c8381e2f0d7e187275b639dc8369d16fd9d262d4ef768ebaf53e743912ff4461",
+            "preframe_oam_sha256": "32eb10affc49edfee081468f8602158e3ac3cdf6cc50d1b1e6926a54ab50b4b6",
+            "coordinates": [
+              [
+                204,
+                77
+              ],
+              [
+                213,
+                90
+              ],
+              [
+                209,
+                107
+              ],
+              [
+                204,
+                85
+              ],
+              [
+                213,
+                98
+              ],
+              [
+                209,
+                115
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 318,
+              "negative_positional_control": 17,
+              "matched_full_sprite": 5
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 112,
+              "negative_positional_control": 24,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 300,
+            "native_frame_sha256": "37864904eeed58530079e17dfd57d2e01e2adab2491c03c45e3ce1ca11401168",
+            "preframe_oam_sha256": "76a841d61fceedb409eb0c29453589c8abcab160efc359135ac9de04d99c91dc",
+            "coordinates": [
+              [
+                169,
+                161
+              ],
+              [
+                138,
+                150
+              ],
+              [
+                105,
+                134
+              ],
+              [
+                169,
+                169
+              ],
+              [
+                138,
+                158
+              ],
+              [
+                105,
+                142
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 7,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 21,
+              "negative_positional_control": 10,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 360,
+            "native_frame_sha256": "c09df90bd5a1092640ed6f741ca7879d1740ee31965647645978a7b9a06bb227",
+            "preframe_oam_sha256": "43c698493e8bca1c13beacb87ef97ad695752110ada914e613f4bd5c5bafaa43",
+            "coordinates": [
+              [
+                51,
+                68
+              ],
+              [
+                36,
+                76
+              ],
+              [
+                33,
+                89
+              ],
+              [
+                51,
+                76
+              ],
+              [
+                36,
+                84
+              ],
+              [
+                33,
+                97
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 306,
+              "negative_positional_control": 20,
+              "matched_full_sprite": 4
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 109,
+              "negative_positional_control": 9,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 420,
+            "native_frame_sha256": "b0518d1afd86ab484b4ba8d48edcf20ddb076742b6c4de7e4da100845a57dbe0",
+            "preframe_oam_sha256": "39956d873db2c8286722a9892c6686009c9fa30ca81b1267e23314e65534b86c",
+            "coordinates": [
+              [
+                63,
+                166
+              ],
+              [
+                91,
+                161
+              ],
+              [
+                123,
+                150
+              ],
+              [
+                63,
+                174
+              ],
+              [
+                91,
+                169
+              ],
+              [
+                123,
+                158
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 22,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 88,
+              "negative_positional_control": 29,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 480,
+            "native_frame_sha256": "127d707a9a019c903376362852b0571fb770318bd9728aecd37cbfbacd40a842",
+            "preframe_oam_sha256": "1dfd08c6bad899d1eed143c7e2be0a107a2a6c07c85ae821337f2a54817f3f03",
+            "coordinates": [
+              [
+                183,
+                66
+              ],
+              [
+                203,
+                67
+              ],
+              [
+                213,
+                75
+              ],
+              [
+                183,
+                74
+              ],
+              [
+                203,
+                75
+              ],
+              [
+                213,
+                83
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 33,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 105,
+              "negative_positional_control": 18,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 530,
+            "native_frame_sha256": "511d27ccb3f6b11d62723f9d46607b0a74d6312c0f7a1079f06858c73bde4e2c",
+            "preframe_oam_sha256": "0729c562fbb33153ac83f5d1b6819f20574fe5b8135049e711136e827188186a",
+            "coordinates": [
+              [
+                206,
+                150
+              ],
+              [
+                188,
+                161
+              ],
+              [
+                161,
+                166
+              ],
+              [
+                206,
+                158
+              ],
+              [
+                188,
+                169
+              ],
+              [
+                161,
+                174
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 2,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 71,
+              "negative_positional_control": 6,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 575,
+            "native_frame_sha256": "eb2bb12de6364a865499ca8d87701c7180df83f230429b4fe086accb8eed3175",
+            "preframe_oam_sha256": "576ae9f6e668245edf22437a996915720ff4f2dd02fc5c49112c73139b1180e9",
+            "coordinates": [
+              [
+                130,
+                125
+              ],
+              [
+                97,
+                106
+              ],
+              [
+                68,
+                89
+              ],
+              [
+                130,
+                133
+              ],
+              [
+                97,
+                114
+              ],
+              [
+                68,
+                97
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 0,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 17,
+              "negative_positional_control": 0,
+              "matched_full_sprite": 0
+            }
+          },
+          {
+            "frame": 610,
+            "native_frame_sha256": "4342932bdd2d5ba99da803a0b0032c7ab80ee328d2ec0c3f334cba03f096f481",
+            "preframe_oam_sha256": "62db95c2b41ef341f83f7a2964103dd20de061bc1e9caa2073338fea1a5ae71c",
+            "coordinates": [
+              [
+                59,
+                66
+              ],
+              [
+                41,
+                69
+              ],
+              [
+                33,
+                78
+              ],
+              [
+                59,
+                74
+              ],
+              [
+                41,
+                77
+              ],
+              [
+                33,
+                86
+              ]
+            ],
+            "source_comparison": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 321,
+              "negative_positional_control": 7,
+              "matched_full_sprite": 6
+            },
+            "late_snapshot_control": {
+              "sampled_nontransparent_pixels": 321,
+              "matched": 127,
+              "negative_positional_control": 15,
+              "matched_full_sprite": 0
+            }
+          }
+        ],
+        "preframe_opaque_match": {
+          "sampled_nontransparent_pixels": 4173,
+          "matched": 4154,
+          "negative_positional_control": 185,
+          "matched_full_sprite": 74
+        },
+        "negative_late_snapshot": {
+          "sampled_nontransparent_pixels": 4173,
+          "matched": 943,
+          "negative_positional_control": 214,
+          "matched_full_sprite": 0
+        },
+        "animated_noncollinear_first_sprite_positions": [
+          [
+            193,
+            165
+          ],
+          [
+            136,
+            132
+          ],
+          [
+            75,
+            71
+          ],
+          [
+            36,
+            91
+          ],
+          [
+            93,
+            149
+          ],
+          [
+            204,
+            77
+          ],
+          [
+            169,
+            161
+          ],
+          [
+            51,
+            68
+          ],
+          [
+            63,
+            166
+          ],
+          [
+            183,
+            66
+          ],
+          [
+            206,
+            150
+          ],
+          [
+            130,
+            125
+          ],
+          [
+            59,
+            66
+          ]
+        ]
+      }
+    ],
+    "native": {
+      "Region": "NTSC (60.0988 nominal FPS)",
+      "Frames": "100",
+      "Master clocks": "8934151",
+      "Framebuffer CRC32": "F1C46888",
+      "Framebuffer distinct colors": "11",
+      "State bytes": "23383",
+      "State round-trip": "PASS"
+    }
+  },
+  "crap_demo_shooter_hold": {
+    "id": "M0000-000356",
+    "sha256": "c408c78de15a3696cb2a2a0c3f2643286e00630a08e298cbaac29e0a60443e35",
+    "reason": "Ordinary button inputs do move the tracked first OAM object, but we did not verify matching visible pixels at the predicted bottom sprite coordinates. Treat controller interaction as partial evidence only.",
+    "tested": {
+      "1-0": [
+        {
+          "frame": 120,
+          "first_oam_coordinate": [
+            0,
+            0
+          ],
+          "first_sprite_visible_opaque_region_pixels": 0,
+          "frame_sha256": "2e8735b0cc1a85557b7d62616f1712882806fb3824e0870b8937b866cd167f64"
+        },
+        {
+          "frame": 180,
+          "first_oam_coordinate": [
+            0,
+            0
+          ],
+          "first_sprite_visible_opaque_region_pixels": 0,
+          "frame_sha256": "c8a7ee0fdff8927b34b058a30c9576e6b0c77b56613411d84843086c5e7a0c14"
+        },
+        {
+          "frame": 300,
+          "first_oam_coordinate": [
+            0,
+            0
+          ],
+          "first_sprite_visible_opaque_region_pixels": 0,
+          "frame_sha256": "9151fe501d332bb625476b8a7fbabb5c4ec59dc0c7daeda4f6ff6d302db4e2df"
+        },
+        {
+          "frame": 420,
+          "first_oam_coordinate": [
+            0,
+            0
+          ],
+          "first_sprite_visible_opaque_region_pixels": 0,
+          "frame_sha256": "6e4e3fd6830be6f1360b99a858ae7d2b2ed003ba6d9a281756a8bb0b14441118"
+        },
+        {
+          "frame": 575,
+          "first_oam_coordinate": [
+            0,
+            0
+          ],
+          "first_sprite_visible_opaque_region_pixels": 0,
+          "frame_sha256": "2c0fe918d23fc669f601501813c4d108ba50ae61c46a70a82a6cf13e60d1d845"
+        },
+        {
+          "frame": 610,
+          "first_oam_coordinate": [
+            0,
+            0
+          ],
+          "first_sprite_visible_opaque_region_pixels": 0,
+          "frame_sha256": "8017d1ffdff4ae263ad234e58bec5fbae4e505d143f3f1d8c90fc3a1f5b55045"
+        }
+      ],
+      "1-1": [
+        {
+          "frame": 120,
+          "first_oam_coordinate": [
+            0,
+            0
+          ],
+          "first_sprite_visible_opaque_region_pixels": 0,
+          "frame_sha256": "2e8735b0cc1a85557b7d62616f1712882806fb3824e0870b8937b866cd167f64"
+        },
+        {
+          "frame": 180,
+          "first_oam_coordinate": [
+            145,
+            208
+          ],
+          "first_sprite_visible_opaque_region_pixels": 0,
+          "frame_sha256": "c8a7ee0fdff8927b34b058a30c9576e6b0c77b56613411d84843086c5e7a0c14"
+        },
+        {
+          "frame": 300,
+          "first_oam_coordinate": [
+            167,
+            208
+          ],
+          "first_sprite_visible_opaque_region_pixels": 0,
+          "frame_sha256": "9151fe501d332bb625476b8a7fbabb5c4ec59dc0c7daeda4f6ff6d302db4e2df"
+        },
+        {
+          "frame": 420,
+          "first_oam_coordinate": [
+            167,
+            208
+          ],
+          "first_sprite_visible_opaque_region_pixels": 0,
+          "frame_sha256": "6e4e3fd6830be6f1360b99a858ae7d2b2ed003ba6d9a281756a8bb0b14441118"
+        },
+        {
+          "frame": 575,
+          "first_oam_coordinate": [
+            214,
+            208
+          ],
+          "first_sprite_visible_opaque_region_pixels": 0,
+          "frame_sha256": "2c0fe918d23fc669f601501813c4d108ba50ae61c46a70a82a6cf13e60d1d845"
+        },
+        {
+          "frame": 610,
+          "first_oam_coordinate": [
+            194,
+            208
+          ],
+          "first_sprite_visible_opaque_region_pixels": 0,
+          "frame_sha256": "24c7726534b7cd40ab820b8de88c9f055090e013a43999f26d03ac97361b95f3"
+        }
+      ]
+    }
+  }
+}

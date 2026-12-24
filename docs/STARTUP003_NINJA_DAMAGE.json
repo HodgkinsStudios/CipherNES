@@ -1,0 +1,47 @@
+{
+  "stable_id": "M0064-000015",
+  "sha256": "b969b84e8cf843eb8bbfd393c331bab1a9e101b8dd0a0ac13c2dc2c535f8c162",
+  "header_declared_mapper": 64,
+  "sibling_mapper": 0,
+  "program_vector_displacement": 111,
+  "expected_chr_bytes": 8192,
+  "available_chr_bytes": 7791,
+  "total_reported_deficit": 512,
+  "aligned_prg_final_1KiB_match": 866,
+  "aligned_exact_prg_vectors": 6,
+  "exact_adjacent_chr_prefix": 55,
+  "refs": [
+    {
+      "stable_id": "M0000-001146",
+      "sha256": "11816e593672cb1ef1c24ebf29b3f757b427f44ffae1a04e678b3a791b9fb242",
+      "first_mismatch": 23249,
+      "shifted_chr_matches": 6367,
+      "nominal_chr_matches": 246,
+      "shifted_by_full_deficit_chr_matches": 212
+    },
+    {
+      "stable_id": "M0000-001144",
+      "sha256": "17d30431ccd759884a870e059b3256d6af13813192cec4314f5b8ca3ff5deefc",
+      "first_mismatch": 15859,
+      "shifted_chr_matches": 6367,
+      "nominal_chr_matches": 246,
+      "shifted_by_full_deficit_chr_matches": 212
+    },
+    {
+      "stable_id": "M0000-001145",
+      "sha256": "1cb0ed8fb8b3a599f3028039afd947278b2a0a62a889dbf411249f8fd24e7718",
+      "first_mismatch": 15864,
+      "shifted_chr_matches": 6367,
+      "nominal_chr_matches": 246,
+      "shifted_by_full_deficit_chr_matches": 212
+    }
+  ],
+  "loader_diagnostic": [
+    "1",
+    "0",
+    "3",
+    "64",
+    "40464",
+    "40976"
+  ]
+}

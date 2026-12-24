@@ -1,0 +1,169 @@
+{
+  "checkpoint": "STARTUP081",
+  "previous": "STARTUP080",
+  "counts": {
+    "strict_pass": 10089,
+    "proven_bad": 629,
+    "hardware_incompatible": 6,
+    "inconclusive": 55,
+    "graphics_fail": 4,
+    "load_fail": 0,
+    "actionable": 58,
+    "user_deferred": 1,
+    "total": 10783
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0000-000488",
+      "original_filename": "Duel, The by Bokudono (PD).nes",
+      "sha256": "ffd2c28639c9c9ec9e5be75fa8a016a1a037e86f1743f5d657e69ee30638e2ec",
+      "previous_status": "GRAPHICS_FAIL",
+      "new_status": "HARDWARE_INCOMPATIBLE",
+      "evidence": "All 448 requested nametable writes occur during rendering. The guest expects a coherent tile map and palette stream; the ordinary NES PPU uses the external rendering fetch address instead. The author tuned his jumping floor for NESticle. The NESWorld release survey marks Bokudono’s The Duel as not playing on real NES. Exact-region testing confirms a corrupted floor despite both controllers moving sprites. A nonstandard private renderer yields a brick platform but does not line it up with the characters. No usable workaround shipped."
+    },
+    {
+      "stable_id": "M0016-000004",
+      "original_filename": "Chess v0.0 by Matrixz (PD).nes",
+      "sha256": "716f4ed5ffdb48621c06b64c4c5f0bdf6ac3ec2a93282d05f015ab3cebfbbe44",
+      "previous_status": "GRAPHICS_FAIL",
+      "new_status": "HARDWARE_INCOMPATIBLE",
+      "evidence": "A 1024-byte nametable clear crosses vblank while rendering is enabled, and subsequent PPUADDR transactions clobber scroll bits used to reload the next frame. The program expects independently maintained VRAM address and scrolling. NESWorld identifies Dreamsoft / Matrixz Chess version 0.0 as not playing on real NES. An isolated scroll-only trial restores its title independently of changing PPUDATA; complete board rendering and gameplay are not yet qualified. Strict original remains scrambled. No shipped workaround."
+    }
+  ],
+  "hardware_incompatible_registry_additions": [
+    {
+      "stable_id": "M0000-000488",
+      "original_filename": "Duel, The by Bokudono (PD).nes",
+      "sha256": "ffd2c28639c9c9ec9e5be75fa8a016a1a037e86f1743f5d657e69ee30638e2ec",
+      "hardware_reason": "All 448 requested nametable writes occur during rendering. The guest expects a coherent tile map and palette stream; the ordinary NES PPU uses the external rendering fetch address instead. The author tuned his jumping floor for NESticle.",
+      "evidence_grade": "release-catalog-and-exact-trace",
+      "evidence_url": "https://www.nesworld.com/article.php?data=neshomebrew&system=nes",
+      "evidence_and_limits": "The NESWorld release survey marks Bokudono’s The Duel as not playing on real NES. Exact-region testing confirms a corrupted floor despite both controllers moving sprites. A nonstandard private renderer yields a brick platform but does not line it up with the characters. No usable workaround shipped. No claim that the survey hashed its physical specimen.",
+      "strict_pass": "no",
+      "workaround_shipped": "no"
+    },
+    {
+      "stable_id": "M0016-000004",
+      "original_filename": "Chess v0.0 by Matrixz (PD).nes",
+      "sha256": "716f4ed5ffdb48621c06b64c4c5f0bdf6ac3ec2a93282d05f015ab3cebfbbe44",
+      "hardware_reason": "A 1024-byte nametable clear crosses vblank while rendering is enabled, and subsequent PPUADDR transactions clobber scroll bits used to reload the next frame. The program expects independently maintained VRAM address and scrolling.",
+      "evidence_grade": "release-catalog-and-exact-trace",
+      "evidence_url": "https://www.nesworld.com/article.php?data=neshomebrew&system=nes",
+      "evidence_and_limits": "NESWorld identifies Dreamsoft / Matrixz Chess version 0.0 as not playing on real NES. An isolated scroll-only trial restores its title independently of changing PPUDATA; complete board rendering and gameplay are not yet qualified. Strict original remains scrambled. No shipped workaround. No claim that the survey hashed its physical specimen.",
+      "strict_pass": "no",
+      "workaround_shipped": "no"
+    }
+  ],
+  "qualification": "Documentation-only: no production core, mapper, GUI or dispatch changed; byte-for-byte verified against STARTUP080. That prior build passed AccuracyCoin 147/147 in both modes; not claimed as a separate rerun for this documentation-only checkpoint.",
+  "independent_sources": [
+    "https://www.nesworld.com/article.php?data=neshomebrew&system=nes",
+    "https://www.nesdev.org/wiki/Projects",
+    "https://www.nesdev.org/wiki/PPU_scrolling",
+    "Bokudono’s 1999 readme accompanying the byte-identical archived Duelito.nes"
+  ],
+  "evidence_limit": "History survey identifies releases by name/author/version rather than SHA-256. No physical bench run by this project, no ROM damage asserted, no strict passes gained. Private rendering experiments are not production features.",
+  "chess_private_14_lane_experiment": {
+    "xy-0": {
+      "180": "ec3731621f3c4e536423b6243fbea3988fe1d3dda1b984fd946d235f523dc7fe",
+      "220": "ec3731621f3c4e536423b6243fbea3988fe1d3dda1b984fd946d235f523dc7fe",
+      "300": "ec3731621f3c4e536423b6243fbea3988fe1d3dda1b984fd946d235f523dc7fe",
+      "380": "ec3731621f3c4e536423b6243fbea3988fe1d3dda1b984fd946d235f523dc7fe"
+    },
+    "xy-direct-0": {
+      "180": "ec3731621f3c4e536423b6243fbea3988fe1d3dda1b984fd946d235f523dc7fe",
+      "220": "ec3731621f3c4e536423b6243fbea3988fe1d3dda1b984fd946d235f523dc7fe",
+      "300": "ec3731621f3c4e536423b6243fbea3988fe1d3dda1b984fd946d235f523dc7fe",
+      "380": "ec3731621f3c4e536423b6243fbea3988fe1d3dda1b984fd946d235f523dc7fe"
+    },
+    "strict-4": {
+      "180": "632d5c33cea305fecfcaeab8b82fb2c630e023ec867d15ee4c8dcb805d05f856",
+      "220": "8920d3fd89a26b69a477afde158ab39c3b1067b077d36fe4bdded7b2d48e8e7e",
+      "300": "befd22b7b6a2382f74ce32ced85b63af83c1ca769efbb99dbbee9d5988eca5b0",
+      "380": "e414332087003a38a9491e3e3bb92900377f30fefd88953b5b017374692210da"
+    },
+    "xy-direct-4": {
+      "180": "ec3731621f3c4e536423b6243fbea3988fe1d3dda1b984fd946d235f523dc7fe",
+      "220": "b50fdac87da48c711570f4f5457c90c18a5d4e64514eabb46b37876d9c2938c0",
+      "300": "466b378cc2600021405ab700f2cb12882e72abc6e8cb70fe29ea0ac54f3054f2",
+      "380": "4bc63331bac2e6f7e1068e4ccbd44a5b74d75a68f5354d03c143debc47101c1d"
+    },
+    "y-4": {
+      "180": "951e41e61f254fb5b7c7fcdece017411c1b088b2ab8ff6bfa988e458df8b57b5",
+      "220": "588d3fc260e65e8fce8063a0b03908b20db59d2ba7079a0a06bfc537f685786c",
+      "300": "5573d4051b600da492284eec3dc0d3b91fa010bc963df56434d6a1133e7a8c6f",
+      "380": "3bb47a8dd32e11448d1d9e494c4ad53bf6e1fae73e4cebcbc3ff2356582ba05e"
+    },
+    "prev-split-4": {
+      "180": "ec3731621f3c4e536423b6243fbea3988fe1d3dda1b984fd946d235f523dc7fe",
+      "220": "b50fdac87da48c711570f4f5457c90c18a5d4e64514eabb46b37876d9c2938c0",
+      "300": "466b378cc2600021405ab700f2cb12882e72abc6e8cb70fe29ea0ac54f3054f2",
+      "380": "4bc63331bac2e6f7e1068e4ccbd44a5b74d75a68f5354d03c143debc47101c1d"
+    },
+    "prev-split-0": {
+      "180": "ec3731621f3c4e536423b6243fbea3988fe1d3dda1b984fd946d235f523dc7fe",
+      "220": "ec3731621f3c4e536423b6243fbea3988fe1d3dda1b984fd946d235f523dc7fe",
+      "300": "ec3731621f3c4e536423b6243fbea3988fe1d3dda1b984fd946d235f523dc7fe",
+      "380": "ec3731621f3c4e536423b6243fbea3988fe1d3dda1b984fd946d235f523dc7fe"
+    },
+    "direct-4": {
+      "180": "632d5c33cea305fecfcaeab8b82fb2c630e023ec867d15ee4c8dcb805d05f856",
+      "220": "6dc8cc0463934e09222ce6293156299b2a417985400b5ae25f13750e2473b3a5",
+      "300": "b625f222f00873c0641116763a5fccdf5be917e1e7b26677c73b1a965718a82c",
+      "380": "517a06c32ab9445f8bbb6bf06b320ce11b1ca0739fea9b6b81610fb9a220e4e6"
+    },
+    "y-0": {
+      "180": "951e41e61f254fb5b7c7fcdece017411c1b088b2ab8ff6bfa988e458df8b57b5",
+      "220": "951e41e61f254fb5b7c7fcdece017411c1b088b2ab8ff6bfa988e458df8b57b5",
+      "300": "951e41e61f254fb5b7c7fcdece017411c1b088b2ab8ff6bfa988e458df8b57b5",
+      "380": "951e41e61f254fb5b7c7fcdece017411c1b088b2ab8ff6bfa988e458df8b57b5"
+    },
+    "direct-0": {
+      "180": "632d5c33cea305fecfcaeab8b82fb2c630e023ec867d15ee4c8dcb805d05f856",
+      "220": "632d5c33cea305fecfcaeab8b82fb2c630e023ec867d15ee4c8dcb805d05f856",
+      "300": "632d5c33cea305fecfcaeab8b82fb2c630e023ec867d15ee4c8dcb805d05f856",
+      "380": "632d5c33cea305fecfcaeab8b82fb2c630e023ec867d15ee4c8dcb805d05f856"
+    },
+    "strict-0": {
+      "180": "632d5c33cea305fecfcaeab8b82fb2c630e023ec867d15ee4c8dcb805d05f856",
+      "220": "632d5c33cea305fecfcaeab8b82fb2c630e023ec867d15ee4c8dcb805d05f856",
+      "300": "632d5c33cea305fecfcaeab8b82fb2c630e023ec867d15ee4c8dcb805d05f856",
+      "380": "632d5c33cea305fecfcaeab8b82fb2c630e023ec867d15ee4c8dcb805d05f856"
+    },
+    "x-4": {
+      "180": "b06a185bf127c873f4c862fc4f148a80c7886e52e893d2b4a91acde55de32883",
+      "220": "9b8b9833b9e93c09123ffa5e9bd324c99deca1fdd570b7328b075c85373b11bc",
+      "300": "3d46228c6bb416cab18f4b5500ec52bccca16b0f292b1a32ce8393bcf47ee766",
+      "380": "ee4c81d50f980bb1f3b5e2797aad41d45a86dfdec8deea43dcce337ef81f0c50"
+    },
+    "xy-4": {
+      "180": "ec3731621f3c4e536423b6243fbea3988fe1d3dda1b984fd946d235f523dc7fe",
+      "220": "869fee8e650aa6b58c7ba4e2acb5e82a4df1114ae8b3a0d735957494ebc43f99",
+      "300": "41295dfd040cefa002551e42fef8b09f5b971eb30480f3dce9329a0220cbf1af",
+      "380": "8d9058261fb7ae1795fe82057f3ea99e66d89bb458207db2b2310c6e15dfcccc"
+    },
+    "x-0": {
+      "180": "b06a185bf127c873f4c862fc4f148a80c7886e52e893d2b4a91acde55de32883",
+      "220": "b06a185bf127c873f4c862fc4f148a80c7886e52e893d2b4a91acde55de32883",
+      "300": "b06a185bf127c873f4c862fc4f148a80c7886e52e893d2b4a91acde55de32883",
+      "380": "b06a185bf127c873f4c862fc4f148a80c7886e52e893d2b4a91acde55de32883"
+    }
+  },
+  "chess_title_hash_comparison": {
+    "strict_title_matches_direct_only": true,
+    "both_scroll_axes_only_matches_both_axes_and_direct": true,
+    "meaning": "At frame 180 changing only the source of the two scroll reloads gives the same restored readable opening as the broader direct-write experiment. Neither becomes a production behavior."
+  },
+  "duel_strict_requested_vs_physical": [
+    "range=0 guest(blank/render)=149/331 physical(blank/render)=149/403",
+    "range=1 guest(blank/render)=0/0 physical(blank/render)=0/0",
+    "range=2 guest(blank/render)=0/448 physical(blank/render)=0/388",
+    "range=3 guest(blank/render)=0/12 physical(blank/render)=0/0"
+  ],
+  "additional_candidates_unmodified_verdicts": {
+    "M0000-000356": "Scratch comparison only. No new classification; physical and release-specific evidence remains insufficient.",
+    "M0000-000789": "Scratch comparison only. No new classification; physical and release-specific evidence remains insufficient.",
+    "M0000-001102": "Scratch comparison only. No new classification; physical and release-specific evidence remains insufficient.",
+    "M0000-001220": "Scratch comparison only. No new classification; physical and release-specific evidence remains insufficient.",
+    "M0000-001763": "Scratch comparison only. No new classification; physical and release-specific evidence remains insufficient."
+  }
+}

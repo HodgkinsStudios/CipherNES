@@ -1,10 +1,10 @@
-# CipherNES v0.3.7 — Hardware accuracy and diagnostics
+# CipherNES v0.3.8 — Hardware accuracy and diagnostics
 
 [Documentation](README.md) · [Reproduction harnesses](../tests/accuracy/README.md)
 
-DIAG019 recorded 147/147 AccuracyCoin with 2,048 result RAM bytes identical to the prior verified run; DIAG020 retains the same production core. The primary register is cumulative (274 PASS, 4 FAIL, 14 UNVERIFIED); historical failures are retained and are not a fresh full sweep. The reference screenshot below predates the PPU changes.
-
 ## AccuracyCoin — 147 / 147
+
+STARTUP104 fresh 6,000-frame runs validated 147/147 in strict mode and equally with Compatibility Mode on for an unlisted image. The native result RAM and final framebuffer hashes matched in both runs. 122 in-scope native assertions/tests, 40 desktop checks and two archival-catalog guards passed. Two pre-existing exclusions and one accessory regression were outside this qualification. This is not a renewed pass of the entire external diagnostic suite. [Remaining startup evidence](REMAINING_STARTUP.md).
 
 All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2.3 release candidate (verification record 58, fresh non-LTO and LTO builds) and earlier preparation build (verification record 44) and historical v1.2.2.1 baseline (verification record 25) reproduce the original reference framebuffer, as did earlier v1.2, v1.2.1 and v1.2.2 builds; AccuracyCoin is one file in the extended register, not 147 additional files.
 
@@ -15,7 +15,7 @@ All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2.3 rele
 | Scored tests | **147 / 147 (100%)** |
 | Failed / skipped | 0 / 0 |
 | Target | NTSC |
-| Core API / game state format | 24 / 28 (current release candidate) |
+| Core API / game state format | 24 / 30 (current source) |
 | CP185 final native framebuffer SHA-256 | `ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f` |
 
 ![Actual CipherNES AccuracyCoin reference results screen](../assets/screenshots/accuracycoin-147-of-147.png)
@@ -444,3 +444,58 @@ CP144: fresh 103/103 ROM-free regressions and exact AccuracyCoin 6000-frame refe
 ### DIAG004 adjudications
 
 The raw register retains the observed failures of #183 and #233; their exact test inputs have separately proven invalid acceptance cases. The #183 header selects the middle of an instruction in the exact driver payload. #233 rewards the conflict behavior that the reference Action 53 board design rejects. Neither raw failure is counted as an emulator PASS or as evidence of dump corruption.
+
+## STARTUP078: strict and compatibility-mode comparison
+
+Two independent native runs of AccuracyCoin ended at 147/147 with zero skipped. With Compatibility Mode OFF and ON the complete 2 KiB result RAM and final native framebuffer were byte-identical to the frozen baseline. AccuracyCoin is unlisted and receives no workaround. 122 ordinary assertions were rebuilt and passed; two unrelated cases were not run. These tests do not certify every hardware behavior or every game. See [the qualification summary](PROBLEM_SWEEP_STARTUP078.md).
+
+### STARTUP080: optional MMC5 profiles
+
+Both mode settings independently reproduced the reference NTSC AccuracyCoin 147/147 result (zero skipped), including the complete result RAM and native framebuffer. 122 ordinary native tests and 25 SDL desktop checks passed. Two nonstandard combinations used by two exact demo originals are opt-in only and never counted as strict hardware passes. [Evidence and limits](PROBLEM_SWEEP_STARTUP080.md).
+
+### STARTUP081: original-hardware compatibility classification
+
+Documentation only. Two additional historical releases are hardware-incompatible, not new strict passes; no option was added. Emulator code and the latest 147/147 qualification remain unchanged from STARTUP080. [Per-game evidence](PROBLEM_SWEEP_STARTUP081.md).
+
+[STARTUP082: Matrixz Chess opt-in profile and verification](PROBLEM_SWEEP_STARTUP082.md)
+
+[STARTUP083: correct startup adjudication, no emulator-code change](PROBLEM_SWEEP_STARTUP083.md)
+
+[STARTUP084: exact archived board identification and regressions](PROBLEM_SWEEP_STARTUP084.md)
+
+[STARTUP085: exact boards, regional tests and damage controls](PROBLEM_SWEEP_STARTUP085.md)
+
+[STARTUP086: Master Fighter II: lossless archival layout](PROBLEM_SWEEP_STARTUP086.md)
+
+[STARTUP087: Peach's Nightmare beta: fixed-bank NROM identification](PROBLEM_SWEEP_STARTUP087.md)
+
+[STARTUP088: Jumpy Demo: default-off display workaround](PROBLEM_SWEEP_STARTUP088.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 122 in-scope native regressions and 27 desktop checks. No new strict pass.
+
+[STARTUP089: Two expanded Top Secret Chinese translations: optional final program bank](PROBLEM_SWEEP_STARTUP089.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 122 in-scope native regressions and 29 desktop checks. No new strict pass.
+
+[STARTUP090: Three Bung Game Doctor disks recovered losslessly](PROBLEM_SWEEP_STARTUP090.md). Three newly verified strict startup/equivalent results; full AccuracyCoin twice 147/147, 122 in-scope native regressions, and 29 desktop checks.
+
+[STARTUP091: Documented mapper-34 mismatch: Bio Senshi Dan archival conversion](PROBLEM_SWEEP_STARTUP091.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 122 in-scope native regressions and 30 desktop checks. No new strict pass.
+
+STARTUP093 added one standard NROM address-mirroring test: 123 native tests now pass (two previously excluded remain out of scope), with 147/147 AccuracyCoin in strict and optional-unlisted modes. Two independent small-PRG cartridge checks agree through 3,000 frames; this is not a claim of full game compatibility. [Details](PROBLEM_SWEEP_STARTUP093.md).
+
+[STARTUP094: Regional PAL music-player startup](PROBLEM_SWEEP_STARTUP094.md). No core or regression-baseline change.
+
+[STARTUP095: mixed cartridge identification](PROBLEM_SWEEP_STARTUP095.md). No core or test-baseline change.
+
+[STARTUP096: Subor III: historical educational cartridge conversion](PROBLEM_SWEEP_STARTUP096.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 123 in-scope native regressions and 31 desktop checks. No new strict pass.
+
+[STARTUP097: Two MMC3 King of Fighters conversions: cold-start APU IRQ](PROBLEM_SWEEP_STARTUP097.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 123 in-scope native regressions and 33 desktop checks. No new strict pass.
+
+[STARTUP098: Nintendo Test Cart composite image](PROBLEM_SWEEP_STARTUP098.md). No core or test-baseline change.
+
+[STARTUP099: Three legacy mapper-15 conversions: cartridge RAM wiring](PROBLEM_SWEEP_STARTUP099.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 123 in-scope native regressions and 38 desktop checks. No new strict pass.
+
+[STARTUP100: regional Chinese story-selection menu](PROBLEM_SWEEP_STARTUP100.md). No accuracy-baseline or core change.
+
+[STARTUP101: Two Dragon Ball conversions: verified bank-latch and helper-RAM requirement](PROBLEM_SWEEP_STARTUP101.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 123 in-scope native regressions and 40 desktop checks. No new strict pass.
+
+
+**STARTUP103 (commercial ledger only):** no production code changed; the previous exact 147/147 AccuracyCoin qualification is carried forward and was not rerun. A homebrew title was reclassified to a graphics failure, not a diagnostic failure. [Evidence](PROBLEM_SWEEP_STARTUP103.md).
+
+[STARTUP104: exact L146 archival cartridge type corrected; title verdict unchanged](PROBLEM_SWEEP_STARTUP104.md).

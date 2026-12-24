@@ -1,0 +1,44 @@
+{
+  "tag": "STARTUP066",
+  "previous": "STARTUP065",
+  "headline": "Proved mismatched North & South archive; isolated the Doraemon power-on dependency",
+  "last_qualified_production_engine": "STARTUP065",
+  "prior_capsule_sha256": "49273b8d0c1bc70e51cda48a1fcb7c94cf51dd3e9ea7d151c5c596e57b0632ea",
+  "prior_source_sha256": "46d09b92260e0c0c81939a77206dd35f9d590ed1bdfa5791a746de60464f6b4e",
+  "expected_prior_counts": {
+    "PASS": 10080,
+    "BAD_ROM": 623,
+    "INCONCLUSIVE": 78,
+    "GRAPHICS_FAIL": 2
+  },
+  "qualified_source_changes": {},
+  "verdict_changes": [
+    {
+      "stable_id": "M0006-000078",
+      "sha256": "8a32b4f421af225ef8ed4427bd07717906128006cfd5883c3340af79fedcef5d",
+      "original_filename": "North & South (U) [b5].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "First 96 KiB after the archive trainer contain the complete 32 KiB PRG and 64 KiB CHR independently recorded for Idol Shisen Mahjong on UNL-2208 CNROM, verified byte-for-byte with the separate working input and both archived physical chip hashes. The remaining 64 KiB are partial North & South graphics (64,797 matching bytes in the expected graphics window); none of the actual North & South program’s 16 full 8 KiB blocks occur anywhere in the original mislabeled file. The stored trainer/container stays uniformly blank and silent, while the two exact supplied independent games show coherent, distinct native opening screens. This proves a wrong-packaged archive for its stated title, not an emulator timeout or a negative verdict on either standalone game."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/SAFE_DORAEMON_ONE_CELL_TRUE_POWER_STATE_AND_STARTUP.json": "76d5259b42250f06306b3932e15ec005c08cfde4d78827dd87116584f314d7e8",
+    "qualified-evidence/SAFE_NATIVE_WRONG_GAME_CONTAINER_AND_BOTH_CONTROLS.json": "13da94a9be2c788fb0569d3152b2581a38ecdb4f7e5e1b61b20f60441b33cc53",
+    "qualified-evidence/one_cell_physical_power_experiment.cpp": "e1f3dd82bd2b367382f83063a85aac9caf9707f32b2174482d2a4ee8bb7cf0bd",
+    "qualified-evidence/passive_independent_power_profile_observer.cpp": "a08f1d7600a7ca3cbc47568ec8adf37ad749e845c090dec3389f60d87193dc5f",
+    "qualified-evidence/SAFE_MULTIFILE_WRONG_GAME_COMPONENTS.json": "5d3d02598b9451241ac28d7ba08184066abceb1d5e343194eda3a64f1ce6a659"
+  },
+  "held_summary": "Doraemon archives M0008-000001, M0015-000020 and M0015-000021 are not classified BAD and are not counted as default passes. Passive warm-clock readouts expose identical early code paths in the physical control and all three conversions; the three conversions remain silent/no-image when that power-on RAM cell takes the other value, while the original recovers. 56 exact replay samples in a single-variable reciprocal lab witness establish conditional authentic title/input behavior, not a guess about general RAM guarantees. Demo Boy II remains user-deferred; see the device deferral register. Diagnostics remain paused. No production changes or new AccuracyCoin claim; existing qualified 147/147 engine is STARTUP065. No raw game files, firmware, media, or GitHub edits.",
+  "checkpoint": "STARTUP066",
+  "counts": {
+    "PASS": 10080,
+    "BAD_ROM": 624,
+    "INCONCLUSIVE": 77,
+    "GRAPHICS_FAIL": 2,
+    "OPEN": 79,
+    "ACTIONABLE_OPEN": 78,
+    "USER_DEFERRED": 1,
+    "LOAD_FAIL": 0
+  }
+}

@@ -1,8 +1,6 @@
 # CipherNES documentation
 
-Current v0.3.7 notes: [accuracy](ACCURACY.md), [startup compatibility](COMPATIBILITY.md), [release notes](CHANGELOG.md), [sprite fetching](DIAG011_SPRITE_ADDRESS_SOURCE.md), [OAM behavior](DIAG012_OAM_PRERENDER.md), and [tint timing](DIAG013_PPU_TINT_EDGES.md).
-
-**Version 0.3.6** · [Project home](../README.md) · [Downloads](https://github.com/HodgkinsStudios/CipherNES/releases)
+**Version 0.3.8** · [Project home](../README.md) · [Downloads](https://github.com/HodgkinsStudios/CipherNES/releases)
 
 | Guide | Contents |
 |---|---|
@@ -15,7 +13,7 @@ Current v0.3.7 notes: [accuracy](ACCURACY.md), [startup compatibility](COMPATIBI
 | [Architecture](ARCHITECTURE.md) | Core and cartridge implementation |
 | [Accuracy](ACCURACY.md) | Hardware diagnostics and reproduction |
 | [Compatibility](COMPATIBILITY.md) | All 10,783 original identities and methodology |
-| [Unresolved ROMs](PROBLEM_ROMS.md) | 672 active unresolved and 215 proven defective |
+| [Unresolved ROMs](PROBLEM_ROMS.md) | 64 unresolved (63 actionable, one deferred); 628 proven defective; two hardware-incompatible |
 | [Dump quality](DUMP_QUALITY.md) | Independent filename labels and verdicts |
 | [Verification history](VERIFICATION_HISTORY.md) | Release evidence and scope |
 | [Vs. DualSystem API](VS_DUAL_API.md) | Combined and split loading, paired state, cabinet I/O |
@@ -101,3 +99,171 @@ Current v0.3.7 notes: [accuracy](ACCURACY.md), [startup compatibility](COMPATIBI
 [CP163 inconclusive recovery](PROBLEM_SWEEP_CP163.md) · [Verdict changes](PROBLEM_SWEEP_CP163.csv)
 
 [CP164 inconclusive recovery](PROBLEM_SWEEP_CP164.md) · [Verdict changes](PROBLEM_SWEEP_CP164.csv)
+
+[STARTUP020 commercial workline reconciliation](PROBLEM_SWEEP_STARTUP020.md)
+
+[STARTUP021 exact-original evidence](PROBLEM_SWEEP_STARTUP021.md)
+
+[STARTUP022 exact-original evidence](PROBLEM_SWEEP_STARTUP022.md)
+
+[STARTUP023 exact-original evidence](PROBLEM_SWEEP_STARTUP023.md)
+
+For the frozen diagnostic baseline, per-ROM audit guide, and subsequent paused work, use the separate Diagnostics section in the owner-private consolidated handoff. Its test counts do not describe this commercial branch.
+
+[STARTUP024 exact-original evidence](PROBLEM_SWEEP_STARTUP024.md)
+
+[STARTUP025 exact-original evidence](PROBLEM_SWEEP_STARTUP025.md)
+
+[STARTUP026 exact-original evidence](PROBLEM_SWEEP_STARTUP026.md)
+
+[STARTUP027 exact-original evidence](PROBLEM_SWEEP_STARTUP027.md)
+
+[STARTUP028 exact-original evidence](PROBLEM_SWEEP_STARTUP028.md)
+
+[STARTUP029 exact-original evidence](PROBLEM_SWEEP_STARTUP029.md)
+
+[STARTUP030 exact-original evidence](PROBLEM_SWEEP_STARTUP030.md)
+
+[STARTUP031 exact-original evidence](PROBLEM_SWEEP_STARTUP031.md)
+
+[STARTUP032 exact-original evidence](PROBLEM_SWEEP_STARTUP032.md)
+
+[STARTUP033 exact-original evidence](PROBLEM_SWEEP_STARTUP033.md)
+
+[STARTUP034 exact-original evidence](PROBLEM_SWEEP_STARTUP034.md)
+
+[STARTUP035 exact-original evidence](PROBLEM_SWEEP_STARTUP035.md)
+
+[STARTUP036 exact-original evidence](PROBLEM_SWEEP_STARTUP036.md)
+
+[STARTUP037 exact-original evidence](PROBLEM_SWEEP_STARTUP037.md)
+
+[STARTUP038 exact-original evidence](PROBLEM_SWEEP_STARTUP038.md)
+
+[STARTUP039 exact-original evidence](PROBLEM_SWEEP_STARTUP039.md)
+
+[STARTUP040 exact-original evidence](PROBLEM_SWEEP_STARTUP040.md)
+
+[STARTUP041 exact-original evidence](PROBLEM_SWEEP_STARTUP041.md)
+
+[STARTUP042 exact-original evidence](PROBLEM_SWEEP_STARTUP042.md)
+
+[STARTUP043 exact-original evidence](PROBLEM_SWEEP_STARTUP043.md)
+
+[STARTUP044 exact-original evidence](PROBLEM_SWEEP_STARTUP044.md)
+
+[STARTUP045 exact-original evidence](PROBLEM_SWEEP_STARTUP045.md)
+
+[STARTUP046 exact-original evidence](PROBLEM_SWEEP_STARTUP046.md)
+
+[STARTUP047 exact-original evidence](PROBLEM_SWEEP_STARTUP047.md)
+
+[STARTUP048 exact-original evidence](PROBLEM_SWEEP_STARTUP048.md)
+
+[STARTUP049 exact-original evidence](PROBLEM_SWEEP_STARTUP049.md)
+
+[STARTUP050 exact-original evidence](PROBLEM_SWEEP_STARTUP050.md)
+
+[STARTUP051 exact-original evidence](PROBLEM_SWEEP_STARTUP051.md)
+
+[STARTUP052 exact-original evidence](PROBLEM_SWEEP_STARTUP052.md)
+
+[STARTUP053 exact-original evidence](PROBLEM_SWEEP_STARTUP053.md)
+
+[STARTUP054 exact-original evidence](PROBLEM_SWEEP_STARTUP054.md)
+
+[STARTUP055 exact-original evidence](PROBLEM_SWEEP_STARTUP055.md)
+
+[STARTUP056 exact-original evidence](PROBLEM_SWEEP_STARTUP056.md)
+
+[STARTUP057 exact-original evidence](PROBLEM_SWEEP_STARTUP057.md)
+
+[STARTUP058 exact-original evidence](PROBLEM_SWEEP_STARTUP058.md)
+
+[STARTUP059 exact-original evidence](PROBLEM_SWEEP_STARTUP059.md)
+
+[STARTUP060 exact-original evidence](PROBLEM_SWEEP_STARTUP060.md)
+
+[STARTUP061 exact-original evidence](PROBLEM_SWEEP_STARTUP061.md)
+
+[STARTUP062 exact-original evidence](PROBLEM_SWEEP_STARTUP062.md)
+
+[STARTUP063 exact-original evidence](PROBLEM_SWEEP_STARTUP063.md)
+
+[STARTUP064 exact-original evidence](PROBLEM_SWEEP_STARTUP064.md)
+
+### User-deferred specialized devices
+
+Demo Boy II [p1] is verified original kiosk firmware, not a defective ROM. See the [device deferral register](COMMERCIAL_DEVICE_DEFERRALS.csv): the external Game Boy display link is not a regular NES cartridge component and is outside the active sweep. Revisit as a separate project after CipherGB_GBC accuracy improves.
+
+[STARTUP065 exact-original evidence](PROBLEM_SWEEP_STARTUP065.md)
+
+[STARTUP066 exact-original evidence](PROBLEM_SWEEP_STARTUP066.md)
+
+[STARTUP067 exact-original evidence](PROBLEM_SWEEP_STARTUP067.md)
+
+[STARTUP068 exact-original evidence](PROBLEM_SWEEP_STARTUP068.md)
+
+[STARTUP069 exact-original evidence](PROBLEM_SWEEP_STARTUP069.md)
+
+[STARTUP070 exact-original evidence](PROBLEM_SWEEP_STARTUP070.md)
+
+[STARTUP071 exact-original evidence](PROBLEM_SWEEP_STARTUP071.md)
+
+[STARTUP072 exact-original evidence](PROBLEM_SWEEP_STARTUP072.md)
+
+[STARTUP073 exact-original evidence](PROBLEM_SWEEP_STARTUP073.md)
+
+[STARTUP074 exact-original evidence](PROBLEM_SWEEP_STARTUP074.md)
+
+[STARTUP075 exact-original evidence](PROBLEM_SWEEP_STARTUP075.md)
+
+[STARTUP076 exact-original evidence](PROBLEM_SWEEP_STARTUP076.md)
+
+[STARTUP077 exact-original evidence](PROBLEM_SWEEP_STARTUP077.md)
+
+Hardware-incompatible originals: 18. These are neither strict startup passes nor damaged dumps. They remain in the overall denominator but are not active emulator failures. See the [per-image hardware evidence and workaround status](HARDWARE_INCOMPATIBLE.csv).
+
+[STARTUP079 exact-original evidence](PROBLEM_SWEEP_STARTUP079.md)
+
+[STARTUP080 exact-original evidence](PROBLEM_SWEEP_STARTUP080.md)
+
+[STARTUP081 exact-original evidence](PROBLEM_SWEEP_STARTUP081.md)
+
+[STARTUP082: Matrixz Chess opt-in profile and verification](PROBLEM_SWEEP_STARTUP082.md)
+
+[STARTUP083 exact-original evidence](PROBLEM_SWEEP_STARTUP083.md)
+
+[STARTUP084 exact-original evidence](PROBLEM_SWEEP_STARTUP084.md)
+
+[STARTUP085 exact-original evidence](PROBLEM_SWEEP_STARTUP085.md)
+
+[STARTUP086 exact-original evidence](PROBLEM_SWEEP_STARTUP086.md)
+
+[STARTUP087 exact-original evidence](PROBLEM_SWEEP_STARTUP087.md)
+
+[STARTUP088 exact-original evidence](PROBLEM_SWEEP_STARTUP088.md)
+
+[STARTUP089 exact-original evidence](PROBLEM_SWEEP_STARTUP089.md)
+
+[STARTUP090 exact-original evidence](PROBLEM_SWEEP_STARTUP090.md)
+
+[STARTUP091 exact-original evidence](PROBLEM_SWEEP_STARTUP091.md)
+
+[STARTUP094 exact-original evidence](PROBLEM_SWEEP_STARTUP094.md)
+
+[STARTUP095 exact-original evidence](PROBLEM_SWEEP_STARTUP095.md)
+
+[STARTUP096 exact-original evidence](PROBLEM_SWEEP_STARTUP096.md)
+
+[STARTUP097 exact-original evidence](PROBLEM_SWEEP_STARTUP097.md)
+
+[STARTUP098 exact-original evidence](PROBLEM_SWEEP_STARTUP098.md)
+
+[STARTUP099 exact-original evidence](PROBLEM_SWEEP_STARTUP099.md)
+
+[STARTUP100 exact-original evidence](PROBLEM_SWEEP_STARTUP100.md)
+
+[STARTUP101 exact-original evidence](PROBLEM_SWEEP_STARTUP101.md)
+
+[Remaining startup cases and evidence needed](REMAINING_STARTUP.md) · [Exact per-image worklist](REMAINING_STARTUP.csv)

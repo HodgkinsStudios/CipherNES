@@ -1,0 +1,90 @@
+{
+  "reference": "https://github.com/SingleStepTests/65x02/tree/main/nes6502/v1",
+  "sample_count": 36,
+  "independent_reference_samples": [
+    {
+      "op": "02",
+      "sha": "9b5d0be5f082e5654e1557cfdd2d903152ce5dcd",
+      "examples": 3,
+      "ok": true
+    },
+    {
+      "op": "12",
+      "sha": "a217a7f68e0c00c63149048c2866d8df45fc2082",
+      "examples": 3,
+      "ok": true
+    },
+    {
+      "op": "22",
+      "sha": "2f743d42b88d7bf7423b6037a6051052a4f2f799",
+      "examples": 3,
+      "ok": true
+    },
+    {
+      "op": "32",
+      "sha": "7580e466bfa19cbfa2c2c2d9e5495865573d2358",
+      "examples": 3,
+      "ok": true
+    },
+    {
+      "op": "42",
+      "sha": "c08a3e7aac6fcd5590786d744f2b99b8c4b795b7",
+      "examples": 3,
+      "ok": true
+    },
+    {
+      "op": "52",
+      "sha": "1458c99c489aec82f696556496ece1193422c1f8",
+      "examples": 3,
+      "ok": true
+    },
+    {
+      "op": "62",
+      "sha": "162206383f4efc9f6519025337bba59c755ad1fa",
+      "examples": 3,
+      "ok": true
+    },
+    {
+      "op": "72",
+      "sha": "ae25481071b0ad42d069d3480649b08fa756ebd4",
+      "examples": 3,
+      "ok": true
+    },
+    {
+      "op": "92",
+      "sha": "efac69bacc1ae2540b9b0ede5286a7f2fbfe3539",
+      "examples": 3,
+      "ok": true
+    },
+    {
+      "op": "b2",
+      "sha": "72db532eb68718a9a4b6aed69a6bb88eaf5a3f02",
+      "examples": 3,
+      "ok": true
+    },
+    {
+      "op": "d2",
+      "sha": "ae8f6559ed0e8e182962d8cd347c0bfacd5e6074",
+      "examples": 3,
+      "ok": true
+    },
+    {
+      "op": "f2",
+      "sha": "1b07aa28d6a2397104ee69f690323d076a944f12",
+      "examples": 3,
+      "ok": true
+    }
+  ],
+  "synthetic_stock_exit": 134,
+  "focused_candidate_result": "PASS",
+  "checks": [
+    "all 12 opcodes, 12 bus ticks each",
+    "hold address trace after initial cycles",
+    "IRQ/NMI do not release JAM",
+    "reset resumes CPU",
+    "restore all 12 trace cut-points",
+    "system/PPU continues",
+    "unchanged serialized CPU field widths",
+    "full bus snapshot with active JAM round trips"
+  ]
+}

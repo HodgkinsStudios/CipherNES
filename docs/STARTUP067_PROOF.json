@@ -1,0 +1,44 @@
+{
+  "tag": "STARTUP067",
+  "previous": "STARTUP066",
+  "headline": "Proved the complete Jovial Race archive has an incompatible declared startup envelope",
+  "last_qualified_production_engine": "STARTUP065",
+  "prior_capsule_sha256": "24fd6aca3f1b4626134d720e5e31bdc2082609b179525ad656952c1e456b86c6",
+  "prior_source_sha256": "3b26b8f3c1fdfd6afbe3959c791349b11bcb856be919876e40835b0708d56d35",
+  "expected_prior_counts": {
+    "PASS": 10080,
+    "BAD_ROM": 624,
+    "INCONCLUSIVE": 77,
+    "GRAPHICS_FAIL": 2
+  },
+  "qualified_source_changes": {},
+  "verdict_changes": [
+    {
+      "stable_id": "M0017-000024",
+      "sha256": "1da88b542cce65aa48de8de9972e49daf37265af6e2a9f6bcd5b29fc17d54e4c",
+      "original_filename": "Jovial Race (Sachen) [b3].nes",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact file declares Super Magic Card mapper 17 and contains all 512 trainer bytes, unlike [b1]/[b2]. The physical mapper format calls for a hard-reset JMP to the first trainer byte, not a subroutine call. On both cold profiles the untouched original executes its first trainer branch, balances its own stack, then unconditionally returns with no caller at master tick 136. Its first return consumes the unchanged power-fill stack, taking instruction execution to $0001 or $0100 at tick 154 (both BRK). The unchanged original was silent and uniformly blank through 1,803 frames; the separate authentic SA-72008 UNIF board starts and shows the actual race title on the same qualified native frontend. This proves the archive is defective as packaged for the declared mapper, without declaring the source disk or another conversion bad."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/EXACT_ENTRY_PROFILE_0.csv": "82adf0523e04596ff6ce71882ea9ee473df8510fbb41ab7dae43321f35697462",
+    "qualified-evidence/EXACT_ENTRY_PROFILE_1.csv": "22f9367dca4bdacf4c56bf7328544d4423c98a2bc92758e9858822d5ef334429",
+    "qualified-evidence/SAFE_JOVIAL_COLD_UNCALLED_RETURN_AND_NATIVE_CONTROL.json": "776ea969605c52757b64756c62fc7683fd94c37601a9e59d56f6c109eb9bca01",
+    "qualified-evidence/SAFE_JOVIAL_REGION_AND_CHIP_COMPARISON.json": "bfa9f76235a0d5b71dac44e21a334a66981631d4defa21b1abfdac2569aaf6ff",
+    "qualified-evidence/passive_trainer_entry_observer.cpp": "120a997a67b70b8ef0e8a7339ecd26f97247e8778714473d53cffec713023f62"
+  },
+  "held_summary": "Dragon Buster II hFFE not classified: two exact Magic Jewelry display data copies and repeated program blocks show unrelated components embedded, but by themselves cannot exclude an intentional historical envelope. Three Doraemon convertible aliases remain open with documented conditional cold RAM startup behavior; Demo Boy II remains user-deferred and valid. Diagnostics remain paused; no new engine or AccuracyCoin claim, no raw media, no GitHub edits.",
+  "checkpoint": "STARTUP067",
+  "counts": {
+    "PASS": 10080,
+    "BAD_ROM": 625,
+    "INCONCLUSIVE": 76,
+    "GRAPHICS_FAIL": 2,
+    "OPEN": 78,
+    "ACTIONABLE_OPEN": 77,
+    "USER_DEFERRED": 1,
+    "LOAD_FAIL": 0
+  }
+}

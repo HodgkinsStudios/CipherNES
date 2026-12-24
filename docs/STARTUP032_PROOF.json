@@ -1,0 +1,90 @@
+{
+  "checkpoint": "STARTUP032",
+  "prior": "STARTUP031",
+  "verdict_changes": [
+    {
+      "stable_id": "M0003-000703",
+      "original_filename": "TwinBee (J) [b1].nes",
+      "sha256": "800c9ac9bf1f0ce636ae947fa84e8132de168b2c79859f4b8554f959434edf05",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Both native cold starts fetch the 2A03 JAM opcode $12 at $8062 and stop issuing ordinary guest instructions before the title. The catalog-verified working TwinBee has $A5 at that exact mapped location. Replacing only this one byte in a diagnostic copy restores the genuine TwinBee start menu and input-responsive game start; putting the archived $12 into the verified control reproduces the failure in both profiles. The actual original remains unchanged."
+    },
+    {
+      "stable_id": "M0003-000481",
+      "original_filename": "Orgada (TwinBee Hack) [b1].nes",
+      "sha256": "ce398bb1183c907601854cc34d059a18c42d4cacd3bf3d02a1c1d5917a1efc07",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "Both native cold starts fetch the same literal 2A03 JAM $12 in the unchanged TwinBee-derived program at $8062. One-byte reciprocal local controls identify this stored program defect independently of the hack label: the bad byte makes the known original stop, while the expected byte in a local copy lets the recognizably altered Orgada logo, player selection and normal Start response render. Other altered artwork is not represented as an authentic retail image."
+    },
+    {
+      "stable_id": "M0004-002024",
+      "original_filename": "Super Mario Bros. 2 (U) (PRG0) [b1][T+Gre].nes",
+      "sha256": "a9886f224efc588a342871f7df253c33e1c42cc9907e1a8ad9f4d8a397042ef4",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The original Greek translation reaches a boot subroutine whose required store/return ($85 $FF $60) has been replaced by graphics data. The CPU runs into the graphics stream and fetches literal JAM $F2 at $E9BE in both cold profiles. Restoring only the three required bytes in a diagnostic copy restores the Greek title and player-selection screens; replacing the good translation’s matching store/return makes it hang before the title. The exact archived image fails independently of emulation timing."
+    },
+    {
+      "stable_id": "M0004-002035",
+      "original_filename": "Super Mario Bros. 2 (U) (PRG0) [o1][T+Gre1.0_Giama][b1].nes",
+      "sha256": "565698b116894cca865bf36274cd7918aacda0dac77aaf3729eb1a847394d0c9",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The exact declared PRG/CHR body is byte-identical to the separately verified defective Greek-translation image; ten overdump bytes lie outside that mapped body. This exact original independently executes the broken boot-subroutine fall-through and JAM $F2 at $E9BE in both native cold profiles. The one-span reciprocal same-language controls demonstrate the shared stored cause, not an inference from its filename."
+    },
+    {
+      "stable_id": "M0004-000027",
+      "original_filename": "Advanced Dungeons & Dragons - Hillsfar (J) [b2].nes",
+      "sha256": "bc51b6f9ff2be71f97f14d39de60b1ff0da7071f57c006369afd2dd268b4f6f1",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "PASS",
+      "evidence": "The original header mislabeled a single 256 KiB serial MMC1 program chip as MMC3 with two 128 KiB chips. The archived program uses the same five-write MMC1 bank-selection protocol as the paired authenticated HVC-SNROM program. The full-image pinned archival descriptor uses 8 KiB CHR-RAM and battery SRAM without altering any of the variant’s game bytes. Both native file and unrelated-name memory routes reach the actual Hillsfar title with exact comparator frames, and the official runtime also passes state round-trip and writable SRAM tests."
+    }
+  ],
+  "case_proofs": {
+    "TwinBee and Orgada": {
+      "path": "twinbee-jam/TWINBEE_ORGADA_RECIPROCAL.json",
+      "sha256": "d0dff2338e453db9781a66c29553839cc214771023eabc6173aa0cebcca6d2bd",
+      "scene": "both titles and player selection, then game/start HUD in controls; original failures solid frame"
+    },
+    "Greek translation pair": {
+      "path": "greek-program-subroutine/GREEK_BOOT_SUBROUTINE.json",
+      "sha256": "225d4971a75fffa8bfa868a4beefeb497467a00f5a164de44c38fa52d4b27d1d",
+      "scene": "Greek date and title board plus matching post-Start character-selection scene"
+    },
+    "Exact HVC-SNROM geometry": {
+      "path": "hillsfar-board-metadata/qualification/HVC-SNROM/receipt.json",
+      "sha256": "e4bc71af4100eef0dbf115b0328fbcba15d7bebc9479ac9f5b4e82fbe4d04a72",
+      "primary_board_source": "https://raw.githubusercontent.com/mamedev/mame/master/hash/nes.xml",
+      "hardware_witnesses": [
+        "independent physical source same title and serial PNF-QQ (R78V5936)",
+        "localized 97 differing bytes entirely within one 512-byte span; reset and banking code identical",
+        "program sends five serial writes to $FF00 followed by banked code entry",
+        "normal file/memory and reciprocal mapped-chip control in two profiles"
+      ],
+      "scene": "Nintendo/Advanced Dungeons & Dragons rights screen followed by purple HILLSFAR castle title at frame 600"
+    }
+  },
+  "qualification": {
+    "124_existing_assertions": true,
+    "18_desktop_assertions": true,
+    "native_accuracycoin": [
+      147,
+      147,
+      0
+    ],
+    "accuracycoin_receipt_sha256": "0c2aa4dc74bdeb984511e84cceddaff729154d3e3c04275a4747106bd34ea426",
+    "only_exact_archival_header_catalog_change": true
+  },
+  "not_a_verdict": "Other traced archives, including old Mapper19 patches for Kid Niki 3 and the FDS graphics cases, remain open; comparative failure and suspect historical labels are not proof on their own.",
+  "counts": {
+    "PASS": 10073,
+    "INCONCLUSIVE": 175,
+    "BAD_ROM": 525,
+    "GRAPHICS_FAIL": 9,
+    "LOAD_FAIL": 1,
+    "OPEN": 185
+  }
+}

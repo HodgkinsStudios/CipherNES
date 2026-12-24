@@ -1,0 +1,64 @@
+{
+  "tag": "STARTUP045",
+  "previous": "STARTUP044",
+  "headline": "four proven cartridge archive defects; established engine unchanged",
+  "last_qualified_production_engine": "STARTUP044",
+  "prior_capsule_sha256": "26b3304d1abab97ff60949304bb5105b9c42afc4e2a49038c4f3ab633a43efdf",
+  "prior_source_sha256": "5c8fab09e9cc7abefa06b2f73d97c0f2f27d3e6297b6c2915f1ad3345f71b60a",
+  "expected_prior_counts": {
+    "PASS": 10077,
+    "INCONCLUSIVE": 142,
+    "BAD_ROM": 561,
+    "GRAPHICS_FAIL": 3
+  },
+  "verdict_changes": [
+    {
+      "stable_id": "M0007-000046",
+      "original_filename": "Deadly Towers (U) [b1].nes",
+      "sha256": "ca4a3ff90aaa4bfd82037bcfe707afe20f7cfbeac9a293c99ca5fef3e010f2d9",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This exact 128 KiB program is displaced relative to an independently verified same-title conversion, with 112,263 positional differences and fixed reset $A560 instead of $FCFA. On both cold RAM profiles, the whole faulty program reproduces all nine original blank native frames on the healthy board. The reciprocal authentic program in the original-shaped control displays the Deadly Towers title and name-entry sequence and agrees at seven later frame points per profile. This does not rely on a single-page substitution, which produced a different partial logo instead."
+    },
+    {
+      "stable_id": "M0007-000038",
+      "original_filename": "Commando (U) [hM07][b1].nes",
+      "sha256": "40b36483b555ba393a2eb15dc3b5186f39fb680e53a168ec567c8ab3b37025e2",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The 262,160-byte declared image prefix exactly equals the compact patched variant. Its first six 32 KiB PRG pages match verified working Commando; the last two differ by 17,713 and 32,375 bytes. Those two pages alone reproduce all nine blank native frames on the healthy board on each cold RAM profile; restoring them yields the genuine title/menu and first controlled scene with exact nine-frame parity. Classification is for this archive, not for the variant label or its appended bytes alone."
+    },
+    {
+      "stable_id": "M0007-000042",
+      "original_filename": "Commando (U) [hM07][p1][b1].nes",
+      "sha256": "1370860c1a1a112ec258e9c7b0c4e4f276d42a611c02988502dd26e5ea2c7bdf",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "This compact variant is byte-identical to the declared 262,160-byte image prefix of the related suspect. Its final 64 KiB, independently isolated from the otherwise authentic Commando program, causes the same reproduced native failure on both cold RAM profiles; substituting only the known-good final 64 KiB yields all nine original title/menu and input-route frames. No original was modified."
+    },
+    {
+      "stable_id": "M0011-000028",
+      "original_filename": "Chiller (U) [b5].nes",
+      "sha256": "bcbbe4095568cd1b625fec3a32431472e7079a85ec571fb92390030d1101cf60",
+      "previous_status": "INCONCLUSIVE",
+      "new_status": "BAD_ROM",
+      "evidence": "The entire exact 32 KiB cartridge payload matches Commando PRG bank 0 byte-for-byte, not the first program bank or intended contents of the verified Chiller board. Its original remains blank across nine native snapshots on both RAM profiles; authentic Chiller visibly reaches its own menu and first scene under the same test. This is mislabeled partial foreign-game data, not a compatibility status for authentic Chiller."
+    }
+  ],
+  "evidence_files": {
+    "qualified-evidence/DEADLY_TOWERS_EXACT_RECIPROCALS.json": "649a5c8b4a7ea8ced278fb6061080d71ed6102f8fc67055f9552a206da02bcc9",
+    "qualified-evidence/PARTIAL_DEFAULT_NATIVE_REPLAY_OBSERVATIONS.json": "a8269967001bb873bef8804c1c44b66b993bfcf6cc538069dc68a2b4b49fffcf",
+    "qualified-evidence/SAFE_PROGRAM_PROVENANCE_RECIPROCALS.json": "db18f7bcc49a3d3ce9e066adf307ab0c6a9cdeb530e15c934287111f2d73871c"
+  },
+  "qualified_source_changes": {},
+  "held_summary": "No core change. Default unresolved replay samples are observations only. Demo Boy II shows a recognizable surround but repeats surrounding tiles inside its display area; external Game Boy kiosk feed and genuine standby have not been established. Do not promote the isolated Nobunaga II ETROM or Fire Hawk archival transport candidates before their ordinary-loader, cold-start and regression gates. DIAG042 remains paused.",
+  "checkpoint": "STARTUP045",
+  "counts": {
+    "PASS": 10077,
+    "INCONCLUSIVE": 138,
+    "BAD_ROM": 565,
+    "GRAPHICS_FAIL": 3,
+    "OPEN": 141,
+    "LOAD_FAIL": 0
+  }
+}

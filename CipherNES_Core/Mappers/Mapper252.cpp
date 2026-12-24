@@ -2,7 +2,8 @@
 #include "../state_io.h"
 #include <algorithm>
 
-Mapper252::Mapper252(uint16_t p, uint16_t c) : Mapper(p, c) {
+Mapper252::Mapper252(uint16_t p, uint16_t c, uint32_t ramBytes)
+    : Mapper(p, c), workRamBytes(std::min(0x2000u, ramBytes)) {
     prgPages8k = std::max<uint32_t>(1, uint32_t(p) * 2u);
     chrPages1k = std::max<uint32_t>(1, c ? uint32_t(c) * 8u : 8u);
     reset();
@@ -18,7 +19,11 @@ void Mapper252::reset() {
 }
 
 bool Mapper252::cpuMapRead(uint16_t a, uint32_t& m) {
-    if (a < 0x8000u) return false;
+    if (a < 0x8000u) {
+        if (a < 0x6000u || workRamBytes == 0u) return false;
+        m = PRG_RAM_FLAG | (uint32_t(a - 0x6000u) % workRamBytes);
+        return true;
+    }
     const uint8_t slot = uint8_t((a - 0x8000u) >> 13);
     uint32_t page;
     if (slot == 0) page = prg[0];
@@ -30,7 +35,11 @@ bool Mapper252::cpuMapRead(uint16_t a, uint32_t& m) {
 }
 
 bool Mapper252::cpuMapWrite(uint16_t a, uint32_t& m, uint8_t d) {
-    if (a < 0x8000u) return false;
+    if (a < 0x8000u) {
+        if (a < 0x6000u || workRamBytes == 0u) return false;
+        m = PRG_RAM_FLAG | (uint32_t(a - 0x6000u) % workRamBytes);
+        return true;
+    }
 
     if (a <= 0x8FFFu) {
         prg[0] = d;

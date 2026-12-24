@@ -1,14 +1,18 @@
-# CipherNES v0.3.7 — Startup compatibility
+# CipherNES v0.3.8 — Startup compatibility
 
 [Documentation](README.md) · [Machine-readable register](ROM_STATUS.csv) · [Unresolved ROMs](PROBLEM_ROMS.md)
 
-| ROM identities | Startup PASS | Active unresolved | Confirmed damaged | No bad/overdump label |
-|---:|---:|---:|---:|---:|
-| 10,783 | 10,039 (93.10%) | 394 | 350 | 5,673 / 5,853 (96.92%) |
+| ROM identities | Startup PASS | Unresolved (incl. deferred) | Confirmed damaged | Hardware incompatible | No bad/overdump label |
+|---:|---:|---:|---:|---:|---:|
+| 10,783 | 10,099 (93.66%) | 33 | 633 | 18 | 5,713 / 5,853 (97.61%) |
 
-Excluding the 350 independently supported defective originals: 10,039 / 10,433 (96.22%). This is a secondary statistic, not the headline compatibility score. The cumulative increase since v1.3.1 is 337 PASS identities.
+Excluding the 633 independently supported defective originals: 10,099 / 10,150 (99.50%). This is a secondary statistic, not the headline compatibility score. The cumulative increase since v1.3.1 is 397 PASS identities.
 
-These figures are carried forward from CP185; the collection has not been reswept on the DIAG020 core.
+STARTUP020 restored the qualified commercial-workline build and reproduced 147/147 AccuracyCoin; exact compatibility verdicts are unchanged. [Evidence summary](PROBLEM_SWEEP_STARTUP020.md).
+
+## Current source baseline
+
+STARTUP104 preserves 10,099 region-aware verified starts; 10,096 pass in default NTSC. These are cumulative records, not a new all-ROM resweep. The 633 bad originals have affirmative damage evidence; 18 incompatible originals and 33 unresolved (including one deferred kiosk) remain separate. [Per-image outstanding evidence](REMAINING_STARTUP.md).
 
 ## Methodology
 
@@ -132,15 +136,24 @@ CP184: 11 new verified startup passes and 5 independently supported damaged orig
 
 CP185: 2 new verified startup passes and 6 independently supported damaged originals. [Evidence](PROBLEM_SWEEP_CP185.md).
 
+STARTUP001: one loader failure reclassified as confirmed source damage. [Evidence](PROBLEM_SWEEP_STARTUP001.md).
+
+STARTUP002: two verified startup-equivalent menus and one proved truncated program dump. [Evidence](PROBLEM_SWEEP_STARTUP002.md).
+
+STARTUP003: two translated images with malformed reset code and one confirmed truncated program dump. [Evidence](PROBLEM_SWEEP_STARTUP003.md).
+
+STARTUP004: verified Mechanized Attack [b5] title and normal Start transition, with minor pixel differences explicitly retained. [Evidence](PROBLEM_SWEEP_STARTUP004.md).
+
 ## Cumulative results (all ROMs)
 
 | Status | ROMs | Share |
 |---|---:|---:|
-| PASS | 10,039 | 93.10% |
-| GRAPHICS_FAIL | 14 | 0.13% |
-| LOAD_FAIL | 9 | 0.08% |
-| BAD_ROM | 350 | 3.25% |
-| INCONCLUSIVE | 371 | 3.44% |
+| PASS | 10,099 | 93.66% |
+| GRAPHICS_FAIL | 5 | 0.05% |
+| LOAD_FAIL | 0 | 0.00% |
+| BAD_ROM | 633 | 5.87% |
+| INCONCLUSIVE | 28 | 0.26% |
+| HARDWARE_INCOMPATIBLE | 18 | 0.17% |
 | BOOT_FAIL | 0 | 0.00% |
 | CRASH | 0 | 0.00% |
 | TIMEOUT | 0 | 0.00% |
@@ -152,172 +165,172 @@ Every original SHA-256 is unique. Five non-ROM extras remain outside the denomin
 
 Filename labels are independent of actual startup status, not proof of corruption. Both-label images are counted once.
 
-| Dump classification | Total | PASS | GRAPHICS_FAIL | LOAD_FAIL | BAD_ROM | INCONCLUSIVE | PASS share |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| No bad/overdump label | 5,853 | 5,673 | 11 | 2 | 29 | 138 | 96.92% |
-| Bad dump only | 2,579 | 2,032 | 3 | 7 | 315 | 222 | 78.79% |
-| Overdump only | 2,297 | 2,285 | 0 | 0 | 5 | 7 | 99.48% |
-| Both labels | 54 | 49 | 0 | 0 | 1 | 4 | 90.74% |
-| **All ROMs** | 10,783 | 10,039 | 14 | 9 | 350 | 371 | 93.10% |
+| Dump classification | Total | PASS | GRAPHICS_FAIL | LOAD_FAIL | BAD_ROM | INCONCLUSIVE | HARDWARE_INCOMPATIBLE | PASS share |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| No bad/overdump label | 5,853 | 5,713 | 5 | 0 | 98 | 20 | 17 | 97.61% |
+| Bad dump only | 2,579 | 2,050 | 0 | 0 | 520 | 8 | 1 | 79.49% |
+| Overdump only | 2,297 | 2,287 | 0 | 0 | 10 | 0 | 0 | 99.56% |
+| Both labels | 54 | 49 | 0 | 0 | 5 | 0 | 0 | 90.74% |
+| **All ROMs** | 10,783 | 10,099 | 5 | 0 | 633 | 28 | 18 | 93.66% |
 
 
 ## Targeted retests and limitations
 
-All 394 unresolved ROMs are in scope (14 graphics failures, 9 load failures and 371 inconclusive). The 350 confirmed defective originals remain in the denominator. Five non-ROM extras are excluded.
+The current register has 33 unresolved entries (32 actionable and 1 user-deferred): 28 inconclusive, 5 graphics failures and 0 load failures. The 633 proven defective originals remain in the compatibility denominator. Five non-ROM extras are excluded.
 
 ## Mapper coverage (all ROMs)
 
 Archive group is the original catalog group, not necessarily the corrected runtime mapper.
 
-| Group | Total | PASS | GRAPHICS_FAIL | LOAD_FAIL | BAD_ROM | INCONCLUSIVE | Other | PASS share |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| M0000 | 1878 | 1751 | 7 | 1 | 18 | 101 | 0 | 93.24% |
-| M0001 | 2756 | 2590 | 3 | 1 | 98 | 64 | 0 | 93.98% |
-| M0002 | 1076 | 1024 | 1 | 0 | 25 | 26 | 0 | 95.17% |
-| M0003 | 721 | 698 | 1 | 0 | 15 | 7 | 0 | 96.81% |
-| M0004 | 2601 | 2426 | 0 | 3 | 106 | 66 | 0 | 93.27% |
-| M0005 | 79 | 67 | 0 | 0 | 5 | 7 | 0 | 84.81% |
-| M0006 | 108 | 93 | 0 | 0 | 11 | 4 | 0 | 86.11% |
-| M0007 | 148 | 133 | 0 | 0 | 8 | 7 | 0 | 89.86% |
-| M0008 | 3 | 2 | 0 | 0 | 0 | 1 | 0 | 66.67% |
-| M0009 | 22 | 21 | 0 | 0 | 0 | 1 | 0 | 95.45% |
-| M0010 | 19 | 16 | 0 | 1 | 0 | 2 | 0 | 84.21% |
-| M0011 | 119 | 116 | 0 | 0 | 1 | 2 | 0 | 97.48% |
-| M0012 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0013 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0015 | 43 | 26 | 0 | 0 | 5 | 12 | 0 | 60.47% |
-| M0016 | 75 | 71 | 1 | 0 | 1 | 2 | 0 | 94.67% |
-| M0017 | 53 | 35 | 0 | 1 | 10 | 7 | 0 | 66.04% |
-| M0018 | 31 | 27 | 0 | 0 | 0 | 4 | 0 | 87.10% |
-| M0019 | 101 | 90 | 0 | 1 | 5 | 5 | 0 | 89.11% |
-| M0020 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0021 | 15 | 11 | 0 | 0 | 0 | 4 | 0 | 73.33% |
-| M0022 | 9 | 6 | 0 | 0 | 2 | 1 | 0 | 66.67% |
-| M0023 | 51 | 51 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0024 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0025 | 26 | 25 | 0 | 0 | 1 | 0 | 0 | 96.15% |
-| M0026 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0032 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0033 | 38 | 36 | 0 | 0 | 1 | 1 | 0 | 94.74% |
-| M0034 | 36 | 28 | 0 | 0 | 5 | 3 | 0 | 77.78% |
-| M0041 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0042 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0043 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0044 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0045 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0046 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0047 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0049 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0050 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0051 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0052 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 50.00% |
-| M0053 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0056 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0057 | 4 | 3 | 0 | 0 | 0 | 1 | 0 | 75.00% |
-| M0058 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0060 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0061 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0062 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0064 | 28 | 16 | 0 | 1 | 6 | 5 | 0 | 57.14% |
-| M0065 | 31 | 23 | 0 | 0 | 1 | 7 | 0 | 74.19% |
-| M0066 | 66 | 60 | 0 | 0 | 2 | 4 | 0 | 90.91% |
-| M0067 | 8 | 7 | 0 | 0 | 0 | 1 | 0 | 87.50% |
-| M0068 | 18 | 16 | 0 | 0 | 0 | 2 | 0 | 88.89% |
-| M0069 | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0070 | 11 | 10 | 0 | 0 | 1 | 0 | 0 | 90.91% |
-| M0071 | 36 | 33 | 0 | 0 | 2 | 1 | 0 | 91.67% |
-| M0072 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0073 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0074 | 6 | 5 | 0 | 0 | 0 | 1 | 0 | 83.33% |
-| M0075 | 18 | 16 | 0 | 0 | 0 | 2 | 0 | 88.89% |
-| M0076 | 4 | 3 | 0 | 0 | 1 | 0 | 0 | 75.00% |
-| M0077 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0078 | 5 | 4 | 0 | 0 | 0 | 1 | 0 | 80.00% |
-| M0079 | 42 | 41 | 0 | 0 | 1 | 0 | 0 | 97.62% |
-| M0080 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0082 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0083 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0085 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0086 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0087 | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0088 | 11 | 9 | 0 | 0 | 2 | 0 | 0 | 81.82% |
-| M0089 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0090 | 20 | 16 | 0 | 0 | 3 | 1 | 0 | 80.00% |
-| M0091 | 10 | 8 | 0 | 0 | 2 | 0 | 0 | 80.00% |
-| M0092 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0093 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0094 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0095 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0096 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0097 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0098 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 50.00% |
-| M0099 | 43 | 39 | 0 | 0 | 4 | 0 | 0 | 90.70% |
-| M0105 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0107 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0111 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0112 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0113 | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0114 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0115 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0117 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0118 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0119 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0120 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0133 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0140 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0142 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0151 | 7 | 6 | 0 | 0 | 0 | 1 | 0 | 85.71% |
-| M0160 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0161 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0164 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0165 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0166 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0.00% |
-| M0180 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0182 | 4 | 3 | 0 | 0 | 1 | 0 | 0 | 75.00% |
-| M0184 | 8 | 7 | 0 | 0 | 1 | 0 | 0 | 87.50% |
-| M0185 | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 93.75% |
-| M0187 | 4 | 3 | 0 | 0 | 0 | 1 | 0 | 75.00% |
-| M0188 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0189 | 6 | 5 | 0 | 0 | 0 | 1 | 0 | 83.33% |
-| M0193 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0.00% |
-| M0195 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0200 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0201 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0202 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0203 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0204 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0205 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0210 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0211 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0222 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0224 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0225 | 6 | 5 | 0 | 0 | 1 | 0 | 0 | 83.33% |
-| M0226 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0227 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0228 | 8 | 7 | 0 | 0 | 1 | 0 | 0 | 87.50% |
-| M0229 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0230 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0231 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0232 | 13 | 11 | 0 | 0 | 0 | 2 | 0 | 84.62% |
-| M0233 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0234 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0240 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0241 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0242 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0243 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0244 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0245 | 21 | 15 | 0 | 0 | 0 | 6 | 0 | 71.43% |
-| M0246 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0248 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0249 | 8 | 6 | 0 | 0 | 0 | 2 | 0 | 75.00% |
-| M0250 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0251 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0.00% |
-| M0252 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 50.00% |
-| M0254 | 2 | 1 | 0 | 0 | 0 | 1 | 0 | 50.00% |
-| M0255 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| SINVALID | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 50.00% |
-| SUNIF_ID | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| SUNIF_UNKNOWN | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| Group | Total | PASS | GRAPHICS_FAIL | LOAD_FAIL | BAD_ROM | INCONCLUSIVE | HARDWARE_INCOMPATIBLE | Other | PASS share |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| M0000 | 1878 | 1773 | 4 | 0 | 90 | 7 | 4 | 0 | 94.41% |
+| M0001 | 2756 | 2595 | 1 | 0 | 155 | 3 | 2 | 0 | 94.16% |
+| M0002 | 1076 | 1025 | 0 | 0 | 51 | 0 | 0 | 0 | 95.26% |
+| M0003 | 721 | 699 | 0 | 0 | 22 | 0 | 0 | 0 | 96.95% |
+| M0004 | 2601 | 2432 | 0 | 0 | 166 | 1 | 2 | 0 | 93.50% |
+| M0005 | 79 | 71 | 0 | 0 | 6 | 0 | 2 | 0 | 89.87% |
+| M0006 | 108 | 93 | 0 | 0 | 14 | 1 | 0 | 0 | 86.11% |
+| M0007 | 148 | 133 | 0 | 0 | 15 | 0 | 0 | 0 | 89.86% |
+| M0008 | 3 | 2 | 0 | 0 | 0 | 1 | 0 | 0 | 66.67% |
+| M0009 | 22 | 21 | 0 | 0 | 1 | 0 | 0 | 0 | 95.45% |
+| M0010 | 19 | 17 | 0 | 0 | 2 | 0 | 0 | 0 | 89.47% |
+| M0011 | 119 | 116 | 0 | 0 | 3 | 0 | 0 | 0 | 97.48% |
+| M0012 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0013 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0015 | 43 | 30 | 0 | 0 | 7 | 2 | 4 | 0 | 69.77% |
+| M0016 | 75 | 71 | 0 | 0 | 1 | 0 | 3 | 0 | 94.67% |
+| M0017 | 53 | 38 | 0 | 0 | 12 | 3 | 0 | 0 | 71.70% |
+| M0018 | 31 | 27 | 0 | 0 | 4 | 0 | 0 | 0 | 87.10% |
+| M0019 | 101 | 90 | 0 | 0 | 11 | 0 | 0 | 0 | 89.11% |
+| M0020 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0021 | 15 | 11 | 0 | 0 | 4 | 0 | 0 | 0 | 73.33% |
+| M0022 | 9 | 6 | 0 | 0 | 3 | 0 | 0 | 0 | 66.67% |
+| M0023 | 51 | 51 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0024 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0025 | 26 | 25 | 0 | 0 | 1 | 0 | 0 | 0 | 96.15% |
+| M0026 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0032 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0033 | 38 | 36 | 0 | 0 | 2 | 0 | 0 | 0 | 94.74% |
+| M0034 | 36 | 30 | 0 | 0 | 5 | 0 | 1 | 0 | 83.33% |
+| M0041 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0042 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0043 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0044 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0045 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0046 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0047 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0049 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0050 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0051 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0052 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 50.00% |
+| M0053 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0056 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0057 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0058 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0060 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0061 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0062 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0064 | 28 | 17 | 0 | 0 | 11 | 0 | 0 | 0 | 60.71% |
+| M0065 | 31 | 27 | 0 | 0 | 4 | 0 | 0 | 0 | 87.10% |
+| M0066 | 66 | 60 | 0 | 0 | 6 | 0 | 0 | 0 | 90.91% |
+| M0067 | 8 | 7 | 0 | 0 | 1 | 0 | 0 | 0 | 87.50% |
+| M0068 | 18 | 17 | 0 | 0 | 1 | 0 | 0 | 0 | 94.44% |
+| M0069 | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0070 | 11 | 10 | 0 | 0 | 1 | 0 | 0 | 0 | 90.91% |
+| M0071 | 36 | 33 | 0 | 0 | 3 | 0 | 0 | 0 | 91.67% |
+| M0072 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0073 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0074 | 6 | 5 | 0 | 0 | 0 | 1 | 0 | 0 | 83.33% |
+| M0075 | 18 | 16 | 0 | 0 | 2 | 0 | 0 | 0 | 88.89% |
+| M0076 | 4 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 75.00% |
+| M0077 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0078 | 5 | 4 | 0 | 0 | 1 | 0 | 0 | 0 | 80.00% |
+| M0079 | 42 | 41 | 0 | 0 | 1 | 0 | 0 | 0 | 97.62% |
+| M0080 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0082 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0083 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0085 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0086 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0087 | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0088 | 11 | 9 | 0 | 0 | 2 | 0 | 0 | 0 | 81.82% |
+| M0089 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0090 | 20 | 16 | 0 | 0 | 3 | 1 | 0 | 0 | 80.00% |
+| M0091 | 10 | 8 | 0 | 0 | 2 | 0 | 0 | 0 | 80.00% |
+| M0092 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0093 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0094 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0095 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0096 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0097 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0098 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 50.00% |
+| M0099 | 43 | 39 | 0 | 0 | 4 | 0 | 0 | 0 | 90.70% |
+| M0105 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0107 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0111 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0112 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0113 | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0114 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0115 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0117 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0118 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0119 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0120 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0133 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0140 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0142 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0151 | 7 | 6 | 0 | 0 | 1 | 0 | 0 | 0 | 85.71% |
+| M0160 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0161 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0164 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0165 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0166 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0180 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0182 | 4 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 75.00% |
+| M0184 | 8 | 7 | 0 | 0 | 1 | 0 | 0 | 0 | 87.50% |
+| M0185 | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 0 | 93.75% |
+| M0187 | 4 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 75.00% |
+| M0188 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0189 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0193 | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0.00% |
+| M0195 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0200 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0201 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0202 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0203 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0204 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0205 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0210 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0211 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0222 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0224 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0225 | 6 | 5 | 0 | 0 | 1 | 0 | 0 | 0 | 83.33% |
+| M0226 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0227 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0228 | 8 | 7 | 0 | 0 | 1 | 0 | 0 | 0 | 87.50% |
+| M0229 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0230 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0231 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0232 | 13 | 11 | 0 | 0 | 2 | 0 | 0 | 0 | 84.62% |
+| M0233 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0234 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0240 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0241 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0242 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0243 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0244 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0245 | 21 | 16 | 0 | 0 | 1 | 4 | 0 | 0 | 76.19% |
+| M0246 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0248 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0249 | 8 | 6 | 0 | 0 | 0 | 2 | 0 | 0 | 75.00% |
+| M0250 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0251 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0252 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 50.00% |
+| M0254 | 2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 50.00% |
+| M0255 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| SINVALID | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 50.00% |
+| SUNIF_ID | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| SUNIF_UNKNOWN | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 
 ## Special-format originals
 
@@ -325,7 +338,7 @@ This format inventory includes all entries where applicable; see the unified ROM
 
 | ID | Raw format | Raw UNIF board | Status |
 |---|---|---|---|
-| SINVALID-000001 | INVALID_OR_UNKNOWN | — | LOAD_FAIL |
+| SINVALID-000001 | INVALID_OR_UNKNOWN | — | BAD_ROM |
 | SINVALID-000002 | INVALID_OR_UNKNOWN | — | PASS |
 | SUNIF_ID-000001 | UNIF | UNL-Sachen-74LS374N | PASS |
 | SUNIF_ID-000002 | UNIF | UNL-SA-72008 | PASS |
@@ -366,9 +379,9 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000016 | 1942 (JU) [o4].nes | Overdump only | `1f2477328d6ae9dcbc28548781d86eb1c841e5747ad4c14d413feb85d9e270aa` | PASS |
 | M0000-000017 | 1942 (JU) [p1].nes | No bad/overdump label | `08a4875f6dbf1f71cb095e15adfdf382fc19f19f90e01048f088b5343ebf08c8` | PASS |
 | M0000-000018 | 1942 (PC10).nes | No bad/overdump label | `1f4cbabd6ae903ad2e24c979d9586f3280e91933cf54f4d8b29300270a3c7968` | PASS |
-| M0000-000019 | 24-in-1 [p1][a1].nes | No bad/overdump label | `a27a6755400ca9fa0e7e76f91eb33ba89870f0f76f4d40a0e48a5f16f04ff74e` | INCONCLUSIVE |
-| M0000-000020 | 2600 Bros (SMB1 Hack) [o1].nes | Overdump only | `d1dcff84201c8fe89eb8cff54c4c2f5d5cd8e854ce3c6e61db2c29a8e898244f` | INCONCLUSIVE |
-| M0000-000021 | 2600 Bros (SMB1 Hack).nes | No bad/overdump label | `ef1708ecdec122bc91218f337416accc9e5a144bf5a54c66e867ee206f7064f1` | INCONCLUSIVE |
+| M0000-000019 | 24-in-1 [p1][a1].nes | No bad/overdump label | `a27a6755400ca9fa0e7e76f91eb33ba89870f0f76f4d40a0e48a5f16f04ff74e` | BAD_ROM |
+| M0000-000020 | 2600 Bros (SMB1 Hack) [o1].nes | Overdump only | `d1dcff84201c8fe89eb8cff54c4c2f5d5cd8e854ce3c6e61db2c29a8e898244f` | BAD_ROM |
+| M0000-000021 | 2600 Bros (SMB1 Hack).nes | No bad/overdump label | `ef1708ecdec122bc91218f337416accc9e5a144bf5a54c66e867ee206f7064f1` | BAD_ROM |
 | M0000-000022 | 350-in-1 [p1].nes | No bad/overdump label | `176992b4ea03c7a8b815103fc16e45cdcbb56598c16997e2407f01a2b8417775` | PASS |
 | M0000-000023 | 3D Block [p1].nes | No bad/overdump label | `36e78e22d66f8d034f1d71b36f9f63e11707c54df6562ae0f528b70a5c88d6e5` | PASS |
 | M0000-000024 | 3D Block [p1][o1].nes | Overdump only | `e6382c6288475c758b31c27b1da8c55a699c951de28743f90d36c689d4324896` | PASS |
@@ -451,14 +464,14 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000101 | B-Wings (J) [o1].nes | Overdump only | `0068a5a797c47ab7699eb98665936afccf5358294f047fa4c0b18ce5a8a1427d` | PASS |
 | M0000-000102 | B-Wings (J) [o2].nes | Overdump only | `6b8e4760b99acf0eb7171e0f49f2de9ddd1f7e27a8af197e566ef40cf8c9e80c` | PASS |
 | M0000-000103 | B-Wings (J) [p1].nes | No bad/overdump label | `144ef5730163caba537d1cae66dcea11b2918a9dab84c6823a1a9dfe9080f5ef` | PASS |
-| M0000-000104 | BGColor (PD).nes | No bad/overdump label | `e915e2ebc5f1e93661c01ddc75933c2ab3fdd0db410dd3ef851196be35f35537` | INCONCLUSIVE |
+| M0000-000104 | BGColor (PD).nes | No bad/overdump label | `e915e2ebc5f1e93661c01ddc75933c2ab3fdd0db410dd3ef851196be35f35537` | PASS |
 | M0000-000105 | BKG Demo (PD).nes | No bad/overdump label | `13d948cc3ec458a48ca5b83da36658d61e3663e5bf1a26df6d9d0ea2e09130ef` | PASS |
 | M0000-000106 | BMF Vs Happy Pee Pee Head (SMB1 PRG0 Hack).nes | No bad/overdump label | `2c77a51781e94012c29a5d4be62d090b4f34596a4da1378dc69f07900e7546aa` | PASS |
 | M0000-000107 | BMF Vs Happy Pee Pee Head (SMB1 PRG1 Hack).nes | No bad/overdump label | `6435b09fa6a650656b753557081202822f6612606dedd9b3842479b04309c218` | PASS |
 | M0000-000108 | Babio - Super Baby Bros (Old) (SMB1 Hack).nes | No bad/overdump label | `38cf9b7ee12a024339b2739b79961111af1059c446a14706a8c0867b81bfa2f3` | PASS |
 | M0000-000109 | Babio - Super Baby Bros (SMB1 Hack).nes | No bad/overdump label | `435ed11cc2102394ae6b23b1616fccca267be9f1a3cb90ce4c9e48781de20b8a` | PASS |
 | M0000-000110 | Background Music (PD).nes | No bad/overdump label | `e893b878eb86940ef156786de75a9544c248d0302f0c144ebee1df30eaeee0c0` | PASS |
-| M0000-000111 | Bald Mario (SMB1 Hack).nes | No bad/overdump label | `3a4f98d05e884e147b11cff80b7e8526cf0f18208b9db6ed39293cbae5155209` | INCONCLUSIVE |
+| M0000-000111 | Bald Mario (SMB1 Hack).nes | No bad/overdump label | `3a4f98d05e884e147b11cff80b7e8526cf0f18208b9db6ed39293cbae5155209` | BAD_ROM |
 | M0000-000112 | Balloon Bros (Final) (SMB1 Hack) [a1].nes | No bad/overdump label | `f51ae309d2491c2d7bec975427b3724e96b68fb93c03b5e1d02dfc4c4948c7d4` | PASS |
 | M0000-000113 | Balloon Bros (Final) (SMB1 Hack).nes | No bad/overdump label | `976f268c9c0c2772779ad5700b9a9528f202c0d78b71c0195ca6164bc04d0087` | PASS |
 | M0000-000114 | Balloon Fight (E) (GC).nes | No bad/overdump label | `9710f31e7ee204a69aaaafb6af340efec89657a245c8d402dee95daea4f8a49f` | PASS |
@@ -489,7 +502,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000139 | Balloon Mario (SMB1 Hack) [o1].nes | Overdump only | `697dccb7489a0de8c425604e4e3ca8a239d0ca576acdb003f9d5507ba606b39b` | PASS |
 | M0000-000140 | Balloon Mario (SMB1 Hack).nes | No bad/overdump label | `d805634ed5bd81227f7b31de10b8e17b197ccb1a219f36860484136335305d9f` | PASS |
 | M0000-000141 | Baltron (J) [b1].nes | Bad dump only | `e4de1643b59d228cf966f554afe5f22cd9ca68c03fa97086ac86f427fd042c6a` | PASS |
-| M0000-000142 | Baltron (J) [b2].nes | Bad dump only | `2385423bcabf243319b5251685e52e8cabc2ff94490b599340e24b461921e7e9` | INCONCLUSIVE |
+| M0000-000142 | Baltron (J) [b2].nes | Bad dump only | `2385423bcabf243319b5251685e52e8cabc2ff94490b599340e24b461921e7e9` | BAD_ROM |
 | M0000-000143 | Baltron (J) [b3].nes | Bad dump only | `0661077da5c6654dcf9f553c788ff11749681acaef6aef728a96aeffd839723b` | PASS |
 | M0000-000144 | Baltron (J) [h1].nes | No bad/overdump label | `0cf3a73e83ebdbf1514b6e45bb8de220015d49cf836a62a18e3eaa34a9cd875d` | PASS |
 | M0000-000145 | Baltron (J) [o1].nes | Overdump only | `1324dd3e7e65465ea91a33537d947b83d54f4ce3a17b0092c5ae18b29fb9a9d2` | PASS |
@@ -536,13 +549,13 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000186 | Big Nose Mario (SMB1 Hack).nes | No bad/overdump label | `f773806831a30e687b2d684803d4577475ec2370b7fc06b9bf4159d16a1d46c9` | PASS |
 | M0000-000187 | Big Racing (F-1 Hack).nes | No bad/overdump label | `654231bfb9480a709a0344d6860d674bfc8eb024588c8f32b8c43f5108c67c0f` | PASS |
 | M0000-000188 | Bigball (Arkanoid Hack).nes | No bad/overdump label | `24a701b1b96398d67a69caff7d80a9bb410e99c6c2e251464f1c3df85575549e` | PASS |
-| M0000-000189 | Bill World V0.1 by Abonetochew (PD).nes | No bad/overdump label | `2c422bbd429f3c376ec0bc5089a6edd02221a8d43fe97f463dcb3fa6cc20f497` | INCONCLUSIVE |
+| M0000-000189 | Bill World V0.1 by Abonetochew (PD).nes | No bad/overdump label | `2c422bbd429f3c376ec0bc5089a6edd02221a8d43fe97f463dcb3fa6cc20f497` | PASS |
 | M0000-000190 | Billy Bros (SMB1 Hack).nes | No bad/overdump label | `2e475d4ba37b16b55e03fa41ff1e40b8eac0c2184f8bb6d83be7c9bc38504ffd` | PASS |
 | M0000-000191 | Binary Land (J) [b1].nes | Bad dump only | `bfd2330a7b32dc56fb2de18a2960a4a75aa1cf8d2e976d2f0f0c35c3f1293c16` | PASS |
 | M0000-000192 | Binary Land (J) [o1].nes | Overdump only | `f3be9bc3f4c3d6b272b4840025e97926c436bcac4043778e4214c5b18b820d63` | PASS |
 | M0000-000193 | Binary Land (J) [p1].nes | No bad/overdump label | `ac53aec1d43cb1df681a8c657561bae3cc89bf300987cf0da262f7f2ecb40176` | PASS |
 | M0000-000194 | Binary Land (J).nes | No bad/overdump label | `eb43ceb58859a660a45bdda5357a878174bfb60543f455bb525ae62792d7c885` | PASS |
-| M0000-000195 | Bing Kuang Ji Dan Zi - Flighty Chicken (As) [b1].nes | Bad dump only | `4054fd709c78b5301629ffb3d2c536f25064c8b0e03405b42e6194ac932ab1a4` | INCONCLUSIVE |
+| M0000-000195 | Bing Kuang Ji Dan Zi - Flighty Chicken (As) [b1].nes | Bad dump only | `4054fd709c78b5301629ffb3d2c536f25064c8b0e03405b42e6194ac932ab1a4` | BAD_ROM |
 | M0000-000196 | Bird Week (J) [hM00].nes | No bad/overdump label | `a2ff1634847a2611024676b31bf86d7058553cfcc2f813e255cd11f7e5cd0557` | PASS |
 | M0000-000197 | Bird Week (J) [hM00][b1].nes | Bad dump only | `32c4fa5468928c600deae52d9a92901a27cb6048c6d040b64a75bebb61f98cdd` | PASS |
 | M0000-000198 | Bird Week (J) [hM00][b2].nes | Bad dump only | `b6d74ae0d166064ff2afcb237a18d67abef006853bcc7819837bb9c918b29146` | PASS |
@@ -569,7 +582,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000219 | Bloody Ax Bros (SMB1 Hack).nes | No bad/overdump label | `b8633b0823736c05422955a4f5baf5ed88498a9ccb156179f321be77d6fcfb10` | PASS |
 | M0000-000220 | Bloody Dagger Bros (SMB1 Hack).nes | No bad/overdump label | `a5e13c81f95c518df0eb5326d379d344388361a245101bd3a1e09169126cda5e` | PASS |
 | M0000-000221 | Bloody Kong (Donkey Kong 3 Hack).nes | No bad/overdump label | `48f12a56e8c7d32e7f81c3571922fdeb68e436eafcdbd4c373b2016986f43782` | PASS |
-| M0000-000222 | Boing! Intro by Mankeli (PD).nes | No bad/overdump label | `26378df619b93429d14e242c0ac939007628d50008f35a8a1f1971c1d53795d3` | INCONCLUSIVE |
+| M0000-000222 | Boing! Intro by Mankeli (PD).nes | No bad/overdump label | `26378df619b93429d14e242c0ac939007628d50008f35a8a1f1971c1d53795d3` | PASS |
 | M0000-000223 | Bokosuka Quest III (Hack).nes | No bad/overdump label | `a17bb6dc3552495e7cc2cc7f2ae7ecf00b0b0266dd7ae8b69c11f3f7e579ed07` | PASS |
 | M0000-000224 | Bokosuka Wars (J) (ASCII Chinese) [h1].nes | No bad/overdump label | `52b098d10c85855ce0d716caebe53d30b43d88898bf58f5c0076196cd2f13370` | PASS |
 | M0000-000225 | Bokosuka Wars (J) [h1].nes | No bad/overdump label | `d69bdd15336bf313f76e8885b289640a29d331dcfbde859c72125e4e1167ae3c` | PASS |
@@ -619,9 +632,9 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000269 | Burger Time (U) [!].nes | No bad/overdump label | `5c5295ed80c487f36b84947f41834e4e5115745976ae365d9f3eed0aee7146d0` | PASS |
 | M0000-000270 | Burger Time (U) [o1].nes | Overdump only | `69eb895d8065e347e12384dc347a51dc152683c7216296f25893f3c24993bcd5` | PASS |
 | M0000-000271 | CMC Wavy Demo (PD).nes | No bad/overdump label | `9b184e56145a01f896a99f53e095d8fc11c7135c06c71b4f742ef36fc75aed8c` | PASS |
-| M0000-000272 | Cadillac (J) [hM02][b2].nes | Bad dump only | `86f4fdfe649627e2718033c01a0f44d21af19d5dcade94bcee2efebe1b925d09` | INCONCLUSIVE |
+| M0000-000272 | Cadillac (J) [hM02][b2].nes | Bad dump only | `86f4fdfe649627e2718033c01a0f44d21af19d5dcade94bcee2efebe1b925d09` | BAD_ROM |
 | M0000-000273 | Canadian Tag Team Wrestling by RyanVG (Hack).nes | No bad/overdump label | `56b6373acf03c96c11815197bdcfe4e599a73c1afe0668909a971cc382c6f27b` | PASS |
-| M0000-000274 | Capless Mario and the Bottomless Pit (SMB1 Hack).nes | No bad/overdump label | `d30111794116a37a05170af2323061a24cf06ffef57aecab31626fca83e4490c` | INCONCLUSIVE |
+| M0000-000274 | Capless Mario and the Bottomless Pit (SMB1 Hack).nes | No bad/overdump label | `d30111794116a37a05170af2323061a24cf06ffef57aecab31626fca83e4490c` | BAD_ROM |
 | M0000-000275 | CardCaptor Sakura (Tower of Druaga Hack).nes | No bad/overdump label | `ac9a7a78f56e286dfe7b213ed2660faf8fc2ed6a101c1632285691d4e8927903` | PASS |
 | M0000-000276 | Carnage (SMB1 Hack).nes | No bad/overdump label | `83686155256233003d31cc44af232159f511d104bb41a9d142f903e895a13dc4` | PASS |
 | M0000-000277 | Censored Mario (Mario Bros Hack) [o1].nes | Overdump only | `82cc0e93c09642f1b94e0c0d49da1c30a50ef33dbbfe24289dcc6f76d572d6e9` | PASS |
@@ -659,7 +672,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000309 | Choujikuu Yousai - Macross (J) [p3].nes | No bad/overdump label | `c8505363324bf2d13a633fff4e50508faedc0e6764ac74c4ceb0043bbb817ef4` | PASS |
 | M0000-000310 | Choujikuu Yousai - Macross (J).nes | No bad/overdump label | `8e275c9e3b409fbd3dce8e64aef765d7d88d86e838bfed236e2cc2bc7954194d` | PASS |
 | M0000-000311 | Christmas 2001 Demo for the NES by Chris Covell (PD).nes | No bad/overdump label | `405cbf6365d11c0dec60ee0e8617e9d06ca4420aebd6be2dc6a1cac32c751c14` | PASS |
-| M0000-000312 | Chu Han Zheng Ba - The War Between Chu & Han (As) [b1].nes | Bad dump only | `dd65bd4299daf8281ab796ee440858c5c1747d64aad1e8c1639496c676e389f0` | INCONCLUSIVE |
+| M0000-000312 | Chu Han Zheng Ba - The War Between Chu & Han (As) [b1].nes | Bad dump only | `dd65bd4299daf8281ab796ee440858c5c1747d64aad1e8c1639496c676e389f0` | BAD_ROM |
 | M0000-000313 | Chubby Cherub (U) [o1].nes | Overdump only | `e15176f6ca5c195a976bee82c9e94cb139dfea7c5a3883da6b59ebb1cdbeb49b` | PASS |
 | M0000-000314 | Chubby Cherub (U) [o2].nes | Overdump only | `d0332e99050c72f7746c1173faf50420cc7ffa6e3a6b940e55756060dbe1aa4f` | PASS |
 | M0000-000315 | Chubby Cherub (U) [o3].nes | Overdump only | `1e6812bce6f453296d774313a488d56a56e5218fdd29c196d5ca1a7d61a3d61b` | PASS |
@@ -685,7 +698,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000335 | City Connection (J) [hM00][p1].nes | No bad/overdump label | `c8d7093d9fb81b9c816df812d53d37fbb232528592dacaf9fea98aa9764f9e58` | PASS |
 | M0000-000336 | Classic Knight (Mario Bros Hack).nes | No bad/overdump label | `517cd90b5f88dc29c6c6a2a13f09883a5cb694cf1f6ef2b93885cd274aa9d258` | PASS |
 | M0000-000337 | Cloud Bros (SMB1 Hack).nes | No bad/overdump label | `4dd55cdec5706d0931c99bc9e7a58c6da7849b6a3cd3ddc11dda311b0dddf605` | PASS |
-| M0000-000338 | Clu Clu Land (J) (FDS Hack).nes | No bad/overdump label | `e50c4f74b1a89257d774453e0697e32bff8b8969041e5b64cad0a5aa6d412a08` | INCONCLUSIVE |
+| M0000-000338 | Clu Clu Land (J) (FDS Hack).nes | No bad/overdump label | `e50c4f74b1a89257d774453e0697e32bff8b8969041e5b64cad0a5aa6d412a08` | BAD_ROM |
 | M0000-000339 | Clu Clu Land (JU) (GC).nes | No bad/overdump label | `7e8075ab0e3daac6e604a8ddaf06a10ecc941c1f94e777fefbfdad739dfbc2b5` | PASS |
 | M0000-000340 | Clu Clu Land (JU) [b1].nes | Bad dump only | `ccb6cbdb2ef39b1fabc4e499540e691140b40569826ec6a5f7c2eab791b85631` | PASS |
 | M0000-000341 | Clu Clu Land (JU) [o1].nes | Overdump only | `29b93766900196f2fcc07b84b9012f33d58787ff3372bf56bd4c193544c7764a` | PASS |
@@ -703,7 +716,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000353 | Colours Demo (PD).nes | No bad/overdump label | `a9d39e6d2d61b9dbeaa42b1e9caba00e7895d196c9822db88ca632b012eadfaa` | PASS |
 | M0000-000354 | Cosmic Wars (J) [b2][o1].nes | Both labels | `81ae25c748c009bc590deadb4d9b31630ed2bc882e19718728adbf98b46525bc` | PASS |
 | M0000-000355 | Cosmic Wars (J) [b3].nes | Bad dump only | `e59d5103178e6641ccd42e880ee8eadc8b967069f90924cc7cbd502a417f9f2a` | PASS |
-| M0000-000356 | Crap Demo Shooter by Jandar (PD).nes | No bad/overdump label | `c408c78de15a3696cb2a2a0c3f2643286e00630a08e298cbaac29e0a60443e35` | INCONCLUSIVE |
+| M0000-000356 | Crap Demo Shooter by Jandar (PD).nes | No bad/overdump label | `c408c78de15a3696cb2a2a0c3f2643286e00630a08e298cbaac29e0a60443e35` | GRAPHICS_FAIL |
 | M0000-000357 | Crappy Mario (SMB1 Hack) [a1].nes | No bad/overdump label | `4b4e31e12ef7519e4496d05875ed1b87c67c64d8d15e21b793b95d846e5d8ec4` | PASS |
 | M0000-000358 | Crappy Mario (SMB1 Hack).nes | No bad/overdump label | `8d4b175ebd376b7c46ae595b59a464cc48add84636d6d6e4dd023f5a2bbabd10` | PASS |
 | M0000-000359 | Crazy Coons in Cloud Land (SMB1 Hack).nes | No bad/overdump label | `27778ac00a6d82e9770079cec49f74016b58651045aacdd1e1b0734b5bec44c8` | PASS |
@@ -759,7 +772,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000409 | Doctor PC Jr. - Xue Si Dian Nao (As).nes | No bad/overdump label | `c4c0b3f58aa482ec5fbbc87624f19790acaac975a73db7a033812eb5b931370a` | PASS |
 | M0000-000410 | Doctor PC Jr. - Xue Si Dian Nao (Part 1) (As).nes | No bad/overdump label | `889201c900bc0611048b2e52b0669d51e86e3d654eebd9d2e7874b2c6d18a549` | PASS |
 | M0000-000411 | Doctor PC Jr. - Xue Si Dian Nao (Part 2) (As).nes | No bad/overdump label | `f062eeca9e2aec5d00c9f97eaf005c4fd6d200c5386d37e9b60fcaa276254ad0` | PASS |
-| M0000-000412 | Dokuganryuu Masamune (J) [h1].nes | No bad/overdump label | `0cffbaadab355bed6b3282eecff3c6e200d7b647dd0482970f5e8ba219501ca5` | INCONCLUSIVE |
+| M0000-000412 | Dokuganryuu Masamune (J) [h1].nes | No bad/overdump label | `0cffbaadab355bed6b3282eecff3c6e200d7b647dd0482970f5e8ba219501ca5` | BAD_ROM |
 | M0000-000413 | Donald Magic (Unl).nes | No bad/overdump label | `2fc52a60091074cc1f32a5f21b6c7fdd7183baef143cb933daa954fd59c23ddb` | PASS |
 | M0000-000414 | Donkey Kong (GC).nes | No bad/overdump label | `69de4d2ba6ad4cbc5b9f1e32b4397da6b74146fcdacb3f61ab77e0ff2f4e3978` | PASS |
 | M0000-000415 | Donkey Kong (JU) [T+Gre1.0_Lugia_13gr].nes | No bad/overdump label | `3134b54defd994f68d90d3e86e6f25f28ca60b07d0859cb186d64cefc5144f12` | PASS |
@@ -817,11 +830,11 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000467 | Dough Boy (J).nes | No bad/overdump label | `f9354a277a9d8360425cc2571d918d6af68f52e7843a7204896155fe59049200` | PASS |
 | M0000-000468 | Dr. Mario (JU) [o6].nes | Overdump only | `a2ee5a1c6a291572cc0a184d1ac807e6cdf1b8a428ef324a1cd79fa11d12cf16` | PASS |
 | M0000-000469 | Dr. Mario (JU) [p1].nes | No bad/overdump label | `89a7632d201527a87df4f49e0e7deb9d7a341cfd1dec48f6907d8da1f232ad4b` | PASS |
-| M0000-000470 | Dragon Buster II - Yami no Fuuin (J) [hFFE].nes | No bad/overdump label | `bcfc85ee72f7af0e0acd039db834cb2a0237d9438608b1517790e9a552c4e59b` | INCONCLUSIVE |
+| M0000-000470 | Dragon Buster II - Yami no Fuuin (J) [hFFE].nes | No bad/overdump label | `bcfc85ee72f7af0e0acd039db834cb2a0237d9438608b1517790e9a552c4e59b` | BAD_ROM |
 | M0000-000471 | Dragon Mario Bros (SMB1 Hack).nes | No bad/overdump label | `a7b374bb6fedda640e3214868799abe7940128c1bf1c1c4bb8b2c6a9c2293dec` | PASS |
-| M0000-000472 | Dragon Quest II (J) [b2].nes | Bad dump only | `9344b8ab1310fc48e8af6c301083779d4f6d6817bc6ed38027ac02de3673086c` | INCONCLUSIVE |
+| M0000-000472 | Dragon Quest II (J) [b2].nes | Bad dump only | `9344b8ab1310fc48e8af6c301083779d4f6d6817bc6ed38027ac02de3673086c` | BAD_ROM |
 | M0000-000473 | Dragon Warrior Mario (Hack).nes | No bad/overdump label | `2567f226e91b91a39ef97a6d10e9c7aefa923edae7ad6b459b1f866d6295354c` | PASS |
-| M0000-000474 | Dragon, The (As) [b1].nes | Bad dump only | `236581677cd3ed07e70121618cb055219c1ba7df32d749b88167a2fec2993d48` | INCONCLUSIVE |
+| M0000-000474 | Dragon, The (As) [b1].nes | Bad dump only | `236581677cd3ed07e70121618cb055219c1ba7df32d749b88167a2fec2993d48` | BAD_ROM |
 | M0000-000475 | Duck Hunt (JUE) [!].nes | No bad/overdump label | `ca0d31e6f3aa70204fa5af67803c6533851a28fa48a133e15d772d3667fa675a` | PASS |
 | M0000-000476 | Duck Hunt (JUE) [T+Dut1.0_OK Impala!].nes | No bad/overdump label | `bbe6b0c4cb9db57b722d24dcd9d8f0bd652d6c5e483ede1d0d0df080f9103ce8` | PASS |
 | M0000-000477 | Duck Hunt (JUE) [b1].nes | Bad dump only | `2423cf09f5fe21b905e4f1832e429f3f355109761b2676e6bb82aa1286615096` | PASS |
@@ -835,7 +848,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000485 | Duck Hunt (JUE) [p2].nes | No bad/overdump label | `f79ad28ffba016a61a33a5c0797aefc4f15cf8fe196b395435ed544423303e05` | PASS |
 | M0000-000486 | Duck Hunt (PC10).nes | No bad/overdump label | `dff69e330dc1539315aaa8766b15e02395e287a95adced94c2194a6520d93a44` | PASS |
 | M0000-000487 | Duck [o1].nes | Overdump only | `5c8aefc7271afa1cd7e9851e84c31ae8751b2b56a1d15e3f5567d3222b030c15` | PASS |
-| M0000-000488 | Duel, The by Bokudono (PD).nes | No bad/overdump label | `ffd2c28639c9c9ec9e5be75fa8a016a1a037e86f1743f5d657e69ee30638e2ec` | INCONCLUSIVE |
+| M0000-000488 | Duel, The by Bokudono (PD).nes | No bad/overdump label | `ffd2c28639c9c9ec9e5be75fa8a016a1a037e86f1743f5d657e69ee30638e2ec` | HARDWARE_INCOMPATIBLE |
 | M0000-000489 | EDS Mario (no title) (SMB1 Hack) [o1].nes | Overdump only | `38aa94dcaf89ddb0612ccf2415c1b6455e5a1cfa088f46761347eb22e8edb7ed` | PASS |
 | M0000-000490 | EDS Mario (no title) (SMB1 Hack).nes | No bad/overdump label | `2d27fde19e94db3896add2e630bbc42f632b5f1a03b0b873b94dad788c09d87e` | PASS |
 | M0000-000491 | EDS Mario V0.24 (SMB1 Hack).nes | No bad/overdump label | `9c504470b1d57f9b1eb349152d9770fafc211338eedb61847455f7dce3e97442` | PASS |
@@ -898,7 +911,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000548 | F-1 Race (J).nes | No bad/overdump label | `bf56e13210cfcc1fb5a998da355eb634939200f4f7b1a75fe46b272bcc3e0b0c` | PASS |
 | M0000-000549 | F-15 City War (U) [b3].nes | Bad dump only | `87325172a1da3748d47c39a92bff18005c7a7f0affc29f09b0e6fa7c7443e080` | PASS |
 | M0000-000550 | Fade to Black by Frederik Schultz & Morgan Johansson (PD).nes | No bad/overdump label | `c6b69679b71aeaba73d3d29e2a08badc448a764b56ad6dae913c863a0bbd875b` | PASS |
-| M0000-000551 | Famicom Disk System BIOS (J) [b1].nes | Bad dump only | `877422a2fe6aa8e99124d558d027073ae3d37abf109496c77d0918b8f4b5bbc4` | INCONCLUSIVE |
+| M0000-000551 | Famicom Disk System BIOS (J) [b1].nes | Bad dump only | `877422a2fe6aa8e99124d558d027073ae3d37abf109496c77d0918b8f4b5bbc4` | BAD_ROM |
 | M0000-000552 | Famicom Disk System BIOS (J).nes | No bad/overdump label | `2cbb6b4a3eaf8be95934798cedf1891b0baaef83f3797ea8fe29755c87d3dbe1` | PASS |
 | M0000-000553 | Famicom Yakyuu Han (J) [hFFE][b1].nes | Bad dump only | `38fa846b1400b2de9504f9a4a17540d3b05a5e170d0573f28a5bdbc8b45f6a06` | PASS |
 | M0000-000554 | Family BASIC (J) (V2.0a).nes | No bad/overdump label | `bb96bfedbb1096babcf905534da018ec729a0320cea869f3506203013b5c0e18` | PASS |
@@ -917,7 +930,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000567 | Field Combat (J) [o3].nes | Overdump only | `718ae76cee5fd19f7f98a5bfaed14d81a93dc2f8f45ef1e13d1c5f9c04900600` | PASS |
 | M0000-000568 | Field Combat (J) [p1].nes | No bad/overdump label | `bddf7fae46faf600644a9c23e0f49a136cb6ed1b6f085094fadecff813238c8a` | PASS |
 | M0000-000569 | Final Fantasy Bros (Mario Bros Hack).nes | No bad/overdump label | `b30e0b943f90a3b1a719763a9118996205a7ca1e28f6efcc17b45e84ab60be1e` | PASS |
-| M0000-000570 | Final Fantasy Mario (Final) (SMB1 Hack).nes | No bad/overdump label | `7b01d47e10e2dfa0fab3ec658216de6c9a7f598cd50cb3480a58ccc09b1a9f3a` | INCONCLUSIVE |
+| M0000-000570 | Final Fantasy Mario (Final) (SMB1 Hack).nes | No bad/overdump label | `7b01d47e10e2dfa0fab3ec658216de6c9a7f598cd50cb3480a58ccc09b1a9f3a` | BAD_ROM |
 | M0000-000571 | Final Fantasy Mario (Mario Bros Hack).nes | No bad/overdump label | `138c1e2fde39af1c4f7f6b24949a45b6ae8b53b8b6a3aeab73622a46415047f4` | PASS |
 | M0000-000572 | Finaly Land (Binary Land Hack).nes | No bad/overdump label | `5b2a98f6f11676039036c74cedabc7bb52d8ed34c4aab59f367a40494f3ffbc8` | PASS |
 | M0000-000573 | Fire Dragon (Unl).nes | No bad/overdump label | `5565180e70c222aca3345cea83618a04b9d0d8799ee1c2645c2ca654b223c1a0` | PASS |
@@ -946,9 +959,9 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000596 | Front Line (J) [o2].nes | Overdump only | `b5531af5b23738a3943333b198d53ab8bc584b949b3c29cc661e9f10e8415cd5` | PASS |
 | M0000-000597 | Front Line (J) [o3].nes | Overdump only | `49b6e1aa4657eba35f8aa44edc7e123f193aa129bd381f6875fea5d9c781a7f3` | PASS |
 | M0000-000598 | Front Line (J).nes | No bad/overdump label | `2aa4ee9c586079402204431e858efef2a1529195c35867ec62d9d4a6d83c8889` | PASS |
-| M0000-000599 | Fudou Myouou Den (J) [hFFE].nes | No bad/overdump label | `865543214b37ac62f3150e403024d5b8784dc654b71ea8234f6c2ddbe4efed05` | INCONCLUSIVE |
+| M0000-000599 | Fudou Myouou Den (J) [hFFE].nes | No bad/overdump label | `865543214b37ac62f3150e403024d5b8784dc654b71ea8234f6c2ddbe4efed05` | PASS |
 | M0000-000600 | GITS 2 by Sergey Ryumik (PD).nes | No bad/overdump label | `60674dc715e780f0e41ad91147cef7fa69348ead5dd9cc21f1c1f71ecf65657a` | PASS |
-| M0000-000601 | GITS by Sergey Ryumik (PD).nes | No bad/overdump label | `a795e7e0c8713cdb42a8ec6bac2041399b068977a9590313bcef280aaf02730b` | INCONCLUSIVE |
+| M0000-000601 | GITS by Sergey Ryumik (PD).nes | No bad/overdump label | `a795e7e0c8713cdb42a8ec6bac2041399b068977a9590313bcef280aaf02730b` | PASS |
 | M0000-000602 | GK-47-in-1 [p1][a1].nes | No bad/overdump label | `0330c518bf39bc4e7ccc498629f0bac85952d6c6acb902e5530747ac60ecc9b1` | PASS |
 | M0000-000603 | Galaga (E).nes | No bad/overdump label | `3b226634108b23a7769d0f21fe6d9a2653f97aa2eeb08c4c20d46cc7b0b9affd` | PASS |
 | M0000-000604 | Galaga (J) [T+Por].nes | No bad/overdump label | `3b8f1482e9bca5d9e377910f26ec3e803b667a225c25583f8cdb378828572d9c` | PASS |
@@ -1027,21 +1040,21 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000677 | Gyromite (JUE) [o1].nes | Overdump only | `71a88519088230b773f53ba899b6e757103c5b6653f1ccf46f6a261d462cee67` | PASS |
 | M0000-000678 | Gyromite (JUE).nes | No bad/overdump label | `bf1b323ba39c84b964f93127598b267ff3f16cbf99c533ae1e9b8332232b3e5b` | PASS |
 | M0000-000679 | Gyruss (U) [o2].nes | Overdump only | `478c5379bcdcfa90e3e3946db84e0cf83dc829c7069bfb681d18186d3f86aec4` | PASS |
-| M0000-000680 | Hacked Mario Bros (SMB1 Hack).nes | No bad/overdump label | `71406f1c00d3c8590f783ce3abc19fdf4005209149ff9e1be97703af300355f6` | INCONCLUSIVE |
+| M0000-000680 | Hacked Mario Bros (SMB1 Hack).nes | No bad/overdump label | `71406f1c00d3c8590f783ce3abc19fdf4005209149ff9e1be97703af300355f6` | BAD_ROM |
 | M0000-000681 | Halloween Demo (PD).nes | No bad/overdump label | `43755a692f0fb4ef8798fa99a2ff352973ee8b5285cad9d2011c6a9efb4565f8` | PASS |
 | M0000-000682 | Hammar Mario Bros (SMB1 Hack).nes | No bad/overdump label | `990b0fa17606f7d711891c2d6fd0c231a73d33f3c28b7f797df759627dc62bfc` | PASS |
-| M0000-000683 | Hammer Bros (Final) (SMB1 Hack) [b1].nes | Bad dump only | `6a7ef93110141920f710021dee284cf36b62f19270a52bfb26f0040c8826c0a1` | INCONCLUSIVE |
-| M0000-000684 | Hammer Bros (Final) (SMB1 Hack) [b2].nes | Bad dump only | `a30a429fc3c8393fe812ab872ae6328cb39d04c4898bdfca6dea136b7e0ccc66` | INCONCLUSIVE |
+| M0000-000683 | Hammer Bros (Final) (SMB1 Hack) [b1].nes | Bad dump only | `6a7ef93110141920f710021dee284cf36b62f19270a52bfb26f0040c8826c0a1` | BAD_ROM |
+| M0000-000684 | Hammer Bros (Final) (SMB1 Hack) [b2].nes | Bad dump only | `a30a429fc3c8393fe812ab872ae6328cb39d04c4898bdfca6dea136b7e0ccc66` | BAD_ROM |
 | M0000-000685 | Hammer Bros (Final) (SMB1 Hack).nes | No bad/overdump label | `747e8b72ebbd493a83962be97b26bf3469b30dcc825602d428faa50dc0aa6f00` | PASS |
-| M0000-000686 | Hansel & Gretel (SMB1 Hack).nes | No bad/overdump label | `6c630485529becf57da730923c6c8f71248261731db7f8234ea884839055a89f` | INCONCLUSIVE |
+| M0000-000686 | Hansel & Gretel (SMB1 Hack).nes | No bad/overdump label | `6c630485529becf57da730923c6c8f71248261731db7f8234ea884839055a89f` | BAD_ROM |
 | M0000-000687 | Happy Mario (Mario Bros Hack).nes | No bad/overdump label | `49f75faee81588a0f2af517c12e75ef68da668183bf6dbf5c7d8e4be8f704540` | PASS |
-| M0000-000688 | Happy Mario v1.0 (SMB1 Hack).nes | No bad/overdump label | `3308d912198b0422da389b0f21b738ab883d8a219d479cb9c13b7350d400bebd` | INCONCLUSIVE |
+| M0000-000688 | Happy Mario v1.0 (SMB1 Hack).nes | No bad/overdump label | `3308d912198b0422da389b0f21b738ab883d8a219d479cb9c13b7350d400bebd` | BAD_ROM |
 | M0000-000689 | Hayauchi Sokutei Game [p1].nes | No bad/overdump label | `ecfb1e96ec9233f278222a119ca1af2cc2c8f93e66397513cf5623777639fa66` | PASS |
 | M0000-000690 | He-Man (Kung Fu Hack).nes | No bad/overdump label | `84de9a477d771e05bfbbde3c4422c001a876bce5caabf2ebe87c74234cc2d4e2` | PASS |
 | M0000-000691 | Headless Bros (SMB1 Hack).nes | No bad/overdump label | `eb40751f63a729dbaf172224e0983c0e3c8fa306d39a613a4ae3c7f4760c3627` | PASS |
 | M0000-000692 | Headless Excitebike (Excitebike Hack).nes | No bad/overdump label | `b97ad8cc10dfb515a682dd3b2375d0a04f6b16dcbc1df7c97ceeaf6e255c0fe7` | PASS |
 | M0000-000693 | Hector 87 (J) [o2].nes | Overdump only | `f9d08f5f625d42d3ab23a48b16fc99844ce505fefbf8aff19a7ee9ea40325f79` | PASS |
-| M0000-000694 | Hissatsu Shigoto Nin (J) [b2].nes | Bad dump only | `c29ceb2189050697767409cb90a4a1fa6fb31cdea4b51547b37b4f1a0df3213f` | INCONCLUSIVE |
+| M0000-000694 | Hissatsu Shigoto Nin (J) [b2].nes | Bad dump only | `c29ceb2189050697767409cb90a4a1fa6fb31cdea4b51547b37b4f1a0df3213f` | BAD_ROM |
 | M0000-000695 | Hobbit Mario (SMB1 Hack).nes | No bad/overdump label | `6173a70871e5aef0906580ec957a326cca57cdb8c4a04388cd150224fd67fd25` | PASS |
 | M0000-000696 | Hogan's Alley (JU) [!].nes | No bad/overdump label | `63f6c2d0207e0117a96862454b92a980d0ca3a2e8c15f40fe102d1aabb955128` | PASS |
 | M0000-000697 | Hogan's Alley (JU) [b1].nes | Bad dump only | `927b1f5f1a866acaf108a9ab6dc8645934537c88182dd9295346b1870a617fed` | PASS |
@@ -1080,7 +1093,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000730 | Hyper Sports (J).nes | No bad/overdump label | `0c1ccebaba9656a91c454ca43e7cc5fff422c7dabddb1b6367f3b760e2cff529` | PASS |
 | M0000-000731 | INES Demo (PD).nes | No bad/overdump label | `379cd9e30f1191658cd970a483656c72e3c4758f2f20857e02b43d469ed980c5` | PASS |
 | M0000-000732 | Ice Climber (ASCII Chinese) (Hack).nes | No bad/overdump label | `639f7929c9a1e7fb2398999a68492f4871a251e066a2d3629280306f5026536f` | PASS |
-| M0000-000733 | Ice Climber (J) (FDS Hack).nes | No bad/overdump label | `4d6668821a2fdcafa224585a87a35ddd53ccd44f9ef7090f1888a5cb254e3e70` | INCONCLUSIVE |
+| M0000-000733 | Ice Climber (J) (FDS Hack).nes | No bad/overdump label | `4d6668821a2fdcafa224585a87a35ddd53ccd44f9ef7090f1888a5cb254e3e70` | BAD_ROM |
 | M0000-000734 | Ice Climber (JE) [b1].nes | Bad dump only | `929f104f6d5756908968c0522e814fa56d07c606ed730c27315108ab0cfdd6ed` | PASS |
 | M0000-000735 | Ice Climber (JE) [o2].nes | Overdump only | `e0ebc2261e05057b558ae2711700680f4c0b3a7313e125da674f77847325cf47` | PASS |
 | M0000-000736 | Ice Climber (JE).nes | No bad/overdump label | `d230a7febf7e639760b6088c2b38cf70686ed64d66974ad94fd5fcd5c0a3f50f` | PASS |
@@ -1091,7 +1104,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000741 | Ice Climber (U) [o2].nes | Overdump only | `1abcabeeb28f13260aeb70d9f8d71f892f3c926bf78a7f53de154e5b723455b6` | PASS |
 | M0000-000742 | Ice Climber MacBee (Hack).nes | No bad/overdump label | `c76c66399a53baf060932d77bf71eabcf2cf00711dbc4dc756731f4afc1cc721` | PASS |
 | M0000-000743 | Ice Hockey (As).nes | No bad/overdump label | `5f5a5bc19011a29b623e70b21540ec946b544674869baa138aa7c4a544baab97` | PASS |
-| M0000-000744 | Ice Hockey (J) (FDS Hack).nes | No bad/overdump label | `34a4eb4ca459f55d213b379af073b5e4cd2e323ce2354d609750b656344a7b36` | INCONCLUSIVE |
+| M0000-000744 | Ice Hockey (J) (FDS Hack).nes | No bad/overdump label | `34a4eb4ca459f55d213b379af073b5e4cd2e323ce2354d609750b656344a7b36` | BAD_ROM |
 | M0000-000745 | Ice Hockey (U) [!].nes | No bad/overdump label | `3ea8ec4486efc6c925704177505b957895171066cea2d4d80527798b23330bd3` | PASS |
 | M0000-000746 | Ice Hockey (U) [T+Dut1.1_Ok Impala!].nes | No bad/overdump label | `49b88f606497ca40f0fe7571602422f894979635d28e4c31acc21fb1b35e0ab9` | PASS |
 | M0000-000747 | Ice Hockey (U) [T+Swe1.0_TheTranslator].nes | No bad/overdump label | `f9135df94fffe33c4176f68dda09401059735a916b5d296d89584dc5c73df390` | PASS |
@@ -1120,7 +1133,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000770 | Jail Bait (Pac-Man Hack).nes | No bad/overdump label | `f4454fc08982c4788729dad1314c6b2dc59116e8c0af31b20f00480da80d8781` | PASS |
 | M0000-000771 | Jajamaru Gekimaden - Maboroshi no Kinmajou (J) [hFFE].nes | No bad/overdump label | `4fbc91e2ca581752e2811891ab9d55acae8db0742fcf458d9dbb7945d4c0bcce` | INCONCLUSIVE |
 | M0000-000772 | Jajamaru no Daibouken (J) [b2].nes | Bad dump only | `d41e2c1d8ec59d0cbf619eb1f8caa9a6b561f43a6ed6fd10123e67f931796d45` | PASS |
-| M0000-000773 | Jarinko Chie - Bakudan Musume no Shiawase Sagashi (J) [hFFE].nes | No bad/overdump label | `1e6d495b4e79ac92151e6655585e08836f78a4db63b34797a3c6086857b82197` | INCONCLUSIVE |
+| M0000-000773 | Jarinko Chie - Bakudan Musume no Shiawase Sagashi (J) [hFFE].nes | No bad/overdump label | `1e6d495b4e79ac92151e6655585e08836f78a4db63b34797a3c6086857b82197` | PASS |
 | M0000-000774 | Jedi Mario Bros (SMB1 Hack) [o1].nes | Overdump only | `5c8713633134b2cdc46a74e300bed10e3737e1dd1e0a7302ccb6ad25a359d40c` | PASS |
 | M0000-000775 | Jedi Mario Bros (SMB1 Hack).nes | No bad/overdump label | `096adb01fbc4e11016dbbb6fbd59f20f33302ce629661d21c2a93700e34313e7` | PASS |
 | M0000-000776 | Jeopardy! (U) [o1].nes | Overdump only | `980ae5125a17e1132fd016e1b96ea69817298a2aa2130501ccf3081850fb3652` | PASS |
@@ -1136,7 +1149,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000786 | Joust (J).nes | No bad/overdump label | `1e4f22eebd26311298f4880eb17fe75af5e45fc95e8f749ec97032437cf3e00f` | PASS |
 | M0000-000787 | Joust More (Balloon Fight Hack).nes | No bad/overdump label | `aa98bf84b03bd07b38b4f335397905642e01e4fe2a5e4d92facbedc8cfb3fd59` | PASS |
 | M0000-000788 | Joypad Test Cartridge (U).nes | No bad/overdump label | `dd64415bfddb17e9c284cdf3f99bb4eb9c468a6ef509cebe8a5f68856ef5fb51` | PASS |
-| M0000-000789 | Jumpy Demo (PD).nes | No bad/overdump label | `caefffc990a2786e68943d091065108fe0b5972cfce8700601d56ff90755105b` | INCONCLUSIVE |
+| M0000-000789 | Jumpy Demo (PD).nes | No bad/overdump label | `caefffc990a2786e68943d091065108fe0b5972cfce8700601d56ff90755105b` | HARDWARE_INCOMPATIBLE |
 | M0000-000790 | Junk Demo (PD).nes | No bad/overdump label | `6a21ce50cf80bbc04b41ef15470f2c30f4e535ba6588edc3c2e571b4e9cecca2` | PASS |
 | M0000-000791 | Kamakaze (SMB1 Hack) [a1].nes | No bad/overdump label | `0516ac2ccdee66dcd19b535fbacc8e373c590bff4d0031ef654e05876818c8ba` | PASS |
 | M0000-000792 | Kamikaze Mario DX Regular Edition (SMB1 Hack).nes | No bad/overdump label | `d9e0b11303ef3d6a5d1a3a66f65b4808090a7eeada988f8f40c78cec9c292c9a` | PASS |
@@ -1209,7 +1222,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000859 | Lode Runner (U) [o3].nes | Overdump only | `cb90a4b257e36f8ec798aba1348d9dcc2162297bd2b29e5e3caad7fc5a8620a1` | PASS |
 | M0000-000860 | Lode Runner (U).nes | No bad/overdump label | `fab50c2e96710ca620710e719c72bbd2ef71cd854f8b2ae1348314bc10d421d9` | PASS |
 | M0000-000861 | Loony Pool (Lunar Ball Hack).nes | No bad/overdump label | `83789c5312c0c4a2dc4f434e526362e64187263f33cdec32a6c37c980f370bcb` | PASS |
-| M0000-000862 | Lost Levels 2, The (V03-07-2000) (SMB1 Hack).nes | No bad/overdump label | `ea0d71f810b00903ba6fdfa57d2352d886fca6686993396ea88551e2af1135c4` | INCONCLUSIVE |
+| M0000-000862 | Lost Levels 2, The (V03-07-2000) (SMB1 Hack).nes | No bad/overdump label | `ea0d71f810b00903ba6fdfa57d2352d886fca6686993396ea88551e2af1135c4` | BAD_ROM |
 | M0000-000863 | Lot Lot (J) [a1].nes | No bad/overdump label | `c225d20c07d0a07caaffdeac04bdced823cf63dfd0afe30d02e855c8ec70e384` | PASS |
 | M0000-000864 | Lot Lot (J) [o1].nes | Overdump only | `8ba2ee164818689cdfb478b61c4a1800b9ac1832525bdf66f8a779d5124a8a36` | PASS |
 | M0000-000865 | Lot Lot (J) [o2].nes | Overdump only | `3a2fc220acb91874ff399b2dc21d3d6811e33c6e4d3b0ba0d2b498b545350940` | PASS |
@@ -1252,7 +1265,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000902 | M.U.S.C.L.E. (U) [o5].nes | Overdump only | `3d7abd3096f7cece201216c5b0ee6e124354789c7b00592ca4d5258b5ce0db2a` | PASS |
 | M0000-000903 | M.U.S.C.L.E. (U).nes | No bad/overdump label | `d3da17f2b67d517e4d519659407d6f0e3cd7a2a4d89d31da6bb2727afce798dd` | PASS |
 | M0000-000904 | M82 Game Selectable Working Product Display (E).nes | No bad/overdump label | `cfbb19f38caf87f428db6dac23cc423f4c6b1c3823a5eca29977adbfb009dcec` | PASS |
-| M0000-000905 | MMX Demo (PD).nes | No bad/overdump label | `0747fa7e9e0c0f17298dc6195517d5c28357452eed9fe4000014867c51e82ba0` | INCONCLUSIVE |
+| M0000-000905 | MMX Demo (PD).nes | No bad/overdump label | `0747fa7e9e0c0f17298dc6195517d5c28357452eed9fe4000014867c51e82ba0` | PASS |
 | M0000-000906 | Mac OS Demo (Large) (PD).nes | No bad/overdump label | `b74c5e7ae117a073468c0b69c783a8c41b740a30e70bd351c1bc8d0bcc013684` | PASS |
 | M0000-000907 | Mac OS Demo (Small) (PD).nes | No bad/overdump label | `d92526c3392bf9990b777668a3b2afc2b4ece65c2cfbf7149530311ffaa4472d` | PASS |
 | M0000-000908 | Mach Rider (E) [!].nes | No bad/overdump label | `fae92fe9dbe0e5f9316a665cc1a54dbb3496351b7eb6ee7ee166faf095c49804` | PASS |
@@ -1265,7 +1278,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000915 | Mach Rider (JU).nes | No bad/overdump label | `5f5eed369feff243f01c9357784f6c61d81ceb6b870e41681ba2662c578c37b3` | PASS |
 | M0000-000916 | Magic Jewelry (As) [a1].nes | No bad/overdump label | `55c54849c6498da8cb1587f81b39a69f5d3dfae1a79e5b0df586238324754319` | PASS |
 | M0000-000917 | Magic Jewelry (As).nes | No bad/overdump label | `2a780eff6134c3952e31aec0bde3ab26f6dfb331869c97e59c77448458d363e1` | PASS |
-| M0000-000918 | Magic John (J) [b1].nes | Bad dump only | `bd39c708823ddd270ff4a6ba875bdbce384e70294640c140b9bcc45d9ee99839` | INCONCLUSIVE |
+| M0000-000918 | Magic John (J) [b1].nes | Bad dump only | `bd39c708823ddd270ff4a6ba875bdbce384e70294640c140b9bcc45d9ee99839` | BAD_ROM |
 | M0000-000919 | Magic Mathematics (Sachen) [!].nes | No bad/overdump label | `c08ab02e642841480bfb526ad326dff1e171757637a822689f7fd1bcf52bcd84` | PASS |
 | M0000-000920 | Magmax (J) [p1].nes | No bad/overdump label | `5941ac0c4f861a3fe880cd727c900933b9843e82e74e46b5081d29ea9a04ee0f` | PASS |
 | M0000-000921 | Magmax (J).nes | No bad/overdump label | `416391c7073360b3c5a1a4f3b6629688eef2c9a0314bfa6c0db68ae655e7b181` | PASS |
@@ -1301,7 +1314,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000951 | Mappy (J) [p1][T+Chi1.0].nes | No bad/overdump label | `298a1bb80cd930d49fa27b6004e7f5d46a5005ddd10ee1ccf3a13d4077fc2c5e` | PASS |
 | M0000-000952 | Mappy (J) [p1][o1].nes | Overdump only | `712ed568f92220573431ec759f31c15857e73dbdbad1c88091655b452ab94a12` | PASS |
 | M0000-000953 | Marathon (Excitebike Hack).nes | No bad/overdump label | `895d7dd996a06f50c2f13c183b8ae2eef5b1f5fb5d0b679f3e8b3672f0e7a605` | PASS |
-| M0000-000954 | Marc McGuire Bros (SMB1 Hack).nes | No bad/overdump label | `e430f4b68ffe7fdd1748bc593753636120092e26160e7f1ad4fb3083646133fc` | INCONCLUSIVE |
+| M0000-000954 | Marc McGuire Bros (SMB1 Hack).nes | No bad/overdump label | `e430f4b68ffe7fdd1748bc593753636120092e26160e7f1ad4fb3083646133fc` | BAD_ROM |
 | M0000-000955 | Maria Mario (Chinese SMB1 Hack).nes | No bad/overdump label | `5f5721d5c5eb77d58e8bcc4857e984121508154d9ff73281746031b00a66fb8f` | PASS |
 | M0000-000956 | Maria Sisters (Mario Bros Hack).nes | No bad/overdump label | `afade27bbcc7079c5cd79b775726c587ef738a2997451669d1f09e669ccac7ad` | PASS |
 | M0000-000957 | Maria's Golf (Hack) (JU) [o1].nes | Overdump only | `ad873fa30d3ffe76b212eb588c35493b4f6671eab4b166454450fa5cc60be23a` | PASS |
@@ -1309,11 +1322,11 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-000959 | Mario 15 (SMB1 Hack).nes | No bad/overdump label | `37e7e24cbc3361f64ce19948585cd9964b15d71e38c8495fc75f3ed0f54dad4e` | PASS |
 | M0000-000960 | Mario 2000 (SMB1 Hack).nes | No bad/overdump label | `a2adea597df41741ed5983cb61ede08f4e7d06f61bdf05ece5e11ef13c070c73` | PASS |
 | M0000-000961 | Mario 2001 (SMB1 Hack) [a1].nes | No bad/overdump label | `b3d1d91cb83794e48dd0d302041aa1beaca054f3c03ee3f22d9cf8c282345ca4` | PASS |
-| M0000-000962 | Mario 2001 (SMB1 Hack).nes | No bad/overdump label | `f87e97ef2f0a19a070163ac51ef370db10986f1c92c2d8c5c6fe989d740bd99f` | LOAD_FAIL |
+| M0000-000962 | Mario 2001 (SMB1 Hack).nes | No bad/overdump label | `f87e97ef2f0a19a070163ac51ef370db10986f1c92c2d8c5c6fe989d740bd99f` | BAD_ROM |
 | M0000-000963 | Mario 97 (SMB1 Hack) [o1].nes | Overdump only | `bbf9e4c6056614640a75c20c08933d67f8cd1b169a3e0a9417ff450918ea39f6` | PASS |
 | M0000-000964 | Mario 97 (SMB1 Hack).nes | No bad/overdump label | `5561da362097f838449e04a065a8443b4b0d4c66dcea1ef56462a7d0ca41f560` | PASS |
 | M0000-000965 | Mario 98 (SMB1 Hack).nes | No bad/overdump label | `8a23f6895e18cc3b6747181b67b0e74cc1bf4f979e576d770177245ef76b3aca` | PASS |
-| M0000-000966 | Mario Ball (SMB1 Hack).nes | No bad/overdump label | `f8287ef111d5181334f61012c9f85eef552d95dddc174793c389b3b4f4ffad8e` | INCONCLUSIVE |
+| M0000-000966 | Mario Ball (SMB1 Hack).nes | No bad/overdump label | `f8287ef111d5181334f61012c9f85eef552d95dddc174793c389b3b4f4ffad8e` | BAD_ROM |
 | M0000-000967 | Mario Blackman (SMB1 Hack) [o1].nes | Overdump only | `828c325b93477a31d8b36c56747035fa6ec6562d41c1bc51640f981586a3fb28` | PASS |
 | M0000-000968 | Mario Blackman (SMB1 Hack) [o2].nes | Overdump only | `2c6eda9c5e116ddf4321501bacc7e8d8023df5150669436f4ea3d335ff69f057` | PASS |
 | M0000-000969 | Mario Blackman (SMB1 Hack).nes | No bad/overdump label | `487d76c1cc1c56a0266f6905ed13c650fd90759cc9664662b273ec30cbc59a93` | PASS |
@@ -1369,11 +1382,11 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001019 | Mario Rage (SMB1 Hack).nes | No bad/overdump label | `9853cea3e67ff7ceb496332ee099648b180be89683677a3d49039f2a53066fa7` | PASS |
 | M0000-001020 | Mario Runner [p1].nes | No bad/overdump label | `e3acae55b11a21c3e23cc3fa262ccfe653d1f431b07d9bbfecf1f41efa7b81a5` | PASS |
 | M0000-001021 | Mario Spy Vs Spy (Hack).nes | No bad/overdump label | `8a7f54d4f623d6eacc1d967a1e5f72f6eb6f671b768dc50e203711b7d0c4f686` | PASS |
-| M0000-001022 | Mario Tank & Sub (SMB1 Hack).nes | No bad/overdump label | `6d0d5554b0d3a2f91d753c82866d59fba6c35c158874bb008e901a3c325a2e40` | GRAPHICS_FAIL |
+| M0000-001022 | Mario Tank & Sub (SMB1 Hack).nes | No bad/overdump label | `6d0d5554b0d3a2f91d753c82866d59fba6c35c158874bb008e901a3c325a2e40` | PASS |
 | M0000-001023 | Mario Tokes A Doobie (SMB1 Hack).nes | No bad/overdump label | `9a75c48b6eb011b9eb10ee8253b2f4222b2ffb9752ee9579d00e50d5095272b2` | PASS |
-| M0000-001024 | Mario W-256 (SMB1 Hack) [b1].nes | Bad dump only | `8be7504ae97d3c8f062561530a8fa31669b5cc96f2fc7efe918e21b274031051` | INCONCLUSIVE |
+| M0000-001024 | Mario W-256 (SMB1 Hack) [b1].nes | Bad dump only | `8be7504ae97d3c8f062561530a8fa31669b5cc96f2fc7efe918e21b274031051` | BAD_ROM |
 | M0000-001025 | Mario W-256 (SMB1 Hack) [b2].nes | Bad dump only | `28aced60d57b7288ddf67a2a7c23101cfea908d22cb9f868b79fcafffcef6a6c` | PASS |
-| M0000-001026 | Mario W-256 (SMB1 Hack) [b3].nes | Bad dump only | `c8073aec9ecee9d207af95cc50fda7f7c4b4fad97d4231e6b0007246d304435c` | INCONCLUSIVE |
+| M0000-001026 | Mario W-256 (SMB1 Hack) [b3].nes | Bad dump only | `c8073aec9ecee9d207af95cc50fda7f7c4b4fad97d4231e6b0007246d304435c` | BAD_ROM |
 | M0000-001027 | Mario W-256 (SMB1 Hack).nes | No bad/overdump label | `d6449f26baba00d7c114216885fddf0d330ce654535c82cf3e131731ce9768cf` | PASS |
 | M0000-001028 | Mario Wish All (SMB1 Hack).nes | No bad/overdump label | `9148c9cdea19b53696c0d361dec89253ae8e63806d3b1a67c48782b3dee67c6d` | PASS |
 | M0000-001029 | Mario ZZT (SMB1 Hack).nes | No bad/overdump label | `c384744e37b6b78638e300b75c9a698d28a13394b77c7356281f514de06171f3` | PASS |
@@ -1389,7 +1402,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001039 | Mario in Space (Galaga Hack).nes | No bad/overdump label | `60dd6504418776c46e0575aaadb5f586263291bf1cc5ffda6a4420a4ca8ac6a7` | PASS |
 | M0000-001040 | Mario!bros (Dokokalki Hack).nes | No bad/overdump label | `bf512240f97e16db30582c2ea3be729064e6aab0452f5fa22b09acd7d0385e19` | PASS |
 | M0000-001041 | Mario's Adventure (SMB1 Hack).nes | No bad/overdump label | `fd707d51808d68dc52fc75685c5b06dc2146bafb80461c769520828573842046` | PASS |
-| M0000-001042 | Mario's Castle (SMB1 Hack).nes | No bad/overdump label | `369db1338ee3be44f6c115df3a3e064dfd33f2d6c9440f587206ad4661548262` | INCONCLUSIVE |
+| M0000-001042 | Mario's Castle (SMB1 Hack).nes | No bad/overdump label | `369db1338ee3be44f6c115df3a3e064dfd33f2d6c9440f587206ad4661548262` | BAD_ROM |
 | M0000-001043 | Mario's Hood (SMB1 Hack).nes | No bad/overdump label | `e23eed67b143711d967092a7475a7cf0df80edda04c91f0c9baa354dcbca9449` | PASS |
 | M0000-001044 | Mario's Moon Adventure (SMB1 Hack).nes | No bad/overdump label | `f103fcbe3795412c7d4d153db089555ed883e21d85e29e316f5c2ae6ae26a4e0` | PASS |
 | M0000-001045 | Mario's Stoneage Adventure (SMB1 Hack) [a1].nes | No bad/overdump label | `c58966a556f3950d4773bba0f37c4c08959bd543eb57ddc3efd67d4048d18d00` | PASS |
@@ -1442,14 +1455,14 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001092 | Monk Warriors (SMB1 Hack).nes | No bad/overdump label | `e0163884993a5220efc53388dbf9af18cf26388c69ea39137f039e4362c4017d` | PASS |
 | M0000-001093 | Monster Bros (SMB1 Hack).nes | No bad/overdump label | `656c02dfc778042d8f5da370baa5c12fc18b46a2bcd962b4021f427a359c20f0` | PASS |
 | M0000-001094 | Mortal Kombat Bros (SMB1 Hack) [a1].nes | No bad/overdump label | `5c6388979efe07cf96343474c200cc62d78d1891d20752c5121bb6679622b750` | PASS |
-| M0000-001095 | Mortal Kombat Bros (SMB1 Hack) [a2].nes | No bad/overdump label | `e37975e8bce0d43725b253bea127375e036d31f2415358d3d119639c9123f958` | INCONCLUSIVE |
+| M0000-001095 | Mortal Kombat Bros (SMB1 Hack) [a2].nes | No bad/overdump label | `e37975e8bce0d43725b253bea127375e036d31f2415358d3d119639c9123f958` | BAD_ROM |
 | M0000-001096 | Mortal Kombat Bros (SMB1 Hack).nes | No bad/overdump label | `652ae9bc3528beb5d5383691b3ef962b23ac096cf31fb4b4dfd88876842ab1f2` | PASS |
 | M0000-001097 | Mosquito (Galaga Hack).nes | No bad/overdump label | `132b06e2c53df95bfe95e0ec0ad2adcec1c7857d1ade86f2ef6aaa880466cbe1` | PASS |
 | M0000-001098 | Mother Fucker Bros (SMB1 Hack) [b1].nes | Bad dump only | `1d8dad3b6d55b299a2ea2e99247c40812d81a6a6ce1eb3ce37499d8c666e4361` | PASS |
 | M0000-001099 | Motion Demo (PD).nes | No bad/overdump label | `3d9fca4dbc4a942dd52f46d9d8e062ce98e9487b331b1eeb09400052ff078c64` | PASS |
 | M0000-001100 | Motor (Excitebike Hack) [o1].nes | Overdump only | `bbf4d7df29521750b510a01db83f263dec105518fc9864ee08c534cec613746d` | PASS |
-| M0000-001101 | Mouser (Beta 1.0) (PD) [a1].nes | No bad/overdump label | `6f60fdb4aac370edbdb90501ac2021b11330b427dd47f7ec2170318ccf3e43ee` | INCONCLUSIVE |
-| M0000-001102 | Mouser (Beta 1.0) (PD).nes | No bad/overdump label | `40bf806b2cf9021b8d6f4ae5a367fd5d6d94780010af4077c4409d789c425c37` | INCONCLUSIVE |
+| M0000-001101 | Mouser (Beta 1.0) (PD) [a1].nes | No bad/overdump label | `6f60fdb4aac370edbdb90501ac2021b11330b427dd47f7ec2170318ccf3e43ee` | PASS |
+| M0000-001102 | Mouser (Beta 1.0) (PD).nes | No bad/overdump label | `40bf806b2cf9021b8d6f4ae5a367fd5d6d94780010af4077c4409d789c425c37` | GRAPHICS_FAIL |
 | M0000-001103 | Mr. Happyface (Ms Pac-Man Hack) [a1].nes | No bad/overdump label | `64055f7d4a012e9a29dc2e9a140609b406bcbe97363f827c8bfa36196191a559` | PASS |
 | M0000-001104 | Mr. Happyface (Ms Pac-Man Hack).nes | No bad/overdump label | `a40d57fd458a716e1b628f3d56a35c8c3ed083f4f60c475c8de967317640cdc0` | PASS |
 | M0000-001105 | Mr. Men (Dig Dug II Hack).nes | No bad/overdump label | `0bc1d59b66644b183e88719ab13bcce447957451b1f243de6dd414f6e38da6c7` | PASS |
@@ -1473,7 +1486,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001123 | NES Tutor 101 (PD).nes | No bad/overdump label | `aaa10368d817b41fce7ff1e49cb9ad96434fc90caf94a80c9c1d7fd878df8186` | PASS |
 | M0000-001124 | NESA Audio Player - Little Nemo Sample (PD).nes | No bad/overdump label | `2ab1dd2f013536691d4d8f92b0e7dd30c1c42cf1006fd76e9cd3e1dec53eef1c` | PASS |
 | M0000-001125 | NESA Audio Player - Times of Lore (PD).nes | No bad/overdump label | `870ce576d447faa58d936aa3406a9c55dda5033b56097a66f454e27ca5cbd793` | PASS |
-| M0000-001126 | NESmas '03 by Mic (PD).nes | No bad/overdump label | `12dff501f3fcfa6f6cc60e73b46521d9ce86377c35fd3630124707102f368e99` | INCONCLUSIVE |
+| M0000-001126 | NESmas '03 by Mic (PD).nes | No bad/overdump label | `12dff501f3fcfa6f6cc60e73b46521d9ce86377c35fd3630124707102f368e99` | BAD_ROM |
 | M0000-001127 | NEStress (PD) [a1].nes | No bad/overdump label | `971783427c1c52fcffb93c79a6962b165d4b6859fd6accc44ba78958a1f3c09b` | PASS |
 | M0000-001128 | NEStress (PD).nes | No bad/overdump label | `36b3e71d427d61a10d30842b1de8ec09d9696faaf2e56641fce273a4821fbfe0` | PASS |
 | M0000-001129 | NTF2 Test Cart (PD).nes | No bad/overdump label | `52d8a51b049d4331fde0a9b7457c0a30bf6621a8029bfbb5fdc27c625729fde5` | PASS |
@@ -1503,7 +1516,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001153 | Ninja Kun (J).nes | No bad/overdump label | `0e4346176a1be89b464892e8ad07b86aba199f9f9a4feb551db0520217714ec8` | PASS |
 | M0000-001154 | Ninja Kun - Ashura no Shou (J) [o3].nes | Overdump only | `9e3a2accd0554c8931871fed3ca04e55ff058034e7def1289071a93603c8e8f9` | PASS |
 | M0000-001155 | Ninja Mario (SMB1 Hack).nes | No bad/overdump label | `c5bd09bde7a376aa42bf782bff6f1da7f8c517602909dd3ff18306735f9d5f39` | PASS |
-| M0000-001156 | Nintendo Test Cart (U) [b1].nes | Bad dump only | `b4c046a8bb30077e33968c3463070d73564af9978584ebfd3c367c9f89965f16` | INCONCLUSIVE |
+| M0000-001156 | Nintendo Test Cart (U) [b1].nes | Bad dump only | `b4c046a8bb30077e33968c3463070d73564af9978584ebfd3c367c9f89965f16` | BAD_ROM |
 | M0000-001157 | Nishimura Kyoutarou Mystery - Blue Train Satsujin Jiken (J) [b1].nes | Bad dump only | `9325844bd3c095b6bfba77d01738ebb29edc0618866adabdc2944aaae41f491d` | PASS |
 | M0000-001158 | No Moustache Mario (SMB1 Hack).nes | No bad/overdump label | `6bcdce9e656c66a809fbd0c9fcfdb633dd3d6ec213f1e300bf9bf6999efbe78d` | PASS |
 | M0000-001159 | Nuts & Milk (J) [o1].nes | Overdump only | `dbfc00ea88f01ff87bd2f08243b7ef9aacff0877b08abf1c1b4257f4595a679f` | PASS |
@@ -1524,19 +1537,19 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001174 | Optimus Minor (Donkey Kong Jr Hack).nes | No bad/overdump label | `6cfd0afbc537ccdaef49bf98d5dbdaadefead3ce5b40f109d5aa3ccf49458c19` | PASS |
 | M0000-001175 | Osama Hunt (Duck Hunt Hack).nes | No bad/overdump label | `53086145d5dd0b7cd5a570bc3e83e8b8a9e3ea9dccb9843a91e7d3ac42515b91` | PASS |
 | M0000-001176 | Othello (HES) [p1].nes | No bad/overdump label | `eafb69b0e47ee1e6ed7e5d28f0ef9afb7d481786e475940c207558f3a9255d5f` | PASS |
-| M0000-001177 | Othello (J) (FDS Hack).nes | No bad/overdump label | `24293bf81984dc8c9b501433b98ef359e5777b8b25754a834e0385a2474782b0` | GRAPHICS_FAIL |
+| M0000-001177 | Othello (J) (FDS Hack).nes | No bad/overdump label | `24293bf81984dc8c9b501433b98ef359e5777b8b25754a834e0385a2474782b0` | BAD_ROM |
 | M0000-001178 | Othello (U) [o1].nes | Overdump only | `3daaf8cf38ca1bc2c8bc0c7b381ca922a33e501f5ea1db2aaea1eb5bedf068ff` | PASS |
 | M0000-001179 | Othello (U).nes | No bad/overdump label | `5b580ee1be7ae8a4b6a47088390912b3139162b138a2ceea5201b70f6afbc3c9` | PASS |
-| M0000-001180 | Our Demo (PD).nes | No bad/overdump label | `bacf87a0b1e784b281ab0739888febf74bbdd79008b228d43e0d01411336f0bf` | INCONCLUSIVE |
-| M0000-001181 | Our Demo NEW1 (PD).nes | No bad/overdump label | `f39690a841aa1f819bae562ba24093b2548ec8d7baa49379f0b669aa6221a2db` | INCONCLUSIVE |
-| M0000-001182 | Our Demo NEW2 (PD).nes | No bad/overdump label | `ec3fd26ca5644585603c37f586f299e545fd714a65e39123f90eaf8abd072e2e` | INCONCLUSIVE |
-| M0000-001183 | Our Demo NEW3 (PD).nes | No bad/overdump label | `b4495d38aab0f1a3837a7f12c67a3b708656d2f96686171451ef156f78e50a73` | INCONCLUSIVE |
+| M0000-001180 | Our Demo (PD).nes | No bad/overdump label | `bacf87a0b1e784b281ab0739888febf74bbdd79008b228d43e0d01411336f0bf` | PASS |
+| M0000-001181 | Our Demo NEW1 (PD).nes | No bad/overdump label | `f39690a841aa1f819bae562ba24093b2548ec8d7baa49379f0b669aa6221a2db` | PASS |
+| M0000-001182 | Our Demo NEW2 (PD).nes | No bad/overdump label | `ec3fd26ca5644585603c37f586f299e545fd714a65e39123f90eaf8abd072e2e` | PASS |
+| M0000-001183 | Our Demo NEW3 (PD).nes | No bad/overdump label | `b4495d38aab0f1a3837a7f12c67a3b708656d2f96686171451ef156f78e50a73` | PASS |
 | M0000-001184 | Overflow Test (PD).nes | No bad/overdump label | `a9c16cf0afbdc3b364be7df8e396e99d2a1ccbf62932b324d78a030636599270` | PASS |
 | M0000-001185 | PCM Demo (PD).nes | No bad/overdump label | `33220ac0d2c33c8a349f6fe63f7bf4f3d64035672a4fc366502d9ab88a308da0` | PASS |
 | M0000-001186 | PICLoading (PD).nes | No bad/overdump label | `d2cd031a9b7edeb46fc44b3f5a9ed42281fa3030f6a02c980c3e39922dc1ee62` | PASS |
 | M0000-001187 | PICUnreal (PD).nes | No bad/overdump label | `39bee8c3810cf6eed05736668bf96343dd92cf9ffa51deb172b87a138e944654` | PASS |
 | M0000-001188 | PICWindows (PD).nes | No bad/overdump label | `0bf013e889e2d5f4be51e594ec34f3c3192efbd80395c167ce9e3e5e57dc1e0a` | PASS |
-| M0000-001189 | Paaman - Enban wo Torikaese!! (J) [b1].nes | Bad dump only | `38a8dd8d296ff5adb49e2cfd9d3af10d48b176a68cf33069f3f3c6c6b9bb8a9a` | INCONCLUSIVE |
+| M0000-001189 | Paaman - Enban wo Torikaese!! (J) [b1].nes | Bad dump only | `38a8dd8d296ff5adb49e2cfd9d3af10d48b176a68cf33069f3f3c6c6b9bb8a9a` | BAD_ROM |
 | M0000-001190 | Pac Pac Land (Clu Clu Land Hack).nes | No bad/overdump label | `a69b9b22189c039da3c62e6c026dffc009510aacce1e7ca143b43114185a5ad9` | PASS |
 | M0000-001191 | Pac Quest (Donkey Kong Hack) [o1].nes | Overdump only | `b415420fb4938e9ab51fe0a05781a9fa07e54ff7c4a779cd563357396cdae78c` | PASS |
 | M0000-001192 | Pac-Land (J) [p1].nes | No bad/overdump label | `80a98b8fffda2c81f3b30641390fa72c46fceebaf91302843746a4ca84821883` | PASS |
@@ -1567,9 +1580,9 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001217 | Pachi Com (J).nes | No bad/overdump label | `ae3f4805479af500d41a6d3d9f4cc480a0a5d828fa6e02773e9e5704341f6756` | PASS |
 | M0000-001218 | Palamedes (J) [p1].nes | No bad/overdump label | `ebdce06184f43cd93daa13f5f50b4c90800157ca76a7ea619a4cf8585136c5e9` | PASS |
 | M0000-001219 | Paperboy (U) [p1][o1].nes | Overdump only | `bbbb4e413d3c2bfbaff79e3616bda8e400777b644f47d5c5f676a05c57e016f0` | PASS |
-| M0000-001220 | PasoFami Demo 2 (TwinBee) (PD).nes | No bad/overdump label | `3341e1506174087e2f67b80ba6030af92c17093363d2ce24ccd14ff49e255215` | INCONCLUSIVE |
-| M0000-001221 | Peach & Daisy - The Royal Quest (Alpha) (SMB1 Hack) [o1].nes | Overdump only | `ee2d86fddf2dc04f8dd6b4d8158c1bf3cd2d2216f6119c039002634451a49411` | INCONCLUSIVE |
-| M0000-001222 | Peach & Daisy - The Royal Quest (Alpha) (SMB1 Hack).nes | No bad/overdump label | `dacdfeb8d9289f816a01b33b400604dd6bb6b8922ec8c03413e56f59c2c34a8c` | INCONCLUSIVE |
+| M0000-001220 | PasoFami Demo 2 (TwinBee) (PD).nes | No bad/overdump label | `3341e1506174087e2f67b80ba6030af92c17093363d2ce24ccd14ff49e255215` | GRAPHICS_FAIL |
+| M0000-001221 | Peach & Daisy - The Royal Quest (Alpha) (SMB1 Hack) [o1].nes | Overdump only | `ee2d86fddf2dc04f8dd6b4d8158c1bf3cd2d2216f6119c039002634451a49411` | PASS |
+| M0000-001222 | Peach & Daisy - The Royal Quest (Alpha) (SMB1 Hack).nes | No bad/overdump label | `dacdfeb8d9289f816a01b33b400604dd6bb6b8922ec8c03413e56f59c2c34a8c` | PASS |
 | M0000-001223 | Peach's Nightmare - No Mercy (SMB1 Hack).nes | No bad/overdump label | `af42f6f9fdb97fc43cebdadd94362c558c7543573473c841107f713a7e7316f2` | PASS |
 | M0000-001224 | Penguin & Seal, The (HES) [!].nes | No bad/overdump label | `693dc9c6127bddb03eecb2322f061c83ff5acc731e6c4e4b2719c89b10fe77c1` | PASS |
 | M0000-001225 | Penguin Kun Wars (J) [b1].nes | Bad dump only | `adf633e4050082aec540c042d4838c72e09bf9d4af23fe15635c7b7de63ea976` | PASS |
@@ -1580,8 +1593,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001230 | Phat (SMB1 Hack) [o1].nes | Overdump only | `99b8bf0cdddf33e0e24a89e053049fc2202c606209ae4f877f910b78100b1ef9` | PASS |
 | M0000-001231 | Phat (SMB1 Hack).nes | No bad/overdump label | `f2ccc4c45a9d846344510573c50717395244249a3766a35c8a1a94b238a1c974` | PASS |
 | M0000-001232 | Pikachu Bros (Mario Bros Hack).nes | No bad/overdump label | `142153502882cdc792bc4a11fb54d1bee79c13e872360806ecee8d54ce5f7e2b` | PASS |
-| M0000-001233 | Pikachu Bros V0.2 (SMB1 Hack).nes | No bad/overdump label | `7981aba38e0f87f54a0341f6234a0714499b378301b0eedc13edc48dbe122889` | INCONCLUSIVE |
-| M0000-001234 | Pikachu Bros Vx.x (SMB1 Hack).nes | No bad/overdump label | `f7c53d63c50827ccaaf3a9ed0bc8966a2209bd39173bc116e30e25e17cb36869` | INCONCLUSIVE |
+| M0000-001233 | Pikachu Bros V0.2 (SMB1 Hack).nes | No bad/overdump label | `7981aba38e0f87f54a0341f6234a0714499b378301b0eedc13edc48dbe122889` | BAD_ROM |
+| M0000-001234 | Pikachu Bros Vx.x (SMB1 Hack).nes | No bad/overdump label | `f7c53d63c50827ccaaf3a9ed0bc8966a2209bd39173bc116e30e25e17cb36869` | BAD_ROM |
 | M0000-001235 | Pikachu Dig Dug (Dig Dug Hack).nes | No bad/overdump label | `d7b3e75a852c74009150cd39c2bb91e76946d0058cbc644e8dbcb053fbafd517` | PASS |
 | M0000-001236 | Pill Bros (SMB1 Hack).nes | No bad/overdump label | `156ca071f724dd18e0cc08a1cc0319ac92996d13ce3f9e251904c20a5d29c1c9` | PASS |
 | M0000-001237 | Pinball (CV Redrum Hack) [o1].nes | Overdump only | `cb66c2a5c857cb80a3b12d455f4e368c689543c60db7b2f7f8fe51383b93aed2` | PASS |
@@ -1614,13 +1627,13 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001264 | Pooyan (J) [p2].nes | No bad/overdump label | `7fa30354dcd74cf897fe9832c067542fbff4e14cf1bf16b30a1cb3c7e670c2b2` | PASS |
 | M0000-001265 | Pooyan (J).nes | No bad/overdump label | `df7f859c3324e1da875be27296ff4e900ed351a7c9c01501703e49327feca3ae` | PASS |
 | M0000-001266 | Popeye (JU) (PRG0) [!].nes | No bad/overdump label | `d2a6641abe2b92c6ecf26a4453f9ca79ab925f77d25185964ff3e27dd528582f` | PASS |
-| M0000-001267 | Popeye (JU) (PRG0) [T+Ger].nes | No bad/overdump label | `de0116eae71c94c43062134ec43172b69fcc78824d846a35a1f9bfb155cb5bb0` | INCONCLUSIVE |
+| M0000-001267 | Popeye (JU) (PRG0) [T+Ger].nes | No bad/overdump label | `de0116eae71c94c43062134ec43172b69fcc78824d846a35a1f9bfb155cb5bb0` | BAD_ROM |
 | M0000-001268 | Popeye (JU) (PRG0) [T+Spa_PaladinKnights].nes | No bad/overdump label | `595e8d27c73e204cc1b0afebd41b206ce513073cc80eb2a50ea9a13ada8954a5` | PASS |
 | M0000-001269 | Popeye (JU) (PRG0) [a1].nes | No bad/overdump label | `a25d180db496e0b6d2474f8b87879cdd2c6daf7c539cbb9a3a3b568ebd38ae92` | PASS |
 | M0000-001270 | Popeye (JU) (PRG0) [b1].nes | Bad dump only | `bb9eacbde9fd89bd0e9655a7fd2dbf8e32ef4c5f4ce82bdeb4310647050785c7` | PASS |
 | M0000-001271 | Popeye (JU) (PRG0) [b2].nes | Bad dump only | `940758a20d3f8ac8c058f86702c16710c532a09ae2abab3ad18f0528f19ed6cd` | BAD_ROM |
 | M0000-001272 | Popeye (JU) (PRG0) [o1].nes | Overdump only | `ce328ce77c4592c0d6e1a12d6a043428c7bcfc1c485923d25a3daf8247e975b6` | PASS |
-| M0000-001273 | Popeye (JU) (PRG0) [o1][T+Ger].nes | Overdump only | `6d9b9d3d3585b392c95fb0bf8cdb5b4276ba7e2214028860d3cba52ba07f0aa9` | INCONCLUSIVE |
+| M0000-001273 | Popeye (JU) (PRG0) [o1][T+Ger].nes | Overdump only | `6d9b9d3d3585b392c95fb0bf8cdb5b4276ba7e2214028860d3cba52ba07f0aa9` | BAD_ROM |
 | M0000-001274 | Popeye (JU) (PRG0) [o2].nes | Overdump only | `dbb08736ef62533f700f22f0146875428514aa2afa9f7d0f989fa57ae6134536` | PASS |
 | M0000-001275 | Popeye (JU) (PRG0) [o3].nes | Overdump only | `a5cdbe3b217dc1b99eaf3564ca3ec7f2efc2cd34c76381189ed6caa5a266b495` | PASS |
 | M0000-001276 | Popeye (JU) (PRG0) [p1].nes | No bad/overdump label | `193ba7a191635aa8085cf146747b17c72bc44564e83022221ebdafe3f30fc5c6` | PASS |
@@ -1631,9 +1644,9 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001281 | Popeye no Eigo Asobi (J).nes | No bad/overdump label | `977cf4a3967214e3289cc2b2db51dd2f4980c6df67737988461df639eec0b055` | PASS |
 | M0000-001282 | Poppy's Pinball (Pinball Hack).nes | No bad/overdump label | `519bf2572703331cd0f58201d891339dda598cad8b51b25fe0593b40f715d96e` | PASS |
 | M0000-001283 | Port Test Cartridge (U).nes | No bad/overdump label | `72c020701de2c4f79fc559a001c8c276562c38f9df70e7a10023fb9c209118bc` | PASS |
-| M0000-001284 | Portopia Renzoku Satsujin Jiken (J) [h1].nes | No bad/overdump label | `ba119a0f69556f8109ef717d31e73ce48f553fd092ccb6ac300cdd1c29aa93e5` | INCONCLUSIVE |
+| M0000-001284 | Portopia Renzoku Satsujin Jiken (J) [h1].nes | No bad/overdump label | `ba119a0f69556f8109ef717d31e73ce48f553fd092ccb6ac300cdd1c29aa93e5` | BAD_ROM |
 | M0000-001285 | Portopia Renzoku Satsujin Jiken (J) [h2].nes | No bad/overdump label | `eb3d0abf3554e2e94f4ff890b5f8544b58728942c2f5b4b3a8cacdbd0f29b0fe` | PASS |
-| M0000-001286 | Portopia Renzoku Satsujin Jiken (J) [h3].nes | No bad/overdump label | `75cf874ba0c347e6a213f3c7e8b0d8c798c55ade1d0d6e4fc3b730fafedd869c` | INCONCLUSIVE |
+| M0000-001286 | Portopia Renzoku Satsujin Jiken (J) [h3].nes | No bad/overdump label | `75cf874ba0c347e6a213f3c7e8b0d8c798c55ade1d0d6e4fc3b730fafedd869c` | BAD_ROM |
 | M0000-001287 | Portopia Renzoku Satsujin Jiken (J).nes | No bad/overdump label | `fbb85d0baf543e4d492ed74a95b28c3d7f51849d09a053ce6dcfe9a9ef07ec16` | PASS |
 | M0000-001288 | Power Pad Test Program by Tennessee Carmel-Veilleux (PD).nes | No bad/overdump label | `1c7334cb4e91e5db0c568fc46aeac931b9ae160eb8e0b68e4bfa006a9bf717f8` | PASS |
 | M0000-001289 | Pravila Doroznogo Dvizenija (Russian) [!].nes | No bad/overdump label | `8ee220a997e3ff2e72b9654a23c2f2e2946e5fa96f6db6a0b3a6e15459a3e287` | PASS |
@@ -1641,7 +1654,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001291 | Pro Action Replay (No Cart Present) (U) [!].nes | No bad/overdump label | `58435f44b3f550ef5b28399c529f0fe08a81390f5885ff10ce9333ac1314d5ad` | INCONCLUSIVE |
 | M0000-001292 | Pro Action Replay (Rev B) (U) [!].nes | No bad/overdump label | `aab07891196a3875e384b843145f2212d49232545bca6bd14771defc6fd8e77a` | INCONCLUSIVE |
 | M0000-001293 | Pro Yakyuu - Family Stadium '87 (J) [b1].nes | Bad dump only | `5f548af6a28f985c71258fa0abcff58c6f1f4cad3b31f3c0bb0844b04d056c14` | PASS |
-| M0000-001294 | Pro Yakyuu - Family Stadium '87 (J) [b2].nes | Bad dump only | `a389a8dd0f4fdea2aa1aa8a64cff1481e4e78bf4f232e502836f5f524d4558eb` | INCONCLUSIVE |
+| M0000-001294 | Pro Yakyuu - Family Stadium '87 (J) [b2].nes | Bad dump only | `a389a8dd0f4fdea2aa1aa8a64cff1481e4e78bf4f232e502836f5f524d4558eb` | BAD_ROM |
 | M0000-001295 | Project Super Mario Bros (SMB1 Hack).nes | No bad/overdump label | `6964e06b755fcc5e73ca6e15fa1f506fd40996646c42c0982f53d56151f140cd` | PASS |
 | M0000-001296 | Puc-Man (Pac-Man Hack) [o1].nes | Overdump only | `3dc8d9438de3fec8ba70b7bcd506ba2d3e2ad1e3b71a5f08f294b49f419044b0` | PASS |
 | M0000-001297 | Puc-Man (Pac-Man Hack).nes | No bad/overdump label | `a2e4a004dcf5e7794f158b84d26ed82791975f7b87dc1dd04c48db38c414bdc9` | PASS |
@@ -1655,7 +1668,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001305 | Pyramid [p1].nes | No bad/overdump label | `c243e87a95586adb1f2fc7aeb41c301c96db160be110497e6d2001c808dfb1e5` | PASS |
 | M0000-001306 | Quest for the Missing Hat (SMB1 Hack) [a1].nes | No bad/overdump label | `559fc61557f6a0718a92bad9c57876ce830d346595c55a74cec9f997c1fcd274` | PASS |
 | M0000-001307 | Quest for the Missing Hat (SMB1 Hack).nes | No bad/overdump label | `fd75ee2d8bbcca029af3d96065edb42a0e52c845c52ebf783665c1276bf3b433` | PASS |
-| M0000-001308 | R.C. Pro-Am (E) (PRG0) [b1].nes | Bad dump only | `3768b04731a09b0f9a83d12ab0f3a3774eee95cd9d2aff62637e126f84a44575` | INCONCLUSIVE |
+| M0000-001308 | R.C. Pro-Am (E) (PRG0) [b1].nes | Bad dump only | `3768b04731a09b0f9a83d12ab0f3a3774eee95cd9d2aff62637e126f84a44575` | BAD_ROM |
 | M0000-001309 | RGB Demo (PD).nes | No bad/overdump label | `07ccd29fcee642e3b0e9f0cb7bf26228476ea77b882528bab4993e32bce8362e` | PASS |
 | M0000-001310 | RPG Bros (SMB1 Hack).nes | No bad/overdump label | `b44248453e23f1419abd0eb698e46d5a410d7dc7eeecd3bd519a97d0d7dba48d` | PASS |
 | M0000-001311 | Rabbit and Rope (Mappy Hack).nes | No bad/overdump label | `9db532c215bc81fa4be12c33179e5806d1ce2810585de8768c40ba339c19d356` | PASS |
@@ -1669,9 +1682,9 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001319 | Raid on Bungeling Bay (U) [o2].nes | Overdump only | `77da264f14a27c8f55ff866eb22298d097c2ac6773901945d888f54f54716062` | PASS |
 | M0000-001320 | Raid on Bungeling Bay (U) [o4].nes | Overdump only | `267721b6bf93c76ef870749038db3284f2405056ded50289c6224d4c50975a51` | PASS |
 | M0000-001321 | Raid on Bungeling Bay (U).nes | No bad/overdump label | `577ceb8c441276aee3aec3f86a0592c84d57e2f97675dd84b07fd06dc4a3b213` | PASS |
-| M0000-001322 | Rambo (J) [b2].nes | Bad dump only | `8a6a89279012acb5d92d2a3a2c0ee149425e852f61897a3d7b344b3298fe1092` | INCONCLUSIVE |
+| M0000-001322 | Rambo (J) [b2].nes | Bad dump only | `8a6a89279012acb5d92d2a3a2c0ee149425e852f61897a3d7b344b3298fe1092` | BAD_ROM |
 | M0000-001323 | Rambo (J) [o2].nes | Overdump only | `a0260331537938810bb321b742730d8e47a85d2d69f889daca2d81f13d4b100c` | PASS |
-| M0000-001324 | Rampage (U) [hFFE].nes | No bad/overdump label | `934a4467b718bfd652c249ea110c921b25303bcfed284192514a3b0876137440` | INCONCLUSIVE |
+| M0000-001324 | Rampage (U) [hFFE].nes | No bad/overdump label | `934a4467b718bfd652c249ea110c921b25303bcfed284192514a3b0876137440` | PASS |
 | M0000-001325 | Raster Chroma Luma Test (PD).nes | No bad/overdump label | `57ec42a70978c8c918c20713a57531b7348f4206fcaa57c29b7864275d982825` | PASS |
 | M0000-001326 | Raster Demo by Norix (PD).nes | No bad/overdump label | `3be513caffcebfea69fc11b05b7127e404bf7b556b1f4dc29def31aef91fb5e2` | PASS |
 | M0000-001327 | Raster Test 1 (PD).nes | No bad/overdump label | `fa87031826cf83d6305bacfd898ccb167c3807d9896910b11f05f28b4b981149` | PASS |
@@ -1703,10 +1716,10 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001353 | Road Fighter (J).nes | No bad/overdump label | `9ecf33c44d1b1c14a9b848f43e7c4eed0e1dfcef9f4566feba9a281c5632fb1a` | PASS |
 | M0000-001354 | Robo Mario (SMB1 Hack).nes | No bad/overdump label | `21c2e98d0b89a7566b4b3837dba7ce0358797e8bd48f26a1b3025e6f127c2987` | PASS |
 | M0000-001355 | Rock Lord (Ice Climber Hack).nes | No bad/overdump label | `02c103a19d5400b63493cf08700684bceb76facb9e116bd79de78930ced47e76` | PASS |
-| M0000-001356 | Rockman 3 - Dr. Wily no Saigo! (J) [hFFE][b1].nes | Bad dump only | `82dc8fa876264ab2ec47c1a568f8455a913a56062218393efc883ec3b92d5f9b` | INCONCLUSIVE |
+| M0000-001356 | Rockman 3 - Dr. Wily no Saigo! (J) [hFFE][b1].nes | Bad dump only | `82dc8fa876264ab2ec47c1a568f8455a913a56062218393efc883ec3b92d5f9b` | BAD_ROM |
 | M0000-001357 | Rollerball (J) [b1].nes | Bad dump only | `0b757dfa68f07aab31e326b2a2184d558af4aae3ee5bb713d3de9875e9fc37df` | PASS |
-| M0000-001358 | Rolling Thunder (J) [b3].nes | Bad dump only | `2d9965d9fc0bfc4d9276dfd88d026a22487c789bb903aa80142723e1d8e2bf12` | INCONCLUSIVE |
-| M0000-001359 | Romancia (J) [p1][b1].nes | Bad dump only | `1f057dafd6a5b2460fba8697c38ef985bc5b8053e03d5fd5e55614f9bca0fe45` | INCONCLUSIVE |
+| M0000-001358 | Rolling Thunder (J) [b3].nes | Bad dump only | `2d9965d9fc0bfc4d9276dfd88d026a22487c789bb903aa80142723e1d8e2bf12` | BAD_ROM |
+| M0000-001359 | Romancia (J) [p1][b1].nes | Bad dump only | `1f057dafd6a5b2460fba8697c38ef985bc5b8053e03d5fd5e55614f9bca0fe45` | BAD_ROM |
 | M0000-001360 | Romman Love (Battle City Hack).nes | No bad/overdump label | `5b2c05db1fa3b6bb670924f22089367ab40922291ac7e5101f56e4d2a7782b9a` | PASS |
 | M0000-001361 | Roto Runner (Load Runner Hack).nes | No bad/overdump label | `f1e62c05bd157b1863d87565d211391dc8b1ee5b6fa44cd7e9cafb1a61675ded` | PASS |
 | M0000-001362 | Route-16 Turbo (J) [p1].nes | No bad/overdump label | `d6e2004a90d8cb749e0b93a5fd5e5bea60f8a224d49cd0725b951301b1a7ed9b` | PASS |
@@ -1725,7 +1738,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001375 | SUP-Noid (Arkanoid Hack).nes | No bad/overdump label | `96bcbc5b510e5b494ea9323e0b2949ab753a40d51674bca9f575209839b71203` | PASS |
 | M0000-001376 | Saiyuuki World 2 - Tenjoukai no Majin (J) [hFFE][p2].nes | No bad/overdump label | `3bc5c24011831db316122a2405b6f7e0dccfd511c39190754988cc31a14edd41` | INCONCLUSIVE |
 | M0000-001377 | Sampled Sound Test (PD).nes | No bad/overdump label | `1dcf14622b1ce9f98f159c7ffa589276f78546e9c13eeaa03c70c2dc240fcce0` | PASS |
-| M0000-001378 | San Guo Zhi (As) [hFFE].nes | No bad/overdump label | `6f1c9fda3688a240931a82ea737b4d9a0f7859b8fdad8d1dd83ba34334ed3407` | INCONCLUSIVE |
+| M0000-001378 | San Guo Zhi (As) [hFFE].nes | No bad/overdump label | `6f1c9fda3688a240931a82ea737b4d9a0f7859b8fdad8d1dd83ba34334ed3407` | PASS |
 | M0000-001379 | Sansuu 3 Nen - Keisan Game (J) [hM03][o1].nes | Overdump only | `b3b385d7962b703bc61b2cac5594229822522252f3598bc7ea391dd35b16c8e9` | PASS |
 | M0000-001380 | Satanic Freak Bros (SMB1 Hack) [o1].nes | Overdump only | `ef2801e595318063fd7347cbb2d215d3d3673f5dce4552a7e9ac8eea8e6c4d10` | PASS |
 | M0000-001381 | Satanic Freak Bros (SMB1 Hack).nes | No bad/overdump label | `7b2c15f29baced8cf0874a896b32d8d80c5d6c33b4b5e10147ba71646e504edf` | PASS |
@@ -1742,7 +1755,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001392 | Seicross (U).nes | No bad/overdump label | `b875b79f23330a1d1427881388a959429457a4cbf65556599de42c5500b3a313` | PASS |
 | M0000-001393 | Seikima II - Akuma no Gyakushuu (J) [o2].nes | Overdump only | `b6c7fc4b8174a14c510b13c474c038bcf61862a7bc635f7c7e0fd88bacc00e1c` | PASS |
 | M0000-001394 | Seirei Gari (J) [hFFE][b1].nes | Bad dump only | `ba1de49d2312940b29e2f8bae05e928ea37a786a86f7b828eabb42fb8ce33e4d` | PASS |
-| M0000-001395 | Sesame Street 123 (U) [b2].nes | Bad dump only | `ff4d5fd2348f3fef9f5efd833e60dc5a0988acca46f1beffea5fc5f82acf29fe` | INCONCLUSIVE |
+| M0000-001395 | Sesame Street 123 (U) [b2].nes | Bad dump only | `ff4d5fd2348f3fef9f5efd833e60dc5a0988acca46f1beffea5fc5f82acf29fe` | BAD_ROM |
 | M0000-001396 | Sexual Pac-Man (Hack).nes | No bad/overdump label | `ed20bf30e766f967bdda45ea1e1517e9ef9011860821aa51f41c59decb5369f9` | PASS |
 | M0000-001397 | Shmario - The Mario Brother's 'shroom Trip (SMB1 Hack).nes | No bad/overdump label | `fbe2daf2a5dab0ddf192320d94c520c35f9ed5db838064ffbd0bfcb5ded0be63` | PASS |
 | M0000-001398 | Sirius Mario Bros 1 (SMB1 Hack).nes | No bad/overdump label | `f8b33a4110d9aab630c251c128faf01b111850e16c5d6173474819017ea23b20` | PASS |
@@ -1760,7 +1773,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001410 | Sky Destroyer (J) [p1][o3].nes | Overdump only | `15c05291ef51cb1c04fc4906f5f848de27466da822bf0d7c09b455baab81c096` | PASS |
 | M0000-001411 | Sky Destroyer (J) [p2][o1].nes | Overdump only | `e4bd2f28f81d5922dac135d4c0a71b37ab8e4e2c7d979ce14e8644a3f32c7f1c` | PASS |
 | M0000-001412 | Sky Destroyer (J).nes | No bad/overdump label | `fc88f6524eff4d87872630f163149b6416554d0ae7649a11dbaed72e09d3baba` | PASS |
-| M0000-001413 | Sky Shark (U) [hFFE].nes | No bad/overdump label | `548bd9ab988fb28ae34a9bea8263deed536fff499a8a900fc98cb6035075fd34` | INCONCLUSIVE |
+| M0000-001413 | Sky Shark (U) [hFFE].nes | No bad/overdump label | `548bd9ab988fb28ae34a9bea8263deed536fff499a8a900fc98cb6035075fd34` | BAD_ROM |
 | M0000-001414 | Slack Man (Pac-Man Hack).nes | No bad/overdump label | `a6cf4080c70dd03d3c293f0b82fcc7da697183296d7bd9cee804cd2f85068d3c` | PASS |
 | M0000-001415 | Slalom (E).nes | No bad/overdump label | `99a6bc9146a8b090d15890e6fdf4513c904d788b3c9e4ebdde212692661c2085` | PASS |
 | M0000-001416 | Slalom (U) [o1].nes | Overdump only | `42e67c08eea33585d2b8c7ad4cde696c2f7ff3412cb6fe278bae0e2e1896fcb4` | PASS |
@@ -1770,7 +1783,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001420 | Snow Demo (PD).nes | No bad/overdump label | `7db551e868b2c0182941bd68adc447c2f0668098a4425e8e170b20e4327b7210` | PASS |
 | M0000-001421 | Soccer (E) [!].nes | No bad/overdump label | `89d7e75f81a4bfabf5e86de3fd77613b59b76deb09d6458fdb4710b9a4861330` | PASS |
 | M0000-001422 | Soccer (GC).nes | No bad/overdump label | `d84fecb17ec09787cbaaa610b13cf00ae7c8743cd0906e48b1a917bd3abc5769` | PASS |
-| M0000-001423 | Soccer (J) (FDS Hack).nes | No bad/overdump label | `4ff11337f285ee61dba6879f1baa67994bd09c78daac0b4f758699dbd376e913` | GRAPHICS_FAIL |
+| M0000-001423 | Soccer (J) (FDS Hack).nes | No bad/overdump label | `4ff11337f285ee61dba6879f1baa67994bd09c78daac0b4f758699dbd376e913` | BAD_ROM |
 | M0000-001424 | Soccer (JU) [o1].nes | Overdump only | `2c93ab960ad01398364ee11c7fd632276432e28ba2edf03a0974d8c7f9b96036` | PASS |
 | M0000-001425 | Soccer (JU) [o2].nes | Overdump only | `440303bbf075733383ece64851035aa0c76c975a0e9560daf7417fd5a3d77ba2` | PASS |
 | M0000-001426 | Soccer (JU) [p1].nes | No bad/overdump label | `da63653f4df5f31934a34175e7ef96924fcc5c339414cea9555dd71cfd94c879` | PASS |
@@ -1796,7 +1809,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001446 | Spelunker (U) [!].nes | No bad/overdump label | `bfefe6e981a906bec7ae307b6ab4845fb34e650e23d7a2118848204bbf615632` | PASS |
 | M0000-001447 | Spelunker (U) [b1].nes | Bad dump only | `bf8f49bb54ffbb8ae9fb2a0a81d5fb8268f9a94665f571aa6d96770e4efc4094` | PASS |
 | M0000-001448 | Spelunker (U) [b1][o1].nes | Both labels | `e65b6430f679b9b826c8cddd8a5500b3cd9990a9d3b25ca698fda166eed408b3` | PASS |
-| M0000-001449 | Sprite 0 Test by Damian Yerrick (PD).nes | No bad/overdump label | `1447ca2b5088a97c47d255ca764424ce5db605517d31f93d21652969715bea6d` | INCONCLUSIVE |
+| M0000-001449 | Sprite 0 Test by Damian Yerrick (PD).nes | No bad/overdump label | `1447ca2b5088a97c47d255ca764424ce5db605517d31f93d21652969715bea6d` | PASS |
 | M0000-001450 | Sprite by Damian Yerrick (PD).nes | No bad/overdump label | `c4184be1cc3e8517b99aa01609c2d007f705dafbd3a1ddc776c22b60820dd55b` | PASS |
 | M0000-001451 | Spudd The Journey Home (SMB1 PRG0 Hack).nes | No bad/overdump label | `6bf520f544c16757394d803ecd0af61dc7f91b3cb4ea07ee82427f7672d6cfcc` | PASS |
 | M0000-001452 | Spudd The Journey Home (SMB1 PRG1 Hack).nes | No bad/overdump label | `d0be2f261f51642ec1a375453e923ec9281e3bb8727e9cccaa53e2c7535962d3` | PASS |
@@ -1837,7 +1850,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001487 | Stars - Biology Demo (PD).nes | No bad/overdump label | `2278b6a72590bfc9003d5aaf6e26b6730e965d0815c66de90d32844b844a0b5b` | PASS |
 | M0000-001488 | Stars - Field Demo (PD).nes | No bad/overdump label | `cb5811303f0335f2c40f2a23fca30601ba7af45ee0752e4f967793284e33261a` | PASS |
 | M0000-001489 | Stars Demo (PD).nes | No bad/overdump label | `f9aaad9805059df0266df39b2ea03cca70644d85b108db3f0df87d9ca1ddf369` | PASS |
-| M0000-001490 | Stars SE Demo (PD).nes | No bad/overdump label | `8af02af3831f961bfb0606744c76d505c13817002980c8b4f5b31d7c7d96edb0` | INCONCLUSIVE |
+| M0000-001490 | Stars SE Demo (PD).nes | No bad/overdump label | `8af02af3831f961bfb0606744c76d505c13817002980c8b4f5b31d7c7d96edb0` | HARDWARE_INCOMPATIBLE |
 | M0000-001491 | Strange Mario Bros (SMB1 Hack).nes | No bad/overdump label | `a381fac3ee797d7481867b735e0b7330a149005a9d756cdc67f059bd77ff5ad4` | PASS |
 | M0000-001492 | Stronghold (SMB1 Hack).nes | No bad/overdump label | `b72fcca3af198fb87a8e9b4672bcd67386441c381bf15464bef6397e65f383a5` | PASS |
 | M0000-001493 | Super 1000000-in-1 [p1].nes | No bad/overdump label | `d59628564068257ff78c80e3a1f3ed070859e9a5303d6c9435b0e01dcc9da0b2` | PASS |
@@ -1859,7 +1872,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001509 | Super Arabian (J) [p3][o1].nes | Overdump only | `feb9a6c68c100de28e873d8e59176453fbeb8682190bfe89086d60824d62299f` | PASS |
 | M0000-001510 | Super Arabian (J).nes | No bad/overdump label | `872b25b2453271ff62fa4de0dfcc0d5a6e8458b54ba60b855b32f731f69cf561` | PASS |
 | M0000-001511 | Super Bald Bros (SMB1 Hack).nes | No bad/overdump label | `730e7fa19882f70e9f255aabee898fc5312b5449abe3090031fb39f184f3546b` | PASS |
-| M0000-001512 | Super Ball Bros (SMB1 Hack).nes | No bad/overdump label | `ba9d8034ee1c7a258c53b6697b6b43f85d22d2d8983480b2b24c3cfba9dbb616` | INCONCLUSIVE |
+| M0000-001512 | Super Ball Bros (SMB1 Hack).nes | No bad/overdump label | `ba9d8034ee1c7a258c53b6697b6b43f85d22d2d8983480b2b24c3cfba9dbb616` | BAD_ROM |
 | M0000-001513 | Super Bangai Bros (SMB1 Hack).nes | No bad/overdump label | `85e254770376ce1de9c0ecfa421333b1bf4a69a41da6388e9f245d99f223afeb` | PASS |
 | M0000-001514 | Super Battery Bros (SMB1 Hack).nes | No bad/overdump label | `72138ef4d892a1f9c0321cf0dc60760d69be2ee8924720f97dfcd1239ef6ea41` | PASS |
 | M0000-001515 | Super Beanie Bros (SMB1 Hack).nes | No bad/overdump label | `a07a15f9e92abd7fd2c668410c39fd1afe40c601eb7fbb5b354e96e587b2edcf` | PASS |
@@ -1868,7 +1881,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001518 | Super Bizzario Bros (SMB1 Hack).nes | No bad/overdump label | `982e07e17d611c777575b93375ebf81fa097ea8e6e6f18bd3588e2aa87ea3935` | PASS |
 | M0000-001519 | Super Blob Bros (SMB1 Hack) [a1].nes | No bad/overdump label | `3f3b07595ed23ab6e451ac6d252fd3ed8fb4956baa861f251b76235945d13ef8` | PASS |
 | M0000-001520 | Super Blob Bros (SMB1 Hack).nes | No bad/overdump label | `79ec525480b4cb1b0182bd95d25ce4af07b4d0300db9a3aae91ee894ccd71453` | PASS |
-| M0000-001521 | Super Bovine Battle (Final) (SMB1 Hack).nes | No bad/overdump label | `163bae53018d7b98ee98bd11e5aebe4671e9ce297bf85b55b6a66b4f6cf7a3be` | INCONCLUSIVE |
+| M0000-001521 | Super Bovine Battle (Final) (SMB1 Hack).nes | No bad/overdump label | `163bae53018d7b98ee98bd11e5aebe4671e9ce297bf85b55b6a66b4f6cf7a3be` | BAD_ROM |
 | M0000-001522 | Super Boze Bros (SMB1 Hack).nes | No bad/overdump label | `51f873292db2b96ab35715a421088e58de672df23c62f35b62e41dbfd244273b` | PASS |
 | M0000-001523 | Super Bubba Bros (SMB1 Hack) [o1].nes | Overdump only | `6927be4dcbcb50b361404225d5a2899446d74a65b5bc42ccc5a5db26548dbc00` | PASS |
 | M0000-001524 | Super Bubba Bros (SMB1 Hack).nes | No bad/overdump label | `5ac69ab7beb2f8f0804f8323d344a968cfdb42de05357a55721a5b678882924d` | PASS |
@@ -1898,7 +1911,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001548 | Super Fucko Bros (SMB1 Hack).nes | No bad/overdump label | `04ecfa6ae6a0c11a257b430d9afd5bbaf33571dc8b870b720e89609b45f0733b` | PASS |
 | M0000-001549 | Super Giama Bros By Lugia_13gr (SMB1 PRG1 Hack).nes | No bad/overdump label | `3fff46c27c394a0aaa3d3a64de52151f533c0a3f2bd48eac1e56dfcb041996ff` | PASS |
 | M0000-001550 | Super Giama Bros by Lugia_13gr (SMB1 PRG0 Hack).nes | No bad/overdump label | `57509e81222c1db7e5b2c1644b70d48e2517a7f6e0fe8ff1fe6da4a9a9f80f7e` | PASS |
-| M0000-001551 | Super Grateful Dead Bros 2 (SMB1 Hack).nes | No bad/overdump label | `9cc559996779a429e91bb8f23c23fe0e60304e38f674ed0762f8b66b313267ee` | GRAPHICS_FAIL |
+| M0000-001551 | Super Grateful Dead Bros 2 (SMB1 Hack).nes | No bad/overdump label | `9cc559996779a429e91bb8f23c23fe0e60304e38f674ed0762f8b66b313267ee` | PASS |
 | M0000-001552 | Super KKK Bros (SMB1 Hack) [a1][o1].nes | Overdump only | `a6c43019225c294bc817d92a6e9c600f745fd16c364f98630630d73abca046ed` | PASS |
 | M0000-001553 | Super KKK Bros (SMB1 Hack) [o1].nes | Overdump only | `c0ad02dfa573603c5e954e1467e7f97e09a6212dab1a3909e86b341f6a1e621d` | PASS |
 | M0000-001554 | Super KKK Bros (SMB1 Hack).nes | No bad/overdump label | `5a4ad6b1e510c0d8b9d13447a2ee2d0f7c9322ddae3cad390fd22968e1177005` | PASS |
@@ -1944,7 +1957,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001594 | Super Mario Bros. (E) [T+Rus].nes | No bad/overdump label | `753a19fbcd24c479624e198a1b903ae9f4b81adaefaf7831492a7fe3ab193f7c` | PASS |
 | M0000-001595 | Super Mario Bros. (E) [a1].nes | No bad/overdump label | `f179977a242a95e051066aaa75443d600e5699c0982f37135dcbb7d4ce334af1` | PASS |
 | M0000-001596 | Super Mario Bros. (E).nes | No bad/overdump label | `ec299b990e8bfee8ba46e3f61d63b2e1ae5b8a2e431de84e2e4bbd692dc53586` | PASS |
-| M0000-001597 | Super Mario Bros. (J) (FDS Hack).nes | No bad/overdump label | `66367a875bb31acbcef128ec68e5ce59936af71e68d748a9c21ff91b22d76798` | GRAPHICS_FAIL |
+| M0000-001597 | Super Mario Bros. (J) (FDS Hack).nes | No bad/overdump label | `66367a875bb31acbcef128ec68e5ce59936af71e68d748a9c21ff91b22d76798` | BAD_ROM |
 | M0000-001598 | Super Mario Bros. (JU) (PRG0) (Font Hack by V1.0 Clomax Dominion).nes | No bad/overdump label | `b1692883985d8a92cfffa78fe0a80e9062eff7d0b1e963a895b52102d5a7a230` | PASS |
 | M0000-001599 | Super Mario Bros. (JU) (PRG0) (Grafica Hack V1.0 by Clomax Dominion).nes | No bad/overdump label | `c4eb6d3cbec11a4ddaae5c12b84b7160019719431004343ea1429e902fb4d883` | PASS |
 | M0000-001600 | Super Mario Bros. (JU) (PRG0) (Graphics Hack V1.0 by Clomax Dominion).nes | No bad/overdump label | `2a3548b893c3b2b48c614aab6a3bddf8e6729d754378a88c96fcb3307d798a2e` | PASS |
@@ -1963,7 +1976,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001613 | Super Mario Bros. (JU) (PRG0) [T+Swe].nes | No bad/overdump label | `e874a7237f64f5149d7cc6c98e7239279d4c397de15361bc403fc5f60215d0ca` | PASS |
 | M0000-001614 | Super Mario Bros. (JU) (PRG0) [T-Ita_ZombiKiller].nes | No bad/overdump label | `30887269644aaf7aa878b0af8117981ddbe2c7fa7bf70b791ea645ce3c265b4e` | PASS |
 | M0000-001615 | Super Mario Bros. (JU) (PRG0) [T-Spa].nes | No bad/overdump label | `c91eee258311b750c42b277b8eb007d849d4a2eff77272fac834b6324369e978` | PASS |
-| M0000-001616 | Super Mario Bros. (JU) (PRG0) [b1].nes | Bad dump only | `1081020db7885fc70477d56d1661f017f3af1057ddd467664298493a646c36ab` | INCONCLUSIVE |
+| M0000-001616 | Super Mario Bros. (JU) (PRG0) [b1].nes | Bad dump only | `1081020db7885fc70477d56d1661f017f3af1057ddd467664298493a646c36ab` | BAD_ROM |
 | M0000-001617 | Super Mario Bros. (JU) (PRG0) [b3].nes | Bad dump only | `d3f799531e5a3a9e9c31cd513707a978fc761a2d42d4ccc17a10db0d75a06526` | PASS |
 | M0000-001618 | Super Mario Bros. (JU) (PRG0) [b4].nes | Bad dump only | `fac86ec81aa86bd3f637b674569266966992b845f3df22bf7aad18eb9381f671` | PASS |
 | M0000-001619 | Super Mario Bros. (JU) (PRG0) [h1].nes | No bad/overdump label | `c105a0f77bb8b3f793a85597c0db604a90fbbce5e43590720e2027b4850afadd` | PASS |
@@ -1996,7 +2009,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001646 | Super Mario Bros. (JU) [p1][o1][T+Gre].nes | Overdump only | `ec91f92b29ca53a7177943bd57f95036e9fcfd7d73695d8389776846117e6550` | PASS |
 | M0000-001647 | Super Mario Bros. (JU) [p1][o2].nes | Overdump only | `e7745dbd5026150c6c2f648b3fe9a0ed0c8debba21994d3544d8078d591ad714` | PASS |
 | M0000-001648 | Super Mario Bros. (PC10).nes | No bad/overdump label | `3fc1e971705ef7b89c9810763f64358faf4af29c6901728f33bd7f091decf675` | PASS |
-| M0000-001649 | Super Mario Bros. 2 (J) (FDS Hack).nes | No bad/overdump label | `7458c17eda715ba0b0d8b278ff91c16c636536fbe4d060bfb6f5153496a29767` | INCONCLUSIVE |
+| M0000-001649 | Super Mario Bros. 2 (J) (FDS Hack).nes | No bad/overdump label | `7458c17eda715ba0b0d8b278ff91c16c636536fbe4d060bfb6f5153496a29767` | BAD_ROM |
 | M0000-001650 | Super Mario Bros. 2 (J) (LF36) [p1].nes | No bad/overdump label | `5f1a22cadaf02eb72fd4323656351bba7b65ea82c7a2b3cd68bbaf1789b25f6c` | PASS |
 | M0000-001651 | Super Mario Bros. 3 (Prototype).nes | No bad/overdump label | `e70b44b54ad684ee4f29e3e345d218a07028571fe8585e290db926492c8ecc70` | PASS |
 | M0000-001652 | Super Mario Clouds (SMB1 Hack).nes | No bad/overdump label | `ac760dc4a9879a65c179f44367a9c04fb36a31365438eb27534ee93caf6eb66e` | PASS |
@@ -2038,8 +2051,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001688 | Super Snowboard Bros (SMB1 Hack).nes | No bad/overdump label | `e872cd55331fda0acf9232a85263dd1788092067b881c906facff8ac2ae27cfb` | PASS |
 | M0000-001689 | Super Sperm Bros (SMB1 Hack).nes | No bad/overdump label | `678f43efb0d260e083d41ab5ab91dfd24ab6a5d0facec51d2a23419b452653d5` | PASS |
 | M0000-001690 | Super Stick Bros v2.1 (SMB1 Hack).nes | No bad/overdump label | `1c238ae3fb87cedecf90ef28376eeb15386b8dc2f0be70d26d603e3d11317441` | PASS |
-| M0000-001691 | Super Trent Bros (SMB1 Hack) [o1].nes | Overdump only | `98095f2ee80e3ded5506eb01dbf69038654911fe8ace166bb514252e7f8fd87b` | INCONCLUSIVE |
-| M0000-001692 | Super Trent Bros (SMB1 Hack).nes | No bad/overdump label | `93642f17acb23cfec4d48debe9f0477d455e09b4d0cb4e909df7921f75beff59` | INCONCLUSIVE |
+| M0000-001691 | Super Trent Bros (SMB1 Hack) [o1].nes | Overdump only | `98095f2ee80e3ded5506eb01dbf69038654911fe8ace166bb514252e7f8fd87b` | BAD_ROM |
+| M0000-001692 | Super Trent Bros (SMB1 Hack).nes | No bad/overdump label | `93642f17acb23cfec4d48debe9f0477d455e09b4d0cb4e909df7921f75beff59` | BAD_ROM |
 | M0000-001693 | Super Wheelchair Mario (SMB1 Hack).nes | No bad/overdump label | `4d5fb2a821f258ae5da8efd85ae00495c2f41381f053959bb9ad03fa8fabd9d1` | PASS |
 | M0000-001694 | Super Yoshi (SMB1 Hack).nes | No bad/overdump label | `66f4aeb79d074f77e34df22304fa067d170443bd5bce019333f1324608a113ca` | PASS |
 | M0000-001695 | Swimmer Mario (SMB1 Hack).nes | No bad/overdump label | `8476245d6aa47746faf8774067cba93f59b564070b4267be139654f081b99179` | PASS |
@@ -2050,7 +2063,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001700 | Tag Team Wrestling (U) [b1].nes | Bad dump only | `5f31d6a1ffc93adba6d0b98541fdc9813c0371e6dab05fdd69e334cd288c2bcf` | PASS |
 | M0000-001701 | Tag Team Wrestling (U) [o1].nes | Overdump only | `290a7fdef3f2f6c66b896d9045816247dfeb6973044603edae1b159c85086ca2` | PASS |
 | M0000-001702 | Tag Team Wrestling (U).nes | No bad/overdump label | `a2df0fc3948a91ef637f804fb793f92ca0a3e510c6ae72d9f9c4738b6194aa5a` | PASS |
-| M0000-001703 | Takahashi Meijin no Bouken Shima (J) [b7].nes | Bad dump only | `bb51ddd6d7b9dc7481ae22ce26352de5fec4fef230d8e2a03bf2f2e850d4e50e` | INCONCLUSIVE |
+| M0000-001703 | Takahashi Meijin no Bouken Shima (J) [b7].nes | Bad dump only | `bb51ddd6d7b9dc7481ae22ce26352de5fec4fef230d8e2a03bf2f2e850d4e50e` | BAD_ROM |
 | M0000-001704 | Takeshikun 2 (Mappy Hack).nes | No bad/overdump label | `f06810024cdfe3af0582f0aba8417c743ce0144f577f73d16d9ac22423d6d03e` | PASS |
 | M0000-001705 | Tank & Sub Mario (SMB1 Hack).nes | No bad/overdump label | `de419da4890cb99218cc81b6fa7bf2d86c13efe3d6585ab33babf3097d7536e2` | PASS |
 | M0000-001706 | Tank (Battle City Hack).nes | No bad/overdump label | `e3141592441871e069ca683bb58cc4a2d77409e3eccc5a5b26b882986d33bbb8` | PASS |
@@ -2102,7 +2115,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001752 | Tower of Zalaga (Tower of Druaga Hack).nes | No bad/overdump label | `29f752a532d57cdb51080199024ca9cd2f3407f7381c5aeadc281237183e3e08` | PASS |
 | M0000-001753 | Track & Field (U) [b2].nes | Bad dump only | `b91f8021074eaca5c4f98daba9e8ae5542f5af9ea5e18e8f91221a52de65d8dc` | BAD_ROM |
 | M0000-001754 | TradeMark Mario (SMB1 Hack).nes | No bad/overdump label | `409169ee4ecb29b251e9815dfaa12b76448234bff332625202774b5b7309483c` | PASS |
-| M0000-001755 | TwinBee (J) (FDS Hack).nes | No bad/overdump label | `758340262a62e48517fccb5f53e6dcfa59947ca2b5ac7126f3884e452ad9a3d1` | INCONCLUSIVE |
+| M0000-001755 | TwinBee (J) (FDS Hack).nes | No bad/overdump label | `758340262a62e48517fccb5f53e6dcfa59947ca2b5ac7126f3884e452ad9a3d1` | BAD_ROM |
 | M0000-001756 | TwinBee (J) [p1].nes | No bad/overdump label | `f6f90519c7d6d6b28dc73a1401b728ac7474ce97d001e8e1158102db1ec91c51` | PASS |
 | M0000-001757 | U-Force Test Cartridge (U).nes | No bad/overdump label | `c13da587c2dd1b5769866aba81ec707d8d2098b2350c5c15274c467c85cb0bda` | PASS |
 | M0000-001758 | UPS Bros (SMB1 Hack) [a1].nes | No bad/overdump label | `c348788e1a87b43a1729922fa117f869bd7a95e453df79bf240979da04fa6048` | PASS |
@@ -2110,20 +2123,20 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001760 | Udx vs Donkey Kong (Donkey Kong Hack).nes | No bad/overdump label | `66bb2457bfaddd955e472250e654a7a2d94c24dfbf47aa01d42800f671aaba53` | PASS |
 | M0000-001761 | Um Chi (Glommy Chess) (Joy Van).nes | No bad/overdump label | `d4f7ac3da7912ef03dd8d7043221c7a3468a94efe665f6ce743fdcc7ecf8ab42` | PASS |
 | M0000-001762 | Unicron (Pac-Man Hack).nes | No bad/overdump label | `c57bfa4d0f6afb3fbf6ccac107007350e39e9c36fa0d2a1becc6690e7b3ce3af` | PASS |
-| M0000-001763 | Unknown Demo (PD).nes | No bad/overdump label | `cab6df4b80db3aabce1cfe1a0b0d4a7548412e226f1ff4603e843bb49c067e04` | INCONCLUSIVE |
-| M0000-001764 | Unknown Multi Cart 2 [p1].nes | No bad/overdump label | `60d7e1d092b9e4415b272cbeb6e045d7714fa123d140851b8be5cfe3a14eb9e3` | GRAPHICS_FAIL |
+| M0000-001763 | Unknown Demo (PD).nes | No bad/overdump label | `cab6df4b80db3aabce1cfe1a0b0d4a7548412e226f1ff4603e843bb49c067e04` | GRAPHICS_FAIL |
+| M0000-001764 | Unknown Multi Cart 2 [p1].nes | No bad/overdump label | `60d7e1d092b9e4415b272cbeb6e045d7714fa123d140851b8be5cfe3a14eb9e3` | BAD_ROM |
 | M0000-001765 | Unknown Multi Cart 5 [p1].nes | No bad/overdump label | `1588e972698803fcbc8cb0d90592508545b79f68886d380f24b7278ca7e37f57` | PASS |
 | M0000-001766 | Unknown Multi Cart 6 [p1].nes | No bad/overdump label | `8af918fd8396cd61ff9336784a733a45c2735e002d7a8c0cad17e0ce712a4e79` | PASS |
-| M0000-001767 | Unknown Multi Cart w-Back to the Future [hFFE][p1].nes | No bad/overdump label | `fbafc596b8c080009e66aca08f6fe142b258a512f77e5304eb16322d112032de` | INCONCLUSIVE |
-| M0000-001768 | Unknown Multi Cart w-Gremlins 2 [p1].nes | No bad/overdump label | `ccd1ed63ae181704ce9d1ea0f5ed6c66ea011ea0271e26092a34dcc1324ef98c` | INCONCLUSIVE |
+| M0000-001767 | Unknown Multi Cart w-Back to the Future [hFFE][p1].nes | No bad/overdump label | `fbafc596b8c080009e66aca08f6fe142b258a512f77e5304eb16322d112032de` | PASS |
+| M0000-001768 | Unknown Multi Cart w-Gremlins 2 [p1].nes | No bad/overdump label | `ccd1ed63ae181704ce9d1ea0f5ed6c66ea011ea0271e26092a34dcc1324ef98c` | BAD_ROM |
 | M0000-001769 | Unknown Multi Cart w-Pac-Man [p1].nes | No bad/overdump label | `50a7d45d557342d2bbe5395c135a6047d7816c7acd2b4b9d0e32b4bf451aec7e` | PASS |
-| M0000-001770 | Unknown Multi Cart w-Pac-Mania [p1].nes | No bad/overdump label | `bf5b884647adc66f1ef3dd983d9ce6458ecb12ee4a986baaba426b32e6f65149` | INCONCLUSIVE |
-| M0000-001771 | Unknown Sachen Cart (Sachen).nes | No bad/overdump label | `63a33784ba6a9bd28110c48a9bded185d1987ea19d53f1b1a928db46ac25b8dc` | INCONCLUSIVE |
+| M0000-001770 | Unknown Multi Cart w-Pac-Mania [p1].nes | No bad/overdump label | `bf5b884647adc66f1ef3dd983d9ce6458ecb12ee4a986baaba426b32e6f65149` | PASS |
+| M0000-001771 | Unknown Sachen Cart (Sachen).nes | No bad/overdump label | `63a33784ba6a9bd28110c48a9bded185d1987ea19d53f1b1a928db46ac25b8dc` | PASS |
 | M0000-001772 | Unknown Super Mario (SMB1 Hack).nes | No bad/overdump label | `31009eb439dbe6fcfe68755c5d1a3a8cdffc7ef7a5b4eb56f52fea6e6b6a4dc1` | PASS |
 | M0000-001773 | Urban Champion (JU) (Nudegirl Hack).nes | No bad/overdump label | `cb6c277927aedae0799f8355b340c5aa1d765ecf4a9a98cfac4a11004718fd8e` | PASS |
 | M0000-001774 | Urban Champion (JU) [b1].nes | Bad dump only | `bf3a8762309009378075a9af17ec80561bab9bab62868f6e096aa7df7b119ad7` | PASS |
 | M0000-001775 | Urban Champion (JU) [b2].nes | Bad dump only | `aa54a1a9b52d448025c3ea3e60f82e82a50eb38ee5b3c4673f5dd093d814962d` | PASS |
-| M0000-001776 | Urban Champion (JU) [b3].nes | Bad dump only | `6ed59c47fd474b3b419d77c2411d605fa09db3703a0801f993d68da1b00c06f4` | INCONCLUSIVE |
+| M0000-001776 | Urban Champion (JU) [b3].nes | Bad dump only | `6ed59c47fd474b3b419d77c2411d605fa09db3703a0801f993d68da1b00c06f4` | BAD_ROM |
 | M0000-001777 | Urban Champion (JU) [b4].nes | Bad dump only | `1fe76f2d19b8e07385ca654d53dd978a19e2b0a12951ddca8bd1a316b7bf4f9a` | PASS |
 | M0000-001778 | Urban Champion (JU) [o1].nes | Overdump only | `6a6212ee9d2f472582137b3a118b1e0b108b58740e96ad794eb6cf8699bfc292` | PASS |
 | M0000-001779 | Urban Champion (JU) [o2].nes | Overdump only | `4601c4e747f95b726ff0149b964b794a92460968a6e845811a556422fe19e7be` | PASS |
@@ -2132,12 +2145,12 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001782 | Urusei Yatsura - Lum no Wedding Bell (J) [hM03][b5].nes | Bad dump only | `7cefe6f0795a7c044007f30b52dff2c8b020554915a9643f0362fc877d91129c` | PASS |
 | M0000-001783 | Urusei Yatsura - Lum no Wedding Bell (J) [hM03][o2].nes | Overdump only | `d2c5734a7930bfe8845ae12639a8f22effaae3d69e432d4c7b2afcbb95db3917` | PASS |
 | M0000-001784 | VS Slalom (VS).nes | No bad/overdump label | `ececcfa0e6c28e4d37ac5b0df65ee9c8dd3e31b20bd4687fa47138de861eecbc` | PASS |
-| M0000-001785 | Valkyrie no Bouken - Toki no Kagi Densetsu (J) [b2].nes | Bad dump only | `ee3cbda79de6cde97e96f95193bfa3bdde1a3aaafc0aadd738c1f1b548b18f78` | INCONCLUSIVE |
+| M0000-001785 | Valkyrie no Bouken - Toki no Kagi Densetsu (J) [b2].nes | Bad dump only | `ee3cbda79de6cde97e96f95193bfa3bdde1a3aaafc0aadd738c1f1b548b18f78` | BAD_ROM |
 | M0000-001786 | Venice Beach Volleyball (U) [b1].nes | Bad dump only | `ce1953d455b8de62178700a4961155c24d659e666772389c68b00ebab5c5bb75` | PASS |
 | M0000-001787 | Visual Player by Memblers (PD).nes | No bad/overdump label | `d89246473c365f86b9b2e6422d0f23637ae100f127ac683b2197fcbc471810c6` | PASS |
 | M0000-001788 | Volguard II (J) [p1].nes | No bad/overdump label | `d8a46b33138bfa51b950dfb3fc8311fd35d61778f8c99c9816786a36a0a95078` | PASS |
 | M0000-001789 | Volguard II (J).nes | No bad/overdump label | `2430e69c5e8bf9d64c719bc696efa8d7453c4273d4776e3fee07181115a51298` | PASS |
-| M0000-001790 | Volleyball (J) (FDS Hack).nes | No bad/overdump label | `424fb23e64c96aff70e9fb3d7f27b8c6e023048ae25c07b43fc13800aca75c17` | GRAPHICS_FAIL |
+| M0000-001790 | Volleyball (J) (FDS Hack).nes | No bad/overdump label | `424fb23e64c96aff70e9fb3d7f27b8c6e023048ae25c07b43fc13800aca75c17` | BAD_ROM |
 | M0000-001791 | Volleyball (PC10) [b1].nes | Bad dump only | `8f9b65fb7eaf6ff9e9fbf646f18a97103e4f6a55305a3580a0ff779d12fe36fb` | PASS |
 | M0000-001792 | Volleyball (PC10).nes | No bad/overdump label | `defb9cac7e218e27580484183d5df493e5b6834f56a4e2f06a86610002309387` | PASS |
 | M0000-001793 | Volleyball (U) [T+Ita1.0_Zombikiller].nes | No bad/overdump label | `4e8fbd9b770fa7994b1502f45238b13d6aa5f44ba3817b1a459e85a6924244e0` | PASS |
@@ -2169,7 +2182,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001819 | Wild Gunman (U) (PRG1) [!].nes | No bad/overdump label | `bee7de2cad3133ee6414423e904597154e70e85340fcce5c0829e78c996d84fc` | PASS |
 | M0000-001820 | Wild Gunman (U) [p1].nes | No bad/overdump label | `c0fb2a8aed48fb864e47e8019f8f7ee1ab9850804893281d1a11f69d7639006f` | PASS |
 | M0000-001821 | Wilford Kong (Donkey Kong Hack).nes | No bad/overdump label | `b85a46837b07a2c606a888cbe6f7d0b4bf360473065a2e762d70dcb94c8cb9fd` | PASS |
-| M0000-001822 | Wing of Madoola, The (J) [h2].nes | No bad/overdump label | `15ec961082c4fee302a4d0cb20e713e3d212c31353e3d086dc9af7f7ef568db3` | INCONCLUSIVE |
+| M0000-001822 | Wing of Madoola, The (J) [h2].nes | No bad/overdump label | `15ec961082c4fee302a4d0cb20e713e3d212c31353e3d086dc9af7f7ef568db3` | BAD_ROM |
 | M0000-001823 | Wizardry - Proving Grounds of the Mad Overlord (J) [hFFE].nes | No bad/overdump label | `47ebf9eac09541b328725e2c8951fd9540ded439a72eeea7960870866ced036c` | PASS |
 | M0000-001824 | Wizzy (Formation Z Hack) [o1].nes | Overdump only | `2943e97f218691db28b776eaba8467af2ccbe4abc51a194cf0d793d1b6e470c4` | PASS |
 | M0000-001825 | Wizzy (Formation Z Hack) [o2].nes | Overdump only | `07719827ce40327d82c704b1277c7af614f47596dc9eb7ac65c5b15df0d6810a` | PASS |
@@ -2191,16 +2204,16 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001841 | Xevious (E).nes | No bad/overdump label | `976b40cbd68742afe68b161f51904cfc3107ba6f53c4a1fb50536e20a5a25a20` | PASS |
 | M0000-001842 | Xevious (J) [p1].nes | No bad/overdump label | `98893d62849c56868d77d50371680d96b61db9c302b67052d8a427a219dee202` | PASS |
 | M0000-001843 | Xevious (J).nes | No bad/overdump label | `94465f8476ddb66448453bfe05cf699b06b196432e2e6429b053b02093188846` | PASS |
-| M0000-001844 | Xevious (U) [b1].nes | Bad dump only | `6d32c3f6433d9dc01a02ae0a1535c7c61ea5df81d5a37c94fbf015205d6644d9` | INCONCLUSIVE |
+| M0000-001844 | Xevious (U) [b1].nes | Bad dump only | `6d32c3f6433d9dc01a02ae0a1535c7c61ea5df81d5a37c94fbf015205d6644d9` | BAD_ROM |
 | M0000-001845 | Xevious (U) [o1].nes | Overdump only | `6e1f06756c3a29937810a8a877743a0a1a686da9745868f606f6c6f8e3ec56fd` | PASS |
 | M0000-001846 | Xevious (U).nes | No bad/overdump label | `1915fb1c30251de0c8f7913720a27b25d3ccef871851722a504d95fbb9d0ca7c` | PASS |
-| M0000-001847 | Xing Ji Wu Shi - Super Fighter (As) [b1].nes | Bad dump only | `f882e29efd1a700041b494f661b932e0fdc1d3090aae69365a7ae7b5df29cd44` | INCONCLUSIVE |
+| M0000-001847 | Xing Ji Wu Shi - Super Fighter (As) [b1].nes | Bad dump only | `f882e29efd1a700041b494f661b932e0fdc1d3090aae69365a7ae7b5df29cd44` | BAD_ROM |
 | M0000-001848 | YY-ALL V0.66e (SMB1 Hack).nes | No bad/overdump label | `4ff24be2eec5366cab1b415104de3a7b578a7e653edd72a33ac531bd56108c7d` | PASS |
 | M0000-001849 | YY-SMB V2.55e (SMB1 Hack).nes | No bad/overdump label | `e38295e41d83671c73beafbfbf64867be0679101c24825e6b9e63c9dbe273d56` | PASS |
 | M0000-001850 | YY-SMB2 B1 V1.06e (SMB1 Hack).nes | No bad/overdump label | `d133358f74e8ac78b7f61259866428770da6b84bf5dcd3645e47fc962c5ba45f` | PASS |
 | M0000-001851 | YY-SMB2 B1 Vx.xx (SMB1 Hack) [a1].nes | No bad/overdump label | `ee86b4a12169661f9163dc1973cc91c857ed036a08a8adf2c3ee7df8a565dc55` | PASS |
 | M0000-001852 | YY-SMB2 B1 Vx.xx (SMB1 Hack).nes | No bad/overdump label | `783fbb7184600648312a5d373a9e06f2bd20f139ea785c2b4ddecee077bfdbed` | PASS |
-| M0000-001853 | Yang Jia Jiang - Yang's Troops (As) [b1].nes | Bad dump only | `4360b3b130946696b63e81eceb3fea634eff496cda88eb184781553fb34aa6c0` | INCONCLUSIVE |
+| M0000-001853 | Yang Jia Jiang - Yang's Troops (As) [b1].nes | Bad dump only | `4360b3b130946696b63e81eceb3fea634eff496cda88eb184781553fb34aa6c0` | BAD_ROM |
 | M0000-001854 | Yie Ar Kung-Fu (J) (V1.2) [o1].nes | Overdump only | `0846f89a8328a7f0633f50cb3b0e87df13083c89c3257c93448e4c270eac7a59` | PASS |
 | M0000-001855 | Yie Ar Kung-Fu (J) (V1.2) [p1].nes | No bad/overdump label | `d70b0c10d23323fd8ac3c0033d803a7e202b2265365e9d1e705d944aaf1d87a5` | PASS |
 | M0000-001856 | Yie Ar Kung-Fu (J) (V1.2).nes | No bad/overdump label | `391324f3b7d7d5fab0ca791612644ae31e80bd4d2a3a78123ce6904ea28af976` | PASS |
@@ -2217,11 +2230,11 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0000-001867 | Yoshi's Quest (SMB1 Hack) [o1].nes | Overdump only | `e12dba8f7888d315f030b0762503ffeec9ae4187d729c93c72521d49bc968d55` | PASS |
 | M0000-001868 | Zelda Simulator (PD) [a1].nes | No bad/overdump label | `0c67ac24bacd00884a7ce3776272d49f8eb3a710534c24ce81b63a4297ecba62` | PASS |
 | M0000-001869 | Zelda Simulator (PD).nes | No bad/overdump label | `0bbb3aae6ca14c88bfa3ff560eb043bd8d87c5c071f4a7e4db0bc99f9dd36fbd` | PASS |
-| M0000-001870 | Zero Pong V3.0 by Zero-Soul (PD).nes | No bad/overdump label | `5768edd28da11bf6b61d1f2f9025db4f6e2a7a17d97bfdb1882414f7c8d0d738` | INCONCLUSIVE |
+| M0000-001870 | Zero Pong V3.0 by Zero-Soul (PD).nes | No bad/overdump label | `5768edd28da11bf6b61d1f2f9025db4f6e2a7a17d97bfdb1882414f7c8d0d738` | HARDWARE_INCOMPATIBLE |
 | M0000-001871 | Zero Pong by Zero-Soul (PD).nes | No bad/overdump label | `6a98e0c68ab7ed082230616b800a19d5aff518ed0334943147c803c7de60e307` | PASS |
-| M0000-001872 | Zhan Guo Qun Xiong Zhuan (As) [b1].nes | Bad dump only | `0c6a0153cdba67812169e239f3d0b0074e8bbf4fbaf49123a2361bc8e2ea472e` | INCONCLUSIVE |
+| M0000-001872 | Zhan Guo Qun Xiong Zhuan (As) [b1].nes | Bad dump only | `0c6a0153cdba67812169e239f3d0b0074e8bbf4fbaf49123a2361bc8e2ea472e` | BAD_ROM |
 | M0000-001873 | Zhong Guo Xiang Qi (Chinese Cheese) (Unl) [a1].nes | No bad/overdump label | `8130046b40e68f09cdc039291173a9d63212fe18aacb1ce0352a27120dc4cd06` | PASS |
-| M0000-001874 | Zhong Guo Xiang Qi (Chinese Cheese) (Unl) [b1].nes | Bad dump only | `4056a38a2e1336429cca3ed40dd38af641dc47b40c93e21b3a077a8ef349f1d9` | INCONCLUSIVE |
+| M0000-001874 | Zhong Guo Xiang Qi (Chinese Cheese) (Unl) [b1].nes | Bad dump only | `4056a38a2e1336429cca3ed40dd38af641dc47b40c93e21b3a077a8ef349f1d9` | BAD_ROM |
 | M0000-001875 | Zhong Guo Xiang Qi (Chinese Cheese) (Unl) [p1].nes | No bad/overdump label | `690c46ee7a0947e3a473028a267820b5d0babe0c00b43bbb6469816772beb09b` | PASS |
 | M0000-001876 | Zhong Guo Xiang Qi (Chinese Cheese) (Unl).nes | No bad/overdump label | `f2a8aadfba05ed8566d3ec54285aca9ee2bb9408658e2a67f0cdea3aa1969f9b` | PASS |
 | M0000-001877 | Zippy Race (J) [p1].nes | No bad/overdump label | `5be3c4c279fd039e9f009edc3de16747a5117ed19e798989e7cbe9e976d800f2` | PASS |
@@ -2235,9 +2248,9 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-000002 | '89 Dennou Kyuusei Uranai (J).nes | No bad/overdump label | `9af26b4cb5769ad81f6878404f690a8af7f4ce7306526b36fba05429400ad99d` | PASS |
 | M0001-000003 | 100 Man $ Kid - Maboroshi no Teiou Hen (J).nes | No bad/overdump label | `c482c56bbe199c06cd237a0b98ecf314bdb77c95715f8aa50b668ccf557c3139` | PASS |
 | M0001-000004 | 1945 (Sky Shark Pirate) [p1].nes | No bad/overdump label | `cd8d9859f334901aca717e08be03dab077766927c87a2becda22982b9234d532` | PASS |
-| M0001-000005 | 24-in-1 [p1].nes | No bad/overdump label | `2dda0af1fd0a007801927ec7c0c8cd3adf03df715cd9e3c18e3d32664bf5c982` | INCONCLUSIVE |
-| M0001-000006 | 24-in-1 [p1][a2].nes | No bad/overdump label | `a87c10fa44c81ce263f948694f1766dd0cb9ca5d629c6105faf7416ff6598106` | INCONCLUSIVE |
-| M0001-000007 | 24-in-1 [p1][a3].nes | No bad/overdump label | `9220317f47917d985c294f330948454321786c1f2d7a0e07b90ec5c23c35029c` | INCONCLUSIVE |
+| M0001-000005 | 24-in-1 [p1].nes | No bad/overdump label | `2dda0af1fd0a007801927ec7c0c8cd3adf03df715cd9e3c18e3d32664bf5c982` | BAD_ROM |
+| M0001-000006 | 24-in-1 [p1][a2].nes | No bad/overdump label | `a87c10fa44c81ce263f948694f1766dd0cb9ca5d629c6105faf7416ff6598106` | BAD_ROM |
+| M0001-000007 | 24-in-1 [p1][a3].nes | No bad/overdump label | `9220317f47917d985c294f330948454321786c1f2d7a0e07b90ec5c23c35029c` | BAD_ROM |
 | M0001-000008 | 24-in-1 [p1][a4].nes | No bad/overdump label | `1ccfd958285e632de8458294f20fad63020f4f376e888d451f9a52f483810fed` | BAD_ROM |
 | M0001-000009 | 2600 Bros (SMB1 Hack) [b1].nes | Bad dump only | `fb5d2ee9db251702584df9811b145fd89f690fa6e422e676c83a5ab3e3410935` | PASS |
 | M0001-000010 | 3-in-1 by Mankeli (Unl).nes | No bad/overdump label | `a75a2b52e8a83648f36df4ad3cc434fa4795596a7b20364174795540ae593097` | PASS |
@@ -2266,7 +2279,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-000033 | Abadox (U) [T-Por].nes | No bad/overdump label | `1538efd4337987f3520ab4128f9b7bef3958da9fab01433df037916589aa52cb` | PASS |
 | M0001-000034 | Abadox (U) [b1].nes | Bad dump only | `691d237cd8e9f4f665602c2f3e25ce50a7d94e6f0e010a8b5ef73b9e7dfecaea` | PASS |
 | M0001-000035 | Abadox (U) [b2].nes | Bad dump only | `761f30abe7d3aa2012c9948c446883b5b33814869261ad08e1a21a449dd86bd6` | PASS |
-| M0001-000036 | Abadox (U) [b3].nes | Bad dump only | `af1243029e1ebfaf97d45c7ceba03743a2bced928c03dcbeca7b97450b4abd13` | INCONCLUSIVE |
+| M0001-000036 | Abadox (U) [b3].nes | Bad dump only | `af1243029e1ebfaf97d45c7ceba03743a2bced928c03dcbeca7b97450b4abd13` | BAD_ROM |
 | M0001-000037 | Abadox (U) [o1].nes | Overdump only | `1ed73be1124443b9c114ab853dcc60eaa101c5f167713089f2bae1742b371e69` | PASS |
 | M0001-000038 | Abadox (U) [o2].nes | Overdump only | `de24795e3399260430f48941bb0cda4930aaa6a4593f4f0141f9d038a1b0fa5a` | PASS |
 | M0001-000039 | Abadox (U) [o3].nes | Overdump only | `68e835b1a25909908879baf8326805d1c14d725f57f0a33b7692e12d1ef17de5` | PASS |
@@ -2308,7 +2321,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-000075 | Adventures in the Magic Kingdom (U).nes | No bad/overdump label | `3fe82532e09222c5010c34ff310a6e8b005e5f280a889a9587d28be1539de87f` | PASS |
 | M0001-000076 | Adventures of Bass 2 (Mega Man 2 Hack).nes | No bad/overdump label | `0b71423183c535438d8037a6b637852734a1682871eab9164ea2747c053c1225` | PASS |
 | M0001-000077 | Adventures of Bayou Billy, The (E).nes | No bad/overdump label | `27f0873165cedceb22d333b7f3ef75a8511c079ce99237d33a1958a34c2cd28b` | PASS |
-| M0001-000078 | Adventures of Bayou Billy, The (U) [b1].nes | Bad dump only | `f4c7369ec8885a11b568d76ddf637a1f36a71a960037150c2e4e2bd732b12bc0` | INCONCLUSIVE |
+| M0001-000078 | Adventures of Bayou Billy, The (U) [b1].nes | Bad dump only | `f4c7369ec8885a11b568d76ddf637a1f36a71a960037150c2e4e2bd732b12bc0` | BAD_ROM |
 | M0001-000079 | Adventures of Bayou Billy, The (U) [b2].nes | Bad dump only | `c2e9121d44f9237613e81e6924287730dea4f5469efb04c69f083af70169fa67` | PASS |
 | M0001-000080 | Adventures of Bayou Billy, The (U) [b3].nes | Bad dump only | `23b2bfeade4f5172c097a2329131401a658066a4206cef4bcf3b915c90b44b6b` | PASS |
 | M0001-000081 | Adventures of Bayou Billy, The (U) [o1].nes | Overdump only | `8a0668fe8de0ad57030e5ad2d10a089420d1976e883c9119feb91bcaf71fa6c6` | PASS |
@@ -2472,7 +2485,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-000239 | Back to the Future II & III (U) [o1].nes | Overdump only | `7fd2df5e526ff15fa3554991ad76c2b0dc4bd0c27c30a9fa3f32ba4ed13bbb32` | PASS |
 | M0001-000240 | Back to the Future II & III (U).nes | No bad/overdump label | `233f8edf9573f247f6a23f00ea79c277ee8eff7e050107210eaa52645086017d` | PASS |
 | M0001-000241 | Bad News Baseball (U) [b1].nes | Bad dump only | `44ffa2e8bedaf224e646dc6f6799eec5b302f675efc2921ebffa6ac6ca354f83` | PASS |
-| M0001-000242 | Bad News Baseball (U) [b2].nes | Bad dump only | `55aaaa80c7270a7d250a9f296aead0b89350b0f0e7a48b3e427608199b20e871` | INCONCLUSIVE |
+| M0001-000242 | Bad News Baseball (U) [b2].nes | Bad dump only | `55aaaa80c7270a7d250a9f296aead0b89350b0f0e7a48b3e427608199b20e871` | BAD_ROM |
 | M0001-000243 | Bad News Baseball (U) [o1].nes | Overdump only | `9a60d395a8e98e0172b012d5138ec93a873d66424a0718eff009264de48fa6df` | PASS |
 | M0001-000244 | Bad News Baseball (U) [o2].nes | Overdump only | `00e75a8f45262673ef1eba18d12792335b993bc43594356447a4e30926b34c0c` | PASS |
 | M0001-000245 | Bad News Baseball (U).nes | No bad/overdump label | `90afc676fdc2aa24a759c60b33d9ba951def117f3db3ab73bacda43aefe8513a` | PASS |
@@ -2502,7 +2515,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-000269 | Bard's Tale, The - Tales of the Unknown (U) [o1].nes | Overdump only | `60cdf1cad90bae836a3ee13ad455fdfd706d3fe2812033cbf5116d27aa814827` | PASS |
 | M0001-000270 | Bard's Tale, The - Tales of the Unknown (U) [o2].nes | Overdump only | `5d92966b53c8c48d85d0cd939c1643953b4fb0accd8320b5beff1ef44c273a4c` | PASS |
 | M0001-000271 | Barker Bill's Trick Shooting (U) [b1].nes | Bad dump only | `cc49932694ed17992c53c998ed7dfec2e4f890c96bff472f03d4e93e8e847bac` | PASS |
-| M0001-000272 | Barker Bill's Trick Shooting (U) [b2].nes | Bad dump only | `a18170d049db0998547472bcf35a4b452f800c38d1f17f51c1c32ff6ad5fa29a` | INCONCLUSIVE |
+| M0001-000272 | Barker Bill's Trick Shooting (U) [b2].nes | Bad dump only | `a18170d049db0998547472bcf35a4b452f800c38d1f17f51c1c32ff6ad5fa29a` | BAD_ROM |
 | M0001-000273 | Barker Bill's Trick Shooting (U) [b3].nes | Bad dump only | `47d2571a030fdf9b4b450748624cc3120f7eead395a9370935884c49815735c0` | PASS |
 | M0001-000274 | Barker Bill's Trick Shooting (U) [b4].nes | Bad dump only | `f4e2237d4170d27045b09309276ef469eeb692d8086407112651c75450ef4bf5` | PASS |
 | M0001-000275 | Barker Bill's Trick Shooting (U) [o1].nes | Overdump only | `aa1faf9d1bb6aaabb056c8756931c37b0b6fed0d6dade4c711460357215de3ab` | PASS |
@@ -2605,7 +2618,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-000372 | Bill & Ted's Excellent Video Game Adventure (U) [b2].nes | Bad dump only | `a7bba0fd75f5007dab63b9adcd65bc0e9f217fbc019cfbd0f01270cf8780f565` | PASS |
 | M0001-000373 | Bill & Ted's Excellent Video Game Adventure (U) [o1].nes | Overdump only | `0b5a8e0a7a295c9b86c1acd3e651c577e0dcdfbdc0452b770fa4543478a42d65` | PASS |
 | M0001-000374 | Bill & Ted's Excellent Video Game Adventure (U).nes | No bad/overdump label | `f3240b346b87ed5fe862d1cd0b796e04ff4e6b6b46a69710f50d8dd3000445eb` | PASS |
-| M0001-000375 | Bio Miracle Bokutte Upa (J) [hM01][b1].nes | Bad dump only | `cc98e46abe60d180ca6bf9e78a560297f6ebe03cecfff89ebe17ed9516acd6b1` | INCONCLUSIVE |
+| M0001-000375 | Bio Miracle Bokutte Upa (J) [hM01][b1].nes | Bad dump only | `cc98e46abe60d180ca6bf9e78a560297f6ebe03cecfff89ebe17ed9516acd6b1` | BAD_ROM |
 | M0001-000376 | Bionic Commando (E).nes | No bad/overdump label | `493a7c3e263775d3c8181e2ddb21138185f93beceff92b6ceb74195ca19af36b` | PASS |
 | M0001-000377 | Bionic Commando (U) [!].nes | No bad/overdump label | `f5f1e212b70e858b3b0257161bc4c25a390602dacd12d5c0877a971ce8a18567` | PASS |
 | M0001-000378 | Bionic Commando (U) [b1].nes | Bad dump only | `b62ea8ad9b28eb162645d3bc602fdc03ef5bfe712a3ae480b59e4a55db325060` | PASS |
@@ -2619,14 +2632,14 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-000386 | Bionic Commando 99 (Bionic Commando Hack).nes | No bad/overdump label | `131e5a113de82268088c7359e71ee463bf6c7f4e7e6172f9111788cc49a3ebb4` | PASS |
 | M0001-000387 | Bionic Hippy Commando (Bionic Commando Hack).nes | No bad/overdump label | `19a4ee8fa48b3940b5ea26aa013fd6557c6a218496792c76aae75067ac258bfe` | PASS |
 | M0001-000388 | Bionic Metroid (Metroid Hack).nes | No bad/overdump label | `dc73ac82036ef63c77cbfe001105ff7ee110ed2bc95e2f2407e62ee19668e201` | PASS |
-| M0001-000389 | Blaster Master (E) [b1].nes | Bad dump only | `ab7eb55d407e73cb5b102c7a82101a1d35e3ad97eeea9ef153f3736da51b4150` | INCONCLUSIVE |
-| M0001-000390 | Blaster Master (E) [b2].nes | Bad dump only | `101265cc7c2a51e06f29f4c04ceedc9ffe53cd3dee112674108500737eed9459` | INCONCLUSIVE |
+| M0001-000389 | Blaster Master (E) [b1].nes | Bad dump only | `ab7eb55d407e73cb5b102c7a82101a1d35e3ad97eeea9ef153f3736da51b4150` | BAD_ROM |
+| M0001-000390 | Blaster Master (E) [b2].nes | Bad dump only | `101265cc7c2a51e06f29f4c04ceedc9ffe53cd3dee112674108500737eed9459` | BAD_ROM |
 | M0001-000391 | Blaster Master (E).nes | No bad/overdump label | `a72a362e53301a03e7452625420b384e1b160156ca7d3d558ed786210f5e6c57` | PASS |
 | M0001-000392 | Blaster Master (U) (Prototype).nes | No bad/overdump label | `925195fb75c1e6f3e30a8baa3245824a2fbb026b1e668144b5a3bf3438c0d63f` | PASS |
 | M0001-000393 | Blaster Master (U) [T+Chi].NES | No bad/overdump label | `e1651e0a72603a11e464d969f490b33655e0dd61c95a157415091f7f18a2c6e0` | PASS |
 | M0001-000394 | Blaster Master (U) [b1].nes | Bad dump only | `bbb046685da246631f6dff324dda09780195ffe41ac12f80a0139d88ec4a1e59` | PASS |
-| M0001-000395 | Blaster Master (U) [b2].nes | Bad dump only | `0ae62a58134987e3f4e093db726fc8960bc03a437c96c7556e91aa8b08da6bb5` | INCONCLUSIVE |
-| M0001-000396 | Blaster Master (U) [b3].nes | Bad dump only | `170edba55eaf05c324f133b0c59f95da42de5527a521edb788fd9951f3a3c815` | INCONCLUSIVE |
+| M0001-000395 | Blaster Master (U) [b2].nes | Bad dump only | `0ae62a58134987e3f4e093db726fc8960bc03a437c96c7556e91aa8b08da6bb5` | BAD_ROM |
+| M0001-000396 | Blaster Master (U) [b3].nes | Bad dump only | `170edba55eaf05c324f133b0c59f95da42de5527a521edb788fd9951f3a3c815` | BAD_ROM |
 | M0001-000397 | Blaster Master (U) [o1].nes | Overdump only | `af1ddc67e01436573fc633b73730e13d1add1d64acb3f2a77d880efe9d67ba68` | PASS |
 | M0001-000398 | Blaster Master (U) [o2].nes | Overdump only | `af5a77754cc666077734ff5be1a48251651db26eb03da6cd30399125eca31f74` | PASS |
 | M0001-000399 | Blaster Master (U) [o3].nes | Overdump only | `8dda3fb6ce5bf8cc5545f43c7a1f9b0263fd259908d593dcbc5b920a8075c463` | PASS |
@@ -2766,12 +2779,12 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-000533 | Castlevania II - Simon's Quest (U) [b2].nes | Bad dump only | `871d0bf37f9a86d4c744fea061b477c3834fa018e20da134f9a110425b8a1144` | PASS |
 | M0001-000534 | Castlevania II - Simon's Quest (U) [b3].nes | Bad dump only | `d0d98188756401ebbe53ec567985f92e2f7f09673db11a2588092ed03cfda6f8` | PASS |
 | M0001-000535 | Castlevania II - Simon's Quest (U) [b4].nes | Bad dump only | `ef4037d76f3c017fd93843063c550d1166be66b425b6907f4329778e5aa2ed02` | PASS |
-| M0001-000536 | Castlevania II - Simon's Quest (U) [b5].nes | Bad dump only | `5355c5a6c00e984b6be5a74c1b8ca3304c5c2be7aa0c5f2cbf204ce45f6cea6f` | INCONCLUSIVE |
+| M0001-000536 | Castlevania II - Simon's Quest (U) [b5].nes | Bad dump only | `5355c5a6c00e984b6be5a74c1b8ca3304c5c2be7aa0c5f2cbf204ce45f6cea6f` | BAD_ROM |
 | M0001-000537 | Castlevania II - Simon's Quest (U) [b6].nes | Bad dump only | `d2a15536d5ee6bedac62fc1bb41327b38d2e6595fbad742edfbf60a69bbfa781` | BAD_ROM |
 | M0001-000538 | Castlevania II - Simon's Quest (U) [b7].nes | Bad dump only | `f3cb703728d66732a2993cedc93b1dd25cef868d6ec8c0fb29556939c9e40f86` | BAD_ROM |
 | M0001-000539 | Castlevania II - Simon's Quest (U) [b8].nes | Bad dump only | `6dc767e25abae394296dbbffe9ad2be9695ee371ed0827fff1c9e7367757ea4a` | BAD_ROM |
 | M0001-000540 | Castlevania II - Simon's Quest (U) [b9].nes | Bad dump only | `e3f63915cee3eb6e4065dce0569ff7d9f9d72c026b0826dcda6354ecc878192c` | PASS |
-| M0001-000541 | Castlevania II - Simon's Quest (U) [bb].nes | Bad dump only | `0a61ba38f90cec1d3c09dbcb4959ca3167aa2e1f9a0d0d8b1e020bb9917b662d` | INCONCLUSIVE |
+| M0001-000541 | Castlevania II - Simon's Quest (U) [bb].nes | Bad dump only | `0a61ba38f90cec1d3c09dbcb4959ca3167aa2e1f9a0d0d8b1e020bb9917b662d` | BAD_ROM |
 | M0001-000542 | Castlevania II - Simon's Quest (U) [bc].nes | Bad dump only | `e3bbf1b0197854afca6858d08db723d50616e24b2c39132db3bd204fd50a465b` | BAD_ROM |
 | M0001-000543 | Castlevania II - Simon's Quest (U) [bd][o1].nes | Both labels | `aecdff1f46dfdebaa10f515e3bb32e0ad465b2f41344fc11f2fe622cca762277` | PASS |
 | M0001-000544 | Castlevania II - Simon's Quest (U) [be].nes | Bad dump only | `92e5a8845ce895d1d09a3ea62638c9e6f1cf189731ef1ded9b4b2a75f83995f6` | PASS |
@@ -3005,7 +3018,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-000772 | Dezaemon (J) [T+Eng.99_AGTP].nes | No bad/overdump label | `600bb17f9980c41aea29a6ac07ecfca5806d1142b1b01a6a9c61f68f2ad50e98` | PASS |
 | M0001-000773 | Dezaemon (J) [T+Eng.99difffont_AGTP].nes | No bad/overdump label | `2a60cff3b9be739f796d0f2a8a6058a8286db62135fb4ab614b674ae91b75349` | PASS |
 | M0001-000774 | Dezaemon (J) [T+Eng1.1_AGTP].nes | No bad/overdump label | `975b568adf30790c90ad29f10045e0b50e6a98581f2dfdbf819bf9a0f29ab948` | PASS |
-| M0001-000775 | Dezaemon (J) [T-Eng0.6a_AGTP].nes | No bad/overdump label | `d615ccd887572b47ae12ab10f3fc03a8755b5d6099fe5f74defb1a8d764d273a` | INCONCLUSIVE |
+| M0001-000775 | Dezaemon (J) [T-Eng0.6a_AGTP].nes | No bad/overdump label | `d615ccd887572b47ae12ab10f3fc03a8755b5d6099fe5f74defb1a8d764d273a` | BAD_ROM |
 | M0001-000776 | Dezaemon (J) [o1].nes | Overdump only | `524c878f217ca8b2fdf6a02815292b9a287ea02cb550ae10d9ef2f0ceffe2b04` | PASS |
 | M0001-000777 | Dezaemon (J) [o1][T+Eng1.1_AGTP].nes | Overdump only | `67c2c6888a31baf9a364ecb5b82409becb1bf3d859b4f94efb8d5e9019b00368` | PASS |
 | M0001-000778 | Dezaemon (J).nes | No bad/overdump label | `4323f7859e083b7cd06f53a7334b85173227462c01fce0008914f51b6b750a6f` | PASS |
@@ -3023,7 +3036,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-000790 | Donald Duck (J) [b2].nes | Bad dump only | `79c34730d80023eb025cf1766fd19338d1e0ed4c4cf9e2526af4e6d95af93cd3` | PASS |
 | M0001-000791 | Donald Duck (J) [o1].nes | Overdump only | `6b5191dc3f82c7d0bbd1c8f38fee1e04b7eb193fc1dfe68b5d69542e61734b51` | PASS |
 | M0001-000792 | Donald Duck (J).nes | No bad/overdump label | `9b8e14fce1072b30ee9c62a9f8f9bc64bff3423ea6876cc406494225c18977b2` | PASS |
-| M0001-000793 | Donald Land (J) [b1].nes | Bad dump only | `e6c5018bb4fb6397b090b8098d1730ec8e6654d81f6981c1b3a706463a434422` | INCONCLUSIVE |
+| M0001-000793 | Donald Land (J) [b1].nes | Bad dump only | `e6c5018bb4fb6397b090b8098d1730ec8e6654d81f6981c1b3a706463a434422` | BAD_ROM |
 | M0001-000794 | Donald Land (J) [o1].nes | Overdump only | `f4f15ba7ef0b0bdb7cbca691dd51c240ea8f410ea7aae715f56f4ce2f3fe450e` | PASS |
 | M0001-000795 | Donald Land (J).nes | No bad/overdump label | `a0ea5faa0170bc6d576c67c0e4041ec934d70b83231d26358419b0bbf9e97237` | PASS |
 | M0001-000796 | Door Door (J) [b4].nes | Bad dump only | `8d76eda928fe6a0eeecfe041d684d7f2f741bd23c45e7ea0acafdf48581462e5` | PASS |
@@ -3047,8 +3060,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-000814 | Double Dragon (U) [T+Ger1.00_StarTrans].nes | No bad/overdump label | `b5cb06b8d26f32d83f2f00b420122448dc6c97f0072b42318368cc7bc569eab1` | PASS |
 | M0001-000815 | Double Dragon (U) [T-Chi].nes | No bad/overdump label | `ce8774edd5a9bdd9ebfb10da4fa70151258f0bc59d62a36293e2f7332378a332` | PASS |
 | M0001-000816 | Double Dragon (U) [b1].nes | Bad dump only | `cf32c08106c43ad5c129b0f8ca980ec7bb56388870340a581877814630f73fe1` | PASS |
-| M0001-000817 | Double Dragon (U) [b2].nes | Bad dump only | `7c921ade4d77d5a50f0b0948dc1dcb31e617eb0b0c1fd58ba796656e808480a8` | INCONCLUSIVE |
-| M0001-000818 | Double Dragon (U) [b3].nes | Bad dump only | `3d279072d968b2ae84b00f84bbd1d2d3d2e07b4df1bad1064e2f58715c478c5e` | INCONCLUSIVE |
+| M0001-000817 | Double Dragon (U) [b2].nes | Bad dump only | `7c921ade4d77d5a50f0b0948dc1dcb31e617eb0b0c1fd58ba796656e808480a8` | BAD_ROM |
+| M0001-000818 | Double Dragon (U) [b3].nes | Bad dump only | `3d279072d968b2ae84b00f84bbd1d2d3d2e07b4df1bad1064e2f58715c478c5e` | BAD_ROM |
 | M0001-000819 | Double Dragon (U) [h1].nes | No bad/overdump label | `f17ce1ac097ed555bda1f4fa27ec9ec4ee72e507e2114e8dabcdcc7218ef6a1c` | PASS |
 | M0001-000820 | Double Dragon (U) [h2].nes | No bad/overdump label | `24f0895f07a9c5ec460ce0cf17b4c57789f1355a5ed8487fac24021673d753c6` | PASS |
 | M0001-000821 | Double Dragon (U) [o1].nes | Overdump only | `fc0dc29fe2b0c738ce7ae584ccafb1bcd6770bc694045aeac1809351176257f9` | PASS |
@@ -3109,7 +3122,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-000876 | Dragon Quest III (J) [T+Eng0.0111_Spinner_8].nes | No bad/overdump label | `ed1a3c579b6b25a865964a327814cd9909d3b89bd4abfaf9d25bd454adbc5c89` | PASS |
 | M0001-000877 | Dragon Quest III (J) [b1].nes | Bad dump only | `66bf84e9704e40104a14a66f9c14e1bd1566dec6405ae80178f615d8d2395bf2` | PASS |
 | M0001-000878 | Dragon Quest III (J).nes | No bad/overdump label | `d990781d6871e112fa82d9e65d43b37a6705abd0133150b1773d32bad5de4179` | PASS |
-| M0001-000879 | Dragon Quest IV (J) [b1].nes | Bad dump only | `f7f2755b3255756fd55938e6c983b2e2cf943075dca62f0fa1e690c07c065986` | INCONCLUSIVE |
+| M0001-000879 | Dragon Quest IV (J) [b1].nes | Bad dump only | `f7f2755b3255756fd55938e6c983b2e2cf943075dca62f0fa1e690c07c065986` | BAD_ROM |
 | M0001-000880 | Dragon Quest IV (J) [b2].nes | Bad dump only | `962699d92a3eb52e9c904613e781f12e311ba78f634e7931338ce5da539deec4` | PASS |
 | M0001-000881 | Dragon Quest IV (J) [b3].nes | Bad dump only | `d97ce43cc7c98d7b4b58d1f59984fc438914fa97384efd56532b63f0b9a3cad0` | PASS |
 | M0001-000882 | Dragon Quest IV (J) [o1].nes | Overdump only | `9cf270716394debb99b9e0b1a9d5865849c4adde88a3dcd20d02d4db3fb949ea` | PASS |
@@ -3141,11 +3154,11 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-000908 | Dragon Warrior III (U) [T+FreBeta_Generation IX].nes | No bad/overdump label | `1c766f88da7cf4ea5afa8aa6a4ccd22b031342fe7b2bc39c2dd91c37a2a9dade` | PASS |
 | M0001-000909 | Dragon Warrior III (U) [T+Por1.1_CBT].nes | No bad/overdump label | `a1081c3a7d242d059eb3c974dfdf4c37ab38095fc99d9ba1505d3576b1110990` | PASS |
 | M0001-000910 | Dragon Warrior III (U) [T-Por].nes | No bad/overdump label | `f1c489ff160429e6472325a97d49785ab7c459dee5092434dd074a2fdde424fe` | PASS |
-| M0001-000911 | Dragon Warrior III (U) [b1].nes | Bad dump only | `075eaea608fbc87d9113b83358e797ceb72f7c08c87ac248a60ef04526ee2a77` | INCONCLUSIVE |
+| M0001-000911 | Dragon Warrior III (U) [b1].nes | Bad dump only | `075eaea608fbc87d9113b83358e797ceb72f7c08c87ac248a60ef04526ee2a77` | BAD_ROM |
 | M0001-000912 | Dragon Warrior III (U) [b2].nes | Bad dump only | `edf5aef667681719e5fbfa1d134541eddf8cd173e9cb4ed43a684a3fc934bab7` | PASS |
 | M0001-000913 | Dragon Warrior III (U) [b4].nes | Bad dump only | `99b7c369bb5666bbc5307c1318240d0ed9c417dd8c5159cb7608aeb6032e9e09` | PASS |
-| M0001-000914 | Dragon Warrior III (U) [b5].nes | Bad dump only | `3cfaedf6aed5ff52aa70edaba1a33f5e4efa90f2d9b3632e0491e1fd17585477` | INCONCLUSIVE |
-| M0001-000915 | Dragon Warrior III (U) [b6].nes | Bad dump only | `754f17e09da75b619cb5b620915d7226b6fd669041cc61b0368e093ae678210a` | INCONCLUSIVE |
+| M0001-000914 | Dragon Warrior III (U) [b5].nes | Bad dump only | `3cfaedf6aed5ff52aa70edaba1a33f5e4efa90f2d9b3632e0491e1fd17585477` | BAD_ROM |
+| M0001-000915 | Dragon Warrior III (U) [b6].nes | Bad dump only | `754f17e09da75b619cb5b620915d7226b6fd669041cc61b0368e093ae678210a` | BAD_ROM |
 | M0001-000916 | Dragon Warrior III (U) [o1].nes | Overdump only | `e6e41e9aa2c275422dc41127f07e1427c2750d7588ae2c99f1c1ba93299fb11e` | PASS |
 | M0001-000917 | Dragon Warrior III (U) [o2].nes | Overdump only | `d8ff35ac25ce70eeb61ec5b324e45c126095b78f4b2faa49639e1cfb7bf7366b` | PASS |
 | M0001-000918 | Dragon Warrior III (U).nes | No bad/overdump label | `7c965051ffa461969df7d7b56d6ce03a8c85eb485ebdfa65a716269087dbf969` | PASS |
@@ -3259,7 +3272,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-001026 | Faxanadu (U) [T+Ita1.0_Luigi].nes | No bad/overdump label | `b5af9404b33d6b89e771e318af1db7148d6a2bc15077372ba149b7534e0481bc` | PASS |
 | M0001-001027 | Faxanadu (U) [T+Por].nes | No bad/overdump label | `36050095479a7a9134c2e0ab498af05c1d39da9a0878c2e782f56567eb9fb3ef` | PASS |
 | M0001-001028 | Faxanadu (U) [T+Swe1.00_TheTranslator].nes | No bad/overdump label | `c756a27fc25614698a1ab77255e33cc7514db1f91f80f79193f28c316b1aa824` | PASS |
-| M0001-001029 | Faxanadu (U) [b1].nes | Bad dump only | `1d8f3338019524eeffaa0962c61f8cde39b4a14c17a7b7dfb6098a2128692872` | INCONCLUSIVE |
+| M0001-001029 | Faxanadu (U) [b1].nes | Bad dump only | `1d8f3338019524eeffaa0962c61f8cde39b4a14c17a7b7dfb6098a2128692872` | BAD_ROM |
 | M0001-001030 | Faxanadu (U) [b2].nes | Bad dump only | `428ca1a4af308d9e7ddda5620310f00cbdb397a2a5d98a4aa6a781b8415c4047` | BAD_ROM |
 | M0001-001031 | Faxanadu (U) [b3].nes | Bad dump only | `9f8ce1270c896133f21d9cebae0aec15c8b3fa551df0d7f5b789106e1d9332d1` | BAD_ROM |
 | M0001-001032 | Faxanadu (U) [b4].nes | Bad dump only | `3016a67f38c0d462d4a22c0b7ee02f927f257a27d95e143ce74968bf7fcb9d63` | BAD_ROM |
@@ -3304,7 +3317,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-001071 | Final Fantasy (U) [T+Por1.3_CBT].nes | No bad/overdump label | `19ef177f64243da7cf71073fb1b3f74ec25233632063c557604ba30878a80a07` | PASS |
 | M0001-001072 | Final Fantasy (U) [T+Por].nes | No bad/overdump label | `36f8e145ccc3892c32dc6ee352dbf828cb0da5b767f3ea1277821f0f128c1a7c` | PASS |
 | M0001-001073 | Final Fantasy (U) [T+Spa100%Corrected_Sayans Traduction].nes | No bad/overdump label | `36707efe305d1f3e553ed894b4f08a12823df3f8a909953d5b2c5cbc59ec49d5` | PASS |
-| M0001-001074 | Final Fantasy (U) [T+Spa100%_PaladinKnights].nes | No bad/overdump label | `77e7f8d7e7322c272ea8032c3ab0d6ec199afd27ef292e40af183d73dbb08e58` | INCONCLUSIVE |
+| M0001-001074 | Final Fantasy (U) [T+Spa100%_PaladinKnights].nes | No bad/overdump label | `77e7f8d7e7322c272ea8032c3ab0d6ec199afd27ef292e40af183d73dbb08e58` | BAD_ROM |
 | M0001-001075 | Final Fantasy (U) [T+Spa2.0].nes | No bad/overdump label | `7d3a417e592ff2a41e029f106d00d6a91651e20557a2f6f6451ed8cecae5e5fa` | PASS |
 | M0001-001076 | Final Fantasy (U) [T+Swe1.0_General CoolNES].nes | No bad/overdump label | `11e36c836e548fcb4df0afba4e5a84e40fccd278d56872d73ff1928683596627` | PASS |
 | M0001-001077 | Final Fantasy (U) [T-Fre].nes | No bad/overdump label | `31a802567c36c8e192f9fa876faa6f7a33b801f3c9208d3f6f1debcb2ba18aaa` | PASS |
@@ -3348,7 +3361,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-001115 | Final Fantasy I & II (J) [o1].nes | Overdump only | `c7ef885cd553f8838ce8869bf5cda4d322e3e9e3f579fa0b0bbfbcb6077bbfcd` | PASS |
 | M0001-001116 | Final Fantasy I & II (J) [o1][T+Eng1.00_Demiforce].nes | Overdump only | `1a73949af01d46dfde6cf638dc07f4bfee1a23e7c895d7de4629fae259f747c7` | PASS |
 | M0001-001117 | Final Fantasy II (J) [T+Eng0.36_Toma&AlanMidas].nes | No bad/overdump label | `6dc398470662d2edf41c24dd53c903594deefb96c6dc5ef11291da832c8e856f` | PASS |
-| M0001-001118 | Final Fantasy II (J) [T+Eng1.03PasoFami_Demiforce].nes | No bad/overdump label | `eae728d8bb61814b962f48ba63ff9a06a3736d0617bf29a37bbe55c434861525` | INCONCLUSIVE |
+| M0001-001118 | Final Fantasy II (J) [T+Eng1.03PasoFami_Demiforce].nes | No bad/overdump label | `eae728d8bb61814b962f48ba63ff9a06a3736d0617bf29a37bbe55c434861525` | BAD_ROM |
 | M0001-001119 | Final Fantasy II (J) [T+Eng1.03_Demiforce].nes | No bad/overdump label | `8751f9981a01c06facd333e6a913c05f13e6098efff1bbe6e09c589355310932` | PASS |
 | M0001-001120 | Final Fantasy II (J) [T+Ita0.99a_Weapon Hunter].nes | No bad/overdump label | `748c6ed6d2b5bfc6a204ec4fc3fb79f2b061fe58e600f76dd7edc598edc871d3` | PASS |
 | M0001-001121 | Final Fantasy II (J) [T+Por1.0_CBT].nes | No bad/overdump label | `ade0e5c8ebc670576e06f6658905895f58ec0b9b1bebf40406cb0bfa5535ee8b` | PASS |
@@ -3448,7 +3461,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-001215 | Golf Grand Slam (J).nes | No bad/overdump label | `9f491a20a29f5e60a114d2597c51d3e3d670f1edeb2b6aab418caf5b16a036d7` | PASS |
 | M0001-001216 | Golf Grand Slam (U) [b1].nes | Bad dump only | `295e73bfac563d5e6c2bd366ad60068253c9e8ae1b82874fdd9f7878763e7b7b` | PASS |
 | M0001-001217 | Golf Grand Slam (U) [b2].nes | Bad dump only | `f1ee144167f6c0f9c1500fc6b5785d9b4ceb8d7dcfc3651065b2e833c638ed2d` | PASS |
-| M0001-001218 | Golf Grand Slam (U) [b4].nes | Bad dump only | `b5dbd899a4fcf73e607889462f648d3f04aa825e5838ac7aeffc80b0ca962bc0` | INCONCLUSIVE |
+| M0001-001218 | Golf Grand Slam (U) [b4].nes | Bad dump only | `b5dbd899a4fcf73e607889462f648d3f04aa825e5838ac7aeffc80b0ca962bc0` | BAD_ROM |
 | M0001-001219 | Golf Grand Slam (U).nes | No bad/overdump label | `90f43a8930eae3889906ce6a5af536b25fda0275e50b6cde2a6a52049c0dd6e2` | PASS |
 | M0001-001220 | Golgo 13 - Dai 1 Shou - Kamigami no Tasogare (J) [a1].nes | No bad/overdump label | `f136120e237e08c28bd39596b75821a416fe74b35063b16b9486e7df7095465c` | PASS |
 | M0001-001221 | Golgo 13 - Dai 1 Shou - Kamigami no Tasogare (J) [a2].nes | No bad/overdump label | `27163f32edc254358a91113d356473ee285fc683304bea8180aee147a715267f` | PASS |
@@ -3484,9 +3497,9 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-001251 | Guerrilla War (U) [b3].nes | Bad dump only | `636cb95398037ad83916cc8f69e63e8c896a9353d0d6b4c995c515f9c32fec8e` | PASS |
 | M0001-001252 | Guerrilla War (U) [o1].nes | Overdump only | `810ca338b808e963a7e4929d5f02d28f099860c1d6ab73cba2a187a0bd2daaae` | PASS |
 | M0001-001253 | Guerrilla War (U).nes | No bad/overdump label | `07a16e83dc16934e0a678ae868fe8c863a56bfaaf1f17c28925cc1088a6fadbd` | PASS |
-| M0001-001254 | Guevara (J) [b1].nes | Bad dump only | `e0223268b44cb908eabc4f7ff20e8d76afd71e6e8031cd6491a038acffea534b` | INCONCLUSIVE |
-| M0001-001255 | Guevara (J) [b2].nes | Bad dump only | `82f14816944d70603f8a35c73a50a69a5da9e80139c16e13da3ba61c7d22e931` | INCONCLUSIVE |
-| M0001-001256 | Guevara (J) [b3].nes | Bad dump only | `74e2f78db09d39b849e633d7a1082e449a709e836afb99ddd7e83aaa3c9ed4c5` | INCONCLUSIVE |
+| M0001-001254 | Guevara (J) [b1].nes | Bad dump only | `e0223268b44cb908eabc4f7ff20e8d76afd71e6e8031cd6491a038acffea534b` | BAD_ROM |
+| M0001-001255 | Guevara (J) [b2].nes | Bad dump only | `82f14816944d70603f8a35c73a50a69a5da9e80139c16e13da3ba61c7d22e931` | BAD_ROM |
+| M0001-001256 | Guevara (J) [b3].nes | Bad dump only | `74e2f78db09d39b849e633d7a1082e449a709e836afb99ddd7e83aaa3c9ed4c5` | BAD_ROM |
 | M0001-001257 | Guevara (J).nes | No bad/overdump label | `5871c0bc3a06cfa2e1d9360a651025855d965fa3a9b77bcaeb331d2378ba1afb` | PASS |
 | M0001-001258 | Guewara (J) [T+Chi].nes | No bad/overdump label | `7d6150e74ad1f26d8c631e9f4a46a74fb86e7aa76929b9596cc63da6fb7c4b42` | PASS |
 | M0001-001259 | Gun Hed (J).nes | No bad/overdump label | `1b0f644173cd428fbe6cb1a53750ed7dc7d3488d9f563010b41c99f8cbd261be` | PASS |
@@ -3535,8 +3548,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-001302 | Hiryuu no Ken Special - Fighting Wars (J).nes | No bad/overdump label | `e32a5d8064b5d2201909b2545d37c057d02fea1892f5e2e26047731591e664ba` | PASS |
 | M0001-001303 | Hissatsu Doujou Yaburi (J) [o1].nes | Overdump only | `fa7d360c5f49ad5648c90e836b6c596d177fa651ff4ad49f1333e5a42cb12a94` | PASS |
 | M0001-001304 | Hissatsu Doujou Yaburi (J).nes | No bad/overdump label | `2bd16d37bec00bc4d9c07f4b9311b2ea1407b8b7a355b4e8f57a248a4409a97b` | PASS |
-| M0001-001305 | Hitler no Fukkatsu - Top Secret (J) [T+Chi].nes | No bad/overdump label | `39d25922328d33e322eb3c606914daee70863ee313270d97acd47d1243393db0` | INCONCLUSIVE |
-| M0001-001306 | Hitler no Fukkatsu - Top Secret (J) [T+Chi][a1].nes | No bad/overdump label | `590b632e14eac39f425771a5055739b5ff8d033074f80d828012cde62d5fe665` | INCONCLUSIVE |
+| M0001-001305 | Hitler no Fukkatsu - Top Secret (J) [T+Chi].nes | No bad/overdump label | `39d25922328d33e322eb3c606914daee70863ee313270d97acd47d1243393db0` | HARDWARE_INCOMPATIBLE |
+| M0001-001306 | Hitler no Fukkatsu - Top Secret (J) [T+Chi][a1].nes | No bad/overdump label | `590b632e14eac39f425771a5055739b5ff8d033074f80d828012cde62d5fe665` | HARDWARE_INCOMPATIBLE |
 | M0001-001307 | Hitler no Fukkatsu - Top Secret (J) [o1].nes | Overdump only | `c9d450846b18ceabd1bb9347818772b18e4f2544a5785d0c0d6724514318d4b3` | PASS |
 | M0001-001308 | Hitler no Fukkatsu - Top Secret (J).nes | No bad/overdump label | `304ae2ae67558c883590cf64051628fe78b078cfdc9a2cc5653b83fe48d03487` | PASS |
 | M0001-001309 | Hokkaidou Rensa Satsujin - Ohotsuku ni Kiyu (J) [b1].nes | Bad dump only | `37b23eff7c00dc6520927cc3b845762bfe466ec6d3627c80127a6a1b3f3b71fa` | PASS |
@@ -3619,13 +3632,13 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-001386 | Igo Shinan '94 (J).nes | No bad/overdump label | `67dce31062a5b08945d5cc5bdac8a5088ed72ca11827d95568644cba74f992c7` | PASS |
 | M0001-001387 | Ikari II - Dogosoken (J) [o1].nes | Overdump only | `444318b5d863394d512b358dc1310a5c5552825d0a006b50aa0cf49146d3d5d1` | PASS |
 | M0001-001388 | Ikari II - Dogosoken (J).nes | No bad/overdump label | `dc7c1bd31d2344dd10dbf2dfb89f6a8a045ffba4bb0815ffa991e0f2dc5c6000` | PASS |
-| M0001-001389 | Ikari III (J) [b1].nes | Bad dump only | `075be4b0dc8cec785d65d307b053241ab94beb5404987aa1fd95cac8a4818b80` | INCONCLUSIVE |
+| M0001-001389 | Ikari III (J) [b1].nes | Bad dump only | `075be4b0dc8cec785d65d307b053241ab94beb5404987aa1fd95cac8a4818b80` | BAD_ROM |
 | M0001-001390 | Ikari III (J) [b2].nes | Bad dump only | `178aed050a9da5febc203ec1729148092ab09534e25abfd4359e5dd75f432099` | PASS |
 | M0001-001391 | Ikari III (J) [b3].nes | Bad dump only | `d1b4a77913c7030a9d703cdc19ecb52ee2866f4154cf14038ff35e2cf3cea2e3` | PASS |
 | M0001-001392 | Ikari III (J) [b4].nes | Bad dump only | `819aad93cc8e3840cf25c9693d2e48d7ec4d5aa3fbbb3fedf2c742db3b7e4466` | PASS |
 | M0001-001393 | Ikari III (J) [o1].nes | Overdump only | `0514103b3a4bbf76fcd94fc3b58a36f512934d55481b5fb96c1ed55dc9e51aa1` | PASS |
 | M0001-001394 | Ikari III (J).nes | No bad/overdump label | `be21ed877a49659b97bd460f218a1227825132f43c3d5f907fd904ca411680fc` | PASS |
-| M0001-001395 | Ikari III - The Rescue (U) [b1].nes | Bad dump only | `e647afed9c5c0766279864e4862f2bc305da45b586b5a2f519a2002393740d22` | INCONCLUSIVE |
+| M0001-001395 | Ikari III - The Rescue (U) [b1].nes | Bad dump only | `e647afed9c5c0766279864e4862f2bc305da45b586b5a2f519a2002393740d22` | BAD_ROM |
 | M0001-001396 | Ikari III - The Rescue (U) [b2].nes | Bad dump only | `ef8386558830df47742112e3cfe403d08b390e52f6e87ed1f83ed414c5188fee` | PASS |
 | M0001-001397 | Ikari III - The Rescue (U) [b3].nes | Bad dump only | `bacbe2a91357df16bdffdfc46347b0192ebf081e909b635222219bbe4144626a` | PASS |
 | M0001-001398 | Ikari III - The Rescue (U) [o1].nes | Overdump only | `16cc1e7d83da0442f8a1f4647a66a4280fa4dbf5128055f76e9a86c857ef4223` | PASS |
@@ -3724,11 +3737,11 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-001491 | Koushien (J) [b1].nes | Bad dump only | `10d77040d6f74256da502fd56264708c48c530d55d347609df77a2ded85bd714` | PASS |
 | M0001-001492 | Koushien (J).nes | No bad/overdump label | `eb2f938585a5593ca068e3c23daff436daad5a5f120fabb554b1aa5bfa1edce6` | PASS |
 | M0001-001493 | Kujaku Ou (J) [a1].nes | No bad/overdump label | `546419647261c51e0e81ce92396204258a93e7a0db0c3e708546f33d7027c776` | PASS |
-| M0001-001494 | Kujaku Ou (J) [b1].nes | Bad dump only | `141d7c771d196e5340204cc52928999d4815b8a57c571dae514b807c76712555` | INCONCLUSIVE |
+| M0001-001494 | Kujaku Ou (J) [b1].nes | Bad dump only | `141d7c771d196e5340204cc52928999d4815b8a57c571dae514b807c76712555` | BAD_ROM |
 | M0001-001495 | Kujaku Ou (J) [b3].nes | Bad dump only | `d324c71b5a0362c257a77bdc54ca5d6776125669583118bf40d3b24dfe39db4c` | BAD_ROM |
 | M0001-001496 | Kujaku Ou (J).nes | No bad/overdump label | `efb047e3bcabdf1c408d6841bae9a4342233964f19bc08098f0f928dcce3afee` | PASS |
 | M0001-001497 | Kujaku Ou 2 (J).nes | No bad/overdump label | `c7dc09d73168bbf7e6f043c20f007ef9b2e66dd0f6d00ac2eb57a7ddf1fd2eb8` | PASS |
-| M0001-001498 | Lee Trevino's Fighting Golf (U) [b1].nes | Bad dump only | `840c536afc072389fd45546e2a59ae9d98077fec0bfd1e33f8787baaf2b68d5a` | INCONCLUSIVE |
+| M0001-001498 | Lee Trevino's Fighting Golf (U) [b1].nes | Bad dump only | `840c536afc072389fd45546e2a59ae9d98077fec0bfd1e33f8787baaf2b68d5a` | BAD_ROM |
 | M0001-001499 | Lee Trevino's Fighting Golf (U) [h1].nes | No bad/overdump label | `fcf3d6b301339e48bdd379132bb8ae0e2897f97d0e5a99d017720f09827f4cea` | PASS |
 | M0001-001500 | Lee Trevino's Fighting Golf (U) [h1][o1].nes | Overdump only | `5797a582a14cbaff0253562dc01ca70f022ee335516ff1080474928afdea5f68` | PASS |
 | M0001-001501 | Lee Trevino's Fighting Golf (U) [o1].nes | Overdump only | `9b59ab69dac8e7d203e6447a70bc06e8ea1f7f6eeb32d22bf8eeee1ac830f37f` | PASS |
@@ -3808,7 +3821,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-001575 | Mad City (J).nes | No bad/overdump label | `e6b3f3a8e0eb3fa50ca5bb429b09a29276e6196c0ee3ecc428475a89f33eaa3c` | PASS |
 | M0001-001576 | Magic Darts (J).nes | No bad/overdump label | `f794f8ad5dc6df7b1848d2f8fd042f45c3f4c0bb2360baddd0125f217fa33a94` | PASS |
 | M0001-001577 | Magic Darts (U) [b1].nes | Bad dump only | `e73c44f191e9cd925f00427aa86b4a8a2be824bd7f098defbe7c6baa7a4004ea` | PASS |
-| M0001-001578 | Magic Darts (U) [b2].nes | Bad dump only | `fde9dec24f5ac67ab2a0f6ffb3691df080b3556d8790ed00006ac5f8f8ef9d00` | INCONCLUSIVE |
+| M0001-001578 | Magic Darts (U) [b2].nes | Bad dump only | `fde9dec24f5ac67ab2a0f6ffb3691df080b3556d8790ed00006ac5f8f8ef9d00` | BAD_ROM |
 | M0001-001579 | Magic Darts (U) [b3].nes | Bad dump only | `e7b265ff3205c44d52eebb1397188f734b6721145e12611d682cff81f10c256c` | PASS |
 | M0001-001580 | Magic Darts (U) [o1].nes | Overdump only | `cb7f5c4014d2cb5b0900ad7daba46b771f9351aa968b618cbbaee62390c16ad1` | PASS |
 | M0001-001581 | Magic Darts (U).nes | No bad/overdump label | `2675fa20e79a6ab27fcce4bb50757a133af88563ac426f18b1089b63ba859631` | PASS |
@@ -3834,7 +3847,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-001601 | Majaventure - Mahjong Senki (J).nes | No bad/overdump label | `6cb702ca105444ac40bf7a259ab461bc9ae1b5ff00e868cd04e528784a9361c6` | PASS |
 | M0001-001602 | Majin Eiyuu Den Wataru Gaiden (J) [a1].nes | No bad/overdump label | `e933bdfee8a4558c389bd32bee74d4482926a12646bac93a53d78304caddec5c` | PASS |
 | M0001-001603 | Majin Eiyuu Den Wataru Gaiden (J) [a2].nes | No bad/overdump label | `37fc5ef470be4ee1765e592782004820a33eeee3db178ca2d52cafbc980e8bdc` | PASS |
-| M0001-001604 | Majin Eiyuu Den Wataru Gaiden (J) [b1].nes | Bad dump only | `651b674386f76ce78cb1554a760f7e97dea912eda474c23aaf3bcfe91ab69bc9` | INCONCLUSIVE |
+| M0001-001604 | Majin Eiyuu Den Wataru Gaiden (J) [b1].nes | Bad dump only | `651b674386f76ce78cb1554a760f7e97dea912eda474c23aaf3bcfe91ab69bc9` | BAD_ROM |
 | M0001-001605 | Majin Eiyuu Den Wataru Gaiden (J) [o1].nes | Overdump only | `4de8ac52138dc964a5028fd66a6d3ca8dd417280ed0f4142b4a4e7df04c04a9d` | PASS |
 | M0001-001606 | Majin Eiyuu Den Wataru Gaiden (J).nes | No bad/overdump label | `6d910fe1db9c458bf584d2c49f655c40ae0e0fb9e00c025debbc923b4145e93e` | PASS |
 | M0001-001607 | Maniac Mansion (E).nes | No bad/overdump label | `155b727ad1127a243e6e303af23f9db871ed1c918814f927db68085c04ad2c97` | PASS |
@@ -3863,7 +3876,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-001630 | Mechanized Attack (U) [b2].nes | Bad dump only | `ddfcecde1c5ea24a74d42e9966f46a737fb0f71ed5109b93edddd3d76b116c94` | BAD_ROM |
 | M0001-001631 | Mechanized Attack (U) [b3].nes | Bad dump only | `e79a0a6e60bfae2560a347366b10e653145a49388430154e641c70bc636a8aed` | PASS |
 | M0001-001632 | Mechanized Attack (U) [b4].nes | Bad dump only | `0372c7db4352feffeb34029b06446cf7aac6d05be6e91d6940d004455f427c32` | PASS |
-| M0001-001633 | Mechanized Attack (U) [b5].nes | Bad dump only | `7201b7bc9041b6ea2ad34dcd31b9c8e8c07319cec1eff7a4fb17d1cd1891016b` | GRAPHICS_FAIL |
+| M0001-001633 | Mechanized Attack (U) [b5].nes | Bad dump only | `7201b7bc9041b6ea2ad34dcd31b9c8e8c07319cec1eff7a4fb17d1cd1891016b` | PASS |
 | M0001-001634 | Mechanized Attack (U) [b6].nes | Bad dump only | `1c79bca9b54071e7436e729b315c435f16f83d4162dff42b81db18dcbf41ef64` | BAD_ROM |
 | M0001-001635 | Mechanized Attack (U) [o1].nes | Overdump only | `9bc610bdaf9d97a3026cfc6202cc0f4017983ea76d2d956b03f268ea4d10edfd` | PASS |
 | M0001-001636 | Mechanized Attack (U).nes | No bad/overdump label | `83251e65ef3b01ccb5ce52cb85ca843957060fada1b49fb83e2d0ce695528734` | PASS |
@@ -3892,7 +3905,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-001659 | Mega Man NEO (Mega Man 2 Hack) [a1].nes | No bad/overdump label | `6f52ab541a527a7cac1725f7fca365d0a12bd41960a1238dc65f34bd800b6321` | PASS |
 | M0001-001660 | Mega Man NEO (Mega Man 2 Hack) [o1].nes | Overdump only | `c15990ad464527d9030cf080501fb9634e9cd5576b6f9c4cd0c93598350acd6a` | PASS |
 | M0001-001661 | Mega Man NEO (Mega Man 2 Hack).nes | No bad/overdump label | `edf75f13325e57f6321865464350551ee77eb5129961bccfe4451bef08a22ef3` | PASS |
-| M0001-001662 | Mega Man Plus V1.0 by Clomax Dominion (Mega Man Hack).nes | No bad/overdump label | `1a5db7a07dcbd4a0c972114669edce1f00f98fc58f24d9ebf97d164dcc4469d8` | LOAD_FAIL |
+| M0001-001662 | Mega Man Plus V1.0 by Clomax Dominion (Mega Man Hack).nes | No bad/overdump label | `1a5db7a07dcbd4a0c972114669edce1f00f98fc58f24d9ebf97d164dcc4469d8` | BAD_ROM |
 | M0001-001663 | Mega Man Wily's Conquest 2 v0.71b (Mega Man 2 Hack).nes | No bad/overdump label | `320e623ac3960565e7c448d0b434f01e4c95bc35e58b76796b9a5c9256d7c81d` | PASS |
 | M0001-001664 | Mega Man X (Mega Man 2 Hack).nes | No bad/overdump label | `0955cc033c904203525eb68bd93e7c42bf92b8d2a30e3afa054ec470fcd84281` | PASS |
 | M0001-001665 | Meiji Ishin (J) [b1].nes | Bad dump only | `3d2af6d0d83fe8320241c9ac26e10c98bc452385ab72949075481dddeb92612c` | PASS |
@@ -4008,7 +4021,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-001775 | Morita Kazuo no Shougi (J) [o2].nes | Overdump only | `3580d6d5db432a2f623f7c233148d9830f0903659f6471407892eff58230b27f` | PASS |
 | M0001-001776 | Morita Kazuo no Shougi (J) [o3].nes | Overdump only | `c25bea588442e64d36a01e864fd9c50fe78ef070d031022e33c46072c25bd5d7` | PASS |
 | M0001-001777 | Morita Kazuo no Shougi (J).nes | No bad/overdump label | `dc185bd547079bbcd50c277326c6ce1bf450330db5909de7355fe6587da70a21` | PASS |
-| M0001-001778 | Mother (J) [b1].NES | Bad dump only | `01d4b7c6985417681eb4c9dbb5875cb044c78b973e4a5463bf6849064e210b78` | INCONCLUSIVE |
+| M0001-001778 | Mother (J) [b1].NES | Bad dump only | `01d4b7c6985417681eb4c9dbb5875cb044c78b973e4a5463bf6849064e210b78` | BAD_ROM |
 | M0001-001779 | Motocross Champion (J) [T+Eng0.50_Dodgy].nes | No bad/overdump label | `f36c0c7846959d132997e199c11b48d54928d6ec00901a78905a79fe8dd4181a` | PASS |
 | M0001-001780 | Motocross Champion (J) [T+Eng1.00_Suicidal].nes | No bad/overdump label | `db2e3e4914545c1f1cf3510604568cb9c3c86a0e9df68516e46a442623a09210` | PASS |
 | M0001-001781 | Motocross Champion (J) [b1].nes | Bad dump only | `996b751e632997dc535d4e1a74a19d44b2aa022eafb9fbde0e21b9f65dc82170` | PASS |
@@ -4220,7 +4233,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-001987 | Propeller Master (Blaster Master Hack).nes | No bad/overdump label | `cac45e0c4e44008c69eaf5c192589e97750c4731c9ff1856f2aaca83d229100c` | PASS |
 | M0001-001988 | Puzslot (J) [b1].nes | Bad dump only | `555dfd5d4a8046cf956bfd637f242468d5b4375f8d35a49aa1b0f2c8ec1dfa92` | PASS |
 | M0001-001989 | Puzslot (J).nes | No bad/overdump label | `80410ab3c93c09c582875960a020ccc8525e51226a497bbbc9afebb3adf1618e` | PASS |
-| M0001-001990 | Pyramid [p1][b1].nes | Bad dump only | `51b4cf02d07723be04c48d5a05109c8f2485407fb10f987a64fb3a4a518df731` | INCONCLUSIVE |
+| M0001-001990 | Pyramid [p1][b1].nes | Bad dump only | `51b4cf02d07723be04c48d5a05109c8f2485407fb10f987a64fb3a4a518df731` | BAD_ROM |
 | M0001-001991 | Qix (U) [b1].nes | Bad dump only | `7a3527843ce282b46317301473f565df8a680157745a29b600351f5e48ee08a4` | PASS |
 | M0001-001992 | Qix (U) [b2].nes | Bad dump only | `fca02d49b55e6b29f3637d95683ef8ec33a8d36514ce85d2d05ded23d02bce49` | PASS |
 | M0001-001993 | Qix (U) [o1].nes | Overdump only | `7357e7bc0e5aa90750e37c60ecac8b21f8ea3cf3a10d6fa0748939160bdba595` | PASS |
@@ -4241,7 +4254,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-002008 | Racket Attack (E) [!].nes | No bad/overdump label | `4e751a211e7bf037edff96aa5f9ae38072df805012999a7161a91833de5e38d8` | PASS |
 | M0001-002009 | Racket Attack (U) [b1].nes | Bad dump only | `97e1e3676ccc8f57ce5caa74700e6f7ee130e71c64f5fbc55b66a5b5bdb2e915` | BAD_ROM |
 | M0001-002010 | Racket Attack (U) [b2].nes | Bad dump only | `8d689920aea475b49be6aca1e4b1aae1b9183b14b5bc3f21f798f948571e3e27` | PASS |
-| M0001-002011 | Racket Attack (U) [b3].nes | Bad dump only | `20949da1464279ff8e3a8ca82eb3ae1a8764c616e5c4cf8641cd957ad76bed64` | INCONCLUSIVE |
+| M0001-002011 | Racket Attack (U) [b3].nes | Bad dump only | `20949da1464279ff8e3a8ca82eb3ae1a8764c616e5c4cf8641cd957ad76bed64` | BAD_ROM |
 | M0001-002012 | Racket Attack (U) [b4].nes | Bad dump only | `004508bc41bb657261d820bc88762195cf904911ed382a4d79e2bd2b840fdb05` | PASS |
 | M0001-002013 | Racket Attack (U) [b5].nes | Bad dump only | `e2f98582c272cc999f86531cddc9b8c937129b8d856804819530a26a4689f70a` | BAD_ROM |
 | M0001-002014 | Racket Attack (U) [b6].nes | Bad dump only | `1fb2812b9460221d44c360773875ee9e1932ceeb601054694c2cf4df74a32a67` | BAD_ROM |
@@ -4252,7 +4265,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-002019 | Rad Racer (E).nes | No bad/overdump label | `0a1ff97b9f932aceacb92e04ca5cff026ca2b854d163c58ce0af69b79c89b07e` | PASS |
 | M0001-002020 | Rad Racer (PC10) [b1].nes | Bad dump only | `576bed5aa146da73e982c9e54af4ee0853d72e38378ce22d113aa41a083795ee` | PASS |
 | M0001-002021 | Rad Racer (PC10).nes | No bad/overdump label | `2460c00424789cc2641e580d5336dcabb72d771d7fae8d06329302e966dd01a4` | PASS |
-| M0001-002022 | Rad Racer (U) [b1].nes | Bad dump only | `3da100d9a23c838be121aa5484ffd2baed3fe4a5dfee74ac32e7909a6070ac18` | INCONCLUSIVE |
+| M0001-002022 | Rad Racer (U) [b1].nes | Bad dump only | `3da100d9a23c838be121aa5484ffd2baed3fe4a5dfee74ac32e7909a6070ac18` | BAD_ROM |
 | M0001-002023 | Rad Racer (U) [b2].nes | Bad dump only | `877efabd924ba249963a8c07eb15014aa1e96e0f0c17b5bf8cd21d1f92b50f18` | PASS |
 | M0001-002024 | Rad Racer (U) [o1].nes | Overdump only | `9ed94685e061e1259e14e3f6e7d55a4fede116f4d06e5b8045962e928baa8964` | PASS |
 | M0001-002025 | Rad Racer (U).nes | No bad/overdump label | `2a871d3205d176c810d57f8b3eab65842f53f73c296c57d010fd591a3a25ab58` | PASS |
@@ -4272,7 +4285,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-002039 | Rescue - The Embassy Mission (U) [o1].nes | Overdump only | `b1d5fe07f02429fd21457728b65e0826bb815986426b110ff9b9aff55cc9c2f1` | PASS |
 | M0001-002040 | Rescue - The Embassy Mission (U).nes | No bad/overdump label | `4b19bfc5833889967af1df90261eeeb96463363745d8849d8c8fb3437b38c489` | PASS |
 | M0001-002041 | Retrocoders Music Roms - Years Behind (PD).nes | No bad/overdump label | `d78be2829908465ba503a1554643e7c2c619570c455534a83f30f42362bacf3b` | PASS |
-| M0001-002042 | Return of Yoda (Zelda 2 Hack).nes | No bad/overdump label | `abe0bf1639272712bddffee99f75eda7eeb740cbf2a9e5cc6c784173e6520747` | GRAPHICS_FAIL |
+| M0001-002042 | Return of Yoda (Zelda 2 Hack).nes | No bad/overdump label | `abe0bf1639272712bddffee99f75eda7eeb740cbf2a9e5cc6c784173e6520747` | PASS |
 | M0001-002043 | Return of the Black Mage (WarpMan Redrum Hack) [o1].nes | Overdump only | `7b99e43b8a4b7f72471607f55f9cb00db8dc830d4a9d064279f7cf4f37f1a579` | PASS |
 | M0001-002044 | Return of the Black Mage (WarpMan Redrum Hack).nes | No bad/overdump label | `741dd9df69357e027e8bd0a56e227babedcab61a9aa92dd8115e0e08361f2cf3` | PASS |
 | M0001-002045 | RoadBlasters (U) [a1].nes | No bad/overdump label | `8db95f46acd1ba98702aac6089043898bd750de2932fd8866311e6794185c119` | BAD_ROM |
@@ -4400,7 +4413,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-002167 | Shin Satomi Hakken-Den - Hikari to Yami no Tatakai (J).nes | No bad/overdump label | `a18169bd37054b0c85bc8be27f74062fb08b7d7dc002faeb8d4495b2e2a39713` | PASS |
 | M0001-002168 | Shingen The Ruler (U) [a1].nes | No bad/overdump label | `e7d8a21773a0fd28f4acd5c951b48f85542a711997faaf35d90c790332f8deca` | PASS |
 | M0001-002169 | Shingen The Ruler (U) [b1].nes | Bad dump only | `34e6a0bfe4adc72c0beced2c935855d3bde0087aeea20fdb0b699aef61a7a664` | PASS |
-| M0001-002170 | Shingen The Ruler (U) [b2].nes | Bad dump only | `c96da478ad3f5c9e8ffe24818214d063fa98ead48e25b75425c8e0a2cf68c6ab` | INCONCLUSIVE |
+| M0001-002170 | Shingen The Ruler (U) [b2].nes | Bad dump only | `c96da478ad3f5c9e8ffe24818214d063fa98ead48e25b75425c8e0a2cf68c6ab` | BAD_ROM |
 | M0001-002171 | Shingen The Ruler (U) [o1].nes | Overdump only | `2f429240cf522106ba32d818340a1cb6ad48fe1e41618b8e488998bdbfea76fe` | PASS |
 | M0001-002172 | Shingen The Ruler (U) [o2].nes | Overdump only | `22b9dc4fb3908336710c1a206989007a09aba6b054575e86ab456985cad8993c` | PASS |
 | M0001-002173 | Shingen The Ruler (U).nes | No bad/overdump label | `50663546001abb3efa001a036cdbf4dd4c18f1d79498bd92c5980f6e18634164` | PASS |
@@ -4413,7 +4426,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-002180 | Shougun (J) [b1].nes | Bad dump only | `3a8ffb439acb054b457e70fa41b294ee41f17a5b525089ca43d460e7a3566d07` | PASS |
 | M0001-002181 | Shougun (J).nes | No bad/overdump label | `bec9f227622446949f849c955cf83c714fd328e20c0c1c47cfdb389427fc1a80` | PASS |
 | M0001-002182 | Shoukoushi Ceddie (J) [b1].nes | Bad dump only | `66fce23c7243a55664d6618fc8179227af112bf7be0b9af209f95099a5d43cb2` | PASS |
-| M0001-002183 | Shoukoushi Ceddie (J) [b2].nes | Bad dump only | `1ecc6cd661c461fbba418f68edae39ef3f2369156c6d508cf08086da43c5189c` | INCONCLUSIVE |
+| M0001-002183 | Shoukoushi Ceddie (J) [b2].nes | Bad dump only | `1ecc6cd661c461fbba418f68edae39ef3f2369156c6d508cf08086da43c5189c` | BAD_ROM |
 | M0001-002184 | Shoukoushi Ceddie (J) [b3].nes | Bad dump only | `1ace0e0eb20b52df257192b66853a95fa9fc170e90951f464762c529fb4a40d1` | PASS |
 | M0001-002185 | Shoukoushi Ceddie (J) [b4].nes | Bad dump only | `babd368e617d7c27c9d9baa79b6e5bb2047d83d9171f55fac692bb3104b3f1fc` | PASS |
 | M0001-002186 | Shoukoushi Ceddie (J) [o1].nes | Overdump only | `3e1d5a8a58ebbca9facacbdcb834ed0469a982803f4e58bf8f6d9ca8b34bba98` | PASS |
@@ -4423,7 +4436,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-002190 | Silk Worm (U) [h1].nes | No bad/overdump label | `c9d2ed7fe2238875760b88d8f2a78661bdc2f446ea25c362aa52669d67a089be` | PASS |
 | M0001-002191 | Silk Worm (U) [o1].nes | Overdump only | `932ce554263d8db29581339cb8dbf402bf169a31a020461f514ce39b3d7b5bc4` | PASS |
 | M0001-002192 | Silk Worm (U).nes | No bad/overdump label | `298a16c212d951fddedbf7f57eab5cf96edc645120800f81d414809cbf328d5d` | PASS |
-| M0001-002193 | Simpsons 4 (Swamp Thing Hack).nes | No bad/overdump label | `ad028f786f5d8ec4a33e3f374e2775c6a1e2aebc63e7c09a6fff0edbfeed512e` | GRAPHICS_FAIL |
+| M0001-002193 | Simpsons 4 (Swamp Thing Hack).nes | No bad/overdump label | `ad028f786f5d8ec4a33e3f374e2775c6a1e2aebc63e7c09a6fff0edbfeed512e` | BAD_ROM |
 | M0001-002194 | Simpsons, The - Bart Vs. the Space Mutants (E) [!].nes | No bad/overdump label | `1047c15ef1a551ca6d31ee71900f7ec2b970809d12c2321c992e867292acf0b7` | PASS |
 | M0001-002195 | Simpsons, The - Bart Vs. the Space Mutants (U) [b1].nes | Bad dump only | `4647209ddc1baf35ba2efeeb3708a2f6b45b596276bf345fb5156c6095fcc542` | PASS |
 | M0001-002196 | Simpsons, The - Bart Vs. the Space Mutants (U) [b2].nes | Bad dump only | `22b66edd2a40f548c0554a798bf113a24d9f120155d3f05fbc3d383b6d7d08ca` | PASS |
@@ -4526,10 +4539,10 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-002293 | Square no Tom Sawyer (J).nes | No bad/overdump label | `ee7b3598706305b0714f10d396dd882578fd54cfda85bcd4fa5bf7fbb2f8dacb` | PASS |
 | M0001-002294 | Stealth ATF (E).nes | No bad/overdump label | `4c0c137c4bf934bcac214d6c6fbb02259e99a4b2236dd880fc9bb33186d1ba05` | PASS |
 | M0001-002295 | Stealth ATF (U) [b1].nes | Bad dump only | `ea0b8b04f3fabb76e9b14f1d42f45d25c1355c2d422b4ed2d6a4606c467bf961` | PASS |
-| M0001-002296 | Stealth ATF (U) [b2].nes | Bad dump only | `5a5261b434805ae35b7ebd9fad955b60cfd6b4ac77e797eb3e4b3fff46588b03` | INCONCLUSIVE |
+| M0001-002296 | Stealth ATF (U) [b2].nes | Bad dump only | `5a5261b434805ae35b7ebd9fad955b60cfd6b4ac77e797eb3e4b3fff46588b03` | BAD_ROM |
 | M0001-002297 | Stealth ATF (U) [b3].nes | Bad dump only | `dd2aa2826a01d275c7de3271c6da9eefeade25bd8aa853b7bd577d2c3eb63772` | PASS |
 | M0001-002298 | Stealth ATF (U) [b4].nes | Bad dump only | `7a1f86d101e80564833e5d8de080978efc4e398864d9d4dc4976ce75b2f33e59` | PASS |
-| M0001-002299 | Stealth ATF (U) [b5].nes | Bad dump only | `3bad12dcf7666817e0dfb468d6381cf0e3cf2e9fffba06e7d32aa840e6196b6d` | INCONCLUSIVE |
+| M0001-002299 | Stealth ATF (U) [b5].nes | Bad dump only | `3bad12dcf7666817e0dfb468d6381cf0e3cf2e9fffba06e7d32aa840e6196b6d` | BAD_ROM |
 | M0001-002300 | Stealth ATF (U) [b6].nes | Bad dump only | `8f02cecd11d876ebfaaf5c73ba9bb619f9ac4a8d775bf509c62bb82d6c9e8a61` | PASS |
 | M0001-002301 | Stealth ATF (U) [o1].nes | Overdump only | `9be89ff95231acbec5ae18fef32981bd099749c7aed412ad606dfbe17bfedbc3` | PASS |
 | M0001-002302 | Stealth ATF (U).nes | No bad/overdump label | `156c645f9ad85015bd7b07717263f050155f59cc2f777d80605233fcdbd5f655` | PASS |
@@ -4557,8 +4570,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-002324 | Super Black Onyx (J).nes | No bad/overdump label | `7b0c690bf6265833b3293e7f094b95e3c5bf61205bf2772e9c81ce43029d70ce` | PASS |
 | M0001-002325 | Super Castlevania 2 V0.5 (Hack).nes | No bad/overdump label | `9924f8cafe773f9e4c91da073983e535390a80074f04c306baba21cc00b894f3` | PASS |
 | M0001-002326 | Super Castlevania 2 V0.7 (Hack).nes | No bad/overdump label | `a6fb9edf1421066c2c6d85c82fa83479486744187576a46f44eddcc25dffc187` | PASS |
-| M0001-002327 | Super Castlevania 2 V0.8 (Hack) [o1].nes | Overdump only | `6f63c50ba6fef3132b96b7b128679f8b43564c442422103e3fc0ead256c97b6d` | INCONCLUSIVE |
-| M0001-002328 | Super Castlevania 2 V0.8 (Hack).nes | No bad/overdump label | `21089b9a58e430648eace4f2ccaaca4f2355103499a9d1408a74478fa9b7af64` | INCONCLUSIVE |
+| M0001-002327 | Super Castlevania 2 V0.8 (Hack) [o1].nes | Overdump only | `6f63c50ba6fef3132b96b7b128679f8b43564c442422103e3fc0ead256c97b6d` | PASS |
+| M0001-002328 | Super Castlevania 2 V0.8 (Hack).nes | No bad/overdump label | `21089b9a58e430648eace4f2ccaaca4f2355103499a9d1408a74478fa9b7af64` | PASS |
 | M0001-002329 | Super Castlevania 2 V0.9 (Hack) [b1].nes | Bad dump only | `4afdbf1e81ff6388e010f8f91635dd0eddc95048d1ea02343834c3e5ee970dbe` | PASS |
 | M0001-002330 | Super Castlevania 2 V0.9 (Hack).nes | No bad/overdump label | `f41e1145853dd42948ef91254586b94bf27d38c8d44ea6578bdbc956d23d360f` | PASS |
 | M0001-002331 | Super Chinese 2 - Dragon Kid (J) [hFFE].nes | No bad/overdump label | `4cc82f7741a7badb8af541a3dad436de066a3cec6aeb46388c94db8ec0e51d5e` | INCONCLUSIVE |
@@ -4701,8 +4714,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-002468 | Teenage Mutant Ninja Turtles (U) [b3].nes | Bad dump only | `992c17766fe04a02949e89cfaac64c50294d0f236d3c6c2cfcefdb82f4ddb882` | PASS |
 | M0001-002469 | Teenage Mutant Ninja Turtles (U) [b4].nes | Bad dump only | `16ea981dfe5b56b5d9d9e2bf56e121d9c3aa194a9bd56a2f4ad7d1ed60864aa5` | PASS |
 | M0001-002470 | Teenage Mutant Ninja Turtles (U) [b5].nes | Bad dump only | `2409cc238144929cb826a54fed21dfc1b0d7e51e52ee10507007c7e1fda1b1b9` | PASS |
-| M0001-002471 | Teenage Mutant Ninja Turtles (U) [b6].nes | Bad dump only | `4a1bc1c98031afb03d5b916d0503152964d68343eba0b3879018b43200c381fc` | INCONCLUSIVE |
-| M0001-002472 | Teenage Mutant Ninja Turtles (U) [b7].nes | Bad dump only | `d8b60d741f2538093b2d1983d809c0d6a3b3d3467ecd212aa844e57d488932d7` | INCONCLUSIVE |
+| M0001-002471 | Teenage Mutant Ninja Turtles (U) [b6].nes | Bad dump only | `4a1bc1c98031afb03d5b916d0503152964d68343eba0b3879018b43200c381fc` | BAD_ROM |
+| M0001-002472 | Teenage Mutant Ninja Turtles (U) [b7].nes | Bad dump only | `d8b60d741f2538093b2d1983d809c0d6a3b3d3467ecd212aa844e57d488932d7` | BAD_ROM |
 | M0001-002473 | Teenage Mutant Ninja Turtles (U) [b8].nes | Bad dump only | `f85a3d7499da89e11531025e993b1bd946707dd0fb79a18863362832348a28e2` | PASS |
 | M0001-002474 | Teenage Mutant Ninja Turtles (U) [b9].nes | Bad dump only | `059a3dca6411e1e29e0717f90787f14b9b828b9ddcfbee03c6609dd5ac7861b9` | PASS |
 | M0001-002475 | Teenage Mutant Ninja Turtles (U) [ba].nes | Bad dump only | `d41878f6806f3be849b8df60909e47810a1a0256ead83d6b1270a97ef6374a1d` | PASS |
@@ -4745,7 +4758,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-002512 | Thunderbirds (U) [b2].nes | Bad dump only | `d1ddb91a2b1cb623ebec6f67d6f1fa054bbe885aef79df9a6794dbeb7127e60c` | PASS |
 | M0001-002513 | Thunderbirds (U) [o1].nes | Overdump only | `49fe48152e5710e8909d2e430328041f0b0c4238aa042b3086d31d090d9544e3` | PASS |
 | M0001-002514 | Thunderbirds (U).nes | No bad/overdump label | `dd4bad43b11ad8a1c9835e6f7ee9899c56a5befe5a4a2f47aa222dbc484fed42` | PASS |
-| M0001-002515 | Time Conquest (Hack).nes | No bad/overdump label | `19e637f77325753b5516caba83e1511cee77ca6a9d3ca026d5307d84e12f520b` | INCONCLUSIVE |
+| M0001-002515 | Time Conquest (Hack).nes | No bad/overdump label | `19e637f77325753b5516caba83e1511cee77ca6a9d3ca026d5307d84e12f520b` | GRAPHICS_FAIL |
 | M0001-002516 | Titan (J).nes | No bad/overdump label | `642f10c4e528b805c547e2c0d8bcd402e0d597d56892244bcfd0c83a1a210f1d` | PASS |
 | M0001-002517 | Toad's Crazy Castle (Bugs Bunny Hack).nes | No bad/overdump label | `b274c9058e7a2c2499a247b2904a4dd9d910ae5485e56663e0e56351361228fa` | PASS |
 | M0001-002518 | Tombs and Treasure (U) [o1].nes | Overdump only | `a0b6a6f9d116d3b19598b16aa4616b3fc9d8c9e3091c38bdb1935353adf5c3a9` | PASS |
@@ -4758,8 +4771,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-002525 | Top Players' Tennis - Featuring Chris Evert & Ivan Lendl (U) [o1].nes | Overdump only | `7ba53dd2371a6b31951418c6285eaa4aea18fd3ae40cc4c3317cf3028452528a` | PASS |
 | M0001-002526 | Top Players' Tennis - Featuring Chris Evert & Ivan Lendl (U).nes | No bad/overdump label | `9bdc5585a94368bdf3b038900024d83a529c8ab0bcfacd1c64681b4980fe61a6` | PASS |
 | M0001-002527 | Top Rider (J) [o1].nes | Overdump only | `768a70777f1293869690b380e3f4fcd6954033e17866e2a01a428a7d6ca44be6` | PASS |
-| M0001-002528 | Top Rider (J) [p1].nes | No bad/overdump label | `2ba98fe0cc1f583b0ae5dab22d85418dc0b314fbb38a39610c711eb4536c6854` | INCONCLUSIVE |
-| M0001-002529 | Top Rider (J) [t1].nes | No bad/overdump label | `55923ca6b8b3a33e159cd8af49e76ea5f190262081a9e8dd7de7a642a6e93bbf` | INCONCLUSIVE |
+| M0001-002528 | Top Rider (J) [p1].nes | No bad/overdump label | `2ba98fe0cc1f583b0ae5dab22d85418dc0b314fbb38a39610c711eb4536c6854` | BAD_ROM |
+| M0001-002529 | Top Rider (J) [t1].nes | No bad/overdump label | `55923ca6b8b3a33e159cd8af49e76ea5f190262081a9e8dd7de7a642a6e93bbf` | PASS |
 | M0001-002530 | Top Rider (J).nes | No bad/overdump label | `6244d83d411a4d7400c04d1d062ad6aa0427970f212212aa484355a26815c998` | PASS |
 | M0001-002531 | Touch Down Fever (J) [o1].nes | Overdump only | `f3825be9dda287cad5b251767cdc8d8e132e281f68316184f983beebce7088d2` | PASS |
 | M0001-002532 | Touch Down Fever (J) [o2].nes | Overdump only | `4d6ddb9dceb1fa789346da6f1188839719256583e44f33a29e64aab4a9b9cd93` | PASS |
@@ -4785,7 +4798,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-002552 | Treasure Master (U) [o1].nes | Overdump only | `b58ecd73e07a5cdac53820010de660cce1cdc9408f0c0ee84b0994f03b43929c` | PASS |
 | M0001-002553 | Treasure Master (U).nes | No bad/overdump label | `1639742d851c8495f3d10256f02dfecbe41408e4f3048a0d7c50721e5d91edad` | PASS |
 | M0001-002554 | Triathron, The (J) [b1].nes | Bad dump only | `634299226a5f2bbf350ff7e76d4f38a80f42a3642a9404d9d31b8029c5af069b` | PASS |
-| M0001-002555 | Triathron, The (J) [b2].nes | Bad dump only | `b856af90407018a5fd14c552ecbd086a0898ca73b919b7b11a5a3516a1ed8c21` | INCONCLUSIVE |
+| M0001-002555 | Triathron, The (J) [b2].nes | Bad dump only | `b856af90407018a5fd14c552ecbd086a0898ca73b919b7b11a5a3516a1ed8c21` | BAD_ROM |
 | M0001-002556 | Triathron, The (J) [b3].nes | Bad dump only | `9ff6b7ced04dba25b2e7c5e7f9cd026fb4aab6a6262ddfd426ec4e5e5b8fc00b` | PASS |
 | M0001-002557 | Triathron, The (J) [b4].nes | Bad dump only | `4d2f79fb72ea6a7b5c87c39305c1e419d7ac012fc24f76d33a11eee114cbd9d6` | PASS |
 | M0001-002558 | Triathron, The (J) [h1].nes | No bad/overdump label | `b73b006783da596b95d3076ec5f1687c6f5908469ad52b81358820c1b9764f9b` | PASS |
@@ -4807,7 +4820,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-002574 | Ultima - Kyoufu no Exodus (J) [b1].nes | Bad dump only | `03ff1c502b3fe28b4edc5ca7c16404b366cd596a3cb8ea1ca81647701f5ad173` | PASS |
 | M0001-002575 | Ultima - Kyoufu no Exodus (J) [b2].nes | Bad dump only | `78d0bca6db4487c28d51aa440dd5cadcdebab473e7ac044e46b80df1f57624aa` | PASS |
 | M0001-002576 | Ultima - Kyoufu no Exodus (J) [b3].nes | Bad dump only | `978e2deb16a0ad81119352d76e188678fabf37c8268e2a7968dd9fa5f15c042f` | PASS |
-| M0001-002577 | Ultima - Kyoufu no Exodus (J) [b4].nes | Bad dump only | `d712a9466db6ef506770da8231fd2c2673e5a83035c95b5ed845d092b02efb22` | INCONCLUSIVE |
+| M0001-002577 | Ultima - Kyoufu no Exodus (J) [b4].nes | Bad dump only | `d712a9466db6ef506770da8231fd2c2673e5a83035c95b5ed845d092b02efb22` | BAD_ROM |
 | M0001-002578 | Ultima - Kyoufu no Exodus (J).nes | No bad/overdump label | `37f2402b0334abe2cfa0fd8c9b64722b700f5d3633a5ab0dab4db528dd397ce2` | PASS |
 | M0001-002579 | Ultima - Quest of the Avatar (U) [b1].nes | Bad dump only | `21d6bf838a9b409ced430e009a073e419770a93853e8a4a8f2f560f2fdf46317` | PASS |
 | M0001-002580 | Ultima - Quest of the Avatar (U) [o1].nes | Overdump only | `cb2fb614ba6b1f626101113fc3733eafa2df4cf5caa47a1d03448b3e28c7cbd8` | PASS |
@@ -4817,7 +4830,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-002584 | Ultima - Warriors of Destiny (U) [o1].nes | Overdump only | `227a5ffe743167d5693afc14b6a51f5c54dc4ce23be4d9951ce256b6b212ef32` | PASS |
 | M0001-002585 | Ultima - Warriors of Destiny (U).nes | No bad/overdump label | `582d3d7ba3119e25f55a0f58796278dc46f4efa688a290e9485183b67c8bc0d0` | PASS |
 | M0001-002586 | Ultra Easy Frogger (PD).nes | No bad/overdump label | `82f7f687ede45eaee76e70ab582e1d99f1806b33e682d03396750b45c2d8ded8` | PASS |
-| M0001-002587 | Unknown Multi Cart 4 [p1].nes | No bad/overdump label | `f3eff3d6908a842c3c338ca22670baa8e06880f8e37d87d4a993a8aa99749f14` | INCONCLUSIVE |
+| M0001-002587 | Unknown Multi Cart 4 [p1].nes | No bad/overdump label | `f3eff3d6908a842c3c338ca22670baa8e06880f8e37d87d4a993a8aa99749f14` | BAD_ROM |
 | M0001-002588 | Untouchables, The (E) [!].nes | No bad/overdump label | `af37dadc59eea34bd9ae4afc6c835b490cbc949abb98ef4a347c5d93ce624f05` | PASS |
 | M0001-002589 | Untouchables, The (J).nes | No bad/overdump label | `29d21781732e2c672ebc8eeb64de8f856992fd4a5354dd2b75db90e0edf4fe6a` | PASS |
 | M0001-002590 | Untouchables, The (U) [b1].nes | Bad dump only | `d071bff14717a97d739aa49de2cfa480198aaa466b848ef7a4f05f164b5e3662` | PASS |
@@ -4846,7 +4859,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-002613 | Venus Senki (J) [o1][T+Eng2.0_J2e].nes | Overdump only | `726c5fc00ca26ab833067f60f579f5287f7b1a797d9d88ade467a8ba41a62505` | PASS |
 | M0001-002614 | Venus Senki (J) [o1][T-EngX.X].nes | Overdump only | `ebcd2ffb9ca3bcd8057f8d2d7be2f6218798cde971cbb7d48d181719d5f66975` | PASS |
 | M0001-002615 | Venus Senki (J).nes | No bad/overdump label | `c3248d6ea1f0ff8656e5459ab5424606688a0f89e2eeb3a38238365c9f29ce38` | PASS |
-| M0001-002616 | Viva! Las Vegas (J) [b1].nes | Bad dump only | `87136486398548f79e2dc2ddc4ab0c274b9bb6a98fe71bb6186de520b10367ab` | INCONCLUSIVE |
+| M0001-002616 | Viva! Las Vegas (J) [b1].nes | Bad dump only | `87136486398548f79e2dc2ddc4ab0c274b9bb6a98fe71bb6186de520b10367ab` | BAD_ROM |
 | M0001-002617 | Viva! Las Vegas (J).nes | No bad/overdump label | `350cec59713c662b4cb0a126c3824080f56f1beb4c9b4c59c0b6f5f0c7510d6f` | PASS |
 | M0001-002618 | WW3 Dodgeball (Super Dodge Ball Hack).nes | No bad/overdump label | `4ccba152225e92d91965c2cd01b7f6b6fd3202683858c0b31b7b0c170c48e000` | PASS |
 | M0001-002619 | WWF Wrestlemania (U) [b2].nes | Bad dump only | `2f303b0b0e35baec287fdd9d6168c1799ce1490a4ff9a221bceef92f16c1c151` | PASS |
@@ -4894,7 +4907,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-002661 | Yo! Noid (U) [b1].nes | Bad dump only | `a55ddb0356808161fb6e3543d3f8953daaec0a3adb1d7283830263473ce2f1d0` | PASS |
 | M0001-002662 | Yo! Noid (U) [b2].nes | Bad dump only | `21727b98dda5f3bae08c50bb502d2a222d5a4ea7c585b2c3b3b02735baa9f1a0` | PASS |
 | M0001-002663 | Yo! Noid (U) [b3].nes | Bad dump only | `920bc4e2cdaf117466e1dcf656555d43a0831cc90135bb4e4cce016bfd17e09c` | BAD_ROM |
-| M0001-002664 | Yo! Noid (U) [b4].nes | Bad dump only | `1def75e3c15701debd55dd3779410d40d601d31880dbc4be82c10f10863d14a5` | INCONCLUSIVE |
+| M0001-002664 | Yo! Noid (U) [b4].nes | Bad dump only | `1def75e3c15701debd55dd3779410d40d601d31880dbc4be82c10f10863d14a5` | BAD_ROM |
 | M0001-002665 | Yo! Noid (U) [b5].nes | Bad dump only | `689576cbcf6fd79925d953f923a3657e5a27f7d88f15b789f716da0f002629d6` | PASS |
 | M0001-002666 | Yo! Noid (U) [o1].nes | Overdump only | `a18263982928b065da051829c45446b29bcff6772598ce156fd8a43150b94aef` | PASS |
 | M0001-002667 | Yo! Noid (U) [o2].nes | Overdump only | `91fc1730dca972abe58f8ae171a96a4d5993550f585601202ea2e41e1c405acc` | PASS |
@@ -4915,7 +4928,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-002682 | Yoshi no Tamago (J).nes | No bad/overdump label | `4dddb30e18140e475d1e6087fa3587804725d260ab9d73275479017deb361b25` | PASS |
 | M0001-002683 | Ys (J) [T+EngR1_DMullen].nes | No bad/overdump label | `243652acfba46ad2f548d2a03aadc9b01c8858ed162562ca1c3080c8e39c647a` | PASS |
 | M0001-002684 | Ys (J) [b1].nes | Bad dump only | `5344c7f71289dfb8b9bc0a4e444b1de4510aebe4fa3ee0cc7d3669eb699e3bc8` | PASS |
-| M0001-002685 | Ys (J) [b4].nes | Bad dump only | `0829937c0e015da147aea756e31ffa00b27262c8476f21ee92e7a89684d64ded` | INCONCLUSIVE |
+| M0001-002685 | Ys (J) [b4].nes | Bad dump only | `0829937c0e015da147aea756e31ffa00b27262c8476f21ee92e7a89684d64ded` | BAD_ROM |
 | M0001-002686 | Ys (J) [b5].nes | Bad dump only | `587dc9f5980b4919693e1d572fe3c844d878b38f928f64109037320108a0254c` | PASS |
 | M0001-002687 | Ys (J) [o1].nes | Overdump only | `94eb76889aa5ff6f0dd4930ac310c896ef53ea7164e3ead652df6ca867336406` | PASS |
 | M0001-002688 | Ys (J) [o1][T+EngR1_DMullen].nes | Overdump only | `baabdbdf96793d41df7fb1ef324d1aa4babe23698ae74df6ffbf50736c87c85b` | PASS |
@@ -4952,10 +4965,10 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0001-002719 | Zelda II - The Adventure of Link (U) [T-Swe].nes | No bad/overdump label | `aede2eee9551847a4ff0ee1220aa53bfcdbf98658c7632c8d2c8a20144a2ce46` | PASS |
 | M0001-002720 | Zelda II - The Adventure of Link (U) [T-Swe][a1].nes | No bad/overdump label | `00f04b40e4434d214e340c7115efff03766aae5318e8cb311c0792ba9082e682` | PASS |
 | M0001-002721 | Zelda II - The Adventure of Link (U) [T-Swe][b1].nes | Bad dump only | `a34facd85958c0eb6037638cd69dbde652e5b94a6c93e5202dec3b2f90a29e4f` | PASS |
-| M0001-002722 | Zelda II - The Adventure of Link (U) [b1].nes | Bad dump only | `863242ec41107c0140e109dbb1b18237b8af6e1c5435fe3caf31b8b7ce379e21` | INCONCLUSIVE |
-| M0001-002723 | Zelda II - The Adventure of Link (U) [b1][T+Gre1.1_Lugia_13gr].nes | Bad dump only | `c62dbc93661bc88742e7885500cf53e99baf6c49e70a1648a5bcb0066e3cc2fb` | INCONCLUSIVE |
+| M0001-002722 | Zelda II - The Adventure of Link (U) [b1].nes | Bad dump only | `863242ec41107c0140e109dbb1b18237b8af6e1c5435fe3caf31b8b7ce379e21` | BAD_ROM |
+| M0001-002723 | Zelda II - The Adventure of Link (U) [b1][T+Gre1.1_Lugia_13gr].nes | Bad dump only | `c62dbc93661bc88742e7885500cf53e99baf6c49e70a1648a5bcb0066e3cc2fb` | BAD_ROM |
 | M0001-002724 | Zelda II - The Adventure of Link (U) [b2].nes | Bad dump only | `2763c953c102d14ccf5223014262123d4d2beb03f95f3ae3c8bbde26922c0950` | PASS |
-| M0001-002725 | Zelda II - The Adventure of Link (U) [b3].nes | Bad dump only | `ba0f85b22800d30005c801c5693aa5d532545ad240e40a8fe3c264acc145acb1` | INCONCLUSIVE |
+| M0001-002725 | Zelda II - The Adventure of Link (U) [b3].nes | Bad dump only | `ba0f85b22800d30005c801c5693aa5d532545ad240e40a8fe3c264acc145acb1` | BAD_ROM |
 | M0001-002726 | Zelda II - The Adventure of Link (U) [b4].nes | Bad dump only | `ab528c5df91b2443c3265b6f5204cc6c5f0022175eeabe9e8059d075a5dd3637` | PASS |
 | M0001-002727 | Zelda II - The Adventure of Link (U) [b4][o1].nes | Both labels | `5acfd0a4305acc121723bf1413c801376ffc55776db9bdd232feb97bce87772f` | PASS |
 | M0001-002728 | Zelda II - The Adventure of Link (U) [b5].nes | Bad dump only | `d190c094f3c0a91f053c10b657ca1c085401684d8e92a5d916701029613eabdb` | PASS |
@@ -5269,7 +5282,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0002-000275 | Dr. Chaos (U) [o1].nes | Overdump only | `e20defa18aa6405cab1a5fbd96d91efc0015bcaab74fee16aee9540774fc287d` | PASS |
 | M0002-000276 | Dr. Chaos (U).nes | No bad/overdump label | `460ef8ae5446809fceaf90304b0949530c111d16ece24f301b8bc877babac6df` | PASS |
 | M0002-000277 | Dragon Quest 34 (Hack).nes | No bad/overdump label | `2403bd3e516c32319e175431837083008fab44da158552bf05196274bb026d49` | PASS |
-| M0002-000278 | Dragon Quest II (J) [a1].nes | No bad/overdump label | `1931cea700e5776a998084e712d5acef205054468d2108e8e407e29433d260b7` | INCONCLUSIVE |
+| M0002-000278 | Dragon Quest II (J) [a1].nes | No bad/overdump label | `1931cea700e5776a998084e712d5acef205054468d2108e8e407e29433d260b7` | BAD_ROM |
 | M0002-000279 | Dragon Quest II (J) [h1].nes | No bad/overdump label | `a608666ee1056a1067c39ad2b09467b1a22ac8602690894bf7ce7954bf988e12` | PASS |
 | M0002-000280 | Dragon Quest II (J) [o1].nes | Overdump only | `6ce93be054d4d48b268510dc939681bddd4b9a7f360aac6fb693f899a95b86ac` | PASS |
 | M0002-000281 | Dragon Quest II (J).nes | No bad/overdump label | `24bf2e619f9561ffbc608ddfd0896f8536000254d291aaf5a156fe5969abac6d` | PASS |
@@ -5282,7 +5295,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0002-000288 | Dragon Unit (J) [p1].nes | No bad/overdump label | `766bbb84483ab19839be805d12c387f68d97f497bf1a405e0059740b2d757918` | PASS |
 | M0002-000289 | Dragon Unit (J).nes | No bad/overdump label | `cea2c9a26a756a3493a54d86fc096eea14a0d7d01fcec3567931525d6c9cb883` | PASS |
 | M0002-000290 | Dragon Warrior III (U) [b3].nes | Bad dump only | `72ddaac3dd983c526170079a5812789b05a65f6dce65b7e75395f1b03a2084f3` | BAD_ROM |
-| M0002-000291 | Dragon Warrior III (U) [b3][o1].nes | Both labels | `f4f4470b2cdcd8120cc976fc0be632c49310edda0eeff12841148631af8bae28` | INCONCLUSIVE |
+| M0002-000291 | Dragon Warrior III (U) [b3][o1].nes | Both labels | `f4f4470b2cdcd8120cc976fc0be632c49310edda0eeff12841148631af8bae28` | BAD_ROM |
 | M0002-000292 | Dragon's Lair (U) [o1].nes | Overdump only | `e793495daaf682537f1d58a6a554d46335827d53df22811eff53f336de61f7f9` | PASS |
 | M0002-000293 | Dragon's Lair (U) [o2].nes | Overdump only | `e1e700426dc6c331af99d3db8bdaf1d95b82f38c9b028a8c7bc52dbb624a1484` | PASS |
 | M0002-000294 | Dragon's Lair (U).nes | No bad/overdump label | `636a31108b55c715afeb78ac23b99841675b158e0bf931f1e3269d2380527810` | PASS |
@@ -5294,8 +5307,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0002-000300 | Duck Tales (U) [T+Swe2.0_TheTranslator].nes | No bad/overdump label | `8d26a96f356e29d17d2b443d4075e331d7b4804705da65e8fec9b4a11d32a761` | PASS |
 | M0002-000301 | Duck Tales (U) [T-Por].nes | No bad/overdump label | `46ab2fe3c33c2f2577f1f6212f4826c9c4d8ae42773050c76b10790f3efc0c3d` | PASS |
 | M0002-000302 | Duck Tales (U) [b1].nes | Bad dump only | `50e73f6a4ca59791af0e0cf266c47fd96085013f74fc0684652712b0cc063359` | PASS |
-| M0002-000303 | Duck Tales (U) [b2].nes | Bad dump only | `d9906995147488670b7a73da22ba3a10e3d7fc69bc6c06f87e633b5ce16acd3d` | INCONCLUSIVE |
-| M0002-000304 | Duck Tales (U) [b3].nes | Bad dump only | `132387b5e55939d1528bb243c9da25f9aecbade16dda722237f0f99d187e52a7` | INCONCLUSIVE |
+| M0002-000303 | Duck Tales (U) [b2].nes | Bad dump only | `d9906995147488670b7a73da22ba3a10e3d7fc69bc6c06f87e633b5ce16acd3d` | BAD_ROM |
+| M0002-000304 | Duck Tales (U) [b3].nes | Bad dump only | `132387b5e55939d1528bb243c9da25f9aecbade16dda722237f0f99d187e52a7` | BAD_ROM |
 | M0002-000305 | Duck Tales (U) [o1].nes | Overdump only | `c2a1298c796b7c6eb2e2549b5bfaec38e1224496fbb77aac43ba73f4382524ab` | PASS |
 | M0002-000306 | Duck Tales (U) [o2].nes | Overdump only | `6402b330c73400251cd9e383d146ef2e7159d4fa548ee1ea4aaa7d3876f51807` | PASS |
 | M0002-000307 | Duck Tales (U) [o3].nes | Overdump only | `0b4aa327ef02fb6c8ee2c5cc76a3d5e59db617e2f640a34045186ed2b4c00584` | PASS |
@@ -5426,7 +5439,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0002-000432 | Gun.Smoke (U) [h1].nes | No bad/overdump label | `21df5bf0992f5b3e49fdeebabfd66cc24bc49078a7733b15567216afdb59b1c9` | PASS |
 | M0002-000433 | Gun.Smoke (U) [p1].nes | No bad/overdump label | `bfeccec31c20128871b480f99ae9be298ece39b60de3fe1f8ee23d1825cce390` | PASS |
 | M0002-000434 | Gun.Smoke (U).nes | No bad/overdump label | `4ad9629a2bacc158a7f50975869c7dfe533567ae399a5bdc5df2240286df259f` | PASS |
-| M0002-000435 | Hana no Star Kaidou (J) [b1].nes | Bad dump only | `5122c6d6c8a9c1bbcd752bd38bfecaee763949f48c50c1966ce9a43cfdab8f3d` | INCONCLUSIVE |
+| M0002-000435 | Hana no Star Kaidou (J) [b1].nes | Bad dump only | `5122c6d6c8a9c1bbcd752bd38bfecaee763949f48c50c1966ce9a43cfdab8f3d` | BAD_ROM |
 | M0002-000436 | Hana no Star Kaidou (J) [b2].nes | Bad dump only | `b48925b50f9ff9b55bd9b75635c42ed95ff71b6f9dd6b5770a14312b6268706a` | BAD_ROM |
 | M0002-000437 | Hana no Star Kaidou (J) [o1].nes | Overdump only | `f4a21625ca7f78265be3562de9bdff1961fb762a24019cee554d39925276a3e1` | PASS |
 | M0002-000438 | Hana no Star Kaidou (J).nes | No bad/overdump label | `72f6f3c9aed0f59ea196c7eb25af69e8972ee69f1ce64cd6f437c9eafa41b81e` | PASS |
@@ -5508,10 +5521,10 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0002-000514 | JJ - Tobidase Daisakusen Part 2 (J) [a1][o1].nes | Overdump only | `a97cbb25167f8cb0a221cee9286abbcb5470a30c4829ec18bf700f67567ebc37` | PASS |
 | M0002-000515 | JJ - Tobidase Daisakusen Part 2 (J).nes | No bad/overdump label | `06fcacbf2dc47bb22261139bc7e0294c1d37264b85f1483b618d25109fe34fb0` | PASS |
 | M0002-000516 | Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (E).nes | No bad/overdump label | `bc5888c15cb9d5fa42d75946104646941ad87e5de71c2c1837cfc3d942881f4b` | PASS |
-| M0002-000517 | Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [b1].nes | Bad dump only | `499fba3624301870e15976599c953c7f529e4389cc89f9c848b0ccd5e364f3ad` | INCONCLUSIVE |
-| M0002-000518 | Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [b2].nes | Bad dump only | `2ad2e8407cd8a3cdacda564e3e49d9a5c715445413958dc050f69bcfaa59ddb9` | INCONCLUSIVE |
+| M0002-000517 | Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [b1].nes | Bad dump only | `499fba3624301870e15976599c953c7f529e4389cc89f9c848b0ccd5e364f3ad` | BAD_ROM |
+| M0002-000518 | Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [b2].nes | Bad dump only | `2ad2e8407cd8a3cdacda564e3e49d9a5c715445413958dc050f69bcfaa59ddb9` | BAD_ROM |
 | M0002-000519 | Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [b3].nes | Bad dump only | `94b6fd64b7142d7f94d6078048f42615ce63ef090fec1199bea069d18e408539` | PASS |
-| M0002-000520 | Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [b4].nes | Bad dump only | `c74c7cc8542a34d13bfccb915697cec097b1238153503c09e1ef9bc736bbfa87` | INCONCLUSIVE |
+| M0002-000520 | Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [b4].nes | Bad dump only | `c74c7cc8542a34d13bfccb915697cec097b1238153503c09e1ef9bc736bbfa87` | BAD_ROM |
 | M0002-000521 | Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [o1].nes | Overdump only | `a8ef5aaa4be61d5be19b0e641280bda6daa6b27ac610bd02d2c932ba96640103` | PASS |
 | M0002-000522 | Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [o2].nes | Overdump only | `92d99dd046514a84797a442e1334014c199c747137159d3389ff9da2cfb242d3` | PASS |
 | M0002-000523 | Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (U) [o3].nes | Overdump only | `cc6d3e117bb8b0764c5f7a69d6c2b5ceeb2ff3fed849578bb0c7582161015b09` | PASS |
@@ -5524,10 +5537,10 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0002-000530 | Jackal (U) [o1].nes | Overdump only | `5b90fc4107c9e604b11ed895f63d349525c83845a8484c97d2843b11501aa3f1` | PASS |
 | M0002-000531 | Jackal (U) [o2].nes | Overdump only | `7fef7668fce30f630f367b995682f85b0f3490d4dee62fc98b590df9ed0697e3` | PASS |
 | M0002-000532 | Jackal (U).nes | No bad/overdump label | `97e0e7d84ce6cca3fd3ec5eabb3fa00252de54f1354156ca2b95b95a39237373` | PASS |
-| M0002-000533 | Jesus - Kyoufu no Bio Monster (J) [hM02].nes | No bad/overdump label | `7f8199ac4d697862f9115e54018d39ed99349857db3f34eda7744c9720656d4c` | INCONCLUSIVE |
+| M0002-000533 | Jesus - Kyoufu no Bio Monster (J) [hM02].nes | No bad/overdump label | `7f8199ac4d697862f9115e54018d39ed99349857db3f34eda7744c9720656d4c` | BAD_ROM |
 | M0002-000534 | Jesus - Kyoufu no Bio Monster (J) [p1][hM02].nes | No bad/overdump label | `d0a740528fdfcbbf2edff4c20ef9950e043963b89a4f1f822d94f5e3b27c4232` | PASS |
 | M0002-000535 | Jesus - Kyoufu no Bio Monster (J) [p1][hM02][b1].nes | Bad dump only | `98604dec5893ea91144a2221850daaf1e7b5d2b841fe0533d3df73ddac7b2210` | PASS |
-| M0002-000536 | Jesus - Kyoufu no Bio Monster (J) [p1][hM02][b2].nes | Bad dump only | `a91d09811c86edf2da6635a93bb0385a2f0bf8737514c03e747b825b3dca3e21` | INCONCLUSIVE |
+| M0002-000536 | Jesus - Kyoufu no Bio Monster (J) [p1][hM02][b2].nes | Bad dump only | `a91d09811c86edf2da6635a93bb0385a2f0bf8737514c03e747b825b3dca3e21` | BAD_ROM |
 | M0002-000537 | Jimmy Connor's Tennis (E).nes | No bad/overdump label | `5f7f3acf5e158035f8f198fe841d726576417e953baa99a601ce69de788389ae` | PASS |
 | M0002-000538 | Jimmy Connor's Tennis (U) [b1].nes | Bad dump only | `88a36ffd4b635a1fb5428eb9ff0baab862eb111c05a2b7d110bdb80ee68b843c` | PASS |
 | M0002-000539 | Jimmy Connor's Tennis (U) [o1].nes | Overdump only | `fa58eb377c898004cc0fffa2dc3b8b0709c990da72aad846e68cd02d959618b3` | PASS |
@@ -5538,7 +5551,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0002-000544 | Jongbou (J).nes | No bad/overdump label | `654855859644d043c56430aa43b06a09dab9ea3771fa5920b81047d1b97f6f92` | PASS |
 | M0002-000545 | Jordan Vs Bird - One On One (U) [o1].nes | Overdump only | `33da405f57366291356ab53241785e7341b302b3201e02e22b87656400b8441a` | PASS |
 | M0002-000546 | Jordan Vs Bird - One On One (U).nes | No bad/overdump label | `9b0342dae734a96c4f4194d059f54c193c1c5c60c312dbd6ddf0329f680dbb3a` | PASS |
-| M0002-000547 | Jovial Race (Sachen) [b2].nes | Bad dump only | `b9cb468f88376a70e1c38a6af36442e527e2808e62f60ef3e9d6513af983618e` | INCONCLUSIVE |
+| M0002-000547 | Jovial Race (Sachen) [b2].nes | Bad dump only | `b9cb468f88376a70e1c38a6af36442e527e2808e62f60ef3e9d6513af983618e` | BAD_ROM |
 | M0002-000548 | Kaguya Hime Densetsu (J) [hM02].nes | No bad/overdump label | `a4ed9e6eddb14280ec293fbdee80ad668d06ad4fbfe0f8e9f5e09172619705a5` | PASS |
 | M0002-000549 | Kakefu Kun no Jump Tengoku - Speed Jigoku (J) [a1].nes | No bad/overdump label | `7335ac5bdd57fa807b685d57efcb58e8784dcc716eec158fc62c787dc5fc8c72` | PASS |
 | M0002-000550 | Kakefu Kun no Jump Tengoku - Speed Jigoku (J) [o1].nes | Overdump only | `60daca0237cdb23a33f1057c67e19b1269f4f74cb387d729f07a79af95d92849` | PASS |
@@ -5605,7 +5618,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0002-000611 | Lost Word of Jenny (J) [b2].nes | Bad dump only | `7a03910def4cc1dc156891d9fc5b01fadf425956037892d6b65e8e9783b71b5b` | PASS |
 | M0002-000612 | Lost Word of Jenny (J).nes | No bad/overdump label | `df71bc5ba7ba8cf27d7f877b576d39baaabee2ad11898be8c8475e21589d578d` | PASS |
 | M0002-000613 | Magic Block [p1].nes | No bad/overdump label | `54a26aab1b94e4ec68d42fab5e2da40c2ec774c79f9bfe8e62427bc652bba0ac` | PASS |
-| M0002-000614 | Magic Johnson's Fast Break (U) [b5].nes | Bad dump only | `7d65b57881342946101418a42d136cfb7be62b3aa7d1165506e73d17a4df1c6b` | INCONCLUSIVE |
+| M0002-000614 | Magic Johnson's Fast Break (U) [b5].nes | Bad dump only | `7d65b57881342946101418a42d136cfb7be62b3aa7d1165506e73d17a4df1c6b` | BAD_ROM |
 | M0002-000615 | Magnum Kiki Ippatsu - Empire City - 1931 (J).nes | No bad/overdump label | `5691e4add07892bc02390774906bd4e9b781ffb7f3dbfc1c32b1b554a851477e` | PASS |
 | M0002-000616 | Maison Ikkoku (J) [hM02].nes | No bad/overdump label | `637fe5036e1ee7b1711c19529c27ff1b5f5a401a3d41340bbcee8bc3ca779c2a` | PASS |
 | M0002-000617 | Maison Ikkoku (J) [hM02][b1].nes | Bad dump only | `b165c78c429b5bee950a1e25df52856e750819e53ccfd2aaf68bb5529bc9422e` | PASS |
@@ -5613,8 +5626,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0002-000619 | Majou Densetsu 2 - Daimashikyou Galious (J) [T-Eng.10].nes | No bad/overdump label | `65e921f17cfb052dbdcf540f59efef5e60517a3061ae6080a40acc55240fd153` | PASS |
 | M0002-000620 | Majou Densetsu 2 - Daimashikyou Galious (J) [T-Eng.30b_manipulate].nes | No bad/overdump label | `10e2af75709f62adecf25f86f1168014741c51a2869e8e1b3063d2b189c7d90e` | PASS |
 | M0002-000621 | Majou Densetsu 2 - Daimashikyou Galious (J) [a1].nes | No bad/overdump label | `f84cd38a18915132a0264fe416bee7ec6c326a57d979c77d9aca067dc5372310` | PASS |
-| M0002-000622 | Majou Densetsu 2 - Daimashikyou Galious (J) [b1].nes | Bad dump only | `163a5ce3a7b61f019e52f719eac745d4af222766c9897436f976f3c136d1c4f5` | INCONCLUSIVE |
-| M0002-000623 | Majou Densetsu 2 - Daimashikyou Galious (J) [b3].nes | Bad dump only | `0acc82c776174cbe767105b03541a1f54d1b23a93d1bc66295b80a19188d2bdb` | INCONCLUSIVE |
+| M0002-000622 | Majou Densetsu 2 - Daimashikyou Galious (J) [b1].nes | Bad dump only | `163a5ce3a7b61f019e52f719eac745d4af222766c9897436f976f3c136d1c4f5` | BAD_ROM |
+| M0002-000623 | Majou Densetsu 2 - Daimashikyou Galious (J) [b3].nes | Bad dump only | `0acc82c776174cbe767105b03541a1f54d1b23a93d1bc66295b80a19188d2bdb` | BAD_ROM |
 | M0002-000624 | Majou Densetsu 2 - Daimashikyou Galious (J) [b3][o1].nes | Both labels | `3e0c148767381f7f1649b373725fb654adea6a197439331b07edc309f8e26ddf` | BAD_ROM |
 | M0002-000625 | Majou Densetsu 2 - Daimashikyou Galious (J) [o1].nes | Overdump only | `18b26181244d40548a6e9f18719aaba5042859c0ed917e06c66bf9e62e227560` | PASS |
 | M0002-000626 | Majou Densetsu 2 - Daimashikyou Galious (J) [o1][T+Eng.31b_manipulate].nes | Overdump only | `b43eed11656c488ea5845a1a4f14613c580268256c6d3554c37128db22bd53cb` | PASS |
@@ -5657,10 +5670,10 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0002-000663 | Mega Man (U) [T-Ita1.00_Clomax_Dominion].nes | No bad/overdump label | `6236299574166eb43c6f04c652b0dcf807bd1d8e466617784f36e3aa54e68c40` | PASS |
 | M0002-000664 | Mega Man (U) [b1].nes | Bad dump only | `40a00dc28520eae4297d144cb7aee3ef741c0e9f9db321f0ed9b4bb3af1eb7aa` | PASS |
 | M0002-000665 | Mega Man (U) [b1][o1].nes | Both labels | `ab57eda2a7e85a15a94df67670fb4912b16dbb1ed8fe33c60c8558595738a713` | PASS |
-| M0002-000666 | Mega Man (U) [b2].nes | Bad dump only | `a7aa143f94ada56963a6be829b707228c8cad287bec0874dd2b36c6084d5432f` | INCONCLUSIVE |
+| M0002-000666 | Mega Man (U) [b2].nes | Bad dump only | `a7aa143f94ada56963a6be829b707228c8cad287bec0874dd2b36c6084d5432f` | BAD_ROM |
 | M0002-000667 | Mega Man (U) [b2][o1].nes | Both labels | `5eab33cd0b1160c4b82a062bc4021e92cac504a3d1de75fc4f4443422d6fa849` | PASS |
-| M0002-000668 | Mega Man (U) [b3].nes | Bad dump only | `ceabe164b228a3fd1f98d6d99a2463ab9ccd59b0468706d36c3d861fe7638928` | INCONCLUSIVE |
-| M0002-000669 | Mega Man (U) [b4].nes | Bad dump only | `f840a9d70136f90dc151501878282bad7b31c1bd6ce48e53d0e35c598029b0f0` | INCONCLUSIVE |
+| M0002-000668 | Mega Man (U) [b3].nes | Bad dump only | `ceabe164b228a3fd1f98d6d99a2463ab9ccd59b0468706d36c3d861fe7638928` | BAD_ROM |
+| M0002-000669 | Mega Man (U) [b4].nes | Bad dump only | `f840a9d70136f90dc151501878282bad7b31c1bd6ce48e53d0e35c598029b0f0` | BAD_ROM |
 | M0002-000670 | Mega Man (U) [h1].nes | No bad/overdump label | `2b443e9b1de0c2ca32b5ab63b89af7e2e37871af5c36b2399c6dcd4279c2a099` | PASS |
 | M0002-000671 | Mega Man (U) [o1].nes | Overdump only | `04984d7e2acc3bd28c12b34b3ed388d9ff35f17a4a8c689dd7f965176d8160ec` | PASS |
 | M0002-000672 | Mega Man (U) [o2].nes | Overdump only | `ec357560ef61471db79556829c7acc063b3309d1ebf14b869aefa46dfc25c311` | PASS |
@@ -5739,13 +5752,13 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0002-000745 | Pachio Kun 2 (J) [p1][hM02].nes | No bad/overdump label | `cc8314491d1101fded1bb996aef3073e214ac29f7a80ac00a92db503b7be44db` | PASS |
 | M0002-000746 | Paperboy 2 (U) [b1].nes | Bad dump only | `edf53e697b4b49cb9a55766f781063795bd191bf77c87849f3fd8ade1f40acd6` | BAD_ROM |
 | M0002-000747 | Paperboy 2 (U) [b2].nes | Bad dump only | `3dda44a1aa067cd24fafb26f01f7af9ccba29d7805d68ba1db7b97f2eed60bf0` | PASS |
-| M0002-000748 | Paperboy 2 (U) [b3].nes | Bad dump only | `ecf65c92acc0733e9e7e29843ff9d89be7561ba06ddff87ff821cd9f38c2a9f1` | INCONCLUSIVE |
+| M0002-000748 | Paperboy 2 (U) [b3].nes | Bad dump only | `ecf65c92acc0733e9e7e29843ff9d89be7561ba06ddff87ff821cd9f38c2a9f1` | BAD_ROM |
 | M0002-000749 | Paperboy 2 (U) [o1].nes | Overdump only | `7ab081183b86aa47497748e953e46cb8b21c7126d66c3bcc989e1be30444e417` | PASS |
 | M0002-000750 | Paperboy 2 (U).nes | No bad/overdump label | `e3b4f8da2a2296d55f35dc8f75e84696345a0ef94e5413a92e3355f8e0713b6e` | PASS |
 | M0002-000751 | Power Blade (U) [b1].nes | Bad dump only | `5ba8ba1c1b8620881cfa10dcbfb7d28f0fe0d97bdaf806987b43165a418e50ae` | BAD_ROM |
 | M0002-000752 | Prince of Persia (U) [a1].nes | No bad/overdump label | `afa84f1f58980f264ea6ed5561cc849e02f72aaa8aee70f0b89d404ef52c7c60` | PASS |
 | M0002-000753 | Prince of Persia (U) [a2].nes | No bad/overdump label | `5d7189504f81f7b1ca69e68c9a825ef23c63b88421d2375089a05f5a3bab54e8` | PASS |
-| M0002-000754 | Prince of Persia (U) [b1].nes | Bad dump only | `09814e02a7f6830ac5f600aa24542614e00fcdb78ece06e50bea2e0f9b36de8f` | INCONCLUSIVE |
+| M0002-000754 | Prince of Persia (U) [b1].nes | Bad dump only | `09814e02a7f6830ac5f600aa24542614e00fcdb78ece06e50bea2e0f9b36de8f` | BAD_ROM |
 | M0002-000755 | Prince of Persia (U) [b2].nes | Bad dump only | `3281b522fd34f22f15dc3f2cf60cb680b1ed431b5a890fde6f69330a0bdd020b` | PASS |
 | M0002-000756 | Prince of Persia (U) [b3].nes | Bad dump only | `b392327db894f21b5acb5a77342d8ff20d6612f2e77f4603cb60422e97f57be1` | BAD_ROM |
 | M0002-000757 | Prince of Persia (U) [o1].nes | Overdump only | `1167b7a4e8acb737df7e446f0ef1af500bf391f61bac11f31f74dd3219f85ef9` | PASS |
@@ -5809,7 +5822,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0002-000815 | Rockman (J) [T+Spa_PaladinKnights].nes | No bad/overdump label | `c62551f0c63b73e134cfb444deac9628a2d213e723f16843a90f017661cddd4f` | PASS |
 | M0002-000816 | Rockman (J) [b2].nes | Bad dump only | `894b18047db88fa28e72d4496427c7da703964947b7eb3b627b6503c67fc4b09` | PASS |
 | M0002-000817 | Rockman (J) [b3].nes | Bad dump only | `113824caef44ab231970bc767e2f21237ef178762628db2f729d007b661ee9ce` | PASS |
-| M0002-000818 | Rockman (J) [b4].nes | Bad dump only | `3fa8947b2c1b1453a3ff559b6f4955ddb074c2bc2deccf7a47a936e80cb751fc` | GRAPHICS_FAIL |
+| M0002-000818 | Rockman (J) [b4].nes | Bad dump only | `3fa8947b2c1b1453a3ff559b6f4955ddb074c2bc2deccf7a47a936e80cb751fc` | PASS |
 | M0002-000819 | Rockman (J) [b5].nes | Bad dump only | `3647b5b9bd02fbb5d30170678018b9876a16243428523a4486bcbc61053ba7e2` | PASS |
 | M0002-000820 | Rockman (J) [o1].nes | Overdump only | `ea5ac658cec1d617a2efd03cd07786fa45f2300421e7839ed7b191a7d7c2b9b8` | PASS |
 | M0002-000821 | Rockman (J) [p1].nes | No bad/overdump label | `55e88d95263bb960f6e846dd81db1ec9cdc3551856b43d04c77c391f5228ccbe` | PASS |
@@ -5828,7 +5841,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0002-000834 | Rush'n Attack (U) [T+Chi].nes | No bad/overdump label | `3f4a563c1a42a63b2bbbc07b7eecb15d3222fd7bb02d8ec5e31b115442825567` | PASS |
 | M0002-000835 | Rush'n Attack (U) [T+Chi][a1].nes | No bad/overdump label | `82760ba9d2552ea50f428f73ba08fd91644a098f4c59911216fb5746e8e34a50` | PASS |
 | M0002-000836 | Rush'n Attack (U) [T+Chi][p1].nes | No bad/overdump label | `eeb9934bba7b148f68ef4034982bfbcd02b81a2d08eef538793e76deff1b302e` | PASS |
-| M0002-000837 | Rush'n Attack (U) [T+Swe1.0_TheTranslator].nes | No bad/overdump label | `16516e5d9b087ccc6e4436883538eb061c66928b4956a551436b889fba9a46b0` | INCONCLUSIVE |
+| M0002-000837 | Rush'n Attack (U) [T+Swe1.0_TheTranslator].nes | No bad/overdump label | `16516e5d9b087ccc6e4436883538eb061c66928b4956a551436b889fba9a46b0` | BAD_ROM |
 | M0002-000838 | Rush'n Attack (U) [o1].nes | Overdump only | `d538d873d136ae7d75931d228a55843eba33d449fbcb3c0310add016092bb8a0` | PASS |
 | M0002-000839 | Rush'n Attack (U) [o2].nes | Overdump only | `16615aeeda8b7cea2e54a97e0ad034332dd4ef75c09326d667d1d0722eadb858` | PASS |
 | M0002-000840 | Rush'n Attack (U) [o3].nes | Overdump only | `e9eef061915c12f9f897ebbc7aca9434674b583f704569caf72ea810d9e406a1` | PASS |
@@ -5862,7 +5875,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0002-000868 | Section Z (U).nes | No bad/overdump label | `0328f51e5bef06ddb97b2c15fa8b1aa53a56f6fdd4fc9edab38a9190259dfe1b` | PASS |
 | M0002-000869 | Seirei Gari (J) [b1].nes | Bad dump only | `7e1da78043633e07d7688553b25c71bf3f560648b78ce4bf486bd9ccab3ce8b8` | PASS |
 | M0002-000870 | Seirei Gari (J) [b2].nes | Bad dump only | `5dcea818c05c253b46528eb6a36e185d041357908ca65ecaea0314bfcc36c7e4` | PASS |
-| M0002-000871 | Seirei Gari (J) [b3].nes | Bad dump only | `f11afd30a05a88c2aa25e3c3db2407628398df3c7b1fe12b7a7afad2f09be153` | INCONCLUSIVE |
+| M0002-000871 | Seirei Gari (J) [b3].nes | Bad dump only | `f11afd30a05a88c2aa25e3c3db2407628398df3c7b1fe12b7a7afad2f09be153` | BAD_ROM |
 | M0002-000872 | Seirei Gari (J) [b4].nes | Bad dump only | `b911d3c46e432ef911097e614000e0481ad699a723b44dec525e49b356315b94` | PASS |
 | M0002-000873 | Seirei Gari (J).nes | No bad/overdump label | `c4a02e3382e8f5cd1b3749f23661d7d39173d27f86a05a3111e3fa7287edce72` | PASS |
 | M0002-000874 | Senjou no Ookami (J) [hM02].nes | No bad/overdump label | `fca46023e5c61847211602bdbb12ff3ba6b1fa7865c70c79e9c720ba88d5473e` | PASS |
@@ -6008,7 +6021,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0002-001014 | Trojan (PC10) [b1].nes | Bad dump only | `a693032d795c210249c1e8cfc7b3d5b50e60f740044d7145951bf3f96c54ae74` | PASS |
 | M0002-001015 | Trojan (PC10).nes | No bad/overdump label | `320ffd4b369d7c9118cf2149a948dbff97ef739cf4a4f8289cebeb3d73c95eca` | PASS |
 | M0002-001016 | Trojan (U) [T+Spa1.0_DJTraducciones].nes | No bad/overdump label | `f3e7e79a15fad770bca9e42290629f7319f036087ce7013f7fe5a0af653d7627` | PASS |
-| M0002-001017 | Trojan (U) [a1].nes | No bad/overdump label | `d9146b7782ee031c53ad8209c4a428ce1f09e0641d29fceb5120a8db15a364e6` | INCONCLUSIVE |
+| M0002-001017 | Trojan (U) [a1].nes | No bad/overdump label | `d9146b7782ee031c53ad8209c4a428ce1f09e0641d29fceb5120a8db15a364e6` | BAD_ROM |
 | M0002-001018 | Trojan (U) [b1].nes | Bad dump only | `fab8c314d59b7cc591d630365668f122a3965549026eed2833e5767a6559081f` | PASS |
 | M0002-001019 | Trojan (U) [o1].nes | Overdump only | `d42b9f9e95e261d2985ab6fdcea4f39b19e0900d02d54a2db854cd5a128ea1bc` | PASS |
 | M0002-001020 | Trojan (U).nes | No bad/overdump label | `804a8d2e3a0708d8398ee56305ac3fe4cf045297b8cdf7b446c0fc1c974da8cc` | PASS |
@@ -6026,17 +6039,17 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0002-001032 | Ultima - Kyoufu no Exodus (J) [hM02][b1].nes | Bad dump only | `beee9cda17b6a99163737b28866a69d1dcd3a22579be2e603995f9d04eeec53a` | PASS |
 | M0002-001033 | Ultima - Kyoufu no Exodus (J) [hM02][b2].nes | Bad dump only | `b60a2583a4855a6f064f588d940891ba31e1279eb012100aa4d929300dd95d71` | PASS |
 | M0002-001034 | Ultima - Kyoufu no Exodus (J) [hM02][b3].nes | Bad dump only | `25610c90f1157e8b26293cd61b7b5f8e48e58b5344a9d660f4d6edb0df95b4a7` | PASS |
-| M0002-001035 | Ultimate Stuntman (U) [b1].nes | Bad dump only | `872db4e7a8af0551d820d8f87a4c29b681a6b5dfce340fdecdf930f6450d1a20` | INCONCLUSIVE |
-| M0002-001036 | VS Castlevania (VS) [b1].nes | Bad dump only | `47807d6cc472cffb880d3411ab9f2d3fc8c3dd392649787d34d230b166b2c0fc` | INCONCLUSIVE |
+| M0002-001035 | Ultimate Stuntman (U) [b1].nes | Bad dump only | `872db4e7a8af0551d820d8f87a4c29b681a6b5dfce340fdecdf930f6450d1a20` | BAD_ROM |
+| M0002-001036 | VS Castlevania (VS) [b1].nes | Bad dump only | `47807d6cc472cffb880d3411ab9f2d3fc8c3dd392649787d34d230b166b2c0fc` | BAD_ROM |
 | M0002-001037 | VS Castlevania (VS) [o1].nes | Overdump only | `3df6e1f900b174c3e0f08991d4ca3948363e8513e33e32ce4a78b5b97a58681f` | PASS |
 | M0002-001038 | VS Castlevania (VS).nes | No bad/overdump label | `cabc230a7f8c366ed405fb831e42c358a1f1408a427717161cd1dd3d868d351b` | PASS |
 | M0002-001039 | Valis - The Fantastic Soldier (J) [o1].nes | Overdump only | `f75c3bf0a6e021bb23f90b13338eae29c7c99e0c0ce3b0e08ae19d36ceb8259e` | PASS |
 | M0002-001040 | Valis - The Fantastic Soldier (J) [o2].nes | Overdump only | `ac3f43a9b23dc7b040d0d536fda33d7c26e36ab19683bf879ac54900d7a0e730` | PASS |
 | M0002-001041 | Valis - The Fantastic Soldier (J).nes | No bad/overdump label | `7b7fb0215f6733b48efe1a7e56b5d464eafa306b46ee01ce968170acbcdd32d3` | PASS |
-| M0002-001042 | WWF Wrestlemania Challenge (J) [b1].nes | Bad dump only | `99ea6febf434c09abf3930b72f34c195a620b7328ecd14b77359e77f9d0550d3` | INCONCLUSIVE |
+| M0002-001042 | WWF Wrestlemania Challenge (J) [b1].nes | Bad dump only | `99ea6febf434c09abf3930b72f34c195a620b7328ecd14b77359e77f9d0550d3` | BAD_ROM |
 | M0002-001043 | WWF Wrestlemania Challenge (J).nes | No bad/overdump label | `71cb08e14ffa4a691067406be6288cf339dc96d64021cca494e6c821b7aea29e` | PASS |
 | M0002-001044 | WWF Wrestlemania Challenge (U).nes | No bad/overdump label | `29fe1b8c8a039a43a82a3e1ef58da7e1d3ca2643a420e64f4185e1b7cbca5243` | PASS |
-| M0002-001045 | Wall Street Kid (U) [b1].nes | Bad dump only | `2c3da5fb57dfd231967dfafa1f2f608deb90a89eaa7bff5fd6fd87b15dd586dd` | INCONCLUSIVE |
+| M0002-001045 | Wall Street Kid (U) [b1].nes | Bad dump only | `2c3da5fb57dfd231967dfafa1f2f608deb90a89eaa7bff5fd6fd87b15dd586dd` | BAD_ROM |
 | M0002-001046 | Wall Street Kid (U) [b2].nes | Bad dump only | `de15649551989eec77025c6b9d9a72efa4eed269c5124043446e2bb651b7b2bc` | PASS |
 | M0002-001047 | Wall Street Kid (U) [o1].nes | Overdump only | `49646cdf4ff9380b2e15686016c2817f088230a1d4659150f4ae7d7133efec9a` | PASS |
 | M0002-001048 | Wall Street Kid (U) [o2].nes | Overdump only | `147ca5abef23885fb0b662b946ad32415a8557a49d27618731837d411ad55e6e` | PASS |
@@ -6235,10 +6248,10 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0003-000160 | Dragon Quest (J) [a1].nes | No bad/overdump label | `1073b9ada4aa630cf576fa4215718512a79a5561f99332571371e2e26f1ea9e4` | PASS |
 | M0003-000161 | Dragon Quest (J) [a1][o1].nes | Overdump only | `3997f7462ffc546f3cb2136756396e519f8f2e10c4358f51e2804946503d5c5e` | PASS |
 | M0003-000162 | Dragon Quest (J) [b1].nes | Bad dump only | `854af7d93f33e9cb27bb99b91ce1d674f684d9ccc9392da5f08835122e66f555` | BAD_ROM |
-| M0003-000163 | Dragon Quest (J) [b2].nes | Bad dump only | `3f791607660beef541ca0eae5f7df386fec62fb2be6a2956880b14e150cd78b9` | INCONCLUSIVE |
+| M0003-000163 | Dragon Quest (J) [b2].nes | Bad dump only | `3f791607660beef541ca0eae5f7df386fec62fb2be6a2956880b14e150cd78b9` | BAD_ROM |
 | M0003-000164 | Dragon Quest (J) [h1][o1].nes | Overdump only | `8e7d768605c3a0142e6f1833f24fb60830fda45b61742918d9152039cc07d60b` | PASS |
 | M0003-000165 | Dragon Quest (J).nes | No bad/overdump label | `1015ac9310a3c7e550e0623918a9834d39806f83138c47a71be61fd23faaa96b` | PASS |
-| M0003-000166 | Dragon Quest II (J) [b1].nes | Bad dump only | `377bf3cbfc764b2ea8bcccab5033081592c9633d29d796e31ef7302acdd39639` | INCONCLUSIVE |
+| M0003-000166 | Dragon Quest II (J) [b1].nes | Bad dump only | `377bf3cbfc764b2ea8bcccab5033081592c9633d29d796e31ef7302acdd39639` | PASS |
 | M0003-000167 | Drop Zone (E) [b1].nes | Bad dump only | `a0bcda000498a13abbdf4482dd1ec08e91a2f07a6c3fdaf024319be5734cdf6c` | PASS |
 | M0003-000168 | Drop Zone (E).nes | No bad/overdump label | `d299fa71df4a22af6d9a0e43931fe47cef2057d8610d0c30f292e2b89d55891f` | PASS |
 | M0003-000169 | Duck (As).nes | No bad/overdump label | `93435ef4b0f67ff7c9f9126caead8d068063b1d8a6da0ff0fff0367682490894` | PASS |
@@ -6351,8 +6364,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0003-000276 | Hayauchi Super Igo (J) [p1][b1].nes | Bad dump only | `9eb8fcc909e6e946a09dcda1023715ca727528933b4adfa3c1a825a54807b085` | PASS |
 | M0003-000277 | Hayauchi Super Igo (J) [p1][b1][o1].nes | Both labels | `2e51babf5360cf782650fa638480827b435489126bb227709515822bf2df51e4` | PASS |
 | M0003-000278 | Hayauchi Super Igo (J) [p1][b2].nes | Bad dump only | `fc305008a580d1ec7156cd428c99fc884b3506e111ef4fa02f6a39fafe40ba57` | PASS |
-| M0003-000279 | Hayauchi Super Igo (J) [p1][b3].nes | Bad dump only | `565d51c54b808e71bb7d3c0515e65597910de86d580bfd45d43b0c49e7645062` | INCONCLUSIVE |
-| M0003-000280 | Hayauchi Super Igo (J) [p1][b4].nes | Bad dump only | `39d881194635712a7f6c7da873c9f9b4219b026d17320b513d8a5cdfa75b1005` | INCONCLUSIVE |
+| M0003-000279 | Hayauchi Super Igo (J) [p1][b3].nes | Bad dump only | `565d51c54b808e71bb7d3c0515e65597910de86d580bfd45d43b0c49e7645062` | BAD_ROM |
+| M0003-000280 | Hayauchi Super Igo (J) [p1][b4].nes | Bad dump only | `39d881194635712a7f6c7da873c9f9b4219b026d17320b513d8a5cdfa75b1005` | BAD_ROM |
 | M0003-000281 | Hayauchi Super Igo (J).nes | No bad/overdump label | `9471de706262c049f9fa97a2f6368bb98ab43d540688ea177b4b0caa04fd460c` | PASS |
 | M0003-000282 | Hello Kitty no Ohanabatake (J) [T+Eng1.0_Suicidal].nes | No bad/overdump label | `36f9571ad97196b5a3120b4903a6f5c86d0d3f05d75b538a3419e845839c911f` | PASS |
 | M0003-000283 | Hello Kitty no Ohanabatake (J) [o1].nes | Overdump only | `d7ce9d673194d89efa2eb4dd549870aa3f4839d3444080c74da92474e7a97e69` | PASS |
@@ -6512,7 +6525,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0003-000437 | Milon's Secret Castle (U) [o1].nes | Overdump only | `f833faca8587221c8e967a460dc69f85ac9ec42f7a58a210ca1066beed817c61` | PASS |
 | M0003-000438 | Milon's Secret Castle (U) [o2].nes | Overdump only | `fe1e83b3a91da97594eef49ab28b6bace2c776e342907f63234821395cd9c1d7` | PASS |
 | M0003-000439 | Milon's Secret Castle (U).nes | No bad/overdump label | `424981c3ceb0a995318e1f710fdb173a3d7e0aa05ee31ff411c9c777d4c2be6e` | PASS |
-| M0003-000440 | Mindseeker (J) [a1][o1].nes | Overdump only | `45b341780e16e10d3445fa6cdb5b23f033cb41b3010808c686ec4d8b1eea2134` | INCONCLUSIVE |
+| M0003-000440 | Mindseeker (J) [a1][o1].nes | Overdump only | `45b341780e16e10d3445fa6cdb5b23f033cb41b3010808c686ec4d8b1eea2134` | BAD_ROM |
 | M0003-000441 | Minna no Taabou no Nakayoshi Daisakusen (J) [T+Eng1.01_Suicidal].nes | No bad/overdump label | `83cc1f2bf0c72ff3b79ef38f59b922fa75ba2bb3f0bce12533b7afafa944e492` | PASS |
 | M0003-000442 | Minna no Taabou no Nakayoshi Daisakusen (J) [T-Eng.95_Suicidal].nes | No bad/overdump label | `44ae120259b6cd9ee87acd3d3aa1b5b40d7959ea72fc7a14d67ed3d7b3fe1952` | PASS |
 | M0003-000443 | Minna no Taabou no Nakayoshi Daisakusen (J) [T-Eng1.00_Suicidal].nes | No bad/overdump label | `7bac675d36f7c68b5f4720fb48799bb07b9104baad6b516582a80276751f930f` | PASS |
@@ -6553,7 +6566,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0003-000478 | Nishitetsu Busjack (Buggy Popper Hack).nes | No bad/overdump label | `2a2e6bbdf5aefda21b93e35234bced297da73ddd41b07e5c4ce72af83946742f` | PASS |
 | M0003-000479 | Nittereb (Arkanoid Hack).nes | No bad/overdump label | `f286eba97c0dc87183340e0c9c464f73b522508e03c17bcb23ca59f909b285c7` | PASS |
 | M0003-000480 | Omeka (Lode Runner Hack).nes | No bad/overdump label | `91a88d82d13e5eb546e4f631738bb9d97a081f42874fcc7e73e36320ad8adf9b` | PASS |
-| M0003-000481 | Orgada (TwinBee Hack) [b1].nes | Bad dump only | `ce398bb1183c907601854cc34d059a18c42d4cacd3bf3d02a1c1d5917a1efc07` | INCONCLUSIVE |
+| M0003-000481 | Orgada (TwinBee Hack) [b1].nes | Bad dump only | `ce398bb1183c907601854cc34d059a18c42d4cacd3bf3d02a1c1d5917a1efc07` | BAD_ROM |
 | M0003-000482 | Paperboy (J).nes | No bad/overdump label | `708b392a07e167444fd5b5461d8e08edc7c2f650ccfe125880d237498dab982f` | PASS |
 | M0003-000483 | Paperboy (U) [h1].nes | No bad/overdump label | `9b031a2608f8bb73fe9d43bf8587d4c222d0130cfbe28db69ee933df8aa8129e` | PASS |
 | M0003-000484 | Paperboy (U) [o1].nes | Overdump only | `2e0c06911b9fb1a5022ce94a291dfb8c31057029527a80fa5205f28ad4d311be` | PASS |
@@ -6641,7 +6654,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0003-000566 | Sickey Spice (Mickey Mousecapade Hack).nes | No bad/overdump label | `24340bfda6b61bc4d06f002c66f6f89d3bee4feac9a2a56f64574b3a9fedc4ba` | PASS |
 | M0003-000567 | Side Winder (Xiang Wei She) (Joy Van).nes | No bad/overdump label | `2b463a95284f1b4f7c4756c571bfeb4435e5598c59fd7a643ae5950cfc70aaf2` | PASS |
 | M0003-000568 | Sky Destroyer (J) [p1][o1].nes | Overdump only | `d8e730d0718ca685c8b2c88390b3d649c4ee8b814924c99e0da37af82390908c` | PASS |
-| M0003-000569 | Smash Ping Pong (J) (FDS Hack).nes | No bad/overdump label | `7f307a53d5704ae3e5291cf665b041767e2f26ef5b325377499ba79f08311254` | GRAPHICS_FAIL |
+| M0003-000569 | Smash Ping Pong (J) (FDS Hack).nes | No bad/overdump label | `7f307a53d5704ae3e5291cf665b041767e2f26ef5b325377499ba79f08311254` | BAD_ROM |
 | M0003-000570 | Soap Panic (J) [b1].nes | Bad dump only | `a039fe00c580e7fbf0b42b84433eb89bd05cb38283a2a0df56694cd72a180750` | PASS |
 | M0003-000571 | Soap Panic (J) [b2].nes | Bad dump only | `a8ee3cb584587a8c6a937038c0ca63860c9dd3ba44324850c67c97492d1e4894` | PASS |
 | M0003-000572 | Soap Panic (J).nes | No bad/overdump label | `054810cb073f1938099273dfc8fd0f0cd2f3d51fdf52c2e77ab697659029bc19` | PASS |
@@ -6775,7 +6788,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0003-000700 | Tsuppari Oozumou (J) [h1].nes | No bad/overdump label | `1b9fe82ef2f1e9c976ac9f15106eed4c4e3ed38425ab7527c53ae9c86e3c3596` | PASS |
 | M0003-000701 | Tsuppari Oozumou (J).nes | No bad/overdump label | `868b5f03fa0d57e1015b0923d6bd84832002b8ad8b174a8dda33c7cdf1381ca5` | PASS |
 | M0003-000702 | Twin Eagle (Shuang Ying) (Joy Van).nes | No bad/overdump label | `e5ce17c5ffffe16a4506fe9848148547230b1cac3604e75543a0cec1f5ba5163` | PASS |
-| M0003-000703 | TwinBee (J) [b1].nes | Bad dump only | `800c9ac9bf1f0ce636ae947fa84e8132de168b2c79859f4b8554f959434edf05` | INCONCLUSIVE |
+| M0003-000703 | TwinBee (J) [b1].nes | Bad dump only | `800c9ac9bf1f0ce636ae947fa84e8132de168b2c79859f4b8554f959434edf05` | BAD_ROM |
 | M0003-000704 | TwinBee (J) [h1].nes | No bad/overdump label | `9d6e4b5e6d4071d92f35836639008e3bfaaa2b32a3cd6b46b276f50f70f32d16` | PASS |
 | M0003-000705 | TwinBee (J) [h2].nes | No bad/overdump label | `9e6f7c234d4b1278e42ac2307d276efb43db0b2c11eb5f1130ec51ba5c247806` | PASS |
 | M0003-000706 | TwinBee (J) [h3].nes | No bad/overdump label | `a3d73492f7a44c0ec1603db746f9c6a421f7c47a032614c8207c5c80c7f4be0a` | PASS |
@@ -6825,7 +6838,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000024 | Advanced Dungeons & Dragons - Dragon Strike (U) [h1].nes | No bad/overdump label | `61db78fdb53513f0a02798f1a3b44dc36df4827d3c63269de31bd479ed32643e` | PASS |
 | M0004-000025 | Advanced Dungeons & Dragons - Dragon Strike (U) [o1].nes | Overdump only | `9ac420750f06ee8db1eb5765d398ec1c8b33ed9ec9fc5f823b0d6b58cd8b923b` | PASS |
 | M0004-000026 | Advanced Dungeons & Dragons - Dragon Strike (U).nes | No bad/overdump label | `0e3eab6504d4765e701086fc5ba9ab098489502b7b128db4f4f72a2b922bfb69` | PASS |
-| M0004-000027 | Advanced Dungeons & Dragons - Hillsfar (J) [b2].nes | Bad dump only | `bc51b6f9ff2be71f97f14d39de60b1ff0da7071f57c006369afd2dd268b4f6f1` | INCONCLUSIVE |
+| M0004-000027 | Advanced Dungeons & Dragons - Hillsfar (J) [b2].nes | Bad dump only | `bc51b6f9ff2be71f97f14d39de60b1ff0da7071f57c006369afd2dd268b4f6f1` | PASS |
 | M0004-000028 | Advanced Dungeons & Dragons - Pool of Radiance (J) [b1].nes | Bad dump only | `3cba6f197dbce3f94a7322a7c43a6d882b43acff95e96a735c88cdb7909ab526` | PASS |
 | M0004-000029 | Advanced Dungeons & Dragons - Pool of Radiance (J) [b2].nes | Bad dump only | `ad6e792b775ed520278a8730fccabd7b0440dc271595e99b41a14c5c4c358d62` | PASS |
 | M0004-000030 | Advanced Dungeons & Dragons - Pool of Radiance (J) [o1].nes | Overdump only | `7301c6805506cea73146136ebf0fe74c22e7fd3cd0031e14c7a0ea7cc7240559` | PASS |
@@ -6837,7 +6850,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000036 | Adventures of Lolo (J).nes | No bad/overdump label | `6199735f1e6ad6d0a9fa66ac9d38549580700ae9c744edc796102ac1d48386a6` | PASS |
 | M0004-000037 | Adventures of Lolo 2 (U) [T+Fre].nes | No bad/overdump label | `47d88dbb839fdf6f7cfac324a91569b707f9a581432e1170c695264611706391` | PASS |
 | M0004-000038 | Adventures of Lolo 2 (U) [b1].nes | Bad dump only | `606a4273ec138bf69a20df05b8a636399dcbc03ec7d09fdddfd4880de6672939` | PASS |
-| M0004-000039 | Adventures of Lolo 2 (U) [b2].nes | Bad dump only | `8d9dd3a9c05eee781653c4c027a184f6cab3bd5c1c21717416864a95d3853239` | INCONCLUSIVE |
+| M0004-000039 | Adventures of Lolo 2 (U) [b2].nes | Bad dump only | `8d9dd3a9c05eee781653c4c027a184f6cab3bd5c1c21717416864a95d3853239` | BAD_ROM |
 | M0004-000040 | Adventures of Lolo 2 (U) [b3].nes | Bad dump only | `606552e7b5a74e2d951c8d6e632d190bcc30be94dcffbe3e65e0d7a4f7cc299c` | PASS |
 | M0004-000041 | Adventures of Lolo 2 (U) [o1].nes | Overdump only | `ca5130627262d10d72f5d33ad240d2a0b546ca6ca4473f1f02ae6a15ec27a675` | PASS |
 | M0004-000042 | Adventures of Lolo 2 (U).nes | No bad/overdump label | `ce1e0347dd9cd270da2620d35673bec74d79f160d298bcff15b5b25a832e1e26` | PASS |
@@ -6985,7 +6998,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000184 | Bloody City (River City Ransom Hack).nes | No bad/overdump label | `8803b4e1994fe47fdb4ce2a7b6d35b84bf5e1b57367b59244dd7836f503a7e8e` | PASS |
 | M0004-000185 | Blue Marlin, The (J) [o1].nes | Overdump only | `2cd53a7a88847abb0ea92d6c5ad81a06cadd0dd7178beb805d29592974af1a70` | PASS |
 | M0004-000186 | Blue Marlin, The (J).nes | No bad/overdump label | `1843c57129e23dbf57ebc894ecffcf4d04fa8191380872b8b71fa034b274dac9` | PASS |
-| M0004-000187 | Blue Marlin, The (U) [b1].nes | Bad dump only | `859f4be7185028d8be29585c518bfc49613464a2705039d7f9ae36f86d0d09c8` | INCONCLUSIVE |
+| M0004-000187 | Blue Marlin, The (U) [b1].nes | Bad dump only | `859f4be7185028d8be29585c518bfc49613464a2705039d7f9ae36f86d0d09c8` | BAD_ROM |
 | M0004-000188 | Blue Marlin, The (U) [b2].nes | Bad dump only | `f9c827be7f273c7a1a03249ac16b7a8ee20df7719b02d3566f7cd0286ef055d9` | PASS |
 | M0004-000189 | Blue Marlin, The (U) [o1].nes | Overdump only | `3b932b541e0b929e1c0e2c2067eb90531801218863a96d91924c82666f76aa90` | PASS |
 | M0004-000190 | Blue Marlin, The (U).nes | No bad/overdump label | `dfaed2d0ab138568f9d73fbcaac26f9eccd0ca6c8f39ef76dd3d3dce35848350` | PASS |
@@ -7035,9 +7048,9 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000234 | Bucky O'Hare (U) [b4].nes | Bad dump only | `addbb06de4c0fa66e85ba3c0d28c80e9aa3ebc3a6fb0afc47d3fd75949635bff` | PASS |
 | M0004-000235 | Bucky O'Hare (U) [b5].nes | Bad dump only | `4578026e55e331a3120d4088bdc32013c8977fa4bb590521a5a654d7c3674cb1` | PASS |
 | M0004-000236 | Bucky O'Hare (U) [o1].nes | Overdump only | `159780c7d6630168040085ddc20f18430dc9c6cb716eba61fb7b5d79eec65690` | PASS |
-| M0004-000237 | Bugs Bunny Birthday Bash (U) (Prototype) [a1].nes | No bad/overdump label | `2aeb4b9ae50f9b04c30f5abf9781d436df7dc7f4d0e7589866f829e1b1cf5c93` | INCONCLUSIVE |
-| M0004-000238 | Bugs Bunny Birthday Bash (U) (Prototype) [o1].nes | Overdump only | `d43d9e8ee38056fd4f4bad7707c3ebf00d66399778f91d38023abef0c59a9aae` | INCONCLUSIVE |
-| M0004-000239 | Bugs Bunny Birthday Bash (U) (Prototype).nes | No bad/overdump label | `df813c29049b422b95c450be84371dc816bda781610bdc968974252d5d447482` | INCONCLUSIVE |
+| M0004-000237 | Bugs Bunny Birthday Bash (U) (Prototype) [a1].nes | No bad/overdump label | `2aeb4b9ae50f9b04c30f5abf9781d436df7dc7f4d0e7589866f829e1b1cf5c93` | BAD_ROM |
+| M0004-000238 | Bugs Bunny Birthday Bash (U) (Prototype) [o1].nes | Overdump only | `d43d9e8ee38056fd4f4bad7707c3ebf00d66399778f91d38023abef0c59a9aae` | BAD_ROM |
+| M0004-000239 | Bugs Bunny Birthday Bash (U) (Prototype).nes | No bad/overdump label | `df813c29049b422b95c450be84371dc816bda781610bdc968974252d5d447482` | BAD_ROM |
 | M0004-000240 | Bugs Bunny Birthday Blowout, The (E) [!].nes | No bad/overdump label | `b446548647f2de04f124fb1892628fe3ccada7ea7717868df3edab06a4da70a8` | PASS |
 | M0004-000241 | Bugs Bunny Birthday Blowout, The (E) [T+Fre_YF06].nes | No bad/overdump label | `ec01a0592a7bc1aaf2724ba444bd4d7804ebb1095a44fbfadaf98c31be8e4d9d` | PASS |
 | M0004-000242 | Bugs Bunny Birthday Blowout, The (U) [T+Spa100%_spctrmxd].nes | No bad/overdump label | `43dcc7aa65d138b1b648bfb127e2202f56b8d5f0292a3bed28abfa2ae37a2dcf` | PASS |
@@ -7051,7 +7064,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000250 | Business Wars (J) [b1].nes | Bad dump only | `5608361a67b1f86b30a0edced248cadf3d6c1af3d8e5b0e2ef485d4c22d78d5a` | BAD_ROM |
 | M0004-000251 | Business Wars (J).nes | No bad/overdump label | `2407fe0b56938115d7f13b767bf24434c78ef0bb3ff58a771c090628057b5d3e` | PASS |
 | M0004-000252 | CBMario 3 (SMB3 Hack).nes | No bad/overdump label | `53a82fe9906d73163561349265f84a1f86d468d3736d389952a9194c16c6b1a5` | PASS |
-| M0004-000253 | Capcom 30-in-1 [p1][!].nes | No bad/overdump label | `7374952867e1433c661234564943a1aff9aef925f9d01aac0a8adfc068fa7cb3` | INCONCLUSIVE |
+| M0004-000253 | Capcom 30-in-1 [p1][!].nes | No bad/overdump label | `7374952867e1433c661234564943a1aff9aef925f9d01aac0a8adfc068fa7cb3` | PASS |
 | M0004-000254 | Capcom Barcelona '92 (J) [o1].nes | Overdump only | `0d66d6ae51afed3b52d5a9080d391f0b2b47ca092e44f6dc3b2918ad702655e8` | PASS |
 | M0004-000255 | Capcom Barcelona '92 (J) [p1].nes | No bad/overdump label | `7e6924cd9cee67eb49f4855120f8f45babc4c69555cda37d08f90beb1e75560a` | PASS |
 | M0004-000256 | Capcom Barcelona '92 (J).nes | No bad/overdump label | `f7bd58ab35d12902ebb25258a09744bfdf32a8bba56d81d4eb76f7e5080a145b` | PASS |
@@ -7117,7 +7130,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000316 | Code Name - Viper (U) [o2].nes | Overdump only | `2e73b5a1bdfae59d79fd38c027ff3259bf44445bdc59edabd349df32363e88d6` | PASS |
 | M0004-000317 | Code Name - Viper (U).nes | No bad/overdump label | `99d2e7d155efc386246195f9a8bf07afd7f97fc20eab777c4b93df46f65baaf5` | PASS |
 | M0004-000318 | Coke Head Junkie (Code Name Viper Hack).nes | No bad/overdump label | `e04c861d477d53178fb3e45f8a96e53e3c9f503090655cdf18994235fd10b773` | PASS |
-| M0004-000319 | Colour 2001 Streetfighter II (Unl) [!].nes | No bad/overdump label | `0592e242609df48f025af9e591c015cac0f77a9f12be6ff1e05e7d86a44aa2c2` | INCONCLUSIVE |
+| M0004-000319 | Colour 2001 Streetfighter II (Unl) [!].nes | No bad/overdump label | `0592e242609df48f025af9e591c015cac0f77a9f12be6ff1e05e7d86a44aa2c2` | HARDWARE_INCOMPATIBLE |
 | M0004-000320 | Columbus - Ougon no Yoake (J) [T+Eng2.01_PLTransForce].nes | No bad/overdump label | `49540e88362fc0ca5717d786a2f4c70b008590b1c7b3797aa06d529b3eb2f89e` | PASS |
 | M0004-000321 | Columbus - Ougon no Yoake (J) [T-Eng0.50_XTrans].nes | No bad/overdump label | `8b99ec04d2920a952c08cb201a8e7dd75694cd87e9e67febe08bf0e18c84c716` | PASS |
 | M0004-000322 | Columbus - Ougon no Yoake (J).nes | No bad/overdump label | `59b05e0012fcc50a3956ad7966fb91bb3f9b8ee134000ab984418fbe74b5f89a` | PASS |
@@ -7200,11 +7213,11 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000399 | Destructive Dan 3 (Mega Man 3 Hack).nes | No bad/overdump label | `45de2c10a4c8133a061808e72601fe0cba84c11eca1e061ef3421dac5c42560f` | PASS |
 | M0004-000400 | Di Dao Zhan (As).nes | No bad/overdump label | `74bc6db30fbbd7a502022a45cf4674388c3f472733b016065120ba53b2bad3eb` | PASS |
 | M0004-000401 | Dick Kids (MC Kids Hack).nes | No bad/overdump label | `aed7827f6c78394b5ce4467772ee4ce608efe818f3b9140224f3b937303979f2` | PASS |
-| M0004-000402 | Digital Devil Monogatari - Megami Tensei (J) (J) [hM04][b5].nes | Bad dump only | `88ecacbcf1341a5af682acef49ff086604d22593ba1619bab8e5aedb8a6414f8` | INCONCLUSIVE |
+| M0004-000402 | Digital Devil Monogatari - Megami Tensei (J) (J) [hM04][b5].nes | Bad dump only | `88ecacbcf1341a5af682acef49ff086604d22593ba1619bab8e5aedb8a6414f8` | BAD_ROM |
 | M0004-000403 | Digital Devil Monogatari - Megami Tensei (J) [hM04].nes | No bad/overdump label | `fc0bababb91628fc1db711b60a03bc233aab6237774d40cbe308b4e4b645f134` | PASS |
-| M0004-000404 | Digital Devil Monogatari - Megami Tensei (J) [hM04][b1].nes | Bad dump only | `c554829c10d1d6a84436f6faf3d3598ae64382e7d23caf1d5874f59c6f433540` | INCONCLUSIVE |
+| M0004-000404 | Digital Devil Monogatari - Megami Tensei (J) [hM04][b1].nes | Bad dump only | `c554829c10d1d6a84436f6faf3d3598ae64382e7d23caf1d5874f59c6f433540` | BAD_ROM |
 | M0004-000405 | Digital Devil Monogatari - Megami Tensei (J) [hM04][b2].nes | Bad dump only | `c527d1daa5605d0d96fc5b0489317b4c58455f199ed88eb6bda32103f70579c3` | BAD_ROM |
-| M0004-000406 | Digital Devil Monogatari - Megami Tensei (J) [hM04][b4].nes | Bad dump only | `1903fbfa09d1dd9f53d07402e7c7ef22228f29fd8c445ddc1434b2ce8e60a66e` | INCONCLUSIVE |
+| M0004-000406 | Digital Devil Monogatari - Megami Tensei (J) [hM04][b4].nes | Bad dump only | `1903fbfa09d1dd9f53d07402e7c7ef22228f29fd8c445ddc1434b2ce8e60a66e` | BAD_ROM |
 | M0004-000407 | Digital Devil Monogatari - Megami Tensei II (J) [hM04].nes | No bad/overdump label | `31d9b9be6d8adcb2fd61f0af853d37a4b19a3a36543b444155a6d7dfd060fb7e` | PASS |
 | M0004-000408 | Dinobot Bros (SMB2 Hack) [a1].nes | No bad/overdump label | `f8243f3ad265e02175e7a928e303de897e733c1ff9e705bea5f5c8935e29aef3` | PASS |
 | M0004-000409 | Dinobot Bros (SMB2 Hack) [a2].nes | No bad/overdump label | `1e75b71ba1228e10f00038c16c3b240058f7103d336a1aa58ca58435aab8b36e` | PASS |
@@ -7393,7 +7406,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000592 | Final Fantasy III (J) [T-Eng][a9].nes | No bad/overdump label | `63c3439c43d84b63725a11dd89cab6bb8065d12899aeb6413aa4fe9207c684bb` | PASS |
 | M0004-000593 | Final Fantasy III (J) [T-Eng][b1].nes | Bad dump only | `a7d594b1d692a8f3d5e41ae6dd34e678032be39b5735fce98bfe52ad5cc77174` | PASS |
 | M0004-000594 | Final Fantasy III (J) [b1].nes | Bad dump only | `62dd2d97e92aef48106324a6ce9a7591cf3e7b0be4893335eee433b2165b329e` | PASS |
-| M0004-000595 | Final Fantasy III (J) [b2].nes | Bad dump only | `166e647c9aa1dd63d0b0a2877013fad8a7f578ff4f93cb82986178b2ce812bd9` | INCONCLUSIVE |
+| M0004-000595 | Final Fantasy III (J) [b2].nes | Bad dump only | `166e647c9aa1dd63d0b0a2877013fad8a7f578ff4f93cb82986178b2ce812bd9` | BAD_ROM |
 | M0004-000596 | Final Fantasy III (J) [b3].nes | Bad dump only | `ecc098f1c45df5f713c71c244800ccd5e4c51d85fb41e078ede91f1af5082222` | BAD_ROM |
 | M0004-000597 | Final Fantasy III (J) [h1].nes | No bad/overdump label | `45876e914656d8c567f95c539bbe7787439fa2ea555ea3fe08de136e7371d620` | PASS |
 | M0004-000598 | Final Fantasy III (J) [o1].nes | Overdump only | `4a9fb198811df7f42cfff3cf06cfd047e58a5f46e7b8711084c80f68d86b2181` | PASS |
@@ -7403,14 +7416,14 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000602 | Final Fantasy III (J).nes | No bad/overdump label | `4db45df80a4910027bf9e2e151c6af66cc5ce8eeee07256f5cd8ed2baee281dd` | PASS |
 | M0004-000603 | Final Fantasy III Spoof (Hack) [a1].nes | No bad/overdump label | `13cf16287218ba09d53a28f00094c6fbdde22f029f66cc70fcd67a05ee22f8b9` | PASS |
 | M0004-000604 | Final Fantasy III Spoof (Hack).nes | No bad/overdump label | `01c9db9d7515ef8bc784ed52d796e5459c6447f5142d5a9b281ba7d42afefbeb` | PASS |
-| M0004-000605 | Final Fighty (Hack) [b1].nes | Bad dump only | `6dbf82fbf4e973de40ceb3453fc82015a99c586f1aeb950fbeefe8e5b773b94e` | LOAD_FAIL |
+| M0004-000605 | Final Fighty (Hack) [b1].nes | Bad dump only | `6dbf82fbf4e973de40ceb3453fc82015a99c586f1aeb950fbeefe8e5b773b94e` | BAD_ROM |
 | M0004-000606 | Final Mission (J) [p1][!].nes | No bad/overdump label | `3519782dc8b9e665f5cd7ae153fb5f84c7cd8cf98e5acf25fe3058ea4a31e9ff` | PASS |
 | M0004-000607 | Fire 'n Ice (U) [o1].nes | Overdump only | `fc82c8b191cc629bbfd2ee98c93a1fe3368efdcba056d57f3129394e49396074` | PASS |
 | M0004-000608 | Fire 'n Ice (U).nes | No bad/overdump label | `197833f0ac0e87a824f008bdaf5e429b9688a5dbfee0b65cb6b731e1a3ee77e5` | PASS |
-| M0004-000609 | Fire Emblem (J) [hM04].nes | No bad/overdump label | `977569968c4122ee86a8d6c1fb6fbfe4ea6667fc3c34b24d464e188e2e36db42` | INCONCLUSIVE |
-| M0004-000610 | Fire Emblem (J) [hM04][b1].nes | Bad dump only | `f30f42b68505741950f670f9997cff4a8f20c64296f987784e7b9c64e09f47df` | INCONCLUSIVE |
-| M0004-000611 | Fire Emblem Gaiden (J) [hM04].nes | No bad/overdump label | `bd3a88876c4e578685860e1cc2116ba9bd3a92df6df3dc37e421a4e3a93f524e` | INCONCLUSIVE |
-| M0004-000612 | Fire Emblem Gaiden (J) [hM04][T-Eng].nes | No bad/overdump label | `71436c4008d2278eb6d829af18821be2744a0dfb63ff0d74c6aeaf80a07ee91b` | INCONCLUSIVE |
+| M0004-000609 | Fire Emblem (J) [hM04].nes | No bad/overdump label | `977569968c4122ee86a8d6c1fb6fbfe4ea6667fc3c34b24d464e188e2e36db42` | PASS |
+| M0004-000610 | Fire Emblem (J) [hM04][b1].nes | Bad dump only | `f30f42b68505741950f670f9997cff4a8f20c64296f987784e7b9c64e09f47df` | PASS |
+| M0004-000611 | Fire Emblem Gaiden (J) [hM04].nes | No bad/overdump label | `bd3a88876c4e578685860e1cc2116ba9bd3a92df6df3dc37e421a4e3a93f524e` | BAD_ROM |
+| M0004-000612 | Fire Emblem Gaiden (J) [hM04][T-Eng].nes | No bad/overdump label | `71436c4008d2278eb6d829af18821be2744a0dfb63ff0d74c6aeaf80a07ee91b` | BAD_ROM |
 | M0004-000613 | Flintstones, The - The Rescue of Dino & Hoppy (E).nes | No bad/overdump label | `4b1a8134cb3c5ebef9ac99e64815017df9f27dcc699154a20bd83e4537d88f3c` | PASS |
 | M0004-000614 | Flintstones, The - The Rescue of Dino & Hoppy (U) [b1].nes | Bad dump only | `ac3b8f2082c0b4d2cea7fdb2ce356014c60b78d0bb8a705230980972be80549c` | PASS |
 | M0004-000615 | Flintstones, The - The Rescue of Dino & Hoppy (U) [b2].nes | Bad dump only | `80d0990998e3f775070cc9ebef5f30545517055521dc2578f8741cb79b06257f` | PASS |
@@ -7445,7 +7458,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000644 | Fuzzical Fighter (J) [o1][T+Eng1.00b_WakdHacks].nes | Overdump only | `32b687c3361daecc13aad89def821aff2ff09aa6db35f669f557f3143cbfe1bd` | PASS |
 | M0004-000645 | Fuzzical Fighter (J).nes | No bad/overdump label | `6a4f5fd6f9e7fe61e5fa3adf3eca03558eb94b7761bc8bf6ec80454b470a3f99` | PASS |
 | M0004-000646 | G.I. Joe (U) [T+Por].nes | No bad/overdump label | `a4486371e7a4b8cac400408a65a4f8fa9a217eb81aae4c0e73f6cd1748bab275` | PASS |
-| M0004-000647 | G.I. Joe (U) [T+Spa_Chilensis][b1].nes | Bad dump only | `61aaa826ec1fc61fa1d7cffcf08ca6c31513bed177fe50ab4a3034a6de9c31b4` | INCONCLUSIVE |
+| M0004-000647 | G.I. Joe (U) [T+Spa_Chilensis][b1].nes | Bad dump only | `61aaa826ec1fc61fa1d7cffcf08ca6c31513bed177fe50ab4a3034a6de9c31b4` | BAD_ROM |
 | M0004-000648 | G.I. Joe (U) [T-Spa].nes | No bad/overdump label | `d0ecc933301ab1e35ddc34c5e3d57bfc6a34d8dfd9db7b77d81892b393ab7c5c` | PASS |
 | M0004-000649 | G.I. Joe (U).nes | No bad/overdump label | `e922150d6f290cf69ff9c2583ea6b5fff326e9b5f982ccf0bf8488d16927d8a6` | PASS |
 | M0004-000650 | G.I. Joe - The Atlantis Factor (U) [b1].nes | Bad dump only | `d330ce8d1d34e082de7e6bb8a2ef05d49bd20565fa8b448218cbb44b4450da09` | PASS |
@@ -7453,9 +7466,9 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000652 | G.I. Joe - The Atlantis Factor (U).nes | No bad/overdump label | `85933c94bec475d676d93ffbbe0e0097f645c63af9bd11bc5ace15ac0d5150e1` | PASS |
 | M0004-000653 | Galaxy 5000 (E).nes | No bad/overdump label | `320298054ebf8fec78d9cc667f5b8011876b3481e65fb30e331160043616e40f` | PASS |
 | M0004-000654 | Galaxy 5000 (U) [b1].nes | Bad dump only | `09cb8e7b3045a9031c987526818171110f30030a67c80334afbb4345c262e101` | PASS |
-| M0004-000655 | Galaxy 5000 (U) [b2].nes | Bad dump only | `bfe189d5ef6b003b9187786b0cbe665cfebbb5c12976fc5735f6b2cbc33046cf` | INCONCLUSIVE |
+| M0004-000655 | Galaxy 5000 (U) [b2].nes | Bad dump only | `bfe189d5ef6b003b9187786b0cbe665cfebbb5c12976fc5735f6b2cbc33046cf` | BAD_ROM |
 | M0004-000656 | Galaxy 5000 (U) [b3].nes | Bad dump only | `ffa999b67e154b25ebd25609c57422f85bb93efa3e8d8ff5773f4930282df9e4` | PASS |
-| M0004-000657 | Galaxy 5000 (U) [b3][o1].nes | Both labels | `dbd12e0939033613d33b13e5b2d900d07a407e04d276907b8b8617890fcb5811` | INCONCLUSIVE |
+| M0004-000657 | Galaxy 5000 (U) [b3][o1].nes | Both labels | `dbd12e0939033613d33b13e5b2d900d07a407e04d276907b8b8617890fcb5811` | BAD_ROM |
 | M0004-000658 | Galaxy 5000 (U) [b4].nes | Bad dump only | `538fbd1c9e4f187f1901bc93921010a86b0a9ee8d6e0a76b53508887888be975` | PASS |
 | M0004-000659 | Galaxy 5000 (U) [o1].nes | Overdump only | `4ca1efa0d75cdf88aec2cd2d09e85fac98024ffdfbc6996a505cdce2ab17df5a` | PASS |
 | M0004-000660 | Galaxy 5000 (U).nes | No bad/overdump label | `9d5a7003705438e7b006f99910e64044230b971f5066d449a414f1b672bb384e` | PASS |
@@ -7503,10 +7516,10 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000702 | Gold Medal Challenge '92 (U) [b2].nes | Bad dump only | `4fbfbf95f6abe6182903af310ec0cafbaf1204b2a7a9973a3ec406f2f6ff1cba` | BAD_ROM |
 | M0004-000703 | Gold Medal Challenge '92 (U) [b3].nes | Bad dump only | `a79e9a465f8bbb99c42e2f51e7ef64ff9a8aebb1a71fb9851e5cf4aa33fcee44` | BAD_ROM |
 | M0004-000704 | Gold Medal Challenge '92 (U).nes | No bad/overdump label | `a3a96405920d4c5ca83e185c2822e19235f085830d6f61d9d4bfccd38a2929e5` | PASS |
-| M0004-000705 | Golf (JU) [b2].nes | Bad dump only | `c39a07cf287e9d843579ede0f6af1dac3c2f25da80ea26c153fe0ac661afaf15` | INCONCLUSIVE |
-| M0004-000706 | Golf (JU) [b3].nes | Bad dump only | `42055f2e7f7bbda7e1c05bd83bbbd6d23e8dadaa8e73dfb546a6d401d9f88dbf` | INCONCLUSIVE |
+| M0004-000705 | Golf (JU) [b2].nes | Bad dump only | `c39a07cf287e9d843579ede0f6af1dac3c2f25da80ea26c153fe0ac661afaf15` | BAD_ROM |
+| M0004-000706 | Golf (JU) [b3].nes | Bad dump only | `42055f2e7f7bbda7e1c05bd83bbbd6d23e8dadaa8e73dfb546a6d401d9f88dbf` | BAD_ROM |
 | M0004-000707 | Golgo 13 - The Riddle of Icarus (J) [b1].nes | Bad dump only | `32c04438b3078c2ea37a9f6421c1ef3e4183e54851a0634d937ce692ea9947f4` | PASS |
-| M0004-000708 | Golgo 13 - The Riddle of Icarus (J) [b2].nes | Bad dump only | `ba70464bf3c4a1b6cc463262c59872f188630d4d3e12222b0e5ac4a7229fbfa1` | INCONCLUSIVE |
+| M0004-000708 | Golgo 13 - The Riddle of Icarus (J) [b2].nes | Bad dump only | `ba70464bf3c4a1b6cc463262c59872f188630d4d3e12222b0e5ac4a7229fbfa1` | BAD_ROM |
 | M0004-000709 | Golgo 13 - The Riddle of Icarus (J) [o1].nes | Overdump only | `362ab2a658c878d076be6ba68d6b365467a7fe04a3143160927474ca1842eb1c` | PASS |
 | M0004-000710 | Golgo 13 - The Riddle of Icarus (J).nes | No bad/overdump label | `617117a004ac521fc146b747027c28514d4b42a400f7885eae1da1f274015dd8` | PASS |
 | M0004-000711 | Gorilla Man, The (J) [b1].nes | Bad dump only | `2ce4551bd6f4a9ba1478ad0844cca15da25f73c99dd941d5771fbf9f0bdb0651` | PASS |
@@ -7592,7 +7605,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000791 | Hudson's Adventure Island III (U) [o2].nes | Overdump only | `63741ae44731d285cd1fc499178b64e960e64d7f1445f41ddc76bb5b71bd1899` | PASS |
 | M0004-000792 | Hudson's Adventure Island III (U).nes | No bad/overdump label | `5e82f2a9460d139c0dc87a970b0e7a1bebea2e238bd70fc2ac2232f312432dc0` | PASS |
 | M0004-000793 | Hunt for Red October, The (E) [!].nes | No bad/overdump label | `3c6d14aecb2a8c1da56616f6a9575e20f17249990c0c338dac96617f1f3e072d` | PASS |
-| M0004-000794 | Hunt for Red October, The (U) [b1].nes | Bad dump only | `6658933f23cc1a4ec826cff92a6e091597fc2e34d48a9528fa8736d64c2ff2e5` | INCONCLUSIVE |
+| M0004-000794 | Hunt for Red October, The (U) [b1].nes | Bad dump only | `6658933f23cc1a4ec826cff92a6e091597fc2e34d48a9528fa8736d64c2ff2e5` | PASS |
 | M0004-000795 | Hunt for Red October, The (U) [b2].nes | Bad dump only | `f3996165e4cf8446f88a97bcd17c442224665ccd94843cfd84598aa27abaf47c` | PASS |
 | M0004-000796 | Hunt for Red October, The (U) [o1].nes | Overdump only | `95cdb06be01eaca2dee212d8b78ab0859062cd30b4499513be7402110083b682` | PASS |
 | M0004-000797 | Hunt for Red October, The (U).nes | No bad/overdump label | `8a53a2e43f76a5155817fa9d87f4ea0298da1ff332b9052be9107c3111520ece` | PASS |
@@ -7604,7 +7617,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000803 | Ike Ike! Nekketsu Hockey Bu - Subette Koronde Dai Rantou (J) [o2].nes | Overdump only | `b404f0c9e0c7e243a564fd0b19dcb8955d391daf5529e010bf12ca19d6a3bbc2` | PASS |
 | M0004-000804 | Ike Ike! Nekketsu Hockey Bu - Subette Koronde Dai Rantou (J) [p1].nes | No bad/overdump label | `29cf3b0bed7f84993e714634d8b1e47b192290c64b9803c78783adfd595c88e8` | PASS |
 | M0004-000805 | Ike Ike! Nekketsu Hockey Bu - Subette Koronde Dai Rantou (J).nes | No bad/overdump label | `d78ac3edf69b239cbfb72a2186b686f55f150075971ec436ab7c322e7a3b6bdf` | PASS |
-| M0004-000806 | Ikinari Musician (J) [b3].nes | Bad dump only | `578af4f31ad31534fd890c3b2e6459387d25d76b76906d98f28cfc1595c57cff` | INCONCLUSIVE |
+| M0004-000806 | Ikinari Musician (J) [b3].nes | Bad dump only | `578af4f31ad31534fd890c3b2e6459387d25d76b76906d98f28cfc1595c57cff` | BAD_ROM |
 | M0004-000807 | Image Fight (U) [b1].nes | Bad dump only | `04672dc306f6cc58892d1106fced5a544d9117a33c39745b71117f75d87ac7fb` | PASS |
 | M0004-000808 | Image Fight (U) [o1].nes | Overdump only | `515cb62d2359416cd7aa16afe64f69579e1b02f7ce4e019b275a08081cdb3d3f` | PASS |
 | M0004-000809 | Image Fight (U).nes | No bad/overdump label | `316f5d957e0f672929570bd7f2f2a04eb9f39b11f587ca53b3c1a780c7252ce4` | PASS |
@@ -7646,7 +7659,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000845 | Jackie Chan (J) [T+Chi][a1].nes | No bad/overdump label | `6e6ef9d49284a50a809bf8a00f258cc13fce46ecfa4c1109a4f5ca854482b577` | PASS |
 | M0004-000846 | Jackie Chan (J) [T+Chi][a2].nes | No bad/overdump label | `55ecea206616765df80b836a942cafe115f1e7089ff135906c5f3965e5b0e721` | PASS |
 | M0004-000847 | Jackie Chan (J) [T+Chi][a3].nes | No bad/overdump label | `e0085f8d4251d83616f28ea622c0ee157e119d15fd2dd0780f40a410b1d2060c` | PASS |
-| M0004-000848 | Jackie Chan (J) [b1].nes | Bad dump only | `d12904b3002763d40c8a07cea42f08c7863bfc3f39fbb33e4957f19f0afdabd2` | INCONCLUSIVE |
+| M0004-000848 | Jackie Chan (J) [b1].nes | Bad dump only | `d12904b3002763d40c8a07cea42f08c7863bfc3f39fbb33e4957f19f0afdabd2` | BAD_ROM |
 | M0004-000849 | Jackie Chan (J) [b2].nes | Bad dump only | `8f5b7503dc1d71a209db93c9bf073b1733c23daad8390874a0e2d143df97f97b` | PASS |
 | M0004-000850 | Jackie Chan (J) [b3].nes | Bad dump only | `24084f8073680bfd161e1fbe5f1bc18d62a61296ba211ee1900603ee086c91c9` | PASS |
 | M0004-000851 | Jackie Chan (J) [o1][T+Chi].NES | Overdump only | `a542a6a32dfbcca8ffa84305156a9e5691453f24db7e4a63fb88357ab860b9ec` | PASS |
@@ -7654,7 +7667,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000853 | Jackie Chan (J).nes | No bad/overdump label | `08134e34406bd4d9a454204a0a9729c7d5c101516fe96dbbfe212a2b7441a684` | PASS |
 | M0004-000854 | Jackie Chan's Action Kung Fu (E) [!].nes | No bad/overdump label | `0b751e58c0e90f9d08ae0f475e2d065d5e35b7191ec375fec4d0b17a164a95f3` | PASS |
 | M0004-000855 | Jackie Chan's Action Kung Fu (U) [b1].nes | Bad dump only | `f086eea358a19abd0ee0246732d6730aa7a82b0ad7d53fcb471c87a35d739ff8` | PASS |
-| M0004-000856 | Jackie Chan's Action Kung Fu (U) [b2].nes | Bad dump only | `9d9c00be4e1a13e33baa053b841490961ec0605522352fb8066806c2789d2334` | INCONCLUSIVE |
+| M0004-000856 | Jackie Chan's Action Kung Fu (U) [b2].nes | Bad dump only | `9d9c00be4e1a13e33baa053b841490961ec0605522352fb8066806c2789d2334` | BAD_ROM |
 | M0004-000857 | Jackie Chan's Action Kung Fu (U) [o1].nes | Overdump only | `14ec4a9101028c7b59a625076765d65a638a6b6c43b8f224a95cbd11ec438106` | PASS |
 | M0004-000858 | Jackie Chan's Action Kung Fu (U) [p1].nes | No bad/overdump label | `fcaac82796b6504b764204ced9daf39bda3bda551ed101f7b6ed70a704afc17d` | PASS |
 | M0004-000859 | Jackie Chan's Action Kung Fu (U).nes | No bad/overdump label | `9b7c2675f0e0d13634048ae4fe34182f7a1aeaf63e04104d3ec682204084d977` | PASS |
@@ -7664,7 +7677,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000863 | James Bond Jr (U) [b1].nes | Bad dump only | `1a1c4eb34fe3b3424c1817b86c637c9a79cc62f396357afc6abd4bc3924e8345` | PASS |
 | M0004-000864 | James Bond Jr (U) [o1].nes | Overdump only | `c61ad6ede8c1d81049f4f2e6c2bc619e9a5e4a8c21960f37c7cf69c9fc8575f6` | PASS |
 | M0004-000865 | James Bond Jr (U).nes | No bad/overdump label | `943c6970b56ee00a10aa8e248c072f2bd4159bed96e8353eebacb00d554346da` | PASS |
-| M0004-000866 | Jarinko Chie - Bakudan Musume no Shiawase Sagashi (J) [hM04].nes | No bad/overdump label | `7c2c2c808f143fec35cefc88b54481304ac7a466d7e20e28d40361c1130a63c8` | INCONCLUSIVE |
+| M0004-000866 | Jarinko Chie - Bakudan Musume no Shiawase Sagashi (J) [hM04].nes | No bad/overdump label | `7c2c2c808f143fec35cefc88b54481304ac7a466d7e20e28d40361c1130a63c8` | BAD_ROM |
 | M0004-000867 | Jetsons, The - Cogswell's Caper! (E) [!].nes | No bad/overdump label | `1160575ddd80ead1b610037a61b63fee91c461046fe22ad7e1a920ac643e69d1` | PASS |
 | M0004-000868 | Jetsons, The - Cogswell's Caper! (U) [o1].nes | Overdump only | `6f3a81d3592b0d1aad41faeee00f255281de1e14c1d99a86ed8a0fbfc1566f89` | PASS |
 | M0004-000869 | Jetsons, The - Cogswell's Caper! (U) [o2].nes | Overdump only | `bdd308aaffe2fda2988f54e9ee0be33dbfc674a71a8364bb057ec36f30c98d80` | PASS |
@@ -7678,7 +7691,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000877 | Joe & Mac (U) [b1].nes | Bad dump only | `2c192782f32512f6d48b127aa70a4ebaa7e5b605f27f908aacff23435f0f4f01` | PASS |
 | M0004-000878 | Joe & Mac (U) [o1].nes | Overdump only | `6ab270c8153bdd8600f914b53ef22e7877e79c9849615053aae263a1a1cbc398` | PASS |
 | M0004-000879 | Joe & Mac (U).nes | No bad/overdump label | `ab5b303006b622bea32d9f6984e865b8002a21435a00f20e9f62288fc2eae94f` | PASS |
-| M0004-000880 | Jovial Race (Sachen) [b1].nes | Bad dump only | `625a980379b2f69e4052772a139e4475c9e8894475902fb6adf908f9d7cd615e` | INCONCLUSIVE |
+| M0004-000880 | Jovial Race (Sachen) [b1].nes | Bad dump only | `625a980379b2f69e4052772a139e4475c9e8894475902fb6adf908f9d7cd615e` | BAD_ROM |
 | M0004-000881 | Joy Mech Fight (J) [T+Eng100%_AlanMidas].nes | No bad/overdump label | `0c16dbd631d6a7992906d2dd8ba681e87a3971904272254cecf6b5702992a8d7` | PASS |
 | M0004-000882 | Joy Mech Fight (J) [T-Eng_17Sept1997].nes | No bad/overdump label | `3026e1ec940fe10c47caa7ee61d8117635fb5b4d5de2d76269527f2b072d0a74` | PASS |
 | M0004-000883 | Joy Mech Fight (J) [b1].nes | Bad dump only | `9ffa5c7ca2d7182a1fe517eaf36c9dd2f62c6b2004a804a1107ae276019b0d97` | PASS |
@@ -7751,7 +7764,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000950 | Kawa no Nushi Tsuri (J).nes | No bad/overdump label | `f8f5d6f76cbfb64cb3a9cea5dfb24697df6798ee21bc3980bc42efe1cd2ac09a` | PASS |
 | M0004-000951 | Keiba Simulation - Honmei (J) [b1].nes | Bad dump only | `a45419129cbb913aa75a28b7d5a24b47616a1540c7aca9d6963255d712d4a29f` | PASS |
 | M0004-000952 | Keiba Simulation - Honmei (J).nes | No bad/overdump label | `47ac7b3a159548d36bff3ef18addd108864f44e4ae1ba1017c44cdfbefc78d7a` | PASS |
-| M0004-000953 | Kick Master (U) [b1].nes | Bad dump only | `6ca71bc4f4779f26f2b519937c8723f7084472bda5a3b2e5a6f3afa281bdf649` | INCONCLUSIVE |
+| M0004-000953 | Kick Master (U) [b1].nes | Bad dump only | `6ca71bc4f4779f26f2b519937c8723f7084472bda5a3b2e5a6f3afa281bdf649` | BAD_ROM |
 | M0004-000954 | Kick Master (U) [o1].nes | Overdump only | `ff1e742c0f7aaa3bee5364504f557f66820442900b2ac9eeb437db3491569192` | PASS |
 | M0004-000955 | Kick Master (U).nes | No bad/overdump label | `60d805f719161c51ac9c262f2a9d9978e2bae3206c164860a896bbcbeeee28c1` | PASS |
 | M0004-000956 | Kickle Cubicle (E) [!].nes | No bad/overdump label | `e028ac15e498f5125f6bfef224dd10f5836686fefdd9d588cb7c2ce5de86e71c` | PASS |
@@ -7766,7 +7779,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-000965 | King Kong 2 - Ikari no Megaton Punch (J) [hM04].nes | No bad/overdump label | `ffed7374f528b2797f9a5db1af9c08c0a2b746e932d3bb98454392fd6b8362da` | PASS |
 | M0004-000966 | King Kong 2 - Ikari no Megaton Punch (J) [hM04][b1].nes | Bad dump only | `53dc00344f63c2afbba6e97dea53a17d364ebcf34be91b8ca746501934f53838` | PASS |
 | M0004-000967 | King Kong 2 - Ikari no Megaton Punch (J) [hM04][b2].nes | Bad dump only | `007d4f2ddca1f52b427c3bea553959a1ca14766bf504fe6c98d14dff71d61354` | BAD_ROM |
-| M0004-000968 | King of Fighters 99 [p1].nes | No bad/overdump label | `83f4720296265365e7d8229b25a321119f96028fed0c28d194f90bd2130fd884` | INCONCLUSIVE |
+| M0004-000968 | King of Fighters 99 [p1].nes | No bad/overdump label | `83f4720296265365e7d8229b25a321119f96028fed0c28d194f90bd2130fd884` | HARDWARE_INCOMPATIBLE |
 | M0004-000969 | King of Kings (J) [hM04].nes | No bad/overdump label | `5901d5cb012a3d33b957e7de5ac209e52d3d0e5b22158121dfebd1d4a11b7eb2` | PASS |
 | M0004-000970 | King's Quest V (U) [b1].nes | Bad dump only | `c1e25ffe9ef51f719e5bc65bd5e798733c03466d31e4c0ce16a5fe7cb5c3d918` | PASS |
 | M0004-000971 | King's Quest V (U) [b2].nes | Bad dump only | `89b06365ea85cd8667ed0067f45baf2ef2450dbbcf2e5c11c9c0a18d0c3bdaa8` | PASS |
@@ -7816,7 +7829,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-001015 | Krion Conquest, The (U).nes | No bad/overdump label | `b71d4744a72eeba23c8d1e614b89ea13d21e0bdef922ec8e427c6cd191dfa699` | PASS |
 | M0004-001016 | Krusty's Fun House (E).nes | No bad/overdump label | `72167cf35ae717022a2643a04aae17c9a501b552593b1ac01bf89707a597823b` | PASS |
 | M0004-001017 | Krusty's Fun House (U) [b1].nes | Bad dump only | `254f6692ac6d54cc0333c4ad0f93010adbed5e72e7c959e46a0423cd3477a61e` | PASS |
-| M0004-001018 | Krusty's Fun House (U) [b2].nes | Bad dump only | `ee87295808beabc6a69c25a1fbf2ddbd58c4606f74f2cc1a204344dc0df3117f` | LOAD_FAIL |
+| M0004-001018 | Krusty's Fun House (U) [b2].nes | Bad dump only | `ee87295808beabc6a69c25a1fbf2ddbd58c4606f74f2cc1a204344dc0df3117f` | BAD_ROM |
 | M0004-001019 | Krusty's Fun House (U) [o1].nes | Overdump only | `afe6a473c8f12770e54608056c7438f4316ac69a1a8bcbcdd8cfb8256a9f0c95` | PASS |
 | M0004-001020 | Krusty's Fun House (U).nes | No bad/overdump label | `48a234580a0d1c3a3c1ba19539e9f17e73a073c4ae6d310cfc7b065664c45d54` | PASS |
 | M0004-001021 | Kunio Kun no Nekketsu Soccer League (J) [T+Eng0.25_ICE].nes | No bad/overdump label | `0cf96b12523f1a77490d68c333acebb45cc93a0b2d81c59479134a38e9cdd4b1` | PASS |
@@ -7883,7 +7896,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-001082 | Lone Ranger, The (U) [o1].nes | Overdump only | `99b0a255eb15470a1a335016b387b97e385ad6eb253404bd28a0f8c23b0f42d4` | PASS |
 | M0004-001083 | Lone Ranger, The (U) [o2].nes | Overdump only | `89dd9b68bcae0aae3c25546695d885118bbb36ab52873064d5a0828f7949721a` | PASS |
 | M0004-001084 | Lone Ranger, The (U).nes | No bad/overdump label | `31b8ae64fe602b965b03d4049e992bbb6b4b92df7d31a5e9de0d921ffd666ffa` | PASS |
-| M0004-001085 | Long Zhu Ying Xiong (As) [p1].nes | No bad/overdump label | `f2fa5c9e40dc68e25fc9d9a4d5f2d5c9179c393d16c0d4e76f843aa17a6df981` | INCONCLUSIVE |
+| M0004-001085 | Long Zhu Ying Xiong (As) [p1].nes | No bad/overdump label | `f2fa5c9e40dc68e25fc9d9a4d5f2d5c9179c393d16c0d4e76f843aa17a6df981` | PASS |
 | M0004-001086 | Lost Levels (Final) (SMB3 Hack).nes | No bad/overdump label | `8b773e8f42c547b946b40c28bb956df179c35ffb124b1b69bce0c83543303f05` | PASS |
 | M0004-001087 | Lost Levels (SMB3 Hack).nes | No bad/overdump label | `aba27352a62a632a0ac4a34e9134d04db7a840bcb216fe74d192d1c297704762` | PASS |
 | M0004-001088 | Low G Man (E).nes | No bad/overdump label | `d0c706050d858192044dfbd1fa69af2c5411f81ab47391b0989fa19bd8a40c50` | PASS |
@@ -7908,7 +7921,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-001107 | Mafat Conspiracy - Golgo 13 (U) [b1].nes | Bad dump only | `362e15de0a20bedb1fe8026f2941c9479d0b1a133044ff8fd241d662dd291848` | BAD_ROM |
 | M0004-001108 | Mafat Conspiracy - Golgo 13 (U) [b2].nes | Bad dump only | `e758d607826df948ab670f5c24d24b481435e9689045a3354309b07484e720ef` | PASS |
 | M0004-001109 | Mafat Conspiracy - Golgo 13 (U) [b3].nes | Bad dump only | `b7b0f0cbef7580e9ba264fd355706d41be4cca5b0c997d7376ce351d0d8c49b3` | PASS |
-| M0004-001110 | Mafat Conspiracy - Golgo 13 (U) [b4].nes | Bad dump only | `c42bd17be070e0e153502ae847f6cdf824f3320064544f4bc360490be6e197cf` | LOAD_FAIL |
+| M0004-001110 | Mafat Conspiracy - Golgo 13 (U) [b4].nes | Bad dump only | `c42bd17be070e0e153502ae847f6cdf824f3320064544f4bc360490be6e197cf` | BAD_ROM |
 | M0004-001111 | Mafat Conspiracy - Golgo 13 (U) [o1].nes | Overdump only | `e984ead94a6c3229b3e0c0be438469bbfa23da0288f1876c7b56e4f7e0dc4356` | PASS |
 | M0004-001112 | Mafat Conspiracy - Golgo 13 (U).nes | No bad/overdump label | `69a7f4866fa78a7961dc592d61345c4f0f8143b440156efdc9a227dd040ed513` | PASS |
 | M0004-001113 | Magic Candle, The (J).nes | No bad/overdump label | `2a87d501790375da6daa81768ed36042d1d2095dd66edf4b6e00e7fc7cdf9589` | PASS |
@@ -7997,12 +8010,12 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-001196 | Mega Man 5 (U) [T+Spa_Chilensis].nes | No bad/overdump label | `61555e6258ef4d6fa4e61e615157ac4865ebcfd509f0b6c0182189189516a071` | PASS |
 | M0004-001197 | Mega Man 5 (U) [T-FreBeta_Generation IX].nes | No bad/overdump label | `71c5a98197f45164c341bb7578eec7476f74a8f04a1d0acaf77b93441ace3c7a` | PASS |
 | M0004-001198 | Mega Man 5 (U) [b1].nes | Bad dump only | `2af83c41b4feec16df1f3d3e1667b2971b258ad0fe0b94135509a492fa134885` | PASS |
-| M0004-001199 | Mega Man 5 (U) [b2].nes | Bad dump only | `68ae6977fa49c0ba1bb74d3c8cb5071c2df0f98b9bde036b868509f9bb990f30` | INCONCLUSIVE |
-| M0004-001200 | Mega Man 5 (U) [b3].nes | Bad dump only | `c9fec214baf98115c6ffd6c2ea3bada043d11e55cc6346c49e50f186774c388a` | INCONCLUSIVE |
+| M0004-001199 | Mega Man 5 (U) [b2].nes | Bad dump only | `68ae6977fa49c0ba1bb74d3c8cb5071c2df0f98b9bde036b868509f9bb990f30` | BAD_ROM |
+| M0004-001200 | Mega Man 5 (U) [b3].nes | Bad dump only | `c9fec214baf98115c6ffd6c2ea3bada043d11e55cc6346c49e50f186774c388a` | BAD_ROM |
 | M0004-001201 | Mega Man 5 (U) [b4].nes | Bad dump only | `6843c77deef386fe730bbf6e6554e729affcf686f68f55a468de6a40d78b0b06` | PASS |
 | M0004-001202 | Mega Man 5 (U) [b5].nes | Bad dump only | `c34143906baa82f10a91c02f64822797ba66c32f94a73c50980471b6fac3fbcc` | PASS |
 | M0004-001203 | Mega Man 5 (U) [b6].nes | Bad dump only | `83029ec68196c8cfc4aa68412e81b576574b73d75b1a843e4e38a7298e55c689` | PASS |
-| M0004-001204 | Mega Man 5 (U) [b7].nes | Bad dump only | `fa2c0b44ac2c93c6adf2567ad3d2034dbfe3c1d08fb9bb7ef79f1006306db9ab` | INCONCLUSIVE |
+| M0004-001204 | Mega Man 5 (U) [b7].nes | Bad dump only | `fa2c0b44ac2c93c6adf2567ad3d2034dbfe3c1d08fb9bb7ef79f1006306db9ab` | BAD_ROM |
 | M0004-001205 | Mega Man 5 (U) [h1].nes | No bad/overdump label | `761f51c0b20df8953aa2caf53ae2e51fca19264f6841fd0403d3ba4d6ea4c5d8` | PASS |
 | M0004-001206 | Mega Man 5 (U) [o1].nes | Overdump only | `ff0f2b04e002a99f43fbc55b844c3d49c6b4a1a3e60e9ed1c9041d48f926b395` | PASS |
 | M0004-001207 | Mega Man 5 (U).nes | No bad/overdump label | `32bd2b4ecd2129aa5337afe9171696ef35646d3fd597339aebba19221764521c` | PASS |
@@ -8086,7 +8099,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-001285 | Mighty Final Fight (U) [T+Rus].nes | No bad/overdump label | `24f05c417e7132097fd66e37873a0e66a06ff5e6ff056a6b5243c796ee1e315d` | PASS |
 | M0004-001286 | Mighty Final Fight (U) [T+Spa1.0b_Emu4ever].nes | No bad/overdump label | `2dcbe24a384aeb8e08f072d05a42e3486da6a0604b4e6a4fea0e5d0dc4a6ee27` | PASS |
 | M0004-001287 | Mighty Final Fight (U) [b1].nes | Bad dump only | `0ea08dbaf23cd4e6997f9c9d4c054426b642e770f3528b35587d0bada3ef83b3` | PASS |
-| M0004-001288 | Mighty Final Fight (U) [b2].nes | Bad dump only | `02006e2dfd1ce4bc791c80a1d000f1357944b13537fea59edadf0b55d537b133` | INCONCLUSIVE |
+| M0004-001288 | Mighty Final Fight (U) [b2].nes | Bad dump only | `02006e2dfd1ce4bc791c80a1d000f1357944b13537fea59edadf0b55d537b133` | BAD_ROM |
 | M0004-001289 | Mighty Final Fight (U) [b3].nes | Bad dump only | `2a8382b9575e7212f625a96bdc2666523582295262205d408b7e8fe0fe22cf2b` | PASS |
 | M0004-001290 | Mighty Final Fight (U) [o1].nes | Overdump only | `36b69d19bdacf13de48a0facb8007958552a2b131ee126f967d688143c0a99e6` | PASS |
 | M0004-001291 | Mighty Final Fight (U).nes | No bad/overdump label | `c5700955d6fe4a800b04f9ce7ce1973cb19f9649695a53e55214a23e7e7c48fc` | PASS |
@@ -8237,8 +8250,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-001436 | Nintendo World Cup (PC10).nes | No bad/overdump label | `281940928d04b1bd479a39a8e8deaa79a88e457a8b1216a3a029b5a22513557a` | PASS |
 | M0004-001437 | Nintendo World Cup (U) [T+Fre99%_YF06].nes | No bad/overdump label | `0ac337951065af4c8fe713d5d0e4797e34bef952e8bbee65a9f72f72d8368328` | PASS |
 | M0004-001438 | Nintendo World Cup (U) [b1].nes | Bad dump only | `5437ae797981b3697052b75db416b5ad1cefcb053edb2019b99bf7ca3fb25dd0` | PASS |
-| M0004-001439 | Nintendo World Cup (U) [b2].nes | Bad dump only | `d3519a9e3c63bd80cc71cece11ee38c5b86bcd95ec42c90373725fad27f16e36` | INCONCLUSIVE |
-| M0004-001440 | Nintendo World Cup (U) [b3].nes | Bad dump only | `636e091eac3018e4470e3ad21861c0f4dea281796058d12b9fe79ff736ab3fec` | INCONCLUSIVE |
+| M0004-001439 | Nintendo World Cup (U) [b2].nes | Bad dump only | `d3519a9e3c63bd80cc71cece11ee38c5b86bcd95ec42c90373725fad27f16e36` | BAD_ROM |
+| M0004-001440 | Nintendo World Cup (U) [b3].nes | Bad dump only | `636e091eac3018e4470e3ad21861c0f4dea281796058d12b9fe79ff736ab3fec` | BAD_ROM |
 | M0004-001441 | Nintendo World Cup (U) [b4].nes | Bad dump only | `6f6ce3c8cc0040d518f140fcd94e8c9358301da641adbf4bd7a1af65686737a3` | PASS |
 | M0004-001442 | Nintendo World Cup (U) [b5].nes | Bad dump only | `8680863d7a42e1198f2c9ccb2d0f9cc869399489d05be819a99fcbdf4e85d9cf` | PASS |
 | M0004-001443 | Nintendo World Cup (U) [o1].nes | Overdump only | `a26a3e7c44e6020cd05a2977db86b7963557dd272987edef5945342f50c1f224` | PASS |
@@ -8247,13 +8260,13 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-001446 | Nishimura Kyoutarou Mystery - Super Express Satsujin Jiken (J) [o1].nes | Overdump only | `ecba22b7b64daf6fbb507e0f3aba5c4fc05c6afb1be6491ee5215c9816f0c8ce` | PASS |
 | M0004-001447 | Nishimura Kyoutarou Mystery - Super Express Satsujin Jiken (J).nes | No bad/overdump label | `b5fa0cdf73b2ff220bd1fcb95c35e343b9c8cd9f400df30c19ad6f0a88a6f67b` | PASS |
 | M0004-001448 | Noah's Ark (E) [!].nes | No bad/overdump label | `f9bfe12a119bfe6211c2ed4010280daca2f66f94679ea82cf55ebad9a4810208` | PASS |
-| M0004-001449 | Noah's Ark (E) [b1].nes | Bad dump only | `eb65c82cf173547c51e82bcb5f0481a051865db52389b5cd73cc9c4a5796e372` | INCONCLUSIVE |
-| M0004-001450 | Noah's Ark (E) [b2].nes | Bad dump only | `37cd9c02abbcb25ec53572165b92fbbe67a1a96bd6e9b9c675c324e3e9f325c4` | INCONCLUSIVE |
+| M0004-001449 | Noah's Ark (E) [b1].nes | Bad dump only | `eb65c82cf173547c51e82bcb5f0481a051865db52389b5cd73cc9c4a5796e372` | BAD_ROM |
+| M0004-001450 | Noah's Ark (E) [b2].nes | Bad dump only | `37cd9c02abbcb25ec53572165b92fbbe67a1a96bd6e9b9c675c324e3e9f325c4` | BAD_ROM |
 | M0004-001451 | North & South (E) [!].nes | No bad/overdump label | `d0d8f99228e9f53289be390fdc1f6c71a73622705f21605125f339937956417f` | PASS |
 | M0004-001452 | North & South (J).nes | No bad/overdump label | `e322ff1b50a83ff5d297846451381a760615c2a4759a140a1a4a99b2bd291956` | PASS |
 | M0004-001453 | North & South (U) [T+Swe1.0_TheTranslator].nes | No bad/overdump label | `3c63c02cc2432e8f16c3b6b58c6223c845ba8463526e450bdb60fd737299b4d9` | PASS |
-| M0004-001454 | North & South (U) [b1].nes | Bad dump only | `a53f8ca265a600e6db188710764669afcf65a93619fb71148ca95c3ea65e50ee` | INCONCLUSIVE |
-| M0004-001455 | North & South (U) [b2].nes | Bad dump only | `4b028f1238bbfa03860ad5e25dea34dbd53cc8931d0328f3fb1774309f2d5afb` | INCONCLUSIVE |
+| M0004-001454 | North & South (U) [b1].nes | Bad dump only | `a53f8ca265a600e6db188710764669afcf65a93619fb71148ca95c3ea65e50ee` | BAD_ROM |
+| M0004-001455 | North & South (U) [b2].nes | Bad dump only | `4b028f1238bbfa03860ad5e25dea34dbd53cc8931d0328f3fb1774309f2d5afb` | BAD_ROM |
 | M0004-001456 | North & South (U) [b3].nes | Bad dump only | `ae992bcd1e48d1557902417c9cc60c1fcad313d15f19347ff4e7a85bfac2b20d` | PASS |
 | M0004-001457 | North & South (U) [b4].nes | Bad dump only | `2592af48867a4127da05d8d62a9be91fbf464268d34965ff64f4393820994670` | BAD_ROM |
 | M0004-001458 | North & South (U) [o1].nes | Overdump only | `c53bffaa519aaec4f5ca750f3a6e7c67badc8802e6d1be9e3d641ddd9116a88f` | PASS |
@@ -8372,9 +8385,9 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-001571 | R.B.I. Baseball 2 (U) [b6].nes | Bad dump only | `75c0b36516fbab4ace1ce3896048fcb41148c22f96aefab18c0d72cf0f836a43` | PASS |
 | M0004-001572 | R.B.I. Baseball 2 (U) [b7].nes | Bad dump only | `e0b2c10860eccd1bd996008e57901f691cf2bdd807fd77f60adb9f5b8298f703` | PASS |
 | M0004-001573 | R.B.I. Baseball 2 (U) [b8].nes | Bad dump only | `adc1bcffb0e324700dd78751867eaaddedc9e6ee5e1a5534bd43d11c7ddce002` | PASS |
-| M0004-001574 | R.B.I. Baseball 2 (U) [b9].nes | Bad dump only | `ec26fd6e02bd2ecd3455b574f3f8e46aa31c21a266ae7f8e8536d1ee2cd48af7` | INCONCLUSIVE |
+| M0004-001574 | R.B.I. Baseball 2 (U) [b9].nes | Bad dump only | `ec26fd6e02bd2ecd3455b574f3f8e46aa31c21a266ae7f8e8536d1ee2cd48af7` | BAD_ROM |
 | M0004-001575 | R.B.I. Baseball 2 (U) [ba].nes | Bad dump only | `d83e442253654d5f3823e9c3db98c3059b6ba26bacfc6e0105af793470dcd9b3` | PASS |
-| M0004-001576 | R.B.I. Baseball 2 (U) [bb].nes | Bad dump only | `21d4de6707ade1964c07c703b371db7b45ad3a3bdf28e3f9d6791e2530f144cd` | INCONCLUSIVE |
+| M0004-001576 | R.B.I. Baseball 2 (U) [bb].nes | Bad dump only | `21d4de6707ade1964c07c703b371db7b45ad3a3bdf28e3f9d6791e2530f144cd` | BAD_ROM |
 | M0004-001577 | R.B.I. Baseball 2 (U) [o1].nes | Overdump only | `66150c05b771476b53a0072dad2758afd3f785482031f7d88bb3c8703f0a5c99` | PASS |
 | M0004-001578 | R.B.I. Baseball 2 (U) [o2].nes | Overdump only | `40188a18503aea0b6b4f2e101d61a54aa85430ea3601d4466953a37effcf89d5` | PASS |
 | M0004-001579 | R.B.I. Baseball 2 (U) [o3].nes | Overdump only | `a0d234092ff4b4ca48091f90e88716b15f58517ad9f442725124788e2a551cb7` | PASS |
@@ -8447,7 +8460,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-001646 | River City Ransom (U).nes | No bad/overdump label | `6b1527bee52376e7fa77e21c7e836ea1c5182ede18dc6be10f5b32b7d3610ec1` | PASS |
 | M0004-001647 | Road Runner (U) [b1].nes | Bad dump only | `7087cc893c090a062d21ba8447947f61170b2e04618652a9f745c86876069983` | PASS |
 | M0004-001648 | Road Runner (U) [b2].nes | Bad dump only | `02ac17c5f80cdee3dd0fc7a9c37a4b888323c71429601a2bc90a754952787ecc` | PASS |
-| M0004-001649 | Road Runner (U) [b3].nes | Bad dump only | `0734b833bc837a2c04812e690ddd6075d8664d7d990e6ab1140439baa471892c` | INCONCLUSIVE |
+| M0004-001649 | Road Runner (U) [b3].nes | Bad dump only | `0734b833bc837a2c04812e690ddd6075d8664d7d990e6ab1140439baa471892c` | BAD_ROM |
 | M0004-001650 | Road Runner (U) [o1].nes | Overdump only | `2d51110e6687eae36f6b343a0c561ab2dfe9ebdb5b6b955e5e93af758d99a0e3` | PASS |
 | M0004-001651 | Road Runner (U).nes | No bad/overdump label | `22fc93a507babd23d971dc34e6534e7c1388ab30aa6d3d03858341118dad33c6` | PASS |
 | M0004-001652 | Robocco Wars (J) [o1].nes | Overdump only | `49b54b120b9a0cfc79f421cea1cc0da32c480a7f3f142dd56fb17c3a65e315a1` | PASS |
@@ -8493,7 +8506,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-001692 | Rockman 4 - Aratanaru Yabou!! (J) [b1].nes | Bad dump only | `34f96bd55416fef6e266ac3a61c4a04e1c967d7fccda2768e964db0d8bfe5bf0` | PASS |
 | M0004-001693 | Rockman 4 - Aratanaru Yabou!! (J) [b2].nes | Bad dump only | `9400f0a9cd09253ef2675492eb44f08856d3736913a7a05752181c15fd5dcd99` | PASS |
 | M0004-001694 | Rockman 4 - Aratanaru Yabou!! (J) [b3].nes | Bad dump only | `3af5053bbc985b9964e5b64f556f9073094972776fae6f5f3248ec86730a8f19` | PASS |
-| M0004-001695 | Rockman 4 - Aratanaru Yabou!! (J) [b4].nes | Bad dump only | `23080e359705ee2a6593a1977b389dc9d395a14c4c6e136fd26213c9d847d65c` | INCONCLUSIVE |
+| M0004-001695 | Rockman 4 - Aratanaru Yabou!! (J) [b4].nes | Bad dump only | `23080e359705ee2a6593a1977b389dc9d395a14c4c6e136fd26213c9d847d65c` | BAD_ROM |
 | M0004-001696 | Rockman 4 - Aratanaru Yabou!! (J) [o1].nes | Overdump only | `906cf0c71421b4ae2a7804c49c22b46bbeae33bbde79df22e22ebf62e9d973ce` | PASS |
 | M0004-001697 | Rockman 4 - Aratanaru Yabou!! (J).nes | No bad/overdump label | `ab4eb162a7bc84a317939b3f952314c9c7d0e6b7065210ff39322a3a13aeaa4c` | PASS |
 | M0004-001698 | Rockman 5 - Blues no Wana! (J) [b1].nes | Bad dump only | `0f5366dd6a4bfb588fb8aa0ca5a972a0cf6090992183977972894d135f6fcec2` | PASS |
@@ -8525,7 +8538,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-001724 | Rolling Thunder (U).nes | No bad/overdump label | `887f01d07de0f89438b09853cfe855b52a7556ec52d1d3433c36f7fedcbf34a7` | PASS |
 | M0004-001725 | Roundball - 2-on-2 Challenge (U) [b1].nes | Bad dump only | `597960ef474422a5de47ceaf8ffaa84fbd9cc3883ae3f23f5baf5b3286cbe499` | BAD_ROM |
 | M0004-001726 | Roundball - 2-on-2 Challenge (U) [b2].nes | Bad dump only | `7b1ede52978cc4def0df059ddfa04ed6d41d0e7fe0dd541473414cc8fc7b6295` | BAD_ROM |
-| M0004-001727 | Roundball - 2-on-2 Challenge (U) [b3].nes | Bad dump only | `063ad99786f78a2a75f40b472181953692b65fc15e16196fba7a21dcd74e1a3b` | INCONCLUSIVE |
+| M0004-001727 | Roundball - 2-on-2 Challenge (U) [b3].nes | Bad dump only | `063ad99786f78a2a75f40b472181953692b65fc15e16196fba7a21dcd74e1a3b` | BAD_ROM |
 | M0004-001728 | Roundball - 2-on-2 Challenge (U) [b4].nes | Bad dump only | `dfa38186d7a4aa847afd8ca5e7a9f04290a9eac10119c1a272a8f4584dc6aff6` | PASS |
 | M0004-001729 | Roundball - 2-on-2 Challenge (U) [o1].nes | Overdump only | `0991a103e2e4bf9b673261a9f72f65806303cf9f8d7d803326a5c94691b9f176` | PASS |
 | M0004-001730 | Roundball - 2-on-2 Challenge (U).nes | No bad/overdump label | `409a2c8455b17ad6817def35d8c96e62ff60370900311f8d32341c489c673319` | PASS |
@@ -8561,7 +8574,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-001760 | Sanma no Mei Tantei (J) [o2].nes | Overdump only | `7300bb2993f7abd138802437f43f0d6162fbe634bf59894ff6fe0c7504fc5486` | PASS |
 | M0004-001761 | Sanma no Mei Tantei (J).nes | No bad/overdump label | `841431f0ed9c065d86b9d1b201c375b9382e50d666eaea8038824d6635bd8723` | PASS |
 | M0004-001762 | Sansaara Naaga (J) [b1].nes | Bad dump only | `adec07287cec9bd823151399bea492c6546b87d81744fdd497980994a427c344` | PASS |
-| M0004-001763 | Sansaara Naaga (J) [b2].nes | Bad dump only | `00d5b333ff1319a3f1a16313302ab8afad0e33aac78306ba3761cc9d453dce66` | INCONCLUSIVE |
+| M0004-001763 | Sansaara Naaga (J) [b2].nes | Bad dump only | `00d5b333ff1319a3f1a16313302ab8afad0e33aac78306ba3761cc9d453dce66` | BAD_ROM |
 | M0004-001764 | Sansaara Naaga (J).nes | No bad/overdump label | `49066947cdc42648ddc4b15a31c482e369122ffb3cc917a85f3a6c209d021c46` | PASS |
 | M0004-001765 | Satsujin Club (J) [o1].nes | Overdump only | `aaa02620103f41ddaacf29173c071467cf1f084bf4410b1f3fa19576bc00ba83` | PASS |
 | M0004-001766 | Satsujin Club (J).nes | No bad/overdump label | `d6a808b813215229f2d44db705ba673166947842440c2fe132cd600ce577311c` | PASS |
@@ -8693,7 +8706,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-001892 | Stevo 'N The OPGn - All Star Challenge (Hack).nes | No bad/overdump label | `18572e84f4812996e9f1313fdfaad951a560f1674361fcae235fbf651a1f9fc6` | PASS |
 | M0004-001893 | Stick River City Ransom (Hack).nes | No bad/overdump label | `05f9c9582a9dbf632aa7cacbfb8a1139c1db837c5cae2522bedb6738a9d6f774` | PASS |
 | M0004-001894 | Strange Mario Bros 2 (SMB2 Hack).nes | No bad/overdump label | `262bb5ac6d2836f41f82c9598eb858b90782ec80f0081ee6fd9d0a8d6d33e5c7` | PASS |
-| M0004-001895 | Strange Mario Bros 2 (V06-12-2000) (SMB2 Hack).nes | No bad/overdump label | `fd2b3dcb010eaf81f891173a27d39f6f9696bb238f0d2bc7c38ec4d1db26a983` | INCONCLUSIVE |
+| M0004-001895 | Strange Mario Bros 2 (V06-12-2000) (SMB2 Hack).nes | No bad/overdump label | `fd2b3dcb010eaf81f891173a27d39f6f9696bb238f0d2bc7c38ec4d1db26a983` | BAD_ROM |
 | M0004-001896 | Strange Mario Bros 3 (SMB3 Hack).nes | No bad/overdump label | `6d196ed4f82307c76c88611058dcb541f22b9a29fd9382a18c5b4891f392014b` | PASS |
 | M0004-001897 | Strange Mario Bros 3 (V05-20-2000) (SMB3 Hack).nes | No bad/overdump label | `6beee28f1732062988480ca36f08cc310b3705b34324f2d514cfc0aa5f914a91` | PASS |
 | M0004-001898 | Street Fighter 2000 (Hack).nes | No bad/overdump label | `5ec4efdcca0ffff23573ff99430495062bfd5d8daadae9d1022eabdfe119f2b2` | PASS |
@@ -8702,7 +8715,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-001901 | Street Fighter 2010 (U) [b1].nes | Bad dump only | `6a8b55c7d58cbc43986ea8dac2ea710fb8d47be92e7478b7c71d9743f51b97a3` | PASS |
 | M0004-001902 | Street Fighter 2010 (U) [b2].nes | Bad dump only | `f137912baef6f52e1233eefdb85423ee40404c938b5187722e02778e22c65901` | PASS |
 | M0004-001903 | Street Fighter 2010 (U) [b3].nes | Bad dump only | `7d949270780db8128578ee18d9d661e1437505c01030ab64065810d2efee8706` | PASS |
-| M0004-001904 | Street Fighter 2010 (U) [b4].nes | Bad dump only | `9ca7e926f35a66c760d4e19a24a23ee0dd1f2e0354179768d64c58869250ba4f` | INCONCLUSIVE |
+| M0004-001904 | Street Fighter 2010 (U) [b4].nes | Bad dump only | `9ca7e926f35a66c760d4e19a24a23ee0dd1f2e0354179768d64c58869250ba4f` | BAD_ROM |
 | M0004-001905 | Street Fighter 2010 (U) [o1].nes | Overdump only | `b2f9b2a0a14bfe51cfcca68465f8a962a6ed32d5282181f30884cec44e8731ec` | PASS |
 | M0004-001906 | Street Fighter 2010 (U).nes | No bad/overdump label | `1ef5a3d8f33ffc8fe1cfea3deca3a06c9cce7884771bf9da1682f10797a09046` | PASS |
 | M0004-001907 | Street Fighter VI 12 Peoples [p1][!].nes | No bad/overdump label | `d6a843a4d158079c6d5fc9afcb63545acbdc918500576a0b01461394ed83beeb` | PASS |
@@ -8715,7 +8728,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-001914 | Sugoro Quest - Dice no Senshitachi (J) [T-Eng].nes | No bad/overdump label | `e87e4f070910959bac43f985d89c69887b65cbcd774d557940c2dfb808d93287` | PASS |
 | M0004-001915 | Sugoro Quest - Dice no Senshitachi (J) [b1].nes | Bad dump only | `2e909ef223e4a136dbab9c8c95fe2dd8ef9034dcdac857783b290d6bf1d27110` | PASS |
 | M0004-001916 | Sugoro Quest - Dice no Senshitachi (J) [b2].nes | Bad dump only | `4ac505eff1ad31393420279eab2179e09ec813b7fa7977ee673b33d99733babd` | PASS |
-| M0004-001917 | Sugoro Quest - Dice no Senshitachi (J) [b3].nes | Bad dump only | `0e763c88fdd5edbbab3551827211a06e8abadbb140e3608326af3f392f014d32` | INCONCLUSIVE |
+| M0004-001917 | Sugoro Quest - Dice no Senshitachi (J) [b3].nes | Bad dump only | `0e763c88fdd5edbbab3551827211a06e8abadbb140e3608326af3f392f014d32` | BAD_ROM |
 | M0004-001918 | Sugoro Quest - Dice no Senshitachi (J) [b4].nes | Bad dump only | `b13aef37d8ce7fa86d80773fb0145469101f9c5a739e5e1b23754d9f325d08ef` | PASS |
 | M0004-001919 | Sugoro Quest - Dice no Senshitachi (J) [o1].nes | Overdump only | `d47f30b8f048d22d0ad610b69cc42aaebe7d30f11f9d373680d42162128e1706` | PASS |
 | M0004-001920 | Sugoro Quest - Dice no Senshitachi (J).nes | No bad/overdump label | `8457ebe2960c883ef6a4349df65d6d2480484ec2f82dfdf7082be587d72e6e5c` | PASS |
@@ -8804,7 +8817,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-002003 | Super Mario Bros. + Tetris + Nintendo World Cup (E) [b1].nes | Bad dump only | `10b9456da6205b6404c9be787cba8b77ef3e2fb3aca962c3a80a2bd8b8129cf5` | PASS |
 | M0004-002004 | Super Mario Bros. 2 (E) [!].nes | No bad/overdump label | `8c713e4dca11f33220b3d60c5997c9fda2ffa37c8ae8e61823bd676fb2b633b7` | PASS |
 | M0004-002005 | Super Mario Bros. 2 (E) [h1].nes | No bad/overdump label | `ba84299db73be678f05ff4a4e6f384ac8d6ae98f19bc231ca62cb70cf09ae188` | PASS |
-| M0004-002006 | Super Mario Bros. 2 (J) [b1].nes | Bad dump only | `4f6325cce85c3e22a92b78196c1ee8184b4e708eeb31d93272fc8e1c05c64d84` | INCONCLUSIVE |
+| M0004-002006 | Super Mario Bros. 2 (J) [b1].nes | Bad dump only | `4f6325cce85c3e22a92b78196c1ee8184b4e708eeb31d93272fc8e1c05c64d84` | BAD_ROM |
 | M0004-002007 | Super Mario Bros. 2 (PC10).nes | No bad/overdump label | `8c140ef81a616531ca0e702c46ad6445940e3d4e1efb858230d8461ff53feb49` | PASS |
 | M0004-002008 | Super Mario Bros. 2 (U) (PRG0) [!].nes | No bad/overdump label | `89b3ce11c3cc67ab231ec3f15393f3d460a58cc4e7d554190fcb27887ea54f80` | PASS |
 | M0004-002009 | Super Mario Bros. 2 (U) (PRG0) [T+Dut1.0_OK Impala!].nes | No bad/overdump label | `484f3968d9f9a4f5dfd5abac3d693ac4fa457e5bfb45f56267cdb7131492a968` | PASS |
@@ -8822,7 +8835,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-002021 | Super Mario Bros. 2 (U) (PRG0) [T+Swe1.0_TheTranslator].nes | No bad/overdump label | `2382ac9962f064aee39860bdce59cdcb77225fa95774bb0b1a984f5d742230f3` | PASS |
 | M0004-002022 | Super Mario Bros. 2 (U) (PRG0) [T+Swe1.0_TheTranslator][b1].nes | Bad dump only | `1d8cd0b20fdf88b950e7a299af56e2f41dbdad73713b4babd16b121248e4ba53` | PASS |
 | M0004-002023 | Super Mario Bros. 2 (U) (PRG0) [b1].nes | Bad dump only | `0b07922dfed7ff95ffc339711302cd615b7879a28c0b6c2fd6a8157e30d29074` | PASS |
-| M0004-002024 | Super Mario Bros. 2 (U) (PRG0) [b1][T+Gre].nes | Bad dump only | `a9886f224efc588a342871f7df253c33e1c42cc9907e1a8ad9f4d8a397042ef4` | INCONCLUSIVE |
+| M0004-002024 | Super Mario Bros. 2 (U) (PRG0) [b1][T+Gre].nes | Bad dump only | `a9886f224efc588a342871f7df253c33e1c42cc9907e1a8ad9f4d8a397042ef4` | BAD_ROM |
 | M0004-002025 | Super Mario Bros. 2 (U) (PRG0) [b1][T+Pol1.04].nes | Bad dump only | `167625a24151b64da9c3d819f5c2cef2793fdc880097b5f438772f24cafb77ac` | PASS |
 | M0004-002026 | Super Mario Bros. 2 (U) (PRG0) [b1][T+Por].nes | Bad dump only | `3be74a7a619abf1a57919cbbba7f12dc2ae1ceb8ff3ea7f5cea27c15bab44a8c` | PASS |
 | M0004-002027 | Super Mario Bros. 2 (U) (PRG0) [b2].nes | Bad dump only | `a2df4f0db05491b705f025bddb5d23f5c5b4ba15e5a4f184e1e7f5b90077396a` | PASS |
@@ -8833,7 +8846,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-002032 | Super Mario Bros. 2 (U) (PRG0) [b7].nes | Bad dump only | `9ad8919600dc880cb141139d90696a3f105a325c33af7fe0bf49eae141258f38` | BAD_ROM |
 | M0004-002033 | Super Mario Bros. 2 (U) (PRG0) [h1].nes | No bad/overdump label | `a0be323983916355d04d5d3536ef3617bc70eb10094567c6124c174af7c68a71` | PASS |
 | M0004-002034 | Super Mario Bros. 2 (U) (PRG0) [o1].nes | Overdump only | `9f73e5a91857ff58024769fb299bf8c2404dd9b7e4e0cb26cb7f346df05409da` | PASS |
-| M0004-002035 | Super Mario Bros. 2 (U) (PRG0) [o1][T+Gre1.0_Giama][b1].nes | Both labels | `565698b116894cca865bf36274cd7918aacda0dac77aaf3729eb1a847394d0c9` | INCONCLUSIVE |
+| M0004-002035 | Super Mario Bros. 2 (U) (PRG0) [o1][T+Gre1.0_Giama][b1].nes | Both labels | `565698b116894cca865bf36274cd7918aacda0dac77aaf3729eb1a847394d0c9` | BAD_ROM |
 | M0004-002036 | Super Mario Bros. 2 (U) (PRG0) [o2].nes | Overdump only | `3cc0d9b76142c0d0913b0870825bc86a526f0351ce8de2e8e11fe98d308af099` | PASS |
 | M0004-002037 | Super Mario Bros. 2 (U) (PRG1) [!].nes | No bad/overdump label | `6ba64ff651ede7eea2f6142f681b5f03df496456523e3712f8cd5bbee8f2f2ae` | PASS |
 | M0004-002038 | Super Mario Bros. 2 (U) (PRG1) [T+Fre100%_arkames].nes | No bad/overdump label | `a3ecc6e22904e82305402e94fd946382499b2219a840d28f83449f707ed6ddcb` | PASS |
@@ -8867,7 +8880,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-002066 | Super Mario Bros. 3 (U) (PRG0) [T+Swe1.2_TheTranslator].nes | No bad/overdump label | `edf6bd8b0c42dbd9f74d7b51db1340b8c3e8059c3ae5d37e1eb6dfd7ce0a6428` | PASS |
 | M0004-002067 | Super Mario Bros. 3 (U) (PRG0) [T+Swe1.2_TheTranslator][a1].nes | No bad/overdump label | `89fb61107da22787649326e7607ac9ef11fe0d7e0d7605b2fa7887683f54e6d2` | PASS |
 | M0004-002068 | Super Mario Bros. 3 (U) (PRG0) [T-Swe].nes | No bad/overdump label | `60a920aa5e538ccd55c6998160552c1ea7ec92f33f1894eb93d95630dc3eb6dc` | PASS |
-| M0004-002069 | Super Mario Bros. 3 (U) (PRG0) [b1].nes | Bad dump only | `a0ae8d5fd1899c5ad1e530900137eebc5b1e42d53f6746871e3a370e0cca862d` | INCONCLUSIVE |
+| M0004-002069 | Super Mario Bros. 3 (U) (PRG0) [b1].nes | Bad dump only | `a0ae8d5fd1899c5ad1e530900137eebc5b1e42d53f6746871e3a370e0cca862d` | BAD_ROM |
 | M0004-002070 | Super Mario Bros. 3 (U) (PRG0) [b2].nes | Bad dump only | `1d03702b88885f20c39c9b743228d92d51343e1e725c1c3d4cb7bc856fe1cdf3` | BAD_ROM |
 | M0004-002071 | Super Mario Bros. 3 (U) (PRG1) [!].nes | No bad/overdump label | `4377a7f5e6eb50bdd2ac6f249bf1a7085500aca8eb41f38545c3a2731c51a579` | PASS |
 | M0004-002072 | Super Mario Bros. 3 (U) (PRG1) [T+Ger1.00_StarTrans].nes | No bad/overdump label | `46d3ada8af48e7b207b6641392298376e06dc6873cb1973ed4e052b5b1e488c9` | PASS |
@@ -9039,7 +9052,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-002238 | Tecmo World Cup Soccer (J).nes | No bad/overdump label | `ef0f2349307f344107cfdee08819a02a94a1d28781a1d585b9923ea803dccf08` | PASS |
 | M0004-002239 | Teenage Mammal Ninja Chipmunks 2 (TMNT2 Hack).nes | No bad/overdump label | `651cfa23f3c22460dbb552a2acce4b3a3b5cefb09d87b12fd09057e342d0ed7e` | PASS |
 | M0004-002240 | Teenage Mutant Hero Turtles II - The Arcade Game (E) [!].nes | No bad/overdump label | `06060c579a98e47399eaaf71a5c5feed5af37747bb972ae9031ea017a4be18b2` | PASS |
-| M0004-002241 | Teenage Mutant Ninja Turtles (J) [b1].nes | Bad dump only | `7e1653119e71cb44301e291e612bcc16c00c8fcf744d08a6d74681490859aa17` | INCONCLUSIVE |
+| M0004-002241 | Teenage Mutant Ninja Turtles (J) [b1].nes | Bad dump only | `7e1653119e71cb44301e291e612bcc16c00c8fcf744d08a6d74681490859aa17` | BAD_ROM |
 | M0004-002242 | Teenage Mutant Ninja Turtles - Tournament Fighters (U) [b1].nes | Bad dump only | `96b4a233b7d1e2f875d98223a3f7f3ecf1605f5256fae2ce5b67c1e2e0130b74` | PASS |
 | M0004-002243 | Teenage Mutant Ninja Turtles - Tournament Fighters (U) [b2].nes | Bad dump only | `f624e76a1591b720c7ab7b1a95720f3190304ac0c3cfbe1a8d6a2c56ed35a900` | PASS |
 | M0004-002244 | Teenage Mutant Ninja Turtles - Tournament Fighters (U) [h1].nes | No bad/overdump label | `bdec1ec94123186e102c122452439fdcfdb1e44346da0c6e9b04a5d4bc6f88bf` | PASS |
@@ -9055,7 +9068,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-002254 | Teenage Mutant Ninja Turtles II - The Arcade Game (U) [T+Por1.0_BRTradu].nes | No bad/overdump label | `af785da3ba3a77194e38e01c5fb3aebc247de49fc1e3845333572be03ae9db0a` | PASS |
 | M0004-002255 | Teenage Mutant Ninja Turtles II - The Arcade Game (U) [T+Rus].nes | No bad/overdump label | `f72fe185796da7b19cf5fd0afea1fa06f57c20d8ffacd27481badbd2fb7130a2` | PASS |
 | M0004-002256 | Teenage Mutant Ninja Turtles II - The Arcade Game (U) [b1].nes | Bad dump only | `75aca946b3489bd5c51cc8c9b17ae1347bbfe38bd1e58a711e75cbb962033b3f` | PASS |
-| M0004-002257 | Teenage Mutant Ninja Turtles II - The Arcade Game (U) [b2].nes | Bad dump only | `1fe95dc83fb7231486e4318cd30ed93e9f4901eb8ac9af8d873826fe3c4f0f47` | INCONCLUSIVE |
+| M0004-002257 | Teenage Mutant Ninja Turtles II - The Arcade Game (U) [b2].nes | Bad dump only | `1fe95dc83fb7231486e4318cd30ed93e9f4901eb8ac9af8d873826fe3c4f0f47` | BAD_ROM |
 | M0004-002258 | Teenage Mutant Ninja Turtles II - The Arcade Game (U) [b3].nes | Bad dump only | `7371c7e3c6602e311be259d482c3846b1de0f7be67197d28cb19ffe2395e9fd1` | PASS |
 | M0004-002259 | Teenage Mutant Ninja Turtles II - The Arcade Game (U) [b4].nes | Bad dump only | `40109ed51f5a031cd362854f15bde7c6bb8af18abb3a210f8f3f216c87129d54` | PASS |
 | M0004-002260 | Teenage Mutant Ninja Turtles II - The Arcade Game (U) [o1].nes | Overdump only | `e64d11fed6e6315d76cfd91e44e4f709b9a8aabda47f68c4c2417de99d27399a` | PASS |
@@ -9065,7 +9078,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-002264 | Teenage Mutant Ninja Turtles III - The Manhattan Project (U) [T+Spa_Tanero].nes | No bad/overdump label | `3e0bb522a20ebd926905e28184b0e0ce943582bc471f435c118f0aa4697e72c6` | PASS |
 | M0004-002265 | Teenage Mutant Ninja Turtles III - The Manhattan Project (U) [T+Spa_Tanero][a1].nes | No bad/overdump label | `61660df634803724378f4097948cf9a3555a13fdcc79d77bf0c563e374a82e82` | PASS |
 | M0004-002266 | Teenage Mutant Ninja Turtles III - The Manhattan Project (U) [b1].nes | Bad dump only | `813072690aef403764bfbd41678eca2fb389e1d236956c48f6ee559b51b6649b` | PASS |
-| M0004-002267 | Teenage Mutant Ninja Turtles III - The Manhattan Project (U) [b2].nes | Bad dump only | `5d4f607a479c1946aab81ae67a2523ad9fff9119369ec1cf7dd2799b2541f490` | INCONCLUSIVE |
+| M0004-002267 | Teenage Mutant Ninja Turtles III - The Manhattan Project (U) [b2].nes | Bad dump only | `5d4f607a479c1946aab81ae67a2523ad9fff9119369ec1cf7dd2799b2541f490` | BAD_ROM |
 | M0004-002268 | Teenage Mutant Ninja Turtles III - The Manhattan Project (U) [b3].nes | Bad dump only | `de35cdd183df0fafb57de31a056034d4d3440ab556809d16279ffbff117af862` | PASS |
 | M0004-002269 | Teenage Mutant Ninja Turtles III - The Manhattan Project (U) [b4].nes | Bad dump only | `9b5875cc7873c0ca4f1fe93d98c9815e14c63bd317bc4e81d71c9d2e027eb112` | PASS |
 | M0004-002270 | Teenage Mutant Ninja Turtles III - The Manhattan Project (U) [b5].nes | Bad dump only | `022d41c0517094187c049c996a717ef20f564820dee3ac4fea3f010f910e8871` | PASS |
@@ -9104,7 +9117,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-002303 | Terminator 2 - Judgment Day (U) [T+Spa100%_Emu4ever].nes | No bad/overdump label | `859a40df8359a175e6458620e890d82057c4d857f50082fd8eb5b5811f5b9554` | PASS |
 | M0004-002304 | Terminator 2 - Judgment Day (U) [b1].nes | Bad dump only | `6899da441571e46ec4320afe98dfdb831051a6792ebeb7ae75fb3c138c91f700` | PASS |
 | M0004-002305 | Terminator 2 - Judgment Day (U) [b2].nes | Bad dump only | `f6e082837f1815aadb6657cb1d9db6f67e3e988e39b2d4fc0c4bf2b6eeaab99d` | BAD_ROM |
-| M0004-002306 | Terminator 2 - Judgment Day (U) [b3].nes | Bad dump only | `e6b5fee1563885419029236e898a246f3fa52284518728c2143d9f94e8034d99` | INCONCLUSIVE |
+| M0004-002306 | Terminator 2 - Judgment Day (U) [b3].nes | Bad dump only | `e6b5fee1563885419029236e898a246f3fa52284518728c2143d9f94e8034d99` | BAD_ROM |
 | M0004-002307 | Terminator 2 - Judgment Day (U) [o1].nes | Overdump only | `21fee768c5ca802200bc30a0de4f888ddc98a81a93f3799900fa300c64055d46` | PASS |
 | M0004-002308 | Terminator 2 - Judgment Day (U).nes | No bad/overdump label | `f29f67986924391071481b2a78ee3bc38c8eca283695ff7db62b93736d9a5260` | PASS |
 | M0004-002309 | Terminator, The (U) [o1].nes | Overdump only | `a51de02ff8ac1c9fd01ec0250cb9413685cb1ea2fa3d31cddf72f7995972e225` | PASS |
@@ -9122,13 +9135,13 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-002321 | Tetris 2 (U) [b2].nes | Bad dump only | `3aeefe56f29aa8b6c8280dfab8141baa6821397ebd480e666158b4fb84536430` | PASS |
 | M0004-002322 | Tetris 2 (U) [b3].nes | Bad dump only | `e1d6a624329b3db0655c27294e3925d3c148bcf3c839b1189e859f12de1478ce` | PASS |
 | M0004-002323 | Tetris 2 (U) [o1].nes | Overdump only | `304573acb169db24d03852ffd3cd52d9e8e159b8ff720ee39749852abdd18177` | PASS |
-| M0004-002324 | Tetris Flash (J) [b1].nes | Bad dump only | `a6f92052d5225bb4ab28a4cf2db10458b9cd617c61c850730e9897809228fbf6` | INCONCLUSIVE |
+| M0004-002324 | Tetris Flash (J) [b1].nes | Bad dump only | `a6f92052d5225bb4ab28a4cf2db10458b9cd617c61c850730e9897809228fbf6` | BAD_ROM |
 | M0004-002325 | Tetris Flash (J).nes | No bad/overdump label | `ede1872ce49cc74c9f5707e80f566f343945bf1d3b6f145a6779ab3f053f3643` | PASS |
 | M0004-002326 | Tetsuwan Atom (J) [hM04].nes | No bad/overdump label | `6ff5bfc28dbad0744cb27beb34491907d930cb1b3d242a1496cdbff891b6cf22` | PASS |
 | M0004-002327 | Tetsuwan Atom (J) [hM04][b1].nes | Bad dump only | `f34769ae43113e31e250c513aaa4383a95aa1a4f4a1abcc14081d6905eaafe7d` | PASS |
 | M0004-002328 | Tetsuwan Atom (J) [hM04][b2].nes | Bad dump only | `d2fdb9ca20336eb065cb50cb8192f301ffccf6a52d4a37d2090ca027fcba25ec` | PASS |
 | M0004-002329 | Tie Fighter 2 (SMB2 Hack) (Old).nes | No bad/overdump label | `3e70900107e2d740103061d311dac5c902a82918a909e56a8353136a2de45ab2` | PASS |
-| M0004-002330 | Tie Fighter 2 (SMB2 Hack) [a1].nes | No bad/overdump label | `8e03e12c3765ff17116e139237a1482693525eb484628fd15885716aa634b8fa` | INCONCLUSIVE |
+| M0004-002330 | Tie Fighter 2 (SMB2 Hack) [a1].nes | No bad/overdump label | `8e03e12c3765ff17116e139237a1482693525eb484628fd15885716aa634b8fa` | BAD_ROM |
 | M0004-002331 | Tie Fighter 2 (SMB2 Hack).nes | No bad/overdump label | `22da99558ecf75af585708da594c3c10603554fbd0565092a712c36b8bf78307` | PASS |
 | M0004-002332 | Time Diver Eon Man (As).nes | No bad/overdump label | `5aaaea8f308c05d636c8bb760d1e9bc57982668f9870c6163d47459ad64584fb` | PASS |
 | M0004-002333 | Time Zone (J) [T+Eng1.2_KingMike].nes | No bad/overdump label | `e6f259bc7771561a1ba54d92302b1a01a7a71d56f0bc0f5cff3692e3c02d4a42` | PASS |
@@ -9261,7 +9274,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-002460 | WWF Steel Cage Challenge (U) [T+Spa_PaladinKnights].nes | No bad/overdump label | `cf82450442d34436a56adf9f76805aee5e558a10169ee0aa38a90c162a69f0a8` | PASS |
 | M0004-002461 | WWF Steel Cage Challenge (U) [b1].nes | Bad dump only | `7d22382e6880d8a16092f1458aa165f6119bc4d994caaea6e48407f0835989d2` | PASS |
 | M0004-002462 | WWF Steel Cage Challenge (U) [b2].nes | Bad dump only | `75c1df4d2c6baeecb0b82ce33a5df89a8ed8a9f96897ec1e7ec71eb349e04d3a` | PASS |
-| M0004-002463 | WWF Steel Cage Challenge (U) [b3].nes | Bad dump only | `de62edc3d569bf10a844e6f5f56e87b009dc80add6ed243ca33badd5db3ece21` | INCONCLUSIVE |
+| M0004-002463 | WWF Steel Cage Challenge (U) [b3].nes | Bad dump only | `de62edc3d569bf10a844e6f5f56e87b009dc80add6ed243ca33badd5db3ece21` | BAD_ROM |
 | M0004-002464 | WWF Steel Cage Challenge (U) [b4].nes | Bad dump only | `0dda6a9748cfc763b697bbec10b4861c7cdf65d4c322e3970303c3f07d19028f` | PASS |
 | M0004-002465 | WWF Steel Cage Challenge (U) [o1].nes | Overdump only | `b5348ca13f1c01cd799abd646a0f7d5a1866878f339ade3b4f585bc4c84a73ce` | PASS |
 | M0004-002466 | WWF Steel Cage Challenge (U) [o2].nes | Overdump only | `273c6c8a0346e817b8737ca4e3cfeebff11588583a2203c4c6bc4b384a841203` | PASS |
@@ -9285,7 +9298,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-002484 | Wario's Woods (U) [!].nes | No bad/overdump label | `5ad9a8222ca01f80bb902d48df0a22d56dc37e8c495fa224b00acc1d023ed85d` | PASS |
 | M0004-002485 | Wario's Woods (U) [b1].nes | Bad dump only | `c45300456765107ecd0b330087e28317c431486602002fc4d96e920e88426089` | PASS |
 | M0004-002486 | Wario's Woods (U) [b2].nes | Bad dump only | `d05d4605671b046b530307776a1c886900f58518fae5034f2976a82bcb956198` | PASS |
-| M0004-002487 | Wario's Woods (U) [b3].nes | Bad dump only | `6cf555027929b0a54e54ee712ea6aa94d600edd9672910c9383bc924d3cc163c` | INCONCLUSIVE |
+| M0004-002487 | Wario's Woods (U) [b3].nes | Bad dump only | `6cf555027929b0a54e54ee712ea6aa94d600edd9672910c9383bc924d3cc163c` | BAD_ROM |
 | M0004-002488 | Wario's Woods (U) [o1].nes | Overdump only | `4cd11cb6a8f4184c152b2f9f774bbe094de3741de4ba9c20fb82656975251080` | PASS |
 | M0004-002489 | Wayne's World (U) [b1].nes | Bad dump only | `f6b9ef08724348812d0af514969b0226dbb34a76edb258c9348498f868d1a141` | PASS |
 | M0004-002490 | Wayne's World (U) [b3].nes | Bad dump only | `0dcd7965bb0270ccf8199c662cf8324466ce9ff30c4f70ebd3ca6994dab31763` | PASS |
@@ -9293,7 +9306,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-002492 | Wayne's World (U).nes | No bad/overdump label | `5f6f7af87fe7c74881f36498a8a69c4c163a6da3ef700b7ebdedcb1d8dbaabb3` | PASS |
 | M0004-002493 | Werewolf - The Last Warrior (U) [T+Rus1.0].nes | No bad/overdump label | `8019dc9d3868dde9b1cf60a864ddc9dacd3d27505cea075b6d7a90625ffa36e7` | PASS |
 | M0004-002494 | Werewolf - The Last Warrior (U) [b1].nes | Bad dump only | `7e43c6d8fd1d7175a6a60d6937a94dce6b1d2c7ced7cc7fa443848304bd16a16` | PASS |
-| M0004-002495 | Werewolf - The Last Warrior (U) [b2].nes | Bad dump only | `461d4e537de6d7b63786523b08b5329ed7a4e96e0475c7e974912a766fe7d835` | INCONCLUSIVE |
+| M0004-002495 | Werewolf - The Last Warrior (U) [b2].nes | Bad dump only | `461d4e537de6d7b63786523b08b5329ed7a4e96e0475c7e974912a766fe7d835` | BAD_ROM |
 | M0004-002496 | Werewolf - The Last Warrior (U) [b3].nes | Bad dump only | `9a4b53a1650d6ec8abfe7e980c98c02b2671fa884f414ecca05f8e8f27f00ddf` | PASS |
 | M0004-002497 | Werewolf - The Last Warrior (U) [o1].nes | Overdump only | `482d754506c0067ed065e94f43cf248769159350fbdbdc0a456d9abd0c6dff1f` | PASS |
 | M0004-002498 | Werewolf - The Last Warrior (U) [p1].nes | No bad/overdump label | `d54bad7926408a52608dd1dc3d1259200031bca4ea390261ea2b1a93ff8d398e` | PASS |
@@ -9306,7 +9319,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-002505 | Where in Time is Carmen Sandiego (U).nes | No bad/overdump label | `35ff773ebd1f6f224a155043094977f4d130e265377db5e9c9298639d6b54872` | PASS |
 | M0004-002506 | Where's Waldo (U) [b1].nes | Bad dump only | `8941a840877f90907a3c052763a06c89b7a9a872f14eb2dee8abbf7e5ea7c739` | PASS |
 | M0004-002507 | Where's Waldo (U) [b2].nes | Bad dump only | `68d031cbf9614d6e1654a3b24d8192775b45590f467f984a9c9ac1411e021ec2` | PASS |
-| M0004-002508 | Where's Waldo (U) [b3].nes | Bad dump only | `0694dedaf3e4d4bf2ea08fd1890028822dea6e8f8589fd9986ba45c11641403e` | INCONCLUSIVE |
+| M0004-002508 | Where's Waldo (U) [b3].nes | Bad dump only | `0694dedaf3e4d4bf2ea08fd1890028822dea6e8f8589fd9986ba45c11641403e` | BAD_ROM |
 | M0004-002509 | Where's Waldo (U) [o1].nes | Overdump only | `b179419a8b4ccdf439fd21b1718f3d52f71b8a7464df2283d54b9f2d17b0d9a9` | PASS |
 | M0004-002510 | Where's Waldo (U).nes | No bad/overdump label | `41ce0a0c31a8aad1d604e4e85a91b45656af18006d9cb699e4decf6eaab6ed58` | PASS |
 | M0004-002511 | Whomp'Em (U) [b1].nes | Bad dump only | `2d5ede1eccb82a5b6baf1f6981cfec7319842a946c5a81465c25d2c7de04a280` | PASS |
@@ -9391,7 +9404,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0004-002590 | Zoids Mokushiroku (J).nes | No bad/overdump label | `8a7ce9aa8cdad8af1b0fb04ffa988e24287c7712d090409cc9359b1a1d8c2733` | PASS |
 | M0004-002591 | Zombie Nation (U) [T+Swe1.0_GeneralCoolNES].nes | No bad/overdump label | `6f5a16983ace551cb80137c50db030160ee40516af834487c25ef6c6f9000fb0` | PASS |
 | M0004-002592 | Zombie Nation (U) [b1].nes | Bad dump only | `e7bb519ecb8236e81b4a54ad3ec3cf032f99136c0ea1ab7520633d7a01a0de64` | PASS |
-| M0004-002593 | Zombie Nation (U) [b2].nes | Bad dump only | `ad1de3e0590494abe470b72ff8ea98bdb97ee0a8c74108815001c0fa3a99306d` | INCONCLUSIVE |
+| M0004-002593 | Zombie Nation (U) [b2].nes | Bad dump only | `ad1de3e0590494abe470b72ff8ea98bdb97ee0a8c74108815001c0fa3a99306d` | BAD_ROM |
 | M0004-002594 | Zombie Nation (U) [b3].nes | Bad dump only | `675f3b0845ef28e1d9696db9297eb77b19bd0b1fa03c2a068b9b8f8d784ca752` | BAD_ROM |
 | M0004-002595 | Zombie Nation (U) [b4].nes | Bad dump only | `b7640930d1eee531a104838375f4486b44c9631c6b3d84813fd06073090b696c` | BAD_ROM |
 | M0004-002596 | Zombie Nation (U) [o1].nes | Overdump only | `b3432f89d649d817b19ec35d0c67242c7c3b72fefc1573cd2e2c095250b7452a` | PASS |
@@ -9406,11 +9419,11 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 |---|---|---|---|---|
 | M0005-000001 | Aoki Ookami to Shiroki Mejika - Genchou Hishi (J).nes | No bad/overdump label | `35ade5c46812207f06497329b57150adc218570a6c436203b6747fdf2f02ab1f` | PASS |
-| M0005-000002 | BAPSACRSTRKCGTF (Demo Phase 1) (AKA B00daw's Folly) (PD).nes | No bad/overdump label | `2e9330b75d623666cc69d809f4eb3c5f2a883b1cce61a2b8dd1c8bcc5d6426b0` | INCONCLUSIVE |
-| M0005-000003 | BAPSACRSTRKCGTF (Demo Phase 2) (AKA B00daw's Folly) (PD).nes | No bad/overdump label | `8bce750ce434dd172ac76a7c30aaaec39823d6d661b19166ad2e3571710d2c81` | INCONCLUSIVE |
-| M0005-000004 | Bandit Kings of Ancient China (U) [b1].nes | Bad dump only | `ea2d7e8a3017d68f76d4ccb9f1f9fc5b8fcaef3d4d889e324a86100f72f308a4` | INCONCLUSIVE |
-| M0005-000005 | Bandit Kings of Ancient China (U) [b2].nes | Bad dump only | `d44928eb9c4c0cf0ac869eb845fe24967e428bc3b7bd82b9639ffc7bee16bd95` | INCONCLUSIVE |
-| M0005-000006 | Bandit Kings of Ancient China (U) [b3].nes | Bad dump only | `f13d77caac054b31a35993eaeeea0850768395923738656cdf3f0cc666f0f7ad` | INCONCLUSIVE |
+| M0005-000002 | BAPSACRSTRKCGTF (Demo Phase 1) (AKA B00daw's Folly) (PD).nes | No bad/overdump label | `2e9330b75d623666cc69d809f4eb3c5f2a883b1cce61a2b8dd1c8bcc5d6426b0` | HARDWARE_INCOMPATIBLE |
+| M0005-000003 | BAPSACRSTRKCGTF (Demo Phase 2) (AKA B00daw's Folly) (PD).nes | No bad/overdump label | `8bce750ce434dd172ac76a7c30aaaec39823d6d661b19166ad2e3571710d2c81` | HARDWARE_INCOMPATIBLE |
+| M0005-000004 | Bandit Kings of Ancient China (U) [b1].nes | Bad dump only | `ea2d7e8a3017d68f76d4ccb9f1f9fc5b8fcaef3d4d889e324a86100f72f308a4` | BAD_ROM |
+| M0005-000005 | Bandit Kings of Ancient China (U) [b2].nes | Bad dump only | `d44928eb9c4c0cf0ac869eb845fe24967e428bc3b7bd82b9639ffc7bee16bd95` | PASS |
+| M0005-000006 | Bandit Kings of Ancient China (U) [b3].nes | Bad dump only | `f13d77caac054b31a35993eaeeea0850768395923738656cdf3f0cc666f0f7ad` | PASS |
 | M0005-000007 | Bandit Kings of Ancient China (U) [o1].nes | Overdump only | `0b2da441f5a707a90a12f485374e7800a676acc42cda0e55b910e99799efc034` | PASS |
 | M0005-000008 | Bandit Kings of Ancient China (U).nes | No bad/overdump label | `0fdf23e58b2409edf0a1372b109b47afcc935c7a7a38961519a188599f931257` | PASS |
 | M0005-000009 | Castlevania III (Unknown Hack).nes | No bad/overdump label | `9af39a615ad041f56a2ce154b5050498f43c07264a070fe1813212f316e34687` | PASS |
@@ -9434,7 +9447,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0005-000027 | Castlevania III - Dracula's Curse (U) [o5].nes | Overdump only | `ebc9c1c9c8bf00f82b9aa9ef271720ecfebf75594dce354b95f60f03a8a39df9` | PASS |
 | M0005-000028 | Castlevania III - Dracula's Curse (U) [o6].nes | Overdump only | `d2a88cb1042f3711f087c9ed5b6d6060bdf54ddf0eaf19ab769aa15903f8cada` | PASS |
 | M0005-000029 | Castlevania III - Dracula's Curse (U) [o7].nes | Overdump only | `7b389f5d5125c30b69d0f93ac250ffd933b941377d5ddf087b8289fa36ba634d` | PASS |
-| M0005-000030 | Daikoukai Jidai (J) [b1].nes | Bad dump only | `173aacb6cef5d167dd2ee0dc1d70392ee27c0c69b0134780a55816ff69dba10b` | INCONCLUSIVE |
+| M0005-000030 | Daikoukai Jidai (J) [b1].nes | Bad dump only | `173aacb6cef5d167dd2ee0dc1d70392ee27c0c69b0134780a55816ff69dba10b` | PASS |
 | M0005-000031 | Daikoukai Jidai (J).nes | No bad/overdump label | `f4963da134dae232802c2a060429d5923f78a2dcc408b697cb485f5496e8c9b1` | PASS |
 | M0005-000032 | Ganbare Goemon Gaiden - Kieta Ougon Kiseru (J) [p1].nes | No bad/overdump label | `7d8e4085d6cfc542d8b1f23c553d019c37d6ce555dbe98ffda97a425c993270d` | BAD_ROM |
 | M0005-000033 | Gemfire (U) [b1].nes | Bad dump only | `2e185f44b4543cc0170e9b1380b7e27a5117e6f21f42ce9b16dc1a7c37017a7a` | PASS |
@@ -9463,7 +9476,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0005-000056 | Nobunaga no Yabou - Bushou Fuuun Roku (J).nes | No bad/overdump label | `29356ef0b1c9d0f9e6d6a2eb988b0ca15458bfe324ce6b135010d678aea4c1f1` | PASS |
 | M0005-000057 | Nobunaga no Yabou - Sengoku Gunyuu Den (J) [o1].nes | Overdump only | `021e1efb91580fde8d4998f7fbf1d989208152d77b2fa0155920aada5c41a88e` | PASS |
 | M0005-000058 | Nobunaga no Yabou - Sengoku Gunyuu Den (J).nes | No bad/overdump label | `4cc101c271f75d29dfc094098b905cd0d3d19c31098ac9378a60902a598aa220` | PASS |
-| M0005-000059 | Nobunaga's Ambition 2 (U) [b1].nes | Bad dump only | `7691046e3ed3caea9f8e4d4918bd7baced17c6f23348ea42e60284ec5d1babd2` | INCONCLUSIVE |
+| M0005-000059 | Nobunaga's Ambition 2 (U) [b1].nes | Bad dump only | `7691046e3ed3caea9f8e4d4918bd7baced17c6f23348ea42e60284ec5d1babd2` | PASS |
 | M0005-000060 | Nobunaga's Ambition 2 (U) [o1].nes | Overdump only | `8c89651f61fcadb13331d84ebc5ae556b2dad35ea3e440a1845dfd2af344822b` | PASS |
 | M0005-000061 | Nobunaga's Ambition 2 (U).nes | No bad/overdump label | `148c5a3c33f075410496ed7e838e4def64592cbc01da7614876af9173450ff68` | PASS |
 | M0005-000062 | Romance of the Three Kingdoms II (U) [!].nes | No bad/overdump label | `11e312691b516e5e29dade3c8ce5434df3561cc69e1aecad9c948acdfddc517a` | PASS |
@@ -9500,7 +9513,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0006-000009 | Arkanoid 2 (J) [hFFE][b1].nes | Bad dump only | `a0d7752b55e4d89fabd8af4bf1b7359f273ec87b589a97e31053d87a3a3e3c9f` | PASS |
 | M0006-000010 | Be-Bop-Highschool - Koukousei Gokuraku Densetsu (J) [hFFE].nes | No bad/overdump label | `372e20f1e496e3ff7b34798e576310ed48c4c2a9ff0762d6504a60a56e0e6974` | PASS |
 | M0006-000011 | Be-Bop-Highschool - Koukousei Gokuraku Densetsu (J) [hFFE][b1].nes | Bad dump only | `eb1c9f48402e911481d85bbe03ff684237a56af013d557f5107bbe19df7e9bc0` | PASS |
-| M0006-000012 | Booby Kids (J) [b4].nes | Bad dump only | `040824baf6851ad8704d084436633c06f116892bcfa588f53c371a1a1b51abf6` | INCONCLUSIVE |
+| M0006-000012 | Booby Kids (J) [b4].nes | Bad dump only | `040824baf6851ad8704d084436633c06f116892bcfa588f53c371a1a1b51abf6` | BAD_ROM |
 | M0006-000013 | Captain Silver (J) [hFFE].nes | No bad/overdump label | `52a7a4318bdec5fa97c43ba635141f0562890f4a4f629a5daf38a417da458402` | PASS |
 | M0006-000014 | Cosmo Police Galivan (J) [h1].nes | No bad/overdump label | `458611ca664b1e87821fe1d103434b559f98d1e82accd81d29892de70ded003f` | PASS |
 | M0006-000015 | Cosmo Police Galivan (J) [hFFE][p1].nes | No bad/overdump label | `b680300426d3c31eee4507aadf640405d8df3d51b18053d86a09c2190e059c31` | PASS |
@@ -9524,7 +9537,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0006-000033 | Ganbare Goemon! - Karakuri Douchuu (J) [hFFE][b1].nes | Bad dump only | `7af7fd4756bca3e5a9e145b09b737745ce4d9dbb6d0f36e9bfb247c125b7d4bd` | BAD_ROM |
 | M0006-000034 | Ganbare Goemon! - Karakuri Douchuu (J) [hFFE][b2].nes | Bad dump only | `43077ffa967f946a8149d61b0aca2827eae6b42f7294a9ffac11b078bd17909e` | PASS |
 | M0006-000035 | Ganbare Goemon! - Karakuri Douchuu (J) [hFFE][b3].nes | Bad dump only | `c2c9914b64252c1002dc63fb1a66cbc9c2e22788f80b709cd9f9f3cb5b8e0986` | PASS |
-| M0006-000036 | Ganbare Goemon! - Karakuri Douchuu (J) [hFFE][b4].nes | Bad dump only | `e2ff28d198ceaeedd10f7c33f837369dba0574ab628d5a81ada75f3a1be1f361` | INCONCLUSIVE |
+| M0006-000036 | Ganbare Goemon! - Karakuri Douchuu (J) [hFFE][b4].nes | Bad dump only | `e2ff28d198ceaeedd10f7c33f837369dba0574ab628d5a81ada75f3a1be1f361` | BAD_ROM |
 | M0006-000037 | Garfield - A Week of Garfield (J) [h2].nes | No bad/overdump label | `07435474d824019f9aa90a28c8b561316cb6f80d3712b75c2e0eae16deceb1ba` | PASS |
 | M0006-000038 | Gegege no Kitarou 2 - Youkai Gundan no Chousen (J) [hFFE].nes | No bad/overdump label | `7dc8278f679d635ae86e6db324616df317280251d0dbd8859c28c04c0d1d2886` | PASS |
 | M0006-000039 | Gegege no Kitarou 2 - Youkai Gundan no Chousen (J) [hFFE][a1].nes | No bad/overdump label | `e9387c75c8cce125c444b72679d02eecb7b316c7e99a38097733544cd7d5ad02` | PASS |
@@ -9566,7 +9579,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0006-000075 | Nekketsu Koukou Dodgeball Bu (J) [hFFE].nes | No bad/overdump label | `453c9c224a05b8c2e9a03607b0b3f4ab90a74bb13e87951982d4e28ac6a944a5` | PASS |
 | M0006-000076 | New Ghostbusters II (J) [hFFE].nes | No bad/overdump label | `312f6c12014d9ffb26128c9a9f90cca3563f362f1cab35478f4bfdc044ece727` | PASS |
 | M0006-000077 | New Ghostbusters II (J) [hFFE][b1].nes | Bad dump only | `c93c09b85723fe438c4666da5e47d31e5077ffddcf021ecfddb6caf0694ccf9c` | PASS |
-| M0006-000078 | North & South (U) [b5].nes | Bad dump only | `8a32b4f421af225ef8ed4427bd07717906128006cfd5883c3340af79fedcef5d` | INCONCLUSIVE |
+| M0006-000078 | North & South (U) [b5].nes | Bad dump only | `8a32b4f421af225ef8ed4427bd07717906128006cfd5883c3340af79fedcef5d` | BAD_ROM |
 | M0006-000079 | Pocket Zaurus - Juu Ouken no Nazo (J) [hFFE].nes | No bad/overdump label | `b50582c422eca0b63df6790c9cf7842ed466bb2d1bd1c6b4baa296d1ae1dac1e` | PASS |
 | M0006-000080 | Quinty (J) [hFFE].nes | No bad/overdump label | `4f6f9f14536626d1adef22a26503a1b5530604013f77f744e1bc88d3fd4e0964` | PASS |
 | M0006-000081 | Saint Seiya - Ougon Densetsu (J) [hFFE].nes | No bad/overdump label | `ef46a473d2674f5dacfce9be956b36e829c111f9929f7a71ff927ecced27a8c9` | PASS |
@@ -9634,20 +9647,20 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0007-000030 | Classic Concentration (U) [o1].nes | Overdump only | `011888ef7cbcc69cc3d891021e27c25303242406db275193935ab9247d1add78` | PASS |
 | M0007-000031 | Classic Concentration (U).nes | No bad/overdump label | `7674d89f0e67159f04a3aa1135f9c2ce990a9d175f1504c2564f665a7673364c` | PASS |
 | M0007-000032 | Cobra Triangle (E).nes | No bad/overdump label | `d981e141dd0e33158a705dbe3a312f84e51138324344bc79a19dcbe54d6c0554` | PASS |
-| M0007-000033 | Cobra Triangle (U) [b1].nes | Bad dump only | `2a5a4987a1b07da540a9cb9b0bd40858c6d65e38ab087a2153cb5c4a68592f9d` | INCONCLUSIVE |
-| M0007-000034 | Cobra Triangle (U) [b2].nes | Bad dump only | `6f30d9acaafa4ab9f5fb5f5ad7c2ccc8385db5a8cacb26a30510b5868a430574` | INCONCLUSIVE |
+| M0007-000033 | Cobra Triangle (U) [b1].nes | Bad dump only | `2a5a4987a1b07da540a9cb9b0bd40858c6d65e38ab087a2153cb5c4a68592f9d` | BAD_ROM |
+| M0007-000034 | Cobra Triangle (U) [b2].nes | Bad dump only | `6f30d9acaafa4ab9f5fb5f5ad7c2ccc8385db5a8cacb26a30510b5868a430574` | BAD_ROM |
 | M0007-000035 | Cobra Triangle (U) [o1].nes | Overdump only | `bcb129108f7b3220176aeb2559477056a956e53314fe3ed9b59a2e9984d425bf` | PASS |
 | M0007-000036 | Cobra Triangle (U).nes | No bad/overdump label | `daac9d85628410002742b72690f7c30e8e498a4a9be8646f0d3458716301c45c` | PASS |
 | M0007-000037 | Commando (U) [hM07][T+Por].nes | No bad/overdump label | `304c2db70d50d3ca971a104457561172bf1ad63f69e6d24c9f85f4f6e83757dc` | PASS |
-| M0007-000038 | Commando (U) [hM07][b1].nes | Bad dump only | `40b36483b555ba393a2eb15dc3b5186f39fb680e53a168ec567c8ab3b37025e2` | INCONCLUSIVE |
+| M0007-000038 | Commando (U) [hM07][b1].nes | Bad dump only | `40b36483b555ba393a2eb15dc3b5186f39fb680e53a168ec567c8ab3b37025e2` | BAD_ROM |
 | M0007-000039 | Commando (U) [hM07][b2].nes | Bad dump only | `8e23c4cab0b4fbdf56e9d4e151763088faa64e668a8dd4c2e4d15fa50e5e4f51` | BAD_ROM |
 | M0007-000040 | Commando (U) [hM07][b3].nes | Bad dump only | `f22da545017116d6119821926871d9d3f824533e0babb0cdfaa98088b1149cb9` | PASS |
 | M0007-000041 | Commando (U) [hM07][p1].nes | No bad/overdump label | `70d42acd5b0ebecdd0c4afd57a738c279d182b7b0b56557d28ba312f227c2261` | PASS |
-| M0007-000042 | Commando (U) [hM07][p1][b1].nes | Bad dump only | `1370860c1a1a112ec258e9c7b0c4e4f276d42a611c02988502dd26e5ea2c7bdf` | INCONCLUSIVE |
+| M0007-000042 | Commando (U) [hM07][p1][b1].nes | Bad dump only | `1370860c1a1a112ec258e9c7b0c4e4f276d42a611c02988502dd26e5ea2c7bdf` | BAD_ROM |
 | M0007-000043 | Dance 2000 (Unl).nes | No bad/overdump label | `d8d0a57e006841a2887b77806c25bd75723740ee1749e59389f96f8499b553ba` | PASS |
 | M0007-000044 | Danny Sullivan's Indy Heat (U) [o1].nes | Overdump only | `439289caf870f4ca6a3fd1e194aa4b3eb6ea49235426d16c8bb061bdcb7cea41` | PASS |
 | M0007-000045 | Danny Sullivan's Indy Heat (U).nes | No bad/overdump label | `f8b9fed5b01772dd9849ae01df92066b513de7591849457ff8535c7381fae1e4` | PASS |
-| M0007-000046 | Deadly Towers (U) [b1].nes | Bad dump only | `ca4a3ff90aaa4bfd82037bcfe707afe20f7cfbeac9a293c99ca5fef3e010f2d9` | INCONCLUSIVE |
+| M0007-000046 | Deadly Towers (U) [b1].nes | Bad dump only | `ca4a3ff90aaa4bfd82037bcfe707afe20f7cfbeac9a293c99ca5fef3e010f2d9` | BAD_ROM |
 | M0007-000047 | Densetsu no Kishi - Elrond (J).nes | No bad/overdump label | `d73fa65d17d3702b18b7b44f8c5db8513d622071af8ceb17878a67c9a1fa121d` | PASS |
 | M0007-000048 | Digger - The Legend of the Lost City (U) [b1].nes | Bad dump only | `07f1dc16b94a70980d81658363e46b7fc590c109eb11e9701e3ef645d17d43e0` | BAD_ROM |
 | M0007-000049 | Digger - The Legend of the Lost City (U) [b2].nes | Bad dump only | `365659a6204041cf0c9afea7152d5e9a7f6fd2d7b90057fbdba8afcc397fb8c9` | BAD_ROM |
@@ -9723,7 +9736,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0007-000119 | WWF Wrestlemania Challenge (U) [hM07][b2].nes | Bad dump only | `9e4c4cd70773f03ecc860a96385c83611e01a6862089c20da0ebafc73e40a8f4` | BAD_ROM |
 | M0007-000120 | WWF Wrestlemania Challenge (U) [hM07][o1].nes | Overdump only | `59c14e8fc7109eda0aecb44239ebe1718bbf4e73dc7681eb078e6c9b53452f75` | PASS |
 | M0007-000121 | Wheel of Fortune (U) (PRG0) [b1].nes | Bad dump only | `1607ebd29c5e5e2e2b17605909baeb5f9e6da3d9f3f15a2ef03a58466075b7da` | PASS |
-| M0007-000122 | Wheel of Fortune (U) (PRG0) [b2].nes | Bad dump only | `8ea1b7c94f66a6aab6f2d54dce3b9030eabd5731840c33bbb66ccfcb439affbe` | INCONCLUSIVE |
+| M0007-000122 | Wheel of Fortune (U) (PRG0) [b2].nes | Bad dump only | `8ea1b7c94f66a6aab6f2d54dce3b9030eabd5731840c33bbb66ccfcb439affbe` | BAD_ROM |
 | M0007-000123 | Wheel of Fortune (U) (PRG0) [h1].nes | No bad/overdump label | `69b03c01083c8aa13b605a634bdfa254c3dc518be9f22d1d06280495eb1c118a` | PASS |
 | M0007-000124 | Wheel of Fortune (U) (PRG0) [o1].nes | Overdump only | `ac0ef44fcc619ec44a93b849ef0995f711d3589c6ce66cdfff4a0acd441f61d5` | PASS |
 | M0007-000125 | Wheel of Fortune (U) (PRG0).nes | No bad/overdump label | `e05930775c1523fefd031d48c09871602a49b973ea0d11936381c14beb50558f` | PASS |
@@ -9732,7 +9745,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0007-000128 | Wheel of Fortune - Starring Vanna White (U) [b2].nes | Bad dump only | `e3868689247b068a4c472268515407033025b443a6fb3f500e837d3ca460f862` | PASS |
 | M0007-000129 | Wheel of Fortune - Starring Vanna White (U) [o1].nes | Overdump only | `4217644fd83efa3d6b8449ac5b133fe0aabd5a14eeb40efebcfd46469f42b8ff` | PASS |
 | M0007-000130 | Wheel of Fortune - Starring Vanna White (U).nes | No bad/overdump label | `b3e759f1ff7a9c4f5eb0a6ef642a593099b68d33e50f7319bd70d2927318e538` | PASS |
-| M0007-000131 | Wheel of Fortune Family Edition (U) [b1].nes | Bad dump only | `98fdc1d2d2653e7fb1bb64c3941634196c8b8a79257e8c4f565ff5e041ca1cdc` | INCONCLUSIVE |
+| M0007-000131 | Wheel of Fortune Family Edition (U) [b1].nes | Bad dump only | `98fdc1d2d2653e7fb1bb64c3941634196c8b8a79257e8c4f565ff5e041ca1cdc` | BAD_ROM |
 | M0007-000132 | Wheel of Fortune Family Edition (U) [o1].nes | Overdump only | `5363af571aa4257732264a7253bbcdf8d40fb2491f19a1f026e36417b7d1014b` | PASS |
 | M0007-000133 | Wheel of Fortune Family Edition (U).nes | No bad/overdump label | `6bc57133445291f69874af4b7539b96906369a3c50e50512985b43147fbe1e17` | PASS |
 | M0007-000134 | Wheel of Fortune Junior Edition (U) [b1].nes | Bad dump only | `c1fab6697460d4d55db570cd08f60e2e2f5190275ba184a33ea52bb21e71e9e5` | PASS |
@@ -9768,7 +9781,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0009-000003 | Mike Tyson's Punch-Out!! (E) (PRG1) [!].nes | No bad/overdump label | `b88017a677df20423dd4ca94c1ef4f0ede64ed78513d5bd23ad30a11f258b207` | PASS |
 | M0009-000004 | Mike Tyson's Punch-Out!! (PC10) [b1].nes | Bad dump only | `dbe12048b34cc4e5374767c5c9d4f472b135ede51aa237b81bdbf45aa1eb9869` | PASS |
 | M0009-000005 | Mike Tyson's Punch-Out!! (PC10).nes | No bad/overdump label | `7a84b1f0a4d17bde36de980d46a37952258edaec8cbf199727b5e66349ba52fd` | PASS |
-| M0009-000006 | Mike Tyson's Punch-Out!! (U) (PRG0) [b1].nes | Bad dump only | `dafed8da805f34eb057bd8fb11a2349d182f7edd3c189a53984b1667cb3acd82` | INCONCLUSIVE |
+| M0009-000006 | Mike Tyson's Punch-Out!! (U) (PRG0) [b1].nes | Bad dump only | `dafed8da805f34eb057bd8fb11a2349d182f7edd3c189a53984b1667cb3acd82` | BAD_ROM |
 | M0009-000007 | Mike Tyson's Punch-Out!! (U) (PRG0) [b2].nes | Bad dump only | `39ea6aca2d874b34deec66f8a487ef09ae0f7113da1ab71986530c3a94df5b12` | PASS |
 | M0009-000008 | Mike Tyson's Punch-Out!! (U) (PRG0).nes | No bad/overdump label | `0435f6d9bcfeb474a592c3a950530a99c03a6f6cacff793dc88f822bb8cc6952` | PASS |
 | M0009-000009 | Mike Tyson's Punch-Out!! (U) (PRG1) [b1].nes | Bad dump only | `5bb10d2d7aa5d6469aaff5d401e6225b7d7f87ccf592ac696ba62a852a79b2b3` | PASS |
@@ -9799,16 +9812,16 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0010-000007 | Final Fight 3 [p1][!].nes | No bad/overdump label | `e7558530713af0976b13d3ddd43399c4238530f9ab25a13e76b56b9f5e21495d` | PASS |
 | M0010-000008 | Fire Emblem (J) [T+Eng.10_Gaijin].nes | No bad/overdump label | `9f2ce8bd6e05f31699ee589b8461deb3ef73ead07f51c7c432dc7eb56b361a97` | PASS |
 | M0010-000009 | Fire Emblem (J) [a1].nes | No bad/overdump label | `f9cae0083de3de92ecbbaba6936ba07c3c70301e13be872370db0e87addba67c` | PASS |
-| M0010-000010 | Fire Emblem (J) [b1].nes | Bad dump only | `696030a9b98081c7b5553b1143cfb6f29890bad09c4deaec071056961b1f13e7` | INCONCLUSIVE |
+| M0010-000010 | Fire Emblem (J) [b1].nes | Bad dump only | `696030a9b98081c7b5553b1143cfb6f29890bad09c4deaec071056961b1f13e7` | BAD_ROM |
 | M0010-000011 | Fire Emblem (J).nes | No bad/overdump label | `718770a459c4c1140efcddaa78c2d44eefc32de373692d9fdfcc3a032e1f1731` | PASS |
-| M0010-000012 | Fire Emblem Gaiden (J) [T+Chi].nes | No bad/overdump label | `f7807d1596d5183ee5e4ec8c650d2c847b5917ee82794ad1a37dde0f3195e8b0` | INCONCLUSIVE |
+| M0010-000012 | Fire Emblem Gaiden (J) [T+Chi].nes | No bad/overdump label | `f7807d1596d5183ee5e4ec8c650d2c847b5917ee82794ad1a37dde0f3195e8b0` | PASS |
 | M0010-000013 | Fire Emblem Gaiden (J) [T+Eng97b2_J2e].nes | No bad/overdump label | `56a43ae661f61db290c0c1d09c8608ff96a240b1a96a17e46db38d2445681c93` | PASS |
 | M0010-000014 | Fire Emblem Gaiden (J) [T-Eng97b_J2e].nes | No bad/overdump label | `3328700205ad1ad618a50a541e0ec1f754ba0501939b2aee0f126d8e2f653434` | PASS |
 | M0010-000015 | Fire Emblem Gaiden (J) [o1][T+Eng97b2_J2e].nes | Overdump only | `c129fa7170073b8bcc591155357f8284ab8223972274fe86bd1de07af870b8c6` | PASS |
 | M0010-000016 | Fire Emblem Gaiden (J).nes | No bad/overdump label | `beafb14c1a45eb094e525d6d13b8dac1c43426fbbc51669fad14970808fa983d` | PASS |
 | M0010-000017 | Mario Season (SMB1 Hack) [b1].nes | Bad dump only | `18f87b0031e3b74f7a036abba6421790b51817d8c7c2dad991bcc5800dc8c756` | PASS |
 | M0010-000018 | Mortal Kombat 3 - Special 56 Peoples [p1][b1][o1].nes | Both labels | `16a32c4d5242a71b804a7d1abac53562d4e5f4fccaa1e6163f7a4fc4313731f5` | PASS |
-| M0010-000019 | Mortal Kombat 4 [p1][b1].nes | Bad dump only | `f0b7879e67dc7611e11a9e75303e2f1c4bee96ebad1934bbe06d0b0f85820d80` | LOAD_FAIL |
+| M0010-000019 | Mortal Kombat 4 [p1][b1].nes | Bad dump only | `f0b7879e67dc7611e11a9e75303e2f1c4bee96ebad1934bbe06d0b0f85820d80` | BAD_ROM |
 
 ### M0011
 
@@ -9841,7 +9854,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0011-000025 | Chiller (U) [!].nes | No bad/overdump label | `bd43c2387334a07bdf8d8824370d82ed7f351d7d2ac96186e0e1ea2d0e0282ef` | PASS |
 | M0011-000026 | Chiller (U) [b1].nes | Bad dump only | `843efe566aec554c970aaacfacdf4a96e4a8e8f05f8c0e2fd61ae5b0871027ce` | PASS |
 | M0011-000027 | Chiller (U) [b3].nes | Bad dump only | `1ec9ed8c329e949172031f47cd71c1847d93a1153e75fdf5575833c38a24c015` | PASS |
-| M0011-000028 | Chiller (U) [b5].nes | Bad dump only | `bcbbe4095568cd1b625fec3a32431472e7079a85ec571fb92390030d1101cf60` | INCONCLUSIVE |
+| M0011-000028 | Chiller (U) [b5].nes | Bad dump only | `bcbbe4095568cd1b625fec3a32431472e7079a85ec571fb92390030d1101cf60` | BAD_ROM |
 | M0011-000029 | Chiller (U) [o3].nes | Overdump only | `9fd0681d96fb527830111e8b15fe8904ca1b5c6f5a6d5a027356600b350cdb31` | PASS |
 | M0011-000030 | Crystal Mines (U) [b1].nes | Bad dump only | `aa934b6c665a4e649e4c803ac435bd1c3203b610ad6a8ba90b0974f8c24fcd1c` | PASS |
 | M0011-000031 | Crystal Mines (U) [b2].nes | Bad dump only | `1b8f90d3c7fdab88bfb3947fbfabab758da741a61fb0010a6f15bda339e7ed86` | PASS |
@@ -9902,7 +9915,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0011-000086 | Raid 2020 (U) [b1].nes | Bad dump only | `aa66a8e1dd20edf35e5e9843cac7b386f85c5d38d403a996b0e9b8ddbbd3dfc4` | PASS |
 | M0011-000087 | Raid 2020 (U) [o1].nes | Overdump only | `22d7516bca61003524abe07e158c638d673bce1efee248f88af6c7868d674a58` | PASS |
 | M0011-000088 | Raid 2020 (U) [o2].nes | Overdump only | `1611bb65f78ca9c0903b3693e49102327df28fdbc437fa264f28b7902b6bf544` | PASS |
-| M0011-000089 | Robodemons (U) [b1].nes | Bad dump only | `14dfeb85c6c25e95ea4a62c3d5638ad409393d35fa55e61e958ccf25e4d14111` | INCONCLUSIVE |
+| M0011-000089 | Robodemons (U) [b1].nes | Bad dump only | `14dfeb85c6c25e95ea4a62c3d5638ad409393d35fa55e61e958ccf25e4d14111` | BAD_ROM |
 | M0011-000090 | Robodemons (U) [o2].nes | Overdump only | `a40964248c8bb470817309e07ff2a2a9619fe76e541b38b9d1d761b7504f47eb` | PASS |
 | M0011-000091 | Robodemons (U).nes | No bad/overdump label | `fa51b9c9623f3e5b3780fe34e863b971872a198f224cf8ee24a81ce9f58efa46` | PASS |
 | M0011-000092 | Secret Scout (Unl) (Prototype).nes | No bad/overdump label | `b826906ff2b18dce1644a5ed4621c310f56de719f61c718b275ad357a5508051` | PASS |
@@ -9965,12 +9978,12 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0015-000011 | Baby Boomer (U) [o4].NES | Overdump only | `91029d9f9f59b9e961512c89046013cff3ea7fb73b3496ff157f26c5acbecd89` | PASS |
 | M0015-000012 | Bao Xiao Tien Guo (Explosion Sangokushi) (As) [!].nes | No bad/overdump label | `99c828eb8c0fbe28fe4005fd68e64b68e09dc248c69ae76842a5318b0deda46a` | PASS |
 | M0015-000013 | Bio Hazard (Unl) [!].nes | No bad/overdump label | `67f4b04ffed5e9aa57c25eeebd8e8b56e196ce7610e9fd20eb051dfd4a217250` | PASS |
-| M0015-000014 | Chinese Odyssey, A (AKA Da Hua Xi You) (Unl) [h1].nes | No bad/overdump label | `5b53b17ac042319597bad53dcc09021336cab807f3e28c593967c7504288e76b` | INCONCLUSIVE |
-| M0015-000015 | Chinese Odyssey, A (AKA Da Hua Xi You) (Unl).nes | No bad/overdump label | `19e0d37ad013d8bc7942970497a30338c82929a50140367a75b34d6afbcf489a` | INCONCLUSIVE |
-| M0015-000016 | Crazy Climber (J) [hM15].nes | No bad/overdump label | `25d345c5ba360a434a3ac1b2db1ab8d02d1d3a77d98d02409fac2787fde22665` | INCONCLUSIVE |
-| M0015-000017 | Crazy Climber (J) [hM15][b1].nes | Bad dump only | `0d79c180e39452d141c594512df03c65b1c3b69a56e5d2a6c69dc6928a023414` | INCONCLUSIVE |
-| M0015-000018 | Crazy Climber (J) [hM15][b2].nes | Bad dump only | `1a50f16356849173bad1a2ebb0569b55a56759de7ecbd19dfea090846564ad05` | INCONCLUSIVE |
-| M0015-000019 | Crazy Climber (J) [hM15][b3].nes | Bad dump only | `46a4a98730db69de0418fe036fbad7bd2fc1413494681b128206b9867eca32af` | INCONCLUSIVE |
+| M0015-000014 | Chinese Odyssey, A (AKA Da Hua Xi You) (Unl) [h1].nes | No bad/overdump label | `5b53b17ac042319597bad53dcc09021336cab807f3e28c593967c7504288e76b` | HARDWARE_INCOMPATIBLE |
+| M0015-000015 | Chinese Odyssey, A (AKA Da Hua Xi You) (Unl).nes | No bad/overdump label | `19e0d37ad013d8bc7942970497a30338c82929a50140367a75b34d6afbcf489a` | HARDWARE_INCOMPATIBLE |
+| M0015-000016 | Crazy Climber (J) [hM15].nes | No bad/overdump label | `25d345c5ba360a434a3ac1b2db1ab8d02d1d3a77d98d02409fac2787fde22665` | PASS |
+| M0015-000017 | Crazy Climber (J) [hM15][b1].nes | Bad dump only | `0d79c180e39452d141c594512df03c65b1c3b69a56e5d2a6c69dc6928a023414` | PASS |
+| M0015-000018 | Crazy Climber (J) [hM15][b2].nes | Bad dump only | `1a50f16356849173bad1a2ebb0569b55a56759de7ecbd19dfea090846564ad05` | BAD_ROM |
+| M0015-000019 | Crazy Climber (J) [hM15][b3].nes | Bad dump only | `46a4a98730db69de0418fe036fbad7bd2fc1413494681b128206b9867eca32af` | BAD_ROM |
 | M0015-000020 | Doraemon (J) [hM15].nes | No bad/overdump label | `334b37bef63acb53117c827e6b83ce2223fecfa085a0a4664efdc81ea7a3925d` | INCONCLUSIVE |
 | M0015-000021 | Doraemon (J) [hM15][T+Eng1.1_Neokid].nes | No bad/overdump label | `28b7001b94844a9a8c39480625ff08c0d4cd8c42255d6c4f40964dda5e4afdeb` | INCONCLUSIVE |
 | M0015-000022 | Dragon Ball - Dragon Mystery (Hack).nes | No bad/overdump label | `8b81ce1bbd0fb74827a6f41264aa1c30859ebe220e40731d088b260ec40df80d` | PASS |
@@ -9981,7 +9994,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0015-000027 | Dragon Ball - Shen Long no Nazo (J) [hM15][b2].nes | Bad dump only | `02f1aaaf975a81118033881bba79638ad3db2bad1bf13540a5f2c4e808c53177` | PASS |
 | M0015-000028 | Dragon Ball - Shen Long no Nazo (J) [hM15][b3].nes | Bad dump only | `fce4dc2c1d36f4ed899a62db99d84d98c1638bb4f3a20870a1c61d4fd3777097` | BAD_ROM |
 | M0015-000029 | Dragon Ball - Shen Long no Nazo (J) [hM15][b4].nes | Bad dump only | `da0d078d201a8b312ac1fac377fe1b973d516721a2de0d0c5af044fad99eac9d` | BAD_ROM |
-| M0015-000030 | Fire Hawk (U) [b1].nes | Bad dump only | `664300d03510a977e7898a2a9f441f57d799abb432479c8fa1334a762a611408` | INCONCLUSIVE |
+| M0015-000030 | Fire Hawk (U) [b1].nes | Bad dump only | `664300d03510a977e7898a2a9f441f57d799abb432479c8fa1334a762a611408` | PASS |
 | M0015-000031 | Mario Tails (SMB1 Hack).nes | No bad/overdump label | `b0fbb7bd97dfd38b74c7a0371f7c3845c67bb2ba299110abdcf0e64de410e702` | PASS |
 | M0015-000032 | Mobile Suit Z Gundam - Hot Scramble (J) [hM15].nes | No bad/overdump label | `23095377f6a0ef42edf9ee1be6922ac40189f1f6ebb1fc61936518405a2bce0b` | PASS |
 | M0015-000033 | Mobile Suit Z Gundam - Hot Scramble (J) [hM15][b1].nes | Bad dump only | `45188943c8f20f906c9f5d93af15515af26e38648f78dd3e1a517b4e7f62ac9b` | PASS |
@@ -9989,12 +10002,12 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0015-000035 | Pachi Com (J) [o1].nes | Overdump only | `a0269aa67c66e6743e0514c58ce48ccc66d91eedc79df5ca45853a4e18e20705` | PASS |
 | M0015-000036 | Pachi Com (J) [o2].nes | Overdump only | `18248b8a4dacff71c1ccd53a17eaed3435b81c161e8ef84e8f8def8c130204cb` | PASS |
 | M0015-000037 | Phantasy Star IV (As) [p1].nes | No bad/overdump label | `344332ce6e18f63a70f898f066eb61a61676bd9d63f58108e2d23f9cc5a8c64c` | PASS |
-| M0015-000038 | Pokemon Gold (Mars) [p1][!].nes | No bad/overdump label | `3293a57ee11089c8e3acf82cee6e184fa977385a65f6e437984b85e46b8e033e` | INCONCLUSIVE |
+| M0015-000038 | Pokemon Gold (Mars) [p1][!].nes | No bad/overdump label | `3293a57ee11089c8e3acf82cee6e184fa977385a65f6e437984b85e46b8e033e` | HARDWARE_INCOMPATIBLE |
 | M0015-000039 | ShangHai Tycoon (Unl).nes | No bad/overdump label | `ab9d6e19fe7ae5d455150c002de7819cbf4012048d8ba6e69029df1650820b63` | PASS |
 | M0015-000040 | Super Mario 4 (SMB1 Hack) [a3].nes | No bad/overdump label | `89bd600222a59dd5c89d073bf97bc9527e94eebf750ddc04c420a50d3f316aec` | PASS |
 | M0015-000041 | Super Pikachu (SMB1 Hack).nes | No bad/overdump label | `0d20ccbb1810765558cb0cff08e4af0145ec2bbd2b81b3537af106888c348935` | PASS |
-| M0015-000042 | SuporV20 (Unl).nes | No bad/overdump label | `cbf799de012ea596bd0e7955151fe28dd3b19ca5da70fbe3f36828aab14f4202` | INCONCLUSIVE |
-| M0015-000043 | Yuefei (Unl).nes | No bad/overdump label | `84d39ba74395ff55e066b5d338fde021c67178e0e616380ed20631b06dcc2ecc` | INCONCLUSIVE |
+| M0015-000042 | SuporV20 (Unl).nes | No bad/overdump label | `cbf799de012ea596bd0e7955151fe28dd3b19ca5da70fbe3f36828aab14f4202` | HARDWARE_INCOMPATIBLE |
+| M0015-000043 | Yuefei (Unl).nes | No bad/overdump label | `84d39ba74395ff55e066b5d338fde021c67178e0e616380ed20631b06dcc2ecc` | PASS |
 
 ### M0016
 
@@ -10003,7 +10016,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0016-000001 | Akuma-kun - Makai no Wana (J).nes | No bad/overdump label | `9219ae879765fafba2b10a3732209c5581f0c886676d564b17b5c901226fe17f` | PASS |
 | M0016-000002 | Akumajou Densetsu (J) [hM16].nes | No bad/overdump label | `f6e11aaf09032bb185d3a07715b36684dbfb4903e661d49451feda1b5f13c2d4` | PASS |
 | M0016-000003 | Akumajou Densetsu (J) [hM16][o1].nes | Overdump only | `d927e7bbb17dd7ddbbca8833a2b98060b92a5f21d053549f9938fe56898a7321` | PASS |
-| M0016-000004 | Chess v0.0 by Matrixz (PD).nes | No bad/overdump label | `716f4ed5ffdb48621c06b64c4c5f0bdf6ac3ec2a93282d05f015ab3cebfbbe44` | GRAPHICS_FAIL |
+| M0016-000004 | Chess v0.0 by Matrixz (PD).nes | No bad/overdump label | `716f4ed5ffdb48621c06b64c4c5f0bdf6ac3ec2a93282d05f015ab3cebfbbe44` | HARDWARE_INCOMPATIBLE |
 | M0016-000005 | Crayon Shin-Chan - Ora to Poi Poi (J) [T+Eng0.1_Alcy].nes | No bad/overdump label | `69df473ab8ff378be86f721bbc48cd68528da04977bc3119222bb36ac0a11432` | PASS |
 | M0016-000006 | Crayon Shin-Chan - Ora to Poi Poi (J) [b1].nes | Bad dump only | `07ecea348cfd879d512e94af55b1f4a312daed572e514323b97af1fcadd3ccc0` | PASS |
 | M0016-000007 | Crayon Shin-Chan - Ora to Poi Poi (J).nes | No bad/overdump label | `4b33db75d9e755bb685695f7a07ce6bdd441c0901ee5c63301faa841ab90bfd5` | PASS |
@@ -10020,8 +10033,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0016-000018 | Dragon Ball - Dai Maou Fukkatsu (J) [o1].nes | Overdump only | `1c79f2c4c8d398726778dc5929b7335235039f0e13a869d49f613695dc5f83f7` | PASS |
 | M0016-000019 | Dragon Ball - Dai Maou Fukkatsu (J) [t1].nes | No bad/overdump label | `0a7a65a3991bfabcdd1e34f05671ce5124c7103bb236b9f9c0ca738babb00b00` | PASS |
 | M0016-000020 | Dragon Ball - Dai Maou Fukkatsu (J).nes | No bad/overdump label | `6795f69d0aaa1228f0a32bc0fd2012511e89e5998f2980200ccdad7a9143b3fb` | PASS |
-| M0016-000021 | Dragon Ball - Shen Long no Nazo (J) [hM16].nes | No bad/overdump label | `dfbe3985897881eed2f0fe8fda5125fa8e145af90b34e3b8c368d5c98dbd8109` | INCONCLUSIVE |
-| M0016-000022 | Dragon Ball - Shen Long no Nazo (J) [hM16][b1].nes | Bad dump only | `4521db550afe394a4fd1fb10fd5b15b9cac6e864952a243f79464c18723ca745` | INCONCLUSIVE |
+| M0016-000021 | Dragon Ball - Shen Long no Nazo (J) [hM16].nes | No bad/overdump label | `dfbe3985897881eed2f0fe8fda5125fa8e145af90b34e3b8c368d5c98dbd8109` | HARDWARE_INCOMPATIBLE |
+| M0016-000022 | Dragon Ball - Shen Long no Nazo (J) [hM16][b1].nes | Bad dump only | `4521db550afe394a4fd1fb10fd5b15b9cac6e864952a243f79464c18723ca745` | HARDWARE_INCOMPATIBLE |
 | M0016-000023 | Dragon Ball - Shen Long no Nazo (J) [hM16][b2].nes | Bad dump only | `4ab776d088cb49a77fff405915476d376dd9a0e7898e38dd0521ceee47047162` | BAD_ROM |
 | M0016-000024 | Dragon Ball 3 - Gokuu Den (J) [T+Eng0.15_Dodgy].nes | No bad/overdump label | `dd278a052bae4074c71e8fd69b793d9ed8fec0b4b39795dc04410c0009ecf7cd` | PASS |
 | M0016-000025 | Dragon Ball 3 - Gokuu Den (J) [a1].nes | No bad/overdump label | `7d05f45311b3a10eb654b3afa1440213aadc291b143724a2acf5f7de46c4a6c1` | PASS |
@@ -10080,11 +10093,11 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 |---|---|---|---|---|
-| M0017-000001 | B00DaW's Pokemon Demo (PD).nes | No bad/overdump label | `05cc4623eaf9db0adfa1e11d8f4d7f70cebe6d0776782198c40f0b5b8c58f080` | INCONCLUSIVE |
+| M0017-000001 | B00DaW's Pokemon Demo (PD).nes | No bad/overdump label | `05cc4623eaf9db0adfa1e11d8f4d7f70cebe6d0776782198c40f0b5b8c58f080` | PASS |
 | M0017-000002 | Battle Fleet (J) [hFFE].nes | No bad/overdump label | `5869e33e97789c5b4da66163048cf230d8069f3059c54abbaca8b145abaf92fc` | PASS |
 | M0017-000003 | Battle Fleet (J) [hFFE][b1].nes | Bad dump only | `55d93ffc6e866edc76ce934853d712eeaf3cd9735ba7157b5981ef02577cce99` | PASS |
 | M0017-000004 | Battle Fleet (J) [hFFE][b2].nes | Bad dump only | `ccaeb1a90d918d7a082f56e131bfc80c9895d419c73840c987d744a616176ea9` | BAD_ROM |
-| M0017-000005 | Crawlin (PD) [b1].nes | Bad dump only | `3d2b711b83e50c4e54b3ca14d23e11e55f3d8296f5675c4310f5a67fb48dec71` | LOAD_FAIL |
+| M0017-000005 | Crawlin (PD) [b1].nes | Bad dump only | `3d2b711b83e50c4e54b3ca14d23e11e55f3d8296f5675c4310f5a67fb48dec71` | BAD_ROM |
 | M0017-000006 | Digital Devil Monogatari - Megami Tensei II (J) [hFFE].nes | No bad/overdump label | `f35a75f245c6e3aac632bacb861aec324630d80e361990d8a8551c87fedcd9d9` | PASS |
 | M0017-000007 | Digital Devil Monogatari - Megami Tensei II (J) [hFFE][b1].nes | Bad dump only | `7601c9fb449a38879a19a5777486c4f4a409a6c71d541d37abd1a90348015bf4` | BAD_ROM |
 | M0017-000008 | Doki! Doki! Yuuenchi (J) [hFFE].nes | No bad/overdump label | `f5cea9e62c5eb584b0e19ee08a87d684448fd64b38650d9329a656bca50802fb` | PASS |
@@ -10103,7 +10116,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0017-000021 | Famicom Jump II - Saikyou no 7 Nin (J) [hFFE][b1].nes | Bad dump only | `f344e692291ec597a2ef91caa3642728e47fc605216ab7802b732fc9682b7453` | BAD_ROM |
 | M0017-000022 | Ganbare Goemon Gaiden - Kieta Ougon Kiseru (J) [hM17].nes | No bad/overdump label | `ed9e9e94c58a8e6f29d039e7dae2b8dd5e2f49a99c69187fb7c0b6b4c1881b62` | PASS |
 | M0017-000023 | Gozonji - Yaji Kita Chin Douchuu (J) [hFFE].nes | No bad/overdump label | `fddbd7f317cb431bf453c067d14f30196290aedb4639f531679a4976ba686e01` | INCONCLUSIVE |
-| M0017-000024 | Jovial Race (Sachen) [b3].nes | Bad dump only | `1da88b542cce65aa48de8de9972e49daf37265af6e2a9f6bcd5b29fc17d54e4c` | INCONCLUSIVE |
+| M0017-000024 | Jovial Race (Sachen) [b3].nes | Bad dump only | `1da88b542cce65aa48de8de9972e49daf37265af6e2a9f6bcd5b29fc17d54e4c` | BAD_ROM |
 | M0017-000025 | Juvei Quest (J) [hFFE].nes | No bad/overdump label | `b4a652772e2cf9c962cd40391128cf5cccd752b082fb5b1a5c110321ff7fa783` | PASS |
 | M0017-000026 | Juvei Quest (J) [hFFE][b1].nes | Bad dump only | `12e0e7b2f2a600c5673a5ceb269c70f115a34c19e8f877fe12a9a82af6b4735d` | BAD_ROM |
 | M0017-000027 | Kaiketsu Yanchamaru 2 - Karakuri Land (J) [hFFE].nes | No bad/overdump label | `515d2f336c0473410bee26257eaec8b7d4224b01dce1c8e56e9706f31bf67f66` | PASS |
@@ -10115,7 +10128,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0017-000033 | Last Armageddon (J) [hFFE][p1].nes | No bad/overdump label | `7fc93c056426ca88524cb82adb65f771da24585018f8107dd3d4343a9cbf4a64` | PASS |
 | M0017-000034 | Parodius da! (J) [hFFE][p1].nes | No bad/overdump label | `04cfc955c37e278088a93a22fdd65cb1be51cae43c9e4aea5987d5ea5e94785f` | PASS |
 | M0017-000035 | Parodius da! (J) [hFFE][p1][b1].nes | Bad dump only | `47df969dd76e605d0c9b63259c64e637f7adafb9db18dc1c0a78792d1ca89fd1` | BAD_ROM |
-| M0017-000036 | Parodius da! (J) [hFFE][p1][b2].nes | Bad dump only | `afe35f6133baecc12bde6499d0b1ed9772a59be7e0e27f342395c527d3c480f3` | INCONCLUSIVE |
+| M0017-000036 | Parodius da! (J) [hFFE][p1][b2].nes | Bad dump only | `afe35f6133baecc12bde6499d0b1ed9772a59be7e0e27f342395c527d3c480f3` | PASS |
 | M0017-000037 | Parodius da! (J) [hFFE][p1][b3].nes | Bad dump only | `f529d671fd4258d2485fab0fdde1b811cca0a507475c7069e3f8aad518ab80fa` | BAD_ROM |
 | M0017-000038 | SD Gundam Gaiden - Knight Gundam Monogatari 2 - Hikari no Kishi (J) [hFFE][p1].nes | No bad/overdump label | `2989467e69530177bbfd1294e973f2232f78c1c2f9dcd6cab3f6371c6ffa28e1` | PASS |
 | M0017-000039 | Saiyuuki World 2 - Tenjoukai no Majin (J) [hFFE][p1].nes | No bad/overdump label | `415918a64ef2c0c3a0c98ee8eb84e50cbaec72b96ec2f27182f350a156976b26` | PASS |
@@ -10130,7 +10143,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0017-000048 | Top Gun - Dual Fighters (J) [hFFE][p1].nes | No bad/overdump label | `c07ed319a416b79fa84db776a7d445134b074cee327e0e18e4be5e85f2205a6d` | PASS |
 | M0017-000049 | Top Gun - Dual Fighters (J) [hFFE][p1][b1].nes | Bad dump only | `df81df665123656974cea9b7899ca5535e6c83720e582182a085efc9e60748cc` | BAD_ROM |
 | M0017-000050 | Top Gun - Dual Fighters (J) [hFFE][p1][o1].nes | Overdump only | `cf978b49e4ab17b284524a9b665521a5c46d5e48dd4525acdb8546c427ef4878` | PASS |
-| M0017-000051 | Wing of Madoola, The (J) [hFFE][t1].nes | No bad/overdump label | `497bd6e1132c09060a33383edcab8d6f206913032c005c26ad84e8cc4f999bbb` | INCONCLUSIVE |
+| M0017-000051 | Wing of Madoola, The (J) [hFFE][t1].nes | No bad/overdump label | `497bd6e1132c09060a33383edcab8d6f206913032c005c26ad84e8cc4f999bbb` | PASS |
 | M0017-000052 | Wing of Madoola, The (J) [hM02][t1].nes | No bad/overdump label | `fb656253104c8f0d3812951316d8adbbcd36eb3918b8f7feecf1c7fd6c463fc9` | PASS |
 | M0017-000053 | Yong Zhe Dou E Long - Dragon Quest IV (As).nes | No bad/overdump label | `cb2ce07e60e7fcbb1f801d1085e98cf106d55d07c044697298600946f6fa613d` | PASS |
 
@@ -10143,12 +10156,12 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0018-000003 | Jajamaru Gekimaden - Maboroshi no Kinmajou (J) [o1].nes | Overdump only | `f04a499138ae21ebbca44ca037a7e520773fc660e43b17e866c065ca9fcbf5ef` | PASS |
 | M0018-000004 | Jajamaru Gekimaden - Maboroshi no Kinmajou (J).nes | No bad/overdump label | `4a6f8d0a965de0278b03973ac9bdfabe6fd9a70fc947edf27fe26373c9ab6217` | PASS |
 | M0018-000005 | Lord of King, The (J).nes | No bad/overdump label | `2cdf03ba31916f76dc9af62f2ab969cd7e9a055a7788b8b65740e4ef400947bb` | PASS |
-| M0018-000006 | Magic John (J) [b2].nes | Bad dump only | `2abcdd20e9c657614da123c6d3bb1cc123ff4e022ad94d1bb8ae5698a8c8a6e4` | INCONCLUSIVE |
+| M0018-000006 | Magic John (J) [b2].nes | Bad dump only | `2abcdd20e9c657614da123c6d3bb1cc123ff4e022ad94d1bb8ae5698a8c8a6e4` | BAD_ROM |
 | M0018-000007 | Magic John (J).nes | No bad/overdump label | `f19fa9822d143a2c55f882f5408e45a70f72643d2de2f8f2e11cb4632df7164a` | PASS |
 | M0018-000008 | Mezase Top Pro - Green ni Kakeru Yume (J).nes | No bad/overdump label | `b2d9a88e4fa4bba09cbac6f86f03a3d5c8dc9aae595693f5b42e8af314071a6e` | PASS |
 | M0018-000009 | Moe Pro! '90 - Kandou Hen (J) [a1].nes | No bad/overdump label | `1a645b47ed9a0f3f0b7dddf66d96a7c60be0df0e1d9e97195ed9c77d8d26f645` | PASS |
-| M0018-000010 | Moe Pro! '90 - Kandou Hen (J) [b1].nes | Bad dump only | `2ca6d20f457e794d4e56643918ab513b3c17a115e17fb8d3b1d2021fdc893f01` | INCONCLUSIVE |
-| M0018-000011 | Moe Pro! '90 - Kandou Hen (J) [b2].nes | Bad dump only | `b6c6f22c1171e3937e76a4708d1d9fdf1a768691ff568c331fed2d02dcbe85ab` | INCONCLUSIVE |
+| M0018-000010 | Moe Pro! '90 - Kandou Hen (J) [b1].nes | Bad dump only | `2ca6d20f457e794d4e56643918ab513b3c17a115e17fb8d3b1d2021fdc893f01` | BAD_ROM |
+| M0018-000011 | Moe Pro! '90 - Kandou Hen (J) [b2].nes | Bad dump only | `b6c6f22c1171e3937e76a4708d1d9fdf1a768691ff568c331fed2d02dcbe85ab` | BAD_ROM |
 | M0018-000012 | Moe Pro! '90 - Kandou Hen (J) [o1].nes | Overdump only | `8cf71a02ccb01de0ff98a3694cdc1f492f444e0292574ca98894a532bedd36bc` | PASS |
 | M0018-000013 | Moe Pro! '90 - Kandou Hen (J).nes | No bad/overdump label | `855be5342aaf595f3f9b23640faa5c9b0a55573e9d57e706366240b0b34fe57c` | PASS |
 | M0018-000014 | Moe Pro! - Saikyou Hen (J) [b1].nes | Bad dump only | `3de54ea8f33a34d156309bc59016fdaffae0e697e334ed615cb80f67081e1d5c` | PASS |
@@ -10157,7 +10170,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0018-000017 | Ninja Jajamaru - Ginga Daisakusen (J) [T+Eng1.00_HTI].nes | No bad/overdump label | `f5a5fa4f6dc50d3035afa5ea3ea37d3febfde5790dbf16857c99129610c6666b` | PASS |
 | M0018-000018 | Ninja Jajamaru - Ginga Daisakusen (J) [b1].nes | Bad dump only | `33f744f065eddf045a6193b9b8c5a8570a601e6f04c8911241567a23f9a2b9ed` | PASS |
 | M0018-000019 | Ninja Jajamaru - Ginga Daisakusen (J) [b1][o1].nes | Both labels | `f6add1c69b88171a4903f8bee034a73ebc6c3c4433dcd6b047b8016477f910bc` | PASS |
-| M0018-000020 | Ninja Jajamaru - Ginga Daisakusen (J) [b2].nes | Bad dump only | `f0728dd336b2af7698f92c33e484a006c2c775af0defcc6c32414a20acb27848` | INCONCLUSIVE |
+| M0018-000020 | Ninja Jajamaru - Ginga Daisakusen (J) [b2].nes | Bad dump only | `f0728dd336b2af7698f92c33e484a006c2c775af0defcc6c32414a20acb27848` | BAD_ROM |
 | M0018-000021 | Ninja Jajamaru - Ginga Daisakusen (J).nes | No bad/overdump label | `f0c927351c18cc03faf4b4369ad3c6c7f3466f266eb528b6ab8cea1593bfa2ed` | PASS |
 | M0018-000022 | Pizza Pop! (J) [o1].nes | Overdump only | `df5779267f553eced00d80d755e8034f39d437691b1b93a500157d87adb05c77` | PASS |
 | M0018-000023 | Pizza Pop! (J).nes | No bad/overdump label | `91768d74a25a87efdee9e7c5fc963580a50f06c241ae522e335d731a4d4ea389` | PASS |
@@ -10222,13 +10235,13 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0019-000046 | Juvei Quest (J) [o1].nes | Overdump only | `64fc322638c8bab1238ee7248fb9415d06b4e6d86bd1bf06a168b5057d5dcefc` | PASS |
 | M0019-000047 | Juvei Quest (J).nes | No bad/overdump label | `7b84725f5946d98ae38a2d21e52470ba9c3735b4b1d8102070c436762f240268` | PASS |
 | M0019-000048 | Kaijuu Monogatari (J).nes | No bad/overdump label | `6582a2395c02486493369af10f690205dcd9fd41f59f6522d76b05c52105752d` | PASS |
-| M0019-000049 | Kaiketsu Yanchamaru 3 - Taiketsu! Zouringen (J) [hM19NESTicle].nes | No bad/overdump label | `7d8476bb23d25bf622c59732d56615bce2bf09645d5b6fb1802aff265153ba92` | INCONCLUSIVE |
-| M0019-000050 | Kaiketsu Yanchamaru 3 - Taiketsu! Zouringen (J) [hM19].nes | No bad/overdump label | `03460c35786af8bbf9ff3bba82dbf356e1439ab3b15b2a04b38b3f20c111c5fb` | INCONCLUSIVE |
-| M0019-000051 | Kaiketsu Yanchamaru 3 - Taiketsu! Zouringen (J) [hM19][T+Por].nes | No bad/overdump label | `0ce992b0d932cf30bd6fcad3a3239c8cf81c17a435608e9c4948a8a78ac5a65a` | INCONCLUSIVE |
+| M0019-000049 | Kaiketsu Yanchamaru 3 - Taiketsu! Zouringen (J) [hM19NESTicle].nes | No bad/overdump label | `7d8476bb23d25bf622c59732d56615bce2bf09645d5b6fb1802aff265153ba92` | BAD_ROM |
+| M0019-000050 | Kaiketsu Yanchamaru 3 - Taiketsu! Zouringen (J) [hM19].nes | No bad/overdump label | `03460c35786af8bbf9ff3bba82dbf356e1439ab3b15b2a04b38b3f20c111c5fb` | BAD_ROM |
+| M0019-000051 | Kaiketsu Yanchamaru 3 - Taiketsu! Zouringen (J) [hM19][T+Por].nes | No bad/overdump label | `0ce992b0d932cf30bd6fcad3a3239c8cf81c17a435608e9c4948a8a78ac5a65a` | BAD_ROM |
 | M0019-000052 | King of Kings (J).nes | No bad/overdump label | `40cbc810f8355ef81af0982f55d00072f5c5f472b629a86502e2da4e583a28e3` | PASS |
 | M0019-000053 | Mappy Kids (J) [o1].nes | Overdump only | `b2966f96be1090c50d47e5a99186c5ccc2e0a588df0924941f2ddac414e4e0e1` | PASS |
 | M0019-000054 | Mappy Kids (J).nes | No bad/overdump label | `88050b866338a735afb34cfdc8aaf434aab7689f19822ddd7493177a0ff88b95` | PASS |
-| M0019-000055 | Mindseeker (J) [a1].nes | No bad/overdump label | `5ab8b0d332f9e96d0c02e254629082fa9f92fc3f4d3e6dd800b7d0399d9946a8` | INCONCLUSIVE |
+| M0019-000055 | Mindseeker (J) [a1].nes | No bad/overdump label | `5ab8b0d332f9e96d0c02e254629082fa9f92fc3f4d3e6dd800b7d0399d9946a8` | BAD_ROM |
 | M0019-000056 | Mindseeker (J) [b1].nes | Bad dump only | `13be917a26f3de33e398cef068e7d020b953d409eeec73aec55158d9da451f97` | BAD_ROM |
 | M0019-000057 | Mindseeker (J).nes | No bad/overdump label | `a218ce12d4a59aece332df2190e3252e3fae294a2ebc201662bc53dd9648460a` | PASS |
 | M0019-000058 | Namco Classic (J) [o1].nes | Overdump only | `7ed4d9d99493962c3b67fdfbf32e7781f3ab5691a675fcbe43282d44c2b8e357` | PASS |
@@ -10244,7 +10257,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0019-000068 | Sangokushi 2 - Haou no Tairiku (J) [T+Chi(big5)][b1].nes | Bad dump only | `0586b01ee3835c92a398f5dfeea1318e022f588a7788d6adbb053e09ec597786` | PASS |
 | M0019-000069 | Sangokushi 2 - Haou no Tairiku (J) [T+Chi(rip)][b1].nes | Bad dump only | `dae720fbf90c2d028a660b6bb66afcef33a129b7b3d08ab8db7cb76162b1c526` | PASS |
 | M0019-000070 | Sangokushi 2 - Haou no Tairiku (J) [a1].nes | No bad/overdump label | `26c8d921ff5c208191f136480bcd8d7e89c2e4ed40a0ac7b51482bcb52fe2b82` | PASS |
-| M0019-000071 | Sangokushi 2 - Haou no Tairiku (J) [b1].nes | Bad dump only | `5a2322e24a348f60b1fe1a6f18a69cbdaf359fd06d3971f9c3086ea4c8837db7` | INCONCLUSIVE |
+| M0019-000071 | Sangokushi 2 - Haou no Tairiku (J) [b1].nes | Bad dump only | `5a2322e24a348f60b1fe1a6f18a69cbdaf359fd06d3971f9c3086ea4c8837db7` | BAD_ROM |
 | M0019-000072 | Sangokushi 2 - Haou no Tairiku (J) [o1].nes | Overdump only | `7885adde7ef60ab56c1ec4adf283766af966ba93049f601e737f23feb78d786f` | PASS |
 | M0019-000073 | Sangokushi 2 - Haou no Tairiku (J).nes | No bad/overdump label | `8e7b722e63cc06bfd0e29eb703df10a581500a595607f934789491c57cb7d85e` | PASS |
 | M0019-000074 | Sangokushi 2 - Haou no Tairiku - Lau Edition (Hack) [o1].nes | Overdump only | `a94e0e0b2e54b11b9b4de16832db57255a025aac23d392016e73cb185d05f9c3` | PASS |
@@ -10264,7 +10277,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0019-000088 | Wagyan Land 2 (J).nes | No bad/overdump label | `9f341b4d3ce0eb866eed7d381238d06c318a0144c3edc09d29cdcb506ca15485` | PASS |
 | M0019-000089 | Wagyan Land 3 (J) [b1].nes | Bad dump only | `15582f19b2744bf28242e99547f98816f0354702512246d3c90b34eadef9e264` | PASS |
 | M0019-000090 | Wagyan Land 3 (J) [b2].nes | Bad dump only | `28c4b895be4e074c5977816468b2116ffc16f67d3c9251220434bef61a55549f` | BAD_ROM |
-| M0019-000091 | Wagyan Land 3 (J) [b3].nes | Bad dump only | `32e0ac6ca3b91f6339054ff4ca3866b57e8fefac82327d936e1771cdf1c044d0` | LOAD_FAIL |
+| M0019-000091 | Wagyan Land 3 (J) [b3].nes | Bad dump only | `32e0ac6ca3b91f6339054ff4ca3866b57e8fefac82327d936e1771cdf1c044d0` | BAD_ROM |
 | M0019-000092 | Wagyan Land 3 (J) [b4].nes | Bad dump only | `4ce46ccb31ced918dfb04965d3d82ca9c2ec7a2d2440a6b185553fb049f222bb` | BAD_ROM |
 | M0019-000093 | Wagyan Land 3 (J) [b5].nes | Bad dump only | `8a327a10932e3c9d1639056fb6baabe0f0ac7ff1f4193884a41be322bc72ba20` | PASS |
 | M0019-000094 | Wagyan Land 3 (J) [b6].nes | Bad dump only | `1be4c11a691a484b8710660f8c8fc25bd7ba3e802168d391ce0da7effda88e01` | PASS |
@@ -10288,15 +10301,15 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 |---|---|---|---|---|
 | M0021-000001 | Ganbare Goemon Gaiden - Kieta Ougon Kiseru (J) [b6].nes | Bad dump only | `69f5da6d3b45fe49ef76cfa76f422a1b5daedbc27b8cb2fac7585c5486fd5a5c` | PASS |
 | M0021-000002 | Ganbare Goemon Gaiden 2 - Tenka no Zaihou (J) [b1].nes | Bad dump only | `99f99b4d3bb19b1e5ecc0458d842b665a88373c562a8486529b7ef102918e46e` | PASS |
-| M0021-000003 | Ganbare Goemon Gaiden 2 - Tenka no Zaihou (J) [b2].nes | Bad dump only | `4a06cc7d27d0357acb1d1cea00cb9e0eca3431508fbf604c73bf0bbc3976c367` | INCONCLUSIVE |
-| M0021-000004 | Ganbare Goemon Gaiden 2 - Tenka no Zaihou (J) [b3].nes | Bad dump only | `c47c9595e64923fe4cf390432c0922706c18fd2d0c7550354886cd9cb4d316c1` | INCONCLUSIVE |
+| M0021-000003 | Ganbare Goemon Gaiden 2 - Tenka no Zaihou (J) [b2].nes | Bad dump only | `4a06cc7d27d0357acb1d1cea00cb9e0eca3431508fbf604c73bf0bbc3976c367` | BAD_ROM |
+| M0021-000004 | Ganbare Goemon Gaiden 2 - Tenka no Zaihou (J) [b3].nes | Bad dump only | `c47c9595e64923fe4cf390432c0922706c18fd2d0c7550354886cd9cb4d316c1` | BAD_ROM |
 | M0021-000005 | Ganbare Goemon Gaiden 2 - Tenka no Zaihou (J) [b4].nes | Bad dump only | `16c6a97d2ba5eb216eb55a5ce1c6e4b229415bc37532b02a1fc8f0fdedd4bd1b` | PASS |
 | M0021-000006 | Ganbare Goemon Gaiden 2 - Tenka no Zaihou (J) [o1].nes | Overdump only | `1d46e7137bbf0745ec09ad01cb4aee96b26d0041473e67beb0a92128410a9dd7` | PASS |
 | M0021-000007 | Ganbare Goemon Gaiden 2 - Tenka no Zaihou (J).nes | No bad/overdump label | `fcf434724ae95193744ef203e66d742b69717767c117e05b12836e63ab572ff1` | PASS |
 | M0021-000008 | Wai Wai World 2 - SOS!! Paseri Jou (J) [T+Eng1.01_Vice].nes | No bad/overdump label | `071c24a9f6ef97738e89b77ae405c432c4485c31f07c2ed6741adbcbb6651081` | PASS |
-| M0021-000009 | Wai Wai World 2 - SOS!! Paseri Jou (J) [T+Eng100%].nes | No bad/overdump label | `49771d5d5e9083c1baf584b3aac95d5e9eda943c51abdba22f0cd3ac5fa77b3b` | INCONCLUSIVE |
+| M0021-000009 | Wai Wai World 2 - SOS!! Paseri Jou (J) [T+Eng100%].nes | No bad/overdump label | `49771d5d5e9083c1baf584b3aac95d5e9eda943c51abdba22f0cd3ac5fa77b3b` | BAD_ROM |
 | M0021-000010 | Wai Wai World 2 - SOS!! Paseri Jou (J) [T-Eng1.00_Vice].nes | No bad/overdump label | `e16d8634b9943509b44b4cad9037ec96ddad30b6e5f8fae00787f46f5a70ed02` | PASS |
-| M0021-000011 | Wai Wai World 2 - SOS!! Paseri Jou (J) [a1].nes | No bad/overdump label | `81b5e50a4a7e1d66be8abf4242582982a8276cced0273028a87f0475ffe10291` | INCONCLUSIVE |
+| M0021-000011 | Wai Wai World 2 - SOS!! Paseri Jou (J) [a1].nes | No bad/overdump label | `81b5e50a4a7e1d66be8abf4242582982a8276cced0273028a87f0475ffe10291` | BAD_ROM |
 | M0021-000012 | Wai Wai World 2 - SOS!! Paseri Jou (J) [b1].nes | Bad dump only | `b48e3668a81b6efadc7b6f15d99b7323f6ab98e1a0c92133688298fb05163bc6` | PASS |
 | M0021-000013 | Wai Wai World 2 - SOS!! Paseri Jou (J) [b2].nes | Bad dump only | `39d486c10dcd185bd718e92bdc21af9a225379cde3b0365bc5b8df7c65740616` | PASS |
 | M0021-000014 | Wai Wai World 2 - SOS!! Paseri Jou (J) [o1][T-Eng1.00_Vice].nes | Overdump only | `e3a721eb3f7a3e7db3d663f93c0cf5a915c509be946948c661acacd5533a04d5` | PASS |
@@ -10310,7 +10323,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0022-000002 | Ganbare Goemon Gaiden - Kieta Ougon Kiseru (J) [b4].nes | Bad dump only | `6988db9ad5eb55f1ae0e2d917a5eab89b609675fd9aadc126bcd203cc9f704de` | PASS |
 | M0022-000003 | Ganbare Pennant Race! (J).nes | No bad/overdump label | `5efe8f930d8f052787d128fba032438d1905db7de36e29c79a0f4475ce2db3e9` | PASS |
 | M0022-000004 | TwinBee 3 - Poko Poko Dai Maou (J) [T+Eng1.02_Demiforce].nes | No bad/overdump label | `eef12f9fe27db34804beb38fe6cf822e55ce69947edcc4a3615b0a512c20fad0` | PASS |
-| M0022-000005 | TwinBee 3 - Poko Poko Dai Maou (J) [T+Eng1.02_Demiforce][b1].nes | Bad dump only | `0768ab13b4836e992a19182918b2dc71ee6c397bbf01fa47e80c588a6f5a33a0` | INCONCLUSIVE |
+| M0022-000005 | TwinBee 3 - Poko Poko Dai Maou (J) [T+Eng1.02_Demiforce][b1].nes | Bad dump only | `0768ab13b4836e992a19182918b2dc71ee6c397bbf01fa47e80c588a6f5a33a0` | BAD_ROM |
 | M0022-000006 | TwinBee 3 - Poko Poko Dai Maou (J) [T+Eng1.02_Demiforce][b2].nes | Bad dump only | `562e84d73626c8ccc6dde56947b51e3b4deb7f5b6ef80de76406c1dbef5940af` | BAD_ROM |
 | M0022-000007 | TwinBee 3 - Poko Poko Dai Maou (J) [o1].nes | Overdump only | `73e235c42f954bd256e7bbcce0e603f7a7a4efd88d52927b8ae390c97c8a6f0d` | PASS |
 | M0022-000008 | TwinBee 3 - Poko Poko Dai Maou (J) [o1][T+Eng1.02_Demiforce].nes | Overdump only | `a84d9e863c52e2ab97aac7dec62c78f4ab6224de2f07743dbfcf5ad2252e96c9` | PASS |
@@ -10460,7 +10473,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0033-000004 | Akira (J) [o1].nes | Overdump only | `861362280ede234f2104226a8497747bcfb36ecc4c37fc57c9e6096d72a0a202` | PASS |
 | M0033-000005 | Akira (J).nes | No bad/overdump label | `76bded7071d0f5d295ee97c0a73cb724c4c096d141b18533e3ffccd6e498c177` | PASS |
 | M0033-000006 | Bakushou!! Jinsei Gekijou (J) [b1].nes | Bad dump only | `ce8e7820e88549966d15f8839f07146a12f8f3442b092c91bb39e647d8347211` | PASS |
-| M0033-000007 | Bakushou!! Jinsei Gekijou (J) [b2].nes | Bad dump only | `7d0d3de329b4f4402ca2e969d0ec0d366887227b3f837f11087577d70cf97c23` | INCONCLUSIVE |
+| M0033-000007 | Bakushou!! Jinsei Gekijou (J) [b2].nes | Bad dump only | `7d0d3de329b4f4402ca2e969d0ec0d366887227b3f837f11087577d70cf97c23` | BAD_ROM |
 | M0033-000008 | Bakushou!! Jinsei Gekijou (J) [b3].nes | Bad dump only | `fb2c206011c4d2834136b795981d14493f962bd12bfe46022ae8262010d5228b` | PASS |
 | M0033-000009 | Bakushou!! Jinsei Gekijou (J) [b4].nes | Bad dump only | `7b895440ab6e4f1fb11d07060fa4696f2db4648b9e619c7b031f45b47b160459` | BAD_ROM |
 | M0033-000010 | Bakushou!! Jinsei Gekijou (J) [o1].nes | Overdump only | `2e10e9a1b33277ed46c8023a4e9b1f13705926d4f1acf1d6b9e98ed73e60aff3` | PASS |
@@ -10499,8 +10512,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 |---|---|---|---|---|
 | M0034-000001 | 3-D Battles of World Runner, The (U) [hM34].nes | No bad/overdump label | `9daf9a48cece6f91c94107955904822cc9127cc700306b44022148a7aaefde73` | PASS |
 | M0034-000002 | 3-D Battles of World Runner, The (U) [hM34][b1].nes | Bad dump only | `c0e554fe5db4102d739f9384cca4348d88ccb41a17dc26e0da55b647469be727` | PASS |
-| M0034-000003 | Bio Senshi Dan - Increaser Tono Tatakai (J) [hM34].nes | No bad/overdump label | `27bdd982d99250f7ec8f46f66b6912368239cfcae8413e5bcb14b594124c7887` | INCONCLUSIVE |
-| M0034-000004 | Darkseed (Unl).nes | No bad/overdump label | `c79d6268a31ad0291a4d9af947b45dfe4eede9a62960a33f34565716ee75ab66` | INCONCLUSIVE |
+| M0034-000003 | Bio Senshi Dan - Increaser Tono Tatakai (J) [hM34].nes | No bad/overdump label | `27bdd982d99250f7ec8f46f66b6912368239cfcae8413e5bcb14b594124c7887` | HARDWARE_INCOMPATIBLE |
+| M0034-000004 | Darkseed (Unl).nes | No bad/overdump label | `c79d6268a31ad0291a4d9af947b45dfe4eede9a62960a33f34565716ee75ab66` | PASS |
 | M0034-000005 | Deadly Towers (U) [o1].nes | Overdump only | `5385483b5a00e288abe6c497e13adcbc2197d57f1f559049e4356292e6697abc` | PASS |
 | M0034-000006 | Deadly Towers (U).nes | No bad/overdump label | `7d508c367728115333b2463059e72365412f4c5897ab424eea39ffa4b8f740a4` | PASS |
 | M0034-000007 | Dragon Ball - Shen Long no Nazo (J) [hM34].nes | No bad/overdump label | `82f61141da31088645f5fc488b78da0a4010464a38aad95ea10372e36e2a6e94` | PASS |
@@ -10532,7 +10545,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0034-000033 | Mississippi Satsujin Jiken (J) [hM34][a1].nes | No bad/overdump label | `1f06aa279a32df55c12f387f78999bbe3d6282266bd2d4ab5831ff20e0c41d31` | PASS |
 | M0034-000034 | SD Gundam - Gachapon Senshi 2 - Capsule Senki (J) [a1].nes | No bad/overdump label | `445445842dcdc06ce63182d93a1775e3c368938863cc2237a392ba7db4cf73d7` | PASS |
 | M0034-000035 | Takahashi Meijin no Bugutte Honey (J) [hM34].nes | No bad/overdump label | `b246d2ac54564b35765a6ac2153c78104d1a479ede6b9750dcc593613754acb7` | PASS |
-| M0034-000036 | Titanic 1812 (As) [p1].nes | No bad/overdump label | `1fecfcf15257496c2b052be4dc127b2d1c41995357b8b3252b91cbfa5a5479d0` | INCONCLUSIVE |
+| M0034-000036 | Titanic 1812 (As) [p1].nes | No bad/overdump label | `1fecfcf15257496c2b052be4dc127b2d1c41995357b8b3252b91cbfa5a5479d0` | PASS |
 
 ### M0041
 
@@ -10634,7 +10647,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 |---|---|---|---|---|
-| M0057-000001 | 54-in-1 (Game Star - GK-54) [p1][!].nes | No bad/overdump label | `b51070a33d520d847a4f725c086e25d4e0797b23a50fb0d1adc24bbc19157222` | INCONCLUSIVE |
+| M0057-000001 | 54-in-1 (Game Star - GK-54) [p1][!].nes | No bad/overdump label | `b51070a33d520d847a4f725c086e25d4e0797b23a50fb0d1adc24bbc19157222` | PASS |
 | M0057-000002 | 6-in-1 (Game Star - GK-L01A) [p1][!].nes | No bad/overdump label | `8aa10f3e5c4a71e77ac8cb377293cec5ccbe2c1f90fb07e6f2ed81f1961c2e91` | PASS |
 | M0057-000003 | 6-in-1 (SuperGK-L02A) [p1][!].nes | No bad/overdump label | `65553d20ef341c7d992de097357f55ce981d70906a8acd8049b45c1ba4d0261f` | PASS |
 | M0057-000004 | GK-47-in-1 [p1].nes | No bad/overdump label | `2ac263f2dd3dcb08e6310b0d21ec70cedc00615e4bd1a326e720e09f9f230826` | PASS |
@@ -10670,8 +10683,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 |---|---|---|---|---|
 | M0064-000001 | Castlevania II - Simon's Quest (U) [ba].nes | Bad dump only | `eba9fed810af35d17c487527343d5cbec1af7d2a70d27d7787e8e7459a52675b` | BAD_ROM |
-| M0064-000002 | Darkwing Duck (U) [b2].nes | Bad dump only | `c2edcc379e40b6ff998805ffb0880cd9d284907145665af0a58db18f8ab30ed0` | INCONCLUSIVE |
-| M0064-000003 | Darkwing Duck (U) [b4].nes | Bad dump only | `c5639eb77d10318c7b71282854e8580d49844c90d641e1ea7c1de97248167c6e` | INCONCLUSIVE |
+| M0064-000002 | Darkwing Duck (U) [b2].nes | Bad dump only | `c2edcc379e40b6ff998805ffb0880cd9d284907145665af0a58db18f8ab30ed0` | BAD_ROM |
+| M0064-000003 | Darkwing Duck (U) [b4].nes | Bad dump only | `c5639eb77d10318c7b71282854e8580d49844c90d641e1ea7c1de97248167c6e` | BAD_ROM |
 | M0064-000004 | Dig Dug II (J) [!].nes | No bad/overdump label | `2d6944df641385cef46501d9594f3cec85e5029ad17355f9465470aac8a43744` | PASS |
 | M0064-000005 | Golf (VS) [b1].nes | Bad dump only | `abd6da0ff5890c541761ed360def348d8bc997eaf016dc2e6fef4640800855da` | PASS |
 | M0064-000006 | Klax (U) [o1].nes | Overdump only | `85051b9a0988d290dfc82d09133044689452e61063972ef4792a766347c4631f` | PASS |
@@ -10683,8 +10696,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0064-000012 | Mario Different Levels (SMB1 Hack) [a4].nes | No bad/overdump label | `620958575ebfa10ca9273e8f6d921fc6e4d13145d5ac98643e96b3b90884e96f` | BAD_ROM |
 | M0064-000013 | Mario Open Golf (J) [b2].nes | Bad dump only | `2e3bc70863c412214347313be047d6d335eece681a60ae0efa6859cf2ff7827f` | BAD_ROM |
 | M0064-000014 | Motor (Excitebike Hack).nes | No bad/overdump label | `c1e733462b6213d002ed9994b8c039a089dc5c51e9c010d8b4082e1f99bf9fdd` | PASS |
-| M0064-000015 | Ninja Hattori Kun (J) [b2].nes | Bad dump only | `b969b84e8cf843eb8bbfd393c331bab1a9e101b8dd0a0ac13c2dc2c535f8c162` | LOAD_FAIL |
-| M0064-000016 | Peach's Nightmare - No Mercy (Beta) (SMB1 Hack).nes | No bad/overdump label | `034b6dc9d814f397b15f207bbf820f6bf856933e1575c9e3633091b43e0a4180` | INCONCLUSIVE |
+| M0064-000015 | Ninja Hattori Kun (J) [b2].nes | Bad dump only | `b969b84e8cf843eb8bbfd393c331bab1a9e101b8dd0a0ac13c2dc2c535f8c162` | BAD_ROM |
+| M0064-000016 | Peach's Nightmare - No Mercy (Beta) (SMB1 Hack).nes | No bad/overdump label | `034b6dc9d814f397b15f207bbf820f6bf856933e1575c9e3633091b43e0a4180` | PASS |
 | M0064-000017 | Punch-Out!! (U) [o2].nes | Overdump only | `b6db624ed168c9f46191066dfb2925a90e088abf3ead53ab64cfbcb7734b4cf3` | PASS |
 | M0064-000018 | Rumble and Frenzy (Mario Bros Hack) [o1].nes | Overdump only | `232f41bde6ae6a64f4ae585ace0609356846b9be13a2d365084b793df652afaf` | PASS |
 | M0064-000019 | Shinobi (U) [b1].nes | Bad dump only | `ed8d2fb23aa6daae877d80f08854d4bc21bcb85b89cacd3e10781f85c1846e86` | PASS |
@@ -10695,8 +10708,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0064-000024 | Skull & Crossbones (U) [o1].nes | Overdump only | `c0dc2e4c4ed996698f0e2b3a72b5c3436d75cfc3cbd00873c47eae9814895d78` | PASS |
 | M0064-000025 | Skull & Crossbones (U).nes | No bad/overdump label | `bbbeb7f12bf3e5afaed78008d817fdd1f1fd29622e0ada1a935946c9a656d120` | PASS |
 | M0064-000026 | Super KKK Bros (SMB1 Hack) [a1].nes | No bad/overdump label | `3f1fbb1656cc2ea95c9670d809a87ed2f201ee9aeb2ce80a6170b4a6fd16b136` | PASS |
-| M0064-000027 | Volguard II (J) [b1].nes | Bad dump only | `7782daadd65ca04e7b6d4a5b76938fbb7f6381464519cff6540d63aa941745d8` | INCONCLUSIVE |
-| M0064-000028 | Volleyball (U) [b1].nes | Bad dump only | `3132a40970303651a21747e3d4ae6ab019c4a0d5e7e68ceb60cbbe501a9a7a02` | INCONCLUSIVE |
+| M0064-000027 | Volguard II (J) [b1].nes | Bad dump only | `7782daadd65ca04e7b6d4a5b76938fbb7f6381464519cff6540d63aa941745d8` | BAD_ROM |
+| M0064-000028 | Volleyball (U) [b1].nes | Bad dump only | `3132a40970303651a21747e3d4ae6ab019c4a0d5e7e68ceb60cbbe501a9a7a02` | BAD_ROM |
 
 ### M0065
 
@@ -10711,28 +10724,28 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0065-000007 | Daiku no Gen San 2 - Akage no Dan no Gyakushuu (J) [o1].nes | Overdump only | `e158374b633ceb9a7dfc335c95e76c2c18e5225615d062417fe083e94df30062` | PASS |
 | M0065-000008 | Daiku no Gen San 2 - Akage no Dan no Gyakushuu (J).nes | No bad/overdump label | `277810771a7fc71630b4e50ceab9662ef30ecf7c5ef732c2f1dc3c4cc66eff86` | PASS |
 | M0065-000009 | Golf Grand Slam (U) [b3].nes | Bad dump only | `7bfbe9e47e1d0b98029e953968c83035ac0c47d62b7ae40205244f844185b4cd` | PASS |
-| M0065-000010 | Guerrilla War (U) [b1].nes | Bad dump only | `dd564b2ac496839d997e36387d0da60b1a8ebdfbd670acc50144dacc15ccfeb1` | INCONCLUSIVE |
+| M0065-000010 | Guerrilla War (U) [b1].nes | Bad dump only | `dd564b2ac496839d997e36387d0da60b1a8ebdfbd670acc50144dacc15ccfeb1` | PASS |
 | M0065-000011 | Kaiketsu Yanchamaru 3 - Taiketsu! Zouringen (J) [T+Eng1.00_Suicidal].nes | No bad/overdump label | `9f3fbc3c305e08131674148809c85a100cf5093b3b8729dccc2e285152c0c95f` | PASS |
 | M0065-000012 | Kaiketsu Yanchamaru 3 - Taiketsu! Zouringen (J) [b1].nes | Bad dump only | `6e5e866f50aea6a90d299399fe9a804b54e99035087cc6b1a056f9050563b5f2` | PASS |
 | M0065-000013 | Kaiketsu Yanchamaru 3 - Taiketsu! Zouringen (J).nes | No bad/overdump label | `462cec366e3bbbae173e317a658df9f28399a4f6bbf08a0b40c04467f113f2a4` | PASS |
 | M0065-000014 | Knight Rider (U) [b4].nes | Bad dump only | `7b0b7fff8203605264b7ac62b9e3686b5ec98892c5237cfdfd43760f3318a369` | PASS |
-| M0065-000015 | Muppet Adventure - Chaos at the Carnival (U) [b3].nes | Bad dump only | `55ccff9147e8842e5d51c41030fa0fca7c1e36797827f75e27bad07da99469f9` | INCONCLUSIVE |
+| M0065-000015 | Muppet Adventure - Chaos at the Carnival (U) [b3].nes | Bad dump only | `55ccff9147e8842e5d51c41030fa0fca7c1e36797827f75e27bad07da99469f9` | PASS |
 | M0065-000016 | Nazi Dr. Mario (Dr. Mario Hack) [o1].nes | Overdump only | `bc32c74871a18f3f8a883158c4aa57ab06331f7099eef0f20239fc211d6b1246` | PASS |
 | M0065-000017 | Orb 3D (U) [b1].nes | Bad dump only | `4507a0a3284c4cc213e29a3d47ade7a2698db3d1dfb728b7c00d00ff4d5884ae` | PASS |
 | M0065-000018 | Orb 3D (U) [b3].nes | Bad dump only | `b6619323f62e6ed592cfb946edeb319e9b04b751e9dc9f750109d3e1dfd2e443` | PASS |
-| M0065-000019 | Phantom Fighter (U) [b3].nes | Bad dump only | `cf05b20f701c9e85abc421976114e9d96a2c2f5ee095fb7e834182606b974e32` | INCONCLUSIVE |
+| M0065-000019 | Phantom Fighter (U) [b3].nes | Bad dump only | `cf05b20f701c9e85abc421976114e9d96a2c2f5ee095fb7e834182606b974e32` | PASS |
 | M0065-000020 | Pictionary (U) [b1].nes | Bad dump only | `252dc02e859c651f94b7002dd22f7b6f79a3e91863eb1235e814e07b8ba76b22` | PASS |
 | M0065-000021 | RoadBlasters (U) [b3].nes | Bad dump only | `b24aac414f718e196b2ad884ab31872729078b0603dc02bb41109d859edbd491` | PASS |
-| M0065-000022 | Skate or Die 2 - The Search for Double Trouble (U) [b5].nes | Bad dump only | `92bb938e5d5a11d7c2d19c2063a8ee34295e3ceb82380c65d9a9294cfc3e2e6e` | INCONCLUSIVE |
+| M0065-000022 | Skate or Die 2 - The Search for Double Trouble (U) [b5].nes | Bad dump only | `92bb938e5d5a11d7c2d19c2063a8ee34295e3ceb82380c65d9a9294cfc3e2e6e` | BAD_ROM |
 | M0065-000023 | Sky Kid (U) [b1].nes | Bad dump only | `ec74f83d402662d2b4a5242ab81a92447d7ee52504a908789b2e45ddff81b336` | PASS |
 | M0065-000024 | Snoopy's Silly Sports Spectacular (U) [b1].nes | Bad dump only | `fa4e0b569b87f1ff70697b75341ee7fea9b3bc057145758dd3e677f3225d848f` | PASS |
 | M0065-000025 | Spartan X 2 (J) [T+Eng7Mar2003_Abstract Crouton Productions].nes | No bad/overdump label | `6df0201116e20a90e5f2a4b072a48b14a1fd3a0600696a13e49245a5388d55f3` | PASS |
 | M0065-000026 | Spartan X 2 (J) [b1].nes | Bad dump only | `109d8ebc962c1991730d51969f68b48b176dad9ce57bb2ef5cfeb5b423b28d73` | PASS |
 | M0065-000027 | Spartan X 2 (J).nes | No bad/overdump label | `386dd9ba05980b8097dcb6289519ef22cbf41d25dab24289e504bbea2c35f665` | PASS |
 | M0065-000028 | Track & Field 2 (U) [b2].nes | Bad dump only | `842d3bfdcc95d966c0e9af62004d7f0571f04bd29d01c0433323453469a791af` | BAD_ROM |
-| M0065-000029 | Warpman (J) [b1].nes | Bad dump only | `f6ffa1a47ea5d2f8cf30ddc32d397280bd5b702b81cf56b60820e13a23dec7bd` | INCONCLUSIVE |
-| M0065-000030 | Win, Lose or Draw (U) [b1].nes | Bad dump only | `ce85a6240bedd6f855ffe04ff78dd01fb76f70ace0c6aa2e2891f6d756ab0ff1` | INCONCLUSIVE |
-| M0065-000031 | Zippy Race (J) [b1].nes | Bad dump only | `789df9c4224a7916e3ab8ced012d4dd3d664aec5a115c51d3675516124781509` | INCONCLUSIVE |
+| M0065-000029 | Warpman (J) [b1].nes | Bad dump only | `f6ffa1a47ea5d2f8cf30ddc32d397280bd5b702b81cf56b60820e13a23dec7bd` | BAD_ROM |
+| M0065-000030 | Win, Lose or Draw (U) [b1].nes | Bad dump only | `ce85a6240bedd6f855ffe04ff78dd01fb76f70ace0c6aa2e2891f6d756ab0ff1` | PASS |
+| M0065-000031 | Zippy Race (J) [b1].nes | Bad dump only | `789df9c4224a7916e3ab8ced012d4dd3d664aec5a115c51d3675516124781509` | BAD_ROM |
 
 ### M0066
 
@@ -10769,10 +10782,10 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0066-000029 | Gumshoe (UE) [b1].nes | Bad dump only | `3d1e25e8f5014e48ae027ef57b81ec890d9a6e620f257d38e79d8a7a60b7e755` | PASS |
 | M0066-000030 | Gumshoe (UE) [o1].nes | Overdump only | `0f9659e1e8b90e1709173d24ac0e280764b0ffcea7e75adbc25cf50ecb3c7466` | PASS |
 | M0066-000031 | Gumshoe (UE).nes | No bad/overdump label | `f62529ff98015d8feb6b7288200a4d8a3acfd2fbcbb90ce0b4a6379be342f38a` | PASS |
-| M0066-000032 | Jajamaru no Daibouken (J) [b1].nes | Bad dump only | `5fafc5e81fe343ca72c777d829dd37490a8132e63cc009ae6581996a55a76a1b` | INCONCLUSIVE |
+| M0066-000032 | Jajamaru no Daibouken (J) [b1].nes | Bad dump only | `5fafc5e81fe343ca72c777d829dd37490a8132e63cc009ae6581996a55a76a1b` | BAD_ROM |
 | M0066-000033 | Jajamaru no Daibouken (J) [o1].nes | Overdump only | `f32d6707703fcfd74cd2ce48177c2a3e5c590114ce5c790b24dfddd463d84e8d` | PASS |
 | M0066-000034 | Jajamaru no Daibouken (J).nes | No bad/overdump label | `5d051b6c131d3d61a7d27fc00092748a66991b6279f80c9472b6938f2db72174` | PASS |
-| M0066-000035 | Loopz (U) [b1].nes | Bad dump only | `698741297a5904377b4eeef9dff04b20816ad51ba945a6f2840893584dfa61a6` | INCONCLUSIVE |
+| M0066-000035 | Loopz (U) [b1].nes | Bad dump only | `698741297a5904377b4eeef9dff04b20816ad51ba945a6f2840893584dfa61a6` | BAD_ROM |
 | M0066-000036 | Majou Densetsu 2 - Daimashikyou Galious (J) [b2].nes | Bad dump only | `9b5fa3378f21e771cd5b2aa91fcd6fb9c05b700603505038a5bc0b4244713e22` | BAD_ROM |
 | M0066-000037 | Mississippi Satsujin Jiken (J) [a1].nes | No bad/overdump label | `160ffc1b287b1530849651ca2b8ce5eaef05cc086c9c5314aab5667ab147fd37` | PASS |
 | M0066-000038 | Mississippi Satsujin Jiken (J) [a1][o1].nes | Overdump only | `f441c4b254a6f9120d31e49a863ce234f15e49fc2537dea8aee33161c7a662ad` | PASS |
@@ -10782,10 +10795,10 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0066-000042 | Mobile Suit Z Gundam - Hot Scramble (J) [p1].nes | No bad/overdump label | `906f98c864db62511c06905ad8eda06c50bce641dded2fe235ac104f37ac0fa9` | PASS |
 | M0066-000043 | Mobile Suit Z Gundam - Hot Scramble (J).nes | No bad/overdump label | `53d91da726022eb6f572d0b0be32b0fe867c671594d74da1158426d861d18a27` | PASS |
 | M0066-000044 | NFL Football (U) [b2].nes | Bad dump only | `8eda8844a64034814e67b15d97306c8774593928b13c5ac5726309d512ef75d7` | PASS |
-| M0066-000045 | Paris-Dakar Rally Special (J) [b1].nes | Bad dump only | `cfa85425bb8d42a90ba66fb1d65b1ea0144319310334e5ed1c0e7565588e32ad` | INCONCLUSIVE |
+| M0066-000045 | Paris-Dakar Rally Special (J) [b1].nes | Bad dump only | `cfa85425bb8d42a90ba66fb1d65b1ea0144319310334e5ed1c0e7565588e32ad` | BAD_ROM |
 | M0066-000046 | Paris-Dakar Rally Special (J) [o1].nes | Overdump only | `5dae1579e45ceb254c83625e56e4734cf398a79d98752728a7878391955ecea9` | PASS |
 | M0066-000047 | Paris-Dakar Rally Special (J).nes | No bad/overdump label | `6d4a563073cacdc811f9a26ebedb4f8079552603fd88cd8ffb3287e991e54a1e` | PASS |
-| M0066-000048 | Rockman (J) [b1].nes | Bad dump only | `333861a1bd076ade9593b3dc398f4b5009a1c601a4ef9234dd93dc85ecf499e3` | INCONCLUSIVE |
+| M0066-000048 | Rockman (J) [b1].nes | Bad dump only | `333861a1bd076ade9593b3dc398f4b5009a1c601a4ef9234dd93dc85ecf499e3` | BAD_ROM |
 | M0066-000049 | Skate or Die! (U) [b1].nes | Bad dump only | `aa723513fe1ab17a953de41d5a89fc925406318120786479025f009cc5a0679d` | PASS |
 | M0066-000050 | Super Mario Bros. + Duck Hunt (E).nes | No bad/overdump label | `0c4f4169e43b822e413d00fd371ec0490c25a6fb1947cbaaa4d4381c99be6a51` | PASS |
 | M0066-000051 | Super Mario Bros. + Duck Hunt (U) [b1].nes | Bad dump only | `c5b2f18735ddb7ccb2e3c075dbc0f0fe1d8bdd0503fcb10580b4e1b8fdd3884f` | PASS |
@@ -10816,7 +10829,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0067-000005 | Mito Koumon - Sekai Manyuu Ki (J) [o1].nes | Overdump only | `2d963093467f1bdeabe80ac2ddb47189d0df11e83cb4313d31921a1b348dfd1c` | PASS |
 | M0067-000006 | Mito Koumon - Sekai Manyuu Ki (J).nes | No bad/overdump label | `be75fe423bc49e218af79f2764d7233f319387f8e653b56fb1bfffb763b830be` | PASS |
 | M0067-000007 | Transformers - Comvoy no Nazo (J) [o1][T+Eng1.00_NoTalent].nes | Overdump only | `1fcbdace2be0abe852dc54b6cea2a11b9db32072ced4683fe56b6fac4df599cf` | PASS |
-| M0067-000008 | Urusei Yatsura - Lum no Wedding Bell (J) [hM03][b3].nes | Bad dump only | `44b2a0c7df02dae3501808b9a154dcef431f8c3477de0830ef4b88078a6a4b2f` | INCONCLUSIVE |
+| M0067-000008 | Urusei Yatsura - Lum no Wedding Bell (J) [hM03][b3].nes | Bad dump only | `44b2a0c7df02dae3501808b9a154dcef431f8c3477de0830ef4b88078a6a4b2f` | BAD_ROM |
 
 ### M0068
 
@@ -10838,8 +10851,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0068-000014 | Platoon (VS) [b1].nes | Bad dump only | `67d43b6dc06deb6e8000972f6f8460d601fbb4790eef4c966a613d0fd41cee2c` | PASS |
 | M0068-000015 | Platoon (VS).nes | No bad/overdump label | `f29b8cda9f057971b3fd6e7c9a23f05c4aca542d675c783975bad72437758b6f` | PASS |
 | M0068-000016 | Questionable Crystalis (Hack) [a1].nes | No bad/overdump label | `91f70526864bd5ea01e610fc96d87736ded31eb405ecc0d678f8ba98bee4e991` | PASS |
-| M0068-000017 | Ring King (U) [b2].nes | Bad dump only | `f3489f176d0c0d51fc3721ddde9b198c5aff1c54abb068baddba6394d8f4c68d` | INCONCLUSIVE |
-| M0068-000018 | Vindicators (U) [b2].nes | Bad dump only | `13f9ebf143f38e45f942ca65e8c9589ce63790dffd4533e59998fa6e46bff70c` | INCONCLUSIVE |
+| M0068-000017 | Ring King (U) [b2].nes | Bad dump only | `f3489f176d0c0d51fc3721ddde9b198c5aff1c54abb068baddba6394d8f4c68d` | PASS |
+| M0068-000018 | Vindicators (U) [b2].nes | Bad dump only | `13f9ebf143f38e45f942ca65e8c9589ce63790dffd4533e59998fa6e46bff70c` | BAD_ROM |
 
 ### M0069
 
@@ -10904,7 +10917,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0071-000018 | Fire Hawk (Unl) [b2].nes | Bad dump only | `57fed78fa7397854e0f2f85df55d4317dab66459c359ff2048f81cb865723555` | PASS |
 | M0071-000019 | Fire Hawk (Unl) [o1].nes | Overdump only | `5eea08a670b0c63d36c9bc07c7f593702cd022a64f93696c57957c34c9b6d130` | PASS |
 | M0071-000020 | Fire Hawk (Unl).nes | No bad/overdump label | `66848b312fd174101b5be07cb536cbfbd34a4a3fa43dbdd491386d1259b77ccf` | PASS |
-| M0071-000021 | Linus Spacehead's Cosmic Crusade (Aladdin) (U) [b1].nes | Bad dump only | `8294c40be74a7f9891c665471bf291bbc788d108a5f8c5b4d906f8b9f00bfdc7` | INCONCLUSIVE |
+| M0071-000021 | Linus Spacehead's Cosmic Crusade (Aladdin) (U) [b1].nes | Bad dump only | `8294c40be74a7f9891c665471bf291bbc788d108a5f8c5b4d906f8b9f00bfdc7` | BAD_ROM |
 | M0071-000022 | Linus Spacehead's Cosmic Crusade (Aladdin) (U) [b2].nes | Bad dump only | `7d65dfe7551a8675e217191019610612fb7c8cb7e58b8d5d9e070b05e38488aa` | PASS |
 | M0071-000023 | Linus Spacehead's Cosmic Crusade (Aladdin) (U) [o2].nes | Overdump only | `a66543ee46a0658e1b8d0df34f01f194dc51f2cd7659e42fcd15de0d4fd7f705` | PASS |
 | M0071-000024 | Linus Spacehead's Cosmic Crusade (Aladdin) (U).nes | No bad/overdump label | `a107f3099546946883895f3a39445fa01596896f0cd8e363005fa292b7b27ba6` | PASS |
@@ -10960,8 +10973,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0075-000004 | Ganbare Goemon! - Karakuri Douchuu (J) [T+Spa99%_Dragoon-X+Dark Devil].nes | No bad/overdump label | `f08218097f1af532acbcbe1550ee4c972d712b252640b556dff39f4adbe0e8bc` | PASS |
 | M0075-000005 | Ganbare Goemon! - Karakuri Douchuu (J) [T-Eng1.00b_Dragoon-X].nes | No bad/overdump label | `e4d50e4aa7071b48006c86c6e0e6a5e035939b92648536096845c22e84e11176` | PASS |
 | M0075-000006 | Ganbare Goemon! - Karakuri Douchuu (J) [T-Eng1.01].nes | No bad/overdump label | `953d76072631f87df740b33c1a8f434134d1fa6c0514a6a53a20c980b2ca1eb4` | PASS |
-| M0075-000007 | Ganbare Goemon! - Karakuri Douchuu (J) [b1][T-Eng1.01_NeoDemiforce].nes | Bad dump only | `1bdfc38887a56eedf5b383e0e796a74ebc808dd3fda4d33ed431acecd4015107` | INCONCLUSIVE |
-| M0075-000008 | Ganbare Goemon! - Karakuri Douchuu (J) [b1][o1][T-Eng1.01_NeoDemiforce].nes | Both labels | `965f8ad7788387a2832e8eca12dfe23429caec309da1785b2b8a0ffd5ada7a43` | INCONCLUSIVE |
+| M0075-000007 | Ganbare Goemon! - Karakuri Douchuu (J) [b1][T-Eng1.01_NeoDemiforce].nes | Bad dump only | `1bdfc38887a56eedf5b383e0e796a74ebc808dd3fda4d33ed431acecd4015107` | BAD_ROM |
+| M0075-000008 | Ganbare Goemon! - Karakuri Douchuu (J) [b1][o1][T-Eng1.01_NeoDemiforce].nes | Both labels | `965f8ad7788387a2832e8eca12dfe23429caec309da1785b2b8a0ffd5ada7a43` | BAD_ROM |
 | M0075-000009 | Ganbare Goemon! - Karakuri Douchuu (J) [o1].nes | Overdump only | `57fe99940317faf96c03606e552214b860ba338b25397133d49d4eae3afb981c` | PASS |
 | M0075-000010 | Ganbare Goemon! - Karakuri Douchuu (J) [o1][T+Eng1.02_Dragoon-X].nes | Overdump only | `7c6c64dcdb1aa3caa20a24829b0f6b6b832d3887a71ba932561acfb5f01b3fd9` | PASS |
 | M0075-000011 | Ganbare Goemon! - Karakuri Douchuu (J).nes | No bad/overdump label | `e9d91b075a930ed84c2fccbf9bcde78e2c7018c6b10499e21d012dca8b020320` | PASS |
@@ -10996,7 +11009,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0078-000001 | Holy Diver (J) [a1].nes | No bad/overdump label | `10b9854273d3461dfdf578c434e9ed34ac4c1087f4ce1e87e5096b5272da99d7` | PASS |
 | M0078-000002 | Holy Diver (J) [o1].nes | Overdump only | `eeb715a1c2d7389107c4020352f998e506b034c5e24cba482c53a1c868560f85` | PASS |
 | M0078-000003 | Holy Diver (J).nes | No bad/overdump label | `4bfefecbaffa32903473c00217f0c57044a8194f1165c49c5f519258b3c9e89e` | PASS |
-| M0078-000004 | Uchuusen - Cosmo Carrier (J) [b1].nes | Bad dump only | `58c6c59fa5e1520bbbbc1b243c30b6eefe0ee77f63cd45a936e1efd87f1f98d0` | INCONCLUSIVE |
+| M0078-000004 | Uchuusen - Cosmo Carrier (J) [b1].nes | Bad dump only | `58c6c59fa5e1520bbbbc1b243c30b6eefe0ee77f63cd45a936e1efd87f1f98d0` | BAD_ROM |
 | M0078-000005 | Uchuusen - Cosmo Carrier (J).nes | No bad/overdump label | `b9f46c956ca652a930d8f4d4d8a9abb23cece8a4b311159069a65cf33eb30b78` | PASS |
 
 ### M0079
@@ -11426,7 +11439,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0151-000001 | Goonies, The (VS) [b1].nes | Bad dump only | `bb40be0d68a4245ec6bdb7ad010ac4abf74ec976f61a0d8486287344f9135d8d` | PASS |
 | M0151-000002 | Goonies, The (VS) [o1].nes | Overdump only | `712bbfaad88216f05852d6f452955b3365e8b8997d537dc373eb9f07b4070fe4` | PASS |
 | M0151-000003 | Goonies, The (VS) [o2].nes | Overdump only | `77dc30aaf79f60f794717d55fc48755162d67744406d8a3cad7e63e713c1ac6e` | PASS |
-| M0151-000004 | Gradius (VS) [b1].nes | Bad dump only | `12a5f59924b7a1452ecd0504df275328d6b63f2a1bac5deeaa783c8e5cb3fcf4` | INCONCLUSIVE |
+| M0151-000004 | Gradius (VS) [b1].nes | Bad dump only | `12a5f59924b7a1452ecd0504df275328d6b63f2a1bac5deeaa783c8e5cb3fcf4` | BAD_ROM |
 | M0151-000005 | Gradius (VS).nes | No bad/overdump label | `7846c2cbd226a6a6c9d789de987f9d6dd26e6d5d1707e8ba6ad72ac59d6689b1` | PASS |
 | M0151-000006 | VS TKO Boxing (VS) [!].nes | No bad/overdump label | `a6332035a8cb8532132496eccc91d6d46f241eb5c52360b78d31e453b9edbb9e` | PASS |
 | M0151-000007 | VS TKO Boxing (VS) [a1].nes | No bad/overdump label | `3f0e20eed1645f389d377ab209235d10a90aa54bed04dedbb02019e63f709483` | PASS |
@@ -11460,7 +11473,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 |---|---|---|---|---|
-| M0166-000001 | China Forever (Unl).nes | No bad/overdump label | `fcfbc8a00ef66d4021dbbbfa5d096cb0bd8e7181ec08c50f62daf51fcde928c0` | INCONCLUSIVE |
+| M0166-000001 | China Forever (Unl).nes | No bad/overdump label | `fcfbc8a00ef66d4021dbbbfa5d096cb0bd8e7181ec08c50f62daf51fcde928c0` | PASS |
 
 ### M0180
 
@@ -11535,7 +11548,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 |---|---|---|---|---|
 | M0189-000001 | Master Fighter 2 [p1].nes | No bad/overdump label | `5fab2d2e418e26ebb4aacf0d1e1ec43081ac4b1b48e9222fb2c85e04acdf5d01` | PASS |
 | M0189-000002 | Master Fighter 2 [p1][a1].nes | No bad/overdump label | `4a9c80ad1502cd2ca35899e534c4b6e34fc29f64bee86b4a663b0122bca0758f` | PASS |
-| M0189-000003 | Master Fighter 2 [p1][a2].nes | No bad/overdump label | `8e37ddeb9385e106a7e7dce3f70bdb4a35404043616c29e78b0bca845cad3b0a` | INCONCLUSIVE |
+| M0189-000003 | Master Fighter 2 [p1][a2].nes | No bad/overdump label | `8e37ddeb9385e106a7e7dce3f70bdb4a35404043616c29e78b0bca845cad3b0a` | PASS |
 | M0189-000004 | Street Fighter 4 [p1].nes | No bad/overdump label | `1dab5ac8a819edc3862873668e5eca046d182cd0da58966b01d7702868fe0125` | PASS |
 | M0189-000005 | Street Fighter II (YOKO) [p1][!].nes | No bad/overdump label | `894ae695b0cf577cbe8faa4a44c9fc5a2b5a78cc82a36de8a243eac06a69b75b` | PASS |
 | M0189-000006 | Thunder Warrior [p1].nes | No bad/overdump label | `6eba6a209e0d60c63d73e2e02b858b9580fd40e719775ffe43ae940a61ba57a2` | PASS |
@@ -11544,8 +11557,8 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 |---|---|---|---|---|
-| M0193-000001 | Deep Dungeon 4 - Kuro no Youjutsushi (J) [T-Eng].nes | No bad/overdump label | `4fffd21c3798741ff72ef6253df6948acc782314bd92028dc2cce8600e4fde65` | INCONCLUSIVE |
-| M0193-000002 | Fighting Hero (Unl).nes | No bad/overdump label | `dc4f118ef1f1a920fb3abcebfff8916a11d6d254a87b3e2ab8292724fa788717` | INCONCLUSIVE |
+| M0193-000001 | Deep Dungeon 4 - Kuro no Youjutsushi (J) [T-Eng].nes | No bad/overdump label | `4fffd21c3798741ff72ef6253df6948acc782314bd92028dc2cce8600e4fde65` | BAD_ROM |
+| M0193-000002 | Fighting Hero (Unl).nes | No bad/overdump label | `dc4f118ef1f1a920fb3abcebfff8916a11d6d254a87b3e2ab8292724fa788717` | BAD_ROM |
 
 ### M0195
 
@@ -11681,12 +11694,12 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0232-000001 | Quattro Adventure (U) (Aladdin).nes | No bad/overdump label | `a3a8bb4674074604c9922778ce98e4cdc8185bd5bacb48d1855bad8a817a787f` | PASS |
 | M0232-000002 | Quattro Adventure (U) [o1].nes | Overdump only | `3696dcff7dba97180841d7a714baca97d68e19c69d52b5f02f22d22e409a8aa2` | PASS |
 | M0232-000003 | Quattro Adventure (U).nes | No bad/overdump label | `a4b7dee2ad709cf03c15f918044189d9b04498346f6d356c2811207b29c92390` | PASS |
-| M0232-000004 | Quattro Arcade (U) [b1].nes | Bad dump only | `be6b2be5b686630dc04372199f7d5a3f68b3bd88d968ca1578fa6a1cc1cd7d60` | INCONCLUSIVE |
+| M0232-000004 | Quattro Arcade (U) [b1].nes | Bad dump only | `be6b2be5b686630dc04372199f7d5a3f68b3bd88d968ca1578fa6a1cc1cd7d60` | BAD_ROM |
 | M0232-000005 | Quattro Arcade (U) [o1].nes | Overdump only | `2c83ec4ba352600871a5582270c28f8e3aaf21690369e5911e794a7143baeee4` | PASS |
 | M0232-000006 | Quattro Arcade (U) [o2].nes | Overdump only | `a0f31523e909fd98c744f86d87287b60b26cb4fca4150d803da20c11ee8f100b` | PASS |
 | M0232-000007 | Quattro Arcade (U).nes | No bad/overdump label | `388fd9400eee85d374b9a55793d156ebc236a6edf09aef4d4d8ce09c0c518859` | PASS |
 | M0232-000008 | Quattro Sports (U) (Aladdin).nes | No bad/overdump label | `40e3b9b90767714a001ddef7f2046fd263ab3af8f9bf3632b5ed2623a37abef9` | PASS |
-| M0232-000009 | Quattro Sports (U) (V3 Plug-Thru Cart) [a1].nes | No bad/overdump label | `5017d8e7ac2534e55d8f24e10d6c8747785559f141d43a3b495cdf2d39435822` | INCONCLUSIVE |
+| M0232-000009 | Quattro Sports (U) (V3 Plug-Thru Cart) [a1].nes | No bad/overdump label | `5017d8e7ac2534e55d8f24e10d6c8747785559f141d43a3b495cdf2d39435822` | BAD_ROM |
 | M0232-000010 | Quattro Sports (U) (V3 Plug-Thru Cart).nes | No bad/overdump label | `99906399631fa3066d29135602251e50f37d179387570dadd72032c5a012b74f` | PASS |
 | M0232-000011 | Quattro Sports (U) [o1].nes | Overdump only | `8ae581940c958d7a16b7c95df83560eba686c8d93fc972787fa7500a0cf55ac6` | PASS |
 | M0232-000012 | Quattro Sports (U).nes | No bad/overdump label | `0fc5b77bebe094886516a0bfffe138a130861e4ced15debeb8dd03760bdd8b32` | PASS |
@@ -11752,7 +11765,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0245-000002 | Dong Fang de Chuan Shuo - The Hyrule Fantasy (As) [b1].nes | Bad dump only | `1477be63003a8c17d89cd3461618619cc9dc4086894da334d24562b53bee6cf8` | INCONCLUSIVE |
 | M0245-000003 | Dong Fang de Chuan Shuo - The Hyrule Fantasy (As).nes | No bad/overdump label | `2153fc005d41e2cc72b6822fc466bc2b5cf87e8a3429d9f8d005f08ac37c6865` | PASS |
 | M0245-000004 | Dragon Quest (Unl) [b1].nes | Bad dump only | `ef1901a1d05730033ac15d2321320c5cf9f7a3210c714103d2a290fac24d51f7` | INCONCLUSIVE |
-| M0245-000005 | Dragon Quest (Unl).nes | No bad/overdump label | `4329d4670b55da7387e6a5037ce4cf5146922865a7cccc6130185e6bc553c316` | INCONCLUSIVE |
+| M0245-000005 | Dragon Quest (Unl).nes | No bad/overdump label | `4329d4670b55da7387e6a5037ce4cf5146922865a7cccc6130185e6bc553c316` | PASS |
 | M0245-000006 | Dragon Quest II (J) [h2].nes | No bad/overdump label | `d8b136b05d1a997cb16f4a08f46a08e5a25c7382a365b5baadee59902bba9290` | PASS |
 | M0245-000007 | Dragon, The (As).nes | No bad/overdump label | `4ceb138bfb5ee49566da1b8a23819fa241cffa60b4276c017cf3e978bf3af637` | PASS |
 | M0245-000008 | Xing Ji Wu Shi - Super Fighter (As).nes | No bad/overdump label | `313dc47b0b672e6d067bd1dbc861f4c0e95b4d00b5a9b78b7d968bf2247faf64` | PASS |
@@ -11760,7 +11773,7 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 | M0245-000010 | Yin He Shi Dai (As) [b1].nes | Bad dump only | `ee2a4181be96f7612b1dedf35093ea25a87016bcfa3f0cea57c847f546f06a8e` | PASS |
 | M0245-000011 | Yin He Shi Dai (As).nes | No bad/overdump label | `35e7e5013849331ee13591458143d91a5d25f66c168f956d0881d59478e632ff` | PASS |
 | M0245-000012 | Ying Lie Qun Xia Zhuan (Chinese).nes | No bad/overdump label | `156076750029d48527becbd1821e7d6db90abc177d21a6dd6e36ca8955db7c2b` | PASS |
-| M0245-000013 | Yong Zhe Dou E Long - Dragon Quest V (As) [b1].nes | Bad dump only | `e4095284b3554073f5707010cf246ceeeb5c0aa61d3816f2b05581809e2165d3` | INCONCLUSIVE |
+| M0245-000013 | Yong Zhe Dou E Long - Dragon Quest V (As) [b1].nes | Bad dump only | `e4095284b3554073f5707010cf246ceeeb5c0aa61d3816f2b05581809e2165d3` | BAD_ROM |
 | M0245-000014 | Yong Zhe Dou E Long - Dragon Quest V (As) [b2].nes | Bad dump only | `f13bc164e07f3bc9f6791f559c8ed8daea8d19d76028c310f86c7b1c289f7e5a` | INCONCLUSIVE |
 | M0245-000015 | Yong Zhe Dou E Long - Dragon Quest VI (As).nes | No bad/overdump label | `c2efeb3595194b81840d36d44ef6cbee08f644f440f8abce60e8ac75d48d8a6c` | PASS |
 | M0245-000016 | Yong Zhe Dou E Long - Dragon Quest VII (As) [b1].nes | Bad dump only | `e72ef2c1ac1302c626e620512cb05555e97c4fbfb769c4d895159e0063620ec7` | INCONCLUSIVE |
@@ -11806,13 +11819,13 @@ All 10,783 original ROMs in stable archive/member order, including all dump-labe
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 |---|---|---|---|---|
-| M0251-000001 | Super 8-in-1 99 King Fighter [p1].nes | No bad/overdump label | `a3d68ece75f009133e8b9c8210d95cb50cc4a00aaef9c1d7629fb9b48c9eb935` | INCONCLUSIVE |
+| M0251-000001 | Super 8-in-1 99 King Fighter [p1].nes | No bad/overdump label | `a3d68ece75f009133e8b9c8210d95cb50cc4a00aaef9c1d7629fb9b48c9eb935` | PASS |
 
 ### M0252
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 |---|---|---|---|---|
-| M0252-000001 | San Guo Zhi (As) [b1].nes | Bad dump only | `d31f8871c458a15a5428967bb7950baeaed9f8f222a312d83ecb7ae9e0e97640` | GRAPHICS_FAIL |
+| M0252-000001 | San Guo Zhi (As) [b1].nes | Bad dump only | `d31f8871c458a15a5428967bb7950baeaed9f8f222a312d83ecb7ae9e0e97640` | BAD_ROM |
 | M0252-000002 | San Guo Zhi (As).nes | No bad/overdump label | `bdc532224cba37fc41fbd21a39baac4630c124b3580bf270f9f56dabf2afc1c3` | PASS |
 
 ### M0254
@@ -11894,3 +11907,173 @@ Quality flags are catalog labels or observed header/size conditions, not proof t
 ## Remaining work
 
 The problem-ROM resweep is complete: 1,158/1,158 attempted, zero pending. Historical post-resweep register: 997 unresolved (113 graphics, 187 load, 697 inconclusive) and 84 confirmed BAD_ROM. 294 active unflagged originals. [Complete sweep ledger](STARTUP_RESWEEP.csv) · [All inconclusive](INCONCLUSIVE_ROMS.csv). Prior evidence preserved.
+
+[STARTUP021 exact-original evidence](PROBLEM_SWEEP_STARTUP021.md)
+
+[STARTUP022 exact-original evidence](PROBLEM_SWEEP_STARTUP022.md)
+
+[STARTUP023 exact-original evidence](PROBLEM_SWEEP_STARTUP023.md)
+
+[STARTUP024 exact-original evidence](PROBLEM_SWEEP_STARTUP024.md)
+
+[STARTUP025 exact-original evidence](PROBLEM_SWEEP_STARTUP025.md)
+
+[STARTUP026 exact-original evidence](PROBLEM_SWEEP_STARTUP026.md)
+
+[STARTUP027 exact-original evidence](PROBLEM_SWEEP_STARTUP027.md)
+
+[STARTUP028 exact-original evidence](PROBLEM_SWEEP_STARTUP028.md)
+
+[STARTUP029 exact-original evidence](PROBLEM_SWEEP_STARTUP029.md)
+
+[STARTUP030 exact-original evidence](PROBLEM_SWEEP_STARTUP030.md)
+
+[STARTUP031 exact-original evidence](PROBLEM_SWEEP_STARTUP031.md)
+
+[STARTUP032 exact-original evidence](PROBLEM_SWEEP_STARTUP032.md)
+
+[STARTUP033 exact-original evidence](PROBLEM_SWEEP_STARTUP033.md)
+
+[STARTUP034 exact-original evidence](PROBLEM_SWEEP_STARTUP034.md)
+
+[STARTUP035 exact-original evidence](PROBLEM_SWEEP_STARTUP035.md)
+
+[STARTUP036 exact-original evidence](PROBLEM_SWEEP_STARTUP036.md)
+
+[STARTUP037 exact-original evidence](PROBLEM_SWEEP_STARTUP037.md)
+
+[STARTUP038 exact-original evidence](PROBLEM_SWEEP_STARTUP038.md)
+
+[STARTUP039 exact-original evidence](PROBLEM_SWEEP_STARTUP039.md)
+
+[STARTUP040 exact-original evidence](PROBLEM_SWEEP_STARTUP040.md)
+
+[STARTUP041 exact-original evidence](PROBLEM_SWEEP_STARTUP041.md)
+
+[STARTUP042 exact-original evidence](PROBLEM_SWEEP_STARTUP042.md)
+
+[STARTUP043 exact-original evidence](PROBLEM_SWEEP_STARTUP043.md)
+
+[STARTUP044 exact-original evidence](PROBLEM_SWEEP_STARTUP044.md)
+
+[STARTUP045 exact-original evidence](PROBLEM_SWEEP_STARTUP045.md)
+
+[STARTUP046 exact-original evidence](PROBLEM_SWEEP_STARTUP046.md)
+
+[STARTUP047 exact-original evidence](PROBLEM_SWEEP_STARTUP047.md)
+
+[STARTUP048 exact-original evidence](PROBLEM_SWEEP_STARTUP048.md)
+
+[STARTUP049 exact-original evidence](PROBLEM_SWEEP_STARTUP049.md)
+
+[STARTUP050 exact-original evidence](PROBLEM_SWEEP_STARTUP050.md)
+
+[STARTUP051 exact-original evidence](PROBLEM_SWEEP_STARTUP051.md)
+
+[STARTUP052 exact-original evidence](PROBLEM_SWEEP_STARTUP052.md)
+
+[STARTUP053 exact-original evidence](PROBLEM_SWEEP_STARTUP053.md)
+
+[STARTUP054 exact-original evidence](PROBLEM_SWEEP_STARTUP054.md)
+
+[STARTUP055 exact-original evidence](PROBLEM_SWEEP_STARTUP055.md)
+
+[STARTUP056 exact-original evidence](PROBLEM_SWEEP_STARTUP056.md)
+
+[STARTUP057 exact-original evidence](PROBLEM_SWEEP_STARTUP057.md)
+
+[STARTUP058 exact-original evidence](PROBLEM_SWEEP_STARTUP058.md)
+
+[STARTUP059 exact-original evidence](PROBLEM_SWEEP_STARTUP059.md)
+
+[STARTUP060 exact-original evidence](PROBLEM_SWEEP_STARTUP060.md)
+
+[STARTUP061 exact-original evidence](PROBLEM_SWEEP_STARTUP061.md)
+
+[STARTUP062 exact-original evidence](PROBLEM_SWEEP_STARTUP062.md)
+
+[STARTUP063 exact-original evidence](PROBLEM_SWEEP_STARTUP063.md)
+
+[STARTUP064 exact-original evidence](PROBLEM_SWEEP_STARTUP064.md)
+
+### User-deferred specialized devices
+
+Demo Boy II [p1] is verified original kiosk firmware, not a defective ROM. See the [device deferral register](COMMERCIAL_DEVICE_DEFERRALS.csv): the external Game Boy display link is not a regular NES cartridge component and is outside the active sweep. Revisit as a separate project after CipherGB_GBC accuracy improves.
+
+[STARTUP065 exact-original evidence](PROBLEM_SWEEP_STARTUP065.md)
+
+[STARTUP066 exact-original evidence](PROBLEM_SWEEP_STARTUP066.md)
+
+[STARTUP067 exact-original evidence](PROBLEM_SWEEP_STARTUP067.md)
+
+[STARTUP068 exact-original evidence](PROBLEM_SWEEP_STARTUP068.md)
+
+[STARTUP069 exact-original evidence](PROBLEM_SWEEP_STARTUP069.md)
+
+[STARTUP070 exact-original evidence](PROBLEM_SWEEP_STARTUP070.md)
+
+[STARTUP071 exact-original evidence](PROBLEM_SWEEP_STARTUP071.md)
+
+[STARTUP072 exact-original evidence](PROBLEM_SWEEP_STARTUP072.md)
+
+[STARTUP073 exact-original evidence](PROBLEM_SWEEP_STARTUP073.md)
+
+[STARTUP074 exact-original evidence](PROBLEM_SWEEP_STARTUP074.md)
+
+[STARTUP075 exact-original evidence](PROBLEM_SWEEP_STARTUP075.md)
+
+[STARTUP076 exact-original evidence](PROBLEM_SWEEP_STARTUP076.md)
+
+[STARTUP077 exact-original evidence](PROBLEM_SWEEP_STARTUP077.md)
+
+Hardware-incompatible originals: 18. These are neither strict startup passes nor damaged dumps. They remain in the overall denominator but are not active emulator failures. See the [per-image hardware evidence and workaround status](HARDWARE_INCOMPATIBLE.csv).
+
+## Default-off compatibility preference
+
+Settings → Preferences → Advanced → Compatibility Mode is OFF by default. The list immediately below the toggle names each supported image and what changes. Sixteen exact images have optional workarounds: Stars SE inhibits the initial APU frame IRQ; B00daw’s Folly phases 1 and 2 get a line-zero MMC5 IRQ and separate background CHR banks in 8×8 mode; Matrixz Chess v0.0 gets a separate CPU video-write address, initially linear CHR banks and clean sprite RAM on startup/reset. Jumpy Demo uses only a linear video-write port during rendering. The two expanded Top Secret Chinese translations can use logical program bank 17 in the fixed MMC1 mode-3 slot. The Bio Senshi Dan mapper-34 conversion can combine BNROM PRG selection and wide NINA graphics latches. The Subor III educational mapper-15 conversion can use 8 KiB of work RAM and graphics RAM writable in all bank modes. Colour 2001 Streetfighter II and King of Fighters 99 are two King of Fighters 97 conversions that can start with the initial APU frame IRQ inhibited. The two A Chinese Odyssey conversions opt into CPU work RAM and graphics writes in all bank modes. Pocket Monsters Gold (Mars) enables graphics writes only. The on-screen list can be paged with the arrow buttons or N/P on smaller windows. The two Dragon Ball: Shen Long no Nazo conversions get only their supplied helper RAM and two bank latches, with no input changes. All sixteen strict verdicts remain HARDWARE_INCOMPATIBLE. The original ROM bytes never change. Matrixz Chess, Jumpy Demo, both Top Secret translations, the Bio Senshi Dan conversion, the Subor III conversion and both King of Fighters conversions are not profiled in cartridge-passthrough sessions. Zero Pong 3.0 has no workaround. See [the hardware exception register](HARDWARE_INCOMPATIBLE.csv). All startup counts on this page use strict behavior.
+
+[STARTUP079 exact-original evidence](PROBLEM_SWEEP_STARTUP079.md)
+
+[STARTUP080 exact-original evidence](PROBLEM_SWEEP_STARTUP080.md)
+
+[STARTUP081 exact-original evidence](PROBLEM_SWEEP_STARTUP081.md)
+
+[STARTUP082: Matrixz Chess opt-in profile and verification](PROBLEM_SWEEP_STARTUP082.md)
+
+[STARTUP083 exact-original evidence](PROBLEM_SWEEP_STARTUP083.md)
+
+[STARTUP084 exact-original evidence](PROBLEM_SWEEP_STARTUP084.md)
+
+[STARTUP085 exact-original evidence](PROBLEM_SWEEP_STARTUP085.md)
+
+[STARTUP086 exact-original evidence](PROBLEM_SWEEP_STARTUP086.md)
+
+[STARTUP087 exact-original evidence](PROBLEM_SWEEP_STARTUP087.md)
+
+[STARTUP088 exact-original evidence](PROBLEM_SWEEP_STARTUP088.md)
+
+[STARTUP089 exact-original evidence](PROBLEM_SWEEP_STARTUP089.md)
+
+[STARTUP090 exact-original evidence](PROBLEM_SWEEP_STARTUP090.md)
+
+[STARTUP091 exact-original evidence](PROBLEM_SWEEP_STARTUP091.md)
+
+[STARTUP094 exact-original evidence](PROBLEM_SWEEP_STARTUP094.md)
+
+[STARTUP095 exact-original evidence](PROBLEM_SWEEP_STARTUP095.md)
+
+[STARTUP096 exact-original evidence](PROBLEM_SWEEP_STARTUP096.md)
+
+[STARTUP097 exact-original evidence](PROBLEM_SWEEP_STARTUP097.md)
+
+[STARTUP098 exact-original evidence](PROBLEM_SWEEP_STARTUP098.md)
+
+[STARTUP099 exact-original evidence](PROBLEM_SWEEP_STARTUP099.md)
+
+[STARTUP100 exact-original evidence](PROBLEM_SWEEP_STARTUP100.md)
+
+[STARTUP101 exact-original evidence](PROBLEM_SWEEP_STARTUP101.md)
+
+[STARTUP103: verified homebrew graphics failure; startup pass total unchanged](PROBLEM_SWEEP_STARTUP103.md)
+
+[STARTUP104: exact L146 archival cartridge type corrected; title verdict unchanged](PROBLEM_SWEEP_STARTUP104.md).
