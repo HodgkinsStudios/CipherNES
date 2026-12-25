@@ -1,6 +1,6 @@
 # CP158 — Continued extended passive startup sweep
 
-Parent CP157 SHA-256 `eed0df52a5a081ce979cab5549c3781e22bcb0bdaca1102ddda06f77f3e1fbdb` and handoff matched. Restored all 235 pending hashes; 49 local archive groups including reassembled mapper 4. GNU C++17 `-O3 -DNDEBUG -march=native -fomit-frame-pointer` probe exactly matches CP157 SHA-256 `84d2b40f6a1ccf5071dc418104c9844ff73a5ae8f8d830ae7d24658bb766e626`. Four workers, identical no-input 30-emulated-second protocol. No core modifications or GitHub access.
+Parent CP157 SHA-256 `eed0df52a5a081ce979cab5549c3781e22bcb0bdaca1102ddda06f77f3e1fbdb` matched the recorded checksum. Restored all 235 pending hashes; 49 local archive groups including reassembled mapper 4. GNU C++17 `-O3 -DNDEBUG -march=native -fomit-frame-pointer` probe exactly matches CP157 SHA-256 `84d2b40f6a1ccf5071dc418104c9844ff73a5ae8f8d830ae7d24658bb766e626`. Four workers, identical no-input 30-emulated-second protocol. No core modifications.
 
 ## Completed evidence
 
