@@ -84,7 +84,7 @@
 
 ### Release preparation
 
-- Clean the Linux source/package layout; update README, About screen, version identifiers, compatibility and accuracy documentation. Keep historical evidence and private checkpoint handoff separate from public source.
+- Clean the Linux source/package layout; update README, About screen, version identifiers, compatibility and accuracy documentation. Keep historical validation evidence and private development archives separate from public source.
 - Publish v0.3.3 as a pre-release through GitHub Actions after the authorized main-branch version/workflow push passes CI. Preserve the previous stable latest release and never overwrite existing tags. Manual confirmed retries remain available.
 - No additional ROM verdicts or emulation behavior changes during release preparation. Physical desktop and hosted Ubuntu CI verification remain outstanding. See [compatibility](COMPATIBILITY.md) and the individual checkpoint records below.
 
