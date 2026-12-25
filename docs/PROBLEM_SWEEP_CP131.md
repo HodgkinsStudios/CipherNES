@@ -10,7 +10,7 @@ The production change is restricted to the existing exact SHA-256 RAM profile ta
 
 ## Broader investigation
 
-- Drive mapper-0 archive: 1,878 original SHA-256 identities matched the register. 58 unresolved unlabelled SMB1 hacks and public-domain demos replayed for 1,200 frames with repeated Start and 60-frame captures. No other promotion justified.
+- Tested mapper-0 archive: 1,878 original SHA-256 identities matched the register. 58 unresolved unlabelled SMB1 hacks and public-domain demos replayed for 1,200 frames with repeated Start and 60-frame captures. No other promotion justified.
 - 28 of these SMB1 variants replayed for 600 frames with explicit zero RAM. Twenty had identical common samples; eight differed, but seven other cases still showed ambiguous or materially corrupted output. No broader RAM profile added.
 - Two private header experiments: M0000-000962 clear a seemingly missing trainer flag; M0000-000811 reduce CHR declaration to 8 KiB. Both load, but the former remains blank and the latter renders heavily corrupted graphics. Passing siblings show distinct behavior. Originals retain LOAD_FAIL and no header repair added. No original file classified BAD_ROM in this pass.
 - Extended 1,200-frame YY-SMB2 comparison against two passing siblings. No new title-logo fix; PRG and CHR differences are present in the archived variant. Exact cause of logo defect remains unproven.
@@ -19,4 +19,4 @@ The production change is restricted to the existing exact SHA-256 RAM profile ta
 
 Fresh baseline non-LTO desktop build PASS; final incremental cartridge build and desktop link PASS. Final AccuracyCoin original (SHA-256 `76081aeafa8e0df857eb7cace90a826cb562282aabed3b42123d5b8bd9a9d622`) reproduces exact 6,000-frame reference framebuffer SHA-256 `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1` (147/147). Targeted power-on identity regression PASS. No new full diagnostic, physical hardware, LTO or full-collection run. Historical 101/101 ROM-free regression baseline is carried forward, not newly certified here.
 
-Current counts: 9,748 PASS, 96 GRAPHICS_FAIL, 187 LOAD_FAIL, 668 INCONCLUSIVE, 84 BAD_ROM, 951 active unresolved; 10,783 original identities; 90.40% headline, 91.11% excluding confirmed damage. Remaining to 91% overall: 65 new verified passes. API 24/state 28 and VERSION 1.3.2 unchanged. Restart old states for the newly profiled image. No GitHub edits.
+Current counts: 9,748 PASS, 96 GRAPHICS_FAIL, 187 LOAD_FAIL, 668 INCONCLUSIVE, 84 BAD_ROM, 951 active unresolved; 10,783 original identities; 90.40% headline, 91.11% excluding confirmed damage. Remaining to 91% overall: 65 new verified passes. API 24/state 28 and VERSION 1.3.2 unchanged. Restart old states for the newly profiled image.
