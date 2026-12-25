@@ -2,7 +2,7 @@
   <img src="assets/brand/ciphernes.png" width="144" alt="CipherNES logo" />
 </p>
 <h1 align="center">CipherNES</h1>
-<p align="center"><strong>NES and Famicom emulation for Linux</strong><br />C++17 / SDL2</p>
+<p align="center"><strong>NES and Famicom emulation for Linux</strong><br />C++17 / SDL2<br /><strong>Windows and macOS ports coming soon</strong></p>
 <p align="center">
   <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v0.3.8" src="https://img.shields.io/badge/version-v0.3.8-2563eb?style=flat-square" /></a>
   <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-475569?style=flat-square" />
@@ -23,7 +23,7 @@
 
 CipherNES is an NES and Famicom emulator for Linux written in C++17 with an SDL2 frontend.
 
-Windows and macOS ports are planned and coming soon.
+**Platform support:** Linux (available), Windows and macOS (coming soon).
 
 | AccuracyCoin (NTSC) | ROM-free regressions | Startup compatibility |
 | :---: | :---: | :---: |
