@@ -55,7 +55,9 @@ Light, dark and system themes are supported.
 
 All 147 AccuracyCoin result bytes passed in CP185. The screenshot predates a PPU timing fix. The table includes results from multiple test runs.
 
-[Accuracy results and reproduction instructions](docs/ACCURACY.md) · [Core architecture](docs/ARCHITECTURE.md)
+The table covers 310 diagnostic file entries (307 unique SHA-256 hashes), not individual hardware tests. The [accuracy documentation](docs/ACCURACY.md) lists the test ROMs used, their SHA-256 hashes, individual results, supporting evidence and reproduction procedures.
+
+[Full test ROM register](docs/ACCURACY.md#full-primary-test-rom-register) · [NTSC results (CSV)](docs/TEST_ROM_RESULTS.csv) · [Core architecture](docs/ARCHITECTURE.md)
 
 ## Compatibility
 
