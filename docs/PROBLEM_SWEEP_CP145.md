@@ -1,6 +1,6 @@
 # CP145 — FFE trainer and 2M PRG geometry corrections
 
-Verified parent CP144 full source SHA-256 `9b0cd00c2bbff1397097150b8900aa8fd599523236b584e78425795f39181df7` and handoff SHA-256 `9987e39da9cc5f310fdcebf505d0915c71644a074ec636db78cff8ebf69c10ce` after Drive redownload; both ZIP integrity checks passed. Restored only CP144. Downloaded two bounded mapper archives (17: 5,103,637 bytes; 6: 5,882,893 bytes). Selected 17 unresolved mapper-17 images and three passing mapper-17 controls, plus one mapper-6 reference; six LOAD_FAIL and four BAD_ROM records in the mapper-17 group were not extracted or retested. Original registered identities reused; fresh full SHA checks only for two changed originals. No collection-wide hashing.
+Verified parent CP144 full source SHA-256 `9b0cd00c2bbff1397097150b8900aa8fd599523236b584e78425795f39181df7` and accompanying documentation archive SHA-256 `9987e39da9cc5f310fdcebf505d0915c71644a074ec636db78cff8ebf69c10ce` after archive retrieval; both ZIP integrity checks passed. Restored only CP144. Downloaded two bounded mapper archives (17: 5,103,637 bytes; 6: 5,882,893 bytes). Selected 17 unresolved mapper-17 images and three passing mapper-17 controls, plus one mapper-6 reference; six LOAD_FAIL and four BAD_ROM records in the mapper-17 group were not extracted or retested. Original registered identities reused; fresh full SHA checks only for two changed originals. No collection-wide hashing.
 
 ## Findings
 
@@ -10,7 +10,7 @@ Verified parent CP144 full source SHA-256 `9b0cd00c2bbff1397097150b8900aa8fd5995
 
 49 completed isolated 1200-frame replays, 392 native framebuffer digests. Includes 21 pre/post original pairs, three submapper-1 diagnostics, two Satomi diagnostic configurations and two final explicit-header controls. Both corrected originals match their corresponding final explicit header samples at all eight frames; 19 unaffected originals reproduce all 152 pre/post frames. Sample schedule: 60,119,180,300,420,600,900,1200 (`tests/interactive_probe.cpp`, verified same input schedule as prior). Interrupted batches discarded incomplete outputs and retried in fresh working directories. [Layout](CP145_LAYOUT_EVIDENCE.csv) · [Runs](CP145_REPLAY_RESULTS.csv) · [Frame hashes](CP145_REPLAY_EVIDENCE.csv) · [Verdict changes](PROBLEM_SWEEP_CP145.csv).
 
-Exact size/header/SHA-256 profiles only, existing board code unchanged. Version 1.3.2, API 24, state 28 unchanged. No GitHub changes. Totals 9,780 PASS, 87 GRAPHICS_FAIL, 123 LOAD_FAIL, 645 INCONCLUSIVE, 148 BAD_ROM; 855 active unresolved; 90.70% overall, 91.96% excluding confirmed damaged, 33 further passes needed for 91% overall.
+Exact size/header/SHA-256 profiles only, existing board code unchanged. Version 1.3.2, API 24, state 28 unchanged. Totals 9,780 PASS, 87 GRAPHICS_FAIL, 123 LOAD_FAIL, 645 INCONCLUSIVE, 148 BAD_ROM; 855 active unresolved; 90.70% overall, 91.96% excluding confirmed damaged, 33 further passes needed for 91% overall.
 
 ## Verification
 
