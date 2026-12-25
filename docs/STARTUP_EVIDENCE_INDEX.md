@@ -1,0 +1,305 @@
+# Startup compatibility evidence
+
+Detailed compatibility evidence retained from the project README (v0.3.8 / STARTUP104). See the [main README](../README.md) for the summary.
+
+### Dump-label breakdown
+
+Filename labels are independent of actual startup status, not proof of corruption. Both-label images are counted once.
+
+| Dump classification | Total | PASS | GRAPHICS_FAIL | LOAD_FAIL | BAD_ROM | INCONCLUSIVE | HARDWARE_INCOMPATIBLE | PASS share |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| No bad/overdump label | 5,853 | 5,713 | 5 | 0 | 98 | 20 | 17 | 97.61% |
+| Bad dump only | 2,579 | 2,050 | 0 | 0 | 520 | 8 | 1 | 79.49% |
+| Overdump only | 2,297 | 2,287 | 0 | 0 | 10 | 0 | 0 | 99.56% |
+| Both labels | 54 | 49 | 0 | 0 | 5 | 0 | 0 | 90.74% |
+| **All ROMs** | 10,783 | 10,099 | 5 | 0 | 633 | 28 | 18 | 93.66% |
+
+A PASS indicates a recognizable title, menu or equivalent startup milestone, not complete gameplay. There are 33 unresolved entries (32 actionable and 1 user-deferred): 28 inconclusive, 5 graphics failures and 0 load failures. All 633 independently proven defective originals remain in the headline denominator; excluding them gives 10,099 / 10,150 (99.50%). The v1.3.1 resweep covered all 1,158 previously non-passing originals. Previously passing entries are carried forward; the entire collection was not freshly retested for this version.
+
+<details>
+<summary>Compatibility development history (CP131–STARTUP004)</summary>
+
+STARTUP004: verified Mechanized Attack [b5] title and normal Start transition, with minor pixel differences explicitly retained. [Evidence](PROBLEM_SWEEP_STARTUP004.md).
+
+STARTUP003: two translated images with malformed reset code and one confirmed truncated program dump. [Evidence](PROBLEM_SWEEP_STARTUP003.md).
+
+STARTUP002: two verified startup-equivalent menus and one proved truncated program dump. [Evidence](PROBLEM_SWEEP_STARTUP002.md).
+
+STARTUP001: one loader failure reclassified as confirmed source damage. [Evidence](PROBLEM_SWEEP_STARTUP001.md).
+
+CP185: 2 new verified startup passes and 6 independently supported damaged originals. [Evidence](PROBLEM_SWEEP_CP185.md).
+
+CP184: 11 new verified startup passes and 5 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP183: 18 new verified startup passes and 6 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP181: 2 new verified startup passes and 6 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP180: 4 new verified startup passes and 6 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP179: 3 new verified startup passes and 4 independently supported damaged originals, and 1 other scoped verdict change(s). ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP178: 5 new verified startup passes and 19 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP177: 9 new verified startup passes and 1 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP176: 7 new verified startup passes and 8 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP175: 5 new verified startup passes and 5 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP174: 2 new verified startup passes and 6 independently supported damaged originals, and 1 other scoped verdict change(s). ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP173: 4 new verified startup passes and 1 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP172: 8 new verified startup passes and 7 independently supported damaged originals, and 1 other scoped verdict change(s). ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP171: 13 new verified startup passes and 10 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP170: 12 new verified startup passes and 13 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP169: 6 new verified startup passes and 10 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP168: 5 new verified startup passes and 5 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP167: 14 new verified startup passes and 5 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP166: 7 new verified startup passes and 11 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP165: 6 new verified startup passes and 2 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)).
+
+CP164: 26 startup recoveries (15 exact metadata/archival profiles and 11 extended interactive starts), one demonstrated graphics failure; inconclusive 554 → 527. [Evidence](PROBLEM_SWEEP_CP164.md).
+
+CP163: 56 startup recoveries (33 exact archival bank views and 23 input-driven startups) and 18 independently supported damaged originals; inconclusive 628 → 554. [Evidence](PROBLEM_SWEEP_CP163.md).
+
+CP162: recovered one archival CHR layout and classified six independently proven damaged originals; graphics failures 36 → 29. [Evidence](PROBLEM_SWEEP_CP162.md).
+
+CP161: one FFE copier-board startup recovery, one long-intro false positive resolved, 17 proven defective originals (including one faulty software conversion); two partially improved copier cases remain open. [Evidence](PROBLEM_SWEEP_CP161.md).
+
+CP160: all 77 prior graphics failures freshly replayed; six exact-image bank/socket-order recoveries and 16 independently proven damaged originals. [Evidence](PROBLEM_SWEEP_CP160.md).
+
+CP131 local development: one additional gameplay-equivalent PASS via an exact-image zero-RAM profile; residual title-logo corruption is documented. [CP131 findings](PROBLEM_SWEEP_CP131.md).
+
+CP134 local development: eight additional historical MMC3 conversions pass using exact-image mapper-100 profiles, including six trainerless layouts. [CP134 findings](PROBLEM_SWEEP_CP134.md).
+
+CP133 local development: all 187 loader failures hash-verified and replayed; new structured loader diagnostics, 184 size-short, 64 exact passing-prefix matches, no verdict changes. [CP133 findings](LOAD_DIAGNOSTICS_CP133.md).
+
+CP132 local development: two further legacy MMC3 conversions reach startup via exact-image mapper-100 profiles. [CP132 findings](PROBLEM_SWEEP_CP132.md).
+
+CP135 local development: 64 confirmed truncations removed from the active worklist, with no new startup passes. [CP135 findings](PROBLEM_SWEEP_CP135.md).
+
+CP136: four additional startup passes, including two exact-image TwinBee mirroring corrections, a mapper-240 Super Chinese conversion and interactive Hot Seat Harry. [Evidence](PROBLEM_SWEEP_CP136.md).
+
+CP137: two mislabeled homebrew images verified at actual startup/gameplay; no emulator hardware changes. [Evidence](PROBLEM_SWEEP_CP137.md).
+
+CP138: corrected Bandai EEPROM resolved-bus ACK handling; three new startup passes. [Evidence](PROBLEM_SWEEP_CP138.md).
+
+CP139: two additional startup passes, one exact-image mapper-159 correction; new explicit mapper-163 FC-001 implementation with synthetic board verification. [Evidence](PROBLEM_SWEEP_CP139.md).
+
+CP140: one verified Magic Card 4M mapper-12.1 startup correction. [Evidence](PROBLEM_SWEEP_CP140.md).
+
+CP141: four verified Vs. VRC1 arcade configuration corrections. [Evidence](PROBLEM_SWEEP_CP141.md).
+
+CP142: resumable startup batch tooling and targeted triage; no verdict changes. [Evidence](PROBLEM_SWEEP_CP142.md).
+
+CP143: three exact-image Vs. console/RGB metadata corrections verified at startup and gameplay. [Evidence](PROBLEM_SWEEP_CP143.md).
+
+CP144: one verified original mapper-245 CHR-RAM geometry correction; archival Dragon Quest II label actually contains exact doubled Dragon Quest V PRG. [Evidence](PROBLEM_SWEEP_CP144.md).
+
+CP145: two verified FFE conversion corrections: mapper 17.1 trainer address and mapper 6.1 PRG geometry. [Evidence](PROBLEM_SWEEP_CP145.md).
+
+CP146: one verified FFE inverted UNROM reset-latch configuration (mapper 6.3); original title and gameplay restored. [Evidence](PROBLEM_SWEEP_CP146.md).
+
+CP147: one verified MMC3 PRG geometry correction (Super Spike V'Ball) and six proven missing-data images; 39 original loader failures freshly compared. [Evidence](PROBLEM_SWEEP_CP147.md).
+
+CP151 local development: one proven 512-byte truncation; no new startup passes. [Evidence](PROBLEM_SWEEP_CP151.md).
+
+CP152: two mapper-184 graphics failures restored by exact original CHR bank-layout selection. [Evidence](PROBLEM_SWEEP_CP152.md).
+
+CP153: 30 original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. 614 of the original 644 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP153.md).
+
+CP154: 100 additional original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. Cumulative 130/644 tested; 514 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP154.md).
+
+CP155: 12 additional original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. All 514 pending identities were retrieved and hash-matched, but local execution throughput prevented completing the requested full batch. Cumulative 142/644 tested; 502 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP155.md).
+
+CP156: 121 additional original inconclusive ROMs completed the 30-second passive startup sweep; one new PASS (Flying Warriors (U) [b1], matching known-good reference). Cumulative 263/644 tested; 381 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP156.md).
+
+CP157: 146 additional original inconclusive ROMs completed the 30-second passive startup sweep; nine new PASS (two each of Ultima - Exodus, Batman 3, Batman Returns and Bram Stoker’s Dracula, plus Hissatsu Shigoto Nin; all 17/17 exact reference frames). Cumulative 409/644 tested; 235 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP157.md).
+
+CP159: five graphics recoveries from exact archival CHR bank layouts and three confirmed damaged files. [Evidence](PROBLEM_SWEEP_CP159.md).
+
+CP158: 235 additional original inconclusive ROMs completed the 30-second passive startup sweep; 6 new PASS. Cumulative 644/644 tested; 0 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP158.md).
+
+</details>
+
+Current main source is v0.3.8, prepared from STARTUP104; the latest downloadable prerelease remains v0.3.7. [Remaining startup cases](REMAINING_STARTUP.md) documents the 32 active unresolved identities and one separately deferred kiosk. No full-playthrough or 100% accuracy certification is claimed.
+
+[Complete compatibility register](COMPATIBILITY.md) · [Problem-ROM worklist](PROBLEM_ROMS.md) · [Resweep results](STARTUP_RESWEEP.csv)
+
+
+## Additional checkpoint evidence and optional profiles
+
+[STARTUP021 exact-original evidence](PROBLEM_SWEEP_STARTUP021.md)
+
+[STARTUP022 exact-original evidence](PROBLEM_SWEEP_STARTUP022.md)
+
+[STARTUP023 exact-original evidence](PROBLEM_SWEEP_STARTUP023.md)
+
+[STARTUP024 exact-original evidence](PROBLEM_SWEEP_STARTUP024.md)
+
+[STARTUP025 exact-original evidence](PROBLEM_SWEEP_STARTUP025.md)
+
+[STARTUP026 exact-original evidence](PROBLEM_SWEEP_STARTUP026.md)
+
+[STARTUP027 exact-original evidence](PROBLEM_SWEEP_STARTUP027.md)
+
+[STARTUP028 exact-original evidence](PROBLEM_SWEEP_STARTUP028.md)
+
+[STARTUP029 exact-original evidence](PROBLEM_SWEEP_STARTUP029.md)
+
+[STARTUP030 exact-original evidence](PROBLEM_SWEEP_STARTUP030.md)
+
+[STARTUP031 exact-original evidence](PROBLEM_SWEEP_STARTUP031.md)
+
+[STARTUP032 exact-original evidence](PROBLEM_SWEEP_STARTUP032.md)
+
+[STARTUP033 exact-original evidence](PROBLEM_SWEEP_STARTUP033.md)
+
+[STARTUP034 exact-original evidence](PROBLEM_SWEEP_STARTUP034.md)
+
+[STARTUP035 exact-original evidence](PROBLEM_SWEEP_STARTUP035.md)
+
+[STARTUP036 exact-original evidence](PROBLEM_SWEEP_STARTUP036.md)
+
+[STARTUP037 exact-original evidence](PROBLEM_SWEEP_STARTUP037.md)
+
+[STARTUP038 exact-original evidence](PROBLEM_SWEEP_STARTUP038.md)
+
+[STARTUP039 exact-original evidence](PROBLEM_SWEEP_STARTUP039.md)
+
+[STARTUP040 exact-original evidence](PROBLEM_SWEEP_STARTUP040.md)
+
+[STARTUP041 exact-original evidence](PROBLEM_SWEEP_STARTUP041.md)
+
+[STARTUP042 exact-original evidence](PROBLEM_SWEEP_STARTUP042.md)
+
+[STARTUP043 exact-original evidence](PROBLEM_SWEEP_STARTUP043.md)
+
+[STARTUP044 exact-original evidence](PROBLEM_SWEEP_STARTUP044.md)
+
+[STARTUP045 exact-original evidence](PROBLEM_SWEEP_STARTUP045.md)
+
+[STARTUP046 exact-original evidence](PROBLEM_SWEEP_STARTUP046.md)
+
+[STARTUP047 exact-original evidence](PROBLEM_SWEEP_STARTUP047.md)
+
+[STARTUP048 exact-original evidence](PROBLEM_SWEEP_STARTUP048.md)
+
+[STARTUP049 exact-original evidence](PROBLEM_SWEEP_STARTUP049.md)
+
+[STARTUP050 exact-original evidence](PROBLEM_SWEEP_STARTUP050.md)
+
+[STARTUP051 exact-original evidence](PROBLEM_SWEEP_STARTUP051.md)
+
+[STARTUP052 exact-original evidence](PROBLEM_SWEEP_STARTUP052.md)
+
+[STARTUP053 exact-original evidence](PROBLEM_SWEEP_STARTUP053.md)
+
+[STARTUP054 exact-original evidence](PROBLEM_SWEEP_STARTUP054.md)
+
+[STARTUP055 exact-original evidence](PROBLEM_SWEEP_STARTUP055.md)
+
+[STARTUP056 exact-original evidence](PROBLEM_SWEEP_STARTUP056.md)
+
+[STARTUP057 exact-original evidence](PROBLEM_SWEEP_STARTUP057.md)
+
+[STARTUP058 exact-original evidence](PROBLEM_SWEEP_STARTUP058.md)
+
+[STARTUP059 exact-original evidence](PROBLEM_SWEEP_STARTUP059.md)
+
+[STARTUP060 exact-original evidence](PROBLEM_SWEEP_STARTUP060.md)
+
+[STARTUP061 exact-original evidence](PROBLEM_SWEEP_STARTUP061.md)
+
+[STARTUP062 exact-original evidence](PROBLEM_SWEEP_STARTUP062.md)
+
+[STARTUP063 exact-original evidence](PROBLEM_SWEEP_STARTUP063.md)
+
+[STARTUP064 exact-original evidence](PROBLEM_SWEEP_STARTUP064.md)
+
+[STARTUP065 exact-original evidence](PROBLEM_SWEEP_STARTUP065.md)
+
+[STARTUP066 exact-original evidence](PROBLEM_SWEEP_STARTUP066.md)
+
+[STARTUP067 exact-original evidence](PROBLEM_SWEEP_STARTUP067.md)
+
+[STARTUP068 exact-original evidence](PROBLEM_SWEEP_STARTUP068.md)
+
+[STARTUP069 exact-original evidence](PROBLEM_SWEEP_STARTUP069.md)
+
+[STARTUP070 exact-original evidence](PROBLEM_SWEEP_STARTUP070.md)
+
+[STARTUP071 exact-original evidence](PROBLEM_SWEEP_STARTUP071.md)
+
+[STARTUP072 exact-original evidence](PROBLEM_SWEEP_STARTUP072.md)
+
+[STARTUP073 exact-original evidence](PROBLEM_SWEEP_STARTUP073.md)
+
+[STARTUP074 exact-original evidence](PROBLEM_SWEEP_STARTUP074.md)
+
+[STARTUP075 exact-original evidence](PROBLEM_SWEEP_STARTUP075.md)
+
+[STARTUP076 exact-original evidence](PROBLEM_SWEEP_STARTUP076.md)
+
+[STARTUP077 exact-original evidence](PROBLEM_SWEEP_STARTUP077.md)
+
+Hardware-incompatible originals: 18. These are neither strict startup passes nor damaged dumps. They remain in the overall denominator but are not active emulator failures. See the [per-image hardware evidence and workaround status](HARDWARE_INCOMPATIBLE.csv).
+
+### Optional compatibility mode
+
+Settings → Preferences → Advanced → Compatibility Mode is OFF by default. The list immediately below the toggle names each supported image and what changes. Sixteen exact images have optional workarounds: Stars SE inhibits the initial APU frame IRQ; B00daw’s Folly phases 1 and 2 get a line-zero MMC5 IRQ and separate background CHR banks in 8×8 mode; Matrixz Chess v0.0 gets a separate CPU video-write address, initially linear CHR banks and clean sprite RAM on startup/reset. Jumpy Demo uses only a linear video-write port during rendering. The two expanded Top Secret Chinese translations can use logical program bank 17 in the fixed MMC1 mode-3 slot. The Bio Senshi Dan mapper-34 conversion can combine BNROM PRG selection and wide NINA graphics latches. The Subor III educational mapper-15 conversion can use 8 KiB of work RAM and graphics RAM writable in all bank modes. Colour 2001 Streetfighter II and King of Fighters 99 are two King of Fighters 97 conversions that can start with the initial APU frame IRQ inhibited. The two A Chinese Odyssey conversions opt into CPU work RAM and graphics writes in all bank modes. Pocket Monsters Gold (Mars) enables graphics writes only. The on-screen list can be paged with the arrow buttons or N/P on smaller windows. The two Dragon Ball: Shen Long no Nazo conversions get only their supplied helper RAM and two bank latches, with no input changes. All sixteen strict verdicts remain HARDWARE_INCOMPATIBLE. The original ROM bytes never change. Matrixz Chess, Jumpy Demo, both Top Secret translations, the Bio Senshi Dan conversion, the Subor III conversion and both King of Fighters conversions are not profiled in cartridge-passthrough sessions. Zero Pong 3.0 has no workaround. [User guide](USER_GUIDE.md).
+
+[STARTUP079 exact-original evidence](PROBLEM_SWEEP_STARTUP079.md)
+
+[STARTUP080 exact-original evidence](PROBLEM_SWEEP_STARTUP080.md)
+
+[STARTUP081 exact-original evidence](PROBLEM_SWEEP_STARTUP081.md)
+
+[STARTUP082: Matrixz Chess opt-in profile and verification](PROBLEM_SWEEP_STARTUP082.md)
+
+[STARTUP083 exact-original evidence](PROBLEM_SWEEP_STARTUP083.md)
+
+[STARTUP084 exact-original evidence](PROBLEM_SWEEP_STARTUP084.md)
+
+[STARTUP085 exact-original evidence](PROBLEM_SWEEP_STARTUP085.md)
+
+[STARTUP086 exact-original evidence](PROBLEM_SWEEP_STARTUP086.md)
+
+[STARTUP087 exact-original evidence](PROBLEM_SWEEP_STARTUP087.md)
+
+[STARTUP088 exact-original evidence](PROBLEM_SWEEP_STARTUP088.md)
+
+[STARTUP089 exact-original evidence](PROBLEM_SWEEP_STARTUP089.md)
+
+[STARTUP090 exact-original evidence](PROBLEM_SWEEP_STARTUP090.md)
+
+[STARTUP091 exact-original evidence](PROBLEM_SWEEP_STARTUP091.md)
+
+[STARTUP094 exact-original evidence](PROBLEM_SWEEP_STARTUP094.md)
+
+[STARTUP095 exact-original evidence](PROBLEM_SWEEP_STARTUP095.md)
+
+[STARTUP096 exact-original evidence](PROBLEM_SWEEP_STARTUP096.md)
+
+[STARTUP097 exact-original evidence](PROBLEM_SWEEP_STARTUP097.md)
+
+[STARTUP098 exact-original evidence](PROBLEM_SWEEP_STARTUP098.md)
+
+[STARTUP099 exact-original evidence](PROBLEM_SWEEP_STARTUP099.md)
+
+[STARTUP100 exact-original evidence](PROBLEM_SWEEP_STARTUP100.md)
+
+[STARTUP101 exact-original evidence](PROBLEM_SWEEP_STARTUP101.md)
+
+[STARTUP103: verified homebrew graphics failure; startup pass total unchanged](PROBLEM_SWEEP_STARTUP103.md)
+
+[STARTUP104: exact L146 archival cartridge type corrected; title verdict unchanged](PROBLEM_SWEEP_STARTUP104.md).
