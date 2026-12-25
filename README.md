@@ -120,7 +120,7 @@ See the [build guide](docs/BUILDING.md) for complete prerequisites, Code::Blocks
 | Rewind / fast-forward | Hold R / T |
 | Configure input | Settings → Controller configuration |
 
-Runtime data is stored under `~/.local/share/HodgkinsStudios/CipherNES/`. See the [user guide](docs/USER_GUIDE.md) for configuration, peripherals and recording options.
+See the [user guide](docs/USER_GUIDE.md) for configuration, save file locations, peripherals and recording options.
 
 ## Known limitations
 
