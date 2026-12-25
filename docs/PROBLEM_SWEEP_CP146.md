@@ -1,6 +1,6 @@
 # CP146 — FFE inverted UNROM initial latch configuration
 
-Restored only CP145 after Drive readback, independent source SHA-256 `7266bf78aafd4e0599fb49f1052dd245e9aa4205ecfb4eef797d6e01d13496ae`, handoff SHA-256 `4b791b573e1196f962332c8e01542dee4d89a720288c7c1177fb2e516a4bb75a` and ZIP CRC verification. Reused cached mapper 6 archive; selected 12 graphics-fail/inconclusive originals, with two same-title passing controls extracted from the small mapper 23 and 97 archives (1,750,328 and 108,266 bytes respectively). No collection-wide download or hashing; original SHA rechecked only for newly profiled identity.
+Restored only CP145 after archive retrieval, independent source SHA-256 `7266bf78aafd4e0599fb49f1052dd245e9aa4205ecfb4eef797d6e01d13496ae`, accompanying documentation archive SHA-256 `4b791b573e1196f962332c8e01542dee4d89a720288c7c1177fb2e516a4bb75a` and ZIP CRC verification. Reused cached mapper 6 archive; selected 12 graphics-fail/inconclusive originals, with two same-title passing controls extracted from the small mapper 23 and 97 archives (1,750,328 and 108,266 bytes respectively). No collection-wide download or hashing; original SHA rechecked only for newly profiled identity.
 
 ## Evidence and scope
 
@@ -14,4 +14,4 @@ Version 1.3.2, API 24, state 28 unchanged. Totals 9,781 PASS, 87 GRAPHICS_FAIL, 
 
 ## Verification
 
-Incremental cartridge rebuild and native Linux non-LTO desktop link passed, unchanged objects reused. Fresh 103/103 ROM-free regressions and exact 6000-frame AccuracyCoin digest `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1` (147/147). Single original profile and header/payload/length mutation rejection passed. Arcade UI 25/25 and Desktop UI 18/18 under Xvfb/dummy audio. Resumable testing integration and documentary consistency validator passed. [Regression ledger](CP146_REGRESSION_RESULTS.csv). No physical hardware/desktop/full game verification or full collection resweep. No GitHub changes.
+Incremental cartridge rebuild and native Linux non-LTO desktop link passed, unchanged objects reused. Fresh 103/103 ROM-free regressions and exact 6000-frame AccuracyCoin digest `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1` (147/147). Single original profile and header/payload/length mutation rejection passed. Arcade UI 25/25 and Desktop UI 18/18 under Xvfb/dummy audio. Resumable testing integration and documentary consistency validator passed. [Regression ledger](CP146_REGRESSION_RESULTS.csv). No physical hardware/desktop/full game verification or full collection resweep.
