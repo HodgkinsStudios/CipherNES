@@ -35,9 +35,9 @@ Source version: **v0.3.8**. Latest pre-release: **v0.3.7**.
 |---|---|
 | NTSC NES/Famicom; experimental PAL and Dendy | Keyboard/gamepad remapping and fullscreen modes |
 | Broad mapper support; iNES, NES 2.0 and supported UNIF | ZIP loading, battery saves, save states, rewind and TAS |
-| Famicom Disk System with owner-supplied BIOS | Zapper, Power Pad, Family Trainer, Family BASIC and Data Recorder |
+| Famicom Disk System (user-supplied BIOS) | Zapper, Power Pad, Family Trainer, Family BASIC and Data Recorder |
 | Vs. arcade boards and paired DualSystem | Cabinet coins, service/DIP settings and four-port input |
-| NTSC NSF, NSF2, NSFe and legacy expansion audio | Music scopes, mixing, WAV/stem export, screenshots and AVI |
+| NTSC NSF, NSF2, NSFe and legacy expansion audio | Audio visualization, mixing, WAV/stem export, screenshots and AVI recording |
 | Exact-hash compatibility profiles | Optional Game Genie firmware and codes |
 
 Light, dark and system themes are supported.
@@ -53,15 +53,15 @@ Light, dark and system themes are supported.
 | FDS | 2 | 0 | 0 | 2 |
 | **Total** | **257** | **6** | **47** | **310** |
 
-All 147 AccuracyCoin result bytes passed in CP185. The screenshot predates a PPU timing fix. The table includes results from multiple test runs.
+All 147 scored AccuracyCoin tests passed. The screenshot shows an earlier verified build, before a subsequent PPU timing correction. The diagnostic table contains cumulative results from multiple test runs.
 
 The table covers 310 diagnostic file entries (307 unique SHA-256 hashes), not individual hardware tests. The [accuracy documentation](docs/ACCURACY.md) lists the test ROMs used, their SHA-256 hashes, individual results, supporting evidence and reproduction procedures.
 
-[Full test ROM register](docs/ACCURACY.md#full-primary-test-rom-register) · [NTSC results (CSV)](docs/TEST_ROM_RESULTS.csv) · [Core architecture](docs/ARCHITECTURE.md)
+[Primary test ROM register](docs/ACCURACY.md#full-primary-test-rom-register) · [NTSC results (CSV)](docs/TEST_ROM_RESULTS.csv) · [Core architecture](docs/ARCHITECTURE.md)
 
 ## Compatibility
 
-Compatibility results are limited to the 10,783 unique ROM images in the test collection. This collection is not exhaustive; other games, revisions, regional releases, translations, homebrew and cartridge variants may exist that have not been tested. The percentages below apply only to this collection.
+Compatibility testing covers 10,783 unique ROM images. The collection is not exhaustive; additional games, revisions, regional releases, translations and homebrew may remain untested. All percentages refer to this collection only.
 
 | Startup status | ROMs |
 |---|---:|
@@ -74,10 +74,10 @@ Compatibility results are limited to the 10,783 unique ROM images in the test co
 | **Total** | **10,783** |
 
 - **93.66%** across all original ROM images (10,099 / 10,783).
-- **99.50%** excluding independently confirmed defective originals (10,099 / 10,150).
+- **99.50%** excluding confirmed bad ROMs (10,099 / 10,150).
 - **32 active unresolved cases**, plus one deferred kiosk case.
 
-A pass means the ROM reaches its title screen, menu or equivalent. Full gameplay is not tested. ROMs are counted by unique SHA-256 hash. Five non-ROM files are excluded. The v1.3.1 sweep retested 1,158 previously non-passing ROMs; earlier passes were retained.
+A pass indicates that a ROM reaches its title screen, menu or equivalent. These results do not establish full-game playability. ROMs are counted by unique SHA-256 hash; non-ROM files are excluded. Results are cumulative. See the compatibility documentation for test methodology and verification history.
 
 ### Optional compatibility mode
 
@@ -123,10 +123,10 @@ Runtime data is stored under `~/.local/share/HodgkinsStudios/CipherNES/`. See th
 ## Known limitations
 
 - PAL and Dendy timing remain experimental. Physical audio, controllers, high-DPI and electrical timing are not fully verified.
-- Vs. Namco 126/127 protection responses remain partial. Raid on Bungeling Bay is synthetic-tested only; other DualSystem behavior has been verified on five original pairs.
+- Vs. Namco 126/127 protection responses remain partial. Raid on Bungeling Bay has been tested only with synthetic tests; other DualSystem behavior has been verified on five original pairs.
 - FFE converted-ROM support is incomplete. Magic Card 4M has not been verified with original games. Copier BIOS, disk/upload interfaces and FDS cartridge conversion hardware are not fully emulated.
 - Save-state format 28 records hardware configuration; older states may be incompatible when the identified board changes. Back up saves and states before upgrading. Paired states use a separate format.
-- Commercial compatibility is startup-based, not full-game playability. No commercial ROMs or firmware are included.
+- Startup compatibility does not guarantee full-game playability.
 
 ## Documentation
 
