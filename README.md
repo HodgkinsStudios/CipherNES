@@ -59,6 +59,8 @@ All 147 AccuracyCoin result bytes passed in CP185. The screenshot predates a PPU
 
 ## Compatibility
 
+Compatibility results are limited to the 10,783 unique ROM images in the test collection. This collection is not exhaustive; other games, revisions, regional releases, translations, homebrew and cartridge variants may exist that have not been tested. The percentages below apply only to this collection.
+
 | Startup status | ROMs |
 |---|---:|
 | Passed | 10,099 |
