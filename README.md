@@ -2,7 +2,7 @@
   <img src="assets/brand/ciphernes.png" width="144" alt="CipherNES logo" />
 </p>
 <h1 align="center">CipherNES</h1>
-<p align="center"><strong>NES and Famicom emulation for Linux</strong><br />Hardware-focused C++17 core · SDL2 desktop frontend · Reproducible verification</p>
+<p align="center"><strong>NES and Famicom emulation for Linux</strong><br />C++17 / SDL2</p>
 <p align="center">
   <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v0.3.8" src="https://img.shields.io/badge/version-v0.3.8-2563eb?style=flat-square" /></a>
   <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-475569?style=flat-square" />
@@ -21,13 +21,13 @@
 
 ## Overview
 
-CipherNES is an independent NES and Famicom emulator for Linux, designed around accurate hardware behavior, reproducible testing and broad cartridge compatibility. It combines a C++17 emulation core with an SDL2 desktop frontend.
+CipherNES is an NES and Famicom emulator for Linux written in C++17 with an SDL2 frontend.
 
 | AccuracyCoin (NTSC) | ROM-free regressions | Startup compatibility |
 | :---: | :---: | :---: |
 | **147 / 147** | **122 / 122** in scope | **99.50%** excluding confirmed bad dumps |
 
-Current source: **v0.3.8 (STARTUP104)**. Latest downloadable pre-release: **v0.3.7**.
+Source version: **v0.3.8**. Latest pre-release: **v0.3.7**.
 
 ## Features
 
@@ -40,7 +40,7 @@ Current source: **v0.3.8 (STARTUP104)**. Latest downloadable pre-release: **v0.3
 | NTSC NSF, NSF2, NSFe and legacy expansion audio | Music scopes, mixing, WAV/stem export, screenshots and AVI |
 | Exact-hash compatibility profiles | Optional Game Genie firmware and codes |
 
-The desktop interface includes unified preferences and Light, Dark and System appearance modes.
+Light, dark and system themes are supported.
 
 ## Hardware accuracy
 
@@ -53,7 +53,7 @@ The desktop interface includes unified preferences and Light, Dark and System ap
 | FDS | 2 | 0 | 0 | 2 |
 | **Total** | **257** | **6** | **47** | **310** |
 
-CP185 verified all 147 AccuracyCoin result bytes. The image above is a historical reference; a subsequent PPU timing correction changes the final framebuffer. The broader diagnostic register is cumulative and is not a universal accuracy score.
+All 147 AccuracyCoin result bytes passed in CP185. The screenshot predates a PPU timing fix. The table includes results from multiple test runs.
 
 [Accuracy results and reproduction instructions](docs/ACCURACY.md) · [Core architecture](docs/ARCHITECTURE.md)
 
@@ -73,11 +73,11 @@ CP185 verified all 147 AccuracyCoin result bytes. The image above is a historica
 - **99.50%** excluding independently confirmed defective originals (10,099 / 10,150).
 - **32 active unresolved cases**, plus one deferred kiosk case.
 
-A pass means reaching a recognizable title, menu or equivalent startup milestone, not completing a game. Each original SHA-256 is unique; five non-ROM extras are excluded. The v1.3.1 resweep covered all 1,158 previously non-passing originals; earlier passing results are carried forward rather than freshly retested.
+A pass means the ROM reaches its title screen, menu or equivalent. Full gameplay is not tested. ROMs are counted by unique SHA-256 hash. Five non-ROM files are excluded. The v1.3.1 sweep retested 1,158 previously non-passing ROMs; earlier passes were retained.
 
 ### Optional compatibility mode
 
-Compatibility Mode is disabled by default. Sixteen exact ROM images have opt-in workarounds, listed under Settings → Preferences → Advanced. These do not modify the original ROM bytes or change strict hardware-incompatible verdicts.
+Compatibility Mode is disabled by default. Optional fixes for 16 specific ROM hashes are listed under Settings → Preferences → Advanced. ROM files and strict compatibility results remain unchanged.
 
 [Complete compatibility register](docs/COMPATIBILITY.md) · [Remaining cases](docs/REMAINING_STARTUP.md) · [Hardware-incompatible evidence](docs/HARDWARE_INCOMPATIBLE.csv) · [Detailed startup evidence and history](docs/STARTUP_EVIDENCE_INDEX.md)
 
@@ -120,7 +120,7 @@ Runtime data is stored under `~/.local/share/HodgkinsStudios/CipherNES/`. See th
 
 - PAL and Dendy timing remain experimental. Physical audio, controllers, high-DPI and electrical timing are not fully verified.
 - Vs. Namco 126/127 protection responses remain partial. Raid on Bungeling Bay is synthetic-tested only; other DualSystem behavior has been verified on five original pairs.
-- FFE converted-ROM play mode is substantially implemented. Magic Card 4M lacks independently verified original-game evidence. Copier BIOS, disk/upload interfaces and FDS cartridge conversion hardware are not fully emulated.
+- FFE converted-ROM support is incomplete. Magic Card 4M has not been verified with original games. Copier BIOS, disk/upload interfaces and FDS cartridge conversion hardware are not fully emulated.
 - Save-state format 28 records hardware configuration; older states may be incompatible when the identified board changes. Back up saves and states before upgrading. Paired states use a separate format.
 - Commercial compatibility is startup-based, not full-game playability. No commercial ROMs or firmware are included.
 
@@ -141,15 +141,15 @@ Please include the CipherNES version, Linux distribution, timing region, ROM SHA
 
 ## Acknowledgements
 
-CipherNES benefits from independent test suites, reference implementations and the NES hardware documentation community.
+Thanks to the following projects and contributors:
 
 | Project | Contribution |
 | :--- | :--- |
-| [AccuracyCoin](https://github.com/100thCoin/AccuracyCoin) & [TriCNES](https://github.com/100thCoin/TriCNES) — Chris “100th_Coin” Siebert | Independent hardware-accuracy testing and reference behavior for challenging PPU, APU and DMA timing. |
-| [AprNes](https://github.com/erspicu/AprNes) — erspicu | Additional behavioral reference for difficult DMC and DMA edge cases. |
-| [NESdev](https://www.nesdev.org/wiki/Nesdev_Wiki) — NESdev community | Extensive hardware documentation covering the NES CPU, PPU, cartridge mappers, Famicom Disk System and more. |
+| [AccuracyCoin](https://github.com/100thCoin/AccuracyCoin) & [TriCNES](https://github.com/100thCoin/TriCNES) — Chris “100th_Coin” Siebert | Hardware tests and PPU, APU and DMA timing references. |
+| [AprNes](https://github.com/erspicu/AprNes) — erspicu | DMC and DMA behavior reference. |
+| [NESdev](https://www.nesdev.org/wiki/Nesdev_Wiki) — NESdev community | NES hardware and cartridge documentation. |
 
-Special thanks also go to the authors of independent NES test ROMs and the wider NES emulation and preservation community for sharing their knowledge and research.
+Thanks also to the NES test ROM authors and preservation community.
 
 For full attribution and licensing information, see [Third-Party Notices](THIRD_PARTY_NOTICES.md).
 
