@@ -108,7 +108,7 @@
 
 [STARTUP023 exact-original evidence](PROBLEM_SWEEP_STARTUP023.md)
 
-For the frozen diagnostic baseline, per-ROM audit guide, and subsequent paused work, use the separate Diagnostics section in the owner-private consolidated handoff. Its test counts do not describe this commercial branch.
+Separate diagnostic development records are not part of this commercial compatibility baseline; their test counts do not describe this branch.
 
 [STARTUP024 exact-original evidence](PROBLEM_SWEEP_STARTUP024.md)
 
