@@ -31,8 +31,6 @@ CipherNES is an independent NES and Famicom emulator for Linux, with a C++17 har
 
 Six compact menus, Light/Dark/System appearance, unified preferences, flexible controller configuration, save states, rewind, screenshots, AVI capture and an integrated NSF player.
 
-<p align="center"><img src="assets/screenshots/desktop-idle.png" width="700" alt="CipherNES desktop interface" /></p>
-
 [Controller configuration](assets/screenshots/desktop-controller.png) · [Preferences](assets/screenshots/desktop-preferences.png) · [Dark appearance](assets/screenshots/desktop-dark.png)
 
 The interface screenshots illustrate the existing desktop design; they are not new physical-display acceptance captures for this release.
