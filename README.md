@@ -23,6 +23,8 @@
 
 CipherNES is an NES and Famicom emulator for Linux written in C++17 with an SDL2 frontend.
 
+Windows and macOS ports are planned and coming soon.
+
 | AccuracyCoin (NTSC) | ROM-free regressions | Startup compatibility |
 | :---: | :---: | :---: |
 | **147 / 147** | **122 / 122** in scope | **99.50%** excluding confirmed bad dumps |
