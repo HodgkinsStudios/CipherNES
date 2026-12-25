@@ -1,6 +1,6 @@
 # CP157 — Continued extended passive startup sweep
 
-Parent CP156 SHA-256 `c9d14d63e93212b6f72a8865c058f952ab4ebbf394959a1902817d728985a103` matched the handoff; original archive extracted successfully. All 381 remaining hashes were retrieved from existing local mapper archives, including reassembled MMC1/MMC3 parts. Native GNU C++17 headless build used `-O3 -DNDEBUG -march=native -fomit-frame-pointer`, producing the identical CP156 probe SHA-256 `84d2b40f6a1ccf5071dc418104c9844ff73a5ae8f8d830ae7d24658bb766e626`. Four sweep workers; same no-input 30-emulated-second protocol; additional reference probes used the same executable. No core changes. No GitHub access.
+Parent CP156 SHA-256 `c9d14d63e93212b6f72a8865c058f952ab4ebbf394959a1902817d728985a103` matched the recorded checksum; original archive extracted successfully. All 381 remaining hashes were retrieved from existing local mapper archives, including reassembled MMC1/MMC3 parts. Native GNU C++17 headless build used `-O3 -DNDEBUG -march=native -fomit-frame-pointer`, producing the identical CP156 probe SHA-256 `84d2b40f6a1ccf5071dc418104c9844ff73a5ae8f8d830ae7d24658bb766e626`. Four sweep workers; same no-input 30-emulated-second protocol; additional reference probes used the same executable. No core changes.
 
 ## Completed evidence
 
