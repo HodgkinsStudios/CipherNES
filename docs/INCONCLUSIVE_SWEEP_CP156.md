@@ -1,6 +1,6 @@
 # CP156 — Continued extended passive startup sweep
 
-Parent CP155 SHA-256 `50f9adfcbddd6305dd78f8733ade3eed82231d315a7e602f39cbb212be51683d` matched the handoff checksum; ZIP CRC verified. All 502 pending original hashes were found in locally available mapper archives, including reassembled MMC1/MMC3 parts. Source core byte-for-byte identical (207 files). Native headless probe rebuilt GNU C++17 `-O3 -DNDEBUG -march=native -fomit-frame-pointer` (probe SHA-256 `84d2b40f6a1ccf5071dc418104c9844ff73a5ae8f8d830ae7d24658bb766e626`). Four workers, unchanged no-input probe and CP155 resumable runner, `--all`. No GitHub access.
+Parent CP155 SHA-256 `50f9adfcbddd6305dd78f8733ade3eed82231d315a7e602f39cbb212be51683d` matched the recorded checksum; ZIP CRC verified. All 502 pending original hashes were found in locally available mapper archives, including reassembled MMC1/MMC3 parts. Source core byte-for-byte identical (207 files). Native headless probe rebuilt GNU C++17 `-O3 -DNDEBUG -march=native -fomit-frame-pointer` (probe SHA-256 `84d2b40f6a1ccf5071dc418104c9844ff73a5ae8f8d830ae7d24658bb766e626`). Four workers, unchanged no-input probe and CP155 resumable runner, `--all`.
 
 ## Completed evidence
 
