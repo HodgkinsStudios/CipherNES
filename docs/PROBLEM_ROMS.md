@@ -2,7 +2,7 @@
 
 [Compatibility](COMPATIBILITY.md) · [CSV worklist](ROM_PROBLEMS.csv)
 
-684 non-PASS originals: 33 unresolved, 633 proven defective and 18 hardware-incompatible. Inconclusive entries are not confirmed emulator failures. The historical v1.3.1 resweep covered the then-known problem set; subsequent CP131–CP185 targeted replays updated individual verdicts. The remaining 32 active cases need new evidence rather than another identical sweep; one kiosk is deferred. See [remaining cases](REMAINING_STARTUP.md) and the [exact per-image CSV](REMAINING_STARTUP.csv). Use ROM_PROBLEMS.csv as the current worklist; INCONCLUSIVE_ROMS.csv is a frozen historical snapshot.
+684 non-PASS originals: 33 unresolved, 633 proven defective and 18 hardware-incompatible. Inconclusive entries are not confirmed emulator failures. The historical v1.3.1 resweep covered the then-known problem set; subsequent CP131–CP185 targeted replays updated individual verdicts. The 29 active cold-start cases need new evidence rather than another identical sweep; three have verified normal-reset routes and four accessory/kiosk identities are deferred. See [remaining cases](REMAINING_STARTUP.md) and the [exact per-image CSV](REMAINING_STARTUP.csv). Use ROM_PROBLEMS.csv as the current worklist; INCONCLUSIVE_ROMS.csv is a frozen historical snapshot.
 
 CP133: all 187 LOAD_FAIL identities were verified and replayed with specific diagnostic reasons. See [loader audit](LOAD_DIAGNOSTICS_CP133.md) and [per-image results](CP133_LOADER_REPLAY.csv). No automatic damage reclassification.
 

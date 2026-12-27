@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <vector>
 #include <string>
+#include "nes001_audio_output.h"
 
 
 struct Bus;
@@ -50,7 +51,7 @@ struct APU2A03 {
     // Output channel mask for audio debugging/isolation. Bits:
     // 0 pulse1, 1 pulse2, 2 triangle, 3 noise, 4 DMC.
     // This mutes channel output only; emulation state/timing/register writes still run.
-    void setChannelMask(uint8_t mask) { channelMask = mask & 0x1Fu; }
+    void setChannelMask(uint8_t mask) { channelMask = mask & 0x1Fu; nes001HalfDacDirty=true; }
     uint8_t getChannelMask() const { return channelMask & 0x1Fu; }
     uint8_t channelLevel(int channel) const { switch(channel){case 0:return pulse1.output();case 1:return pulse2.output();case 2:return tri.output();case 3:return noise.output();case 4:return dmc.output();default:return 0;} }
 
@@ -59,6 +60,14 @@ struct APU2A03 {
     // Save-state support
     void saveState(std::vector<uint8_t>& out) const;
     bool loadState(const uint8_t*& p, const uint8_t* end);
+    // Output circuit selection follows the physically applicable console/
+    // cartridge configuration, never filename or ROM identity.
+    void selectNes001Output(bool enable);
+    bool hasNes001OutputHistory() const { return nes001Active && nes001History; }
+    bool usesNes001Output() const { return nes001Active; }
+    void saveNes001Output(std::vector<uint8_t>& out) const;
+    bool loadNes001Output(const uint8_t*& p,const uint8_t* end);
+    void migrateLegacyOutput();
 
     // CPU register interface ($4000-$4017)
     uint8_t cpuRead(uint16_t addr, bool readOnly = false);
@@ -122,6 +131,13 @@ private:
 
     void updateFilterCoeffs();
     float filterSample(float x);
+    bool nes001Selected=false,nes001Active=false,nes001History=false;
+    Nes001AudioOutput nes001Output;
+    // Transient only within one completed CPU bus cycle; always refresh at pre-half.
+    float nes001HalfDac=0.0f;
+    bool nes001HalfDacDirty=true;
+    void clockNes001Half(bool forceRecompute);
+    float stockDacAtHalfCycle() const;
 
     // Frame counter
     // The APU frame sequencer runs at CPU/2 (ticks every 2 CPU cycles).

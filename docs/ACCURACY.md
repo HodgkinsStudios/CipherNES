@@ -4,7 +4,7 @@
 
 ## AccuracyCoin — 147 / 147
 
-STARTUP104 fresh 6,000-frame runs validated 147/147 in strict mode and equally with Compatibility Mode on for an unlisted image. The native result RAM and final framebuffer hashes matched in both runs. 122 in-scope native assertions/tests, 40 desktop checks and two archival-catalog guards passed. Two pre-existing exclusions and one accessory regression were outside this qualification. This is not a renewed pass of the entire external diagnostic suite. [Remaining startup evidence](REMAINING_STARTUP.md).
+Fresh 6,000-frame runs on the v0.3.8 extended-input core validated 147/147 in strict mode and equally with Compatibility Mode on for an unlisted image. The native result RAM and final framebuffer hashes matched in both runs. All 136 configured ROM-free native tests passed, including the earlier 128-test qualification scope, additional hardware regressions and the generic piano monitor. Four original-cartridge-dependent checks and three previously out-of-scope checks are excluded from this local and hosted ROM-free suite. Actual SDL UI: 34 extended, 24 desktop, 25 arcade and 16 Power Pad checks. Two pre-existing exclusions and one accessory regression were outside this qualification. This is not a renewed pass of the entire external diagnostic suite. [Remaining startup evidence](REMAINING_STARTUP.md).
 
 All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2.3 release candidate (verification record 58, fresh non-LTO and LTO builds) and earlier preparation build (verification record 44) and historical v1.2.2.1 baseline (verification record 25) reproduce the original reference framebuffer, as did earlier v1.2, v1.2.1 and v1.2.2 builds; AccuracyCoin is one file in the extended register, not 147 additional files.
 
@@ -15,7 +15,7 @@ All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2.3 rele
 | Scored tests | **147 / 147 (100%)** |
 | Failed / skipped | 0 / 0 |
 | Target | NTSC |
-| Core API / game state format | 24 / 30 (current source) |
+| Core API / game state format | 25 / 32 (extended devices; ordinary states retain 28–31) |
 | CP185 final native framebuffer SHA-256 | `ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f` |
 
 ![Actual CipherNES AccuracyCoin reference results screen](../assets/screenshots/accuracycoin-147-of-147.png)
@@ -499,3 +499,7 @@ STARTUP093 added one standard NROM address-mirroring test: 123 native tests now 
 **STARTUP103 (commercial ledger only):** no production code changed; the previous exact 147/147 AccuracyCoin qualification is carried forward and was not rerun. A homebrew title was reclassified to a graphics failure, not a diagnostic failure. [Evidence](PROBLEM_SWEEP_STARTUP103.md).
 
 [STARTUP104: exact L146 archival cartridge type corrected; title verdict unchanged](PROBLEM_SWEEP_STARTUP104.md).
+
+## Extended input and later scoped audio qualification
+
+See [extended input qualification](EXTENDED_INPUT_QUALIFICATION.md). The independently scoped diagnostic audit of the earlier core recorded 291 positive criteria among 310 paths, 12 valid open criteria, six documented original/criterion exceptions and one unverified accessory editor. It used different scoped criteria from the historical tabular register above and was not rerun in its entirety here. Four authored audio criteria were qualified; the five sampled isolated APU diagnostic signals retained exact PCM hashes on the extended-input core. This is not a claim of analog waveform or universal hardware equivalence. The F003 board correction and 20 original mapper-245 comparison routes are described in [the hardware report](PROBLEM_SWEEP_STARTUP107.md).

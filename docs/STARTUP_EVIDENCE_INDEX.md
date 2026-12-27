@@ -14,7 +14,7 @@ Filename labels are independent of actual startup status, not proof of corruptio
 | Both labels | 54 | 49 | 0 | 0 | 5 | 0 | 0 | 90.74% |
 | **All ROMs** | 10,783 | 10,099 | 5 | 0 | 633 | 28 | 18 | 93.66% |
 
-A PASS indicates a recognizable title, menu or equivalent startup milestone, not complete gameplay. There are 33 unresolved entries (32 actionable and 1 user-deferred): 28 inconclusive, 5 graphics failures and 0 load failures. All 633 independently proven defective originals remain in the headline denominator; excluding them gives 10,099 / 10,150 (99.50%). The v1.3.1 resweep covered all 1,158 previously non-passing originals. Previously passing entries are carried forward; the entire collection was not freshly retested for this version.
+A PASS indicates a recognizable title, menu or equivalent startup milestone, not complete gameplay. There are 33 unresolved entries (29 active and 4 deferred): 28 inconclusive, 5 graphics failures and 0 load failures. All 633 independently proven defective originals remain in the headline denominator; excluding them gives 10,099 / 10,150 (99.50%). The v1.3.1 resweep covered all 1,158 previously non-passing originals. Previously passing entries are carried forward; the entire collection was not freshly retested for this version.
 
 <details>
 <summary>Compatibility development history (CP131–STARTUP004)</summary>
@@ -131,7 +131,7 @@ CP158: 235 additional original inconclusive ROMs completed the 30-second passive
 
 </details>
 
-Current main source is v0.3.8, prepared from STARTUP104; the latest downloadable prerelease remains v0.3.7. [Remaining startup cases](REMAINING_STARTUP.md) documents the 32 active unresolved identities and one separately deferred kiosk. No full-playthrough or 100% accuracy certification is claimed.
+Current v0.3.8 includes the verified F003 correction and extended peripheral support. [Remaining startup cases](REMAINING_STARTUP.md) documents 29 active cold-start identities and four deferred accessory/kiosk cases. No full-playthrough or 100% accuracy certification is claimed.
 
 [Complete compatibility register](COMPATIBILITY.md) · [Problem-ROM worklist](PROBLEM_ROMS.md) · [Resweep results](STARTUP_RESWEEP.csv)
 

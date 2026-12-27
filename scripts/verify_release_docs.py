@@ -42,7 +42,7 @@ version=(root/'VERSION').read_text().strip()
 assert version=='0.3.8'
 assert f'CipherNES Core {version}' in (root/'CipherNES_Core/ciphernes_core.cpp').read_text()
 assert f'Version {version}' in (root/'CipherNES_Ubuntu/main_ubuntu.cpp').read_text()
-assert re.search(r'^## v0\.3\.8 — .* \(source update; no new release\)$', (docs/'CHANGELOG.md').read_text(),re.M)
+assert re.search(r'^## v0\.3\.8 — .* \(pre-release\)$', (docs/'CHANGELOG.md').read_text(),re.M)
 for p in [root/'README.md',*docs.glob('*.md'),root/'tests/accuracy/README.md']:
     for target in re.findall(r'\]\(([^)]+)\)',p.read_text()):
         if target.startswith(('http:', 'https:', '#','mailto:')): continue
@@ -57,6 +57,12 @@ for p in root.rglob('*'):
 open_rows=load('REMAINING_STARTUP.csv')
 assert len(open_rows)==33 and len({r['sha256'] for r in open_rows})==33
 assert {r['sha256'] for r in open_rows}=={h for h,r in rows.items() if r['status'] in ('INCONCLUSIVE','GRAPHICS_FAIL')}
-assert sum(r['work_status']=='deferred kiosk' for r in open_rows)==1
+assert Counter(r['work_status'] for r in open_rows)==Counter(open=26, **{'normal soft reset required':3, 'deferred accessory firmware':3, 'deferred kiosk':1})
+assert {r['stable_id'] for r in open_rows if r['work_status']=='deferred accessory firmware'} == {'M0000-001290','M0000-001291','M0000-001292'}
+assert {r['stable_id'] for r in open_rows if r['work_status']=='normal soft reset required'} == {'M0008-000001','M0015-000020','M0015-000021'}
+assert next(r for r in open_rows if r['stable_id']=='M0000-000634')['work_status']=='open'
+deferred=load('COMMERCIAL_DEVICE_DEFERRALS.csv')
+assert len(deferred)==4 and {r['sha256'] for r in deferred}=={r['sha256'] for r in open_rows if r['work_status'].startswith('deferred ')}
+assert all(rows[r['sha256']]['status']=='INCONCLUSIVE' for r in deferred)
 assert all(r['ledger_status']==rows[r['sha256']]['status'] for r in open_rows)
-print(f'CipherNES {version}: {counts["PASS"]:,}/{len(rows):,} startup passes, 33 unresolved including one deferred; 147/147 recorded AccuracyCoin.')
+print(f'CipherNES {version}: {counts["PASS"]:,}/{len(rows):,} startup passes, 33 unresolved (29 active, 4 deferred); 147/147 recorded AccuracyCoin.')

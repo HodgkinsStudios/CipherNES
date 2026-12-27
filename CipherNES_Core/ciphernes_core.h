@@ -10,8 +10,8 @@ typedef struct CIPHERNES_Handle CIPHERNES_Handle;
 // API versioning
 // Increment CIPHERNES_API_VERSION whenever you change any exported function signature
 // or exported struct layout.
-#define CIPHERNES_API_VERSION 24
-#define CIPHERNES_STATE_VERSION 30
+#define CIPHERNES_API_VERSION 25
+#define CIPHERNES_STATE_VERSION 32
 
 // Buttons bitmask (per controller port)
 enum CIPHERNES_Button : uint8_t {
@@ -122,6 +122,37 @@ CIPHERNES_API uint64_t ciphernes_run_frame_with_input(CIPHERNES_Handle* h, uint8
 // Native PPU coordinates; invalid coordinates mean off-screen. Trigger is 0/1.
 // Production Vaus paddle: ports 0/1 NES, 2 Famicom expansion.
 // position is nominal raw 9-bit counter (0..511), not a screen coordinate.
+// Extended input slots: 0/1 front port 1/2 (D0), 2/3 expansion D1
+// of $4016/$4017. PartyTap and Hori Track attach to expansion slot 3.
+// The numeric IDs are stable and independent of NES 2.0 header identifiers.
+enum CIPHERNES_InputDevice : uint8_t {
+ CIPHERNES_INPUT_NONE=0,CIPHERNES_INPUT_SNES_PAD=1,CIPHERNES_INPUT_SNES_MOUSE=2,
+ CIPHERNES_INPUT_HYPERCLICK=3,CIPHERNES_INPUT_SUBOR_MOUSE=4,CIPHERNES_INPUT_MACRO_WINNERS=5,
+ CIPHERNES_INPUT_MEGA_BOOK=6,CIPHERNES_INPUT_YUXING_MOUSE=7,CIPHERNES_INPUT_HORI_TRACK=8,
+ CIPHERNES_INPUT_PARTY_TAP=9,CIPHERNES_INPUT_MIRACLE_PIANO=10,
+ CIPHERNES_INPUT_PS2_LEFT90=14,CIPHERNES_INPUT_PS2_RIGHT90=15,CIPHERNES_INPUT_PS2_INVERT_X=16
+};
+// SNES pad bits 15..4 are B,Y,Select,Start,Up,Down,Left,Right,A,X,L,R.
+CIPHERNES_API int ciphernes_set_extended_input_device(CIPHERNES_Handle*,int slot,int device);
+CIPHERNES_API int ciphernes_get_extended_input_device(CIPHERNES_Handle*,int slot);
+CIPHERNES_API int ciphernes_set_extended_pad(CIPHERNES_Handle*,int slot,uint16_t buttons);
+// Relative movement since the previous poll; buttons bit0 left, bit1 right.
+CIPHERNES_API int ciphernes_add_pointer_motion(CIPHERNES_Handle*,int slot,int dx,int dy,int buttons);
+CIPHERNES_API int ciphernes_set_pointer_options(CIPHERNES_Handle*,int slot,int lowSpeed,int leftRotation,int trackId);
+CIPHERNES_API int ciphernes_get_pointer_options(CIPHERNES_Handle*,int slot,int*lowSpeed,int*leftRotation,int*trackId);
+CIPHERNES_API int ciphernes_set_party_tap(CIPHERNES_Handle*,uint8_t buttons);
+// MIDI stream to/from the virtual Miracle keyboard. No proprietary audio samples.
+CIPHERNES_API int ciphernes_piano_write_midi(CIPHERNES_Handle*,const uint8_t*,uint32_t count);
+CIPHERNES_API uint32_t ciphernes_piano_read_midi(CIPHERNES_Handle*,uint8_t*,uint32_t capacity);
+CIPHERNES_API int ciphernes_piano_note(CIPHERNES_Handle*,int note,int velocity);
+CIPHERNES_API int ciphernes_piano_panel_button(CIPHERNES_Handle*,int button,int pressed);
+CIPHERNES_API int ciphernes_piano_control(CIPHERNES_Handle*,int controller,int value);
+CIPHERNES_API int ciphernes_default_input_device(CIPHERNES_Handle*);
+// Famicom Vaus expansion: 0 single/none, 1 production daisy chain,
+// 2 software-characterized prototype. Port 3 addresses second expansion knob.
+CIPHERNES_API int ciphernes_set_vaus_chain_mode(CIPHERNES_Handle*,int mode);
+CIPHERNES_API int ciphernes_get_vaus_chain_mode(CIPHERNES_Handle*);
+CIPHERNES_API int ciphernes_get_vaus_connected(CIPHERNES_Handle*,int port);
 CIPHERNES_API int ciphernes_set_vaus_connected(CIPHERNES_Handle* h, int port, int connected);
 CIPHERNES_API int ciphernes_set_vaus_input(CIPHERNES_Handle* h, int port, int position, int trigger);
 CIPHERNES_API int ciphernes_set_zapper_connected(CIPHERNES_Handle* h, int port, int connected);

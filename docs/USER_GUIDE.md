@@ -199,3 +199,7 @@ Settings → Preferences → Advanced → Compatibility Mode is OFF by default. 
 [STARTUP082: Matrixz Chess opt-in profile and verification](PROBLEM_SWEEP_STARTUP082.md)
 
 Small NES 2.0 mapper 0/submapper 0 cartridges can specify an 8 KiB PRG chip. Use the actual PRG size and store any CHR immediately after it; there is no need to duplicate the chip data. Unrelated boards are not implicitly reinterpreted. [Details](PROBLEM_SWEEP_STARTUP093.md).
+
+## Extended input devices
+
+Open Settings → Extended input devices or Preferences → Input. [Device connection and host mapping guide](EXTENDED_INPUT.md) covers Vaus, SNES controllers, mouse variants, Party Tap, Miracle Piano and other supported inputs. Saved selections are persistent; conflicting electrical connections are rejected. Standard controllers remain the default.

@@ -5,6 +5,7 @@
 | Guide | Contents |
 |---|---|
 | [User guide](USER_GUIDE.md) | Controls, preferences, peripherals and data storage |
+| [Extended input](EXTENDED_INPUT.md) | Controller and mouse types, host settings, and device limitations |
 | [Karaoke Studio](KARAOKE_STUDIO.md) | Mapper 188 input and CHR RAM verification |
 | [Conversion support](CONVERSION_SUPPORT.md) | FDS cartridge boards and legacy conversion diagnostics |
 | [Build guide](BUILDING.md) | Linux builds, dependencies and release automation |
@@ -13,7 +14,7 @@
 | [Architecture](ARCHITECTURE.md) | Core and cartridge implementation |
 | [Accuracy](ACCURACY.md) | Hardware diagnostics and reproduction |
 | [Compatibility](COMPATIBILITY.md) | All 10,783 original identities and methodology |
-| [Unresolved ROMs](PROBLEM_ROMS.md) | 64 unresolved (63 actionable, one deferred); 628 proven defective; two hardware-incompatible |
+| [Remaining startup cases](REMAINING_STARTUP.md) | 33 unresolved (29 active, four deferred); 633 proven defective; 18 hardware-incompatible |
 | [Dump quality](DUMP_QUALITY.md) | Independent filename labels and verdicts |
 | [Verification history](VERIFICATION_HISTORY.md) | Release evidence and scope |
 | [Vs. DualSystem API](VS_DUAL_API.md) | Combined and split loading, paired state, cabinet I/O |
@@ -267,3 +268,5 @@ Hardware-incompatible originals: 18. These are neither strict startup passes nor
 [STARTUP101 exact-original evidence](PROBLEM_SWEEP_STARTUP101.md)
 
 [Remaining startup cases and evidence needed](REMAINING_STARTUP.md) · [Exact per-image worklist](REMAINING_STARTUP.csv)
+
+Current release details: [Extended input qualification](EXTENDED_INPUT_QUALIFICATION.md), [normal reset routes](PROBLEM_SWEEP_STARTUP105.md), [deferred devices](PROBLEM_SWEEP_STARTUP106.md), [F003 board correction](PROBLEM_SWEEP_STARTUP107.md).

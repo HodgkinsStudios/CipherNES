@@ -215,3 +215,7 @@ Exact size/header/SHA-256 profiles in `LegacyPayloadProfiles.h` select existing 
 ### CP146 FFE inverted UNROM initialization
 
 A size/header/SHA-256 scoped profile selects existing mapper 6 submapper 3 for a verified legacy conversion that uses the inverted UNROM latch mode. No mapper logic, ROM bytes or generic default altered. [Evidence](PROBLEM_SWEEP_CP146.md).
+
+## Extended controller input
+
+The optional group in `ExtendedInput.h` is clocked by the established CPU controller-read and DMC-aware delay path. Its per-device serial report, paddle converter, Party Tap contacts and Miracle queues are disjoint from default standard NES input. The v32 wrapper preserves the old v28–31 state body and adds a bounded device state; legacy loads clear the group. The Linux screen and generic MIDI monitor are separate host functionality. See [extended input documentation](EXTENDED_INPUT.md) for precise wiring and limitations.

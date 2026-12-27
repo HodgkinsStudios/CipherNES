@@ -446,6 +446,7 @@ void APU2A03::setTimingRegion(uint8_t region) {
 }
 
 void APU2A03::reset() {
+    nes001HalfDacDirty=true;
     cpuCycle = 0;
     irq = false;
 
@@ -479,13 +480,21 @@ void APU2A03::reset() {
     hp90_y = hp90_x1 = 0.0f;
     hp440_y = hp440_x1 = 0.0f;
     lp_y = 0.0f;
+    nes001Output.reset();
+    nes001History=false;
 }
 
 void APU2A03::softReset() {
+    nes001HalfDacDirty=true;
     // The console RESET line does not erase the APU register latches. It acts
     // like $4015=$00 and rewrites the last $4017 value while the CPU performs
     // its reset sequence. Preserve the latches, but clear channel enables,
     // length counters, DMC activity, and IRQ flags.
+    // The reset wire clears APU state, not the board's coupling capacitor.
+    // Preserve a running analog history on a soft reset of this machine.
+    const bool preserveBoard=hasNes001OutputHistory();
+    const auto oldBoard=preserveBoard?nes001Output.snapshot():Nes001AudioOutput::SignalState{};
+    const double oldSampleTime=sampleTimeAccumulator;
     const Pulse oldPulse1 = pulse1;
     const Pulse oldPulse2 = pulse2;
     const Triangle oldTri = tri;
@@ -494,6 +503,10 @@ void APU2A03::softReset() {
     const uint8_t oldFrameCounterReg = frameCounterReg;
 
     reset();
+    if(preserveBoard && nes001Active && nes001Output.restore(oldBoard)) {
+        nes001History=true;
+        sampleTimeAccumulator=oldSampleTime;
+    }
 
     pulse1.reg0 = oldPulse1.reg0;
     pulse1.reg1 = oldPulse1.reg1;
@@ -590,11 +603,23 @@ void APU2A03::enforceSampleQueueLimit() {
 }
 
 void APU2A03::setSampleRate(double sampleRateHz) {
+    const double previousRate=sampleRate;
     sampleRate = std::max(8000.0, sampleRateHz);
     timePerSample = 1.0 / sampleRate;
     timePerCpuTick = 1.0 / (palTiming ? 1662607.03125 : dendyTiming ? 1773447.5 : CPU_CLOCK_HZ);
 
     updateFilterCoeffs();
+    if(nes001Selected) {
+        const bool wasActive=nes001Active;
+        nes001Active=nes001Output.configure(timePerCpuTick*0.5,sampleRate);
+        if(nes001Active && (!wasActive || sampleRate!=previousRate)) {
+            nes001Output.alignPhase(sampleTimeAccumulator);
+            if(!wasActive) {
+                nes001Output.prime(stockDacAtHalfCycle(),sampleTimeAccumulator);
+                nes001History=audioEnabled;
+            }
+        } else if(!nes001Active) nes001History=false;
+    }
 }
 
 void APU2A03::updateFilterCoeffs() {
@@ -650,10 +675,19 @@ int APU2A03::copyAndClearSamplesI16(int16_t* outSamples, int maxSamples) {
 }
 
 void APU2A03::setAudioEnabled(bool enabled) {
-    audioEnabled = enabled;
-    if (!audioEnabled) {
-        clearSampleQueue();
+    if(nes001Active && enabled!=audioEnabled) {
+        if(enabled) {
+            // The physical waveform evolved while output was intentionally
+            // not sampled. Resume at the present DAC bias without stale PCM.
+            nes001Output.prime(stockDacAtHalfCycle(),sampleTimeAccumulator);
+            nes001History=true;
+        } else {
+            nes001Output.reset();
+            nes001History=false;
+        }
     }
+    audioEnabled = enabled;
+    if (!audioEnabled) clearSampleQueue();
 }
 
 // Frame sequencer clocks envelopes/linear (quarter frame) and length/sweep (half frame)
@@ -763,6 +797,85 @@ float APU2A03::mixOutput() const {
     return pulseOut + tndOut;
 }
 
+void APU2A03::selectNes001Output(bool enable) {
+    nes001HalfDacDirty=true;
+    if(nes001Selected==enable) return;
+    nes001Selected=enable;
+    nes001Active=enable && nes001Output.configure(timePerCpuTick*0.5,sampleRate);
+    nes001Output.reset();
+    nes001History=false;
+}
+float APU2A03::stockDacAtHalfCycle() const {
+    // Precisely the existing nonlinear mixer expression, cached for the
+    // finite integer DAC codes. Do not change audio-channel or IRQ state.
+    static const auto pulse=[] {
+        std::array<float,31> a{};
+        for(unsigned i=1;i<a.size();++i) a[i]=95.88f/((8128.0f/float(i))+100.0f);
+        return a;
+    }();
+    static const auto tnd=[] {
+        std::array<float,16*16*128> a{};
+        for(unsigned t=0;t<16;++t) for(unsigned n=0;n<16;++n) for(unsigned d=0;d<128;++d) {
+            float v=float(t)/8227.0f+float(n)/12241.0f+float(d)/22638.0f;
+            a[(t*16+n)*128+d]=v==0.0f?0.0f:159.79f/((1.0f/v)+100.0f);
+        }
+        return a;
+    }();
+    const unsigned m=channelMask & 0x1f;
+    const unsigned p=(m&1?pulse1.output():0)+(m&2?pulse2.output():0);
+    // The triangle DAC is connected even when the sequencer is stopped.
+    // Length/linear counters gate the sequencer clock, not its latched DAC
+    // code; timer 0/1 also remains physically coupled to the mixer.
+    // Source: NESdev RP2A03 APU Triangle; the existing seqStep is the latch.
+    const unsigned t=m&4?triTable[tri.seqStep & 31]:0,n=m&8?noise.output():0,d=m&16?dmc.output():0;
+    // Protect against an invalid legacy state byte without changing any
+    // valid DAC code; the legacy nonlinear formula remains the safe fallback.
+    if(p>30||t>15||n>15||d>127)return mixOutput();
+    return pulse[p]+tnd[(t*16+n)*128+d];
+}
+void APU2A03::clockNes001Half(bool forceRecompute) {
+    if(!nes001Active || !audioEnabled) return;
+    nes001History=true;
+    if(forceRecompute||nes001HalfDacDirty){
+        nes001HalfDac=stockDacAtHalfCycle();
+        nes001HalfDacDirty=false;
+    }
+    nes001Output.feed(nes001HalfDac,[this](float value) {
+        samples.push_back(value);
+        enforceSampleQueueLimit();
+    });
+}
+void APU2A03::saveNes001Output(std::vector<uint8_t>& out) const {
+    using namespace ciphernes_state;
+    const auto s=nes001Output.snapshot();
+    write_pod(out,s.remaining);write_pod(out,s.area);write_pod(out,s.bias);write_pod(out,s.output);
+    write_u16(out,s.head);write_u8(out,s.phase);
+    for(float x:s.history)write_pod(out,x);
+}
+bool APU2A03::loadNes001Output(const uint8_t*& p,const uint8_t* end) {
+    using namespace ciphernes_state;
+    if(!nes001Selected || !audioEnabled || !std::isfinite(sampleRate) ||
+       !std::isfinite(timePerCpuTick) || std::abs(timePerCpuTick-1.0/CPU_CLOCK_HZ)>1e-14 ||
+       !nes001Output.configure(timePerCpuTick*0.5,sampleRate)) return false;
+    Nes001AudioOutput::SignalState s;
+    if(!read_pod(p,end,s.remaining)||!read_pod(p,end,s.area)||!read_pod(p,end,s.bias)||
+       !read_pod(p,end,s.output)||!read_u16(p,end,s.head)||!read_u8(p,end,s.phase)) return false;
+    for(float& x:s.history)if(!read_pod(p,end,x))return false;
+    if(!nes001Output.restore(s))return false;
+    nes001Active=nes001History=true;
+    return true;
+}
+void APU2A03::migrateLegacyOutput() {
+    nes001Active=nes001Selected && nes001Output.configure(timePerCpuTick*0.5,sampleRate);
+    nes001Output.reset();nes001History=false;
+    // Old states contain only sample-rate filters. Restore the digital APU
+    // exactly and initialize analog history conservatively from its live DAC.
+    if(nes001Active && audioEnabled && cpuCycle!=0) {
+        nes001Output.prime(stockDacAtHalfCycle(),sampleTimeAccumulator);
+        nes001History=true;
+    }
+}
+
 void APU2A03::clock() {
     // Apply delayed frame sequencer reset (the $4017 write resets after 3 or 4 CPU cycles)
     if (frameSeqResetPending) {
@@ -830,7 +943,7 @@ void APU2A03::clock() {
         // Mix output in roughly 0..1 range; keep as float for SDL.
         // Audio generation stays enabled during turbo; the frontend controls
         // fast-forward pitch/backlog by changing the sample rate.
-        if (audioEnabled) {
+        if (audioEnabled && !nes001Active) {
             float value = mixOutput();
             if (bus && bus->cartridge) value += bus->cartridge->expansionAudioAtSample();
             if (bus && bus->nsfMemory) {
@@ -845,6 +958,8 @@ void APU2A03::clock() {
         }
     }
 
+    // First half: channel/timer events before the current CPU bus access.
+    clockNes001Half(true);
     cpuCycle++;
 }
 
@@ -968,10 +1083,17 @@ void APU2A03::clockFrameIrqPulse() {
 }
 
 void APU2A03::clockDmcOutput() {
+    const auto before=dmc.outputLevel;
     dmc.clockTimer(*this);
+    if(dmc.outputLevel!=before)nes001HalfDacDirty=true;
     if (dmc.restartFetchDelay > 0) dmc.restartFetchDelay--;
     if (dmc.bytesRemaining > 0) dmc.requestSampleFetch();
     if (dmc.implicitAbortActive) dmc.dmaRequest = true;
+    // Between the two halves only CPU APU-register writes or the DMC output
+    // unit can change the DAC; both explicitly invalidate the pre-half sample.
+    // The physical filter still receives BOTH half-clock samples in exact order.
+    clockNes001Half(false);
+    nes001HalfDacDirty=true;
 }
 
 void APU2A03::clockDmcLoadDma(bool putCycle) {
@@ -998,6 +1120,7 @@ void APU2A03::clockDmcLoadDma(bool putCycle) {
 }
 
 void APU2A03::cpuWrite(uint16_t addr, uint8_t data) {
+    if(nes001Active)nes001HalfDacDirty=true;
     switch (addr) {
         // Pulse 1
         case 0x4000: {
@@ -1298,6 +1421,7 @@ void APU2A03::saveState(std::vector<uint8_t>& out) const {
 }
 
 bool APU2A03::loadState(const uint8_t*& p, const uint8_t* end) {
+    nes001HalfDacDirty=true;
     using namespace ciphernes_state;
     if (!read_bool(p,end,audioEnabled)) return false;
     if (!read_bool(p,end,turbo)) return false;

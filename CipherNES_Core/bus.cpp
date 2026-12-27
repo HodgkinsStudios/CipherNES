@@ -35,6 +35,25 @@ uint8_t Bus::controllerPortValue(unsigned port, uint8_t openBus) const {
     return uint8_t((openBus & 0xE0u) | controllerPins(port));
 }
 
+bool Bus::extendedDeviceAllowed(unsigned slot,ciphernes_peripheral::Kind kind) const {
+    using namespace ciphernes_peripheral;
+    if(!slotAllows(slot,kind))return false;
+    if(kind==None)return true;
+    if((cartridge&&(cartridge->isVsUniSystem()||cartridge->usesVsZapper()))||genieMenu)return false;
+    if(slot<2) {
+        if(zappers[slot].connected||powerPads[slot].connected||vaus[slot].connected)return false;
+        return true;
+    }
+    if(familyKeyboard.connected||familyTrainer.connected||vaus[2].connected||extendedInputs.chainMode)return false;
+    if(kind==PartyTap&&(zappers[1].connected||powerPads[1].connected||vaus[1].connected))return false;
+    return true;
+}
+bool Bus::extendedConnectionsValid() const {
+    using namespace ciphernes_peripheral;
+    for(unsigned i=0;i<4;++i)if(!extendedDeviceAllowed(i,extendedInputs.device[i].kind))return false;
+    return !extendedInputs.chainMode||(vaus[2].connected&&!familyKeyboard.connected&&!familyTrainer.connected&&!extendedExpansionConnected()&&!zappers[1].connected&&!powerPads[1].connected&&!vaus[1].connected);
+}
+
 void Bus::rebuildPatchLookup() {
     patchFlags.fill(0);
     patchValue.fill(0);
@@ -68,6 +87,16 @@ void Bus::connectBusCartridge(const std::shared_ptr<Cartridge>& cart) {
     cartridgeCanAssertIrq = cart && cart->canAssertIrq();
     ppu.connectCartridge(cart);
     apu.connectBus(this);
+    refreshAudioBoard();
+}
+
+void Bus::refreshAudioBoard() {
+    // NES-001 analog component values apply to the stock NTSC home console.
+    // Different expansion-audio chains, arcade PPUs, FDS, and the separate
+    // NSF machine retain their existing explicitly modeled output path.
+    apu.selectNes001Output(timingRegion()==0 && cartridge && !nsfMemory &&
+        !genieSession && !cartridge->isDiskSystem() && !cartridge->isVsUniSystem() &&
+        !cartridge->usesVsZapper() && !cartridge->hasExpansionAudioHardware());
 }
 
 void Bus::clearGenieBoot() {
@@ -95,8 +124,9 @@ void Bus::insertCartridge(const std::shared_ptr<Cartridge>& cart) {
     vsDipSwitches=vsCoinContacts=0; vsServiceContact=false; vsUniCoinOutput=false;
     ffe4mTrainerPending=false;
     familyTape=FamilyBasicTape();
-    if(cart && cart->defaultsToFamilyKeyboard()) {familyTrainer.attach(false);powerPads[1].attach(false);zappers[1].attach(false);vaus[1].attach(false,false);vaus[2].attach(false,false);}
+    if(cart && cart->defaultsToFamilyKeyboard()) {familyTrainer.attach(false);powerPads[1].attach(false);zappers[1].attach(false);vaus[1].attach(false,false);vaus[2].attach(false,false);extendedInputs.attach(2,ciphernes_peripheral::None,false);extendedInputs.attach(3,ciphernes_peripheral::None,false);extendedInputs.chainMode=0;extendedInputs.chainSecond.attach(false);extendedInputs.refresh();}
     familyKeyboard.attach(cart && cart->defaultsToFamilyKeyboard() && !vaus[2].connected && !familyTrainer.connected);
+    if(cart&&(cart->isVsUniSystem()||cart->usesVsZapper())) {extendedInputs=ciphernes_peripheral::Group{};}
     connectBusCartridge(cart);
 }
 
@@ -147,6 +177,7 @@ void Bus::reset(bool hardReset) {
     ppuCtrlNmiWritesThisCpuClock = 0;
 
     familyKeyboard.reset();
+    extendedInputs.reset();
     familyTape.output=false;
     for(auto& pad:powerPads) pad.reset();
     familyTrainer.reset();
@@ -511,8 +542,8 @@ void Bus::clock() {
 
         // Controller strobing observes writes from this bus cycle.
         if (controllerStrobe) {
-            if (!hasVaus(0)) controllerShiftDelay[0] = 0;
-            if (!hasVaus(1)) controllerShiftDelay[1] = 0;
+            if (!hasVaus(0) && !extendedInputs.highClock(0)) controllerShiftDelay[0] = 0;
+            if (!hasVaus(1) && !extendedInputs.highClock(1)) controllerShiftDelay[1] = 0;
             if (cycleWasGet && !controllerStrobed) {
                 controllerStrobed = true;
                 controllerState[0] = controller[0];
@@ -527,10 +558,12 @@ void Bus::clock() {
                     powerPads[i].advance();
                 }
                 vaus[i].advance();
-                if (i==1) vaus[2].advance();
+                if ((i==1&&extendedInputs.chainMode!=2)||(i==0&&extendedInputs.chainMode==2)) vaus[2].advance();
+                if(extendedInputs.active()&&!genieMenu)extendedInputs.advance(i);
             }
         }
         for (auto& paddle : vaus) if (paddle.busy) paddle.clock(palTiming);
+        if(extendedInputs.active()&&!genieMenu)extendedInputs.tick(palTiming);
         if(familyKeyboard.connected && familyTape.mode) familyTape.tick(timingRegion());
 
 
@@ -672,7 +705,7 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
             data = controllerPortValue(idx, cpuOpenBus);
             if (!readOnly) {
                 cpuOpenBus = data;
-                if (hasVaus(idx)) controllerShiftDelay[idx]=2;
+                if (hasVaus(idx)||extendedInputs.highClock(idx)) controllerShiftDelay[idx]=2;
             }
             return finishRead(data, true, idx);
         }
@@ -717,6 +750,7 @@ void Bus::cpuWrite(uint16_t addr, uint8_t data) {
         familyTrainer.write(data);
         for(auto& pad:powerPads) pad.write((data&1)!=0 || controllerStrobe);
         for (auto& paddle : vaus) paddle.write((data&1)!=0,palTiming);
+        if(extendedInputs.active()&&!genieMenu)extendedInputs.writePort(data,palTiming);
     }
     if (nsfMemory && (addr >= 0x4020 || (nsfMemory->irqFeatures()&&addr>=0x401b&&addr<=0x401d))) { nsfMemory->recordWrite(systemClockCounter,addr,data); nsfMemory->write(addr,data); dmcDmaHaltedLastRead=false; return; }
     if (genieMenu && addr>=0x8000) { genieWrite(addr,data); dmcDmaHaltedLastRead=false; return; }
@@ -847,7 +881,7 @@ void Bus::cpuWrite(uint16_t addr, uint8_t data) {
 // ------------------------------
 // Save-state support
 // ------------------------------
-void Bus::saveState(std::vector<uint8_t>& out) const {
+void Bus::saveState(std::vector<uint8_t>& out,uint32_t stateVersion) const {
     using namespace ciphernes_state;
     write_bytes(out, ram.data(), ram.size());
 
@@ -931,6 +965,13 @@ void Bus::saveState(std::vector<uint8_t>& out) const {
         write_u16(out, pendingBoardAddress);
         write_u8(out, pendingBoardData);
     }
+    if(stateVersion==31u) {
+        // Version 31 independently preserves simultaneous pending digital
+        // half-cycle state and a live physical-board analog history.
+        write_u8(out,0xB3u);
+        write_u8(out,uint8_t(pendingBoardWrite)|(uint8_t(ppu.hasPendingOamHalfCopy())<<1));
+        apu.saveNes001Output(out);
+    }
 }
 
 bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion) {
@@ -978,7 +1019,7 @@ bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion
     dmaPreviousReadAddress = cpuAddressBus;
 
     if (!ppu.loadState(p,end)) return false;
-    if (ppu.hasPendingOamHalfCopy() != (stateVersion >= 30u)) return false;
+    if (stateVersion!=31u && ppu.hasPendingOamHalfCopy() != (stateVersion >= 30u)) return false;
     // Restore presentation-only subcarrier phase from the existing clock.
     ppu.restoreCompositePhase(systemClockCounter);
     if (!apu.loadState(p,end)) return false;
@@ -1069,14 +1110,21 @@ bool Bus::loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion
         vsUniCoinOutput=level!=0;
     }
     boardWriteClockWindow = pendingBoardWrite = false;
-    if (stateVersion == 29u || (stateVersion >= 30u && p != end)) {
+    if (stateVersion == 29u || (stateVersion == 30u && p != end) ||
+        (stateVersion == 31u && p!=end && *p==0xB2u)) {
         uint8_t tag=0;
         if (!cartridge || cartridge->isVsUniSystem() || cartridge->usesVsZapper() ||
             (cartridge->mapperId()!=1 && cartridge->mapperId()!=11) || palTiming || dendyTiming ||
-            size_t(end-p)!=4 || !read_u8(p,end,tag) || tag!=0xB2u ||
+            (stateVersion==31u?size_t(end-p)<4:size_t(end-p)!=4) || !read_u8(p,end,tag) || tag!=0xB2u ||
             !read_u16(p,end,pendingBoardAddress) || pendingBoardAddress<0x8000 ||
             !read_u8(p,end,pendingBoardData)) return false;
         pendingBoardWrite = true;
     }
+    if(stateVersion==31u) {
+        uint8_t tag=0,flags=0;
+        const uint8_t expected=uint8_t(pendingBoardWrite)|(uint8_t(ppu.hasPendingOamHalfCopy())<<1);
+        if(!read_u8(p,end,tag)||tag!=0xB3u||!read_u8(p,end,flags)||flags!=expected||
+           !apu.loadNes001Output(p,end)||p!=end) return false;
+    } else apu.migrateLegacyOutput();
     return true;
 }

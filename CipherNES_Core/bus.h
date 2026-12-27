@@ -11,6 +11,7 @@
 #include "FamilyBasicTape.h"
 #include "Zapper.h"
 #include "Vaus.h"
+#include "ExtendedInput.h"
 #include "PowerPad.h"
 #include "vs_dual_link.h"
 
@@ -91,7 +92,7 @@ public:
     uint8_t timingRegion() const { return dendyTiming ? 2 : palTiming ? 1 : 0; }
     void setTimingRegion(uint8_t region) {
         palTiming = region == 1; dendyTiming = region == 2;
-        ppu.setTimingRegion(region); apu.setTimingRegion(region);
+        ppu.setTimingRegion(region); apu.setTimingRegion(region); refreshAudioBoard();
     }
     void setPalTiming(bool enabled) { setTimingRegion(enabled ? 1 : 0); }
     int cpuCyclesRemaining = 0;
@@ -145,6 +146,7 @@ public:
     bool genieMenu = false;
     bool genieSession = false;
     void connectBusCartridge(const std::shared_ptr<Cartridge>& cart);
+    void refreshAudioBoard();
     bool beginGenieBoot(const uint8_t* prg);
     void genieWrite(uint16_t addr, uint8_t data);
     void clearGenieBoot();
@@ -161,7 +163,12 @@ public:
     std::array<Vaus,3> vaus{};
     std::array<PowerPad,2> powerPads{};
     FamilyTrainer familyTrainer;
-    bool hasVaus(unsigned port) const { return !genieMenu && (vaus[port].connected || (port==1 && vaus[2].connected)); }
+    ciphernes_peripheral::Group extendedInputs;
+    bool extendedExpansionConnected() const {return extendedInputs.device[2].kind!=ciphernes_peripheral::None || extendedInputs.device[3].kind!=ciphernes_peripheral::None;}
+    bool extendedFrontConnected(unsigned port) const {return extendedInputs.device[port].kind!=ciphernes_peripheral::None;}
+    bool extendedDeviceAllowed(unsigned slot, ciphernes_peripheral::Kind kind) const;
+    bool extendedConnectionsValid() const;
+    bool hasVaus(unsigned port) const { return !genieMenu && (vaus[port].connected || (vaus[2].connected && (port==1 || extendedInputs.chainMode==2))); }
     uint8_t controllerPortValue(unsigned port, uint8_t openBus) const;
     uint8_t controllerPins(unsigned port) const {
         if (genieMenu) return ((controllerStrobe ? controller[port] : controllerState[port]) >> 7) & 1;
@@ -169,16 +176,27 @@ public:
         if (powerPads[port].connected) result=powerPads[port].read(controllerStrobe);
         else if (vaus[port].connected) result=uint8_t((vaus[port].trigger?8:0)|(vaus[port].serial()?16:0));
         else if (zappers[port].connected) result=zappers[port].read(systemClockCounter);
+        else if (extendedFrontConnected(port)) result=uint8_t(extendedInputs.front(port) | (port==1 ? familyKeyboard.read() : 0));
         else result=uint8_t(((controllerStrobe ? controller[port] : controllerState[port]) & 0x80 ? 1 : 0)
             | (port == 1 ? familyKeyboard.read() : 0));
         if (port==0 && familyKeyboard.connected) result|=familyTape.read((familyKeyboard.output&4)!=0);
         if (port==1 && familyTrainer.connected) result|=familyTrainer.read();
-        if (vaus[2].connected && (port==0 ? vaus[2].trigger : vaus[2].serial())) result|=2;
+        if (vaus[2].connected) {
+            if (extendedInputs.chainMode==2) {
+                const auto& p=port==0?vaus[2]:extendedInputs.chainSecond;
+                if(!p.bits || p.serial())result|=2;
+                if(port==1)result|=uint8_t((vaus[2].trigger?8:0)|(extendedInputs.chainSecond.trigger?16:0));
+            } else {
+                if(port==0?vaus[2].trigger:vaus[2].serial())result|=2;
+                if(port==1&&extendedInputs.chainMode==1)result|=uint8_t((extendedInputs.chainSecond.trigger?8:0)|(extendedInputs.chainSecond.serial()?16:0));
+            }
+        }
+        if(extendedInputs.active())result|=extendedInputs.expansion(port);
         return result;
     }
 
     // Save-state support
-    void saveState(std::vector<uint8_t>& out) const;
+    void saveState(std::vector<uint8_t>& out,uint32_t stateVersion=0) const;
     bool loadState(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion = 11);
 
     // Run one master clock tick (PPU ticks every call; CPU ticks every 3 calls)

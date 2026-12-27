@@ -1,19 +1,29 @@
 # Remaining startup compatibility cases
 
-Current source: v0.3.8 (STARTUP104). The records below are cumulative title/menu or equivalent-startup evidence, not completed playthroughs. Exact original identity is the full SHA-256 in [the CSV](REMAINING_STARTUP.csv).
+Current source: v0.3.8. Startup results through STARTUP107. The records below are cumulative title/menu or equivalent-startup evidence, not completed playthroughs. Exact original identity is the full SHA-256 in [the CSV](REMAINING_STARTUP.csv).
 
 | Status | Images |
 |---|---:|
 | Verified regional startup | 10,099 |
 | Proven bad originals | 633 |
 | Hardware-incompatible (not strict passes) | 18 |
-| Inconclusive (one deferred) | 28 |
+| Inconclusive (four deferred) | 28 |
 | Graphics failure | 5 |
 | Total | 10,783 |
 
-Default NTSC has 10,096 verified starts. Optional exact-image profiles are off by default and do not count as strict passes. The remaining 32 active cases need independent evidence: a documented original loader/board startup, hardware capture or authenticated matching revision. Repeated software observations do not establish missing facts. Demo Boy II is separately deferred until linked Game Boy display/capture hardware is supported.
+Default NTSC has 10,096 verified starts. Optional exact-image profiles are off by default and do not count as strict passes. The remaining 29 active cold-start cases (including three with supported normal-reset title routes) need independent evidence: a documented original loader/board startup, hardware capture or authenticated matching revision. Repeated software observations do not establish missing facts. Demo Boy II is separately deferred until linked Game Boy display/capture hardware is supported. Three exact Pro Action Replay firmware revisions are also deferred as optional accessory support. The standalone Chris Covell Game Genie Decoder remains active/unresolved.
 
 See [hardware-incompatible records](HARDWARE_INCOMPATIBLE.csv), [full register](ROM_STATUS.csv), and [exact unresolved worklist](REMAINING_STARTUP.csv).
+
+## Current work queue
+
+| Evidence/work status | Count |
+|---|---:|
+| Active cold-start unresolved, no qualified standard-reset route | 26 |
+| Active cold-start unresolved, standard soft-reset title route verified | 3 |
+| Deferred Pro Action Replay accessory revisions | 3 |
+| Deferred Demo Boy II kiosk | 1 |
+| Total unresolved | 33 |
 
 ## Every outstanding original
 
@@ -67,27 +77,27 @@ STARTUP075: Sprites animate, but the exact TwinBee demonstration’s intended la
 
 ### M0000-001290 — Pro Action Replay (E) [!].nes
 
-**INCONCLUSIVE** — open
+**INCONCLUSIVE** — deferred accessory firmware
 
-Standalone accessory firmware, not an ordinary cartridge title. No commercial cartridge or cheat entered in this project.
+User-deferred optional accessory firmware. No implementation, testing, bad-dump finding, hardware-incompatibility classification or PASS claimed.
 
-**Next evidence:** A checksum-matched primary-source photo or recording of the expected startup UI for this exact revision under its documented host setup; not an ordinary game boot. No device or code-entry work requested.
+**Resume condition:** Optional Pro Action Replay accessory support is undertaken; then establish its original device/host setup and documented startup display. Not part of active cartridge startup work.
 
 ### M0000-001291 — Pro Action Replay (No Cart Present) (U) [!].nes
 
-**INCONCLUSIVE** — open
+**INCONCLUSIVE** — deferred accessory firmware
 
-Standalone accessory firmware, not an ordinary cartridge title. No commercial cartridge or cheat entered in this project.
+User-deferred optional accessory firmware. No implementation, testing, bad-dump finding, hardware-incompatibility classification or PASS claimed.
 
-**Next evidence:** A checksum-matched primary-source photo or recording of the expected startup UI for this exact revision under its documented host setup; not an ordinary game boot. No device or code-entry work requested.
+**Resume condition:** Optional Pro Action Replay accessory support is undertaken; then establish its original device/host setup and documented startup display. Not part of active cartridge startup work.
 
 ### M0000-001292 — Pro Action Replay (Rev B) (U) [!].nes
 
-**INCONCLUSIVE** — open
+**INCONCLUSIVE** — deferred accessory firmware
 
-Standalone accessory firmware, not an ordinary cartridge title. No commercial cartridge or cheat entered in this project.
+User-deferred optional accessory firmware. No implementation, testing, bad-dump finding, hardware-incompatibility classification or PASS claimed.
 
-**Next evidence:** A checksum-matched primary-source photo or recording of the expected startup UI for this exact revision under its documented host setup; not an ordinary game boot. No device or code-entry work requested.
+**Resume condition:** Optional Pro Action Replay accessory support is undertaken; then establish its original device/host setup and documented startup display. Not part of active cartridge startup work.
 
 ### M0000-001376 — Saiyuuki World 2 - Tenjoukai no Majin (J) [hFFE][p2].nes
 
@@ -155,25 +165,31 @@ Prior diagnostic evidence preserved; this original is not a shipping profile, st
 
 ### M0008-000001 — Doraemon (J) [h2].nes
 
-**INCONCLUSIVE** — open
+**INCONCLUSIVE** — normal soft reset required (active cold-start case)
 
 Exact image boots only under particular startup assumptions in CipherNES. A separate core reproduced mapper-8 zero-RAM output vs its retail comparison at all 26 samples. The two mapper-15 files did not reproduce that success in the reference core.
+
+**Qualified standard-reset route:** wait 60–600 emulated frames and use Soft Reset (F2) with Compatibility Mode OFF and Automatic RAM. Exact title verified; ordinary cold boot remains unresolved. [STARTUP105 evidence](PROBLEM_SWEEP_STARTUP105.md).
 
 **Next evidence:** Physical cold/warm capture on the stated board with ROM checksum, RAM initialization evidence, and actual title. Distinguish mapper-8 from each mapper-15 restatement; an archive footer is not proof the program is bad.
 
 ### M0015-000020 — Doraemon (J) [hM15].nes
 
-**INCONCLUSIVE** — open
+**INCONCLUSIVE** — normal soft reset required (active cold-start case)
 
 Exact image boots only under particular startup assumptions in CipherNES. A separate core reproduced mapper-8 zero-RAM output vs its retail comparison at all 26 samples. The two mapper-15 files did not reproduce that success in the reference core.
+
+**Qualified standard-reset route:** wait 60–600 emulated frames and use Soft Reset (F2) with Compatibility Mode OFF and Automatic RAM. Exact title verified; ordinary cold boot remains unresolved. [STARTUP105 evidence](PROBLEM_SWEEP_STARTUP105.md).
 
 **Next evidence:** Physical cold/warm capture on the stated board with ROM checksum, RAM initialization evidence, and actual title. Distinguish mapper-8 from each mapper-15 restatement; an archive footer is not proof the program is bad.
 
 ### M0015-000021 — Doraemon (J) [hM15][T+Eng1.1_Neokid].nes
 
-**INCONCLUSIVE** — open
+**INCONCLUSIVE** — normal soft reset required (active cold-start case)
 
 Exact image boots only under particular startup assumptions in CipherNES. A separate core reproduced mapper-8 zero-RAM output vs its retail comparison at all 26 samples. The two mapper-15 files did not reproduce that success in the reference core.
+
+**Qualified standard-reset route:** wait 60–600 emulated frames and use Soft Reset (F2) with Compatibility Mode OFF and Automatic RAM. Exact title verified; ordinary cold boot remains unresolved. [STARTUP105 evidence](PROBLEM_SWEEP_STARTUP105.md).
 
 **Next evidence:** Physical cold/warm capture on the stated board with ROM checksum, RAM initialization evidence, and actual title. Distinguish mapper-8 from each mapper-15 restatement; an archive footer is not proof the program is bad.
 
@@ -281,3 +297,8 @@ Archived bounded normal test found a terminal CPU state in sampled frame 60. Nei
 
 **Next evidence:** A provenance-verified same-revision donor dump or photographed PCB with independently established chip sizes/hashes and normal startup. Compare actual mapper 254 and exact supplied 262160-byte image; filename labels and silence do not establish a bad dump. No work on security mechanisms.
 
+**STARTUP105:** Three Doraemon originals reach their title after a normal Soft Reset (F2), without a compatibility workaround. The strict cold-start ledger remains unchanged. [Exact tested reset route and evidence](PROBLEM_SWEEP_STARTUP105.md).
+
+**STARTUP106 current scope:** 29 active cold-start unresolved (including 3 with verified normal Soft Reset routes), and 4 deferred device originals: 3 Pro Action Replay revisions and the Demo Boy II kiosk. All four remain INCONCLUSIVE. [Deferral evidence and counts](PROBLEM_SWEEP_STARTUP106.md).
+
+**STARTUP107 research and validation:** Documented F003 board wiring corrected and validated with 20/20 exact strict regression identities, 147/147 both modes, 122/122 native and 40/40 desktop; no new strict passes or classifications. The 29 active cold-start cases and four explicit device deferrals remain unchanged. [Evidence and current limitations](PROBLEM_SWEEP_STARTUP107.md).

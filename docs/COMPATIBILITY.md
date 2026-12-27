@@ -12,7 +12,7 @@ STARTUP020 restored the qualified commercial-workline build and reproduced 147/1
 
 ## Current source baseline
 
-STARTUP104 preserves 10,099 region-aware verified starts; 10,096 pass in default NTSC. These are cumulative records, not a new all-ROM resweep. The 633 bad originals have affirmative damage evidence; 18 incompatible originals and 33 unresolved (including one deferred kiosk) remain separate. [Per-image outstanding evidence](REMAINING_STARTUP.md).
+STARTUP104 preserves 10,099 region-aware verified starts; 10,096 pass in default NTSC. These are cumulative records, not a new all-ROM resweep. The 633 bad originals have affirmative damage evidence; 18 incompatible originals and 33 unresolved (including four deferred devices) remain separate. [Per-image outstanding evidence](REMAINING_STARTUP.md).
 
 ## Methodology
 
@@ -176,7 +176,7 @@ Filename labels are independent of actual startup status, not proof of corruptio
 
 ## Targeted retests and limitations
 
-The current register has 33 unresolved entries (32 actionable and 1 user-deferred): 28 inconclusive, 5 graphics failures and 0 load failures. The 633 proven defective originals remain in the compatibility denominator. Five non-ROM extras are excluded.
+The current register has 33 unresolved entries (29 active and 4 deferred): 28 inconclusive, 5 graphics failures and 0 load failures. The 633 proven defective originals remain in the compatibility denominator. Five non-ROM extras are excluded.
 
 ## Mapper coverage (all ROMs)
 
@@ -12077,3 +12077,5 @@ Settings → Preferences → Advanced → Compatibility Mode is OFF by default. 
 [STARTUP103: verified homebrew graphics failure; startup pass total unchanged](PROBLEM_SWEEP_STARTUP103.md)
 
 [STARTUP104: exact L146 archival cartridge type corrected; title verdict unchanged](PROBLEM_SWEEP_STARTUP104.md).
+
+The current queue preserves 33 unresolved original identities: 29 active cold-start cases, including three normal-reset routes, and four deferred devices. See [normal reset](PROBLEM_SWEEP_STARTUP105.md), [deferred devices](PROBLEM_SWEEP_STARTUP106.md) and [F003 board correction](PROBLEM_SWEEP_STARTUP107.md). No startup verdicts were changed by the extended-input or audio updates.

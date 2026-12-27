@@ -855,6 +855,7 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
                   "928621af9316151dad7b7154655d7c912fb82483c2004f4aa7695afd2c44cd97"))
             legacyFamilyRam = 4096u; // V3 warm-entry alternate, same board and expansion keyboard.
     }
+    expansionDeviceId=isNes2?uint8_t(header.padding[4]&0x7Fu):0;
     familyKeyboardDefault = legacyFamilyRam != 0 ||
         (isNes2 && (header.padding[4] & 0x3Fu) == 0x23u);
 
@@ -2256,7 +2257,7 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
             mapperImpl = std::make_shared<MapperMulticart>(prgBankCount, chrBankCount, 244);
             break;
         case 245:
-            mapperImpl = std::make_shared<MapperMmc3Variant>(prgBankCount, chrBankCount, 245);
+            mapperImpl = std::make_shared<MapperMmc3Variant>(prgBankCount, chrBankCount, 245, isNes2 && submapperNumber == 0u);
             break;
         case 246:
             mapperImpl = std::make_shared<MapperCommonBoards>(prgBankCount, chrBankCount, 246);
@@ -2821,6 +2822,10 @@ bool Cartridge::ppuWrite(uint16_t addr, uint8_t data) {
 
 void Cartridge::setExpansionAudioSampleRate(double sampleRateHz) {
     if (mapperImpl) mapperImpl->setAudioSampleRate(sampleRateHz);
+}
+
+bool Cartridge::hasExpansionAudioHardware() const {
+    return mapperImpl && (mapperCapabilities & MAPPER_CAP_EXPANSION_AUDIO);
 }
 
 float Cartridge::expansionAudioAtSample() {

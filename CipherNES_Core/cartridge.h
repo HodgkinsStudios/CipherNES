@@ -47,6 +47,7 @@ public:
     uint8_t vsPpuModel() const { return vsPpu; }
     bool isFfeMagicCard4m() const { return ffeMagicCard4m; }
     bool defaultsToFamilyKeyboard() const { return familyKeyboardDefault; }
+    uint8_t defaultInputDevice() const {return expansionDeviceId;}
 
     Mirror mirroring() const;
 
@@ -118,6 +119,8 @@ public:
     // Called at the APU's actual PCM emission point, preserving per-sample
     // expansion-audio timing instead of repeatedly mixing the final frame value.
     float expansionAudioAtSample();
+    // Potential expansion-audio hardware, regardless of register enable.
+    bool hasExpansionAudioHardware() const;
     void processCartridgeAudioPath(float* samples, int count);
     void processCartridgeAudioPathI16(int16_t* samples, int count);
     std::string mapperDebugText() const;
@@ -135,6 +138,7 @@ private:
     CIPHERNES_RomLoadDiagnostic diagnostic{CIPHERNES_ROM_LOAD_IO};
     bool zeroPowerOnRamDefault = false;
     bool familyKeyboardDefault = false;
+    uint8_t expansionDeviceId = 0;
     std::string vsSha256;
     bool vsUniSystem = false;
     bool vsZapper = false;

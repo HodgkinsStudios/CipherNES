@@ -10,7 +10,7 @@
 // mixes CHR ROM with CHR RAM, or repurposes CHR A17 for nametable selection.
 class MapperMmc3Variant final : public Mapper {
 public:
-    MapperMmc3Variant(uint16_t prgBanks16k, uint16_t chrBanks8k, uint16_t mapperNumber);
+    MapperMmc3Variant(uint16_t prgBanks16k, uint16_t chrBanks8k, uint16_t mapperNumber, bool explicitF003 = false);
     uint32_t capabilities() const override;
     void reset() override;
     void reset(bool hardReset) override;
@@ -23,7 +23,7 @@ public:
     bool nametableRead(uint16_t addr, uint8_t& data) override;
     bool nametableWrite(uint16_t addr, uint8_t data) override;
     uint8_t mirroringOverride() const override;
-    bool irqState() const override { return core.irqState(); }
+    bool irqState() const override { return !f003 && core.irqState(); }
     void irqClear() override { core.irqClear(); }
     void ppuAddressBus(uint16_t addr) override;
     void setMmc3AlternateIrqRevision(bool v) override {
@@ -35,6 +35,9 @@ public:
 
 private:
     const uint16_t mapperNumber;
+    // F003 is explicit NES 2.0 mapper 245 or the documented 1 MiB,
+    // CHR-RAM board. Smaller legacy iNES labels are ambiguous.
+    const bool f003;
     Mapper004 core;
     uint8_t bankSelect = 0;
     uint8_t prgMode = 0;

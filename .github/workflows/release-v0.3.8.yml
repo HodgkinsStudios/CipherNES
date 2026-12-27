@@ -1,0 +1,84 @@
+name: Publish CipherNES v0.3.8 pre-release
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v0.3.8.yml']
+  workflow_dispatch:
+    inputs:
+      confirm_release:
+        description: Confirm publication of CipherNES v0.3.8 pre-release
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ciphernes-v0.3.8-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.confirm_release == true))
+    runs-on: ubuntu-24.04
+    env:
+      CIPHERNES_JOBS: '2'
+    steps:
+      - name: Checkout selected main commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y build-essential zlib1g-dev zip unzip python3 libsdl2-2.0-0 libcairo2
+      - name: Validate source and run ROM-free regressions
+        run: |
+          set -euo pipefail
+          test "$(cat VERSION)" = "0.3.8"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 scripts/verify_release_docs.py
+          bash tests/build_all_regressions.sh
+          python3 tests/test_startup_probe_resume.py
+          python3 tests/test_passive_sweep_resume.py
+      - name: Build and verify optimized Linux release
+        run: |
+          set -euo pipefail
+          ./build_ubuntu.sh
+          python3 tests/runtime_storage_check.py build/ubuntu/bin/CipherNES
+          for suite in desktop arcade; do
+            runtime=$(mktemp -d)
+            SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy CIPHERNES_RUNTIME_DIR="$runtime" build/ubuntu/bin/CipherNES --${suite}-ui-test
+            rm -rf "$runtime"
+          done
+          fixture=$(mktemp -d)
+          python3 tests/desktop_ui_fixtures.py "$fixture"
+          for suite in extended-input power-pad; do
+            runtime=$(mktemp -d)
+            SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1 CIPHERNES_RUNTIME_DIR="$runtime" build/ubuntu/bin/CipherNES --${suite}-test "$fixture/basic.nes"
+            rm -rf "$runtime"
+          done
+          rm -rf "$fixture"
+          bash scripts/package_linux_release.sh build/ubuntu/bin/CipherNES dist
+          git archive --format=zip --prefix=CipherNES/ HEAD -o dist/CipherNES-v0.3.8-source.zip
+          unzip -tq dist/CipherNES-v0.3.8-source.zip
+          (cd dist && sha256sum CipherNES-v0.3.8-linux-x86_64.zip CipherNES-v0.3.8-source.zip > SHA256SUMS.txt)
+          awk '/^## v0\.3\.8 — /{f=1;next} /^## /&&f{exit} f' docs/CHANGELOG.md > dist/release-notes.md
+          # Resolve local documentation links against the exact release source commit.
+          sed -i -E "s@\]\(([A-Za-z0-9_]+\.md)\)@](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/docs/\1)@g" dist/release-notes.md
+          test -s dist/release-notes.md
+      - name: Publish pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v0.3.8 >/dev/null 2>&1; then
+            echo 'Release already exists; leaving it unchanged.'
+            exit 0
+          fi
+          if git ls-remote --exit-code --tags origin refs/tags/v0.3.8 >/dev/null 2>&1; then
+            echo 'Tag exists without a visible release; verify manually.'
+            exit 1
+          fi
+          gh release create v0.3.8 --target "$GITHUB_SHA" --title 'CipherNES v0.3.8' --prerelease --latest=false --notes-file dist/release-notes.md dist/CipherNES-v0.3.8-linux-x86_64.zip dist/CipherNES-v0.3.8-source.zip dist/SHA256SUMS.txt

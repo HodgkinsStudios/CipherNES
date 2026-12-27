@@ -11,7 +11,7 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-64748b?style=flat-square" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.3.7"><strong>Download v0.3.7 pre-release</strong></a> ·
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.3.8"><strong>Download v0.3.8 pre-release</strong></a> ·
   <a href="docs/USER_GUIDE.md">User guide</a> ·
   <a href="docs/BUILDING.md">Build from source</a> ·
   <a href="docs/README.md">Documentation</a> ·
@@ -23,13 +23,13 @@
 
 CipherNES is an NES and Famicom emulator for Linux written in C++17 with an SDL2 frontend.
 
-**Platform support:** Linux (available), Windows and macOS (coming soon).
+**Platform support:** Linux x86-64.
 
 | AccuracyCoin (NTSC) | ROM-free regressions | Startup compatibility |
 | :---: | :---: | :---: |
-| **147 / 147** | **122 / 122** in scope | **99.50%** excluding confirmed bad dumps |
+| **147 / 147** | **136 / 136** in scope | **99.50%** excluding confirmed bad dumps |
 
-Source version: **v0.3.8**. Latest pre-release: **v0.3.7**.
+Source version: **v0.3.8**. Pre-release: **v0.3.8**.
 
 ## Features
 
@@ -37,12 +37,12 @@ Source version: **v0.3.8**. Latest pre-release: **v0.3.7**.
 |---|---|
 | NTSC NES/Famicom; experimental PAL and Dendy | Keyboard/gamepad remapping and fullscreen modes |
 | Broad mapper support; iNES, NES 2.0 and supported UNIF | ZIP loading, battery saves, save states, rewind and TAS |
-| Famicom Disk System (user-supplied BIOS) | Zapper, Power Pad, Family Trainer, Family BASIC and Data Recorder |
+| Famicom Disk System (user-supplied BIOS) | Zapper, Power Pad, Family Trainer, Family BASIC, Data Recorder, Vaus, Miracle Piano, Party Tap, SNES controllers and supported mice |
 | Vs. arcade boards and paired DualSystem | Cabinet coins, service/DIP settings and four-port input |
 | NTSC NSF, NSF2, NSFe and legacy expansion audio | Audio visualization, mixing, WAV/stem export, screenshots and AVI recording |
 | Exact-hash compatibility profiles | Optional Game Genie firmware and codes |
 
-Light, dark and system themes are supported.
+Light, dark and system themes are supported. [Extended input devices](docs/EXTENDED_INPUT.md) lists the distinct serial protocols, configurable host bindings and limitations. Select Settings → Extended input devices.
 
 ## Hardware accuracy
 
@@ -55,7 +55,7 @@ Light, dark and system themes are supported.
 | FDS | 2 | 0 | 0 | 2 |
 | **Total** | **257** | **6** | **47** | **310** |
 
-All 147 scored AccuracyCoin tests passed. The screenshot shows an earlier verified build, before a subsequent PPU timing correction. The diagnostic table contains cumulative results from multiple test runs.
+All 147 scored AccuracyCoin tests passed in both strict mode and enabled-but-unlisted Compatibility Mode. The clean release-source run passed all 136 configured ROM-free native regressions, including five extended input suites and the host monitor. See [extended input qualification](docs/EXTENDED_INPUT_QUALIFICATION.md). The diagnostic table below is a historical register rather than the newer scoped audit. The screenshot shows an earlier verified build, before a subsequent PPU timing correction. The diagnostic table contains cumulative results from multiple test runs.
 
 The table covers 310 diagnostic file entries (307 unique SHA-256 hashes), not individual hardware tests. The [accuracy documentation](docs/ACCURACY.md) lists the test ROMs used, their SHA-256 hashes, individual results, supporting evidence and reproduction procedures.
 
@@ -77,7 +77,7 @@ Compatibility testing covers 10,783 unique ROM images. The collection is not exh
 
 - **93.66%** across all original ROM images (10,099 / 10,783).
 - **99.50%** excluding confirmed bad ROMs (10,099 / 10,150).
-- **32 active unresolved cases**, plus one deferred kiosk case.
+- **29 active cold-start cases** (three have verified normal soft-reset routes), plus four deferred accessory/kiosk titles.
 
 A pass indicates that a ROM reaches its title screen, menu or equivalent. These results do not establish full-game playability. ROMs are counted by unique SHA-256 hash; non-ROM files are excluded. Results are cumulative. See the compatibility documentation for test methodology and verification history.
 
@@ -127,7 +127,8 @@ See the [user guide](docs/USER_GUIDE.md) for configuration, save file locations,
 - PAL and Dendy timing remain experimental. Physical audio, controllers, high-DPI and electrical timing are not fully verified.
 - Vs. Namco 126/127 protection responses remain partial. Raid on Bungeling Bay has been tested only with synthetic tests; other DualSystem behavior has been verified on five original pairs.
 - FFE converted-ROM support is incomplete. Magic Card 4M has not been verified with original games. Copier BIOS, disk/upload interfaces and FDS cartridge conversion hardware are not fully emulated.
-- Save-state format 28 records hardware configuration; older states may be incompatible when the identified board changes. Back up saves and states before upgrading. Paired states use a separate format.
+- Core API 25. Save-state format 32 wraps the normal v28–31 state only when extended peripherals are connected; older states may be incompatible when the identified board changes. Back up saves and states before upgrading. Paired states use a separate format.
+- Physical peripheral acceptance and original Miracle Piano instrument sample fidelity are not established. The internal piano monitor is generic; the separate UM6578 SoC input controller is unsupported.
 - Startup compatibility does not guarantee full-game playability.
 
 ## Documentation
@@ -135,6 +136,7 @@ See the [user guide](docs/USER_GUIDE.md) for configuration, save file locations,
 | Getting started | Technical reference |
 |---|---|
 | [User guide](docs/USER_GUIDE.md) | [Core architecture](docs/ARCHITECTURE.md) |
+| [Extended input devices](docs/EXTENDED_INPUT.md) | [Peripheral verification](docs/EXTENDED_INPUT_QUALIFICATION.md) |
 | [Build and installation](docs/BUILDING.md) | [Accuracy and diagnostics](docs/ACCURACY.md) |
 | [Game Genie](docs/GAME_GENIE.md) | [Compatibility](docs/COMPATIBILITY.md) |
 | [Release notes](docs/CHANGELOG.md) | [Verification history](docs/VERIFICATION_HISTORY.md) |

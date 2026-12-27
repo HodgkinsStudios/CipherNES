@@ -32,6 +32,7 @@ int main(){for(int id:{1,11}){auto r=guest(id);const std::string path="m2_releas
  {std::ofstream f(path,std::ios::binary);f.write((char*)r.data(),r.size());}
  for(int region:{0,1,2}){
   auto a=ciphernes_create(),b=ciphernes_create();ciphernes_set_timing_region(a,region);ciphernes_set_timing_region(b,region);VERIFY(ciphernes_load_rom(a,path.c_str())&&ciphernes_load_rom(b,path.c_str()));VERIFY(a->bus.cartridge->mapperId()==id);
+  ciphernes_set_audio_enabled(a,0);ciphernes_set_audio_enabled(b,0); // preserve the explicit v28/v29 digital-format test lane
   std::vector<int> seen;int cycles=0;
   while(a->bus.ram[2]!=0x55&&cycles++<1400){
    a->bus.clock();if(!a->bus.pendingBoardWrite)continue;

@@ -1,12 +1,15 @@
 # CipherNES release notes
 
-## v0.3.8 — December 23, 2026 (source update; no new release)
+## v0.3.8 — December 27, 2026 (pre-release)
 
 - STARTUP104 consolidates qualifying cartridge metadata, mapper, CPU and PPU improvements.
 - Default-off per-image Compatibility Mode matches the exact full-file SHA-256 and byte length. Optional workarounds are not strict startup passes.
-- Cumulative title/equivalent startup: 10,099 of 10,783, 633 proven damaged, 18 hardware-incompatible, 32 unresolved plus the deferred Demo Boy II kiosk. [Outstanding evidence](REMAINING_STARTUP.md). No claim of complete gameplay.
+- Cumulative title/equivalent startup: 10,099 of 10,783, 633 proven damaged, 18 hardware-incompatible, 33 unresolved (29 active, four deferred). [Outstanding evidence](REMAINING_STARTUP.md). No claim of complete gameplay.
 - AccuracyCoin 147/147 in strict and unlisted opt-in modes; STARTUP104 native and desktop validation is documented in [accuracy](ACCURACY.md).
-- Correct the exact L146 Super Chinese 2 archival mapper identification; title remains unresolved. No ROMs or firmware included.
+- Correct the exact L146 Super Chinese 2 archival mapper identification; title remains unresolved. Correct F003 mapper-245 wiring and preserve comparison routes.
+- Add SNES controller and distinct mouse protocols, Party Tap, expanded Arkanoid Vaus, Miracle Piano input, persistent UI remaps and v32 extended-device states. [Device guide](EXTENDED_INPUT.md).
+- Model the NES-001 triangle DAC hold and analog-output mixing path for the documented diagnostic scope; five isolated APU PCM checks matched qualified baseline.
+- Reproduce 147/147 AccuracyCoin in both strict and enabled-but-unlisted modes, 136 configured ROM-free native regressions (including piano monitor) and 99 SDL UI checks. Physical accessory and original piano instrument fidelity are not claimed. No ROMs or firmware included.
 
 ## v0.3.7 — December 19, 2026 (pre-release)
 
