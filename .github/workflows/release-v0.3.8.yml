@@ -56,7 +56,7 @@ jobs:
           python3 tests/desktop_ui_fixtures.py "$fixture"
           for suite in extended-input power-pad; do
             runtime=$(mktemp -d)
-            SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1 CIPHERNES_RUNTIME_DIR="$runtime" build/ubuntu/bin/CipherNES --${suite}-test "$fixture/basic.nes"
+            SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1 CIPHERNES_RUNTIME_DIR="$runtime" build/ubuntu/bin/CipherNES --${suite}-test "$fixture/neutral.nes"
             rm -rf "$runtime"
           done
           rm -rf "$fixture"
