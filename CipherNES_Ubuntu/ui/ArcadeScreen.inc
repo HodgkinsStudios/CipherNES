@@ -3,6 +3,7 @@ static const char* const arcadeNames[]={"Coin 1","Coin 2","Service"};
 static SDL_Rect arcadeArea(int w,int h){return {(w-std::min(w-32,800))/2,44,std::min(w-32,800),h-80};}
 static SDL_Rect arcadeDip(int w,int h,int i){auto a=arcadeArea(w,h);int width=(a.w-52)/8;return {a.x+18+i*width,a.y+95,width-8,70};}
 static SDL_Rect arcadeBinding(int w,int h,int i,bool pad){auto a=arcadeArea(w,h);int width=(a.w-210)/2;return {a.x+180+(pad?width:0),a.y+215+i*38,width-8,32};}
+static SDL_Rect arcadePulseButton(int w,int h,int i){auto a=arcadeArea(w,h);int cw=(a.w-52)/3;return {a.x+18+i*(cw+8),a.y+450,cw,34};}
 static SDL_Rect arcadeButton(int w,int h,int i){auto a=arcadeArea(w,h);int width=(a.w-40)/4;return {a.x+16+i*width,a.y+a.h-42,width-8,34};}
 
 bool App::arcadeSave(){return vs_arcade::validHash(arcadeHash)&&arcadeSettings.save(std::filesystem::path("Arcade")/(arcadeHash+".cfg"));}
@@ -10,8 +11,8 @@ void App::arcadeCancel(){arcadePulses.cancel();if(hasArcade())ciphernes_set_vs_c
 void App::syncArcade(){
     arcadePulses.cancel();arcadeCapture=-1;arcadeHash.clear();arcadeSettings={};
     if(const char* h=ciphernes_get_vs_cabinet_sha256(core)){arcadeHash=h;if(vs_arcade::validHash(arcadeHash))arcadeSettings.load(std::filesystem::path("Arcade")/(arcadeHash+".cfg"));ciphernes_set_vs_cabinet_inputs(core,arcadeSettings.dips,0,0);}
-    else if(screenMode==SCREEN_ARCADE)screenMode=SCREEN_GAME;
-    activeMenu=activeSubmenu=menuKeyboardRow=submenuKeyboardRow=-1;buildMenus();
+    else if(screenMode==SCREEN_ARCADE)returnPage();
+    activeMenu=-1;sidebarGroup=-1;buildMenus();
 }
 bool App::arcadeKeyAllowed(int i,SDL_Scancode key) const{
     if(key==SDL_SCANCODE_UNKNOWN)return true;
@@ -32,7 +33,7 @@ bool App::arcadePadAllowed(int i,const PadBinding& b) const{
 void App::arcadeRequest(int i){if(!hasArcade()||!matFocus||tasMode!=TAS_IDLE)return;if(arcadePulses.request(i))toast(paused?"ARCADE PULSE QUEUED - RESUME TO APPLY":std::string(arcadeNames[i])+" PULSE QUEUED");else toast("ARCADE PULSE QUEUE FULL");}
 void App::arcadePoll(){
     if(!hasArcade())return;
-    bool enabled=matFocus&&!paused&&screenMode==SCREEN_GAME&&activeMenu<0&&tasMode==TAS_IDLE;
+    bool enabled=!resumeInputGuard&&matFocus&&!paused&&screenMode==SCREEN_GAME&&activeMenu<0&&tasMode==TAS_IDLE;
     int count=keyboardStateCount;const Uint8* keys=keyboardState;if(!keys)keys=sdl.GetKeyboardState(&count);
     for(int i=0;i<3;++i){auto k=arcadeKeys[i];bool down=keys&&k>0&&k<count&&arcadeKeyAllowed(i,k)&&keys[k];const auto& b=arcadePads[i];if(b.kind!=PAD_BIND_NONE&&arcadePadAllowed(i,b))down=down||padBindingDown(0,b)||padBindingDown(1,b);arcadePulses.observe(i,down,enabled);}
 }
@@ -56,11 +57,13 @@ void App::drawArcade(int w,int h){
     drawText(sdl,renderer,a.x+18,a.y+362,"Inserted coin pulses (host counters, not game credits)",2,232,239,245);
     drawText(sdl,renderer,a.x+18,a.y+391,"Coin 1: "+std::to_string(arcadeSettings.coins[0])+"    Coin 2: "+std::to_string(arcadeSettings.coins[1]),2,232,239,245);
     drawText(sdl,renderer,a.x+18,a.y+420,"TAS and rewind disabled for cabinet sessions.",2,184,210,232);
+    for(int i=0;i<3;++i){auto r=arcadePulseButton(w,h,i);drawButton(sdl,renderer,r,std::string(i<2?"Insert ":"")+arcadeNames[i]+" ("+scancodeName(arcadeKeys[i])+")",false);}
     const char* labels[]={"DIPs off","Clear Pad","Reset counts","Close"};for(int i=0;i<4;++i){auto r=arcadeButton(w,h,i);drawButton(sdl,renderer,r,labels[i],pointInRect(mouseX,mouseY,r));}
 }
 void App::arcadeClick(int x,int y,int w,int h){
-    if(!hasArcade()){screenMode=SCREEN_GAME;return;}
+    if(!hasArcade()){returnPage();return;}
+    for(int i=0;i<3;++i)if(pointInRect(x,y,arcadePulseButton(w,h,i))){arcadeRequest(i);return;}
     for(int i=0;i<8;++i)if(pointInRect(x,y,arcadeDip(w,h,i))){arcadeSettings.dips^=uint8_t(1u<<i);arcadeCancel();toast(arcadeSave()?"DIP SETTINGS SAVED":"DIP SAVE FAILED");return;}
     for(int i=0;i<3;++i)for(int p=0;p<2;++p)if(pointInRect(x,y,arcadeBinding(w,h,i,p))){arcadeCapture=i;arcadeCapturePad=p;return;}
-    for(int i=0;i<4;++i)if(pointInRect(x,y,arcadeButton(w,h,i))){if(i==0){arcadeSettings.dips=0;arcadeCancel();toast(arcadeSave()?"DIP SETTINGS SAVED":"DIP SAVE FAILED");}else if(i==1){if(arcadeCapture>=0&&arcadeCapturePad){arcadePads[arcadeCapture]=PadBinding();arcadeCapture=-1;toast(saveInputBindings()?"ARCADE BINDING CLEARED":"SAVE FAILED");}else toast("SELECT A GAMEPAD BINDING FIRST");}else if(i==2){arcadeSettings.coins={};toast(arcadeSave()?"COUNTERS RESET":"COUNTER SAVE FAILED");}else{arcadeCapture=-1;screenMode=SCREEN_GAME;}return;}
+    for(int i=0;i<4;++i)if(pointInRect(x,y,arcadeButton(w,h,i))){if(i==0){arcadeSettings.dips=0;arcadeCancel();toast(arcadeSave()?"DIP SETTINGS SAVED":"DIP SAVE FAILED");}else if(i==1){if(arcadeCapture>=0&&arcadeCapturePad){arcadePads[arcadeCapture]=PadBinding();arcadeCapture=-1;toast(saveInputBindings()?"ARCADE BINDING CLEARED":"SAVE FAILED");}else toast("SELECT A GAMEPAD BINDING FIRST");}else if(i==2){arcadeSettings.coins={};toast(arcadeSave()?"COUNTERS RESET":"COUNTER SAVE FAILED");}else{arcadeCapture=-1;returnPage();}return;}
 }

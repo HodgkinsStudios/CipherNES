@@ -1,5 +1,4 @@
-Parent CP143 source SHA-256: 9f5f736cfce054e782b0ce6221de732227d789f2493951b94af4890b56e9c8d8
-Parent CP143 handoff SHA-256: 484825d628ed3e2e74b86987a3ea0990ae4cf05d670d9a8ca4b9d1c36171c0bb
+Baseline CP143 source SHA-256: 9f5f736cfce054e782b0ce6221de732227d789f2493951b94af4890b56e9c8d8
 Both downloaded-byte checks and ZIP CRC tests PASS.
 Incremental C++17 -O2 non-LTO: cartridge.cpp freshly rebuilt; other CP143 objects unchanged. Native desktop compiled/linked successfully.
 Fresh assertions-enabled 103/103 ROM-free regression tests PASS; selected original positive and mutated length/header/payload identity rejections PASS.
@@ -8,4 +7,4 @@ AccuracyCoin original SHA-256: 76081aeafa8e0df857eb7cace90a826cb562282aabed3b421
 23 isolated 1200-frame replays, 184 native samples; first 23 common-directory runs discarded due to shared battery SRAM name. 80/80 unaffected pre/post samples. Corrected original 8/8 matches reference and explicit trial.
 Resumable probe integration PASS. Updated scripts/verify_release_docs.py PASS.
 Xvfb/dummy audio arcade UI 25/25 and desktop UI 18/18 PASS; corrected original UI preview exit 0. No physical test.
-No full commercial resweep. Version 1.3.2, API 24, state 28. No GitHub edits.
+No full commercial resweep. Version 1.3.2, API 24, state 28.

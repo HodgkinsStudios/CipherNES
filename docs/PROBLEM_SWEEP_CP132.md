@@ -1,6 +1,6 @@
 # CP132 — MMC1/MMC3 archival conversion development
 
-Parent CP131 archive SHA-256 `a1fc24029549d8213a790e03e4f78b9751aace03f5d7df46c0c6e0312eea40eb`; both archive and handoff checksums verified. Version 1.3.2 unchanged. No GitHub edits.
+Baseline CP131 archive SHA-256 `a1fc24029549d8213a790e03e4f78b9751aace03f5d7df46c0c6e0312eea40eb`; source archive integrity verified. Version 1.3.2 unchanged.
 
 Reassembled MMC1 (57,898,142 bytes) and MMC3 (79,864,745 bytes) archives; matched every extracted original against the SHA-256 register: 2,756 and 2,601 identities respectively. Replayed 23 unlabelled mapper-1 problem originals and 28 unlabelled mapper-4 problem originals for 600 frames with repeated Start pulses and ten captures; all completed. Replayed all 23 MMC1 candidates with explicit zero RAM. No MMC1 verdict change. No full-collection recertification.
 

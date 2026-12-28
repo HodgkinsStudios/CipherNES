@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="Sha256"><xs:restriction base="xs:string"><xs:pattern value="[0-9a-fA-F]{64}"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="ImageType"><xs:restriction base="xs:string">
+    <xs:enumeration value="GameBox"/><xs:enumeration value="Cartridge"/><xs:enumeration value="TitleScreen"/><xs:enumeration value="Screenshot"/>
+  </xs:restriction></xs:simpleType>
+  <xs:element name="CipherArtworkPack">
+    <xs:complexType><xs:sequence>
+      <xs:element name="Metadata" minOccurs="0"><xs:complexType><xs:all>
+        <xs:element name="Name" type="xs:string" minOccurs="0"/><xs:element name="Author" type="xs:string" minOccurs="0"/><xs:element name="Description" type="xs:string" minOccurs="0"/>
+      </xs:all></xs:complexType></xs:element>
+      <xs:element name="Games"><xs:complexType><xs:sequence>
+        <xs:element name="Game" maxOccurs="unbounded"><xs:complexType><xs:sequence>
+          <xs:element name="Title" type="xs:string" minOccurs="0"/>
+          <xs:element name="Image" maxOccurs="unbounded"><xs:complexType>
+            <xs:attribute name="type" type="ImageType" use="required"/>
+            <xs:attribute name="path" type="xs:string" use="required"/>
+            <xs:attribute name="order" type="xs:positiveInteger"/>
+            <xs:attribute name="sha256" type="Sha256"/>
+          </xs:complexType></xs:element>
+        </xs:sequence><xs:attribute name="hash" type="Sha256" use="required"/></xs:complexType></xs:element>
+      </xs:sequence></xs:complexType></xs:element>
+    </xs:sequence>
+    <xs:attribute name="version" type="xs:string" use="required" fixed="1.0"/>
+    <xs:attribute name="system" type="xs:string" use="required" fixed="NES"/>
+    <xs:attribute name="hashAlgorithm" type="xs:string" use="required" fixed="SHA-256"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

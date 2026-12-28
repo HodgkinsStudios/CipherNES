@@ -2586,6 +2586,14 @@ void Cartridge::scanline() {
     if ((mapperCapabilities & MAPPER_CAP_SCANLINE) && mapperImpl) mapperImpl->scanline();
 }
 
+bool Cartridge::motherboardRamReadPassive() const {
+    return (mapper==0 || mapper==1 || mapper==4)
+        && (mapperCapabilities & MAPPER_CAP_CPU_RAM_READ_PASSIVE)
+        && !(mapperCapabilities & (MAPPER_CAP_CPU_OBSERVE | MAPPER_CAP_CPU_DIRECT |
+                                  MAPPER_CAP_CPU_READ_FILTER | MAPPER_CAP_CPU_PARTIAL_BUS))
+        && !isVsUniSystem() && !usesVsZapper();
+}
+
 bool Cartridge::usesCpuClock() const {
     return mapperUsesCpuClock;
 }
@@ -2630,6 +2638,16 @@ void Cartridge::observeInternalCpuRead(uint16_t addr, uint8_t data) {
 
 bool Cartridge::cpuRead(uint16_t addr, uint8_t& data, bool readOnly, uint8_t openBus) {
     if (!mapperImpl) return false;
+    // Ordinary 16/32 KiB NROM has a fixed, passive PRG address decoder.
+    // Retain the general mapper path for unusual geometry (including
+    // NROM-368), absent/short images, observed reads and all lower addresses.
+    if (mapper == 0 && addr >= 0x8000u &&
+        mapperCapabilities == MAPPER_CAP_CPU_RAM_READ_PASSIVE &&
+        (prgBankCount == 1 || prgBankCount == 2)) {
+        const uint32_t offset=addr & (prgBankCount == 1 ? 0x3fffu : 0x7fffu);
+        data=offset<prgMemory.size() ? prgMemory[offset] : 0x00u;
+        return true;
+    }
     // MMC5 read-only accesses must not acknowledge IRQs or snoop PCM/NMI.
     // Sachen ASIC register reads are side-effect-free and drive only D0-D2.
     // Namco 163 sound RAM peeks must not advance the chip address.

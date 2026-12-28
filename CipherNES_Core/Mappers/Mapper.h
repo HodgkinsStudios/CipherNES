@@ -29,7 +29,10 @@ enum MapperCapability : uint32_t {
     // inside the mapper object.
     MAPPER_CAP_CPU_READ_FILTER    = 1u << 14,
     // Direct CPU reads may drive only selected data lines.
-    MAPPER_CAP_CPU_PARTIAL_BUS = 1u << 15
+    MAPPER_CAP_CPU_PARTIAL_BUS = 1u << 15,
+    // Explicitly audited mapper neither drives nor observes CPU reads at $0000-$1FFF.
+    // Bus may omit only the cartridge read dispatch there. Writes remain observed.
+    MAPPER_CAP_CPU_RAM_READ_PASSIVE = 1u << 16
 };
 
 // Base class for mappers. Responsible for translating CPU/PPU addresses

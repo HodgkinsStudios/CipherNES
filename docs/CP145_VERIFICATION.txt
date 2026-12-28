@@ -5,4 +5,4 @@ Original profile checks 2/2 PASS, near-match size/header/payload negatives PASS
 Replay 49 complete / 392 samples, 152 unaffected + 16 explicit matching samples PASS
 Virtual Arcade UI 25/25 PASS; Desktop UI 18/18 PASS; preview exit 0
 Resumable startup integration PASS; documentary/source hygiene PASS
-No fresh full commercial resweep or physical display/board acceptance. No GitHub changes.
+No fresh full commercial resweep or physical display/board acceptance.

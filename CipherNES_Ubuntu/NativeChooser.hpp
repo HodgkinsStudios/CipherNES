@@ -12,7 +12,7 @@
 #include <unistd.h>
 extern char **environ;
 namespace nesui {
-struct NativeChoice { enum Result { Selected, Cancelled, Unavailable } result=Unavailable; std::filesystem::path path; };
+struct NativeChoice { enum Result { Selected, Cancelled, Unavailable } result=Unavailable; std::filesystem::path path; std::vector<std::filesystem::path> paths; };
 // Only the short-lived helper process initializes GTK.
 class GtkChooser {
     void* lib=nullptr;
@@ -46,11 +46,16 @@ public:
         ready=symbol(init,"gtk_init_check")&&symbol(create,"gtk_file_chooser_native_new")&&symbol(run,"gtk_native_dialog_run")&&symbol(destroy,"gtk_native_dialog_destroy")&&symbol(hide,"gtk_native_dialog_hide")&&symbol(eventsPending,"gtk_events_pending")&&symbol(iterate,"gtk_main_iteration_do")&&symbol(defaultDisplay,"gdk_display_get_default")&&symbol(displaySync,"gdk_display_sync")&&symbol(setFolder,"gtk_file_chooser_set_current_folder")&&symbol(setLocal,"gtk_file_chooser_set_local_only")&&symbol(filename,"gtk_file_chooser_get_filename")&&symbol(filterNew,"gtk_file_filter_new")&&symbol(filterName,"gtk_file_filter_set_name")&&symbol(filterPattern,"gtk_file_filter_add_pattern")&&symbol(addFilter,"gtk_file_chooser_add_filter")&&symbol(modal,"gtk_native_dialog_set_modal")&&symbol(freeString,"g_free")&&symbol(unref,"g_object_unref")&&init(nullptr,nullptr);
         return ready;
     }
-    NativeChoice choose(const char* title,const std::filesystem::path& initial,bool folders,const std::vector<const char*>& patterns={}){
+    NativeChoice choose(const char* title,const std::filesystem::path& initial,bool folders,const std::vector<const char*>& patterns={},bool multi=false){
         if(!available())return {};
         void* dialog=create(title,nullptr,folders?2:0,folders?"Select Folder":"Open","Cancel");
         if(!dialog)return {};
         modal(dialog,1);setLocal(dialog,1);
+        auto selectMultiple=reinterpret_cast<void(*)(void*,int)>(dlsym(lib,"gtk_file_chooser_set_select_multiple"));
+        struct List {void* data;List* next;};
+        auto filenames=reinterpret_cast<List*(*)(void*)>(dlsym(lib,"gtk_file_chooser_get_filenames"));
+        auto freeList=reinterpret_cast<void(*)(List*)>(dlsym(lib,"g_slist_free"));
+        multi=multi&&selectMultiple&&filenames&&freeList&&!folders;if(multi)selectMultiple(dialog,1);
         if(!initial.empty())setFolder(dialog,initial.c_str());
         if(!folders&&!patterns.empty()){
             auto* filter=filterNew();filterName(filter,"Supported files");
@@ -58,7 +63,10 @@ public:
             addFilter(dialog,filter);filter=filterNew();filterName(filter,"All files");filterPattern(filter,"*");addFilter(dialog,filter);
         }
         NativeChoice result{NativeChoice::Cancelled,{}};
-        if(run(dialog)==-3){if(char* name=filename(dialog)){result={NativeChoice::Selected,name};freeString(name);}}
+        if(run(dialog)==-3){
+            if(multi){auto* list=filenames(dialog);for(auto* node=list;node;node=node->next){auto* name=static_cast<char*>(node->data);if(name){result.paths.emplace_back(name);freeString(name);}}if(list)freeList(list);if(!result.paths.empty()){result.result=NativeChoice::Selected;result.path=result.paths.front();}}
+            else if(char* name=filename(dialog)){result={NativeChoice::Selected,name};freeString(name);}
+        }
         hide(dialog);destroy(dialog);unref(dialog);
         // GTK may defer unmap/dispose work until the outer main context runs.
         for(int i=0;i<64&&eventsPending();++i)iterate(0);
@@ -71,7 +79,7 @@ public:
 inline constexpr int chooserReplyFd=3;
 inline bool writeChooserReply(int fd,const NativeChoice& result){
     std::string reply(1,result.result==NativeChoice::Selected?'S':result.result==NativeChoice::Cancelled?'C':'U');
-    if(result.result==NativeChoice::Selected)reply+=result.path.native();
+    if(result.result==NativeChoice::Selected){if(result.paths.size()>1){reply[0]='M';for(auto& p:result.paths){reply+=p.native();reply.push_back('\0');}}else reply+=result.path.native();}
     size_t sent=0;
     while(sent<reply.size()){
         auto n=::write(fd,reply.data()+sent,reply.size()-sent);
@@ -84,7 +92,8 @@ inline bool writeChooserReply(int fd,const NativeChoice& result){
 inline NativeChoice decodeChooserReply(const std::string& reply,bool exitedCleanly){
     if(!exitedCleanly||reply.empty())return {};
     if(reply=="C")return {NativeChoice::Cancelled,{}};
-    if(reply[0]=='S'&&reply.size()>1&&reply.find('\0')==std::string::npos)return {NativeChoice::Selected,reply.substr(1)};
+    if(reply[0]=='M'&&reply.size()>2&&reply.back()=='\0'){NativeChoice result{NativeChoice::Selected,{}};size_t start=1;while(start<reply.size()){auto end=reply.find('\0',start);if(end==start||end==std::string::npos)return {};result.paths.emplace_back(reply.substr(start,end-start));start=end+1;}result.path=result.paths.front();return result;}
+    if(reply[0]=='S' &&reply.size()>1&&reply.find('\0')==std::string::npos)return {NativeChoice::Selected,reply.substr(1)};
     return {};
 }
 inline int runNativeChooserHelper(int argc,char** argv){
@@ -93,13 +102,13 @@ inline int runNativeChooserHelper(int argc,char** argv){
     std::vector<const char*> patterns;
     for(int i=5;i<argc;++i)patterns.push_back(argv[i]);
     GtkChooser gtk;
-    const auto choice=gtk.choose(argv[2],argv[3],std::string(argv[4])=="folder",patterns);
+    const auto choice=gtk.choose(argv[2],argv[3],std::string(argv[4])=="folder",patterns,std::string(argv[4])=="multi");
     return writeChooserReply(chooserReplyFd,choice)?0:1;
 }
 class NativeChooser {
 public:
-    NativeChoice choose(const char* title,const std::filesystem::path& initial,bool folders,const std::vector<const char*>& patterns={}){
-        std::vector<std::string> args{"/proc/self/exe","--native-chooser-helper",title,initial.native(),folders?"folder":"file"};
+    NativeChoice choose(const char* title,const std::filesystem::path& initial,bool folders,const std::vector<const char*>& patterns={},bool multi=false){
+        std::vector<std::string> args{"/proc/self/exe","--native-chooser-helper",title,initial.native(),folders?"folder":multi?"multi":"file"};
         for(auto* pattern:patterns)args.emplace_back(pattern);
         std::vector<char*> argv;for(auto& arg:args)argv.push_back(arg.data());argv.push_back(nullptr);
         int fds[2];if(pipe2(fds,O_CLOEXEC)!=0)return {};

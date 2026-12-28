@@ -101,13 +101,7 @@ public:
             if (++state_.head>=taps) state_.head=0;
             if (++state_.phase>=oversampling) {
                 state_.phase=0;
-                const auto& w=weights();
-                const float* h=mirror_.data()+state_.head;
-                double sum=0.0;
-                // Symmetry halves the expensive multiply count.
-                for(std::size_t i=0;i<taps/2;++i)sum+=(h[i]+h[taps-1-i])*w[i];
-                sum+=h[taps/2]*w[taps/2];
-                emit(static_cast<float>(sum));
+                emit(decimate());
             }
             state_.remaining=sample_;
             state_.area=0.0;
@@ -138,6 +132,20 @@ public:
         return result;
     }
 private:
+    // Keep the 161-tap convolution out of the per-half-cycle hot path.
+    // Its original float pair addition and double sequential accumulation
+    // order remain exactly the same.
+#if defined(__GNUC__) || defined(__clang__)
+    __attribute__((noinline))
+#endif
+    float decimate() const {
+        const auto& w=weights();
+        const float* h=mirror_.data()+state_.head;
+        double sum=0.0;
+        for(std::size_t i=0;i<taps/2;++i)sum+=(h[i]+h[taps-1-i])*w[i];
+        sum+=h[taps/2]*w[taps/2];
+        return static_cast<float>(sum);
+    }
     static double i0(double x) {
         const double y=x*x*0.25;
         double v=1, sum=1;

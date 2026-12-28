@@ -21,7 +21,7 @@ void Mapper001::reset() {
     currentPpuA12 = false;
     mirrorMode = 0xFF;
     updateMirroring();
-    updatePrgWindows();
+    updateBankWindows();
 }
 
 void Mapper001::updateMirroring() {
@@ -56,7 +56,7 @@ void Mapper001::commitRegister(uint16_t addr, uint8_t value) {
         // PRG RAM disable is bit 4: 0=enabled, 1=disabled
         prgRamEnabled = mmc1a || (prgBank & 0x10) == 0;
     }
-    updatePrgWindows();
+    updateBankWindows();
 }
 
 
@@ -103,10 +103,31 @@ bool Mapper001::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     return true;
 }
 
-void Mapper001::updatePrgWindows() {
+void Mapper001::updateBankWindows() {
     for (unsigned a12 = 0; a12 < 2; ++a12) {
         prgWindowBase[a12][0] = mapPrgRom(0x8000u, a12 != 0);
         prgWindowBase[a12][1] = mapPrgRom(0xC000u, a12 != 0);
+    }
+    chrAddressBytes = chrBanks ? uint32_t(chrBanks) * 8192u : chrRamBytes;
+    chrOffsetMask = 0x0fffu;
+    chrWindowNeedsModulo = false;
+    if (!chrAddressBytes) {
+        chrWindowBase[0] = chrWindowBase[1] = 0;
+        return;
+    }
+    // For a complete 4 KiB window the aligned base and 12-bit offset
+    // cannot cross the physical chip boundary. A small power-of-two RAM
+    // aliases the high address bits directly. All other geometry still
+    // uses the original modulo, including unusual legacy state values.
+    if (chrAddressBytes < 4096u && !(chrAddressBytes & (chrAddressBytes - 1u)))
+        chrOffsetMask = chrAddressBytes - 1u;
+    else
+        chrWindowNeedsModulo = (chrAddressBytes & 0x0fffu) != 0;
+    for (unsigned slot=0; slot<2; ++slot) {
+        const uint32_t bank = (control & 0x10u)
+            ? uint32_t(slot ? chrBank1 : chrBank0)
+            : uint32_t(chrBank0 & 0x1Eu) + slot;
+        chrWindowBase[slot] = (bank * 4096u) % chrAddressBytes;
     }
 }
 
@@ -176,7 +197,7 @@ bool Mapper001::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
         shiftCount = 0;
         control |= 0x0C;
         updateMirroring();
-        updatePrgWindows();
+        updateBankWindows();
         mappedAddr = 0;
         return true;
     }
@@ -204,15 +225,12 @@ bool Mapper001::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 
     // The five-bit CHR outputs address 4 KiB units; absent high address
     // lines mirror the installed RAM chip. A missing chip drives no data.
-    if (chrBanks == 0 && chrRamBytes == 0) {
+    if (!chrAddressBytes) {
         mappedAddr = Mapper::CHR_OPEN_BUS;
         return true;
     }
-    const uint32_t bytes = chrBanks ? uint32_t(chrBanks) * 8192u : chrRamBytes;
-    const uint32_t bank = (control & 0x10u)
-        ? uint32_t(addr & 0x1000u ? chrBank1 : chrBank0)
-        : uint32_t(chrBank0 & 0x1Eu) + (addr >> 12);
-    mappedAddr = (bank * 4096u + (addr & 0x0FFFu)) % bytes;
+    mappedAddr = chrWindowBase[addr >> 12] + (addr & chrOffsetMask);
+    if (chrWindowNeedsModulo) mappedAddr %= chrAddressBytes;
     return true;
 }
 
@@ -240,7 +258,7 @@ bool Mapper001::loadState(const uint8_t*& p, const uint8_t* end) {
     using namespace ciphernes_state;
     // Even a rejected/truncated state can have changed mapper registers;
     // keep the derived cache consistent with the old partial-load semantics.
-    struct Refresh { Mapper001& mapper; ~Refresh() { mapper.updatePrgWindows(); } } refresh{*this};
+    struct Refresh { Mapper001& mapper; ~Refresh() { mapper.updateBankWindows(); } } refresh{*this};
     if (!read_u8(p,end,shiftReg)) return false;
     uint8_t serialState = 0;
     if (!read_u8(p,end,serialState)) return false;

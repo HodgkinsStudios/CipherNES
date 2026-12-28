@@ -1,6 +1,6 @@
 # CP135 — Focused graphics investigation and proven truncation triage
 
-Continued from CP134, whose archive SHA-256 `02b373c8a48af2f58c7a8fbd14d9536435c326c411c2d85fa289904c7b5b0395` matched its handoff. Native non-LTO build passed. No core emulation changes, release changes, or GitHub modifications. No collection-wide acquisition or hashing. Selectively extracted 15 registered graphics failures without bad/overdump labels from cached mapper 0, 1 and 4 archives; checked filename and registered sizes. Original ROM identities reused from the register rather than independently rehashed. No new PASS verdicts.
+Continued from CP134, whose archive SHA-256 `02b373c8a48af2f58c7a8fbd14d9536435c326c411c2d85fa289904c7b5b0395` matched its recorded source checksum. Native non-LTO build passed. No core emulation changes, release changes, or GitHub modifications. No collection-wide acquisition or hashing. Selectively extracted 15 registered graphics failures without bad/overdump labels from cached mapper 0, 1 and 4 archives; checked filename and registered sizes. Original ROM identities reused from the register rather than independently rehashed. No new PASS verdicts.
 
 ## Graphics investigation
 

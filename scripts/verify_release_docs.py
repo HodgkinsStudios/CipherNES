@@ -39,10 +39,10 @@ assert all(r['result'] == 'PASS' and r['exit_code']=='0' for r in regressions)
 available = {p.stem for p in (root/'tests').glob('*_test.cpp')}
 assert {'ppu_sprite_range_test', 'ppu_ctrl_sprite_size_release_test', 'cpu_jam_bus_test'} <= available
 version=(root/'VERSION').read_text().strip()
-assert version=='0.3.8'
+assert version=='0.4.0'
 assert f'CipherNES Core {version}' in (root/'CipherNES_Core/ciphernes_core.cpp').read_text()
 assert f'Version {version}' in (root/'CipherNES_Ubuntu/main_ubuntu.cpp').read_text()
-assert re.search(r'^## v0\.3\.8 — .* \(pre-release\)$', (docs/'CHANGELOG.md').read_text(),re.M)
+assert re.search(r'^## v0\.4\.0 — .* \(pre-release\)$', (docs/'CHANGELOG.md').read_text(),re.M)
 for p in [root/'README.md',*docs.glob('*.md'),root/'tests/accuracy/README.md']:
     for target in re.findall(r'\]\(([^)]+)\)',p.read_text()):
         if target.startswith(('http:', 'https:', '#','mailto:')): continue

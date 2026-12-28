@@ -20,7 +20,7 @@ Build the uninstrumented core with `CIPHERNES_LTO=0 ./build_ubuntu.sh` from the 
 
 ## Legacy diagnostic investigation
 
-Build `stress_phase_probe.cpp` using the internal-probe recipe. Run `stress_phase ORIGINAL 120 240` (first/second Start frame); second Start varies 240–251, first 120–128. `stress_private_control.py ORIGINAL PRIVATE_OUTPUT` creates a hash-guarded diagnostic copy only; never distribute or promote that copy. The `stars_irq_probe` normal/inhibit comparison is diagnostic-only. 
+Build `stress_phase_probe.cpp` using the internal-probe recipe. Run `stress_phase ORIGINAL 120 240` (first/second Start frame); second Start varies 240–251, first 120–128. `stress_private_control.py ORIGINAL PRIVATE_OUTPUT` creates a hash-guarded diagnostic copy only; never distribute or promote that copy. The `stars_irq_probe` normal/inhibit comparison is diagnostic-only.
 
 ## CPU decode equivalence
 
@@ -36,7 +36,7 @@ Compile `input_sequence_probe.cpp` and `region_music_probe.cpp` against all non-
 
 ## Early Litewall and FDS
 
-Build the internal `litewall_probe.cpp` with the recipe at the top. Run `probe ORIGINAL 0 STRIDE 1` and `probe ORIGINAL 1 STRIDE 1` in isolated runtime directories, redirecting stdout to `PRIVATE/liteN_0/probe.csv` and `PRIVATE/liteN_1/probe.csv` (N=2, stride=32; N=3, stride=28). Also run `probe ORIGINAL 0 STRIDE 0` for default RGB in `PRIVATE/liteN_rgb/probe.csv`. Run `python3 tests/accuracy/litewall_verify.py ROM_ROOT/nes-test-roms-master/blargg_litewall PRIVATE` to check exact source-defined animation and grid centers. For FDS run `python3 tests/accuracy/fds_verify.py ROM_ROOT /private/disksys.rom /absolute/input_sequence_probe /tmp/fds_retest.csv`. The BIOS must match the historical hash; two valid and four rejection controls are run in separate temporary runtime directories. Never include firmware or raw disk/frame captures in development archives. 
+Build the internal `litewall_probe.cpp` with the recipe at the top. Run `probe ORIGINAL 0 STRIDE 1` and `probe ORIGINAL 1 STRIDE 1` in isolated runtime directories, redirecting stdout to `PRIVATE/liteN_0/probe.csv` and `PRIVATE/liteN_1/probe.csv` (N=2, stride=32; N=3, stride=28). Also run `probe ORIGINAL 0 STRIDE 0` for default RGB in `PRIVATE/liteN_rgb/probe.csv`. Run `python3 tests/accuracy/litewall_verify.py ROM_ROOT/nes-test-roms-master/blargg_litewall PRIVATE` to check exact source-defined animation and grid centers. For FDS run `python3 tests/accuracy/fds_verify.py ROM_ROOT /private/disksys.rom /absolute/input_sequence_probe /tmp/fds_retest.csv`. The BIOS must match the historical hash; two valid and four rejection controls are run in separate temporary runtime directories. Never include firmware or raw disk/frame captures in development archives.
 
 ## CP125 legacy multicart verification
 
@@ -45,3 +45,7 @@ Compile `multicart233_probe.cpp` against all core objects (public API). Run with
 ## CP131 cold-start profile investigation
 
 The public `tests/startup_probe.cpp` accepts `--zero-ram` or `--pattern-ram`; `tests/run_startup_probe.py` accepts manifest `ram_profile` values `auto`, `zero`, `pattern`. `input_sequence_probe` accepts an optional fourth argument `auto`, `zero`, or `pattern` after region. Profiles are set before loading the ROM; default remains auto. For the precise sequence, original hash, control and residual defect see [CP131 findings](../../docs/PROBLEM_SWEEP_CP131.md).
+
+## PERF003 differential performance qualification
+
+The source tree includes `tests/accuracy/perf003/` benchmark and diagnostic sources. Build each checkout with the same release flags via `./build_ubuntu.sh`. Link public-API probes (`frame_benchmark`, `pcm_gate`, `realistic_pack_bench`) with all core objects; link `coin_gate` and `paddle_gate` with all objects except `ciphernes_core.o` because these include the internal implementation. Use the same include flags, compiler, LTO mode and fresh working directories; do not compare instrumented profiles against optimized timing. Supply personally available test ROMs with matching hashes. See [PERF003 performance qualification](../../docs/PERFORMANCE_PERF003.md) for test scope and host-relative timings.

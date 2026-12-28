@@ -1,4 +1,5 @@
 #include "ciphernes_core.h"
+#include "rewind_state_view.h"
 
 #include <memory>
 #include <vector>
@@ -132,7 +133,7 @@ CIPHERNES_API int ciphernes_get_api_version() {
 
 CIPHERNES_API const char* ciphernes_get_core_version_string() {
     // Keep stable for UI display and debugging.
-    return "CipherNES Core 0.3.8 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)";
+    return "CipherNES Core 0.4.0 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)";
 }
 
 static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_ptr<Cartridge>& c) {
@@ -487,11 +488,20 @@ CIPHERNES_API uint64_t ciphernes_run_frame(CIPHERNES_Handle* h) {
     // Clear any stale completion flag so callers can run exactly one frame.
     h->bus.ppu.frame_complete = false;
 
-    while (!h->bus.ppu.frame_complete) {
-        h->bus.clock();
-        ticks++;
-        // Safety: if ROM isn't loaded, don't spin forever
-        if (!h->romLoaded && ticks > 1000000ULL) break;
+    // A loaded session cannot change its load status while the synchronous
+    // frame executes. Keep the unloaded safety guard on its original path,
+    // rather than re-reading that invariant on each master tick.
+    if (h->romLoaded) {
+        do {
+            h->bus.clock();
+            ++ticks;
+        } while (!h->bus.ppu.frame_complete);
+    } else {
+        while (!h->bus.ppu.frame_complete) {
+            h->bus.clock();
+            ++ticks;
+            if (ticks > 1000000ULL) break;
+        }
     }
     // Caller can read framebuffer after this returns.
     return ticks;
@@ -527,8 +537,11 @@ CIPHERNES_API const uint32_t* ciphernes_get_composite_framebuffer(CIPHERNES_Hand
     // phase changes without relying on a fragile frame counter.
     if (h->compositeInputCache.size() != codes.size() ||
         !std::equal(codes.begin(), codes.end(), h->compositeInputCache.begin())) {
+        const bool reusable=h->compositeInputCache.size()==codes.size() &&
+                            h->compositeOutput.size()==codes.size();
         h->compositeOutput.resize(codes.size());
-        ciphernes_composite::decode(codes.data(), h->compositeOutput.data());
+        ciphernes_composite::decode(codes.data(), h->compositeOutput.data(),
+                                    reusable ? h->compositeInputCache.data() : nullptr);
         h->compositeInputCache.assign(codes.begin(), codes.end());
     }
     return h->compositeOutput.data();
@@ -592,10 +605,28 @@ static inline std::vector<uint8_t>& build_state_blob(CIPHERNES_Handle* h, bool f
         ciphernes_state::write_u16(tmp,a.high);
         ciphernes_state::write_bool(tmp,a.latched);
     }
-    if(version==32u){std::vector<uint8_t> base;h->bus.saveState(base,baseVersion);
-        ciphernes_state::write_u8(tmp,uint8_t(baseVersion));ciphernes_state::write_vec(tmp,base);h->bus.extendedInputs.save(tmp);
+    if(version==32u){
+        // Write the same length-prefixed base state directly into the
+        // reusable scratch vector; avoid a second allocation and payload copy
+        // on every extended-input rewind frame. Keep the existing native POD
+        // u32 representation used by write_vec, not a new state layout.
+        ciphernes_state::write_u8(tmp,uint8_t(baseVersion));
+        const size_t lengthOffset=tmp.size();
+        ciphernes_state::write_u32(tmp,0u);
+        const size_t payloadOffset=tmp.size();
+        h->bus.saveState(tmp,baseVersion);
+        const uint32_t payloadLength=uint32_t(tmp.size()-payloadOffset);
+        std::memcpy(tmp.data()+lengthOffset,&payloadLength,sizeof(payloadLength));
+        h->bus.extendedInputs.save(tmp);
     } else h->bus.saveState(tmp,version);
     return tmp;
+}
+
+ciphernes_rewind_state::View ciphernes_rewind_state::borrow(CIPHERNES_Handle* h) {
+    if (!h || !h->romLoaded || h->bus.genieMenu) return {};
+    const auto& scratch=build_state_blob(h,false);
+    if (scratch.empty() || scratch.size()>UINT32_MAX) return {};
+    return {scratch.data(),static_cast<uint32_t>(scratch.size())};
 }
 
 CIPHERNES_API uint32_t ciphernes_get_state_size(CIPHERNES_Handle* h) {

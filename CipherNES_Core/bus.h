@@ -36,6 +36,7 @@ struct Bus {
     // Immutable mapper feature flags cached at cartridge insertion. These avoid
     // virtual feature-query calls on every CPU/PPU master cycle.
     bool cartridgeUsesCpuClock = false;
+    bool cartridgeRamReadPassive = false;
     bool cartridgeUsesPpuClock = false;
     bool cartridgeCanAssertIrq = false;
     // Terminal M2 write, only for measured home MMC1 / Color Dreams hardware.

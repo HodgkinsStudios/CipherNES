@@ -1,10 +1,14 @@
 # CipherNES documentation
 
-**Version 0.3.8** · [Project home](../README.md) · [Downloads](https://github.com/HodgkinsStudios/CipherNES/releases)
+[User Interface Guide](UI_GUIDE.md) · [UI documentation maintenance](UI_DOCUMENTATION_MAINTENANCE.md)
+
+**Version 0.4.0** · [Project home](../README.md) · [Downloads](https://github.com/HodgkinsStudios/CipherNES/releases)
 
 | Guide | Contents |
 |---|---|
 | [User guide](USER_GUIDE.md) | Controls, preferences, peripherals and data storage |
+| [Cipher design system](CIPHER_DESIGN_SYSTEM.md) | Official shared colour tokens and interface guidelines |
+| [Desktop workspace](UI_OVERHAUL_PROGRESS.md) | Desktop interface, feature scope and release qualification |
 | [Extended input](EXTENDED_INPUT.md) | Controller and mouse types, host settings, and device limitations |
 | [Karaoke Studio](KARAOKE_STUDIO.md) | Mapper 188 input and CHR RAM verification |
 | [Conversion support](CONVERSION_SUPPORT.md) | FDS cartridge boards and legacy conversion diagnostics |
@@ -270,3 +274,6 @@ Hardware-incompatible originals: 18. These are neither strict startup passes nor
 [Remaining startup cases and evidence needed](REMAINING_STARTUP.md) · [Exact per-image worklist](REMAINING_STARTUP.csv)
 
 Current release details: [Extended input qualification](EXTENDED_INPUT_QUALIFICATION.md), [normal reset routes](PROBLEM_SWEEP_STARTUP105.md), [deferred devices](PROBLEM_SWEEP_STARTUP106.md), [F003 board correction](PROBLEM_SWEEP_STARTUP107.md).
+
+- [PERF004: native pacing, lossless rewind and compiler optimization](PERFORMANCE_PERF004.md)
+- [PERF005: remaining performance review and copyless state capture](PERFORMANCE_PERF005.md)

@@ -1,6 +1,6 @@
 # Remaining startup compatibility cases
 
-Current source: v0.3.8. Startup results through STARTUP107. The records below are cumulative title/menu or equivalent-startup evidence, not completed playthroughs. Exact original identity is the full SHA-256 in [the CSV](REMAINING_STARTUP.csv).
+Current source: v0.4.0. Startup results through STARTUP107. The records below are cumulative title/menu or equivalent-startup evidence, not completed playthroughs. Exact original identity is the full SHA-256 in [the CSV](REMAINING_STARTUP.csv).
 
 | Status | Images |
 |---|---:|

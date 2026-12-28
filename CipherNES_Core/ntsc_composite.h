@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <cstring>
 
 // Experimental 2C02 composite monitor. Eight half-subcarrier samples per
 // pixel, 12 per colour cycle. Separate one-cycle luminance and two-cycle
@@ -23,7 +24,10 @@ inline double voltage(unsigned code, unsigned phase) {
     return (v-.518)/(1.962-.518);
 }
 // Packed input: 6 colour bits, 3 emphasis bits, and starting phase 0/4/8.
-inline void decode(const uint16_t* input, uint32_t* output) {
+// previous may point to the exact code array used to populate output.
+// The decoder has no cross-line filter state, so exact code identity is
+// sufficient to preserve every RGB bit, including carrier phase.
+inline void decode(const uint16_t* input, uint32_t* output, const uint16_t* previous=nullptr) {
     struct Tables {
         std::array<std::array<double,24>,512> signal{};
         std::array<double,24> cosine{}, sine{};
@@ -44,6 +48,16 @@ inline void decode(const uint16_t* input, uint32_t* output) {
     std::array<double,count+1> l{},i{},q{};
     for(int y=0;y<height;++y) {
         const auto* row=input+y*width;
+        auto* dst=output+y*width;
+        if (previous && std::memcmp(row, previous+y*width, width*sizeof(uint16_t))==0)
+            continue;
+        // The carrier advances by four half-samples per ordinary scanline;
+        // rows three apart often have the same phase, even on a static HUD.
+        // Compare the complete packed input, never infer equality from phase.
+        if (y>=3 && std::memcmp(row, row-3*width, width*sizeof(uint16_t))==0) {
+            std::copy_n(dst-3*width, width, dst);
+            continue;
+        }
         const int start=(row[0]>>9)%12;
         // Duplicate the phase period to eliminate division, modulo and
         // clamping from the sample loop. Preserve sequential prefix sums.
@@ -70,7 +84,7 @@ inline void decode(const uint16_t* input, uint32_t* output) {
             const double Y=(l[c+6]-l[c-6])/12.;
             const double I=(i[c+12]-i[c-12])/24.;
             const double Q=(q[c+12]-q[c-12])/24.;
-            output[y*width+x]=0xff000000u | (channel(Y+.946882*I+.623557*Q)<<16) |
+            dst[x]=0xff000000u | (channel(Y+.946882*I+.623557*Q)<<16) |
                 (channel(Y-.274788*I-.635691*Q)<<8) | channel(Y-1.108545*I+1.709007*Q);
         }
     }

@@ -1,6 +1,6 @@
 # STARTUP106 — explicit deferral of three accessory firmware revisions
 
-Support for the three Pro Action Replay accessory firmware revisions below is deferred. No accessory code was implemented or executed. The deferral changes work priority only. Their underlying ledger status remains INCONCLUSIVE; none is reclassified BAD, hardware-incompatible or PASS. The previously deferred Demo Boy II kiosk remains distinct. Chris Covell's standalone Game Genie Decoder stays active and unresolved. This is a docs-only private checkpoint and does not alter or push GitHub.
+Support for the three Pro Action Replay accessory firmware revisions below is deferred. No accessory code was implemented or executed. The deferral changes work priority only. Their underlying ledger status remains INCONCLUSIVE; none is reclassified BAD, hardware-incompatible or PASS. The previously deferred Demo Boy II kiosk remains distinct. Chris Covell's standalone Game Genie Decoder stays active and unresolved. This is documentation-only; no emulator implementation changed.
 
 | Identity | Original | SHA-256 |
 |---|---|---|

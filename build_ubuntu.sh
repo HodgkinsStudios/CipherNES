@@ -17,6 +17,16 @@ COMMON_FLAGS=(
     -Wno-misleading-indentation -Wno-missing-field-initializers
 )
 LINK_FLAGS=( -flto=4 -Wl,--gc-sections -Wl,-O1 -Wl,--as-needed )
+PROFILE_FLAGS=()
+if [[ -n "${CIPHERNES_PROFILE_MODE:-}" ]]; then
+    : "${CIPHERNES_PROFILE_DIR:?profile mode requires an absolute profile directory}"
+    [[ "$CIPHERNES_PROFILE_DIR" = /* ]] || { echo 'Profile directory must be absolute' >&2; exit 2; }
+    case "$CIPHERNES_PROFILE_MODE" in
+        generate) PROFILE_FLAGS=(-fprofile-generate="$CIPHERNES_PROFILE_DIR" -fprofile-update=atomic);;
+        use) PROFILE_FLAGS=(-fprofile-use="$CIPHERNES_PROFILE_DIR" -fprofile-correction -Werror=missing-profile -Werror=coverage-mismatch);;
+        *) echo 'Unknown profile mode' >&2; exit 2;;
+    esac
+fi
 # LTO remains enabled for release builds. For large mapper regression passes,
 # CIPHERNES_LTO=0 performs a faster native build without changing emulation.
 if [[ "${CIPHERNES_LTO:-1}" == "0" ]]; then
@@ -31,6 +41,9 @@ fi
 if [[ "${CIPHERNES_NATIVE:-0}" == "1" ]]; then
     COMMON_FLAGS+=( -march=native -mtune=native )
 fi
+
+COMMON_FLAGS+=("${PROFILE_FLAGS[@]}")
+LINK_FLAGS+=("${PROFILE_FLAGS[@]}")
 
 CORE_SOURCES=(
     apu2A03.cpp bus.cpp cartridge.cpp cpu6502.cpp game_genie.cpp ciphernes_core.cpp ppu2C02.cpp
@@ -85,7 +98,7 @@ wait
 "$CXX" -std=gnu++17 -O3 -DNDEBUG -fomit-frame-pointer -fno-semantic-interposition -fno-plt \
     -ffunction-sections -fdata-sections -Wall -Wextra -Wno-unused-parameter -Wno-unused-function \
     -Wno-misleading-indentation -Wno-missing-field-initializers \
-    -I"$CORE_DIR" -I"$FRONTEND_DIR" \
+    "${PROFILE_FLAGS[@]}" -I"$CORE_DIR" -I"$FRONTEND_DIR" \
     "$FRONTEND_DIR/main_ubuntu.cpp" "$FRONTEND_DIR/zip_rom_loader.cpp" \
     "${CORE_OBJECTS[@]}" "${LINK_FLAGS[@]}" -ldl -pthread -o "$BIN_DIR/CipherNES"
 

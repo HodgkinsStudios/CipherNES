@@ -1,10 +1,12 @@
-# CipherNES v0.3.8 — Hardware accuracy and diagnostics
+# CipherNES v0.4.0 — Hardware accuracy and diagnostics
 
 [Documentation](README.md) · [Reproduction harnesses](../tests/accuracy/README.md)
 
 ## AccuracyCoin — 147 / 147
 
-Fresh 6,000-frame runs on the v0.3.8 extended-input core validated 147/147 in strict mode and equally with Compatibility Mode on for an unlisted image. The native result RAM and final framebuffer hashes matched in both runs. All 136 configured ROM-free native tests passed, including the earlier 128-test qualification scope, additional hardware regressions and the generic piano monitor. Four original-cartridge-dependent checks and three previously out-of-scope checks are excluded from this local and hosted ROM-free suite. Actual SDL UI: 34 extended, 24 desktop, 25 arcade and 16 Power Pad checks. Two pre-existing exclusions and one accessory regression were outside this qualification. This is not a renewed pass of the entire external diagnostic suite. [Remaining startup evidence](REMAINING_STARTUP.md).
+Fresh 6,000-frame tests on ordinary portable-LTO and profile-guided v0.4 qualification builds reproduced **147/147** in strict and enabled-but-unlisted Compatibility Mode, with identical reference RAM and final framebuffer SHA-256. The full configured native suite passed **142/142**; four original-cartridge-dependent and three separately scoped checks are explicitly excluded. Independent frontend checks passed 172 workspace, 24 desktop, 25 arcade, 37 extended-input, 16 Power Pad and 29 Family BASIC cases, plus controller/TAS/NSF/runtime/storage/artwork checks. Game and music library tests passed 30/30 and 11/11, respectively. A further 3,450 per-frame clock/PCM/RGB/serialized-state rows matched the qualified baseline. See [performance validation](PERFORMANCE_PERF005.md) and [desktop qualification](UI_OVERHAUL_PROGRESS.md).
+
+The 310-entry external diagnostic register is historical and cumulative. The release qualification does not represent a fresh complete external sweep, a new startup compatibility verdict or physical accessory/display acceptance.
 
 All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2.3 release candidate (verification record 58, fresh non-LTO and LTO builds) and earlier preparation build (verification record 44) and historical v1.2.2.1 baseline (verification record 25) reproduce the original reference framebuffer, as did earlier v1.2, v1.2.1 and v1.2.2 builds; AccuracyCoin is one file in the extended register, not 147 additional files.
 

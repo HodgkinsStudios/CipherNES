@@ -4,15 +4,16 @@
 <h1 align="center">CipherNES</h1>
 <p align="center"><strong>NES and Famicom emulation for Linux</strong><br />C++17 / SDL2</p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v0.3.8" src="https://img.shields.io/badge/version-v0.3.8-2563eb?style=flat-square" /></a>
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v0.4.0" src="https://img.shields.io/badge/version-v0.4.0-2563eb?style=flat-square" /></a>
   <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-475569?style=flat-square" />
   <img alt="C++17" src="https://img.shields.io/badge/language-C%2B%2B17-00599C?style=flat-square" />
   <a href="docs/ACCURACY.md"><img alt="AccuracyCoin 147 of 147" src="https://img.shields.io/badge/AccuracyCoin-147%2F147-16803c?style=flat-square" /></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-64748b?style=flat-square" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.3.8"><strong>Download v0.3.8 pre-release</strong></a> ·
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.0"><strong>Download v0.4.0 pre-release</strong></a> ·
   <a href="docs/USER_GUIDE.md">User guide</a> ·
+  <a href="docs/UI_GUIDE.md">UI guide</a> ·
   <a href="docs/BUILDING.md">Build from source</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="docs/CHANGELOG.md">Release notes</a> ·
@@ -27,9 +28,11 @@ CipherNES is an NES and Famicom emulator for Linux written in C++17 with an SDL2
 
 | AccuracyCoin (NTSC) | ROM-free regressions | Startup compatibility |
 | :---: | :---: | :---: |
-| **147 / 147** | **136 / 136** in scope | **99.50%** excluding confirmed bad dumps |
+| **147 / 147** | **142 / 142** in scope | **99.50%** excluding confirmed bad dumps |
 
-Source version: **v0.3.8**. Pre-release: **v0.3.8**.
+Source version: **v0.4.0**. Pre-release: **v0.4.0**.
+
+The v0.4 release introduces the redesigned desktop workspace and accuracy-preserving performance improvements. The optional profile-guided build reduced median CPU time by 10.9–26.8% on twelve measured workloads relative to the ordinary v0.4 development build. Native-speed forward and rewind diagnostics presented all 7,680 measured frames at approximately the original console cadence. See [performance and qualification](docs/PERFORMANCE_PERF005.md) for the test scope, exact results and hardware limitations.
 
 ## Features
 
@@ -42,7 +45,14 @@ Source version: **v0.3.8**. Pre-release: **v0.3.8**.
 | NTSC NSF, NSF2, NSFe and legacy expansion audio | Audio visualization, mixing, WAV/stem export, screenshots and AVI recording |
 | Exact-hash compatibility profiles | Optional Game Genie firmware and codes |
 
-Light, dark and system themes are supported. [Extended input devices](docs/EXTENDED_INPUT.md) lists the distinct serial protocols, configurable host bindings and limitations. Select Settings → Extended input devices.
+### Desktop workspace
+
+- **Direct sidebar navigation:** Home, Game Library, NSF Library, System, Speed, Save States, capture, Audio, input, Cheats, Data Recorder, TAS, Arcade, Performance and Preferences. Fullscreen controls suspend and resume the current game without unloading it.
+- **Local libraries:** exact-image indexing, covers/cartridge/title/screenshot artwork, favourites, persistent grid/list filters, recent history and presentation profiles. [Artwork ZIP packs](docs/ARTWORK_PACK_FORMAT.md) support batch import and validation.
+- **Session tools:** thumbnail save manager, optional clean-close recovery, configurable rewind, frame stepping, raw/displayed screenshots, input diagnostics and host performance monitoring.
+- **Unified input and appearance:** select **Input Configuration → Controllers** or **Expansion** for device-specific mapping. Dark, light, system and high-contrast appearances follow the shared [Cipher design system](docs/CIPHER_DESIGN_SYSTEM.md).
+
+Explore the [UI guide](docs/UI_GUIDE.md), [desktop qualification](docs/UI_OVERHAUL_PROGRESS.md) and [extended input guide](docs/EXTENDED_INPUT.md).
 
 ## Hardware accuracy
 
@@ -55,7 +65,7 @@ Light, dark and system themes are supported. [Extended input devices](docs/EXTEN
 | FDS | 2 | 0 | 0 | 2 |
 | **Total** | **257** | **6** | **47** | **310** |
 
-All 147 scored AccuracyCoin tests passed in both strict mode and enabled-but-unlisted Compatibility Mode. The clean release-source run passed all 136 configured ROM-free native regressions, including five extended input suites and the host monitor. See [extended input qualification](docs/EXTENDED_INPUT_QUALIFICATION.md). The diagnostic table below is a historical register rather than the newer scoped audit. The screenshot shows an earlier verified build, before a subsequent PPU timing correction. The diagnostic table contains cumulative results from multiple test runs.
+All 147 scored AccuracyCoin tests passed in strict mode and enabled-but-unlisted Compatibility Mode, with matching reference RAM and framebuffer hashes. The independently verified v0.4.0 source passed all 142 configured ROM-free native regressions; seven fixture-dependent or separately scoped tests are excluded. Both build configurations passed the workspace, desktop and device UI checks. The table above is a historical external test-ROM register, not a fresh complete sweep. The screenshot is from an earlier verified build. See [accuracy and diagnostics](docs/ACCURACY.md) for the precise scope.
 
 The table covers 310 diagnostic file entries (307 unique SHA-256 hashes), not individual hardware tests. The [accuracy documentation](docs/ACCURACY.md) lists the test ROMs used, their SHA-256 hashes, individual results, supporting evidence and reproduction procedures.
 
@@ -83,7 +93,7 @@ A pass indicates that a ROM reaches its title screen, menu or equivalent. These 
 
 ### Optional compatibility mode
 
-Compatibility Mode is disabled by default. Optional fixes for 16 specific ROM hashes are listed under Settings → Preferences → Advanced. ROM files and strict compatibility results remain unchanged.
+Compatibility Mode is disabled by default. Optional fixes for 16 specific ROM hashes are listed under Preferences → Compatibility. ROM files and strict compatibility results remain unchanged.
 
 [Complete compatibility register](docs/COMPATIBILITY.md) · [Remaining cases](docs/REMAINING_STARTUP.md) · [Hardware-incompatible evidence](docs/HARDWARE_INCOMPATIBLE.csv) · [Detailed startup evidence and history](docs/STARTUP_EVIDENCE_INDEX.md)
 
@@ -94,7 +104,7 @@ Compatibility Mode is disabled by default. Optional fixes for 16 specific ROM ha
 Download the Linux x86-64 archive and checksum from [GitHub Releases](https://github.com/HodgkinsStudios/CipherNES/releases). Extract the archive, install the runtime dependencies and run the launcher.
 
 ```bash
-sudo apt install libsdl2-2.0-0 zlib1g libcairo2 libgtk-3-0t64
+sudo apt install libsdl2-2.0-0 zlib1g libcairo2 libgtk-3-0t64 libgdk-pixbuf-2.0-0 libwebp7 libarchive13t64 libxml2
 ./run_ciphernes.sh
 ```
 
@@ -107,7 +117,7 @@ sudo apt install build-essential zlib1g-dev
 ./build_ubuntu.sh
 ```
 
-See the [build guide](docs/BUILDING.md) for complete prerequisites, Code::Blocks and test instructions. Older distributions may use a different GTK runtime package.
+See the [build guide](docs/BUILDING.md) for complete prerequisites, Code::Blocks, the optional GCC profile-guided build and test instructions. Older distributions may use a different GTK runtime package.
 
 ## Controls
 

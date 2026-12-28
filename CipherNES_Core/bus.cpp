@@ -83,6 +83,7 @@ void Bus::connectBusCartridge(const std::shared_ptr<Cartridge>& cart) {
     boardWriteClockWindow = pendingBoardWrite = false;
     cartridge = cart;
     cartridgeUsesCpuClock = cart && cart->usesCpuClock();
+    cartridgeRamReadPassive = cart && cart->motherboardRamReadPassive();
     cartridgeUsesPpuClock = cart && cart->usesPpuClock();
     cartridgeCanAssertIrq = cart && cart->canAssertIrq();
     ppu.connectCartridge(cart);
@@ -618,7 +619,7 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
         return finishRead(data);
     }
     // Cartridge address space (Mapper decides if it handles this address)
-    if (cartridge && cartridge->cpuRead(addr, data, readOnly, cpuOpenBus)) {
+    if (cartridge && !(addr <= 0x1FFF && cartridgeRamReadPassive) && cartridge->cpuRead(addr, data, readOnly, cpuOpenBus)) {
         // Apply patches on PRG-ROM space reads
         if (hasPatches && addr >= 0x8000) {
             const uint16_t idx = (uint16_t)(addr - 0x8000);

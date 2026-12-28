@@ -33,11 +33,11 @@ cat > "$PKG/START_HERE.txt" <<INFO
 CipherNES v${VERSION} — Linux x86-64
 
 Install SDL2 and the optional GTK3 chooser runtime using your distribution's package manager.
-On Ubuntu 24.04: sudo apt install libsdl2-2.0-0 zlib1g libcairo2 libgtk-3-0t64
+On Ubuntu 24.04: sudo apt install libsdl2-2.0-0 zlib1g libcairo2 libgtk-3-0t64 libgdk-pixbuf-2.0-0 libwebp7 libarchive13t64 libxml2
 Extract the archive, then run ./run_ciphernes.sh or ./CipherNES.
-File > Open ROM opens games; File > Open NSF opens NSF/NSFe/NSF2 music.
+Home > Open ROM opens games; Home > Open NSF opens NSF/NSFe/NSF2 music.
 Default user data: ~/.local/share/HodgkinsStudios/CipherNES/
-File > Import Game Genie ROM imports an owner-supplied supported image.
+Preferences > Firmware > Import Game Genie ROM imports an owner-supplied supported image.
 No ROMs, music binaries or BIOS files are bundled.
 If the executable requires newer system libraries, build from source on your distribution.
 See docs/USER_GUIDE.md for details and docs/CHANGELOG.md for release notes.

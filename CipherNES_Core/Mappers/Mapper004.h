@@ -8,7 +8,7 @@ class Mapper004 final : public Mapper {
 public:
     uint32_t capabilities() const override {
         return MAPPER_CAP_MIRRORING | MAPPER_CAP_IRQ | MAPPER_CAP_PPU_ADDRESS_BUS |
-            (mmc6 ? MAPPER_CAP_CPU_DIRECT : 0u);
+            (mmc6 ? MAPPER_CAP_CPU_DIRECT : 0u) | (!mmc6 && !t9552 ? MAPPER_CAP_CPU_RAM_READ_PASSIVE : 0u);
     }
     Mapper004(uint16_t prgBanks, uint16_t chrBanks, uint32_t ramBytes = 8192,
               bool mmc6 = false, bool fixedMirroring = false, uint32_t chrRamBytes = 8192, bool mcAcc = false, bool t9552 = false);

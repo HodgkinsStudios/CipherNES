@@ -1,6 +1,6 @@
 # CP143 — Legacy Vs. console metadata corrections
 
-CP142 source (`d50a64a15fd13424851670def4e21ca58f9ca8dccc4e16ddbf2bc52d8bfd8278`) and handoff (`176340139c549ab896d355580fda267143b5befd55b49512bf833d5e2bd6d05c`) independently verified from downloaded bytes and both ZIP CRC checks passed. Restored only that source. Downloaded only the 455,518-byte mapper-99 archive; extracted 13 unresolved originals and three exact same-title passing controls. Targeted original hashes agree with the existing register; no collection-wide hash/download. No ROM bytes or raw captures included in this checkpoint.
+CP142 source (`d50a64a15fd13424851670def4e21ca58f9ca8dccc4e16ddbf2bc52d8bfd8278`) independently verified from downloaded bytes and both ZIP CRC checks passed. Restored only that source. Downloaded only the 455,518-byte mapper-99 archive; extracted 13 unresolved originals and three exact same-title passing controls. Targeted original hashes agree with the existing register; no collection-wide hash/download. No ROM bytes or raw captures included in this checkpoint.
 
 ## Implementation and evidence
 
@@ -16,4 +16,4 @@ Three mapper-99 historical images have a legacy iNES header with byte 7 `0x60` r
 
 Fresh native C++17 non-LTO headless core compiled from CP142, then changed translation units freshly rebuilt for final candidate. Assertions-enabled 103/103 ROM-free regression executables compiled and passed against final objects; [ledger](CP143_REGRESSION_RESULTS.csv). Exact AccuracyCoin original SHA-256 `76081aeafa8e0df857eb7cace90a826cb562282aabed3b42123d5b8bd9a9d622`, 6000-frame output SHA-256 `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1` matches the historical 147/147 reference. CP142 resumable tooling integration passed. Native desktop linked successfully using the existing dynamic SDL2/GTK runtime; an Xvfb UI preview on original M0099-000041 succeeded, and virtual-display/dummy-audio Arcade UI 25/25 and Desktop UI 18/18 self-tests passed. Frontend source unchanged; physical tests outstanding. No fresh full commercial collection sweep, physical cabinet comparison or complete gameplay testing.
 
-Totals: 9,777 PASS, 89 GRAPHICS_FAIL, 123 LOAD_FAIL, 646 INCONCLUSIVE, 148 BAD_ROM; 858 active unresolved, 10,783 total. 90.67% overall, 91.93% excluding damaged. 36 more genuine passes needed for 91% overall. Version 1.3.2, core API 24, save-state format 28 unchanged. No GitHub edits.
+Totals: 9,777 PASS, 89 GRAPHICS_FAIL, 123 LOAD_FAIL, 646 INCONCLUSIVE, 148 BAD_ROM; 858 active unresolved, 10,783 total. 90.67% overall, 91.93% excluding damaged. 36 more genuine passes needed for 91% overall. Version 1.3.2, core API 24, save-state format 28 unchanged.

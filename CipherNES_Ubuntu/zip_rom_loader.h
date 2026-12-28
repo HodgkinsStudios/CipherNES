@@ -13,4 +13,4 @@ struct ZipRomLoadResult {
 // central directory, supports stored and DEFLATE entries, rejects encrypted or
 // ZIP64 archives, validates CRC-32, and never writes archive paths to disk.
 // Loads the first valid NES/FDS/QD/NSF image from a ZIP archive.
-bool loadNesRomFromZip(const std::string& archivePath, ZipRomLoadResult& result, std::string& errorText, bool nsfOnly=false);
+bool loadNesRomFromZip(const std::string& archivePath, ZipRomLoadResult& result, std::string& errorText, bool nsfOnly=false, bool gameOnly=false);

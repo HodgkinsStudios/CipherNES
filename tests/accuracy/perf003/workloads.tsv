@@ -1,0 +1,9 @@
+scroll_ntsc scroll 0 0 0 180
+mmc3_ntsc mmc3 0 0 0 180
+raster_ntsc raster 0 0 0 180
+neutral_ntsc neutral 0 0 0 180
+scroll_pal scroll 1 0 0 180
+scroll_dendy scroll 2 0 0 180
+snes_input neutral 0 1 0 180
+apu_volume audio 0 0 0 180
+composite scroll 0 0 1 120

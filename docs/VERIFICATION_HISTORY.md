@@ -1,5 +1,10 @@
 # Verification history — v0.3.6
 
+## v0.4.0 — desktop and performance qualification
+
+Ordinary portable-LTO and profiled actual executable tests reproduced 147/147 AccuracyCoin independently in strict and enabled-unlisted modes, matching reference RAM and framebuffer SHA-256. Native qualification: 142/142 configured tests; seven explicit fixture-dependent or separately scoped exclusions. The full workspace and extended-device UI checks passed, and both builds produced 3,450 exact per-frame clock, RGB, PCM and state rows. Three alternating headless trials per workload gave 36/36 exact output signatures. All 7,680 measured native-rate forward and reverse frames were presented. See [accuracy](ACCURACY.md), [desktop qualification](UI_OVERHAUL_PROGRESS.md) and [performance](PERFORMANCE_PERF005.md) for scope and limits. Startup status remains cumulative and unchanged; physical target-machine display/audio and peripheral acceptance remain outstanding.
+
+
 ## CP149 — v0.3.3 release candidate
 
 Supersedes the unpublished CP148 version proposal; the planned v1.3.3 is now v0.3.3 (major number only). The only C++ changes are the core and About-screen version strings. Verified unchanged compilation inputs before reusing CP148 optimized core objects, rebuilt the version translation unit and relinked the native frontend. Fresh optimized AccuracyCoin probe: 6,000 NTSC frames, exact SHA-256 `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1` (147/147); virtual desktop 18/18, arcade 25/25, runtime storage and resume integration passed. The 103/103 ROM-free regression ledger is carried forward from CP148, not freshly rerun. All prior CSV registers and historical changelog entries are byte-identical. No full ROM collection resweep, physical desktop or hosted CI verification. No GitHub modification.

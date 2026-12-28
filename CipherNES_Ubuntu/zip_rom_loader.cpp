@@ -2,6 +2,7 @@
 #include "zip_rom_loader.h"
 
 #include <algorithm>
+#include <array>
 #include <cctype>
 #include <cstdint>
 #include <cstring>
@@ -100,16 +101,16 @@ std::vector<unsigned char> readFile(const std::string& path, std::string& errorT
 }
 
 uint32_t crc32Bytes(const unsigned char* data, size_t size) {
-    static uint32_t table[256];
-    static bool initialized = false;
-    if (!initialized) {
+    // Local static initialization is synchronized for concurrent library scans.
+    static const auto table = []{
+        std::array<uint32_t,256> table{};
         for (uint32_t i = 0; i < 256; ++i) {
             uint32_t c = i;
             for (int bit = 0; bit < 8; ++bit) c = (c >> 1) ^ (0xEDB88320u & uint32_t(0u - (c & 1u)));
             table[i] = c;
         }
-        initialized = true;
-    }
+        return table;
+    }();
     uint32_t crc = 0xFFFFFFFFu;
     for (size_t i = 0; i < size; ++i) crc = table[(crc ^ data[i]) & 0xFFu] ^ (crc >> 8);
     return crc ^ 0xFFFFFFFFu;
@@ -343,7 +344,7 @@ bool extractEntry(const std::vector<unsigned char>& archive, const Entry& entry,
 
 } // namespace
 
-bool loadNesRomFromZip(const std::string& archivePath, ZipRomLoadResult& result, std::string& errorText, bool nsfOnly) {
+bool loadNesRomFromZip(const std::string& archivePath, ZipRomLoadResult& result, std::string& errorText, bool nsfOnly, bool gameOnly) {
     result = ZipRomLoadResult();
     errorText.clear();
     const std::vector<unsigned char> archive = readFile(archivePath, errorText);
@@ -363,7 +364,7 @@ bool loadNesRomFromZip(const std::string& archivePath, ZipRomLoadResult& result,
     ZlibApi zlib;
     std::string lastError;
     for (size_t i = 0; i < entries.size(); ++i) {
-        if(nsfOnly&&!(hasSuffix(entries[i].name,".nsf")||hasSuffix(entries[i].name,".nsfe")||hasSuffix(entries[i].name,".nsf2")))continue;
+        bool nsf=hasSuffix(entries[i].name,".nsf")||hasSuffix(entries[i].name,".nsfe")||hasSuffix(entries[i].name,".nsf2");if((nsfOnly&&!nsf)||(gameOnly&&nsf))continue;
         std::vector<unsigned char> rom;
         std::string entryError;
         if (!extractEntry(archive, entries[i], zlib, rom, entryError)) {

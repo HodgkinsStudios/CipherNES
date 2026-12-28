@@ -19,3 +19,15 @@ struct.pack_into('<HHH', n, 8, 0x8000, 0x8000, 0x8000+len(program)-1)
 n[14:33] = b'UI test soundtrack '
 struct.pack_into('<H', n, 110, 16639); struct.pack_into('<H', n, 120, 19997)
 (args.directory/'many.nsf').write_bytes(n+program)
+
+# Small original art for exercising GUI authorization without a native chooser.
+import hashlib, zipfile, zlib
+def png(rgb):
+    def chunk(t,d): return struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff)
+    return b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',4,4,8,2,0,0,0))+chunk(b'IDAT',zlib.compress((b'\0'+bytes(rgb)*4)*4))+chunk(b'IEND',b'')
+digest=hashlib.sha256(plain).hexdigest()
+manifest=f'<CipherArtworkPack version="1.0" system="NES" hashAlgorithm="SHA-256"><Games><Game hash="{digest}"><Image type="GameBox" path="box.png"/><Image type="Screenshot" path="shot.png"/></Game></Games></CipherArtworkPack>'
+with zipfile.ZipFile(args.directory/'approval.zip','w',zipfile.ZIP_DEFLATED) as z:
+    z.writestr('Map.xml',manifest)
+    z.writestr('box.png',png([1,22,144]))
+    z.writestr('shot.png',png([143,6,21]))

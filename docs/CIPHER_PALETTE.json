@@ -1,0 +1,52 @@
+{
+  "name": "Cipher Design System",
+  "version": "1.0",
+  "primary": "#D63B40",
+  "themes": {
+    "dark": {
+      "surface": "#15171B",
+      "panel": "#202329",
+      "field": "#2A2E35",
+      "border": "#3D414A",
+      "text": "#F0F1F3",
+      "secondary": "#AEB5C1",
+      "disabled": "#8C94A1",
+      "accent": "#D63B40",
+      "selected": "#452B31",
+      "hover": "#30343C",
+      "success": "#76B88B",
+      "danger": "#FF7E80",
+      "warning": "#EBBB74"
+    },
+    "light": {
+      "surface": "#F5F5F5",
+      "panel": "#FFFFFF",
+      "field": "#FAFAFA",
+      "border": "#D1D3D6",
+      "text": "#252525",
+      "secondary": "#555A60",
+      "disabled": "#73767A",
+      "accent": "#B82D34",
+      "selected": "#F9E3E5",
+      "hover": "#E9EDF2",
+      "success": "#227046",
+      "danger": "#A52F2F",
+      "warning": "#8B5C19"
+    },
+    "highContrast": {
+      "surface": "#000000",
+      "panel": "#0C0C0C",
+      "field": "#141414",
+      "border": "#919191",
+      "text": "#FFFFFF",
+      "secondary": "#E6E6E6",
+      "disabled": "#AFAFAF",
+      "accent": "#E84D54",
+      "selected": "#57151D",
+      "hover": "#313131",
+      "success": "#84FF97",
+      "danger": "#FF8C8C",
+      "warning": "#FFDD6F"
+    }
+  }
+}

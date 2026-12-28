@@ -74,6 +74,8 @@ typedef struct SDL_KeyboardEvent {
     SDL_Keysym keysym;
 } SDL_KeyboardEvent;
 
+typedef struct SDL_TextInputEvent { Uint32 type,timestamp,windowID; char text[32]; } SDL_TextInputEvent;
+
 typedef struct SDL_MouseButtonEvent {
     Uint32 type;
     Uint32 timestamp;
@@ -183,6 +185,7 @@ typedef union SDL_Event {
     SDL_CommonEvent common;
     SDL_WindowEvent window;
     SDL_KeyboardEvent key;
+    SDL_TextInputEvent text;
     SDL_MouseMotionEvent motion;
     SDL_MouseButtonEvent button;
     SDL_MouseWheelEvent wheel;
@@ -239,6 +242,7 @@ enum {
     SDL_WINDOWEVENT = 0x200,
     SDL_KEYDOWN = 0x300,
     SDL_KEYUP = 0x301,
+    SDL_TEXTINPUT = 0x303,
     SDL_MOUSEMOTION = 0x400,
     SDL_MOUSEBUTTONDOWN = 0x401,
     SDL_MOUSEBUTTONUP = 0x402,
@@ -336,6 +340,9 @@ enum {
     SDL_SCANCODE_F10 = 67,
     SDL_SCANCODE_F11 = 68,
     SDL_SCANCODE_F12 = 69,
+    SDL_SCANCODE_PAGEUP = 75,
+    SDL_SCANCODE_DELETE = 76,
+    SDL_SCANCODE_PAGEDOWN = 78,
     SDL_SCANCODE_RIGHT = 79,
     SDL_SCANCODE_LEFT = 80,
     SDL_SCANCODE_DOWN = 81,

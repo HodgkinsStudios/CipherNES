@@ -4,6 +4,7 @@
 #include "vs_ppu.h"
 
 #include "state_io.h"
+#include "sprite_shift_lanes.h"
 
 void PPU2C02::connectCartridge(const std::shared_ptr<Cartridge>& cart) {
     legacyWriterEnabled=false; legacyWriter={};
@@ -696,15 +697,8 @@ void PPU2C02::updateShifters(bool shiftSprites) {
     // a redundant renderingEnabled() check in this per-dot hot path.
     if (!shiftSprites) return;
     const uint8_t activeSprites = std::min<uint8_t>(sprite_count, 8);
-    for (uint8_t i = 0; i < activeSprites; i++) {
-        if (sprite_counter_counting[i]) {
-            if (sprite_x_counter[i] > 0) sprite_x_counter[i]--;
-            if (sprite_x_counter[i] == 0) sprite_counter_counting[i] = 0;
-        } else {
-            sprite_shifter_pattern_lo[i] <<= 1;
-            sprite_shifter_pattern_hi[i] <<= 1;
-        }
-    }
+    ciphernes_sprite_lanes::shift(sprite_shifter_pattern_lo, sprite_shifter_pattern_hi,
+                                  sprite_x_counter, sprite_counter_counting, activeSprites);
 }
 
 void PPU2C02::clockSpriteEvaluation(int16_t sl, bool sizeRose) {
@@ -1299,11 +1293,8 @@ void PPU2C02::clockPpuDataBus(int16_t sl) {
         || ppu_2007_write_latches[4] != 0;
 }
 
-static uint32_t decodeOutputColor(uint8_t index, uint8_t outputMask, uint8_t vsPpuModel, bool palTiming) {
+static constexpr uint32_t decodeHomeOutputColor(uint8_t index, uint8_t outputMask, bool palTiming) {
     if ((outputMask & 1)) index = uint8_t(index & 0x30);
-    if (vs_ppu::valid(vsPpuModel)) {
-        return vs_ppu::color(vsPpuModel, index, outputMask >> 5);
-    }
     // The 2C02 color-emphasis pins attenuate the non-emphasized phases of
     // the composite signal. Decode the output color when PPUMASK or a
     // palette byte changes, not in the per-pixel rendering hot path.
@@ -1325,6 +1316,31 @@ static uint32_t decodeOutputColor(uint8_t index, uint8_t outputMask, uint8_t vsP
         rgb = (r << 16) | (g << 8) | b;
     }
     return 0xFF000000u | rgb;
+}
+
+// Every RGB result is a pure function of the six-bit DAC sample, four
+// output mask bits and the region's emphasis-pin wiring. Generate the exact
+// existing integer conversion at compile time. In-flight palette samples
+// still use the current mask at emission; there is no cached emulated state.
+using HomeOutputTable = std::array<std::array<std::array<uint32_t, 64>, 16>, 2>;
+static constexpr HomeOutputTable makeHomeOutputTable() {
+    HomeOutputTable table{};
+    for (unsigned region = 0; region < 2; ++region)
+        for (unsigned mode = 0; mode < 16; ++mode)
+            for (unsigned index = 0; index < 64; ++index)
+                table[region][mode][index] = decodeHomeOutputColor(
+                    uint8_t(index), uint8_t(((mode & 14u) << 4) | (mode & 1u)), region != 0);
+    return table;
+}
+static constexpr auto kHomeOutputTable = makeHomeOutputTable();
+
+static inline uint32_t decodeOutputColor(uint8_t index, uint8_t outputMask, uint8_t vsPpuModel, bool palTiming) {
+    if (vs_ppu::valid(vsPpuModel)) {
+        if (outputMask & 1) index = uint8_t(index & 0x30);
+        return vs_ppu::color(vsPpuModel, index, outputMask >> 5);
+    }
+    const unsigned mode = ((outputMask >> 4) & 14u) | (outputMask & 1u);
+    return kHomeOutputTable[palTiming][mode][index];
 }
 
 void PPU2C02::updatePaletteColorCacheEntry(uint8_t addr) {
@@ -1624,22 +1640,34 @@ void PPU2C02::clock() {
                 // masked
             } else {
                 const uint8_t activeSprites = std::min<uint8_t>(sprite_count, 8);
-                for (uint8_t i = 0; i < activeSprites; i++) {
-                    // All eight sprite slots still perform their external pattern fetches.
-                    // Cleared/out-of-picture Y entries are not displayed even when
-                    // their dummy pattern is nonzero and their X counter expires.
-                    if (sprite_scanline[i].y >= 240) continue;
-                    if (!sprite_counter_counting[i]) {
-                        uint8_t p0 = (sprite_shifter_pattern_lo[i] & 0x80) ? 1 : 0;
-                        uint8_t p1 = (sprite_shifter_pattern_hi[i] & 0x80) ? 1 : 0;
-                        uint8_t p = (p1 << 1) | p0;
-
-                        if (p != 0) {
-                            spr_pixel = p;
-                            spr_palette = (sprite_scanline[i].attr & 0x03) + 0x04;
-                            spr_priority = (sprite_scanline[i].attr & 0x20) ? 1 : 0;
-                            break;
-                        }
+                if (activeSprites >= 4) {
+                    unsigned eligible = ciphernes_sprite_lanes::eligible(
+                        sprite_shifter_pattern_lo, sprite_shifter_pattern_hi,
+                        sprite_counter_counting, activeSprites);
+                    while (eligible) {
+                        const unsigned i = unsigned(__builtin_ctz(eligible));
+                        eligible &= eligible - 1u;
+                        // Keep existing out-of-picture filtering and OAM
+                        // priority. The mask only removes transparent/held lanes.
+                        if (sprite_scanline[i].y >= 240) continue;
+                        const uint8_t p0 = (sprite_shifter_pattern_lo[i] & 0x80) ? 1 : 0;
+                        const uint8_t p1 = (sprite_shifter_pattern_hi[i] & 0x80) ? 1 : 0;
+                        spr_pixel = (p1 << 1) | p0;
+                        spr_palette = (sprite_scanline[i].attr & 0x03) + 0x04;
+                        spr_priority = (sprite_scanline[i].attr & 0x20) ? 1 : 0;
+                        break;
+                    }
+                } else {
+                    // Sparse scanlines retain the scalar early-exit path.
+                    for (uint8_t i=0;i<activeSprites;++i) {
+                        if (sprite_scanline[i].y >= 240 || sprite_counter_counting[i]) continue;
+                        const uint8_t p0 = (sprite_shifter_pattern_lo[i] & 0x80) ? 1 : 0;
+                        const uint8_t p1 = (sprite_shifter_pattern_hi[i] & 0x80) ? 1 : 0;
+                        const uint8_t p = (p1 << 1) | p0;
+                        if (!p) continue;
+                        spr_pixel=p; spr_palette=(sprite_scanline[i].attr & 3u)+4;
+                        spr_priority=(sprite_scanline[i].attr & 0x20u)?1:0;
+                        break;
                     }
                 }
             }

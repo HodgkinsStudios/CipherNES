@@ -7,7 +7,7 @@
 class Mapper001 final : public Mapper {
 public:
     uint32_t capabilities() const override {
-        return (hardwiredMirror ? 0u : MAPPER_CAP_MIRRORING)
+        return MAPPER_CAP_CPU_RAM_READ_PASSIVE | (hardwiredMirror ? 0u : MAPPER_CAP_MIRRORING)
             | ((snrom() || ramBytes > 8192u || (chrBanks == 0 && prgBanks > 16)) ? MAPPER_CAP_PPU_ADDRESS_BUS : 0u);
     }
     Mapper001(uint16_t prgBanks, uint16_t chrBanks, uint8_t submapper = 0,
@@ -18,7 +18,7 @@ public:
           vsMotherboard(vsMotherboard), ramBytes(ramBytes), nvramBytes(nvramBytes), chrRamBytes(chrRamBytes) { reset(); }
 
     // Optional archival translation container: immutable for the life of a saved profile.
-    void selectLogicalLastBank(bool on) { logicalLastBank=on && prgBanks==18 && chrBanks==0; updatePrgWindows(); }
+    void selectLogicalLastBank(bool on) { logicalLastBank=on && prgBanks==18 && chrBanks==0; updateBankWindows(); }
     void reset() override;
     bool usesCpuClock() const override { return true; }
     void cpuClockEx(uint64_t, uint16_t, bool, bool) override {
@@ -68,8 +68,14 @@ private:
 
     // Derived PRG windows for both PPU A12 levels. Never serialized.
     uint32_t prgWindowBase[2][2]{};
+    // Derived CHR window offsets. Standard 4 KiB-aligned and mirrored
+    // power-of-two chips need no per-read division; unusual sizes retain
+    // the exact general modulus. These fields are never serialized.
+    uint32_t chrWindowBase[2]{};
+    uint32_t chrAddressBytes = 0, chrOffsetMask = 0x0fffu;
+    bool chrWindowNeedsModulo = false;
     uint32_t mapPrgRom(uint16_t addr, bool a12) const;
-    void updatePrgWindows();
+    void updateBankWindows();
 
     void commitRegister(uint16_t addr, uint8_t value);
     void updateMirroring();

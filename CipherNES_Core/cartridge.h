@@ -60,6 +60,7 @@ public:
 
     // Optional: mapper per-CPU-cycle hook (cycle IRQs)
     bool usesCpuClock() const;
+    bool motherboardRamReadPassive() const;
     bool usesPpuFetchHooks() const { return mapperUsesPpuFetchHooks; }
     bool canAssertIrq() const { return mapperCanAssertIrq; }
     bool usesScanlineHook() const { return mapperUsesScanline; }

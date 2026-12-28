@@ -1,5 +1,21 @@
 # CipherNES release notes
 
+## v0.4.0 — December 27, 2026 (pre-release)
+
+- Native Home and library workspace, exact-image startup evidence, recent titles, collections, favourites, local artwork and play history.
+- Categorized settings, presentation profiles, high-contrast appearance, adjustable desktop magnification, aspect/filter controls, negotiated host audio, deadzone and input diagnostics.
+- Thumbnail save manager, exact-image/checksum sidecars for new states, non-overwriting import/export, battery backup and opt-in recovery. Preserve the underlying NSS format and original five slots.
+- Frame stepping, raw and displayed screenshots, performance monitor and configurable rewind memory.
+- Unified Input Configuration with Controllers and Expansion tabs, a connection-aware device picker, explicit conflicts, technical details, and live Input Test.
+- Configurable Game Library display artwork (game box, cartridge, title screen, rotating screenshots), streamlined Home and conditional collection filter. Artwork ZIP overwrites require confirmation.
+- Added the [complete UI guide](UI_GUIDE.md), rendered examples and a [maintenance policy](UI_DOCUMENTATION_MAINTENANCE.md).
+- Preferences About now embeds the shared identity card; idle Artwork removes the report filename label, and gameplay Speed keeps only percentage controls and reset. NSF-specific timing remains available.
+- Preserve the original emulated CPU/PPU/APU timing and save-state layout while optimizing sprite and RGB paths, passive cartridge reads, MMC1 banking, the audio output path, composite scanline reuse and state capture. See [core optimization](PERFORMANCE_PERF003.md).
+- Native-rate forward/rewind presentation preserves deadlines through ordinary scheduling jitter without dropping native-speed frames. Lossless rewind state-page sharing and copy-free frontend capture increase retention and reduce redundant state transfers. See [rewind qualification](PERFORMANCE_PERF004.md).
+- Optional portable GCC profile-guided build: 10.9–26.8% lower median CPU cost than ordinary LTO on twelve measured workloads; exact headless signatures in 36/36 pairs and 3,450 exact per-frame clock/RGB/PCM/state rows. Both builds pass 147/147 AccuracyCoin, with all 142 configured native tests passing. 7,680/7,680 paced frames presented; profiled cadence 99.979–100.030% nominal. Physical GPU/audio smoothness remains a target-machine acceptance test. [Performance validation](PERFORMANCE_PERF005.md).
+- Preserve the cumulative 10,099/10,783 startup passes and original verdicts, including 29 active and four deferred cases. No new commercial sweep or full-game playability claim.
+- Ubuntu 24.04 x86-64 prerelease consists of portable Linux and source ZIPs and SHA-256 checksums. No ROMs, firmware or music binaries. [Desktop qualification](UI_OVERHAUL_PROGRESS.md).
+
 ## v0.3.8 — December 27, 2026 (pre-release)
 
 - STARTUP104 consolidates qualifying cartridge metadata, mapper, CPU and PPU improvements.
@@ -87,7 +103,7 @@
 
 ### Release preparation
 
-- Clean the Linux source/package layout; update README, About screen, version identifiers, compatibility and accuracy documentation. Keep historical validation evidence and private development archives separate from public source.
+- Clean the Linux source/package layout; update README, About screen, version identifiers, compatibility and accuracy documentation. Keep historical validation evidence and local validation archives separate from distributed source.
 - Publish v0.3.3 as a pre-release through GitHub Actions after the authorized main-branch version/workflow push passes CI. Preserve the previous stable latest release and never overwrite existing tags. Manual confirmed retries remain available.
 - No additional ROM verdicts or emulation behavior changes during release preparation. Physical desktop and hosted Ubuntu CI verification remain outstanding. See [compatibility](COMPATIBILITY.md) and the individual checkpoint records below.
 

@@ -105,6 +105,25 @@ int main() {
         ciphernes_composite::decode(codes.data(), b.data());
         assert(a==b);
     }
+    // Every third scanline uses identical full input codes; adjacent rows
+    // differ in carrier phase. Reuse rows within a frame and across frames.
+    for (int y=0;y<240;++y)
+        for (int x=0;x<256;++x)
+            codes[y*256+x]=uint16_t(((x*17+(y%3)*31)%512)|((y%3)*4<<9));
+    reference_composite::decode(codes.data(),a.data());
+    ciphernes_composite::decode(codes.data(),b.data());
+    assert(a==b);
+    auto previous=codes;
+    // Different code and phase on separate lines, including same-phase
+    // subsequent lines that now must no longer copy the changed line.
+    codes[4*256+17]^=0x15;
+    codes[10*256]^=0x0800;
+    reference_composite::decode(codes.data(),a.data());
+    ciphernes_composite::decode(codes.data(),b.data(),previous.data());
+    assert(a==b);
+    previous=codes;
+    ciphernes_composite::decode(codes.data(),b.data(),previous.data());
+    assert(a==b);
     for (size_t n=0;n<4000;++n) {
         std::vector<uint8_t> input(n%257+1), out;
         for(auto& x:input) x=(rng()%10 < n%11)?0:uint8_t(rng());

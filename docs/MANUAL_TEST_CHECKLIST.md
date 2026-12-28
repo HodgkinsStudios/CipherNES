@@ -37,3 +37,36 @@ Clean Linux x86-64 build; 34/34 ROM-free executables, Family BASIC SDL 29/29 in 
 ## Additional Power Pad test
 
 - [ ] Open `Power Pad Test Program by Tennessee Carmel-Veilleux (PD).nes` (ROMDUMP stable ID M0000-001288; SHA-256 `1c7334cb4e91e5db0c568fc46aeac931b9ae160eb8e0b68e4bfa006a9bf717f8`). Connect Power Pad Side B to port 2. Press every sensor individually: exactly its matching 3×4 O/X cell should change. Press all twelve if possible, then release all. Compare remapped and real mat inputs. Automated verification record 24 full-frame checks: 25 pixels changed in each expected cell, 300 in all cells, release exactly matched neutral.
+
+
+## Frontend overhaul acceptance (pre-1.0)
+
+- [ ] On the target Ubuntu laptop, launch the Home screen and open raw/ZIP ROM,
+  NSF, and owner-provided FDS BIOS/disk image via the native chooser.
+- [ ] Add a large test folder, browse/filter/favourite, remove the folder without
+  removing files, rescan, import a local PNG and reopen a recent game.
+- [ ] Check keyboard navigation, mouse hit targets, light/dark/high-contrast and
+  desktop magnification; resize and test actual HiDPI and fullscreen transitions.
+- [ ] Verify standard gamepad hotplug/remap, Zapper coordinate offsets, Power Pad,
+  Family BASIC, Vaus, SNES controller, Party Tap, supported mice/Miracle Piano and
+  the other supported extensions available to the tester. Mark unavailable
+  devices unverified rather than inferring physical fidelity from a virtual pad.
+- [ ] Test audio playback on each actual output device, negotiated latency,
+  focus pause, NSF stereo and WAV capture. Check dropouts with real playback.
+- [ ] Verify original save files and settings are preserved; save/load each
+  slot, export/import with identity sidecar, backup battery saves, test opt-in
+  recovery with same ROM/region, and reject a mismatched identified state.
+- [ ] Compare physical-display emulation frame pacing and host CPU performance
+  against PERF003 on identical test ROMs, with VSync off/on as appropriate.
+- [ ] Verify installation package checksum and launcher on supported Linux
+  distributions. Do not retag or publish until approved.
+
+## UI032 follow-up hardware acceptance
+
+- [ ] Home with no image: Return to game and missing Game Genie are disabled; Escape stays on Home.
+- [ ] Open two owned images, then reopen the first (including ZIP alias); recent history shows each payload once, newest first.
+- [ ] Add/remove/rescan roots in Preferences > Game Library, cancel a scan, unplug and reconnect a removable directory; verify no source deletion.
+- [ ] Select list/grid and All Games/Favourites, restart, verify remembered selections and MapperN text.
+- [ ] From Home and Input preferences, open Extended devices, cycle a selection in both mouse directions, return to origin, then return to the game without stray input.
+- [ ] Import accepted local Game Genie, toggle from Home and validate menu synchronization; test FDS/NSF bypass and manually paused game Return.
+- [ ] Verify target hardware's real GTK chooser, mouse/paddle, physical MIDI/controller devices, display scaling and audio pacing.

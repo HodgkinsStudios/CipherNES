@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CipherArtworkPack version="1.0" system="NES" hashAlgorithm="SHA-256">
+  <Metadata><Name>Example pack</Name><Author>Pack author</Author></Metadata>
+  <Games>
+    <Game hash="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa">
+      <Title>Example title</Title>
+      <Image type="GameBox" path="images/box.png"/>
+      <Image type="Screenshot" path="images/screenshot.png" order="1"/>
+    </Game>
+  </Games>
+</CipherArtworkPack>
