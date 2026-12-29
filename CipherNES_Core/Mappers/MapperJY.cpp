@@ -78,12 +78,15 @@ void MapperJY::updatePrg() {
             prgPage[3]=(prgMode&4u)?(r[3]&0x3Fu):0x3Fu;
             break;
     }
-    for (uint8_t i=0;i<4;++i) prgPage[i] |= uint16_t(prgOuter)*64u;
+    for (uint8_t i=0;i<4;++i) {
+        if (mapperNumber==281u) prgPage[i]=uint16_t((prgPage[i]&31u)|(uint16_t(prgOuter)*32u));
+        else prgPage[i] |= uint16_t(prgOuter)*64u;
+    }
 }
 
 uint16_t MapperJY::getChrReg(uint8_t index) const {
     // D003 selects the outer CHR bank; register bank units depend on mode.
-    const uint16_t units = uint16_t((chrBlockMode ? 32u : 64u) << chrMode);
+    const uint16_t units = uint16_t((mapperNumber==281u ? 32u : (chrBlockMode ? 32u : 64u)) << chrMode);
     const uint16_t reg = uint16_t(chrLow[index] | (uint16_t(chrHigh[index])<<8));
     return uint16_t((reg & (units-1u)) | (uint16_t(chrBlock)*units));
 }
@@ -138,7 +141,9 @@ bool MapperJY::cpuMapRead(uint16_t a,uint32_t& m) {
             case 1: page=uint32_t(invertPrg(prgRegs[3]))*2u+1u; break;
             default: page=invertPrg(prgRegs[3]); break;
         }
-        m=(((page&0x3Fu)|uint32_t(prgOuter)*64u)%prgCount8())*0x2000u+(a&0x1FFFu); return true;
+        const uint32_t bank=mapperNumber==281u ? ((page&31u)|uint32_t(prgOuter)*32u)
+                                               : ((page&63u)|uint32_t(prgOuter)*64u);
+        m=(bank%prgCount8())*0x2000u+(a&0x1FFFu); return true;
     }
     if(a<0x8000u)return false;
     const uint8_t slot=uint8_t((a-0x8000u)>>13);
@@ -182,7 +187,9 @@ bool MapperJY::cpuMapWrite(uint16_t a,uint32_t& m,uint8_t d) {
         case 0xD001u: case 0xD005u: mirroringReg=uint8_t(d&3u); extendedMirroring=(d&8u)!=0; break;
         case 0xD002u: case 0xD006u: ntRamSelectBit=uint8_t(d&0x80u); break;
         case 0xD003u: case 0xD007u:
-            mirrorChr=(d&0x80u)!=0; chrBlockMode=(d&0x20u)==0;
+            mirrorChr=(d&0x80u)!=0;
+            if(mapperNumber==281u){prgOuter=chrBlock=d&3u;chrBlockMode=true;break;}
+            chrBlockMode=(d&0x20u)==0;
             prgOuter=uint8_t((d>>1)&3u);
             chrBlock=chrBlockMode ? uint8_t(((d&0x18u)>>2)|(d&1u)) : uint8_t((d>>3)&3u);
             break;
@@ -197,7 +204,9 @@ bool MapperJY::ppuMapRead(uint16_t a,uint32_t& m) {
     if(a>=0x2000u&&a<=0x3EFFu&&advancedNametables()) {
         const uint16_t o=uint16_t((a-0x2000u)&0x0FFFu);const uint8_t t=uint8_t(o>>10);
         const bool chrBacked=romNametable(t);
-        if(chrBacked){const uint32_t page=uint32_t(ntLow[t])|(uint32_t(ntHigh[t])<<8);m=(page%chrCount1())*0x400u+(o&0x3FFu);return true;}
+        if(chrBacked){uint32_t page=uint32_t(ntLow[t])|(uint32_t(ntHigh[t])<<8);
+            if(mapperNumber==281u)page=(page&255u)|(uint32_t(chrBlock)*256u);
+            m=(page%chrCount1())*0x400u+(o&0x3FFu);return true;}
     }
     return false;
 }

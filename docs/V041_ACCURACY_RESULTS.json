@@ -1,0 +1,38 @@
+{
+  "rom_sha256": "76081aeafa8e0df857eb7cace90a826cb562282aabed3b42123d5b8bd9a9d622",
+  "region": "NTSC",
+  "frames": 6000,
+  "start_held_frames": [
+    301,
+    305
+  ],
+  "strict": {
+    "pass": 147,
+    "fail": 0,
+    "skip": 0,
+    "framebuffer_sha256": "ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f"
+  },
+  "enabled_unlisted": {
+    "pass": 147,
+    "fail": 0,
+    "skip": 0,
+    "framebuffer_sha256": "ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f"
+  },
+  "native_build_sha256": "a908e278e4300b9e4a18cb164aa748e0014ee9afcbbfb447a62a684c3f97b13b",
+  "scope": "actual original diagnostic, strict and enabled but unlisted; raw output matches historical verified result. No ROMs or captures distributed.",
+  "portable_lto": {
+    "build_sha256": "14b0373641e769eb1968a5c25c966caead1f18cce1026b85adf819bcf9290bda",
+    "strict": {
+      "pass": 147,
+      "fail": 0,
+      "skip": 0,
+      "framebuffer_sha256": "ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f"
+    },
+    "enabled_unlisted": {
+      "pass": 147,
+      "fail": 0,
+      "skip": 0,
+      "framebuffer_sha256": "ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f"
+    }
+  }
+}

@@ -63,7 +63,7 @@ inline GameEntry inspectGame(const fs::path& path, bool nsfOnly=false,bool gameO
     e.hash=ciphernes_image::sha256(data.data(),data.size());
     return e;
 }
-// Historical startup sweep only, not a full-game compatibility claim.
+// Cumulative startup register only, not a full-game compatibility claim.
 // Fixed-length sorted records avoid allocation and name-based matching.
 inline const char* compatibilityStatus(const std::string& hash){
     static constexpr char rows[]=
@@ -76,7 +76,7 @@ inline const char* compatibilityStatus(const std::string& hash){
         if(cmp<0)hi=mid;else if(cmp>0)lo=mid+1;else switch(record[64]){
         case 'P':return "Startup passed";case 'B':return "Confirmed bad dump";
         case 'H':return "Hardware incompatible";case 'I':return "Inconclusive";
-        case 'G':return "Graphics failure";default:break;}
+        case 'G':return "Graphics failure";case 'L':return "Load failure";default:break;}
         if(cmp==0)break;
     }
     return "Not tested / unknown";

@@ -2,7 +2,7 @@
 
 For the complete screen-by-screen reference, see the [User Interface Guide](UI_GUIDE.md).
 
-CipherNES v0.4.0 provides a native SDL2 desktop frontend for Linux. The desktop includes a local game library, a separate music library and dedicated sidebar workspaces.
+CipherNES v0.4.1 source provides a native SDL2 desktop frontend for Linux. The desktop includes a local game library, a separate music library and dedicated sidebar workspaces.
 
 For release verification and the scope of startup compatibility, see [release notes](CHANGELOG.md) and [compatibility](COMPATIBILITY.md). A bad-dump filename label alone is not a reason to reject an image.
 
@@ -270,3 +270,8 @@ Small NES 2.0 mapper 0/submapper 0 cartridges can specify an 8 KiB PRG chip. Use
 Open **Input Configuration** from the sidebar or Preferences → Input. Select a front port in Controllers or a Famicom expansion connection in Expansion, then choose Change. Device-specific mappings and options appear below. Input Test previews host input without running the console. Use Save & Return to save changes and return to the originating screen.
 
 See the [UI guide](UI_GUIDE.md#input-configuration) for navigation and the [technical accessory reference](EXTENDED_INPUT.md) for protocol details and qualification limits.
+
+
+### v0.4.1 compatibility and special hardware
+
+Preferences → Compatibility is off by default. Its 139 exact full-file SHA-256/size profiles select optional interpretations only for listed originals. Standard strict verdicts and original bytes remain unchanged; some specialized modes require closing and reloading the ROM. Back up states and battery saves before upgrading. Read the [compatibility profile list](COMPATIBILITY_PROFILES.csv) and [hardware boundaries](SPECIALIZED_HARDWARE_ROADMAP.md). The existing downloadable binary is v0.4.0.

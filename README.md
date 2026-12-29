@@ -4,7 +4,7 @@
 <h1 align="center">CipherNES</h1>
 <p align="center"><strong>NES and Famicom emulation for Linux</strong><br />C++17 / SDL2</p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v0.4.0" src="https://img.shields.io/badge/version-v0.4.0-2563eb?style=flat-square" /></a>
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v0.4.1" src="https://img.shields.io/badge/version-v0.4.1-2563eb?style=flat-square" /></a>
   <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-475569?style=flat-square" />
   <img alt="C++17" src="https://img.shields.io/badge/language-C%2B%2B17-00599C?style=flat-square" />
   <a href="docs/ACCURACY.md"><img alt="AccuracyCoin 147 of 147" src="https://img.shields.io/badge/AccuracyCoin-147%2F147-16803c?style=flat-square" /></a>
@@ -28,11 +28,13 @@ CipherNES is an NES and Famicom emulator for Linux written in C++17 with an SDL2
 
 | AccuracyCoin (NTSC) | ROM-free regressions | Startup compatibility |
 | :---: | :---: | :---: |
-| **147 / 147** | **142 / 142** in scope | **91.51%** of evaluated images |
+| **147 / 147** | **176 / 176** in scope | **93.93%** of evaluated images |
 
-Source version: **v0.4.0**. Pre-release: **v0.4.0**.
+Source on main: **v0.4.1**. Latest downloadable pre-release: **v0.4.0**. No v0.4.1 release package has been published.
 
-The v0.4 release introduces the redesigned desktop workspace and accuracy-preserving performance improvements. The optional profile-guided build reduced median CPU time by 10.9–26.8% on twelve measured workloads relative to the ordinary v0.4 development build. Native-speed forward and rewind diagnostics presented all 7,680 measured frames at approximately the original console cadence. See [performance and qualification](docs/PERFORMANCE_PERF005.md) for the test scope, exact results and hardware limitations.
+The v0.4 series introduces the redesigned desktop workspace and accuracy-preserving performance improvements. The optional profile-guided build reduced median CPU time by 10.9–26.8% on twelve measured workloads relative to the ordinary v0.4 development build. Native-speed forward and rewind diagnostics presented all 7,680 measured frames at approximately the original console cadence. See [performance and qualification](docs/PERFORMANCE_PERF005.md) for the test scope, exact results and hardware limitations.
+
+The v0.4.1 source adds ordinary cartridge mapper and board support, FDS disk-layout fixes, exact archival compatibility profiles and bounded specialized hardware startup paths. See [changes and limitations](docs/CHANGELOG.md).
 
 ## Features
 
@@ -65,7 +67,7 @@ Explore the [UI guide](docs/UI_GUIDE.md), [desktop qualification](docs/UI_OVERHA
 | FDS | 2 | 0 | 0 | 2 |
 | **Total** | **257** | **6** | **47** | **310** |
 
-All 147 scored AccuracyCoin tests passed in strict mode and enabled-but-unlisted Compatibility Mode, with matching reference RAM and framebuffer hashes. The independently verified v0.4.0 source passed all 142 configured ROM-free native regressions; seven fixture-dependent or separately scoped tests are excluded. Both build configurations passed the workspace, desktop and device UI checks. The table above is a historical external test-ROM register, not a fresh complete sweep. The screenshot is from an earlier verified build. See [accuracy and diagnostics](docs/ACCURACY.md) for the precise scope.
+All 147 scored AccuracyCoin tests passed in strict mode and enabled-but-unlisted Compatibility Mode, with matching reference RAM and framebuffer hashes. The v0.4.1 build passed 176 configured ROM-free native regressions; seven fixture-dependent or separately scoped tests are excluded. Fresh v0.4.1 workspace, desktop, arcade and device UI checks also passed with synthetic fixtures; see [current qualification](docs/V041_QUALIFICATION.md). The table above is a historical external test-ROM register, not a fresh complete sweep. The screenshot is from an earlier verified build. See [accuracy and diagnostics](docs/ACCURACY.md) for the precise scope.
 
 The table covers 310 diagnostic file entries (307 unique SHA-256 hashes), not individual hardware tests. The [accuracy documentation](docs/ACCURACY.md) lists the test ROMs used, their SHA-256 hashes, individual results, supporting evidence and reproduction procedures.
 
@@ -73,33 +75,35 @@ The table covers 310 diagnostic file entries (307 unique SHA-256 hashes), not in
 
 ## Compatibility
 
+The v0.4.1 source qualifies 528 of 665 tested follow-up cases: 384 additional strict startup passes, 8 proven defective originals and 136 documented hardware-dependent programs. 137 remain open; seven untested originals remain UNVERIFIED. The existing v0.4.0 pre-release and its initial sweep remain historical.
+
 The compatibility register contains **15,903 unique ROM images**, of which 15,896 have a startup/classification verdict and 7 remain UNVERIFIED. The collection is not exhaustive; additional games, revisions, regional releases, translations and homebrew may remain untested.
 
 | Status | ROMs | Share of inventory |
 | --- | --- | --- |
-| PASS | 14,547 | 91.47% |
-| GRAPHICS_FAIL | 37 | 0.23% |
-| LOAD_FAIL | 262 | 1.65% |
-| BAD_ROM | 633 | 3.98% |
-| INCONCLUSIVE | 399 | 2.51% |
-| HARDWARE_INCOMPATIBLE | 18 | 0.11% |
+| PASS | 14,931 | 93.89% |
+| GRAPHICS_FAIL | 12 | 0.08% |
+| LOAD_FAIL | 7 | 0.04% |
+| BAD_ROM | 641 | 4.03% |
+| INCONCLUSIVE | 151 | 0.95% |
+| HARDWARE_INCOMPATIBLE | 154 | 0.97% |
 | UNVERIFIED | 7 | 0.04% |
 | **Total** | **15,903** | **100.00%** |
 
 - **93.66%** across the previously evaluated collection (10,099 / 10,783).
 - **99.50%** excluding the 633 confirmed bad ROMs from that evaluated collection (10,099 / 10,150).
-- **91.47%** of the full inventory has a recorded startup pass (14,547 / 15,903).
-- **91.51%** of evaluated identities pass (14,547 / 15,896), or **95.31%** excluding independently proven defective originals (14,547 / 15,263).
-- **698 unresolved evaluated identities**: 33 historical cases and 665 newly tested cases; see the [remaining worklist](docs/REMAINING_STARTUP.md).
+- **93.89%** of the full inventory has a recorded startup pass (14,931 / 15,903).
+- **93.93%** of evaluated identities pass (14,931 / 15,896), or **97.88%** excluding proven defective originals (14,931 / 15,255).
+- **170 unresolved evaluated identities** (33 historical, 137 newly tested).
 - 1,520 alternate filenames match existing hashes and do not increase the unique-image count.
 
-A pass indicates that a ROM reaches its title screen, menu or equivalent. These results do not establish full-game playability. ROMs are counted by unique SHA-256 hash; non-ROM files are excluded. The December 29, 2026 sweep tested 5,113 of the 5,120 newly cataloged originals on the unchanged v0.4.0 release. It recorded 4,448 startup passes (86.99% of those tested): 3,855 through passive release execution, 561 through independently matched controller routes, 29 through corroborated normal FDS side changes, and three through keyboard routes. Of the 665 remaining tested cases, 371 are inconclusive, 262 were rejected by the loader, and 32 show material graphics failures. Seven oversized UNIF originals could not be transferred for testing and remain UNVERIFIED. No previously recorded verdict was changed. Controller and device routes establish a headless core milestone, not desktop or physical hardware validation. [Per-image observations](docs/INVENTORY_SWEEP_PROGRESS.csv) · [test method](docs/INVENTORY_SWEEP_METHOD.md).
+A pass indicates a title screen, menu or independently corroborated startup equivalent, including intentional audio-only and diagnostic programs. These results do not establish full-game playability. ROMs are counted by unique SHA-256 hash; non-ROM files are excluded. The December 29, 2026 sweep tested 5,113 of the 5,120 newly cataloged originals on the unchanged v0.4.0 release. It recorded 4,448 startup passes (86.99% of those tested): 3,855 through passive release execution, 561 through independently matched controller routes, 29 through corroborated normal FDS side changes, and three through keyboard routes. Of the 665 remaining tested cases, 371 are inconclusive, 262 were rejected by the loader, and 32 show material graphics failures. Seven oversized UNIF originals could not be transferred for testing and remain UNVERIFIED. The initial sweep preserved earlier verdicts; the subsequent follow-up qualified 528 of the 665 new problems. Controller and device routes establish a headless core milestone, not desktop or physical hardware validation. [Per-image observations](docs/INVENTORY_SWEEP_PROGRESS.csv) · [test method](docs/INVENTORY_SWEEP_METHOD.md).
 
 [Unverified ROM queue](docs/ROM_UNVERIFIED.csv) · [Filename aliases](docs/ROM_FILENAME_ALIASES.csv)
 
 ### Optional compatibility mode
 
-Compatibility Mode is disabled by default. Optional fixes for 16 specific ROM hashes are listed under Preferences → Compatibility. ROM files and strict compatibility results remain unchanged.
+Compatibility Mode is disabled by default. Optional startup interpretations for 139 exact ROM hashes and byte lengths are listed under Preferences → Compatibility. ROM files and strict compatibility results remain unchanged. [All exact profiles](docs/COMPATIBILITY_PROFILES.csv). Twenty of these profiles cover separately selected VT02/VT03 or legacy Waixing video modes; incomplete hardware and peripheral support remain explicitly scoped.
 
 [Complete compatibility register](docs/COMPATIBILITY.md) · [Remaining cases](docs/REMAINING_STARTUP.md) · [Hardware-incompatible evidence](docs/HARDWARE_INCOMPATIBLE.csv) · [Detailed startup evidence and history](docs/STARTUP_EVIDENCE_INDEX.md)
 
@@ -107,7 +111,7 @@ Compatibility Mode is disabled by default. Optional fixes for 16 specific ROM ha
 
 ### Download
 
-Download the Linux x86-64 archive and checksum from [GitHub Releases](https://github.com/HodgkinsStudios/CipherNES/releases). Extract the archive, install the runtime dependencies and run the launcher.
+Download the existing v0.4.0 Linux x86-64 archive and checksum from [GitHub Releases](https://github.com/HodgkinsStudios/CipherNES/releases). Extract the archive, install the runtime dependencies and run the launcher.
 
 ```bash
 sudo apt install libsdl2-2.0-0 zlib1g libcairo2 libgtk-3-0t64 libgdk-pixbuf-2.0-0 libwebp7 libarchive13t64 libxml2
@@ -145,6 +149,7 @@ See the [user guide](docs/USER_GUIDE.md) for configuration, save file locations,
 - FFE converted-ROM support is incomplete. Magic Card 4M has not been verified with original games. Copier BIOS, disk/upload interfaces and FDS cartridge conversion hardware are not fully emulated.
 - Core API 25. Save-state format 32 wraps the normal v28–31 state only when extended peripherals are connected; older states may be incompatible when the identified board changes. Back up saves and states before upgrading. Paired states use a separate format.
 - Physical peripheral acceptance and original Miracle Piano instrument sample fidelity are not established. The internal piano monitor is generic; the separate UM6578 SoC input controller is unsupported.
+- Specialized hardware support is scoped: StudyBox empty-media, Fammy empty-intermediary, Q-Ta/VRC5, mapper400 TV-only, historical RAINBOW512 offline and selected VT02/VT03 titles. Authentic cassette, external Game Boy, hotel-console, PowerPak, network/font, LCD and other dependencies remain incomplete. [Hardware boundaries](docs/SPECIALIZED_HARDWARE_ROADMAP.md).
 - Startup compatibility does not guarantee full-game playability.
 
 ## Documentation

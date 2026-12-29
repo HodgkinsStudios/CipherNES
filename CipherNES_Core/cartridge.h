@@ -21,6 +21,12 @@ public:
 
     explicit Cartridge(const std::string& nesFilePath);
     Cartridge(const std::string& nesFilePath, const std::string& saveIdentityPath);
+    enum class MetadataMode : uint8_t { Strict, Assisted };
+    Cartridge(const std::string& path, const std::string& identity, MetadataMode mode);
+    Cartridge(const std::vector<uint8_t>& original, const std::string& identity, MetadataMode mode);
+    bool metadataAssisted() const { return metadataApplied; }
+    const std::vector<uint8_t>& originalMetadataImage() const { return metadataOriginal; }
+    const std::string& originalMetadataIdentity() const { return metadataIdentity; }
     ~Cartridge();
 
     uint8_t compatibilityImageId() const { return compatibilityId; }
@@ -29,6 +35,8 @@ public:
     void selectHybridConversion(bool on);
     void selectShenLongConversion(bool on);
     void selectAssistedMapper15(bool on);
+    void selectLegacyVrc4HostGate(bool on);
+    void selectEmptyFammy(bool on);
     bool imageValid() const { return valid; }
     CIPHERNES_RomLoadDiagnostic loadDiagnostic() const {
         if (valid) return {};
@@ -83,6 +91,9 @@ public:
 
     // PPU bus access (pattern tables / CHR)
     bool ppuRead(uint16_t addr, uint8_t& data);
+    bool vt03Enabled()const;
+    uint8_t vt03Control()const;
+    uint8_t vt03Pattern(uint16_t addr,uint8_t kind,uint8_t attr,unsigned plane)const;
     bool ppuWrite(uint16_t addr, uint8_t data);
     bool mapperNametableRead(uint16_t addr, uint8_t& data);
     bool mapperNametableWrite(uint16_t addr, uint8_t data);
@@ -125,14 +136,18 @@ public:
     void processCartridgeAudioPath(float* samples, int count);
     void processCartridgeAudioPathI16(int16_t* samples, int count);
     std::string mapperDebugText() const;
+    uint32_t copyAccessoryLcd(uint16_t* pixels,uint32_t capacity,uint16_t* width,uint16_t* height,uint8_t* litLedMask) const;
 
 private:
     uint8_t compatibilityId = 0;
+    bool metadataApplied = false;
+    std::vector<uint8_t> metadataOriginal;
+    std::string metadataIdentity;
     friend class VsDualMachine;
     Cartridge(const Cartridge&) = default;
     bool loadStateInternal(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion);
     Cartridge(const std::string& nesFilePath, const std::string& saveIdentityPath, bool pairedMode,
-              const std::vector<uint8_t>* suppliedImage = nullptr, uint8_t absentPrgMask = 0, bool absentChr = false, bool raidPrimary = false);
+              const std::vector<uint8_t>* suppliedImage = nullptr, uint8_t absentPrgMask = 0, bool absentChr = false, bool raidPrimary = false, MetadataMode mode = MetadataMode::Strict);
     bool valid = false;
     bool mapperDecoded = false;
     bool archivalChrLayout = false; // exact normalized archival CHR layout, not serialized

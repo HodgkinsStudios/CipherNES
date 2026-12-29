@@ -4,7 +4,7 @@
 
 [Documentation index](README.md) · [Build guide](BUILDING.md) · [Accuracy](ACCURACY.md)
 
-This reference describes the native core, desktop boundary and supported hardware behavior in v0.1. Board registration is not equivalent to full compatibility.
+This reference describes the native core, desktop boundary and supported hardware behavior in v0.4.1, with historical sections retained. Board registration is not equivalent to full compatibility.
 
 | Component | Location | Responsibility |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ This reference describes the native core, desktop boundary and supported hardwar
 | Desktop | `CipherNES_Ubuntu/` | SDL2 frontend and host services |
 | Verification | `tests/` | ROM-free tests and external diagnostic harnesses |
 
-**Cabinet input:** `ciphernes_set_vs_cabinet_inputs(handle,dips,coin_contacts,service)` accepts recognized single-system sessions only. The eight DIP bits, independent coin contacts and service line are externally driven and not serialized; new cartridge sessions clear them. Host supplies the coin pulse duration (40–70 ms typical). Current single-console state format is 28. Desktop cabinet controls are implemented; the separate paired API supports two consoles.
+**Cabinet input:** `ciphernes_set_vs_cabinet_inputs(handle,dips,coin_contacts,service)` accepts recognized single-system sessions only. The eight DIP bits, independent coin contacts and service line are externally driven and not serialized; new cartridge sessions clear them. Host supplies the coin pulse duration (40–70 ms typical). Current single-console state formats are 28–31; extended-input wrapper is 32. Desktop cabinet controls are implemented; the separate paired API supports two consoles.
 
 ## Boundaries
 
@@ -23,7 +23,7 @@ Linux (SDL2) ───► CipherNES_Core (native C++) ───► frame/audio/s
                       └─ CPU · PPU · APU · bus · DMA · cartridge · FDS
 ```
 
-`CipherNES_Core/ciphernes_core.h` declares the C-compatible public interface; `ciphernes_get_api_version()` should match the header's `CIPHERNES_API_VERSION` (currently **24**). The ABI exposes create/destroy, cartridge and disk loading, frame and clock stepping with controller bytes and per-port Zapper, Vaus and Power Pad/Family Trainer input and mapper 188 microphone input, framebuffer/PCM access, audio settings, resets and state serialization. The core is compiled into the Linux executable. A dynamic shared-library distribution is not implied by this structure.
+`CipherNES_Core/ciphernes_core.h` declares the C-compatible public interface; `ciphernes_get_api_version()` should match the header's `CIPHERNES_API_VERSION` (currently **25**). The ABI exposes create/destroy, cartridge and disk loading, frame and clock stepping with controller bytes and per-port Zapper, Vaus and Power Pad/Family Trainer input and mapper 188 microphone input, framebuffer/PCM access, audio settings, resets and state serialization. The core is compiled into the Linux executable. A dynamic shared-library distribution is not implied by this structure.
 
 The frontend owns SDL2 display/audio devices, frame pacing, file dialogs, user controllers, configuration, screenshots, rewind/fast-forward, TAS management, capture and save-file UI. It must not duplicate hardware timing rules.
 
@@ -219,3 +219,8 @@ A size/header/SHA-256 scoped profile selects existing mapper 6 submapper 3 for a
 ## Extended controller input
 
 The optional group in `ExtendedInput.h` is clocked by the established CPU controller-read and DMC-aware delay path. Its per-device serial report, paddle converter, Party Tap contacts and Miracle queues are disjoint from default standard NES input. The v32 wrapper preserves the old v28–31 state body and adds a bounded device state; legacy loads clear the group. The Linux screen and generic MIDI monitor are separate host functionality. See [extended input documentation](EXTENDED_INPUT.md) for precise wiring and limitations.
+
+
+## v0.4.1 qualified board extensions
+
+The [mapper register](MAPPER_SUPPORT_V041.md) lists factory registrations by number, not guaranteed titles or complete board/submapper fidelity. New ordinary board families and FDS parsing are separately scoped by [compatibility follow-up results](COMPATIBILITY_FOLLOWUP_RESULTS.csv). Separate VT02/VT03 shared ROM, legacy Waixing split-ROM, historical network cartridge, StudyBox, Q-Ta, TV-only LCD cartridge and empty Fammy paths have bounded support; [hardware boundaries](SPECIALIZED_HARDWARE_ROADMAP.md). Compatibility profiles use exact full original SHA-256 and byte length and remain disabled by default; [profile register](COMPATIBILITY_PROFILES.csv).

@@ -20,6 +20,9 @@ int main(int argc,char** argv){
     check(restored.profiles[raw.hash].volume==65&&restored.profiles[raw.hash].aspect&&restored.profiles[raw.hash].linear,"presentation profile persisted");
     check(std::string(compatibilityStatus("9412179f9902ffcbcab3d4b6366352f20330441e0caa1c405210c0c702b01b77"))=="Startup passed","historical report exact hash lookup");
     check(std::string(compatibilityStatus(std::string(64,'0')))=="Not tested / unknown","unlisted hash remains unknown");
+    check(std::string(compatibilityStatus("bd3b2a78b0181ff753ce9035f9e0964b2d98971e6f0500d15a48bb9170e60b95"))=="Load failure","v0.4.1 LOAD_FAIL exact identity");
+    check(std::string(compatibilityStatus("3334ab0d426032da704b69408e337806258d638e7663935a808a5fb95810066f"))=="Not tested / unknown","v0.4.1 UNVERIFIED exact identity");
+    check(std::string(compatibilityStatus("ffd2c28639c9c9ec9e5be75fa8a016a1a037e86f1743f5d657e69ee30638e2ec"))=="Hardware incompatible","v0.4.1 HARDWARE_INCOMPATIBLE exact identity");
     restored.launched(zip);check(restored.recent.size()==1&&restored.recent[0].path==zip.path,"Raw/ZIP replay is one recent entry");
     auto missing=raw;missing.path="missing-copy.nes";
     restored.recent={missing,zip,raw};check(restored.save(),"Write legacy duplicate history fixture");

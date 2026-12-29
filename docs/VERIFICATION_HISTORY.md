@@ -1,5 +1,9 @@
 # Verification history — v0.3.6
 
+## v0.4.1 — expanded compatibility and mapper qualification
+
+See [current source qualification](V041_QUALIFICATION.md), the [528 follow-up results](COMPATIBILITY_FOLLOWUP_RESULTS.csv), and the [complete cumulative compatibility register](COMPATIBILITY.md). Current source only; no new package or tagged release.
+
 ## v0.4.0 — desktop and performance qualification
 
 Ordinary portable-LTO and profiled actual executable tests reproduced 147/147 AccuracyCoin independently in strict and enabled-unlisted modes, matching reference RAM and framebuffer SHA-256. Native qualification: 142/142 configured tests; seven explicit fixture-dependent or separately scoped exclusions. The full workspace and extended-device UI checks passed, and both builds produced 3,450 exact per-frame clock, RGB, PCM and state rows. Three alternating headless trials per workload gave 36/36 exact output signatures. All 7,680 measured native-rate forward and reverse frames were presented. See [accuracy](ACCURACY.md), [desktop qualification](UI_OVERHAUL_PROGRESS.md) and [performance](PERFORMANCE_PERF005.md) for scope and limits. Startup status remains cumulative and unchanged; physical target-machine display/audio and peripheral acceptance remain outstanding.

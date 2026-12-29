@@ -1,5 +1,7 @@
 # Startup compatibility evidence
 
+Current v0.4.1 source qualification: [528 verified follow-up outcomes](COMPATIBILITY_FOLLOWUP_RESULTS.csv), [139 exact optional profiles](COMPATIBILITY_PROFILES.csv), [remaining evidence](REMAINING_REMEDIATION_EVIDENCE.csv), and [current verification](V041_QUALIFICATION.md). The initial sweep and historical verification entries below are retained as dated evidence, not the current count.
+
 Detailed compatibility evidence retained from the project README (v0.3.8 / STARTUP104). See the [main README](../README.md) for the summary.
 
 ### Dump-label breakdown

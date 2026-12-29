@@ -1,8 +1,10 @@
-# CipherNES v0.4.0 — Hardware accuracy and diagnostics
+# CipherNES v0.4.1 — Hardware accuracy and diagnostics
 
 [Documentation](README.md) · [Reproduction harnesses](../tests/accuracy/README.md)
 
 ## AccuracyCoin — 147 / 147
+
+The v0.4.1 source qualification reproduced 147/147 in strict and enabled-but-unlisted mode with exact final native framebuffer SHA-256 `ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f`; 176/176 configured ROM-free cases passed. See [v0.4.1 qualification](V041_QUALIFICATION.md). The following earlier v0.4.0 qualification and historical external diagnostics remain distinct.
 
 Fresh 6,000-frame tests on ordinary portable-LTO and profile-guided v0.4 qualification builds reproduced **147/147** in strict and enabled-but-unlisted Compatibility Mode, with identical reference RAM and final framebuffer SHA-256. The full configured native suite passed **142/142**; four original-cartridge-dependent and three separately scoped checks are explicitly excluded. Independent frontend checks passed 172 workspace, 24 desktop, 25 arcade, 37 extended-input, 16 Power Pad and 29 Family BASIC cases, plus controller/TAS/NSF/runtime/storage/artwork checks. Game and music library tests passed 30/30 and 11/11, respectively. A further 3,450 per-frame clock/PCM/RGB/serialized-state rows matched the qualified baseline. See [performance validation](PERFORMANCE_PERF005.md) and [desktop qualification](UI_OVERHAUL_PROGRESS.md).
 

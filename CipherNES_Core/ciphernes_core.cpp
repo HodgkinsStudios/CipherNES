@@ -39,8 +39,9 @@ struct CIPHERNES_Handle {
     uint8_t activeProfile() const {
         if (!compatibilityMode || !romLoaded || !cart || nsf || bus.genieMenu) return ciphernes_compat::None;
         const auto id=cart->compatibilityImageId();
+        if (ciphernes_compat::alternateHeader(id) && (!cart->metadataAssisted() || bus.genieSession)) return ciphernes_compat::None;
         // No profile initialization inside a cartridge passthrough session.
-        if ((ciphernes_compat::usesShenLongConversion(id) || ciphernes_compat::isFighters97(id) || ciphernes_compat::usesLegacyWriter(id) || (ciphernes_compat::usesLogicalLast(id) || id==ciphernes_compat::BioSenshiM34 || ciphernes_compat::usesBoard15(id))) && bus.genieSession) return ciphernes_compat::None;
+        if ((ciphernes_compat::usesShenLongConversion(id) || ciphernes_compat::isFighters97(id) || ciphernes_compat::usesLegacyWriter(id) || ciphernes_compat::usesLegacyPongOam(id) || ciphernes_compat::usesLegacyRightEdgeSpriteHit(id) || id==ciphernes_compat::RockmanMinusInfinityCold || id==ciphernes_compat::KidDraculaLauncherGate || (ciphernes_compat::usesLogicalLast(id) || id==ciphernes_compat::BioSenshiM34 || ciphernes_compat::usesBoard15(id))) && bus.genieSession) return ciphernes_compat::None;
         return id;
     }
     uint32_t stateMarker() const {
@@ -63,6 +64,10 @@ struct CIPHERNES_Handle {
             cart->selectAssistedMapper15(ciphernes_compat::usesBoard15(activeProfile()));
         if (cart && cart->compatibilityImageId()==ciphernes_compat::BioSenshiM34)
             cart->selectHybridConversion(activeProfile()==ciphernes_compat::BioSenshiM34);
+        if (cart && cart->compatibilityImageId()==ciphernes_compat::FammyEmptyStartup)
+            cart->selectEmptyFammy(activeProfile()==ciphernes_compat::FammyEmptyStartup);
+        if (cart && cart->compatibilityImageId()==ciphernes_compat::KidDraculaLauncherGate)
+            cart->selectLegacyVrc4HostGate(activeProfile()==ciphernes_compat::KidDraculaLauncherGate);
         if (cart && ciphernes_compat::usesLogicalLast(cart->compatibilityImageId()))
             cart->selectLogicalLastBank(ciphernes_compat::usesLogicalLast(activeProfile()));
     }
@@ -72,10 +77,12 @@ struct CIPHERNES_Handle {
         // single pre-boot write inhibits only the APU frame IRQ;
         // the guest remains free to reconfigure it. No ROM bytes change.
         const auto id = activeProfile();
+        bus.ppu.setLegacyPreRenderOam(ciphernes_compat::usesLegacyPongOam(id));
+        bus.ppu.setLegacyRightEdgeSpriteHit(ciphernes_compat::usesLegacyRightEdgeSpriteHit(id));
         if (id==ciphernes_compat::MatrixzChess) initializeLegacyChess();
-        else if (id==ciphernes_compat::JumpyDemo) bus.ppu.enableLegacyVideoWriter();
+        else if (ciphernes_compat::usesLegacyWriter(id)) bus.ppu.enableLegacyVideoWriter();
         if (id == ciphernes_compat::StarsSE || ciphernes_compat::isFighters97(id)) bus.cpuWrite(0x4017,0x40);
-        if (cart) cart->selectLegacyDemoRendering(id == ciphernes_compat::FollyPhase1 || id == ciphernes_compat::FollyPhase2);
+        if (cart) cart->selectLegacyDemoRendering(ciphernes_compat::usesFolly(id));
     }
     CIPHERNES_RomLoadDiagnostic lastLoadDiagnostic{};
     std::unique_ptr<NsfPlayer> nsf;
@@ -91,6 +98,14 @@ struct CIPHERNES_Handle {
     int powerOnRamProfile = CIPHERNES_RAM_POWER_AUTO;
 
     void initializePowerOnRam() {
+        // An archival oversized-MMC3 conversion assumes the reference
+        // emulator's cold CPU RAM fill. Preserve default strict and explicit
+        // RAM selections, and allow the guest to update RAM normally.
+        if (powerOnRamProfile == CIPHERNES_RAM_POWER_AUTO &&
+            activeProfile() == ciphernes_compat::RockmanMinusInfinityCold) {
+            bus.ram.fill(0xFFu);
+            return;
+        }
         if (powerOnRamProfile == CIPHERNES_RAM_POWER_ZERO ||
             (powerOnRamProfile == CIPHERNES_RAM_POWER_AUTO && cart &&
              cart->defaultsToZeroPowerOnRam())) {
@@ -133,7 +148,7 @@ CIPHERNES_API int ciphernes_get_api_version() {
 
 CIPHERNES_API const char* ciphernes_get_core_version_string() {
     // Keep stable for UI display and debugging.
-    return "CipherNES Core 0.4.0 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)";
+    return "CipherNES Core 0.4.1 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)";
 }
 
 static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_ptr<Cartridge>& c) {
@@ -142,13 +157,14 @@ static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_pt
     if (!c->imageValid()) return 0;
     c->setExpansionAudioSampleRate(h->audioSampleRate);
     h->nsf.reset();
-    if (ciphernes_compat::usesShenLongConversion(h->activeProfile()) || ciphernes_compat::isFighters97(h->activeProfile()) || ciphernes_compat::usesBoard15(h->activeProfile()) || h->activeProfile()==ciphernes_compat::BioSenshiM34 || h->activeProfile()==ciphernes_compat::JumpyDemo || ciphernes_compat::usesLogicalLast(h->activeProfile())) h->bus.ppu.clearAssistedDisplayMemory();
+    if (ciphernes_compat::usesShenLongConversion(h->activeProfile()) || ciphernes_compat::isFighters97(h->activeProfile()) || ciphernes_compat::usesBoard15(h->activeProfile()) || h->activeProfile()==ciphernes_compat::BioSenshiM34 || (h->activeProfile()==ciphernes_compat::JumpyDemo || h->activeProfile()==ciphernes_compat::LunarYearEarly) || ciphernes_compat::usesLogicalLast(h->activeProfile()) || ciphernes_compat::usesLegacyPongOam(h->activeProfile())) h->bus.ppu.clearAssistedDisplayMemory();
     h->cart = c;
     h->bus.insertCartridge(h->cart);
     // A new image must not read the replaced cartridge's cheat patches,
     // including during the initial reset-vector read. Hosts apply its own list after load.
     h->bus.clearPatches();
     h->romLoaded = true;
+    if (h->activeProfile()==ciphernes_compat::LunarYearEarly) h->bus.ppu.clearAssistedDisplayMemory();
     h->initializePowerOnRam();
     h->configureBootBanks();
     h->bus.reset(true);
@@ -179,7 +195,7 @@ CIPHERNES_API int ciphernes_load_rom(CIPHERNES_Handle* h, const char* nes_file_p
     // replacement cartridge. Without this, reloading the same ROM could read
     // the old .SAV before the old cartridge destructor had a chance to write it.
     ciphernes_flush_replaced_cartridge(h);
-    return ciphernes_install_cartridge(h, std::make_shared<Cartridge>(std::string(nes_file_path)));
+    return ciphernes_install_cartridge(h, std::make_shared<Cartridge>(std::string(nes_file_path),std::string(nes_file_path), h->compatibilityMode ? Cartridge::MetadataMode::Assisted : Cartridge::MetadataMode::Strict));
 }
 
 CIPHERNES_API int ciphernes_load_rom_image(CIPHERNES_Handle* h, const uint8_t* image_data, uint32_t image_bytes, const char* virtual_path) {
@@ -208,7 +224,7 @@ CIPHERNES_API int ciphernes_load_rom_image(CIPHERNES_Handle* h, const uint8_t* i
     char fdPath[64];
     std::snprintf(fdPath, sizeof(fdPath), "/proc/self/fd/%d", fd);
     ciphernes_flush_replaced_cartridge(h);
-    std::shared_ptr<Cartridge> c = std::make_shared<Cartridge>(std::string(fdPath), identity);
+    std::shared_ptr<Cartridge> c = std::make_shared<Cartridge>(std::string(fdPath), identity, h->compatibilityMode ? Cartridge::MetadataMode::Assisted : Cartridge::MetadataMode::Strict);
     ::close(fd);
     return ciphernes_install_cartridge(h, c);
 }
@@ -238,7 +254,7 @@ CIPHERNES_API void ciphernes_unload_rom(CIPHERNES_Handle* h) {
     if (!h) return;
     h->nsf.reset();
     if (h->cart) h->cart->flushSave();
-    if (ciphernes_compat::usesShenLongConversion(h->activeProfile()) || ciphernes_compat::isFighters97(h->activeProfile()) || ciphernes_compat::usesBoard15(h->activeProfile()) || h->activeProfile()==ciphernes_compat::BioSenshiM34 || h->activeProfile()==ciphernes_compat::JumpyDemo || ciphernes_compat::usesLogicalLast(h->activeProfile())) h->bus.ppu.clearAssistedDisplayMemory();
+    if (ciphernes_compat::usesShenLongConversion(h->activeProfile()) || ciphernes_compat::isFighters97(h->activeProfile()) || ciphernes_compat::usesBoard15(h->activeProfile()) || h->activeProfile()==ciphernes_compat::BioSenshiM34 || (h->activeProfile()==ciphernes_compat::JumpyDemo || h->activeProfile()==ciphernes_compat::LunarYearEarly) || ciphernes_compat::usesLogicalLast(h->activeProfile()) || ciphernes_compat::usesLegacyPongOam(h->activeProfile())) h->bus.ppu.clearAssistedDisplayMemory();
     h->cart.reset();
     h->bus.insertCartridge(std::shared_ptr<Cartridge>());
     h->romLoaded = false;
@@ -254,7 +270,9 @@ CIPHERNES_API void ciphernes_reset_soft(CIPHERNES_Handle* h) {
     // Preserve APU register state that survives the physical RESET line.
     h->bus.reset(false);
     if(h->activeProfile()==ciphernes_compat::MatrixzChess) h->initializeLegacyChess();
-    else if(h->activeProfile()==ciphernes_compat::JumpyDemo) h->bus.ppu.enableLegacyVideoWriter();
+    else if(ciphernes_compat::usesLegacyWriter(h->activeProfile())) h->bus.ppu.enableLegacyVideoWriter();
+    h->bus.ppu.setLegacyPreRenderOam(ciphernes_compat::usesLegacyPongOam(h->activeProfile()));
+    h->bus.ppu.setLegacyRightEdgeSpriteHit(ciphernes_compat::usesLegacyRightEdgeSpriteHit(h->activeProfile()));
 }
 
 CIPHERNES_API void ciphernes_reset_hard(CIPHERNES_Handle* h) {
@@ -270,6 +288,8 @@ CIPHERNES_API void ciphernes_reset_hard(CIPHERNES_Handle* h) {
         h->bus.beginGenieBoot(firmware.data());
     }
     // Approximate power cycle: initialize CPU SRAM and reset all devices.
+    // Opted-in early utility expects an initially blank logical display.
+    if (h->activeProfile()==ciphernes_compat::LunarYearEarly) h->bus.ppu.clearAssistedDisplayMemory();
     h->initializePowerOnRam();
     h->configureBootBanks();
     h->bus.reset(true);
@@ -281,7 +301,20 @@ CIPHERNES_API int ciphernes_active_compatibility_profile(const CIPHERNES_Handle*
 CIPHERNES_API int ciphernes_set_compatibility_mode(CIPHERNES_Handle* h, int on) {
     if (!h || (on != 0 && on != 1)) return 0;
     const auto old=h->activeProfile();
-    if (!on && (ciphernes_compat::usesShenLongConversion(old) || ciphernes_compat::isFighters97(old) || ciphernes_compat::usesBoard15(old) || old==ciphernes_compat::BioSenshiM34 || old==ciphernes_compat::JumpyDemo || ciphernes_compat::usesLogicalLast(old))) h->bus.ppu.clearAssistedDisplayMemory();
+    if (h->romLoaded && h->cart && !h->nsf && !h->cart->originalMetadataImage().empty()
+            && (on!=0)!=h->cart->metadataAssisted()) {
+        if (h->bus.genieSession) return 0;
+        // Rebuild complete mapper/PPU topology from retained exact original bytes.
+        // If the requested original topology cannot load, leave both mode and
+        // active cartridge unchanged; callers can unload then change preference.
+        h->cart->flushSave();
+        auto replacement=std::make_shared<Cartridge>(h->cart->originalMetadataImage(),h->cart->originalMetadataIdentity(),
+            on ? Cartridge::MetadataMode::Assisted : Cartridge::MetadataMode::Strict);
+        if (!replacement->imageValid()) { h->lastLoadDiagnostic=replacement->loadDiagnostic(); return 0; }
+        h->compatibilityMode=on!=0;
+        return ciphernes_install_cartridge(h,replacement);
+    }
+    if (!on && (ciphernes_compat::usesShenLongConversion(old) || ciphernes_compat::isFighters97(old) || ciphernes_compat::usesBoard15(old) || old==ciphernes_compat::BioSenshiM34 || (old==ciphernes_compat::JumpyDemo || old==ciphernes_compat::LunarYearEarly) || ciphernes_compat::usesLogicalLast(old) || ciphernes_compat::usesLegacyPongOam(old) || old==ciphernes_compat::KidDraculaLauncherGate || old==ciphernes_compat::FammyEmptyStartup)) h->bus.ppu.clearAssistedDisplayMemory();
     h->compatibilityMode = on != 0;
     if (old != h->activeProfile()) ciphernes_reset_hard(h);
     return 1;
@@ -524,6 +557,12 @@ CIPHERNES_API const uint32_t* ciphernes_get_framebuffer(CIPHERNES_Handle* h) {
     return h->bus.ppu.getFrame().data();
 }
 
+CIPHERNES_API uint32_t ciphernes_copy_accessory_lcd(CIPHERNES_Handle* h,uint16_t* pixels,uint32_t capacity,
+                                                   uint16_t* width,uint16_t* height,uint8_t* lit_led_mask) {
+    if(h && h->cart && !h->nsf)return h->cart->copyAccessoryLcd(pixels,capacity,width,height,lit_led_mask);
+    if(width)*width=0;if(height)*height=0;if(lit_led_mask)*lit_led_mask=0;return 0;
+}
+
 CIPHERNES_API void ciphernes_enable_composite_video(CIPHERNES_Handle* h, int enabled) {
     if (h) {
         h->bus.ppu.setCompositeCapture(enabled != 0);
@@ -703,6 +742,8 @@ CIPHERNES_API int ciphernes_load_state(CIPHERNES_Handle* h, const uint8_t* state
     if (p != end) return 0;
 
     if (ciphernes_compat::usesLegacyWriter(h->activeProfile())) {h->bus.ppu.enableLegacyVideoWriter();h->bus.ppu.restoreLegacyVideoWriter(legacy);}
+    h->bus.ppu.setLegacyPreRenderOam(ciphernes_compat::usesLegacyPongOam(h->activeProfile()));
+    h->bus.ppu.setLegacyRightEdgeSpriteHit(ciphernes_compat::usesLegacyRightEdgeSpriteHit(h->activeProfile()));
     (void)turbo; // reserved legacy host-control bit
     h->toastUntilUtcMs = toastUntil;
     h->toastText = toast;
@@ -743,7 +784,7 @@ CIPHERNES_API int ciphernes_validate_game_genie_boot_rom(const uint8_t* image,ui
     return validate_game_genie_boot_rom(image,size);
 }
 CIPHERNES_API int ciphernes_begin_game_genie_boot(CIPHERNES_Handle* h,const uint8_t* image,uint32_t size){
-    if(!h||!h->romLoaded||h->nsf||!h->cart||h->cart->isDiskSystem()||h->cart->trainerBootAddress()||!validate_game_genie_boot_rom(image,size))return 0;
+    if(!h||!h->romLoaded||h->nsf||!h->cart||h->cart->isDiskSystem()||h->cart->metadataAssisted()||h->cart->trainerBootAddress()||!validate_game_genie_boot_rom(image,size))return 0;
     if(!h->bus.beginGenieBoot(image+16))return 0;
     h->initializePowerOnRam();
     h->configureBootBanks();

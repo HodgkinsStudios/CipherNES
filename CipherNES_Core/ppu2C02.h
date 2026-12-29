@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <memory>
 #include <vector>
+#include "Vt03Video.h"
 
 class Cartridge;
 
@@ -35,6 +36,8 @@ public:
         tbl_name={}; tbl_palette=PowerOnPalette; oam={}; rebuildPaletteColorCache();
     }
     void enableLegacyVideoWriter() { legacyWriterEnabled=true; legacyWriter={}; }
+    void setLegacyPreRenderOam(bool enabled) { legacyPreRenderOam=enabled; }
+    void setLegacyRightEdgeSpriteHit(bool enabled) { legacyRightEdgeSpriteHit=enabled; }
     const LegacyVideoWriter& legacyVideoWriter()const { return legacyWriter; }
     void restoreLegacyVideoWriter(LegacyVideoWriter value) { legacyWriter=value; }
     void reset();
@@ -73,6 +76,8 @@ public:
 
 private:
     bool legacyWriterEnabled=false;
+    bool legacyPreRenderOam=false; // opt-in configuration, strict physical default
+    bool legacyRightEdgeSpriteHit=false; // opt-in, never stored in strict state
     LegacyVideoWriter legacyWriter;
     bool palTiming = false;
     bool dendyTiming = false;
@@ -86,6 +91,8 @@ private:
     bool cartridgeUsesPpuAddressBus = false;
     bool cartridgeHandlesExternalNametables = false;
     bool cartridgeUsesDynamicMirroring = false;
+    bool vt03Enabled=false;
+    vt03_video::State vt03;
     uint8_t cartridgeFixedMirroring = 1;
     // Predecoded CIRAM table mapping for cartridges whose mirroring is fixed.
     // Dynamic-mirroring mappers still take the exact runtime path.
@@ -314,7 +321,7 @@ private:
     void clockSpriteEvaluation(int16_t sl, bool sizeRose);
     void clockPpuDataBus(int16_t sl);
     void clockRenderingDataBus(int16_t sl);
-    uint8_t fetchExternalPpuBus(uint8_t fetchKind = 0);
+    uint8_t fetchExternalPpuBus(uint8_t fetchKind = 0,uint8_t* extraPlane=nullptr,uint8_t spriteAttr=0);
     uint16_t spritePatternAddress(uint8_t slot, int16_t sl, bool highPlane) const;
 
     uint8_t readOAM(uint8_t index) const;

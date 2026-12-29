@@ -7,9 +7,11 @@
 #include "sprite_shift_lanes.h"
 
 void PPU2C02::connectCartridge(const std::shared_ptr<Cartridge>& cart) {
-    legacyWriterEnabled=false; legacyWriter={};
+    legacyWriterEnabled=false; legacyWriter={}; legacyPreRenderOam=false; legacyRightEdgeSpriteHit=false;
     cartridge = cart;
     cartridgeRaw = cart.get();
+    vt03Enabled=cart&&cart->vt03Enabled();
+    if(vt03Enabled){vt03={};for(unsigned i=0;i<32;++i)vt03.cgram[i]=PowerOnPalette[i];}
     vsPpuModel = cart ? cart->vsPpuModel() : vs_ppu::Unknown;
     vsRgbTiming = cart && cart->isVsUniSystem();
     rebuildPaletteColorCache();
@@ -158,7 +160,7 @@ uint8_t PPU2C02::cpuReadOAMData() const {
 // ------------------------------------------------------------
 
 void PPU2C02::reset() {
-    legacyWriterEnabled=false; legacyWriter={};
+    legacyWriterEnabled=false; legacyWriter={}; legacyPreRenderOam=false; legacyRightEdgeSpriteHit=false;
     compositeFrameValid = false;
     compositePhase = 0;
     compositePixelsWritten = 0;
@@ -168,6 +170,7 @@ void PPU2C02::reset() {
     pending_mask_reg = 0x00;
     pending_mask_delay = 0x00;
     video_palette_pipeline.fill(0);
+    if(vt03Enabled)vt03.resetPipeline();
     status.reg = 0x00;
 
     oam_addr = 0x00;
@@ -569,8 +572,9 @@ uint8_t PPU2C02::ppuRead(uint16_t addr, bool readOnly) {
     }
 
     if (addr >= 0x3F00 && addr <= 0x3FFF) {
-        addr = mirrorPaletteAddr(addr);
-        uint8_t v = uint8_t((currentOpenBus() & 0xC0) | (tbl_palette[addr & 0x001F] & 0x3F));
+        uint8_t v=0;
+        if(vt03Enabled)v=uint8_t((currentOpenBus()&0xc0u)|vt03.read(uint8_t(addr)));
+        else {addr=mirrorPaletteAddr(addr);v=uint8_t((currentOpenBus() & 0xC0) | (tbl_palette[addr & 0x001F] & 0x3F));}
         // Greyscale
         if (mask.grayscale) v = uint8_t((v & 0xC0) | (v & 0x30));
         return v;
@@ -620,6 +624,7 @@ void PPU2C02::ppuWrite(uint16_t addr, uint8_t data) {
     }
 
     if (addr >= 0x3F00 && addr <= 0x3FFF) {
+        if(vt03Enabled){vt03.write(uint8_t(addr),data);return;}
         addr = mirrorPaletteAddr(addr);
         const uint8_t paletteAddr = uint8_t(addr & 0x001F);
         tbl_palette[paletteAddr] = uint8_t(data & 0x3F);
@@ -680,8 +685,10 @@ void PPU2C02::loadBackgroundShifters() {
     bg_shifter_pattern_lo = (bg_shifter_pattern_lo & 0xFF00) | bg_next_tile_lsb;
     bg_shifter_pattern_hi = (bg_shifter_pattern_hi & 0xFF00) | bg_next_tile_msb;
 
-    bg_shifter_attrib_lo = (bg_shifter_attrib_lo & 0xFF00) | ((bg_next_tile_attrib & 0x01) ? 0xFF : 0x00);
-    bg_shifter_attrib_hi = (bg_shifter_attrib_hi & 0xFF00) | ((bg_next_tile_attrib & 0x02) ? 0xFF : 0x00);
+    if(vt03Enabled){vt03.bg2=uint16_t((vt03.bg2&0xff00u)|vt03.next2);vt03.bg3=uint16_t((vt03.bg3&0xff00u)|vt03.next3);}
+    const uint8_t attr=(vt03Enabled&&(cartridgeRaw->vt03Control()&16u))?0u:bg_next_tile_attrib;
+    bg_shifter_attrib_lo = (bg_shifter_attrib_lo & 0xFF00) | ((attr & 0x01) ? 0xFF : 0x00);
+    bg_shifter_attrib_hi = (bg_shifter_attrib_hi & 0xFF00) | ((attr & 0x02) ? 0xFF : 0x00);
 }
 
 void PPU2C02::updateShifters(bool shiftSprites) {
@@ -691,12 +698,14 @@ void PPU2C02::updateShifters(bool shiftSprites) {
     bg_shifter_pattern_hi = uint16_t((bg_shifter_pattern_hi << 1) | 0x0001);
     bg_shifter_attrib_lo <<= 1;
     bg_shifter_attrib_hi <<= 1;
+    if(vt03Enabled){vt03.bg2<<=1;vt03.bg3<<=1;}
 
     // Sprite shifters/counters run only across visible fetch dots 2-256. The
     // caller already knows the dot range, avoiding two repeated range tests and
     // a redundant renderingEnabled() check in this per-dot hot path.
     if (!shiftSprites) return;
     const uint8_t activeSprites = std::min<uint8_t>(sprite_count, 8);
+    if(vt03Enabled)for(unsigned i=0;i<activeSprites;++i)if(!sprite_counter_counting[i]){vt03.spr2[i]<<=1;vt03.spr3[i]<<=1;}
     ciphernes_sprite_lanes::shift(sprite_shifter_pattern_lo, sprite_shifter_pattern_hi,
                                   sprite_x_counter, sprite_counter_counting, activeSprites);
 }
@@ -938,7 +947,7 @@ void PPU2C02::clockSpriteEvaluation(int16_t sl, bool sizeRose) {
         oam_read_buffer = secondary_oam[secondary_oam_addr];
 }
 
-uint8_t PPU2C02::fetchExternalPpuBus(uint8_t fetchKind) {
+uint8_t PPU2C02::fetchExternalPpuBus(uint8_t fetchKind,uint8_t* extraPlane,uint8_t spriteAttr) {
     // The memory sees the high six PPU address pins plus the low byte held by
     // the external 74LS373 latch.  The returned byte then appears on those
     // same low pins, which matters when ALE and /RD overlap.
@@ -949,7 +958,13 @@ uint8_t PPU2C02::fetchExternalPpuBus(uint8_t fetchKind) {
     if (cartridgeUsesFetchHooks && cartridge) {
         cartridge->beforePpuFetch(address, fetchKind, scanline, cycle, 0);
     }
-    const uint8_t data = ppuRead(address);
+    uint8_t data;
+    if(vt03Enabled&&address<0x2000u&&fetchKind>=3&&fetchKind<=6){
+        bool bg=fetchKind<=4;uint8_t attr=bg?bg_next_tile_attrib:spriteAttr;
+        const unsigned plane=(address>>3)&1u;
+        data=cartridgeRaw->vt03Pattern(address,fetchKind,attr,plane);
+        if(extraPlane)*extraPlane=(cartridgeRaw->vt03Control()&(bg?2u:4u))?cartridgeRaw->vt03Pattern(address,fetchKind,attr,plane+2u):0u;
+    }else{data=ppuRead(address);if(extraPlane)*extraPlane=0u;}
     CN_TRACE("PPU_FETCH", address, data, fetchKind, vram_addr.reg, tram_addr.reg, fine_x);
     if (cartridgeUsesFetchHooks && cartridge) {
         cartridge->afterPpuFetch(address, fetchKind, scanline, cycle, 0, data);
@@ -1033,14 +1048,14 @@ void PPU2C02::clockRenderingDataBus(int16_t sl) {
                     + (uint16_t(bg_next_tile_id) << 4) + vram_addr.fine_y);
                 break;
             case 5:
-                bg_next_tile_lsb = fetchExternalPpuBus(3);
+                bg_next_tile_lsb = fetchExternalPpuBus(3,vt03Enabled?&vt03.next2:nullptr);
                 break;
             case 6:
                 ppu_address_bus = uint16_t((control.pattern_background ? 0x1000 : 0x0000)
                     + (uint16_t(bg_next_tile_id) << 4) + vram_addr.fine_y + 8);
                 break;
             case 7:
-                bg_next_tile_msb = fetchExternalPpuBus(4);
+                bg_next_tile_msb = fetchExternalPpuBus(4,vt03Enabled?&vt03.next3:nullptr);
                 bg_pattern_fetch_valid = true;
                 incrementScrollX();
                 break;
@@ -1055,13 +1070,13 @@ void PPU2C02::clockRenderingDataBus(int16_t sl) {
         const bool qualifyRange = !palTiming && !dendyTiming && !vsRgbTiming;
         if ((qualifyRange && phase == 1) || (!qualifyRange && cycle == 257))
             sprite_size_latched_for_fetch = control.sprite_size;
-        const auto samplePattern = [&](uint8_t kind) -> uint8_t {
-            const uint8_t data = fetchExternalPpuBus(kind);
+        const auto samplePattern = [&](uint8_t kind,uint8_t* extra) -> uint8_t {
+            const uint8_t data = fetchExternalPpuBus(kind,extra,sprite_scanline[slot].attr);
             if (!qualifyRange) return data;
             const int row = int(uint8_t(sl == -1 ? preRenderLine() : sl))
                 - int(sprite_scanline[slot].y);
             const int lines = sprite_size_latched_for_fetch ? 16 : 8;
-            return row >= 0 && row < lines ? data : 0;
+            if(row>=0&&row<lines)return data;if(extra)*extra=0u;return 0u;
         };
         switch (phase) {
             case 0:
@@ -1076,16 +1091,17 @@ void PPU2C02::clockRenderingDataBus(int16_t sl) {
                 ppu_address_bus = spritePatternAddress(slot, sl, false);
                 break;
             case 5:
-                sprite_shifter_pattern_lo[slot] = samplePattern(5);
+                sprite_shifter_pattern_lo[slot] = samplePattern(5,vt03Enabled?&vt03.spr2[slot]:nullptr);
                 break;
             case 6:
                 ppu_address_bus = spritePatternAddress(slot, sl, true);
                 break;
             case 7:
-                sprite_shifter_pattern_hi[slot] = samplePattern(6);
+                sprite_shifter_pattern_hi[slot] = samplePattern(6,vt03Enabled?&vt03.spr3[slot]:nullptr);
                 if (sprite_scanline[slot].attr & 0x40) {
                     sprite_shifter_pattern_lo[slot] = reverseByte(sprite_shifter_pattern_lo[slot]);
                     sprite_shifter_pattern_hi[slot] = reverseByte(sprite_shifter_pattern_hi[slot]);
+                    if(vt03Enabled){vt03.spr2[slot]=reverseByte(vt03.spr2[slot]);vt03.spr3[slot]=reverseByte(vt03.spr3[slot]);}
                 }
                 break;
         }
@@ -1488,6 +1504,7 @@ void PPU2C02::clock() {
         // Clear sprite shifters
         sprite_shifter_pattern_lo.fill(0);
         sprite_shifter_pattern_hi.fill(0);
+        if(vt03Enabled){vt03.spr2.fill(0);vt03.spr3.fill(0);}
     }
     if (sl == -1 && cycle == 2) {
         status.vertical_blank = 0;
@@ -1500,7 +1517,7 @@ void PPU2C02::clock() {
     // On the NTSC 2C02, the eight pre-render refresh accesses can transfer
     // the selected OAM row into row zero. This is a different direction
     // from the forced-blanking row corruption handled later in clock().
-    if (sl == -1 && cycle >= 1 && cycle <= 8 && renderingEnabled()
+    if (!legacyPreRenderOam && sl == -1 && cycle >= 1 && cycle <= 8 && renderingEnabled()
         && !palTiming && !dendyTiming && !vsRgbTiming && (oam_addr & 0xF8)) {
         const unsigned col = unsigned(cycle - 1);
         oam[col] = oam[(oam_addr & 0xF8u) + col];
@@ -1531,9 +1548,12 @@ void PPU2C02::clock() {
             const bool palBorder = palTiming && (sl == 0 || x < 2 || x >= 254);
             const uint8_t tag = video_palette_pipeline[0];
             const bool sampled = (tag & 0x80u) != 0;
-            frame[size_t(sl) * 256 + size_t(x)] = palBorder ? 0xFF000000u :
+            if(vt03Enabled){
+                const uint16_t v=vt03.video[0];
+                frame[size_t(sl)*256+size_t(x)]=(v&0x1000u)?vt03_video::color(v):decodeOutputColor(v&63u,mask.reg,vsPpuModel,(palTiming||dendyTiming));
+            }else frame[size_t(sl) * 256 + size_t(x)] = palBorder ? 0xFF000000u :
                 (sampled ? decodeOutputColor(tag & 63, mask.reg, vsPpuModel, (palTiming || dendyTiming)) : palette_color_cache[tag]);
-            if (compositeCapture) {
+            if (compositeCapture&&!vt03Enabled) {
                 if (compositePixelsWritten == 0) compositeFrameValid = false;
                 ++compositePixelsWritten;
                 const uint8_t color = (sampled ? tag & 63 : tbl_palette[tag]) & (mask.grayscale ? 0x30 : 0x3f);
@@ -1543,6 +1563,7 @@ void PPU2C02::clock() {
         video_palette_pipeline[0] = video_palette_pipeline[1];
         video_palette_pipeline[1] = video_palette_pipeline[2];
         video_palette_pipeline[2] = 0;
+        if(vt03Enabled){vt03.video[0]=vt03.video[1];vt03.video[1]=vt03.video[2];vt03.video[2]=0;}
     }
     const bool visiblePixel = sl >= 0 && sl < 240 && cycle >= 1 && cycle <= 256;
     // On the RP2C02G, the vertical visibility transition after pre-render
@@ -1567,11 +1588,11 @@ void PPU2C02::clock() {
         // circuit sees the pre-shift inputs, not the post-shift video sample.
         if (mask.render_sprites && (cycle > 8 || mask.render_sprites_left)) {
             sprite_zero_being_rendered = sprite_count != 0 && !sprite_counter_counting[0]
-                && ((sprite_shifter_pattern_lo[0] | sprite_shifter_pattern_hi[0]) & 0x80);
+                && ((sprite_shifter_pattern_lo[0] | sprite_shifter_pattern_hi[0] | (vt03Enabled?(vt03.spr2[0]|vt03.spr3[0]):0u)) & 0x80);
             if (mask.render_background && !firstLineBgClosed && sprite_zero_hit_possible && sprite_zero_being_rendered
                 && !status.sprite_zero_hit && !sprite_zero_hit_pending && !sprite_zero_hit_pending2
                 && (cycle > 9 || (mask.render_background_left && mask.render_sprites_left))
-                && ((bg_shifter_pattern_lo | bg_shifter_pattern_hi) & (0x8000u >> fine_x))) {
+                && ((bg_shifter_pattern_lo | bg_shifter_pattern_hi | (vt03Enabled?(vt03.bg2|vt03.bg3):0u)) & (0x8000u >> fine_x))) {
 #ifdef CIPHERNES_DEBUG_SPRITE0
                 if (cycle >= 248) {
                     const uint16_t bit = uint16_t(0x8000u >> fine_x);
@@ -1593,6 +1614,7 @@ void PPU2C02::clock() {
             video_palette_pipeline[2] = forcedPalette
                 ? uint8_t(mirrorPaletteAddr(vram_addr.reg) & 0x1Fu)
                 : pixelPaletteAddress(0,0);
+            if(vt03Enabled)vt03.video[2]=vt03.sample(forcedPalette?uint8_t(vram_addr.reg):0u,(cartridgeRaw->vt03Control()&128u)!=0);
         }
     }
     applyPendingMask();
@@ -1619,6 +1641,7 @@ void PPU2C02::clock() {
             uint8_t p0 = (bg_shifter_pattern_lo & bit_mux) ? 1 : 0;
             uint8_t p1 = (bg_shifter_pattern_hi & bit_mux) ? 1 : 0;
             bg_pixel = (p1 << 1) | p0;
+            if(vt03Enabled){if(vt03.bg2&bit_mux)bg_pixel|=4u;if(vt03.bg3&bit_mux)bg_pixel|=8u;}
 
             uint8_t a0 = (bg_shifter_attrib_lo & bit_mux) ? 1 : 0;
             uint8_t a1 = (bg_shifter_attrib_hi & bit_mux) ? 1 : 0;
@@ -1640,7 +1663,7 @@ void PPU2C02::clock() {
                 // masked
             } else {
                 const uint8_t activeSprites = std::min<uint8_t>(sprite_count, 8);
-                if (activeSprites >= 4) {
+                if (activeSprites >= 4&&!vt03Enabled) {
                     unsigned eligible = ciphernes_sprite_lanes::eligible(
                         sprite_shifter_pattern_lo, sprite_shifter_pattern_hi,
                         sprite_counter_counting, activeSprites);
@@ -1663,7 +1686,8 @@ void PPU2C02::clock() {
                         if (sprite_scanline[i].y >= 240 || sprite_counter_counting[i]) continue;
                         const uint8_t p0 = (sprite_shifter_pattern_lo[i] & 0x80) ? 1 : 0;
                         const uint8_t p1 = (sprite_shifter_pattern_hi[i] & 0x80) ? 1 : 0;
-                        const uint8_t p = (p1 << 1) | p0;
+                        uint8_t p = (p1 << 1) | p0;
+                        if(vt03Enabled){if(vt03.spr2[i]&0x80u)p|=4u;if(vt03.spr3[i]&0x80u)p|=8u;}
                         if (!p) continue;
                         spr_pixel=p; spr_palette=(sprite_scanline[i].attr & 3u)+4;
                         spr_priority=(sprite_scanline[i].attr & 0x20u)?1:0;
@@ -1673,6 +1697,16 @@ void PPU2C02::clock() {
             }
         }
 
+        // Some old emulator-oriented previews place sprite zero's only
+        // nontransparent pixel at x=255. Hardware excludes this edge.
+        // Only explicitly selected opt-in profiles allow the *actual* final
+        // pixel coincidence, after the visible shifter sample. Do not force
+        // status for a transparent layer or another sprite.
+        if (cycle==256 && legacyRightEdgeSpriteHit && pixelMask.render_sprites && pixelMask.render_background
+            && sprite_zero_hit_possible && sprite_count && !sprite_counter_counting[0]
+            && ((sprite_shifter_pattern_lo[0] | sprite_shifter_pattern_hi[0]) & 0x80u)
+            && bg_pixel && !status.sprite_zero_hit && !sprite_zero_hit_pending && !sprite_zero_hit_pending2)
+            sprite_zero_hit_pending=true;
         uint8_t final_pixel = 0;
         uint8_t final_palette = 0;
 #ifdef CIPHERNES_DEBUG_PPU_BUS
@@ -1705,7 +1739,8 @@ void PPU2C02::clock() {
                 final_palette = bg_palette;
             }
         }
-        video_palette_pipeline[2] = pixelPaletteAddress(final_palette, final_pixel);
+        if(vt03Enabled){uint8_t mode=cartridgeRaw->vt03Control();bool sprite=final_palette>=4u;uint8_t index=vt03_video::select(sprite,final_palette&3u,final_pixel,(mode&6u)!=0);vt03.video[2]=vt03.sample(index,(mode&128u)!=0);}
+        else video_palette_pipeline[2] = pixelPaletteAddress(final_palette, final_pixel);
     }
 
     if ((mask.render_background || mask.render_sprites) && sl >= -1 && sl < 240) {
@@ -1789,7 +1824,7 @@ void PPU2C02::clock() {
             scanline = 0;
             odd_frame = !odd_frame;
             frame_complete = true;
-            compositeFrameValid = compositeCapture && compositePixelsWritten == 256*240;
+            compositeFrameValid = compositeCapture && !vt03Enabled && compositePixelsWritten == 256*240;
             compositePixelsWritten = 0;
 #ifdef CIPHERNES_DIAGNOSTIC_TRACE
             if (ciphernes_trace::active) {
@@ -1902,6 +1937,7 @@ void PPU2C02::saveState(std::vector<uint8_t>& out) const {
     write_pod(out, scanline);
     write_pod(out, cycle);
     write_bool(out, odd_frame);
+    if(vt03Enabled)vt03.save(out);
 
     // NOTE: framebuffer is derived; we don't store it to keep states smaller.
 }
@@ -2043,6 +2079,7 @@ bool PPU2C02::loadState(const uint8_t*& p, const uint8_t* end) {
     if (!read_pod(p,end,scanline)) return false;
     if (!read_pod(p,end,cycle)) return false;
     if (!read_bool(p,end,odd_frame)) return false;
+    if(vt03Enabled&&!vt03.load(p,end))return false;
     // This sub-frame latch is consumed before the host-visible frame boundary,
     // so it is intentionally reconstructed as inactive after loading a state.
     odd_frame_skip_pending = false;

@@ -2,11 +2,12 @@
 #include <cstddef>
 #include <cstdint>
 #include "image_identity.h"
+#include "archive_chip_layout.h"
 
 // Opt-in inaccuracies only. Numeric IDs are stable and namespace saved states.
 // ROM contents are never patched. Match the original complete input, not a filename.
 namespace ciphernes_compat {
-enum Id : uint8_t { None = 0, StarsSE = 1, FollyPhase1 = 2, FollyPhase2 = 3, MatrixzChess = 4, JumpyDemo = 5, TopSecretZh = 6, TopSecretZhAlt = 7, BioSenshiM34 = 8, SuborEducationM15 = 9, Fighters97Colour = 10, Fighters97Alt = 11, OdysseyM15 = 12, OdysseyAltM15 = 13, GoldMarsM15 = 14, ShenLongConv = 15, ShenLongConvB1 = 16 };
+enum Id : uint8_t { None = 0, StarsSE = 1, FollyPhase1 = 2, FollyPhase2 = 3, MatrixzChess = 4, JumpyDemo = 5, TopSecretZh = 6, TopSecretZhAlt = 7, BioSenshiM34 = 8, SuborEducationM15 = 9, Fighters97Colour = 10, Fighters97Alt = 11, OdysseyM15 = 12, OdysseyAltM15 = 13, GoldMarsM15 = 14, ShenLongConv = 15, ShenLongConvB1 = 16, Header17 = 17, Header18 = 18, Header19 = 19, Header20 = 20, Header21 = 21, Header22 = 22, Header23 = 23, Header24 = 24, Header25 = 25, Header26 = 26, Header27 = 27, Header28 = 28, Header29 = 29, Header30 = 30, Header31 = 31, Header32 = 32, Header33 = 33, Header34 = 34, Tec126LegacyLatch = 35, Archival36 = 36, Archival37 = 37, Archival38 = 38, Archival39 = 39, Archival40 = 40, Archival41 = 41, Archival42 = 42, Archival43 = 43, Archival44 = 44, Archival45 = 45, Archival46 = 46, Archival47 = 47, Archival48 = 48, Archival49 = 49, Archival50 = 50, Archival51 = 51, Archival52 = 52, Archival53 = 53, Archival54 = 54, Archival55 = 55, Archival56 = 56, Archival57 = 57, Archival58 = 58, Archival59 = 59, Archival60 = 60, Archival61 = 61, Archival62 = 62, Archival63 = 63, Archival64 = 64, Archival65 = 65, Archival66 = 66, Archival67 = 67, Archival68 = 68, Archival69 = 69, Archival70 = 70, Archival71 = 71, Archival72 = 72, Archival73 = 73, Archival74 = 74, Archival75 = 75, Archival76 = 76, Archival77 = 77, Archival78 = 78, Archival79 = 79, Archival80 = 80, PongR4 = 81, PongR4BW = 82, LunarYearEarly = 83, GliderMadHouse = 84, BlomquistIrqDemo = 85, VsMarioSetE = 86, VsMarioOperatorVariant = 87, ArchivedSuperHik8ChipOrder = 88, TwentyOneP1 = 89, TwentyOneP1Fixed = 90, TwentyOneP2 = 91, DatachTwoInOne = 92, GuardianLegendSaving = 93, ChiefPreview94 = 94, ChiefPreview95 = 95, ChiefPreview96 = 96, ChiefPreview97 = 97, ChiefPreview98 = 98, ChiefPreview99 = 99, ChiefPreview100 = 100, ChiefPreview101 = 101, ChiefPreview102 = 102, ChiefPreview103 = 103, ChiefPreview104 = 104, ChiefPreview105 = 105, ChiefPreview106 = 106, ChiefPreview107 = 107, ChiefPreview108 = 108, ChiefPreview109 = 109, ChiefPreview110 = 110, ChiefPreview111 = 111, ChiefPreview112 = 112, ChiefPreview113 = 113, ChiefPreview114 = 114, DrBlarioArchival = 115, ShenLongLegacyArchive = 116, RockmanMinusInfinityCold = 117, KidDraculaLauncherGate = 118, FammyEmptyStartup = 119, OneBusVt02Standard = 120, OneBusVt02121 = 121, OneBusVt02122 = 122, OneBusVt02123 = 123, OneBusVt02124 = 124, OneBusVt02125 = 125, OneBusVt02126 = 126, OneBusVt02127 = 127, OneBusVt02128 = 128, OneBusVt02129 = 129, OneBusVt02130 = 130, OneBusVt02131 = 131, OneBusVt02132 = 132, OneBusVt02133 = 133, OneBusVt02134 = 134, OneBusVt02135 = 135, OneBusVt02136 = 136, OneBusVt02137 = 137, OneBusVt03138 = 138, OneBusVt03139 = 139 };
 struct Entry { Id id; const char* title; const char* description; size_t bytes; const char* sha; };
 inline constexpr Entry entries[] = {
     {StarsSE, "Stars SE", "Inhibit the initial APU frame IRQ.", 40976,
@@ -40,13 +41,284 @@ inline constexpr Entry entries[] = {
     {ShenLongConv,"Dragon Ball: Shen Long no Nazo (mapper-16 conversion)","Map the supplied RAM helper and its two bank latches.",164368,
      "dfbe3985897881eed2f0fe8fda5125fa8e145af90b34e3b8c368d5c98dbd8109"},
     {ShenLongConvB1,"Dragon Ball: Shen Long no Nazo (alternate conversion)","Map the supplied RAM helper and its two bank latches.",268216,
-     "4521db550afe394a4fd1fb10fd5b15b9cac6e864952a243f79464c18723ca745"}
+     "4521db550afe394a4fd1fb10fd5b15b9cac6e864952a243f79464c18723ca745"},
+    {Header17, "126-in-1 (alternate archival header)", "Interpret the exact archival header as mapper 176 instead of 0; payload unchanged.", 196624, "60bcc458585a405aa1d006f2df24f3ebe94d10d693d4cf70b981f0cc14442b84"},
+    {Header18, "180-in-1 (SJ-0027)", "Interpret the exact archival header as mapper 176 instead of 0; payload unchanged.", 393232, "db994ece85a541e14bd6b4b0a41612fe9776b18e555f8773eab10916ffd8658c"},
+    {Header19, "Sonic 5 / Earthworm Jim 3 (2-in-1)", "Interpret the exact archival header as mapper 176 instead of 0; payload unchanged.", 1048592, "8c2e2a23648b820d6189ed1aeb98a7744ad7bcf0539f27b53ffefd03df508eae"},
+    {Header20, "Lion King 5 (3-in-1)", "Interpret the exact archival header as mapper 176 instead of 0; payload unchanged.", 1048592, "8125bc3a3e02adb769d01484cb1e53f061d93f130ce1cfa8441278bcb6f0c8d8"},
+    {Header21, "4-in-1 (FK23C8078)", "Interpret the exact archival header as mapper 176 instead of 0; payload unchanged.", 2097168, "f51f2a74f1b4b5cb0e02d10417cf65770d8beeadacc7e6f447460369faa36f09"},
+    {Header22, "Supergame 8-in-1 (KY8002)", "Interpret the exact archival header as mapper 176 instead of 0; payload unchanged.", 1048592, "21a43002445e70670a05587443cdea4c7d0f5304606a40eb1f13c8199357b44d"},
+    {Header23, "Mortal Kombat 30 Peoples (DH1043)", "Interpret the exact archival header as mapper 176 instead of 0; payload unchanged.", 2097168, "670c223a2ed8175bedbc2229adc0dd756670650fd121978f51803a123b2efca4"},
+    {Header24, "Shui Guo Li (alternate)", "Interpret the exact archival header as mapper 3 instead of decoded mapper 0; payload unchanged.", 65552, "ffb5a54c60be487d74a6bd1a2317ee76ca9cc2e79d4996428905496a5f38e221"},
+    {Header25, "Master Fighter II", "Interpret the exact archival header as mapper 189 instead of 2; payload unchanged.", 262160, "c42a6cd5dd88b4be9f76bcd222d5a31276211f480e02d71cf4cf6db9f1a2c974"},
+    {Header26, "Golden Card 6-in-1", "Interpret the exact archival header as mapper 215 instead of 217; payload unchanged.", 2097168, "3ac233b4dfe5f51837c0d855135b5130c97c818441e46d6687b1645d532f7a23"},
+    {Header27, "Cosmo Cop / Cyber Monster", "Interpret the exact archival header as mapper 150 instead of 243; payload unchanged.", 131088, "3ad6388994d89b8d42f93a79f2942161373dadb363f0bab69b3004ebd2b720e9"},
+    {Header28, "Tough Cop / Super Tough Cop", "Interpret the exact archival header as mapper 150 instead of 243; payload unchanged.", 131088, "b2bd3ac6a86ccf7fe4b0a4fcfcc2e75afe9b3df36da8daab9711cebf84f2d1ab"},
+    {Header29, "Poker III 5-in-1", "Interpret the exact archival header as mapper 150 instead of 243; payload unchanged.", 131088, "27007bb372a6b8c831e710bb2858d4bae4e4d86b3d05c3510f0ff011c697898f"},
+    {Header30, "9-in-1 (KY-9005)", "Interpret the exact archival header as mapper 260 instead of 176; payload unchanged.", 1048592, "57efec5dc49d2a0d93beb76b7635320ce592211e7b035984cba4cd2fa4cbbced"},
+    {Header31, "Aladdin II / Lion King (2-in-1)", "Interpret the exact archival header as mapper 260 instead of 4; payload unchanged.", 1048592, "11a17895f2443a7b654d8f0d188d635db234e25716c5193bb041a282c8ebfb7b"},
+    {Header32, "Boogerman / Flintstones (2-in-1)", "Interpret the exact archival header as mapper 260 instead of 4; payload unchanged.", 1048592, "c09eebf0bb48eeb086d86eb6436964bca5091d964c21550a80737020b72fb87f"},
+    {Header33, "Mortal Kombat / Super Aladdin (2-in-1)", "Interpret the exact archival header as mapper 260 instead of 4; payload unchanged.", 1048592, "0b0081fe3945e49600a9b30dafd911c4a8b66fa30961404afd4eac271caa55ce"},
+    {Header34, "Super 2-in-1 Soccer Game / Crazy Dance", "Interpret the exact archival header as mapper 178 instead of 0; payload unchanged.", 524304, "9fd0e83692e5372e2c87978a3b5dbfc23a7f671081f3ff0c9c3e4625750eaedd"},
+    {Tec126LegacyLatch,"PowerJoy 84-in-1 PJ-008 (legacy archival board)","Use the independently implemented legacy outer latch while WRAM-enable is clear; exact original payload unchanged.",3145744,"1c74160bcd68be0151913d1b66d0be233585967d9029023f999037ee3655346b"},
+    {Archival36,"10-in-1 Omake Game (FC Mobile) [b1]","Use documented mapper 176 outer-bank wiring with 128 KiB CHR RAM, Dendy timing; original payload unchanged.",2097168,"92a284e6ded7abb2325afc9be3809f99f3b2769977e50de9274b1cbf3c3fa95a"},
+    {Archival37,"4-in-1 Digital Adventure (Unl) [b1]","Interpret original NROM-labelled archive with mapper 176 outer-bank wiring and 512 KiB CHR ROM.",1048592,"93b378e0ba766ef122f561f5a9bd5f7a0248061f6f268d57029f9069782449b5"},
+    {Archival38,"6-in-1 (KY-6006) [p1][b1]","Interpret original NROM-labelled archive with mapper 176 outer-bank wiring and 512 KiB CHR ROM.",1048592,"c7546c2185ecd732c4e4721136b7f321b83fc65bcc7cbcb4c3d17e64f0e569ee"},
+    {Archival39,"6-in-1 (KY-6009) [p1][b1]","Interpret original NROM-labelled archive with mapper 176 outer-bank wiring and 512 KiB CHR ROM.",1048592,"8528e5b289008c00a3f207ca8e038632f6b224af26118f16facd63a16cd97291"},
+    {Archival40,"1997 Super HIK 4-in-1 (JY-052) [p1][!]","Use documented J.Y. mapper 281 256 KiB outer PRG/CHR wiring instead of legacy 90.",1048592,"2e7a7a0ce8aaac8a1f147c58553ad47d18cf5a10cc6da092be52adc6cd3ac2e8"},
+    {Archival41,"4-in-1 (K-3131GS, GN-45) [p1][!]","Use documented GN-45 mapper 366 address-latch wiring instead of legacy 205.",1048592,"6f79dcc1a53c99d733d0cc5f0f95d2b403cf5259430f97c3a8341eac5f7f2f2e"},
+    {Archival42,"4-in-1 (K-3131SS, GN-45) [p1][!]","Use documented GN-45 mapper 366 address-latch wiring instead of legacy 205.",1048592,"ca5ee49755e0bce413ca81b5473b6a14bb0c431b973c45e4293010678a79aa13"},
+    {Archival43,"BAPSACRSTRKCGTF (Demo Phase 1) (AKA B00daw's Folly) (PD)_1","Identical complete program and graphics as the historical Phase 1; restore its archived mirroring and existing two opt-in MMC5 accommodations.",1081360,"3cafbade1dcd14f328bc79df273089bc72b64532fdf132b6c317e9bdd5a68484"},
+    {Archival44,"BAPSACRSTRKCGTF (Demo Phase 2) (AKA B00daw's Folly) (PD)_1","Identical complete program and graphics as the historical Phase 2; restore its archived mirroring and existing two opt-in MMC5 accommodations.",1081360,"763fa92c21741b39a24330b536c9edcf1b5364f4961a94c91877f76b65031120"},
+    {Archival45,"Pegasus 5-in-1 (Golden Five) (Unl) [o1]","Use documented Pegasus mapper104 outer/inner latch wiring instead of declared AxROM.",1310768,"cc70020546b6a7aef07121ef0895b4b554a76262edb9316dc539a233a7e49606"},
+    {Archival46,"Pegasus 5-in-1 (Golden Five) (Unl)","Use documented Pegasus mapper104 outer/inner latch wiring instead of declared AxROM.",1310736,"ddba78d511e893d3020dca853597d118838c52ea7829243d5115966c5b0a000f"},
+    {Archival47,"Chong Wu Gao Da Zhan Ji (NJ088) (Ch)","Use documented mapper162 Waixing FS304 bank wiring instead of legacy mapper163, select Dendy timing.",1048592,"22ecb680bc70288dceef0bda36cb617acbee2d836c359760652c3c4d77ff2af5"},
+    {Archival48,"Adventures in the Magic Kingdom (U) [a1]","Restore exact historical MMC1 header for the unchanged complete program and graphics.",262160,"42c8172d49872998dee37d0272431f71038c4f4461d27d7165a47d24c8f7f9bf"},
+    {Archival49,"255-in-1 (Mapper 204) [p1]","Interpret catalogued mapper217 smaller address-latch chips with standard console metadata.",98320,"490fb86e4597d8181600e8a0cd062b5fbe9da9b605bb369170ef108afaa4b44c"},
+    {Archival50,"Dr Mario (PC10) [a1]","Interpret archive with the PlayChoice instruction ROM placed after the identical game-side CHR payload; original bytes preserved.",73744,"0a178cc6dfe9ead0f08271befc74a745a69544922f7beaed7e7984caffbd7beb"},
+    {Archival51,"4-in-1 Bensheng (BS-7083) [b1]","Documented Bensheng BS-5 address-latch board, mapper286.",262160,"c49bc87a6775a09d06569f2c46943eaacfd5b7178536ce39eb15574bd71fa97a"},
+    {Archival52,"4-in-1 Bensheng (BS-7090) [b1]","Documented Bensheng BS-5 address-latch board, mapper286.",262160,"dafa0e7bab7efcfbb724bf073543a09a99c7f73da031a1b121c57656b8a335b8"},
+    {Archival53,"4-in-1 Bensheng (BS-7092) [b1]","Documented Bensheng BS-5 address-latch board, mapper286.",262160,"9d2c583aaae3f2058c1aefa3508964389c8d16802d37c923fc0def7616265c4d"},
+    {Archival54,"3-in-1 (N068) [p1][b1]","Documented N068 A65AS mapper285 submapper0 bank latch.",524304,"4b803394df0acb0a0a9bea5616cd8886f681f4cd7e308f8164b4a51b378b321f"},
+    {Archival55,"4-in-1 (JY-066) [p1][b1]","Documented JY-066 mapper285 submapper1 bank latch.",524304,"96f899d02f4a2e93461368b6061c80b82b8a7ec1abc0df4d5415e2488025c9da"},
+    {Archival56,"4-in-1 (411120-C) [p1][b1]","Documented 411120-C mapper287 outer MMC3 latch.",1048592,"6ab732a77691c9c784b9bd5e76ccdbe0185296385c7134016f9250f6f7303096"},
+    {Archival57,"20-in-1 (Asder) [b1]","Documented Asder NTD-03 mapper290 address latch.",786448,"317f84780a84ff5d2a069f27ee40ab8ac9a334bf38f6c91e237e4b0bc7c889ff"},
+    {Archival58,"200-in-1 - Elfland (Unl) [b1]","Documented Elfland mapper261 address latch.",393232,"b61d2d5d458b1ae2c6607b081d38217c27f3ebab39a1866950dfa0033e9a663d"},
+    {Archival59,"46-in-1 (D1038) [p1][b1]","Documented D1038 mapper59 address latch and default jumper. Menu count depends on physical jumper selection.",196624,"e8ba027404f930285c269338496b5b6707d248f722126517ec5316b91199e3d3"},
+    {Archival60,"45-in-1 (JY-120A) (Unl) [b2]","Documented JY-120A mapper90 outer bank wiring; interpret existing complete-length 2 MiB PRG and 2 MiB CHR regions.",4194320,"7dd8d4a65394d52453dd7e2b364bfa589366ea46ef7ab67aebb6a913bf68209a"},
+    {Archival61,"190-in-1 [p1][b1]","Interpret exact archival body as its separately supplied verified BMC-190in1 cartridge layout, no original bytes changed.",196624,"8bab6b1c545f64c09b7aa9c84717d06c5bc97156ab5dfc831d1f6a5aa9fed49d"},
+    {Archival62,"1994 Super HIK 6-in-1 (EK-601) [p1][b1]","Interpret exact archival body as its separately supplied verified BMC-T-262 cartridge layout, no original bytes changed.",524304,"093c1f4ef7dd4e47dd7b6f810ad5eade5d10c4d604fed690598753fb63831083"},
+    {Archival63,"4-in-1 (D-010) [p1][b1]","Interpret exact archival body as its separately supplied verified BMC-T-262 cartridge layout, no original bytes changed.",524304,"fd819083bfbd9e04170b5112a757a11a1a98470141bd1a1a96614ba50d6da3b8"},
+    {Archival64,"4-in-1 1993 (CK-001) [b1]","Interpret exact archival body as its separately supplied verified BMC-8157 cartridge layout, no original bytes changed.",524304,"3989e218dd0d3f8666fe8bf38c9bc5eccc6b886f3042ff7a6f8d39d5cfe745a0"},
+    {Archival65,"4-in-1 [p1][b1]","Interpret exact archival body as its separately supplied verified BMC-T-262 cartridge layout, no original bytes changed.",524304,"3806de246a1bd62ffb4008b035e7c5e17381bcd1ed476d82a7885d788fb193ab"},
+    {Archival66,"64-in-1 Y2K [p1][b1]","Interpret exact archival body as its separately supplied verified BMC-64in1NoRepeat cartridge layout, no original bytes changed.",1572880,"c4fd32d901522155df9f61566617f723e7d4c9c9b693829e94bfe7a2a20b43c7"},
+    {Archival67,"65-in-1 (NT766) [p1][b1]","Interpret exact archival body as its separately supplied verified BMC-D1038 cartridge layout, no original bytes changed.",196624,"63e90c8146f96775b033be2cb44aa17a12f8d09a4b9be10fe810cc828f435f3d"},
+    {Archival68,"7-in-1 (M-022) [p1][b1]","Interpret exact archival body as its separately supplied verified BMC-830118C cartridge layout, no original bytes changed.",1048592,"e72359946e5a44657c5e5d475210f074b0203a94d9f1f36f80064cd947607e1e"},
+    {Archival69,"7-in-1 (NS03) [p1][b1]","Interpret exact archival body as its separately supplied verified BMC-12-IN-1 cartridge layout, no original bytes changed.",1048592,"ec23021d33966e82c9dc509a851d38b9af91be2d4caf66088dc3e902900343d3"},
+    {Archival70,"70-in-1 [p1][b1]","Interpret exact archival body as its separately supplied verified BMC-70in1 cartridge layout, no original bytes changed.",196624,"28d1866b6e64d104b595b0ec2952128792a6ce8d47669eb46369c09a71390471"},
+    {Archival71,"74-in-1 (NT886) [p1][b1]","Interpret exact archival body as its separately supplied verified BMC-D1038 cartridge layout, no original bytes changed.",196624,"5930b2478b6fa6d4566e009b9893d538e1c6f287e149356b0d5375b9ea1ca62a"},
+    {Archival72,"77-in-1 (NT141) [p1][b1]","Interpret exact archival body as its separately supplied verified BMC-D1038 cartridge layout, no original bytes changed.",196624,"05112278d7064ee7263538a89cea54c4c9b8295fe4d88db938d643825d588cf1"},
+    {Archival73,"8-in-1 (A-020) [p1][b1]","Interpret exact archival body as its separately supplied verified BMC-T-262 cartridge layout, no original bytes changed.",1048592,"bebb43bd1b42fbf3973b9a42e6ca7c2cdf4c16441737c4dba308014ec309dd8c"},
+    {Archival74,"800-in-1 [p1][b1]","Interpret exact archival body as its separately supplied verified BMC-70in1B cartridge layout, no original bytes changed.",524304,"e70a8841dd45e310a9bd2550ed039e8a479ea617b53aada2d00508ae2d76d837"},
+    {Archival75,"9-in-1 (KY-9005) [p1][b1]","Interpret exact archival body as its separately supplied verified BMC-FK23C cartridge layout, no original bytes changed.",1048592,"34843c677f362fdfb3e74f15d2bc7697bf535a6350da778fa6719f4eff7e95eb"},
+    {Archival76,"Super HIK 8-in-1 King Fighter (Unl) [b2]","Interpret exact archival body as its separately supplied verified BMC-SuperHIK8in1 cartridge layout, no original bytes changed.",3145744,"23f88cdc164c252ce17df252183489684cd8032adf15f014686852f81d043364"},
+    {Archival77,"Tetris Family 12-in-1 (GS-2013) [b1]","Interpret exact archival body as its separately supplied verified BMC-GS-2013 cartridge layout, no original bytes changed.",327696,"2c6b445cc06d31113a1cb81d314c61b4dfb82f089c3f40f47669e63e673274f8"},
+    {Archival78,"2-in-1 - Mortal Kombat VI + Mortal Kombat VII (NT-639) (Ch)","Interpret declared NROM archive using the independently catalogued NT-639 mapper291 board and original chip lengths.",786448,"3d9cdf592e89a883e92dc992e6d8e629a23f92ca653fcf7d22cd2c022bcbe3a8"},
+    {Archival79,"1993 Super HIK 300-in-1 (Anim Splash, protected, no rev)[p1][!].menu.nes","Display the intentional menu-only fragment with the documented mapper212 PCB latch and partial read bus. Absent PRG and CHR banks stay unmapped; no other game data is supplied.",24592,"f942a53f9f88f8a6eef2f8121ff4dc14d4b483d6c04180aaaca7225002de0305"},
+    {Archival80,"1997-in-1 (Anim Splash, no rev)[p1][!].menu.nes","Display the intentional menu-only fragment with the documented mapper212 PCB latch and partial read bus. Absent PRG and CHR banks stay unmapped; no other game data is supplied.",24592,"c00f0a7f3e9fcc3caebbff745242ee97beb7f499dcd22c6893c99c3a4737119d"},
+    {PongR4,"Escape From Pong R4 by Adam Gashlin (PD)","Omit the NTSC pre-render OAM row copy for this author-documented pre-hardware-fix revision, preserving the original guest ball sprite. Strict physical OAM behavior remains the default.",16400,"7e2c75791a51fc7abacbc57860ce6e94383eff60376c42e137824588446da333"},
+    {PongR4BW,"Escape From Pong R4bw by Adam Gashlin (PD)","Omit the NTSC pre-render OAM row copy for this author-documented pre-hardware-fix revision, preserving the original guest ball sprite. Strict physical OAM behavior remains the default.",16400,"9081d4f38a2d8a0e46eb0e99325f5a47e43a4499d23c815d27e570f43ca88c3f"},
+    {LunarYearEarly,"Wei Jing - Ji Suan Sheng Xiao (The Lunar Year Mascots of China) (V2009-04-12) (PD)","Support the earlier Lunar Year demo documented by the author as using an invalid vblank-end wait: permissive logical PPUDATA writes only for this exact image. Strict rendering remains default.",24592,"90dfcbb4f418933cb609dac48fcace5553463fd95bb7d7893e5a2944c6d5e747"},
+    {GliderMadHouse,"Glider Expansion - Mad House (PD)","Correct this exact complete archival mapper13 header to documented RET-CUFROM mapper29 (128 KiB PRG, 32 KiB CHR RAM, 8 KiB WRAM, fixed vertical). No payload changes.",131088,"752a05aeca46bd20340ad4b9f2e65380645276b83ebf9acf6a65e317f3551ec2"},
+    {BlomquistIrqDemo,"MMC3 IRQ Demo by Allan Blomquist (PD)","Use the original 2004 tutorial's deliberately nonphysical render-enabled scanline IRQ counter and latch semantics only for this exact instructional demo. Real MMC3 A12 behavior remains strict default.",16400,"e35ddec4457da43c617f3ddaf10fd07055730e9f68b6b23f27da8cf640fb5913"},
+    {VsMarioSetE,"Vs. Super Mario Bros. (set E rev 4)","Interpret the exact complete six-chip archival image as verified Vs. UniSystem mapper99 with RP2C04-0004 and 2 KiB shared RAM. No program or graphics changes.",49168,"95a9c2b6d1456f5b460fdb3d1a2908e438afa4e493b9aaded21647e6e06735c0"},
+    {VsMarioOperatorVariant,"Vs. Super Mario Bros. (operator variant)","Interpret the exact complete six-chip archival image as verified Vs. UniSystem mapper99 with RP2C04-0004 and 2 KiB shared RAM. No program or graphics changes.",49168,"3707175f2ad8cefb4d4f941d99d0ea67eb404e9f9866d54f38a6a533469aa206"},
+    {ArchivedSuperHik8ChipOrder,"Super 8-in-1 Fighting (mapper251 archival)","Use the exact verified BMC-SuperHIK8in1 board view with complete original PRG and one-to-one archived CHR chip order. No payload bytes supplied, omitted or duplicated.",3145744,"bde6bba6f1f937d12493b55226a7b07e38e283dbd382e5a3cbc84900193df949"},
+    {TwentyOneP1,"21-in-1 (p1 archival)","Correct exact incompatible mapper133 metadata to documented mapper225 address latch, complete PRG/CHR and PAL timing preserved.",196624,"c85bcc30f7848add954daed8e4126637d49cb85822c899a67b0d846a9fb1b613"},
+    {TwentyOneP1Fixed,"21-in-1 (p1 fixed archival)","Correct exact incompatible mapper133 metadata to documented mapper225 address latch, complete PRG/CHR and PAL timing preserved.",196624,"046208e0e9e431c9f9f9cdf13f2a39a2b95356a3ce76c6f7fb479a56ab2d2a2d"},
+    {TwentyOneP2,"21-in-1 (p2 archival)","Correct exact incompatible mapper133 metadata to documented mapper225 address latch, complete PRG/CHR and PAL timing preserved.",196624,"206b46e2124df05cb1b4961af3926a1b1a204bb37d981e7cca57ba0d24438836"},
+    {DatachTwoInOne,"2-in-1 Yuu Yuu + Dragon Ball Z (archival)","Select documented VRC4e mapper520 outer-bank wiring and explicit 8 KiB CHR-RAM for this exact complete 512 KiB archive. No payload changes or new peripheral data.",524304,"1549fa74e3cee85e6db76c99c2ea728397c5d4f23a0e0090fb0f13d2dc4dbce7"},
+    {GuardianLegendSaving,"The Guardian Legend (8-bit fan SRAM Saving Edition)","Populate the 8 KiB CHR-RAM and battery-backed 8 KiB save RAM required by the documented SRAM MMC3 conversion; original image bytes are preserved.",131088,"760da1a300c4fd797295841d37418b54110f5140831c62a913bbeee6cb569337"},
+    {ChiefPreview94, "About 8 Eyes", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"b20a0134fe5a53ccb2f39e902709f0461f0b568f701b3500924be028a8b2752e"},
+    {ChiefPreview95, "About Advanced Dungeons & Dragons - Heroes of the Lance", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"49a4cba970b77af0136e645cd5bc811a23434b27e44e39623509e8c412db4e9b"},
+    {ChiefPreview96, "About Adventures in the Magic Kingdom", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"2dd2303e8385ba3311e5991d0c99f4c30e0e9b63d0f54ef6cf5749dcfa6a4bfd"},
+    {ChiefPreview97, "About Adventures of Bayou Billy, The", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"dd50fea8119265d8aefb1ca56623cb3ae39e04ce63ebe0e23bb73321e82309ee"},
+    {ChiefPreview98, "About Armadillo", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"c051d31f451a38cd8ff3b5a06c8f0c920d86463bafd8bd7046167edb116fcb1b"},
+    {ChiefPreview99, "About Batman", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"f0729a83772e73ddf26621f23f95131d235130a6eb78502c44cbf9fb41f75473"},
+    {ChiefPreview100, "About Bio Senshi Dan - Increaser Tono Tatakai", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"096da7f2e58f9f769325af91dabf86020bbb64ebff95e883cd7a5a1ed8674e93"},
+    {ChiefPreview101, "About Blaster Master", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"61ba3e8abdd4f253c817d67e091ac67a3bd4551f4306fad31dc95115ccf3c728"},
+    {ChiefPreview102, "About Boulder Dash", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"9b8bff3d5a090b90250cb005d8d4e1ad28877479b6f98bb0fbdd87006a1f266d"},
+    {ChiefPreview103, "About Cool World", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"3d3e5f6e8c936e9cdfcee7de1d1ef239e4f826a08e908bf62a596ef22923902c"},
+    {ChiefPreview104, "About Doraemon", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"890494edbf148e2aaf2f6e7ead41426aee034ba277548a21d9751cb5ef46e3f0"},
+    {ChiefPreview105, "About Doraemon - Giga Zombie no Gyakushuu", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"affa1ba88081255f9f855d7326c4ea0e403d87ba65bd01e323bafcc6c12d91d8"},
+    {ChiefPreview106, "About Fire 'n Ice", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"1c116b25f1ca40868a67ed8b33a6f513c86a5a0479e9c99d3dcbf1f06809939a"},
+    {ChiefPreview107, "About Fuzzical Fighter", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"14552939b48004fa909c197b8e524035abfea1add0c9a38139f026886769b1ec"},
+    {ChiefPreview108, "About Go! Dizzy Go!", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"6e9c4b6712f1272e8f9f05b1afe72b0770a553af84c3d26bdade36dcf7f6a1aa"},
+    {ChiefPreview109, "About Hunt for Red October, The", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"a50bea55ac6d73f7d3f22bdd05592943641d3018272e940d780146aa690be48a"},
+    {ChiefPreview110, "About Kawa no Nushi Tsuri", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"192d843394377e679ca548deb888ccb503a6370e12be643a34a4913e9cca046e"},
+    {ChiefPreview111, "About Kyatto Ninden Teyandee", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"e862e6010fcaa2f99263a390436275a9d96455ef42b6db65458337e099fc4f86"},
+    {ChiefPreview112, "About Mirai Senshi - Lios", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"f8e6fdc7ed8588d8b432dcff8baa42fc6627504f9ab2e3d7c2d6a21c1d5d230d"},
+    {ChiefPreview113, "About Zoids Mokushiroku", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"96f79746c5466c07b306512d49b85aabd6dcf3e535ba2f383294022b5874743e"},
+    {ChiefPreview114, "Venus Senki Russian Intro by Chief-Net.ru, Rex O'Connor, Guyver", "Allow a real opaque sprite-zero/background coincidence at the final horizontal pixel, as permissive older emulators did; the NES hardware excludes x=255.",40976,"a49e3fd162cebf43e34b9732d3e6857df10a9ebf60f39eddc3e83b19a8eedbda"},
+    {DrBlarioArchival,"Dr. Blario (archival conversion)","Interpret the repeated original MMC1 program and graphics banks under MMC1 banking rather than the mismatched H3001 header; no original payload bytes are changed.",262160,"5008a89ac70392d4c030e30e87cf1e79004f2626ccd54e06087ca2f7c1f9a1df"},
+    {ShenLongLegacyArchive,"Dragon Ball - Shen Long no Nazo (archival legacy conversion)","Select the byte-identical known legacy conversion interpretation instead of the physical NES 2.0 mapper selection; preserve original image identity.",164368,"b448b799320007331fddac48e5de9615595fa92910f5d4ce384b49c947f8d818"},
+    {RockmanMinusInfinityCold,"Rockman 4 Minus Infinity v1.01 (oversized MMC3 conversion)","Use the all-FF cold CPU SRAM convention of the verified reference emulator with the existing oversized legacy mapper; physical MMC3 cannot address the entire image. Explicit RAM profile selection still takes precedence.",1048592,"46f22baf0211d197ab243faea58debd8766366823a8945d80a27cbc94bad5560"},
+    {KidDraculaLauncherGate,"Kid Dracula (Anniversary Collection, self-initializing archival variant)","Allow the documented compilation launcher's nonphysical VRC4 work RAM behavior. The original strict gate and register state are unchanged by default; this profile does not supply missing late-credit translation data.",393232,"6f3f483effe8f13ea496701e5fa88e46cf00284289b89130b48a74d4696dba99"},
+    {FammyEmptyStartup,"Souseiki Fammy ROM-QD utility (empty accessory)","Attach only the documented empty Fammy SRAM window for startup; no attached cartridge, alternate memory modes or copying implementation is claimed.",131000,"12d7ba32361b7476da84710ca2f986e2f94c48826246f94a91a21c262c11bba8"},
+    {OneBusVt02Standard,"200 in 1 Retro TV Game (VT02 separate console)","Use the separate documented VT02 standard shared-ROM 2bpp console address decoder; enhanced video, extra APU, and other devices are not implemented by this startup mode.",8388624,"a5b8cc46b78d47f44948df253c9c835ee28b5149f5f4ac74c1aa21b83bc176fa"},
+    {OneBusVt02121,"100-in-1 (D-CAT8 Console, v5.01.11-frd, BL 20041217) (Unl) [U][!] (separate VT02 mode)","Opt into the separate documented standard 2bpp OneBus console decoder for this exact supplied original; no enhanced SoC or complete-game assertion.",8388750,"5dc9d35da420c3235d8bc1a54392fabbb68e32ce7d485d02470fc644ee91e941"},
+    {OneBusVt02122,"100-in-1 Arcade Action II (AT-103) (Unl) [U][!] (separate VT02 mode)","Opt into the separate documented standard 2bpp OneBus console decoder for this exact supplied original; no enhanced SoC or complete-game assertion.",4194423,"d893e56ff169e75a74026b208039127a4f2ab5e41dabc8ea2df7e8994a8a85f8"},
+    {OneBusVt02123,"2011 Super HiK 105-in-1 Turbo Edition [U][!] (separate VT02 mode)","Opt into the separate documented standard 2bpp OneBus console decoder for this exact supplied original; no enhanced SoC or complete-game assertion.",8388676,"38f55e2d86323a5b7fbf17fe5c284ba4076f27fcc247c2565e64896fbeaeb61d"},
+    {OneBusVt02124,"2011 Super HiK 105-in-1 Turbo Edition [a1][U][!] (separate VT02 mode)","Opt into the separate documented standard 2bpp OneBus console decoder for this exact supplied original; no enhanced SoC or complete-game assertion.",8388722,"1218c09985abdd1393d397d4f9957e5dee73099791ddff6d07b1d8d41de8c6da"},
+    {OneBusVt02125,"777777-in-1 (8 bit Slim Station, NEWPXP-DVT22-A PCB) (Unl) [U][!] (separate VT02 mode)","Opt into the separate documented standard 2bpp OneBus console decoder for this exact supplied original; no enhanced SoC or complete-game assertion.",1048713,"9b595f33cb27bb136b5ecad7dee683ab6476a4a4f8cee957b0b38e630ff29be7"},
+    {OneBusVt02126,"999999-in-1 (8 bit Slim Station, NEWPXP-DVT22-A PCB) (Unl) [U][!] (separate VT02 mode)","Opt into the separate documented standard 2bpp OneBus console decoder for this exact supplied original; no enhanced SoC or complete-game assertion.",2097289,"28b0242ad46887c1d6418dfa4488fc4e216e3d95a91feeb36f876d35e0624196"},
+    {OneBusVt02127,"Power Joy Navigator 50-in-1 (Unl) [U][!] (separate VT02 mode)","Opt into the separate documented standard 2bpp OneBus console decoder for this exact supplied original; no enhanced SoC or complete-game assertion.",4194417,"3bcfd2906bc49580acce1e85fe1b336779be50d8ff301e2db84fe0a3f1e2da04"},
+    {OneBusVt02128,"Power Joy Supermax 30-in-1 (Unl) [U][!] (separate VT02 mode)","Opt into the separate documented standard 2bpp OneBus console decoder for this exact supplied original; no enhanced SoC or complete-game assertion.",4194416,"c3484a73fa91c227d0c9a2acd5a327400e34cd4f0c4425ae2b72a6200fcb970f"},
+    {OneBusVt02129,"Power Joy Supermax 60-in-1 (Unl) [U][!] (separate VT02 mode)","Opt into the separate documented standard 2bpp OneBus console decoder for this exact supplied original; no enhanced SoC or complete-game assertion.",4194416,"a70aae02e46373e84b9ac33c0211a762af4519b885c266844503eafd2bae3fd9"},
+    {OneBusVt02130,"100-in-1 Arcade Action II (AT-103) (Unl) [b1] (separate VT02 mode)","Opt into the separate documented standard 2bpp OneBus console decoder for this exact supplied original; no enhanced SoC or complete-game assertion.",4194320,"69d21913cf3b2d9effaaca0445e22f970de7b6ca0f3065286c04372dce630d8f"},
+    {OneBusVt02131,"2011 Super HiK 105-in-1 Turbo Edition [b1]_1_1_1 (separate VT02 mode)","Opt into the separate documented standard 2bpp OneBus console decoder for this exact supplied original; no enhanced SoC or complete-game assertion.",8388608,"eb72b193568a84dbb0a13c03a88b713a355a497428c40a76bfc8723f32707bcb"},
+    {OneBusVt02132,"138-in-1 CoolBaby (CoolBoy RS-5, PCB060-10009011V1.3) (Unl) [U][!] (separate VT02 mode)","Opt into the separate standard 2bpp decoder for this exact supplied original; no enhanced SoC or accessory/full-game assertion.",4194442,"1a8b3e345bce5ba98d164bd43abf4cb1860142f7a3ea1031152fda1c0b83afa0"},
+    {OneBusVt02133,"888888-in-1 [CoolBoy AEF-390 8bit Console, B8VPCBVer03 20130703 0401E2015897A] (Unl) [U][!] (separate VT02 mode)","Opt into the separate standard 2bpp decoder for this exact supplied original; no enhanced SoC or accessory/full-game assertion.",4194466,"2f35a63d89d9fb483defe5dfd5f6147154c0df76b67314e9ea99b97db3bf58f9"},
+    {OneBusVt02134,"DreamGEAR 101-in-1 (Unl) [U][!] (separate VT02 mode)","Opt into the separate standard 2bpp decoder for this exact supplied original; no enhanced SoC or accessory/full-game assertion.",4194408,"b4e123cb59a9d0d947d4da237f6cd5ebe94f0a52c425b4a42a89f62fefdfd762"},
+    {OneBusVt02135,"2-in-1 - Street Dance + Hit Mouse (Unl) [U][!] (separate VT02 mode)","Opt into the separate standard 2bpp decoder for this exact supplied original; no enhanced SoC or accessory/full-game assertion.",2097265,"361ca7e62ffff469de05bdada632b7bfb6074f0521f6b9740b4ac6cbba763849"},
+    {OneBusVt02136,"2-in-1 - Street Dance + Hit Mouse (Unl) [!] (separate VT02 mode)","Opt into the separate standard 2bpp decoder for this exact supplied original; no enhanced SoC or accessory/full-game assertion.",2097168,"3e9de7c02f152c52da5fe28daa4958ef1c6af99dd492f0d0a6563237dd9a0587"},
+    {OneBusVt02137,"Monkey King (China) (En) (Aftermarket) (Unl) (Waixing split-ROM mode)","Opt into the separate standard 2bpp decoder for this exact supplied original; no enhanced SoC or accessory/full-game assertion.",524304,"720700a0380d55d19d5d54588838029fc4a2c79b133fdec9fa465ba7fd35b960"},
+    {OneBusVt03138,"DreamGEAR 75-in-1 (Unl) [U][!] (separate VT03 4bpp mode)","Exact supplied separate VT03 platform 8-bit video bus with enhanced palette/planes; no full hardware fidelity or gameplay claim.",4194407,"5da6bddf4c4ac7466626283727d69db03ac0fcad2809a03b7d4038c7d1e80565"},
+    {OneBusVt03139,"Sports Game 69-in-1 (Unl) [U][!] (separate VT03 4bpp mode)","Exact supplied separate VT03 platform 8-bit video bus with enhanced palette/planes; no full hardware fidelity or gameplay claim.",4194409,"48e6dc443bb99d758a71169b5c6b766d4be1ff4442c14ac6d44fc00144927987"}
 };
+// Explicit, opt-in alternate metadata for byte-for-byte archival identities.
+struct MetadataEntry { Id id; uint8_t header[16]; bool instructionRomBeforeChr=false; };
+inline constexpr MetadataEntry metadataEntries[] = {
+    {Header17, {0x4e,0x45,0x53,0x1a,0x08,0x08,0x00,0xb0,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Header18, {0x4e,0x45,0x53,0x1a,0x10,0x10,0x00,0xb0,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Header19, {0x4e,0x45,0x53,0x1a,0x20,0x40,0x00,0xb0,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Header20, {0x4e,0x45,0x53,0x1a,0x20,0x40,0x00,0xb0,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Header21, {0x4e,0x45,0x53,0x1a,0x40,0x80,0x00,0xb0,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Header22, {0x4e,0x45,0x53,0x1a,0x20,0x40,0x00,0xb0,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Header23, {0x4e,0x45,0x53,0x1a,0x40,0x80,0x00,0xb0,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Header24, {0x4e,0x45,0x53,0x1a,0x02,0x04,0x30,0x04,0x69,0x73,0x6b,0x44,0x75,0x64,0x65,0x21}},
+    {Header25, {0x4e,0x45,0x53,0x1a,0x08,0x10,0xd0,0xb1,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Header26, {0x4e,0x45,0x53,0x1a,0x40,0x80,0x70,0xd0,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Header27, {0x4e,0x45,0x53,0x1a,0x04,0x08,0x61,0x90,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Header28, {0x4e,0x45,0x53,0x1a,0x04,0x08,0x61,0x90,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Header29, {0x4e,0x45,0x53,0x1a,0x04,0x08,0x60,0x90,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Header30, {0x4e,0x45,0x53,0x1a,0x20,0x40,0x40,0x08,0x01,0x00,0x07,0x00,0x00,0x00,0x00,0x00}},
+    {Header31, {0x4e,0x45,0x53,0x1a,0x20,0x40,0x40,0x08,0x01,0x00,0x07,0x00,0x00,0x00,0x00,0x00}},
+    {Header32, {0x4e,0x45,0x53,0x1a,0x20,0x40,0x40,0x08,0x01,0x00,0x07,0x00,0x00,0x00,0x00,0x00}},
+    {Header33, {0x4e,0x45,0x53,0x1a,0x20,0x40,0x40,0x08,0x01,0x00,0x07,0x00,0x00,0x00,0x00,0x00}},
+    {Header34, {0x4e,0x45,0x53,0x1a,0x20,0x00,0x20,0xb0,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    // Unchanged header selects an isolated compatibility-mode board model, not a ROM edit.
+    {Tec126LegacyLatch,{0x4e,0x45,0x53,0x1a,0x80,0x80,0xe1,0x70,0,0,0,0,0,0,0,0}},
+    {Archival36, {0x4e,0x45,0x53,0x1a,0x80,0x00,0x00,0xb8,0x00,0x00,0x00,0x0b,0x03,0x00,0x00,0x00}},
+    {Archival37, {0x4e,0x45,0x53,0x1a,0x20,0x40,0x00,0xb8,0x00,0x00,0x07,0x00,0x00,0x00,0x00,0x00}},
+    {Archival38, {0x4e,0x45,0x53,0x1a,0x20,0x40,0x00,0xb8,0x00,0x00,0x07,0x00,0x00,0x00,0x00,0x00}},
+    {Archival39, {0x4e,0x45,0x53,0x1a,0x20,0x40,0x00,0xb8,0x00,0x00,0x07,0x00,0x00,0x00,0x00,0x00}},
+    {Archival40, {0x4e,0x45,0x53,0x1a,0x20,0x40,0x90,0x18,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival41, {0x4e,0x45,0x53,0x1a,0x20,0x40,0xe0,0x68,0x01,0x00,0x07,0x00,0x00,0x00,0x00,0x00}},
+    {Archival42, {0x4e,0x45,0x53,0x1a,0x20,0x40,0xe0,0x68,0x01,0x00,0x07,0x00,0x00,0x00,0x00,0x00}},
+    {Archival43, {0x4e,0x45,0x53,0x1a,0x02,0x80,0x51,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival44, {0x4e,0x45,0x53,0x1a,0x02,0x80,0x51,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival45, {0x4e,0x45,0x53,0x1a,0x50,0x00,0x81,0x60,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival46, {0x4e,0x45,0x53,0x1a,0x50,0x00,0x81,0x60,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival47, {0x4e,0x45,0x53,0x1a,0x40,0x00,0x23,0xa0,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival48, {0x4e,0x45,0x53,0x1a,0x08,0x10,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival49, {0x4e,0x45,0x53,0x1a,0x04,0x04,0x91,0xd0,0x00,0x02,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival50, {0x4e,0x45,0x53,0x1a,0x02,0x04,0x10,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}, true},
+    {Archival51, {0x4e,0x45,0x53,0x1a,0x08,0x10,0xe1,0x18,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival52, {0x4e,0x45,0x53,0x1a,0x08,0x10,0xe1,0x18,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival53, {0x4e,0x45,0x53,0x1a,0x08,0x10,0xe1,0x18,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival54, {0x4e,0x45,0x53,0x1a,0x20,0x00,0xd0,0x18,0x01,0x00,0x00,0x07,0x00,0x00,0x00,0x00}},
+    {Archival55, {0x4e,0x45,0x53,0x1a,0x20,0x00,0xd0,0x18,0x11,0x00,0x00,0x07,0x00,0x00,0x00,0x00}},
+    {Archival56, {0x4e,0x45,0x53,0x1a,0x20,0x40,0xf0,0x18,0x01,0x00,0x07,0x00,0x00,0x00,0x00,0x00}},
+    {Archival57, {0x4e,0x45,0x53,0x1a,0x20,0x20,0x20,0x28,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival58, {0x4e,0x45,0x53,0x1a,0x10,0x10,0x50,0x08,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival59, {0x4e,0x45,0x53,0x1a,0x08,0x08,0xb0,0x30,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival60, {0x4e,0x45,0x53,0x1a,0x80,0x00,0xa0,0x58,0x00,0x10,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival61, {0x4e,0x45,0x53,0x1a,0x08,0x08,0xc0,0x28,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival62, {0x4e,0x45,0x53,0x1a,0x20,0x00,0x90,0x08,0x01,0x00,0x00,0x07,0x00,0x00,0x00,0x00}},
+    {Archival63, {0x4e,0x45,0x53,0x1a,0x20,0x00,0x90,0x08,0x01,0x00,0x00,0x07,0x00,0x00,0x00,0x00}},
+    {Archival64, {0x4e,0x45,0x53,0x1a,0x20,0x00,0x20,0xf8,0x00,0x00,0x00,0x07,0x00,0x00,0x00,0x00}},
+    {Archival65, {0x4e,0x45,0x53,0x1a,0x20,0x00,0x90,0x08,0x01,0x00,0x00,0x07,0x00,0x00,0x00,0x00}},
+    {Archival66, {0x4e,0x45,0x53,0x1a,0x40,0x40,0xa0,0x38,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival67, {0x4e,0x45,0x53,0x1a,0x08,0x08,0xb0,0x38,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival68, {0x4e,0x45,0x53,0x1a,0x20,0x40,0xc0,0x58,0x01,0x00,0x07,0x00,0x00,0x00,0x00,0x00}},
+    {Archival69, {0x4e,0x45,0x53,0x1a,0x20,0x40,0xb0,0x48,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival70, {0x4e,0x45,0x53,0x1a,0x08,0x08,0xc0,0xe8,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival71, {0x4e,0x45,0x53,0x1a,0x08,0x08,0xb0,0x38,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival72, {0x4e,0x45,0x53,0x1a,0x08,0x08,0xb0,0x38,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival73, {0x4e,0x45,0x53,0x1a,0x40,0x00,0x90,0x08,0x01,0x00,0x00,0x07,0x00,0x00,0x00,0x00}},
+    {Archival74, {0x4e,0x45,0x53,0x1a,0x20,0x00,0xc0,0xe8,0x00,0x00,0x00,0x07,0x00,0x00,0x00,0x00}},
+    {Archival75, {0x4e,0x45,0x53,0x1a,0x20,0x40,0x00,0xb8,0x00,0x00,0x07,0x00,0x00,0x00,0x00,0x00}},
+    {Archival76, {0x4e,0x45,0x53,0x1a,0x40,0x00,0xd0,0x28,0x00,0x10,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival77, {0x4e,0x45,0x53,0x1a,0x14,0x00,0xb1,0x18,0x01,0x00,0x00,0x07,0x00,0x00,0x00,0x00}},
+    {Archival78, {0x4e,0x45,0x53,0x1a,0x10,0x40,0x30,0x28,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival79, {0x4e,0x45,0x53,0x1a,0x01,0x01,0x40,0xd0,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {Archival80, {0x4e,0x45,0x53,0x1a,0x01,0x01,0x40,0xd0,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {GliderMadHouse, {0x4e,0x45,0x53,0x1a,0x08,0x00,0xd1,0x18,0x00,0x00,0x07,0x09,0x00,0x00,0x00,0x00}},
+    {BlomquistIrqDemo, {0x4e,0x45,0x53,0x1a,0x01,0x00,0x40,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {VsMarioOperatorVariant, {0x4e,0x45,0x53,0x1a,0x02,0x02,0x38,0x69,0x00,0x00,0x05,0x00,0x00,0x05,0x00,0x00}},
+    {ArchivedSuperHik8ChipOrder, {0x4e,0x45,0x53,0x1a,0x40,0x00,0xd0,0x28,0x00,0x10,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {TwentyOneP1, {0x4e,0x45,0x53,0x1a,0x08,0x08,0x10,0xe0,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {TwentyOneP1Fixed, {0x4e,0x45,0x53,0x1a,0x08,0x08,0x10,0xe0,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {TwentyOneP2, {0x4e,0x45,0x53,0x1a,0x08,0x08,0x10,0xe0,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {DatachTwoInOne, {0x4e,0x45,0x53,0x1a,0x20,0x00,0x80,0x08,0x02,0x00,0x00,0x07,0x00,0x00,0x00,0x00}},
+    {GuardianLegendSaving, {0x4e,0x45,0x53,0x1a,0x08,0x00,0x43,0x08,0x00,0x00,0x70,0x07,0x00,0x00,0x00,0x01}},
+    {DrBlarioArchival, {0x4e,0x45,0x53,0x1a,0x08,0x10,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {ShenLongLegacyArchive, {0x4e,0x45,0x53,0x1a,0x08,0x04,0x25,0x20,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+    {OneBusVt02Standard,{0x4e,0x45,0x53,0x1a,0,0,0,8,1,2,0,0,2,0,0,0}},
+    {OneBusVt02121,{0x4e,0x45,0x53,0x1a,0x0,0x0,0x0,0x8,0x1,0x2,0x0,0x0,0x2,0x0,0x0,0x0}},
+    {OneBusVt02122,{0x4e,0x45,0x53,0x1a,0x0,0x0,0x0,0x8,0x1,0x2,0x0,0x0,0x2,0x0,0x0,0x0}},
+    {OneBusVt02123,{0x4e,0x45,0x53,0x1a,0x0,0x0,0x0,0x8,0x1,0x2,0x0,0x0,0x2,0x0,0x0,0x0}},
+    {OneBusVt02124,{0x4e,0x45,0x53,0x1a,0x0,0x0,0x0,0x8,0x1,0x2,0x0,0x0,0x2,0x0,0x0,0x0}},
+    {OneBusVt02125,{0x4e,0x45,0x53,0x1a,0x0,0x0,0x0,0x8,0x1,0x2,0x0,0x0,0x2,0x0,0x0,0x0}},
+    {OneBusVt02126,{0x4e,0x45,0x53,0x1a,0x0,0x0,0x0,0x8,0x1,0x2,0x0,0x0,0x2,0x0,0x0,0x0}},
+    {OneBusVt02127,{0x4e,0x45,0x53,0x1a,0x0,0x0,0x0,0x8,0x1,0x2,0x0,0x0,0x2,0x0,0x0,0x0}},
+    {OneBusVt02128,{0x4e,0x45,0x53,0x1a,0x0,0x0,0x0,0x8,0x1,0x2,0x0,0x0,0x2,0x0,0x0,0x0}},
+    {OneBusVt02129,{0x4e,0x45,0x53,0x1a,0x0,0x0,0x0,0x8,0x1,0x2,0x0,0x0,0x2,0x0,0x0,0x0}},
+    {OneBusVt02130,{0x4e,0x45,0x53,0x1a,0x0,0x0,0x0,0x8,0x1,0x1,0x0,0x0,0x2,0x0,0x0,0x0}},
+    {OneBusVt02131,{0x4e,0x45,0x53,0x1a,0x0,0x0,0x0,0x8,0x1,0x2,0x0,0x0,0x2,0x0,0x0,0x0}},
+    {OneBusVt02132,{0x4e,0x45,0x53,0x1a,0x0,0x0,0x0,0x8,0x1,0x2,0x0,0x0,0x2,0x0,0x0,0x0}},
+    {OneBusVt02133,{0x4e,0x45,0x53,0x1a,0x0,0x0,0x0,0x8,0x1,0x2,0x0,0x0,0x2,0x0,0x0,0x0}},
+    {OneBusVt02134,{0x4e,0x45,0x53,0x1a,0x0,0x0,0x0,0x8,0x1,0x2,0x0,0x0,0x2,0x0,0x0,0x0}},
+    {OneBusVt02135,{0x4e,0x45,0x53,0x1a,0x0,0x0,0x0,0x8,0x1,0x0,0x0,0x0,0x2,0x0,0x0,0x0}},
+    {OneBusVt02136,{0x4e,0x45,0x53,0x1a,0x80,0x0,0x0,0x8,0x1,0x0,0x0,0x0,0x2,0x0,0x0,0x0}},
+    {OneBusVt02137,{0x4e,0x45,0x53,0x1a,0x10,0x20,0x0,0xb,0x11,0x0,0x0,0x0,0x0,0x6,0x0,0x1}},
+    {OneBusVt03138,{0x4e,0x45,0x53,0x1a,0,0,0,8,1,2,0,0,2,0,0,0}},
+    {OneBusVt03139,{0x4e,0x45,0x53,0x1a,0,0,0,8,1,2,0,0,2,0,0,0}},
+    {VsMarioSetE, {0x4e,0x45,0x53,0x1a,0x02,0x02,0x38,0x69,0x00,0x00,0x05,0x00,0x00,0x05,0x00,0x00}}
+};
+// Verified exact body aliases of separately supplied UNIF cartridge layouts.
+// These static recipes contain ONLY board metadata and chip lengths. All PRG/CHR
+// bytes come exclusively from the original exact-hash archival file.
+struct UnifRecipe {
+    Id id;
+    const char* board;
+    uint8_t mirroring, tv;
+    bool battery;
+    uint32_t prg[16], chr[16];
+    ciphernes_archive::ChipPermutation chrOrder{};
+};
+inline constexpr UnifRecipe unifRecipes[] = {
+    {Archival61,"BMC-190in1",5,255,false, {131072,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, {65536,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
+    {Archival62,"BMC-T-262",5,255,false, {524288,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
+    {Archival63,"BMC-T-262",5,255,false, {524288,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
+    {Archival64,"BMC-8157",5,0,false, {131072,131072,131072,131072,0,0,0,0,0,0,0,0,0,0,0,0}, {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
+    {Archival65,"BMC-T-262",5,255,false, {524288,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
+    {Archival66,"BMC-64in1NoRepeat",5,255,false, {1048576,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, {524288,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
+    {Archival67,"BMC-D1038",5,255,false, {131072,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, {65536,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
+    {Archival68,"BMC-830118C",5,255,false, {524288,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, {524288,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
+    {Archival69,"BMC-12-IN-1",5,255,false, {524288,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, {524288,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
+    {Archival70,"BMC-70in1",5,0,false, {131072,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, {65536,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
+    {Archival71,"BMC-D1038",5,255,false, {131072,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, {65536,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
+    {Archival72,"BMC-D1038",5,255,false, {131072,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, {65536,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
+    {Archival73,"BMC-T-262",5,255,false, {1048576,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
+    {Archival74,"BMC-70in1B",5,255,false, {524288,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
+    {Archival75,"BMC-FK23C",5,255,false, {524288,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, {524288,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
+    {Archival76,"BMC-SuperHIK8in1",5,0,false, {1048576,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, {2097152,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
+    {ArchivedSuperHik8ChipOrder,"BMC-SuperHIK8in1",5,0,false, {1048576,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, {2097152,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, {262144,8,{0,2,3,1,4,5,6,7}}},
+    {Archival77,"BMC-GS-2013",1,255,false, {262144,65536,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
+};
+inline const UnifRecipe* unifRecipe(uint8_t id) {
+    for (const auto& e:unifRecipes) if(e.id==id) return &e;
+    return nullptr;
+}
+inline const MetadataEntry* alternateHeader(uint8_t id) {
+    for (const auto& e : metadataEntries) if (e.id==id) return &e;
+    return nullptr;
+}
 inline bool usesShenLongConversion(uint8_t id) { return id==ShenLongConv || id==ShenLongConvB1; }
 inline bool usesBoard15(uint8_t id) { return id==SuborEducationM15 || id==OdysseyM15 || id==OdysseyAltM15 || id==GoldMarsM15; }
+inline bool isOneBusVt02(uint8_t id){return id>=OneBusVt02Standard&&id<=OneBusVt03139;}
+inline bool isVt03SportsBoard(uint8_t id){return id==OneBusVt03139;}
+inline bool isOneBusVt03(uint8_t id){return id==OneBusVt03138||id==OneBusVt03139;}
+inline bool isOneBusWaixing(uint8_t id){return id==OneBusVt02137;}
+inline bool isOneBusVt02Swapped(uint8_t id){return id==OneBusVt02128||id==OneBusVt02129;}
 inline bool isFighters97(uint8_t id) { return id==Fighters97Colour || id==Fighters97Alt; }
 inline bool usesLogicalLast(uint8_t id) { return id==TopSecretZh || id==TopSecretZhAlt; }
-inline bool usesLegacyWriter(uint8_t id) { return id==MatrixzChess || id==JumpyDemo; }
+inline bool usesFolly(uint8_t id) { return id==FollyPhase1 || id==FollyPhase2 || id==Archival43 || id==Archival44; }
+inline bool usesLegacyWriter(uint8_t id) { return id==MatrixzChess || id==JumpyDemo || id==LunarYearEarly; }
+inline bool usesLegacyPongOam(uint8_t id) { return id==PongR4 || id==PongR4BW; }
+inline bool usesLegacyRightEdgeSpriteHit(uint8_t id) { return id>=ChiefPreview94 && id<=ChiefPreview114; }
 inline Id identify(const uint8_t* p, size_t n) {
     if (!p) return None;
     std::string digest;

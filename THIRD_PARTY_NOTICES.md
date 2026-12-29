@@ -52,3 +52,7 @@ Game Music Emu was used as an independent playback comparison for the two multit
 ## Optional desktop appearance runtime
 
 The desktop frontend dynamically loads the host Cairo library for font rasterization and optionally host GIO to read the GNOME color-scheme setting. Neither library nor fonts are included in the CipherNES archives. The host system provides and licenses these components independently. CipherNES' desktop style and widget code is project source.
+
+## v0.4.1 verification references
+
+Independent comparison frames and behavior were obtained from [FCEUmm](https://github.com/libretro/libretro-fceumm) and publicly documented hardware references. No reference emulator binaries, source files, original ROMs, external firmware, recordings or captures are bundled. Historical RAINBOW cartridge documentation and source by [sgadrat](https://github.com/sgadrat/fceux) informed the independently implemented physical board and disconnected protocol. The VT02/VT03 address and palette model follows V.R. Technology data sheets and NESdev documentation; the fitted YUV phase/scale relation is credited to NewRisingSun and the [MAME VT PPU implementation](https://github.com/mamedev/mame/blob/master/src/devices/video/ppu2c0x_vt.cpp) (BSD-3-Clause source reference). Analog color is approximate; no MAME source file is distributed.

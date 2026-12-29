@@ -4,7 +4,7 @@
 
 ## Run a published binary
 
-Download the [Linux x86-64 release](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.0) and its `SHA256SUMS.txt`. To verify a downloaded archive, run `sha256sum CipherNES-v0.4.0-linux-x86_64.zip` (substitute the actual downloaded version) and compare the result with the corresponding checksum. Extract the verified archive, enter its directory and run `./run_ciphernes.sh`. No compiler is required. On Ubuntu 24.04 install `libsdl2-2.0-0`, `zlib1g` and optionally `libcairo2` for antialiased interface text and `libgtk-3-0t64` for the native chooser. For older distributions with incompatible system libraries, build locally.
+The current main branch is version 0.4.1 source only. For a pre-built package, download the existing [Linux x86-64 release](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.0) and its `SHA256SUMS.txt`. To verify a downloaded archive, run `sha256sum CipherNES-v0.4.0-linux-x86_64.zip` (substitute the actual downloaded version) and compare the result with the corresponding checksum. Extract the verified archive, enter its directory and run `./run_ciphernes.sh`. No compiler is required. On Ubuntu 24.04 install `libsdl2-2.0-0`, `zlib1g` and optionally `libcairo2` for antialiased interface text and `libgtk-3-0t64` for the native chooser. For older distributions with incompatible system libraries, build locally.
 
 ## Build from source
 
@@ -64,7 +64,7 @@ Run `CIPHERNES_JOBS=4 bash tests/build_all_regressions.sh` for the configured RO
 
 ## Release automation
 
-The version-specific release workflow for v0.4.0 builds the selected main commit on Ubuntu 24.04; the historical v0.3.7 and v0.3.8 workflows are retained. It validates the version and documentation, runs the ROM-free regressions, builds and packages the selected commit on Ubuntu 24.04 x86-64, and publishes Linux and source ZIPs with SHA-256 checksums. Existing releases or tags are not overwritten. On successful publication, the workflow marks v0.4.0 as a pre-release (not latest), preserving the previous stable release. If the target tag already exists, publication must be resolved manually without rewriting history. External ROM fixtures are not bundled or executed by public CI. The workflow itself reports hosted build and publication results; local preparation is not proof of CI success. See [verification history](VERIFICATION_HISTORY.md) for release checks. Local builds are not a substitute for the Ubuntu 24.04 CI package.
+The historical version-specific release workflow for v0.4.0 builds the selected main commit on Ubuntu 24.04; the historical v0.3.7 and v0.3.8 workflows are retained. It validates the version and documentation, runs the ROM-free regressions, builds and packages the selected commit on Ubuntu 24.04 x86-64, and publishes Linux and source ZIPs with SHA-256 checksums. Existing releases or tags are not overwritten. On successful publication, the workflow marks v0.4.0 as a pre-release (not latest), preserving the previous stable release. If the target tag already exists, publication must be resolved manually without rewriting history. External ROM fixtures are not bundled or executed by public CI. The workflow itself reports hosted build and publication results; local preparation is not proof of CI success. See [verification history](VERIFICATION_HISTORY.md) for release checks. Local builds are not a substitute for the Ubuntu 24.04 CI package.
 
 ## Source hygiene
 
@@ -143,3 +143,6 @@ Its embedded records describe historical startup evidence, not new results.
 ### Optional artwork pack support
 
 Artwork ZIP validation/import dynamically loads libarchive.so.13 and libxml2.so.2, in addition to the PNG/JPEG/WebP decoders. Install the corresponding runtime packages for your distribution (Ubuntu 24.04: libarchive13t64 and libxml2; older Ubuntu versions use libarchive13). No development headers or new link-time dependency are required. The emulator and individual artwork import remain usable without the pack-specific runtimes.
+
+
+The v0.4.1 source update does not create or run a release workflow. Build from source to test it; no new release artifact, tag or download is published.

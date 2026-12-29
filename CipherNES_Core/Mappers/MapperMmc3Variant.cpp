@@ -150,9 +150,14 @@ uint32_t MapperMmc3Variant::transformPrgPage(uint32_t page, uint8_t slot) const 
             page |= block * 0x10u;
             break;
         }
-        case 45:
-            page = (page & (0x3Fu ^ (exRegs[3] & 0x3Fu))) | exRegs[1];
+        case 45: {
+            // GA23C: inner/outer sources partition the selected address pins.
+            // Outer register #2 D6-D7 selects PRG A21-A22.
+            const uint32_t mask=0x3Fu ^ (exRegs[3] & 0x3Fu);
+            const uint32_t outer=uint32_t(exRegs[1]) | ((uint32_t(exRegs[2]) & 0xC0u) << 2);
+            page=(page & mask) | (outer & ~mask);
             break;
+        }
         case 37: {
             const uint8_t outer = exRegs[0] & 7u;
             // Q drives A17 and gates the MMC3 A16; BB=3 forces A16.
@@ -332,7 +337,12 @@ uint32_t MapperMmc3Variant::transformChrPage(uint32_t page, uint8_t slot) const 
             if (chrBanks) {
                 const uint8_t n = uint8_t(exRegs[2] & 0x0Fu);
                 const uint32_t mask = uint32_t(0xFFu >> (0x0Fu - n));
-                page = (page & mask) | exRegs[0] | (uint32_t(exRegs[2] & 0xF0u) << 4);
+                // Select which low address lines come from MMC3; the
+                // remaining lines come from the outer registers, not
+                // an overlapping OR of both sources. The traced F0/8E
+                // configuration distinguishes the two operations.
+                const uint32_t outer=uint32_t(exRegs[0]) | (uint32_t(exRegs[2] & 0xF0u) << 4);
+                page=(page & mask) | (outer & ~mask);
             }
             break;
         case 37:
@@ -418,6 +428,13 @@ uint32_t MapperMmc3Variant::mapChrPage(uint32_t page, uint32_t offset) const {
     // TQROM CHR A16 is chip select rather than an address bit. A17 is
     // not connected to its 64 KiB CHR-ROM chip either.
     if (mapperNumber == 119) page &= 0x3Fu;
+    if (mapperNumber == 45 && chrBanks) {
+        // The populated byte count is not an address decoder. Unwired upper
+        // pins are ignored; do not modulo-fold non-power-of-two chip lengths.
+        uint32_t pins=1; while (pins<count) pins<<=1;
+        page &= pins - 1u;
+        if (page>=count) return Mapper::CHR_OPEN_BUS;
+    }
     return (page % count) * 0x400u + offset;
 }
 
@@ -489,6 +506,11 @@ bool MapperMmc3Variant::cpuMapRead(uint16_t a, uint32_t& m) {
     uint32_t page = transformPrgPage(innerPrg(slot), slot);
     const uint32_t count = std::max<uint32_t>(1, uint32_t(prgBanks) * 2u);
     if (mapperNumber == 176 && page >= count) return false; // unpopulated ROM chip
+    if (mapperNumber == 45) {
+        uint32_t pins=1; while (pins<count) pins<<=1;
+        page &= pins - 1u;
+        if (page>=count) return false;
+    }
     m = (page % count) * 0x2000u + (a & 0x1FFFu);
     return true;
 }
@@ -744,7 +766,13 @@ bool MapperMmc3Variant::cpuMapWrite(uint16_t a, uint32_t& m, uint8_t d) {
         m = 0;
         return true;
     }
-    if (mapperNumber == 45 && a >= 0x6000u && a <= 0x7FFFu && !(exRegs[3] & 0x40u)) {
+    if (mapperNumber == 45 && (a & 0xF001u) == 0x6001u) {
+        // The separate reset decode works even while the sequential latch
+        // is locked. It resets outer registers only, not MMC3 IRQ state.
+        exRegs[0]=exRegs[1]=exRegs[3]=exIndex=0;
+        exRegs[2]=0x0Fu; m=0; return true;
+    }
+    if (mapperNumber == 45 && (a & 0xF001u) == 0x6000u && !(exRegs[3] & 0x40u)) {
         exRegs[exIndex] = d;
         exIndex = uint8_t((exIndex + 1u) & 3u);
         m = 0;

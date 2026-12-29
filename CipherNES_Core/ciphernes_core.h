@@ -185,6 +185,11 @@ CIPHERNES_API const char* ciphernes_get_vs_cabinet_sha256(CIPHERNES_Handle* h);
 // Video
 // Returns pointer to 256*240 ARGB32 pixels owned by the core (valid until destroy).
 CIPHERNES_API const uint32_t* ciphernes_get_framebuffer(CIPHERNES_Handle* h);
+// Optional cartridge-mounted display (separate from the NES PPU). Return
+// required RGB565 pixel count, 0 when no such accessory. A short/null
+// buffer is a size query; no pixels are copied. Physical LED mask is active-high.
+CIPHERNES_API uint32_t ciphernes_copy_accessory_lcd(CIPHERNES_Handle* h,uint16_t* pixels,uint32_t capacity,
+                                                   uint16_t* width,uint16_t* height,uint8_t* lit_led_mask);
 // Optional NTSC presentation; returns native RGB when unsupported or unavailable.
 CIPHERNES_API void ciphernes_enable_composite_video(CIPHERNES_Handle* h, int enabled);
 CIPHERNES_API const uint32_t* ciphernes_get_composite_framebuffer(CIPHERNES_Handle* h);

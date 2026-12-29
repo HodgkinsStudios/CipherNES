@@ -10,6 +10,48 @@ namespace {
 static uint8_t safeRead(const uint8_t* data, size_t bytes, size_t index) {
     return index < bytes ? data[index] : 0;
 }
+
+// Takumako OUJI media use deliberately misleading one-byte file lengths.
+// Physical disk data remains untouched: these lengths identify actual block
+// boundaries for gap/CRC expansion and removal, not guest data patches.
+// https://forums.nesdev.org/viewtopic.php?t=18777
+struct OujiLayout {
+    size_t dataOffset=0, dataBytes=0;
+    explicit operator bool() const {return dataBytes!=0;}
+};
+static bool isOujiInfo(const uint8_t* p,size_t n) {
+    return n>=56 && p[0]==1 && std::memcmp(p+1,"*NINTENDO-HVC*",14)==0 && std::memcmp(p+16,"OUJI",4)==0;
+}
+static bool isOujiMarker(const uint8_t* p,size_t n) {
+    return n>=16 && p[0]==3 && std::memcmp(p+3,"KYODAKLL",8)==0 && p[11]==0 && p[12]==0x20 && p[13]==1 && p[14]==0 && p[15]==0;
+}
+static OujiLayout detectOujiLayout(const uint8_t* p,size_t n) {
+    if(!isOujiInfo(p,n)||n<58||p[56]!=2)return {};
+    unsigned files=p[57],ordinal=0,markerCount=0;size_t i=58;
+    while(i+17<=n&&p[i]==3&&p[i+16]==4) {
+        ++ordinal;const size_t size=uint16_t(p[i+13])|(uint16_t(p[i+14])<<8);
+        if(isOujiMarker(p+i,n-i)&&++markerCount==3) {
+            const size_t actual=ordinal==files?0xc000u:ordinal==files+1u?0xe000u:0u;
+            const size_t data=i+17;
+            // Both documented original formats end in zero padding. Do not
+            // infer absent bytes or reinterpret another unknown disk shape.
+            if(actual && actual<=n-data && std::all_of(p+data+actual,p+n,[](uint8_t b){return b==0;}))
+                return {i+16,actual};
+            return {};
+        }
+        if(size>n-(i+17))return {};
+        i+=17+size;
+    }
+    return {};
+}
+// FwNES omits CRCs. CRC16/KERMIT over physical sync 0x80 and original block
+// bytes, little-endian result. Derived CRC framing is not ROM content.
+// https://www.nesdev.org/wiki/FDS_disk_format
+static uint16_t physicalBlockCrc(const uint8_t* p,size_t n) {
+    uint16_t crc=0;const auto add=[&](uint8_t b){crc^=b;for(unsigned i=0;i<8;++i)crc=(crc&1u)?uint16_t((crc>>1)^0x8408u):uint16_t(crc>>1);};
+    add(0x80);for(size_t i=0;i<n;++i)add(p[i]);return crc;
+}
+
 }
 
 // ---------------- FDS envelope ----------------
@@ -214,9 +256,15 @@ void Mapper020::resetAudio() {
     currentAudioLevel = 0;
 }
 
+void Mapper020::selectEmptyFammy(bool enable) {
+    if (enable && fammyRam.empty()) { fammyRam.assign(4096u,0); fammyControl=0; }
+    else if (!enable && !fammyRam.empty()) { fammyRam.clear(); fammyControl=0; }
+}
+
 void Mapper020::reset() { reset(true); }
 
 void Mapper020::reset(bool hardReset) {
+    fammyControl=0;
     irqReloadValue = 0;
     irqCounter = 0xFFFFu;
     irqEnabled = irqRepeatEnabled = timerIrqActive = false;
@@ -265,6 +313,7 @@ bool Mapper020::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 }
 
 bool Mapper020::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t) {
+    if (!fammyRam.empty()&&(fammyControl&0x10u)&&(addr&0x3fffu)<=0x1fffu) { mappedAddr=CHR_OPEN_BUS; return true; }
     addr &= 0x3FFFu;
     if (addr <= 0x1FFFu) { mappedAddr = addr; return true; }
     return false;
@@ -466,6 +515,13 @@ void Mapper020::writeAudioRegister(uint16_t addr, uint8_t value) {
 }
 
 bool Mapper020::cpuWriteDirect(uint16_t addr, uint8_t value) {
+    if (!fammyRam.empty()) {
+        if (addr>=0x4c00u&&addr<0x4e00u) { fammyControl=value; return true; }
+        if (addr>=0x5000u&&addr<0x6000u) { fammyRam[addr&0xfffu]=value;return true; }
+        // Board schematic IC2A disables writes into the disk interface
+        // except $5000-$7fff when register D4 is high. No cart is attached.
+        if ((fammyControl&0x10u)&&((addr>=0x4020u&&addr<=0x4092u)||addr>=0x8000u)) return true;
+    }
     if (addr < 0x4020u || addr > 0x4092u) return false;
     if ((!diskRegistersEnabled && addr >= 0x4024u && addr <= 0x4026u) ||
         (!soundRegistersEnabled && addr >= 0x4040u)) return true;
@@ -516,6 +572,7 @@ bool Mapper020::cpuWriteDirect(uint16_t addr, uint8_t value) {
 }
 
 bool Mapper020::cpuReadDirect(uint16_t addr, uint8_t& data) {
+    if (!fammyRam.empty()&&addr>=0x5000u&&addr<0x6000u) { data=fammyRam[addr&0xfffu];return true; }
     if (addr < 0x4020u || addr > 0x4092u) return false;
     if (soundRegistersEnabled && addr >= 0x4040u) {
         data = readAudioRegister(addr);
@@ -581,6 +638,7 @@ void Mapper020::ejectDisk() {
 }
 
 void Mapper020::addGaps(std::vector<uint8_t>& side, const uint8_t* source, size_t bytes) const {
+    const auto ouji=useQdFormat?OujiLayout{}:detectOujiLayout(source,bytes);
     side.insert(side.end(), 28300u / 8u, 0);
     for (size_t j=0; j<sideCapacity();) {
         const uint8_t blockType = safeRead(source, bytes, j);
@@ -600,11 +658,12 @@ void Mapper020::addGaps(std::vector<uint8_t>& side, const uint8_t* source, size_
                 if (side.size() < sideCapacity()) side.resize(sideCapacity(), 0);
                 return;
         }
+        if (ouji && j==ouji.dataOffset) blockLength=1u+ouji.dataBytes;
         if (useQdFormat) blockLength += 2;
         if (j + blockLength > bytes) break;
         side.push_back(0x80);
         side.insert(side.end(), source + j, source + j + blockLength);
-        if (!useQdFormat) { side.push_back(0x4D); side.push_back(0x62); }
+        if (!useQdFormat) { const uint16_t crc=ouji?physicalBlockCrc(source+j,blockLength):0x624du;side.push_back(uint8_t(crc));side.push_back(uint8_t(crc>>8)); }
         side.insert(side.end(), 976u / 8u, 0);
         j += blockLength;
     }
@@ -612,7 +671,7 @@ void Mapper020::addGaps(std::vector<uint8_t>& side, const uint8_t* source, size_
 }
 
 bool Mapper020::loadImage(const std::vector<uint8_t>& rawImage) {
-    diskSides.clear();
+    diskSides.clear();oujiPhysicalDataBytes.clear();
     if (rawImage.empty()) return false;
     imageHadHeader = rawImage.size() >= 16u && std::memcmp(rawImage.data(), "FDS\x1A", 4) == 0;
     size_t offset = imageHadHeader ? 16u : 0u;
@@ -624,7 +683,9 @@ bool Mapper020::loadImage(const std::vector<uint8_t>& rawImage) {
 
     for (size_t i=0;i<count;i++) {
         diskSides.push_back(std::vector<uint8_t>());
-        addGaps(diskSides.back(), rawImage.data() + offset + i * sideCapacity(), sideCapacity());
+        const auto* source=rawImage.data()+offset+i*sideCapacity();
+        oujiPhysicalDataBytes.push_back(useQdFormat?0:detectOujiLayout(source,sideCapacity()).dataBytes);
+        addGaps(diskSides.back(),source,sideCapacity());
     }
     return !diskSides.empty();
 }
@@ -642,6 +703,9 @@ std::vector<uint8_t> Mapper020::rebuildImage() const {
         bool inGap = true;
         size_t i=0;
         uint32_t fileSize=0;
+        bool oujiInfo=false;unsigned fileCount=0,ordinal=0,markerCount=0;
+        const size_t knownLength=s<oujiPhysicalDataBytes.size()?oujiPhysicalDataBytes[s]:0u;
+        bool longBlockSeen=false;
         while (i < side.size()) {
             if (inGap) {
                 if (side[i] == 0x80) inGap = false;
@@ -650,11 +714,19 @@ std::vector<uint8_t> Mapper020::rebuildImage() const {
             }
             size_t blockLength=1;
             switch (side[i]) {
-                case 1: blockLength=56; break;
-                case 2: blockLength=2; break;
+                case 1: blockLength=56;oujiInfo=!useQdFormat&&isOujiInfo(side.data()+i,side.size()-i);break;
+                case 2: blockLength=2;if(i+1<side.size())fileCount=side[i+1];break;
                 case 3:
                     blockLength=16;
                     if (i+14 < side.size()) fileSize=uint32_t(side[i+13]) | (uint32_t(side[i+14])<<8);
+                    ++ordinal;
+                    if(oujiInfo&&isOujiMarker(side.data()+i,side.size()-i)&&++markerCount==3) {
+                        const uint32_t actual=ordinal==fileCount?0xc000u:ordinal==fileCount+1u?0xe000u:0u;
+                        // Require an intact physical block and sync marker at
+                        // following data start, instead of guessing a size.
+                        const size_t data=i+16+2+976u/8u;
+                        if(knownLength && actual==knownLength && data+2<=side.size() && side[data]==0x80 && side[data+1]==4 && actual<=side.size()-(data+2)) {fileSize=actual;longBlockSeen=true;}
+                    }
                     break;
                 case 4: blockLength=1u+fileSize; break;
                 default:
@@ -671,6 +743,10 @@ std::vector<uint8_t> Mapper020::rebuildImage() const {
             if (!useQdFormat) i = std::min(side.size(), i+2u);
             inGap=true;
         }
+        // If writes corrupt the known structural header so the physical
+        // length cannot be represented safely in fwNES, retain in-memory
+        // state and never truncate/overwrite an existing sidecar.
+        if(knownLength && !longBlockSeen)return {};
         ++sideIndex;
         out.resize((imageHadHeader ? 16u : 0u) + sideIndex * sideCapacity(), 0);
     }
@@ -680,8 +756,9 @@ std::vector<uint8_t> Mapper020::rebuildImage() const {
 void Mapper020::flushPersistentData() {
     if (!diskDirty || savePath.empty() || diskSides.empty()) return;
     const std::vector<uint8_t> data = rebuildImage();
+    if (data.empty()) return;
     std::ofstream out(savePath.c_str(), std::ios::binary | std::ios::trunc);
-    if (!out || data.empty()) return;
+    if (!out) return;
     out.write(reinterpret_cast<const char*>(data.data()), std::streamsize(data.size()));
     if (out) diskDirty = false;
 }
@@ -689,6 +766,7 @@ void Mapper020::flushPersistentData() {
 std::string Mapper020::debugText() const {
     std::ostringstream ss;
     ss << "Mapper 20 / FDS\n";
+    if (!fammyRam.empty()) ss << "Souseiki Fammy empty startup board; LED=" << bool(fammyControl&0x80u) << " control=" << unsigned(fammyControl) << ((fammyControl&0x6fu)?" (alternate mapping unsupported)":"") << "\n";
     ss << "Disk: ";
     if (diskNumber == NoDiskInserted) ss << "ejected";
     else ss << (diskNumber + 1u) << '/' << diskSides.size() << " pos=" << diskPosition;
@@ -723,14 +801,21 @@ void Mapper020::saveState(std::vector<uint8_t>& out) const {
     write_bool(out,waveWriteEnabled); write_bool(out,disableEnvelopes); write_bool(out,haltWaveform);
     write_u8(out,masterVolume); write_u16(out,waveOverflowCounter); write_u8(out,wavePosition);
     write_u8(out,currentAudioLevel); volume.save(out); mod.save(out);
+    if (!fammyRam.empty()) { write_u8(out,fammyControl); write_vec(out,fammyRam); }
 }
 
 bool Mapper020::loadState(const uint8_t*& p, const uint8_t* end) {
     using namespace ciphernes_state;
     uint32_t version=0,count=0;
     if(!read_u32(p,end,version) || version<1u || version>saveStateVersion()) return false;
+    // Previous states for this uncommon format contained an artificial gap
+    // inside the long data block and incompatible head offsets. Refuse only
+    // those stale states rather than misinterpret original bytes.
+    if ((!fammyRam.empty())!=(version==4u)) return false;
+    if(hasLongPhysicalBlock() && version!=3u&&version!=4u)return false;
     if(!read_bool(p,end,useQdFormat)||!read_bool(p,end,imageHadHeader)||!read_bool(p,end,diskDirty)||!read_u32(p,end,count)) return false;
     if(count>256u) return false;
+    if(hasLongPhysicalBlock()&&count!=oujiPhysicalDataBytes.size())return false;
     diskSides.resize(count);
     for(uint32_t i=0;i<count;i++) if(!read_vec(p,end,diskSides[i])) return false;
 
@@ -751,6 +836,11 @@ bool Mapper020::loadState(const uint8_t*& p, const uint8_t* end) {
        !read_u8(p,end,masterVolume)||!read_u16(p,end,waveOverflowCounter)||!read_u8(p,end,wavePosition)||
        !read_u8(p,end,currentAudioLevel)||!volume.load(p,end)||!mod.load(p,end)) return false;
 
+    if (version==4u) {
+        uint8_t reg;std::vector<uint8_t> ram;
+        if (!read_u8(p,end,reg)||!read_vec(p,end,ram)||ram.size()!=4096u)return false;
+        fammyControl=reg;fammyRam.swap(ram);
+    }
     if(diskNumber!=NoDiskInserted && diskNumber>=diskSides.size()) diskNumber=NoDiskInserted;
     if(diskNumber!=NoDiskInserted && diskPosition>=diskSides[diskNumber].size()) diskPosition=0;
     return true;

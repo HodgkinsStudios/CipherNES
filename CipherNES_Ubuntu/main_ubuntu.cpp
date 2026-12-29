@@ -83,7 +83,7 @@ const int MENU_ITEM_H = 28;
 
 const char* PLATFORM_DISPLAY_NAME = "Ubuntu";
 const char* PLATFORM_WINDOW_TITLE = "CipherNES";
-constexpr char ABOUT_VERSION[] = "Version 0.4.0";
+constexpr char ABOUT_VERSION[] = "Version 0.4.1";
 const char* PLATFORM_SDL_MAPPING_TAG = "Linux";
 
 enum CommandId {
@@ -3002,7 +3002,9 @@ void App::dispatchCommand(int command) {
         case CMD_UI_COMPATIBILITY: {
             if(tasMode!=TAS_IDLE){toast("STOP TAS FIRST");break;}
             auto old=ciphernes_active_compatibility_profile(core);
-            ciphernes_set_compatibility_mode(core,!ciphernes_get_compatibility_mode(core));
+            if(!ciphernes_set_compatibility_mode(core,!ciphernes_get_compatibility_mode(core))){
+                toast("CLOSE ROM BEFORE CHANGING COMPATIBILITY");break;
+            }
             if(old!=ciphernes_active_compatibility_profile(core)){
                 clearRewindHistory();resetAudioQueue(!paused);syncArcade();updateTasMenuState();
                 toast("COMPATIBILITY CHANGED: GAME RESTARTED");
@@ -4875,7 +4877,7 @@ int App::runControllerSelfTest() {
 
 int validateCore(const std::string& rom, int frames, bool benchmark,
                  const std::string& barcode=std::string(), int barcodeFrame=0, int mmc3Profile=-1,
-                 const std::string& captureOutput=std::string()) {
+                 const std::string& captureOutput=std::string(), bool captureAccessory=false) {
     std::cout << ciphernes_get_core_version_string() << "\nAPI version: " << ciphernes_get_api_version() << "\n";
     if (ciphernes_get_api_version() != CIPHERNES_API_VERSION) { std::cerr << "Core/header API mismatch\n"; return 2; }
     CIPHERNES_Handle* core = ciphernes_create(); if (!core) return 3;
@@ -4996,7 +4998,21 @@ int validateCore(const std::string& rom, int frames, bool benchmark,
         ciphernes_destroy(core);return captureOutput.empty()&&clocks>0&&emittedAudioSamples>0?0:5;
     }
     const uint32_t* frame = ciphernes_get_framebuffer(core); uint32_t frameCrc = crc32(frame, NES_W * NES_H * 4u);
-    const bool captureOk = captureOutput.empty() || writePng(captureOutput, presentationFrame(core), NES_W, NES_H);
+    bool captureOk=captureOutput.empty();
+    if(!captureOutput.empty()&&!captureAccessory)captureOk=writePng(captureOutput,presentationFrame(core),NES_W,NES_H);
+    if(!captureOutput.empty()&&captureAccessory){
+        uint16_t w=0,h=0;uint8_t ledMask=0;
+        const uint32_t n=ciphernes_copy_accessory_lcd(core,nullptr,0,&w,&h,&ledMask);
+        if(n&&n==uint32_t(w)*h){
+            std::vector<uint16_t> rgb(n);std::vector<uint32_t> argb(n);
+            if(ciphernes_copy_accessory_lcd(core,rgb.data(),n,&w,&h,&ledMask)==n){
+                for(uint32_t i=0;i<n;++i){const unsigned r=(rgb[i]>>11)&31u,g=(rgb[i]>>5)&63u,b=rgb[i]&31u;
+                    argb[i]=0xff000000u|(((r<<3)|(r>>2))<<16)|(((g<<2)|(g>>4))<<8)|((b<<3)|(b>>2));}
+                captureOk=writePng(captureOutput,argb.data(),w,h);
+            }
+            std::cout<<"Accessory LCD: "<<w<<"x"<<h<<", active LED mask "<<unsigned(ledMask)<<"\n";
+        }else std::cerr<<"No cartridge-mounted LCD is available.\n";
+    }
     std::vector<uint32_t> distinct(frame, frame + NES_W*NES_H);
     std::sort(distinct.begin(), distinct.end());
     const size_t distinctColors = size_t(std::unique(distinct.begin(), distinct.end()) - distinct.begin());
@@ -5047,6 +5063,7 @@ void printUsage() {
               << "Usage: CipherNES [game.nes|game.unf|disk.fds|disk.qd|music.nsf|archive.zip]\n"
               << "       CipherNES --validate [game.nes|game.unf|disk.fds|disk.qd|music.nsf|archive.zip] [frames] [--mmc3-irq=auto|nec|sharp]\n"
               << "       CipherNES --capture-image game.nes screenshot.png [frames]  (headless)\n"
+              << "       CipherNES --capture-cartridge-display game.nes lcd.png [frames]  (separate accessory output)\n"
               << "       CipherNES --benchmark [game.nes|game.unf|disk.fds|disk.qd|music.nsf|archive.zip] [frames] [--mmc3-irq=auto|nec|sharp]\n"
               << "       CipherNES --barcode UPC_OR_EAN_DIGITS game.nes [frames] [scan-frame]  (headless)\n"
               << "       CipherNES --nsf-ui-test multitrack.nsf\n"
@@ -5093,8 +5110,8 @@ int main(int argc, char** argv) {
     std::string command = argc > 1 ? argv[1] : "";
     std::string suppliedPath, previewOutput, previewRom;
     if (!command.empty() && command[0] != '-') suppliedPath = absoluteBeforeChdir(command);
-    else if ((command == "--validate" || command == "--benchmark" || command == "--tas-branch-test" || command == "--game-genie-test" || command == "--power-pad-test" || command == "--extended-input-test" || command == "--workspace-ui-test" || command == "--family-basic-test" || command == "--nsf-ui-test" || command == "--capture-image") && argc > 2) suppliedPath = absoluteBeforeChdir(argv[2]);
-    if (command == "--capture-image" && argc > 3) previewOutput = absoluteBeforeChdir(argv[3]);
+    else if ((command == "--validate" || command == "--benchmark" || command == "--tas-branch-test" || command == "--game-genie-test" || command == "--power-pad-test" || command == "--extended-input-test" || command == "--workspace-ui-test" || command == "--family-basic-test" || command == "--nsf-ui-test" || command == "--capture-image" || command == "--capture-cartridge-display") && argc > 2) suppliedPath = absoluteBeforeChdir(argv[2]);
+    if ((command == "--capture-image" || command == "--capture-cartridge-display") && argc > 3) previewOutput = absoluteBeforeChdir(argv[3]);
     else if (command == "--barcode" && argc > 3) suppliedPath = absoluteBeforeChdir(argv[3]);
     else if(command=="--ui-preview"&&argc>2){previewOutput=absoluteBeforeChdir(argv[2]);if(argc>3)previewRom=absoluteBeforeChdir(argv[3]);}
     std::string dualA,dualB;
@@ -5143,11 +5160,11 @@ int main(int argc, char** argv) {
         const int scanFrame=argc>5 ? std::max(0,std::min(frames-1,std::atoi(argv[5]))) : std::min(60,frames-1);
         return validateCore(suppliedPath,frames,false,argv[2],scanFrame,requestedMmc3IrqProfile);
     }
-    if (command == "--capture-image") {
+    if (command == "--capture-image" || command == "--capture-cartridge-display") {
         if (argc < 4) { printUsage(); return 2; }
         const std::string capturePath = previewOutput;
         const int frames = (argc > 4) ? std::max(1, std::atoi(argv[4])) : 240;
-        return validateCore(suppliedPath, frames, false, std::string(), 0, requestedMmc3IrqProfile, capturePath);
+        return validateCore(suppliedPath, frames, false, std::string(), 0, requestedMmc3IrqProfile, capturePath, command=="--capture-cartridge-display");
     }
     if (command == "--validate" || command == "--benchmark") {
         std::string rom = suppliedPath.empty() ? "TestRoms/nestest.nes" : suppliedPath;

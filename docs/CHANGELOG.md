@@ -1,5 +1,14 @@
 # CipherNES release notes
 
+## v0.4.1 — December 29, 2026 (source only)
+
+- Qualify 528 of 665 expanded-sweep follow-ups: 384 additional strict title/startup equivalents, eight proven bad originals, 136 documented hardware-dependent images. Cumulative register: 14,931 startup passes, 641 proven defective, 154 hardware-incompatible, 170 unresolved and seven unverified out of 15,903 identities. Previous results are carried forward, not a full replay or gameplay certification.
+- Add and improve ordinary cartridge board decoding, UNIF metadata, FDS disk layout, mapper banking/IRQ and PPU behavior; register additional physical mapper families with actual qualified case evidence.
+- Provide 139 default-off exact SHA-256/size compatibility interpretations, including selected separate VT02/VT03 and Waixing host startup paths, and explicitly bounded empty-device/TV/offline hardware models. Strict standard behavior remains distinct; missing firmware/media and unsupported features are not fabricated.
+- Preserve API version 25 and ordinary state formats 28–31 / extended 32. Separate profile state markers and new mapper/device state payloads require matching topology; back up states and battery saves.
+- Current qualification: 176/176 configured ROM-free native cases; actual 147/147 NTSC AccuracyCoin in strict and enabled-but-unlisted mode. See [qualification](V041_QUALIFICATION.md), [profile register](COMPATIBILITY_PROFILES.csv), [ongoing hardware limitations](SPECIALIZED_HARDWARE_ROADMAP.md).
+- Main branch source update only; no tag, new pre-release, release artifacts or binary distribution. The existing v0.4.0 package remains unchanged.
+
 ## v0.4.0 — December 27, 2026 (pre-release)
 
 - Native Home and library workspace, exact-image startup evidence, recent titles, collections, favourites, local artwork and play history.

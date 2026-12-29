@@ -2,7 +2,7 @@
 
 [User Interface Guide](UI_GUIDE.md) · [UI documentation maintenance](UI_DOCUMENTATION_MAINTENANCE.md)
 
-**Version 0.4.0** · [Project home](../README.md) · [Downloads](https://github.com/HodgkinsStudios/CipherNES/releases)
+**Version 0.4.1 (source)** · [Project home](../README.md) · [Downloads](https://github.com/HodgkinsStudios/CipherNES/releases)
 
 | Guide | Contents |
 |---|---|
@@ -18,7 +18,7 @@
 | [Architecture](ARCHITECTURE.md) | Core and cartridge implementation |
 | [Accuracy](ACCURACY.md) | Hardware diagnostics and reproduction |
 | [Compatibility](COMPATIBILITY.md) | All 15,903 unique identities, including 7 currently unverified, and methodology |
-| [Remaining startup cases](REMAINING_STARTUP.md) | 33 unresolved (29 active, four deferred); 633 proven defective; 18 hardware-incompatible |
+| [Remaining startup cases](REMAINING_STARTUP.md) | 170 unresolved (33 historical, 137 expanded sweep); 641 proven defective; 154 hardware-incompatible |
 | [Dump quality](DUMP_QUALITY.md) | Independent filename labels and verdicts |
 | [Verification history](VERIFICATION_HISTORY.md) | Release evidence and scope |
 | [Vs. DualSystem API](VS_DUAL_API.md) | Combined and split loading, paired state, cabinet I/O |
@@ -27,6 +27,8 @@
 | [FFE hardware](FFE_PLAY_MODE_COMPLETENESS.md) | Converted-ROM implementation and limits |
 | [Peripheral acceptance](PERIPHERAL_ACCEPTANCE.md) | Scoped manual tests |
 | [Manual test checklist](MANUAL_TEST_CHECKLIST.md) | Acceptance procedure |
+
+[v0.4.1 follow-up results](COMPATIBILITY_FOLLOWUP_RESULTS.csv) · [139 exact compatibility profiles](COMPATIBILITY_PROFILES.csv) · [Specialized hardware](SPECIALIZED_HARDWARE_ROADMAP.md) · [Conditional startup](CONDITIONAL_STARTUP_EVIDENCE.md) · [Current unresolved investigation](REMAINING_REMEDIATION_EVIDENCE.csv)
 
 ## Data registers
 
@@ -197,9 +199,9 @@ Separate diagnostic development records are not part of this commercial compatib
 
 [STARTUP064 exact-original evidence](PROBLEM_SWEEP_STARTUP064.md)
 
-### User-deferred specialized devices
+### Specialized hardware dependencies
 
-Demo Boy II [p1] is verified original kiosk firmware, not a defective ROM. See the [device deferral register](COMMERCIAL_DEVICE_DEFERRALS.csv): the external Game Boy display link is not a regular NES cartridge component and is outside the active sweep. Revisit as a separate project after CipherGB_GBC accuracy improves.
+Demo Boy II [p1] is verified original kiosk firmware, not a defective ROM. See the [device deferral register](COMMERCIAL_DEVICE_DEFERRALS.csv): the external Game Boy display link is not a regular NES cartridge component and is outside the active sweep. The matching external device and media remain unavailable for verification.
 
 [STARTUP065 exact-original evidence](PROBLEM_SWEEP_STARTUP065.md)
 
@@ -227,7 +229,7 @@ Demo Boy II [p1] is verified original kiosk firmware, not a defective ROM. See t
 
 [STARTUP077 exact-original evidence](PROBLEM_SWEEP_STARTUP077.md)
 
-Hardware-incompatible originals: 18. These are neither strict startup passes nor damaged dumps. They remain in the overall denominator but are not active emulator failures. See the [per-image hardware evidence and workaround status](HARDWARE_INCOMPATIBLE.csv).
+Historical v0.4.0 baseline hardware-incompatible originals: 18; current v0.4.1 register: 154. These are neither strict startup passes nor damaged dumps. They remain in the overall denominator but are not active emulator failures. See the [per-image hardware evidence and workaround status](HARDWARE_INCOMPATIBLE.csv).
 
 [STARTUP079 exact-original evidence](PROBLEM_SWEEP_STARTUP079.md)
 

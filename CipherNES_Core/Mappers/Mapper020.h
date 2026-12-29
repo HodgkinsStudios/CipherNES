@@ -29,6 +29,7 @@ public:
                MAPPER_CAP_MIRRORING | MAPPER_CAP_EXPANSION_AUDIO;
     }
 
+    void selectEmptyFammy(bool enabled);
     void reset() override;
     void reset(bool hardReset) override;
 
@@ -59,7 +60,7 @@ public:
     void flushPersistentData() override;
 
     std::string debugText() const override;
-    uint32_t saveStateVersion() const override { return 2u; }
+    uint32_t saveStateVersion() const override { return !fammyRam.empty() ? 4u : hasLongPhysicalBlock() ? 3u : 2u; }
     void saveState(std::vector<uint8_t>& out) const override;
     bool loadState(const uint8_t*& p, const uint8_t* end) override;
 
@@ -106,7 +107,16 @@ private:
     bool imageHadHeader = false;
     std::string savePath;
     std::vector<std::vector<uint8_t> > diskSides;
+    // Geometry derived from intact original disk-side structure. Not guest
+    // data, does not change on head movement or normal disk writes.
+    std::vector<size_t> oujiPhysicalDataBytes;
+    bool hasLongPhysicalBlock() const { for(auto n:oujiPhysicalDataBytes)if(n)return true;return false; }
     bool diskDirty = false;
+    // Isolated empty Souseiki Fammy board: physical 8KiB SRAM has a 4KiB
+    // default CPU-visible window. Other remapping/attached-cartridge modes
+    // are not modelled. No guest media is synthesized.
+    std::vector<uint8_t> fammyRam;
+    uint8_t fammyControl = 0;
 
     // Timer IRQ registers/state.
     uint16_t irqReloadValue = 0;

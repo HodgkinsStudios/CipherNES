@@ -87,6 +87,11 @@ void MapperCommonBoards::reset() {
             // the replacement chip, and L=O=0 maps its first 16 KiB twice.
             if (!waixing242 && prgBanks == 40u) {
                 setPrg16(0, 32u); setPrg16(1, 32u);
+            } else if (!waixing242) {
+                // Mapper 242 multicarts clear address latch on reset:
+                // both halves decode 16 KiB bank zero, not a 32 KiB bank.
+                // NESdev mapper 242 also documents the former number 301.
+                setPrg16(0,0);setPrg16(1,0);
             } else setPrg32(0);
             mirrorMode = 1;
             break;

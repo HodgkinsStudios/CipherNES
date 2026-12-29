@@ -20,8 +20,8 @@ static_assert(CIPHERNES_MMC3_IRQ_DELAY_DOTS >= 0 && CIPHERNES_MMC3_IRQ_DELAY_DOT
 // Mapper004 (MMC3)
 // -----------------------------------------------------------------------------
 Mapper004::Mapper004(uint16_t prgBanks, uint16_t chrBanks, uint32_t ramBytes,
-                     bool mmc6, bool fixedMirroring, uint32_t chrRamBytes, bool mcAcc, bool t9552)
-    : Mapper(prgBanks, chrBanks), ramBytes(ramBytes), mmc6(mmc6), fixedMirroring(fixedMirroring), chrRamBytes(chrRamBytes), t9552(t9552), mcAcc(mcAcc) {
+                     bool mmc6, bool fixedMirroring, uint32_t chrRamBytes, bool mcAcc, bool t9552, bool legacyScanlineIrq)
+    : Mapper(prgBanks, chrBanks), ramBytes(ramBytes), mmc6(mmc6), fixedMirroring(fixedMirroring), chrRamBytes(chrRamBytes), t9552(t9552), mcAcc(mcAcc), legacyScanlineIrq(legacyScanlineIrq) {
     reset();
 }
 
@@ -258,6 +258,11 @@ bool Mapper004::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
     }
 
     if (addr >= 0xC000 && addr <= 0xDFFF) {
+        if (legacyScanlineIrq) {
+            // Historical instructional model, not the physical MMC3.
+            if ((addr & 1u)==0) irqCounter=data; else irqLatch=data;
+            irqReload=false; mappedAddr=0;return true;
+        }
         if ((addr & 0x0001) == 0) {
             irqLatch = data;
         } else {
@@ -274,6 +279,7 @@ bool Mapper004::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
     if (addr >= 0xE000) {
         if ((addr & 0x0001) == 0) {
             irqEnabled = false;
+            if (legacyScanlineIrq) {irqCounter=irqLatch;irqReload=false;}
             irqActive = false;
             lastA12 = uint16_t(lastA12 & ~kIrqDelayMask);
         } else {
@@ -410,11 +416,21 @@ bool Mapper004::loadState(const uint8_t*& p, const uint8_t* end) {
     return true;
 }
 
+// Explicit legacy tutorial compatibility: count render-enabled visible
+// scanlines rather than A12 edges, matching the author's old-emulator
+// assumptions. The strict mapper never enables this hook.
+void Mapper004::scanline() {
+    if (!legacyScanlineIrq) return;
+    if (irqCounter) --irqCounter;
+    if (!irqCounter && irqEnabled) irqActive=true;
+}
+
 void Mapper004::ppuAddressLatch(uint16_t /*addr*/) {
     // MMC2/MMC4-style read latches are not used by MMC3.
 }
 
 void Mapper004::ppuAddressBus(uint16_t addr) {
+    if (legacyScanlineIrq) return;
 #if CIPHERNES_MMC3_IRQ_DELAY_DOTS != 0
     uint16_t irqDelay = uint16_t(lastA12 & kIrqDelayMask);
     if (irqDelay != 0) {

@@ -1,14 +1,16 @@
-# CipherNES v0.4.0 — Startup compatibility
+# CipherNES v0.4.1 — Startup compatibility
 
 [Documentation](README.md) · [Machine-readable register](ROM_STATUS.csv) · [Unresolved ROMs](PROBLEM_ROMS.md)
 
 | ROM identities | Startup PASS | Unresolved (incl. deferred) | Confirmed damaged | Hardware incompatible | UNVERIFIED |
 | --- | --- | --- | --- | --- | --- |
-| 15,903 | 14,547 | 698 | 633 | 18 | 7 |
+| 15,903 | 14,931 | 170 | 641 | 154 | 7 |
 
-**Inventory coverage:** 14,547 / 15,903 (91.47%) have recorded startup passes, and 7 still lack a final verdict. The earlier 10,783-image baseline had 10,099 passes (93.66%), or 10,099 / 10,150 (99.50%) excluding proven defective originals. This is startup coverage, not game-completion coverage.
+The v0.4.1 source qualifies 528 of 665 tested follow-up cases: 384 additional strict startup passes, 8 proven defective originals and 136 documented hardware-dependent programs. 137 remain open; seven untested originals remain UNVERIFIED. The existing v0.4.0 pre-release and its initial sweep remain historical.
 
-The December 29, 2026 sweep tested 5,113 of the 5,120 newly cataloged originals on the unchanged v0.4.0 release. It recorded 4,448 startup passes (86.99% of those tested): 3,855 through passive release execution, 561 through independently matched controller routes, 29 through corroborated normal FDS side changes, and three through keyboard routes. Of the 665 remaining tested cases, 371 are inconclusive, 262 were rejected by the loader, and 32 show material graphics failures. Seven oversized UNIF originals could not be transferred for testing and remain UNVERIFIED. No previously recorded verdict was changed.
+**Published v0.4.0 baseline coverage:** 14,547 / 15,903 (91.47%) have recorded startup passes, and 7 still lack a final verdict. The earlier 10,783-image baseline had 10,099 passes (93.66%), or 10,099 / 10,150 (99.50%) excluding proven defective originals. This is startup coverage, not game-completion coverage.
+
+The December 29, 2026 sweep tested 5,113 of the 5,120 newly cataloged originals on the unchanged v0.4.0 release. It recorded 4,448 startup passes (86.99% of those tested): 3,855 through passive release execution, 561 through independently matched controller routes, 29 through corroborated normal FDS side changes, and three through keyboard routes. Of the 665 remaining tested cases, 371 are inconclusive, 262 were rejected by the loader, and 32 show material graphics failures. Seven oversized UNIF originals could not be transferred for testing and remain UNVERIFIED. The historical register was preserved during the initial sweep; subsequent follow-up results are recorded separately.
 
 **Filename reconciliation:** The expansion introduced 5,120 new unique file hashes and 1,520 alternate filenames matching existing identities. Aliases do not increase the denominator. The original import used file-checksum metadata, not emulator runs. Current tests independently verify the complete original bytes and retain per-identity runtime evidence. See the [remaining unverified queue](ROM_UNVERIFIED.csv), [startup observations](INVENTORY_SWEEP_PROGRESS.csv), and [filename aliases](ROM_FILENAME_ALIASES.csv).
 
@@ -152,12 +154,12 @@ STARTUP004: verified Mechanized Attack [b5] title and normal Start transition, w
 
 | Status | ROMs | Share of inventory |
 | --- | --- | --- |
-| PASS | 14,547 | 91.47% |
-| GRAPHICS_FAIL | 37 | 0.23% |
-| LOAD_FAIL | 262 | 1.65% |
-| BAD_ROM | 633 | 3.98% |
-| INCONCLUSIVE | 399 | 2.51% |
-| HARDWARE_INCOMPATIBLE | 18 | 0.11% |
+| PASS | 14,931 | 93.89% |
+| GRAPHICS_FAIL | 12 | 0.08% |
+| LOAD_FAIL | 7 | 0.04% |
+| BAD_ROM | 641 | 4.03% |
+| INCONCLUSIVE | 151 | 0.95% |
+| HARDWARE_INCOMPATIBLE | 154 | 0.97% |
 | UNVERIFIED | 7 | 0.04% |
 | **Total** | **15,903** | **100.00%** |
 
@@ -169,15 +171,15 @@ Filename labels are independent of startup status and do not prove corruption. B
 
 | Dump classification | Total | PASS | GRAPHICS_FAIL | LOAD_FAIL | BAD_ROM | INCONCLUSIVE | HARDWARE_INCOMPATIBLE | UNVERIFIED | PASS share of inventory |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| No bad/overdump label | 10,831 | 10,083 | 24 | 256 | 98 | 346 | 17 | 7 | 93.09% |
-| Bad dump only | 2,701 | 2,109 | 13 | 6 | 520 | 52 | 1 | 0 | 78.08% |
-| Overdump only | 2,313 | 2,302 | 0 | 0 | 10 | 1 | 0 | 0 | 99.52% |
+| No bad/overdump label | 10,831 | 10,464 | 8 | 5 | 100 | 134 | 113 | 7 | 96.61% |
+| Bad dump only | 2,701 | 2,112 | 4 | 2 | 526 | 17 | 40 | 0 | 78.19% |
+| Overdump only | 2,313 | 2,302 | 0 | 0 | 10 | 0 | 1 | 0 | 99.52% |
 | Both labels | 58 | 53 | 0 | 0 | 5 | 0 | 0 | 0 | 91.38% |
-| **All ROMs** | 15,903 | 14,547 | 37 | 262 | 633 | 399 | 18 | 7 | 91.47% |
+| **All ROMs** | 15,903 | 14,931 | 12 | 7 | 641 | 151 | 154 | 7 | 93.89% |
 
 ## Targeted retests and limitations
 
-The baseline had 33 unresolved entries, including four deferred devices. The live register has 698 unresolved classifications and 7 identities without a final verdict. The 633 historically proven damaged originals still have their original evidence. See [pending identities](ROM_UNVERIFIED.csv) and [recorded observations](INVENTORY_SWEEP_PROGRESS.csv).
+The baseline had 33 unresolved entries, including four deferred devices. The current register has 170 unresolved classifications and 7 never-tested identities. The 633 historically proven damaged originals still have their original evidence. See [pending identities](ROM_UNVERIFIED.csv) and [recorded observations](INVENTORY_SWEEP_PROGRESS.csv).
 
 ## Mapper coverage (all ROMs)
 
@@ -185,21 +187,21 @@ Archive group is the catalog group, not a verified runtime mapper. An archive gr
 
 | Group | Total | PASS | GRAPHICS_FAIL | LOAD_FAIL | BAD_ROM | INCONCLUSIVE | HARDWARE_INCOMPATIBLE | UNVERIFIED | PASS share of inventory |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M0000 | 2,906 | 2,586 | 13 | 0 | 90 | 213 | 4 | 0 | 88.99% |
-| M0001 | 3,670 | 3,490 | 4 | 0 | 155 | 19 | 2 | 0 | 95.10% |
-| M0002 | 1,493 | 1,431 | 0 | 0 | 51 | 11 | 0 | 0 | 95.85% |
-| M0003 | 937 | 913 | 1 | 0 | 22 | 1 | 0 | 0 | 97.44% |
-| M0004 | 3,609 | 3,383 | 4 | 0 | 166 | 54 | 2 | 0 | 93.74% |
-| M0005 | 139 | 113 | 0 | 0 | 6 | 18 | 2 | 0 | 81.29% |
+| M0000 | 2,906 | 2,691 | 4 | 0 | 90 | 44 | 77 | 0 | 92.60% |
+| M0001 | 3,670 | 3,494 | 3 | 0 | 155 | 13 | 5 | 0 | 95.20% |
+| M0002 | 1,493 | 1,434 | 0 | 0 | 51 | 4 | 4 | 0 | 96.05% |
+| M0003 | 937 | 913 | 0 | 0 | 22 | 1 | 1 | 0 | 97.44% |
+| M0004 | 3,609 | 3,393 | 1 | 0 | 168 | 38 | 9 | 0 | 94.01% |
+| M0005 | 139 | 122 | 0 | 0 | 6 | 7 | 4 | 0 | 87.77% |
 | M0006 | 115 | 97 | 0 | 0 | 14 | 4 | 0 | 0 | 84.35% |
-| M0007 | 217 | 200 | 0 | 0 | 15 | 2 | 0 | 0 | 92.17% |
+| M0007 | 217 | 200 | 0 | 0 | 15 | 0 | 2 | 0 | 92.17% |
 | M0008 | 3 | 2 | 0 | 0 | 0 | 1 | 0 | 0 | 66.67% |
 | M0009 | 35 | 34 | 0 | 0 | 1 | 0 | 0 | 0 | 97.14% |
 | M0010 | 31 | 29 | 0 | 0 | 2 | 0 | 0 | 0 | 93.55% |
 | M0011 | 132 | 126 | 0 | 1 | 3 | 2 | 0 | 0 | 95.45% |
 | M0012 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0013 | 6 | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 50.00% |
-| M0015 | 54 | 38 | 0 | 1 | 7 | 4 | 4 | 0 | 70.37% |
+| M0013 | 6 | 5 | 0 | 0 | 0 | 0 | 1 | 0 | 83.33% |
+| M0015 | 54 | 38 | 0 | 0 | 9 | 3 | 4 | 0 | 70.37% |
 | M0016 | 92 | 88 | 0 | 0 | 1 | 0 | 3 | 0 | 95.65% |
 | M0017 | 53 | 38 | 0 | 0 | 12 | 3 | 0 | 0 | 71.70% |
 | M0018 | 51 | 47 | 0 | 0 | 4 | 0 | 0 | 0 | 92.16% |
@@ -207,25 +209,25 @@ Archive group is the catalog group, not a verified runtime mapper. An archive gr
 | M0020 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0021 | 21 | 17 | 0 | 0 | 4 | 0 | 0 | 0 | 80.95% |
 | M0022 | 12 | 9 | 0 | 0 | 3 | 0 | 0 | 0 | 75.00% |
-| M0023 | 80 | 76 | 0 | 0 | 0 | 4 | 0 | 0 | 95.00% |
+| M0023 | 80 | 77 | 0 | 0 | 0 | 1 | 2 | 0 | 96.25% |
 | M0024 | 31 | 27 | 0 | 0 | 0 | 4 | 0 | 0 | 87.10% |
 | M0025 | 38 | 36 | 0 | 0 | 1 | 1 | 0 | 0 | 94.74% |
 | M0026 | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0027 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0.00% |
+| M0027 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0028 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0030 | 17 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0.00% |
-| M0031 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0.00% |
+| M0030 | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0031 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0032 | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0033 | 51 | 49 | 0 | 0 | 2 | 0 | 0 | 0 | 96.08% |
-| M0034 | 44 | 37 | 0 | 0 | 5 | 1 | 1 | 0 | 84.09% |
+| M0034 | 44 | 37 | 0 | 0 | 5 | 0 | 2 | 0 | 84.09% |
 | M0037 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0040 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0041 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0042 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0043 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0044 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0045 | 40 | 39 | 1 | 0 | 0 | 0 | 0 | 0 | 97.50% |
-| M0046 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 50.00% |
+| M0045 | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0046 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 50.00% |
 | M0047 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0048 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0049 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
@@ -239,13 +241,13 @@ Archive group is the catalog group, not a verified runtime mapper. An archive gr
 | M0060 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0061 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0062 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0063 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0.00% |
+| M0063 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0064 | 29 | 18 | 0 | 0 | 11 | 0 | 0 | 0 | 62.07% |
-| M0065 | 36 | 30 | 2 | 0 | 4 | 0 | 0 | 0 | 83.33% |
+| M0065 | 36 | 30 | 0 | 0 | 4 | 0 | 2 | 0 | 83.33% |
 | M0066 | 84 | 78 | 0 | 0 | 6 | 0 | 0 | 0 | 92.86% |
 | M0067 | 10 | 9 | 0 | 0 | 1 | 0 | 0 | 0 | 90.00% |
-| M0068 | 24 | 19 | 0 | 0 | 1 | 4 | 0 | 0 | 79.17% |
-| M0069 | 35 | 34 | 0 | 0 | 0 | 1 | 0 | 0 | 97.14% |
+| M0068 | 24 | 23 | 0 | 0 | 1 | 0 | 0 | 0 | 95.83% |
+| M0069 | 35 | 34 | 0 | 0 | 1 | 0 | 0 | 0 | 97.14% |
 | M0070 | 15 | 14 | 0 | 0 | 1 | 0 | 0 | 0 | 93.33% |
 | M0071 | 39 | 36 | 0 | 0 | 3 | 0 | 0 | 0 | 92.31% |
 | M0072 | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
@@ -257,14 +259,14 @@ Archive group is the catalog group, not a verified runtime mapper. An archive gr
 | M0078 | 7 | 6 | 0 | 0 | 1 | 0 | 0 | 0 | 85.71% |
 | M0079 | 49 | 48 | 0 | 0 | 1 | 0 | 0 | 0 | 97.96% |
 | M0080 | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0082 | 14 | 13 | 0 | 0 | 0 | 1 | 0 | 0 | 92.86% |
+| M0082 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0083 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0085 | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0086 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0087 | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0088 | 16 | 14 | 0 | 0 | 2 | 0 | 0 | 0 | 87.50% |
 | M0089 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0090 | 23 | 18 | 0 | 0 | 3 | 2 | 0 | 0 | 78.26% |
+| M0090 | 23 | 18 | 0 | 0 | 3 | 1 | 1 | 0 | 78.26% |
 | M0091 | 10 | 8 | 0 | 0 | 2 | 0 | 0 | 0 | 80.00% |
 | M0092 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0093 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
@@ -273,7 +275,7 @@ Archive group is the catalog group, not a verified runtime mapper. An archive gr
 | M0096 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0097 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0098 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 50.00% |
-| M0099 | 44 | 39 | 0 | 0 | 4 | 1 | 0 | 0 | 88.64% |
+| M0099 | 44 | 39 | 0 | 0 | 4 | 0 | 1 | 0 | 88.64% |
 | M0105 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0107 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0111 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
@@ -281,45 +283,45 @@ Archive group is the catalog group, not a verified runtime mapper. An archive gr
 | M0113 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0114 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0115 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0116 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0.00% |
+| M0116 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0117 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0118 | 22 | 21 | 0 | 0 | 0 | 1 | 0 | 0 | 95.45% |
+| M0118 | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0119 | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0120 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0121 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0126 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0.00% |
-| M0133 | 4 | 1 | 3 | 0 | 0 | 0 | 0 | 0 | 25.00% |
-| M0134 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0.00% |
+| M0126 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0.00% |
+| M0133 | 4 | 1 | 0 | 0 | 0 | 0 | 3 | 0 | 25.00% |
+| M0134 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0140 | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0141 | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0142 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0143 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0.00% |
-| M0148 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0.00% |
-| M0150 | 3 | 2 | 0 | 0 | 0 | 1 | 0 | 0 | 66.67% |
+| M0143 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0148 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0150 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0151 | 7 | 6 | 0 | 0 | 1 | 0 | 0 | 0 | 85.71% |
 | M0152 | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0153 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0154 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0.00% |
+| M0154 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0155 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0156 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0.00% |
+| M0156 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0157 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0159 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0160 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0161 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0162 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0.00% |
-| M0163 | 5 | 4 | 0 | 0 | 0 | 1 | 0 | 0 | 80.00% |
+| M0162 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0163 | 5 | 4 | 0 | 0 | 0 | 0 | 1 | 0 | 80.00% |
 | M0164 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0165 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0166 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0169 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0.00% |
-| M0175 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0.00% |
-| M0176 | 30 | 0 | 0 | 30 | 0 | 0 | 0 | 0 | 0.00% |
-| M0178 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0.00% |
+| M0169 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0175 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0176 | 30 | 29 | 0 | 0 | 0 | 0 | 1 | 0 | 96.67% |
+| M0178 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0180 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0182 | 4 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 75.00% |
 | M0184 | 15 | 14 | 0 | 0 | 1 | 0 | 0 | 0 | 93.33% |
 | M0185 | 27 | 26 | 0 | 0 | 1 | 0 | 0 | 0 | 96.30% |
-| M0186 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0.00% |
+| M0186 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0187 | 4 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 75.00% |
 | M0188 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0189 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
@@ -328,22 +330,22 @@ Archive group is the catalog group, not a verified runtime mapper. An archive gr
 | M0200 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0201 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0202 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0203 | 8 | 3 | 4 | 1 | 0 | 0 | 0 | 0 | 37.50% |
-| M0204 | 6 | 5 | 0 | 0 | 0 | 1 | 0 | 0 | 83.33% |
-| M0205 | 4 | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 50.00% |
-| M0206 | 52 | 0 | 0 | 52 | 0 | 0 | 0 | 0 | 0.00% |
+| M0203 | 8 | 3 | 4 | 0 | 1 | 0 | 0 | 0 | 37.50% |
+| M0204 | 6 | 5 | 0 | 0 | 0 | 0 | 1 | 0 | 83.33% |
+| M0205 | 4 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 50.00% |
+| M0206 | 52 | 52 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0207 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0210 | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0211 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0212 | 17 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0.00% |
+| M0212 | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0213 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0.00% |
-| M0214 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0.00% |
+| M0214 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0215 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0217 | 5 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0.00% |
-| M0218 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0.00% |
-| M0219 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0.00% |
-| M0220 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0.00% |
-| M0221 | 6 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0.00% |
+| M0217 | 5 | 4 | 0 | 0 | 0 | 0 | 1 | 0 | 80.00% |
+| M0218 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0219 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0220 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0.00% |
+| M0221 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0222 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0224 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0225 | 9 | 8 | 0 | 0 | 1 | 0 | 0 | 0 | 88.89% |
@@ -356,34 +358,34 @@ Archive group is the catalog group, not a verified runtime mapper. An archive gr
 | M0232 | 14 | 12 | 0 | 0 | 2 | 0 | 0 | 0 | 85.71% |
 | M0233 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0234 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0235 | 2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 50.00% |
+| M0235 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0240 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0241 | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0242 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0243 | 7 | 4 | 3 | 0 | 0 | 0 | 0 | 0 | 57.14% |
+| M0243 | 7 | 4 | 0 | 0 | 0 | 0 | 3 | 0 | 57.14% |
 | M0244 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0245 | 21 | 16 | 0 | 0 | 1 | 4 | 0 | 0 | 76.19% |
 | M0246 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0248 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | M0249 | 8 | 6 | 0 | 0 | 0 | 2 | 0 | 0 | 75.00% |
 | M0250 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0251 | 2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 50.00% |
+| M0251 | 2 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 50.00% |
 | M0252 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 50.00% |
 | M0254 | 2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 50.00% |
 | M0255 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| M0256 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0.00% |
-| M0268 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0.00% |
-| M0355 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0.00% |
-| M0369 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0.00% |
-| M0400 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0.00% |
-| M0547 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0.00% |
-| M0555 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0.00% |
-| M3870 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0.00% |
-| SFDS | 485 | 462 | 1 | 0 | 0 | 22 | 0 | 0 | 95.26% |
+| M0256 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0.00% |
+| M0268 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0355 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0369 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0400 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0547 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M0555 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| M3870 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| SFDS | 485 | 473 | 0 | 0 | 1 | 9 | 2 | 0 | 97.53% |
 | SINVALID | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 50.00% |
-| SOTHER | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0.00% |
+| SOTHER | 2 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 50.00% |
 | SUNIF_ID | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
-| SUNIF_UNKNOWN | 114 | 21 | 0 | 86 | 0 | 0 | 0 | 7 | 18.42% |
+| SUNIF_UNKNOWN | 114 | 87 | 0 | 4 | 0 | 0 | 16 | 7 | 76.32% |
 
 ## Special-format originals
 
@@ -12049,7 +12051,7 @@ The problem-ROM resweep is complete: 1,158/1,158 attempted, zero pending. Histor
 
 [STARTUP064 exact-original evidence](PROBLEM_SWEEP_STARTUP064.md)
 
-### User-deferred specialized devices
+### Device-deferred specialized devices
 
 Demo Boy II [p1] is verified original kiosk firmware, not a defective ROM. See the [device deferral register](COMMERCIAL_DEVICE_DEFERRALS.csv): the external Game Boy display link is not a regular NES cartridge component and is outside the active sweep. Revisit as a separate project after CipherGB_GBC accuracy improves.
 
@@ -12146,101 +12148,101 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-001880 | 10-Yard Fight (J) (V1.0) [!].nes | No bad/overdump label | `82e8e0cc827e061ff9d5707ec60a2658acbd47814b29ab58b122e526bc949149` | PASS |
 | M0000-001881 | 10-Yard Fight (J) (V1.1) [!].nes | No bad/overdump label | `7861d4e443dd02d9c06442d135ce64c098b772359a94708a52006a061709cf0c` | PASS |
 | M0000-001882 | 10-Yard Fight (UE) [!].nes | No bad/overdump label | `d32fbacaa21b9c99f9d0e84b91ffec935534f6fdca2dbb0cd1d1ef2e870eefdf` | PASS |
-| M0000-001883 | 10-in-1 Omake Game (FC Mobile) [b1].nes | Bad dump only | `92a284e6ded7abb2325afc9be3809f99f3b2769977e50de9274b1cbf3c3fa95a` | INCONCLUSIVE |
+| M0000-001883 | 10-in-1 Omake Game (FC Mobile) [b1].nes | Bad dump only | `92a284e6ded7abb2325afc9be3809f99f3b2769977e50de9274b1cbf3c3fa95a` | HARDWARE_INCOMPATIBLE |
 | M0000-001884 | 100-in-1 (Anim Splash, hw test, no unchained)[p1][!].menu.nes | No bad/overdump label | `2c06d747d1cab4e039628f098543b5f1308f48c5e629ab394b096b9fe4e72f83` | PASS |
-| M0000-001885 | 100-in-1 Arcade Action II (AT-103) (Unl) [b1].nes | Bad dump only | `69d21913cf3b2d9effaaca0445e22f970de7b6ca0f3065286c04372dce630d8f` | INCONCLUSIVE |
+| M0000-001885 | 100-in-1 Arcade Action II (AT-103) (Unl) [b1].nes | Bad dump only | `69d21913cf3b2d9effaaca0445e22f970de7b6ca0f3065286c04372dce630d8f` | HARDWARE_INCOMPATIBLE |
 | M0000-001886 | 10000000-in-1 (Menu) [p1].nes | No bad/overdump label | `69accc0ebbe267dd48b3c9ecefb8742b9d1198ed7c6da1c0f11f04cc989d3dce` | PASS |
 | M0000-001887 | 10000000-in-1 (Menu) [p1][b1][o1].nes | Both labels | `ec07718ce5eacda2433d19e24f40adc72731e9ebbec323cab4e04713fa3d17b7` | PASS |
 | M0000-001888 | 10000000-in-1 (No Splash, rev 11)[p1][!].menu.nes | No bad/overdump label | `84c22907a1c8e4f335bd143a803e06586817ad1d3c50b0afa652f06a58a96611` | PASS |
 | M0000-001889 | 12-in-1 (Menu) [p1].nes | No bad/overdump label | `a3dd87b04f06f3310600990862cb426a3f7b88db973aed2b18e9e47fbbcc19a2` | PASS |
-| M0000-001890 | 126-in-1 (5-in-1, 16-in-1, 22-in-1, 42-in-1, 56-in-1, 62-in-1) [p1][b1].nes | Bad dump only | `60bcc458585a405aa1d006f2df24f3ebe94d10d693d4cf70b981f0cc14442b84` | GRAPHICS_FAIL |
+| M0000-001890 | 126-in-1 (5-in-1, 16-in-1, 22-in-1, 42-in-1, 56-in-1, 62-in-1) [p1][b1].nes | Bad dump only | `60bcc458585a405aa1d006f2df24f3ebe94d10d693d4cf70b981f0cc14442b84` | HARDWARE_INCOMPATIBLE |
 | M0000-001891 | 150-in-1 (Anim Splash, no rev)[p1][!].menu.nes | No bad/overdump label | `929feb7e0e161784ec29bb5d5b839ebc51e907b822539ec63eed7338d6eea162` | PASS |
-| M0000-001892 | 180-in-1 (15-in-1, 18-in-1, 30-in-1, 52-in-1, 58-in-1, 160-in-1, 288-in-1) (SJ-0027) [p1][b1].nes | Bad dump only | `db994ece85a541e14bd6b4b0a41612fe9776b18e555f8773eab10916ffd8658c` | INCONCLUSIVE |
+| M0000-001892 | 180-in-1 (15-in-1, 18-in-1, 30-in-1, 52-in-1, 58-in-1, 160-in-1, 288-in-1) (SJ-0027) [p1][b1].nes | Bad dump only | `db994ece85a541e14bd6b4b0a41612fe9776b18e555f8773eab10916ffd8658c` | HARDWARE_INCOMPATIBLE |
 | M0000-001893 | 190-in-1 + 500-in-1 (Anim Splash, no rev, Alt Mapper)[p1][!].menu.nes | No bad/overdump label | `015ba50983966092eb7db03a9d87cd91d38b7f29c454420debe9fead3ddab277` | PASS |
-| M0000-001894 | 190-in-1 [p1][b1].nes | Bad dump only | `8bab6b1c545f64c09b7aa9c84717d06c5bc97156ab5dfc831d1f6a5aa9fed49d` | GRAPHICS_FAIL |
+| M0000-001894 | 190-in-1 [p1][b1].nes | Bad dump only | `8bab6b1c545f64c09b7aa9c84717d06c5bc97156ab5dfc831d1f6a5aa9fed49d` | HARDWARE_INCOMPATIBLE |
 | M0000-001895 | 1942 (JU) [!]_1.nes | No bad/overdump label | `dea6d0e536bf0ca722ecd8c9f61f05030721c28eee33aea25505044ed3ba051c` | PASS |
 | M0000-001896 | 1942 (JU).nes | No bad/overdump label | `017ff3154d09531d068c26869158776e2e441509cf9bbef8042964ad39b77349` | PASS |
-| M0000-001897 | 1993 Super HIK 300-in-1 (Anim Splash, protected, no rev)[p1][!].menu.nes | No bad/overdump label | `f942a53f9f88f8a6eef2f8121ff4dc14d4b483d6c04180aaaca7225002de0305` | INCONCLUSIVE |
+| M0000-001897 | 1993 Super HIK 300-in-1 (Anim Splash, protected, no rev)[p1][!].menu.nes | No bad/overdump label | `f942a53f9f88f8a6eef2f8121ff4dc14d4b483d6c04180aaaca7225002de0305` | HARDWARE_INCOMPATIBLE |
 | M0000-001898 | 1994 Super HIK 300-in-1 (Anim Splash, rev 11)[p1][!].menu.nes | No bad/overdump label | `97a4fa5008ea45fe6db9bf0e6bcf28a3cd3d8bac92fc63b2db3f499622a834f4` | PASS |
-| M0000-001899 | 1994 Super HIK 6-in-1 (EK-601) [p1][b1].nes | Bad dump only | `093c1f4ef7dd4e47dd7b6f810ad5eade5d10c4d604fed690598753fb63831083` | INCONCLUSIVE |
-| M0000-001900 | 1997-in-1 (Anim Splash, no rev)[p1][!].menu.nes | No bad/overdump label | `c00f0a7f3e9fcc3caebbff745242ee97beb7f499dcd22c6893c99c3a4737119d` | INCONCLUSIVE |
-| M0000-001901 | 2-in-1 - Mortal Kombat VI + Mortal Kombat VII (NT-639) (Ch).nes | No bad/overdump label | `3d9cdf592e89a883e92dc992e6d8e629a23f92ca653fcf7d22cd2c022bcbe3a8` | INCONCLUSIVE |
-| M0000-001902 | 2-in-1 - Sonic 5 + Earth Worm Jim 3 (Unl) [b1].nes | Bad dump only | `8c2e2a23648b820d6189ed1aeb98a7744ad7bcf0539f27b53ffefd03df508eae` | INCONCLUSIVE |
+| M0000-001899 | 1994 Super HIK 6-in-1 (EK-601) [p1][b1].nes | Bad dump only | `093c1f4ef7dd4e47dd7b6f810ad5eade5d10c4d604fed690598753fb63831083` | HARDWARE_INCOMPATIBLE |
+| M0000-001900 | 1997-in-1 (Anim Splash, no rev)[p1][!].menu.nes | No bad/overdump label | `c00f0a7f3e9fcc3caebbff745242ee97beb7f499dcd22c6893c99c3a4737119d` | HARDWARE_INCOMPATIBLE |
+| M0000-001901 | 2-in-1 - Mortal Kombat VI + Mortal Kombat VII (NT-639) (Ch).nes | No bad/overdump label | `3d9cdf592e89a883e92dc992e6d8e629a23f92ca653fcf7d22cd2c022bcbe3a8` | HARDWARE_INCOMPATIBLE |
+| M0000-001902 | 2-in-1 - Sonic 5 + Earth Worm Jim 3 (Unl) [b1].nes | Bad dump only | `8c2e2a23648b820d6189ed1aeb98a7744ad7bcf0539f27b53ffefd03df508eae` | HARDWARE_INCOMPATIBLE |
 | M0000-001903 | 20-in-1 (15-in-1, 80-in-1, 160-in-1) [p1][b1].nes | Bad dump only | `511502ab3c81032eeb2e73c8a20d274b977790d5ed95d2653c35295db282236c` | PASS |
-| M0000-001904 | 20-in-1 (Asder) [b1].nes | Bad dump only | `317f84780a84ff5d2a069f27ee40ab8ac9a334bf38f6c91e237e4b0bc7c889ff` | INCONCLUSIVE |
-| M0000-001905 | 200-in-1 - Elfland (Unl) [b1].nes | Bad dump only | `b61d2d5d458b1ae2c6607b081d38217c27f3ebab39a1866950dfa0033e9a663d` | INCONCLUSIVE |
+| M0000-001904 | 20-in-1 (Asder) [b1].nes | Bad dump only | `317f84780a84ff5d2a069f27ee40ab8ac9a334bf38f6c91e237e4b0bc7c889ff` | HARDWARE_INCOMPATIBLE |
+| M0000-001905 | 200-in-1 - Elfland (Unl) [b1].nes | Bad dump only | `b61d2d5d458b1ae2c6607b081d38217c27f3ebab39a1866950dfa0033e9a663d` | HARDWARE_INCOMPATIBLE |
 | M0000-001906 | 2009 Fireworks Demo by Matrixz (Fixed by blargg) (PD).nes | No bad/overdump label | `e8ed4e4a0f82bbcb1bd89f608826daa84efade9354171f12bcf28153f8a9bbd8` | PASS |
 | M0000-001907 | 2009 Fireworks Demo by Matrixz (PD).nes | No bad/overdump label | `0c54e131d54cf5e74b8242f6e9ee1977f9ca530e0395b2a6acdaec8aadb2e161` | PASS |
 | M0000-001908 | 2048 (PD).nes | No bad/overdump label | `a91defb25629680b6b329d13f84ac300ba14e00f376e4dadc05ce9af4da2e278` | PASS |
 | M0000-001909 | 23 Plus 222-in-1 (Menu) (Unl).nes | No bad/overdump label | `a0d30362947b7b9bdbadb9884219c0228783cbf49b99ef8c49e94937e3ecf9b5` | PASS |
 | M0000-001910 | 24 Balls 2012 by KHS (PD).nes | No bad/overdump label | `37d831f14524900398a88912b574b581eaef46e38627a91242c29aa4f950678f` | PASS |
 | M0000-001911 | 24 Balls by KHS (PD).nes | No bad/overdump label | `c06bb812a5482466b84a1a35eec86b0d309d26ca6670728e35bfba233df40d25` | PASS |
-| M0000-001912 | 3-in-1 (N068) [p1][b1].nes | Bad dump only | `4b803394df0acb0a0a9bea5616cd8886f681f4cd7e308f8164b4a51b378b321f` | INCONCLUSIVE |
-| M0000-001913 | 3-in-1 - Lion King 5, The (Unl) [b1].nes | Bad dump only | `8125bc3a3e02adb769d01484cb1e53f061d93f130ce1cfa8441278bcb6f0c8d8` | INCONCLUSIVE |
+| M0000-001912 | 3-in-1 (N068) [p1][b1].nes | Bad dump only | `4b803394df0acb0a0a9bea5616cd8886f681f4cd7e308f8164b4a51b378b321f` | HARDWARE_INCOMPATIBLE |
+| M0000-001913 | 3-in-1 - Lion King 5, The (Unl) [b1].nes | Bad dump only | `8125bc3a3e02adb769d01484cb1e53f061d93f130ce1cfa8441278bcb6f0c8d8` | HARDWARE_INCOMPATIBLE |
 | M0000-001914 | 3D Block (Asia) (En) (RCM Group) (Unl).nes | No bad/overdump label | `d31d3e31bd7e33a76c6e00243bd61e242688c68635457ed9b7e513933dfc825c` | PASS |
 | M0000-001915 | 3in12ppak.nes | No bad/overdump label | `8231090cd4bfb2ef253e2ee62997e2e64babf4f44007b2b96d798c4f5b652a71` | PASS |
 | M0000-001916 | 4 Nin Uchi Mahjong (J) (V1.0) [!].nes | No bad/overdump label | `6a41f126b401cda0fc751981f586f8e67dfa9156a4aa2c5fb79a99e4ca9911d5` | PASS |
 | M0000-001917 | 4 Nin Uchi Mahjong (J) (V1.1) [!].nes | No bad/overdump label | `13f795d3a8588175f065649fe9954950c775f1b8e59d8a09619f8978241d0541` | PASS |
-| M0000-001918 | 4-in-1 (411120-C) [p1][b1].nes | Bad dump only | `6ab732a77691c9c784b9bd5e76ccdbe0185296385c7134016f9250f6f7303096` | INCONCLUSIVE |
-| M0000-001919 | 4-in-1 (D-010) [p1][b1].nes | Bad dump only | `fd819083bfbd9e04170b5112a757a11a1a98470141bd1a1a96614ba50d6da3b8` | INCONCLUSIVE |
-| M0000-001920 | 4-in-1 (FK23C8078) (Ch) [p1][b1].nes | Bad dump only | `f51f2a74f1b4b5cb0e02d10417cf65770d8beeadacc7e6f447460369faa36f09` | INCONCLUSIVE |
-| M0000-001921 | 4-in-1 (JY-066) [p1][b1].nes | Bad dump only | `96f899d02f4a2e93461368b6061c80b82b8a7ec1abc0df4d5415e2488025c9da` | INCONCLUSIVE |
-| M0000-001922 | 4-in-1 1993 (CK-001) [b1].nes | Bad dump only | `3989e218dd0d3f8666fe8bf38c9bc5eccc6b886f3042ff7a6f8d39d5cfe745a0` | INCONCLUSIVE |
-| M0000-001923 | 4-in-1 Bensheng (BS-7083) [b1].nes | Bad dump only | `c49bc87a6775a09d06569f2c46943eaacfd5b7178536ce39eb15574bd71fa97a` | INCONCLUSIVE |
-| M0000-001924 | 4-in-1 Bensheng (BS-7090) [b1].nes | Bad dump only | `dafa0e7bab7efcfbb724bf073543a09a99c7f73da031a1b121c57656b8a335b8` | INCONCLUSIVE |
-| M0000-001925 | 4-in-1 Bensheng (BS-7092) [b1].nes | Bad dump only | `9d2c583aaae3f2058c1aefa3508964389c8d16802d37c923fc0def7616265c4d` | INCONCLUSIVE |
-| M0000-001926 | 4-in-1 Digital Adventure (Unl) [b1].nes | Bad dump only | `93b378e0ba766ef122f561f5a9bd5f7a0248061f6f268d57029f9069782449b5` | INCONCLUSIVE |
-| M0000-001927 | 4-in-1 [p1][b1].nes | Bad dump only | `3806de246a1bd62ffb4008b035e7c5e17381bcd1ed476d82a7885d788fb193ab` | INCONCLUSIVE |
-| M0000-001928 | 45-in-1 (JY-120A) (Unl) [b2].nes | Bad dump only | `7dd8d4a65394d52453dd7e2b364bfa589366ea46ef7ab67aebb6a913bf68209a` | INCONCLUSIVE |
-| M0000-001929 | 46-in-1 (D1038) [p1][b1].nes | Bad dump only | `e8ba027404f930285c269338496b5b6707d248f722126517ec5316b91199e3d3` | GRAPHICS_FAIL |
+| M0000-001918 | 4-in-1 (411120-C) [p1][b1].nes | Bad dump only | `6ab732a77691c9c784b9bd5e76ccdbe0185296385c7134016f9250f6f7303096` | HARDWARE_INCOMPATIBLE |
+| M0000-001919 | 4-in-1 (D-010) [p1][b1].nes | Bad dump only | `fd819083bfbd9e04170b5112a757a11a1a98470141bd1a1a96614ba50d6da3b8` | HARDWARE_INCOMPATIBLE |
+| M0000-001920 | 4-in-1 (FK23C8078) (Ch) [p1][b1].nes | Bad dump only | `f51f2a74f1b4b5cb0e02d10417cf65770d8beeadacc7e6f447460369faa36f09` | HARDWARE_INCOMPATIBLE |
+| M0000-001921 | 4-in-1 (JY-066) [p1][b1].nes | Bad dump only | `96f899d02f4a2e93461368b6061c80b82b8a7ec1abc0df4d5415e2488025c9da` | HARDWARE_INCOMPATIBLE |
+| M0000-001922 | 4-in-1 1993 (CK-001) [b1].nes | Bad dump only | `3989e218dd0d3f8666fe8bf38c9bc5eccc6b886f3042ff7a6f8d39d5cfe745a0` | HARDWARE_INCOMPATIBLE |
+| M0000-001923 | 4-in-1 Bensheng (BS-7083) [b1].nes | Bad dump only | `c49bc87a6775a09d06569f2c46943eaacfd5b7178536ce39eb15574bd71fa97a` | HARDWARE_INCOMPATIBLE |
+| M0000-001924 | 4-in-1 Bensheng (BS-7090) [b1].nes | Bad dump only | `dafa0e7bab7efcfbb724bf073543a09a99c7f73da031a1b121c57656b8a335b8` | HARDWARE_INCOMPATIBLE |
+| M0000-001925 | 4-in-1 Bensheng (BS-7092) [b1].nes | Bad dump only | `9d2c583aaae3f2058c1aefa3508964389c8d16802d37c923fc0def7616265c4d` | HARDWARE_INCOMPATIBLE |
+| M0000-001926 | 4-in-1 Digital Adventure (Unl) [b1].nes | Bad dump only | `93b378e0ba766ef122f561f5a9bd5f7a0248061f6f268d57029f9069782449b5` | HARDWARE_INCOMPATIBLE |
+| M0000-001927 | 4-in-1 [p1][b1].nes | Bad dump only | `3806de246a1bd62ffb4008b035e7c5e17381bcd1ed476d82a7885d788fb193ab` | HARDWARE_INCOMPATIBLE |
+| M0000-001928 | 45-in-1 (JY-120A) (Unl) [b2].nes | Bad dump only | `7dd8d4a65394d52453dd7e2b364bfa589366ea46ef7ab67aebb6a913bf68209a` | HARDWARE_INCOMPATIBLE |
+| M0000-001929 | 46-in-1 (D1038) [p1][b1].nes | Bad dump only | `e8ba027404f930285c269338496b5b6707d248f722126517ec5316b91199e3d3` | HARDWARE_INCOMPATIBLE |
 | M0000-001930 | 500-in-1 + 9999999-in-1 (Static Splash, no rev, Alt Mapper)[p1][!].menu.nes | No bad/overdump label | `e4bf95355ed693cf131b8d55274b159c6a875062b322d92314eceef6f5d6b6a4` | PASS |
 | M0000-001931 | 54-in-1 (Game Star - GK-54) (Menu) [p1].nes | No bad/overdump label | `f5c0f3b201cb4150a74ff02c972fceeb686286f51ace9a1d8c46337fced2afcb` | PASS |
 | M0000-001932 | 6-in-1 (Game Star - GK-L01A) (Menu) [p1].nes | No bad/overdump label | `cd59201d97dc0c4ec23b5423d21640289a289230b9af827cd0471d0ef29521c4` | PASS |
-| M0000-001933 | 6-in-1 (KY-6006) [p1][b1].nes | Bad dump only | `c7546c2185ecd732c4e4721136b7f321b83fc65bcc7cbcb4c3d17e64f0e569ee` | INCONCLUSIVE |
-| M0000-001934 | 6-in-1 (KY-6009) [p1][b1].nes | Bad dump only | `8528e5b289008c00a3f207ca8e038632f6b224af26118f16facd63a16cd97291` | INCONCLUSIVE |
+| M0000-001933 | 6-in-1 (KY-6006) [p1][b1].nes | Bad dump only | `c7546c2185ecd732c4e4721136b7f321b83fc65bcc7cbcb4c3d17e64f0e569ee` | HARDWARE_INCOMPATIBLE |
+| M0000-001934 | 6-in-1 (KY-6009) [p1][b1].nes | Bad dump only | `8528e5b289008c00a3f207ca8e038632f6b224af26118f16facd63a16cd97291` | HARDWARE_INCOMPATIBLE |
 | M0000-001935 | 63-in-1 (Ghostbusters 63-in-1) [p1][b1].nes | Bad dump only | `183093dee8e2fdc155e0b8d9b87d37970dd210f002a6a60dae3743d6a4604429` | PASS |
 | M0000-001936 | 64-in-1 (Menu) [p1].nes | No bad/overdump label | `84d29a93aec2f9bb87ff292f1d5993c256474dc79accd8da0234ea5db8179845` | PASS |
-| M0000-001937 | 64-in-1 Y2K [p1][b1].nes | Bad dump only | `c4fd32d901522155df9f61566617f723e7d4c9c9b693829e94bfe7a2a20b43c7` | GRAPHICS_FAIL |
-| M0000-001938 | 65-in-1 (NT766) [p1][b1].nes | Bad dump only | `63e90c8146f96775b033be2cb44aa17a12f8d09a4b9be10fe810cc828f435f3d` | GRAPHICS_FAIL |
-| M0000-001939 | 7-in-1 (M-022) [p1][b1].nes | Bad dump only | `e72359946e5a44657c5e5d475210f074b0203a94d9f1f36f80064cd947607e1e` | INCONCLUSIVE |
-| M0000-001940 | 7-in-1 (NS03) [p1][b1].nes | Bad dump only | `ec23021d33966e82c9dc509a851d38b9af91be2d4caf66088dc3e902900343d3` | INCONCLUSIVE |
-| M0000-001941 | 70-in-1 [p1][b1].nes | Bad dump only | `28d1866b6e64d104b595b0ec2952128792a6ce8d47669eb46369c09a71390471` | INCONCLUSIVE |
-| M0000-001942 | 74-in-1 (NT886) [p1][b1].nes | Bad dump only | `5930b2478b6fa6d4566e009b9893d538e1c6f287e149356b0d5375b9ea1ca62a` | GRAPHICS_FAIL |
-| M0000-001943 | 77-in-1 (NT141) [p1][b1].nes | Bad dump only | `05112278d7064ee7263538a89cea54c4c9b8295fe4d88db938d643825d588cf1` | GRAPHICS_FAIL |
+| M0000-001937 | 64-in-1 Y2K [p1][b1].nes | Bad dump only | `c4fd32d901522155df9f61566617f723e7d4c9c9b693829e94bfe7a2a20b43c7` | HARDWARE_INCOMPATIBLE |
+| M0000-001938 | 65-in-1 (NT766) [p1][b1].nes | Bad dump only | `63e90c8146f96775b033be2cb44aa17a12f8d09a4b9be10fe810cc828f435f3d` | HARDWARE_INCOMPATIBLE |
+| M0000-001939 | 7-in-1 (M-022) [p1][b1].nes | Bad dump only | `e72359946e5a44657c5e5d475210f074b0203a94d9f1f36f80064cd947607e1e` | HARDWARE_INCOMPATIBLE |
+| M0000-001940 | 7-in-1 (NS03) [p1][b1].nes | Bad dump only | `ec23021d33966e82c9dc509a851d38b9af91be2d4caf66088dc3e902900343d3` | HARDWARE_INCOMPATIBLE |
+| M0000-001941 | 70-in-1 [p1][b1].nes | Bad dump only | `28d1866b6e64d104b595b0ec2952128792a6ce8d47669eb46369c09a71390471` | HARDWARE_INCOMPATIBLE |
+| M0000-001942 | 74-in-1 (NT886) [p1][b1].nes | Bad dump only | `5930b2478b6fa6d4566e009b9893d538e1c6f287e149356b0d5375b9ea1ca62a` | HARDWARE_INCOMPATIBLE |
+| M0000-001943 | 77-in-1 (NT141) [p1][b1].nes | Bad dump only | `05112278d7064ee7263538a89cea54c4c9b8295fe4d88db938d643825d588cf1` | HARDWARE_INCOMPATIBLE |
 | M0000-001944 | 8 BIT XMAS 2011 Demo (PD).nes | No bad/overdump label | `2996ed2574dadc494ced53e037dd30ac90e2cd17bf2b1b29a62a0067a58c2b23` | PASS |
 | M0000-001945 | 8 Bit or Not (MJ vs SMB Mashup) by SnowBrow (PD).nes | No bad/overdump label | `4d3335650ce47d1c3e252770e08df0c25c122bdab4f97d20a5466057a7f8d65b` | PASS |
-| M0000-001946 | 8-in-1 (A-020) [p1][b1].nes | Bad dump only | `bebb43bd1b42fbf3973b9a42e6ca7c2cdf4c16441737c4dba308014ec309dd8c` | INCONCLUSIVE |
-| M0000-001947 | 8-in-1 Supergame (KY8002) [p1][b1].nes | Bad dump only | `21a43002445e70670a05587443cdea4c7d0f5304606a40eb1f13c8199357b44d` | INCONCLUSIVE |
-| M0000-001948 | 800-in-1 [p1][b1].nes | Bad dump only | `e70a8841dd45e310a9bd2550ed039e8a479ea617b53aada2d00508ae2d76d837` | INCONCLUSIVE |
+| M0000-001946 | 8-in-1 (A-020) [p1][b1].nes | Bad dump only | `bebb43bd1b42fbf3973b9a42e6ca7c2cdf4c16441737c4dba308014ec309dd8c` | HARDWARE_INCOMPATIBLE |
+| M0000-001947 | 8-in-1 Supergame (KY8002) [p1][b1].nes | Bad dump only | `21a43002445e70670a05587443cdea4c7d0f5304606a40eb1f13c8199357b44d` | HARDWARE_INCOMPATIBLE |
+| M0000-001948 | 800-in-1 [p1][b1].nes | Bad dump only | `e70a8841dd45e310a9bd2550ed039e8a479ea617b53aada2d00508ae2d76d837` | HARDWARE_INCOMPATIBLE |
 | M0000-001949 | 83-in-1 (Anim Splash, hw test, no unchained)[p1].menu.nes | No bad/overdump label | `c80ed021f1a7f10a987aa4cb68217e7a88e4438acf7a31b3ef60c782e818cdc3` | PASS |
-| M0000-001950 | 9-in-1 (KY-9005) [p1][b1].nes | Bad dump only | `34843c677f362fdfb3e74f15d2bc7697bf535a6350da778fa6719f4eff7e95eb` | INCONCLUSIVE |
+| M0000-001950 | 9-in-1 (KY-9005) [p1][b1].nes | Bad dump only | `34843c677f362fdfb3e74f15d2bc7697bf535a6350da778fa6719f4eff7e95eb` | HARDWARE_INCOMPATIBLE |
 | M0000-001951 | 9999-in-1 (Anim Splash, rev 11)[p2][!].menu.nes | No bad/overdump label | `bc0a7b408b827ba6febd2aacabbcd76dbcee35c479186aafcf506ff3991776c2` | PASS |
 | M0000-001952 | 9999-in-1 (Anim Splash, rev 12)[p1][!].menu.nes | No bad/overdump label | `f64b87502fcfdabaa1256c9e3f976fe715111ac2aa26c651291242ace4b74f68` | PASS |
 | M0000-001953 | 9999-in-1 (Menu) [p1].nes | No bad/overdump label | `a9a3955d5169879a928ea57bfb9d687fe1b7366bdb31e8abcec10830d20814ca` | PASS |
 | M0000-001954 | 9999-in-1 (Menu) [p1][b1][o1].nes | Both labels | `ab516ce7d953228c42657096d43703ee75fcfd37055d8be7c28134bd5a00f2c2` | PASS |
 | M0000-001955 | 9999999-in-1 (Static Splash, rev 10)[p1].menu.nes | No bad/overdump label | `e8f916f968e7f6dd6243c03803a89aece4da30aaa66274ef804abaf8afd023db` | PASS |
 | M0000-001956 | 9999999-in-1 (Static Splash, rev 10)[p2].menu.nes | No bad/overdump label | `798fecb62aa5245bbae5f959b513c0ecae19c0d9a2fb0442a49c9a56e166fb56` | PASS |
-| M0000-001957 | APU Clock Jitter Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `46fa69b26fe8c24dc1d0b5908f90ab0141972eeb607bd563d28f53d6f4543fe6` | INCONCLUSIVE |
-| M0000-001958 | About 8 Eyes (R) (PD).nes | No bad/overdump label | `b20a0134fe5a53ccb2f39e902709f0461f0b568f701b3500924be028a8b2752e` | INCONCLUSIVE |
-| M0000-001959 | About Advanced Dungeons & Dragons - Heroes of the Lance (R) (PD).nes | No bad/overdump label | `49a4cba970b77af0136e645cd5bc811a23434b27e44e39623509e8c412db4e9b` | INCONCLUSIVE |
-| M0000-001960 | About Adventures in the Magic Kingdom (R) (PD).nes | No bad/overdump label | `2dd2303e8385ba3311e5991d0c99f4c30e0e9b63d0f54ef6cf5749dcfa6a4bfd` | INCONCLUSIVE |
-| M0000-001961 | About Adventures of Bayou Billy, The (R) (PD).nes | No bad/overdump label | `dd50fea8119265d8aefb1ca56623cb3ae39e04ce63ebe0e23bb73321e82309ee` | INCONCLUSIVE |
-| M0000-001962 | About Armadillo (R) (PD).nes | No bad/overdump label | `c051d31f451a38cd8ff3b5a06c8f0c920d86463bafd8bd7046167edb116fcb1b` | INCONCLUSIVE |
-| M0000-001963 | About Batman (R) (PD).nes | No bad/overdump label | `f0729a83772e73ddf26621f23f95131d235130a6eb78502c44cbf9fb41f75473` | INCONCLUSIVE |
-| M0000-001964 | About Bio Senshi Dan - Increaser Tono Tatakai (R) (PD).nes | No bad/overdump label | `096da7f2e58f9f769325af91dabf86020bbb64ebff95e883cd7a5a1ed8674e93` | INCONCLUSIVE |
-| M0000-001965 | About Blaster Master (R) (PD).nes | No bad/overdump label | `61ba3e8abdd4f253c817d67e091ac67a3bd4551f4306fad31dc95115ccf3c728` | INCONCLUSIVE |
-| M0000-001966 | About Boulder Dash (R) (PD).nes | No bad/overdump label | `9b8bff3d5a090b90250cb005d8d4e1ad28877479b6f98bb0fbdd87006a1f266d` | INCONCLUSIVE |
-| M0000-001967 | About Cool World (R) (PD).nes | No bad/overdump label | `3d3e5f6e8c936e9cdfcee7de1d1ef239e4f826a08e908bf62a596ef22923902c` | INCONCLUSIVE |
-| M0000-001968 | About Doraemon (R) (PD).nes | No bad/overdump label | `890494edbf148e2aaf2f6e7ead41426aee034ba277548a21d9751cb5ef46e3f0` | INCONCLUSIVE |
-| M0000-001969 | About Doraemon - Giga Zombie no Gyakushuu (R) (PD).nes | No bad/overdump label | `affa1ba88081255f9f855d7326c4ea0e403d87ba65bd01e323bafcc6c12d91d8` | INCONCLUSIVE |
-| M0000-001970 | About Fire 'n Ice (R) (PD).nes | No bad/overdump label | `1c116b25f1ca40868a67ed8b33a6f513c86a5a0479e9c99d3dcbf1f06809939a` | INCONCLUSIVE |
-| M0000-001971 | About Fuzzical Fighter (R) (PD).nes | No bad/overdump label | `14552939b48004fa909c197b8e524035abfea1add0c9a38139f026886769b1ec` | INCONCLUSIVE |
-| M0000-001972 | About Go! Dizzy Go! (R) (PD).nes | No bad/overdump label | `6e9c4b6712f1272e8f9f05b1afe72b0770a553af84c3d26bdade36dcf7f6a1aa` | INCONCLUSIVE |
-| M0000-001973 | About Hunt for Red October, The (R) (PD).nes | No bad/overdump label | `a50bea55ac6d73f7d3f22bdd05592943641d3018272e940d780146aa690be48a` | INCONCLUSIVE |
-| M0000-001974 | About Kawa no Nushi Tsuri (R) (PD).nes | No bad/overdump label | `192d843394377e679ca548deb888ccb503a6370e12be643a34a4913e9cca046e` | INCONCLUSIVE |
-| M0000-001975 | About Kyatto Ninden Teyandee (R) (PD).nes | No bad/overdump label | `e862e6010fcaa2f99263a390436275a9d96455ef42b6db65458337e099fc4f86` | INCONCLUSIVE |
-| M0000-001976 | About Mirai Senshi - Lios (R) (PD).nes | No bad/overdump label | `f8e6fdc7ed8588d8b432dcff8baa42fc6627504f9ab2e3d7c2d6a21c1d5d230d` | INCONCLUSIVE |
-| M0000-001977 | About Zoids Mokushiroku (R) (PD).nes | No bad/overdump label | `96f79746c5466c07b306512d49b85aabd6dcf3e535ba2f383294022b5874743e` | INCONCLUSIVE |
+| M0000-001957 | APU Clock Jitter Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `46fa69b26fe8c24dc1d0b5908f90ab0141972eeb607bd563d28f53d6f4543fe6` | PASS |
+| M0000-001958 | About 8 Eyes (R) (PD).nes | No bad/overdump label | `b20a0134fe5a53ccb2f39e902709f0461f0b568f701b3500924be028a8b2752e` | HARDWARE_INCOMPATIBLE |
+| M0000-001959 | About Advanced Dungeons & Dragons - Heroes of the Lance (R) (PD).nes | No bad/overdump label | `49a4cba970b77af0136e645cd5bc811a23434b27e44e39623509e8c412db4e9b` | HARDWARE_INCOMPATIBLE |
+| M0000-001960 | About Adventures in the Magic Kingdom (R) (PD).nes | No bad/overdump label | `2dd2303e8385ba3311e5991d0c99f4c30e0e9b63d0f54ef6cf5749dcfa6a4bfd` | HARDWARE_INCOMPATIBLE |
+| M0000-001961 | About Adventures of Bayou Billy, The (R) (PD).nes | No bad/overdump label | `dd50fea8119265d8aefb1ca56623cb3ae39e04ce63ebe0e23bb73321e82309ee` | HARDWARE_INCOMPATIBLE |
+| M0000-001962 | About Armadillo (R) (PD).nes | No bad/overdump label | `c051d31f451a38cd8ff3b5a06c8f0c920d86463bafd8bd7046167edb116fcb1b` | HARDWARE_INCOMPATIBLE |
+| M0000-001963 | About Batman (R) (PD).nes | No bad/overdump label | `f0729a83772e73ddf26621f23f95131d235130a6eb78502c44cbf9fb41f75473` | HARDWARE_INCOMPATIBLE |
+| M0000-001964 | About Bio Senshi Dan - Increaser Tono Tatakai (R) (PD).nes | No bad/overdump label | `096da7f2e58f9f769325af91dabf86020bbb64ebff95e883cd7a5a1ed8674e93` | HARDWARE_INCOMPATIBLE |
+| M0000-001965 | About Blaster Master (R) (PD).nes | No bad/overdump label | `61ba3e8abdd4f253c817d67e091ac67a3bd4551f4306fad31dc95115ccf3c728` | HARDWARE_INCOMPATIBLE |
+| M0000-001966 | About Boulder Dash (R) (PD).nes | No bad/overdump label | `9b8bff3d5a090b90250cb005d8d4e1ad28877479b6f98bb0fbdd87006a1f266d` | HARDWARE_INCOMPATIBLE |
+| M0000-001967 | About Cool World (R) (PD).nes | No bad/overdump label | `3d3e5f6e8c936e9cdfcee7de1d1ef239e4f826a08e908bf62a596ef22923902c` | HARDWARE_INCOMPATIBLE |
+| M0000-001968 | About Doraemon (R) (PD).nes | No bad/overdump label | `890494edbf148e2aaf2f6e7ead41426aee034ba277548a21d9751cb5ef46e3f0` | HARDWARE_INCOMPATIBLE |
+| M0000-001969 | About Doraemon - Giga Zombie no Gyakushuu (R) (PD).nes | No bad/overdump label | `affa1ba88081255f9f855d7326c4ea0e403d87ba65bd01e323bafcc6c12d91d8` | HARDWARE_INCOMPATIBLE |
+| M0000-001970 | About Fire 'n Ice (R) (PD).nes | No bad/overdump label | `1c116b25f1ca40868a67ed8b33a6f513c86a5a0479e9c99d3dcbf1f06809939a` | HARDWARE_INCOMPATIBLE |
+| M0000-001971 | About Fuzzical Fighter (R) (PD).nes | No bad/overdump label | `14552939b48004fa909c197b8e524035abfea1add0c9a38139f026886769b1ec` | HARDWARE_INCOMPATIBLE |
+| M0000-001972 | About Go! Dizzy Go! (R) (PD).nes | No bad/overdump label | `6e9c4b6712f1272e8f9f05b1afe72b0770a553af84c3d26bdade36dcf7f6a1aa` | HARDWARE_INCOMPATIBLE |
+| M0000-001973 | About Hunt for Red October, The (R) (PD).nes | No bad/overdump label | `a50bea55ac6d73f7d3f22bdd05592943641d3018272e940d780146aa690be48a` | HARDWARE_INCOMPATIBLE |
+| M0000-001974 | About Kawa no Nushi Tsuri (R) (PD).nes | No bad/overdump label | `192d843394377e679ca548deb888ccb503a6370e12be643a34a4913e9cca046e` | HARDWARE_INCOMPATIBLE |
+| M0000-001975 | About Kyatto Ninden Teyandee (R) (PD).nes | No bad/overdump label | `e862e6010fcaa2f99263a390436275a9d96455ef42b6db65458337e099fc4f86` | HARDWARE_INCOMPATIBLE |
+| M0000-001976 | About Mirai Senshi - Lios (R) (PD).nes | No bad/overdump label | `f8e6fdc7ed8588d8b432dcff8baa42fc6627504f9ab2e3d7c2d6a21c1d5d230d` | HARDWARE_INCOMPATIBLE |
+| M0000-001977 | About Zoids Mokushiroku (R) (PD).nes | No bad/overdump label | `96f79746c5466c07b306512d49b85aabd6dcf3e535ba2f383294022b5874743e` | HARDWARE_INCOMPATIBLE |
 | M0000-001978 | Action53 Games (Menu Only) 0.01 by Damian Yerrick (PD).nes | No bad/overdump label | `110c3ba9588dfa95e704017bf36c42c2ea9ddc393bcf935b23180c37c7562d5d` | PASS |
 | M0000-001979 | Action53 Games (Menu Only) 0.02 by Damian Yerrick (PD).nes | No bad/overdump label | `159c2cdfa9cfeb406a428ffbfddc6e90a3e93cd10054587272601a8c0724c201` | PASS |
 | M0000-001980 | Adventures of Tomley Kleene Demo by Bob Rost (PD).nes | No bad/overdump label | `3d6d10f234bb1c583a325bbf7beda8c1224fa95c6d16b2fc5b8eb5df000eb11b` | PASS |
@@ -12270,7 +12272,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002004 | Baseball (U) (e-Reader) [!].nes | No bad/overdump label | `dcbaf589f3ef97c1533f1863995d616cfce7e233fb9dce7a75d6b888344e5c86` | PASS |
 | M0000-002005 | Baseball (UE) (GC) [!].nes | No bad/overdump label | `0617a4f7f0d1d7b775325c80baa7edbc7e0de49e38b714a914a10caeebf979d2` | PASS |
 | M0000-002006 | Baseball (UE) [!]_1.nes | No bad/overdump label | `c895a9ed8474344e1582b713b2aa0d85250c0388d274728bfc810857be84e9fa` | PASS |
-| M0000-002007 | Basic Length Counter Operation Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `e1e3a29ab5369ab84a6f5f2f426c64bde86b9a1d26a906739d43fbf624bb8829` | INCONCLUSIVE |
+| M0000-002007 | Basic Length Counter Operation Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `e1e3a29ab5369ab84a6f5f2f426c64bde86b9a1d26a906739d43fbf624bb8829` | PASS |
 | M0000-002008 | Battle Ball (1-0) by UDISI (PD).nes | No bad/overdump label | `c72085b96ba83970f85fa63c104ca5a268ce01faafa8e378d01b63c6db575cb5` | PASS |
 | M0000-002009 | Battle Ball (1-1) by UDISI (PD).nes | No bad/overdump label | `206b04bcc6db6f9f87bf73d6d34c2bda7a71b831a7fba3becc1e657c524811f4` | PASS |
 | M0000-002010 | Battle Ball (1-21) by UDISI (PD).nes | No bad/overdump label | `c87fb141ac11d8139f68480311a3edd7b18326a4691ff17eee169f63cd49b993` | PASS |
@@ -12300,9 +12302,9 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002034 | BioForceApe Demo by Dwedit (PD).nes | No bad/overdump label | `ff6d48502024246369e73b9bba78cabc28ade692d84dcdc926486c1990233b4d` | PASS |
 | M0000-002035 | BioForceApe by Dwedit (PD).nes | No bad/overdump label | `37383ffb51cecabd59541c4895e16c574a5e5a36ef26f874956e13cae77b7a91` | PASS |
 | M0000-002036 | Bird Blaster by Raleigh Cross (PD).nes | No bad/overdump label | `977e78a6b796f009ff15a0881225f59c8219fb5ac6af8d40cd8c8fd5abc6e416` | PASS |
-| M0000-002037 | Blanking Demo (PD).nes | No bad/overdump label | `c402ee17d5e638729789c09b4759a7b4d8bf0c8e00ddde8ae1e4c974551a4f25` | INCONCLUSIVE |
-| M0000-002038 | Blanking3 - NTSC (PD).nes | No bad/overdump label | `61aac46c7e58cdcd383f2ee31d7dcf5640d82f6f566bb793bc82ec86536978ce` | INCONCLUSIVE |
-| M0000-002039 | Blanking3 - PAL (PD).nes | No bad/overdump label | `5b69a82c3680d1f6ec3ad4bd222c712ecf00af1a070f6c43123dd51e41b21634` | INCONCLUSIVE |
+| M0000-002037 | Blanking Demo (PD).nes | No bad/overdump label | `c402ee17d5e638729789c09b4759a7b4d8bf0c8e00ddde8ae1e4c974551a4f25` | PASS |
+| M0000-002038 | Blanking3 - NTSC (PD).nes | No bad/overdump label | `61aac46c7e58cdcd383f2ee31d7dcf5640d82f6f566bb793bc82ec86536978ce` | PASS |
+| M0000-002039 | Blanking3 - PAL (PD).nes | No bad/overdump label | `5b69a82c3680d1f6ec3ad4bd222c712ecf00af1a070f6c43123dd51e41b21634` | PASS |
 | M0000-002040 | Blasted Cats 1k by Eric Wright (PD).nes | No bad/overdump label | `197e7ac76d953c46160ba29235c3f1616c6bbfdf525d91cfb6a8633cec0d26f5` | INCONCLUSIVE |
 | M0000-002041 | Block Dude by Mitch3a (PD).nes | No bad/overdump label | `fe5b2aeb876c47c715e06a46e33c92c7dcfe5f68074bcfc32408c08f7a82c760` | PASS |
 | M0000-002042 | BoXBoY by Neal Tew (PD).nes | No bad/overdump label | `7cb514598dc379b861d7ec86a5c9c1e115152d0b1310256a7504a5d37e8d9f26` | PASS |
@@ -12315,7 +12317,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002049 | Boss Test (PD).nes | No bad/overdump label | `0f37592f48fb02476760bf32e01d150203996cb12134de6710b48d1ea0fafb87` | PASS |
 | M0000-002050 | BurgerTime (J) [!].nes | No bad/overdump label | `5c577d67e38baf6ca49760ccda6a1a0b4368063e927f1daf80131ea29cbc9c82` | PASS |
 | M0000-002051 | BurgerTime (U) [!].nes | No bad/overdump label | `4a1d493c65327711b5e054a681179813a3fabd351b03c309494e275799347ff1` | PASS |
-| M0000-002052 | C64Play Rambo Music Demo by Chris Covell (PD).nes | No bad/overdump label | `9dfe2d2ba277c3b49a8b093569d9e66ba490707c8f3de12660bff21ec2f7ccb7` | INCONCLUSIVE |
+| M0000-002052 | C64Play Rambo Music Demo by Chris Covell (PD).nes | No bad/overdump label | `9dfe2d2ba277c3b49a8b093569d9e66ba490707c8f3de12660bff21ec2f7ccb7` | PASS |
 | M0000-002053 | CMC DCEVO Dep04 Intro by Chris Covell (PD).nes | No bad/overdump label | `cd229e607b01ed85ad46adfab3ab4e4541e47b2e95bde3e4a73b94d5fc37adb1` | PASS |
 | M0000-002054 | CPU Timing Test by Shay Green (09-14-2006) (PD).nes | No bad/overdump label | `6c35c4323e60cca6cb8a9c039fc1173b706869953ee3c2b56dae1a69a0b415af` | PASS |
 | M0000-002055 | CPU Timing Test by Shay Green (09-19-2006) (PD).nes | No bad/overdump label | `7691f99cbf6a0fec6f3fa244008d4c9850108535ab2158d6e5c1d0e79ec8e15f` | PASS |
@@ -12332,7 +12334,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002066 | Chase by Shiru (PD) [a1].nes | No bad/overdump label | `5cbb0bdce5175dbfcdf307854424a8c36c3f873b79719bf2395fcf2cd0c2064a` | PASS |
 | M0000-002067 | Chase by Shiru (PD).nes | No bad/overdump label | `79fd64e6ddd034f68e86004b5f02a31b96a086ad80a8381a0b16cfe5ce2f0ae5` | PASS |
 | M0000-002068 | Chicken of the Farm (PD).nes | No bad/overdump label | `2369082b83f7bfb1ec022ec6668c2fa8a6fb525ccfd380144d123bd074636526` | PASS |
-| M0000-002069 | Chinese Character Demo (PD)_1.nes | No bad/overdump label | `5d53eb61cb09cd5d26c992acdb4dbb0d3c37b093758a982b6f9a8dad92e0c0f9` | INCONCLUSIVE |
+| M0000-002069 | Chinese Character Demo (PD)_1.nes | No bad/overdump label | `5d53eb61cb09cd5d26c992acdb4dbb0d3c37b093758a982b6f9a8dad92e0c0f9` | PASS |
 | M0000-002070 | Chip Addiction by Mico1972 (2008) (PD).nes | No bad/overdump label | `6525703582ddc55a423e4a5f6a0968711aaf5c92653266050788db73334759a1` | PASS |
 | M0000-002071 | Chip Addiction by Mico1972 (Older) (PD) (PAL).nes | No bad/overdump label | `34011aa3993a780863d8a466d1c93045d43d739398a57549be9ace21b204e097` | PASS |
 | M0000-002072 | Chip Addiction by Micol972 (PD) (PAL).nes | No bad/overdump label | `3da8a8708e3fb3ec051c120f3d6bac234df9db3fbe78b34a03801460cfe908dc` | PASS |
@@ -12350,11 +12352,11 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002084 | Chou Fuyuu Yousai - Exed Exes (J) [!].nes | No bad/overdump label | `2d6dc30809c17f7226031b10e267e8e1d47a53087b9a281a56a8e48cf5be64a2` | PASS |
 | M0000-002085 | Choujikuu Yousai - Macross (J) [!].nes | No bad/overdump label | `0ae245fdb0eeec7aadcc382757a54d7653bac51fff0d2672f430be43f7fe4cd1` | PASS |
 | M0000-002086 | Chubby Cherub (U) [!].nes | No bad/overdump label | `bc6b2a20465549cadccc598130fcbba0ad2d0ec48d8070a20b69ed36df0ba897` | PASS |
-| M0000-002087 | Circle Screen Saver Demo by KZ-S (PD).nes | No bad/overdump label | `cad7dd75af2975e458a55bff3abe376f10bd1777bbd46bd91ea56321733aaf32` | INCONCLUSIVE |
+| M0000-002087 | Circle Screen Saver Demo by KZ-S (PD).nes | No bad/overdump label | `cad7dd75af2975e458a55bff3abe376f10bd1777bbd46bd91ea56321733aaf32` | PASS |
 | M0000-002088 | Circus Charlie (J) [!].nes | No bad/overdump label | `c7ceccbcf76819fee1c30876aca39f72d6be4cc9e986eb888d457fe9d6d78464` | PASS |
-| M0000-002089 | Clarine Test Demo 2 by Zlash (PD).nes | No bad/overdump label | `c835104802d0cd8ece52d920d85cb7bfdb3bdbc7bbd533f620d2b602cfc3cee8` | INCONCLUSIVE |
-| M0000-002090 | Clarine Test Demo by Zlash (PD).nes | No bad/overdump label | `86af85940eb4b3c7b7acfc0ee46594b131d81270e9abbe403c155ffaa80997e1` | INCONCLUSIVE |
-| M0000-002091 | Clear VBL Flag Timing Test by Shay Green (15 Sep 2005) (PD).nes | No bad/overdump label | `1a1d3ae8062ce0d4f1f3eafa35bf3c3e5df94fe198e7630a09678a60b03b73a0` | INCONCLUSIVE |
+| M0000-002089 | Clarine Test Demo 2 by Zlash (PD).nes | No bad/overdump label | `c835104802d0cd8ece52d920d85cb7bfdb3bdbc7bbd533f620d2b602cfc3cee8` | PASS |
+| M0000-002090 | Clarine Test Demo by Zlash (PD).nes | No bad/overdump label | `86af85940eb4b3c7b7acfc0ee46594b131d81270e9abbe403c155ffaa80997e1` | PASS |
+| M0000-002091 | Clear VBL Flag Timing Test by Shay Green (15 Sep 2005) (PD).nes | No bad/overdump label | `1a1d3ae8062ce0d4f1f3eafa35bf3c3e5df94fe198e7630a09678a60b03b73a0` | PASS |
 | M0000-002092 | Clock 2012 by KHS (PD).nes | No bad/overdump label | `99c5e6c34cd8a2244882bfa3821cf72c7cf4e1564d5d30603fae336e68c5b419` | PASS |
 | M0000-002093 | Clock Skipping Test - Background Enabled on Odd Frames by Shay Green (PD).nes | No bad/overdump label | `268d5e305ab73a29ff524906f92db7da1944763ea3de464e14a44c5b4199049e` | PASS |
 | M0000-002094 | Clu Clu Land (U) (e-Reader) [!].nes | No bad/overdump label | `e7ef59fbda9fec4b026a238d0826789840168aee12615a833d0f4dc88f5adf47` | PASS |
@@ -12378,19 +12380,19 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002112 | Concentration Room V.01 by Damian Yerrick (PD).nes | No bad/overdump label | `33905b739d4886b59f5e56973af036c37fff86d0509d8ccabb8df18b6153758f` | PASS |
 | M0000-002113 | Concentration Room V.02 by Damian Yerrick (PD).nes | No bad/overdump label | `6a43202f8b7793f78832c47b67ca3aeb12165140a1e38f0a5043855b2e3d53cd` | PASS |
 | M0000-002114 | Controller Ports 2012 by KHS (PD).nes | No bad/overdump label | `a4429eb47e7aabe9d2b32d34b068e952be66616562ccd5ba96da7efa88110482` | PASS |
-| M0000-002115 | Controller Queue by Shay Green (PD).nes | No bad/overdump label | `c7c605b4894b2793b8489737adc8727ad14c95ca3c740d84d99d4c0496b8ce4c` | INCONCLUSIVE |
+| M0000-002115 | Controller Queue by Shay Green (PD).nes | No bad/overdump label | `c7c605b4894b2793b8489737adc8727ad14c95ca3c740d84d99d4c0496b8ce4c` | PASS |
 | M0000-002116 | Controller Test Program (J) [!].nes | No bad/overdump label | `4fc1bf2a637db5aa792aec9e8cb4fb8ed8af607b2fa1f5b78b1f10dd0c331af4` | PASS |
 | M0000-002117 | Copper Bars Demo by Quietust (PD) [a1].nes | No bad/overdump label | `83d4e2240e9b253b41f6ad1c30f700cf303426db82d1ae08bd58a6bc7390232e` | PASS |
 | M0000-002118 | Copper Bars Demo by Quietust (PD).nes | No bad/overdump label | `1c451fb986844f4cb64eb2110a6e79c9db41d195a8473b8fb26d0f3b3ef401c8` | PASS |
 | M0000-002119 | Crap Demo Shooter by Jandar (PD)_1.nes | No bad/overdump label | `00ece4c9f25733890741890f067516893b09ffd2c4170a99043062bf98d43ccb` | INCONCLUSIVE |
 | M0000-002120 | DMA Delay Test (PD).nes | No bad/overdump label | `7a48e0a2ccbb98bc028b60206d148488a18b95263ce56fa25249d433a5f8098d` | PASS |
-| M0000-002121 | DMC Test Program v1.0 by Memblers (PD).nes | No bad/overdump label | `a1d60c7e6c71bc661f2c3b8281eb13ba030a1411c780e05f7ce516f213effc45` | INCONCLUSIVE |
-| M0000-002122 | DPCM Demo by Damian Yerrick (PD).nes | No bad/overdump label | `54826704fd747f165da2daf346c81cf150464d0d31425b74766d72ba52aa65d6` | INCONCLUSIVE |
+| M0000-002121 | DMC Test Program v1.0 by Memblers (PD).nes | No bad/overdump label | `a1d60c7e6c71bc661f2c3b8281eb13ba030a1411c780e05f7ce516f213effc45` | PASS |
+| M0000-002122 | DPCM Demo by Damian Yerrick (PD).nes | No bad/overdump label | `54826704fd747f165da2daf346c81cf150464d0d31425b74766d72ba52aa65d6` | PASS |
 | M0000-002123 | DVD Screensaver for NES (PD).nes | No bad/overdump label | `2f31a73557a0a227119c8fb5febc81c776911b1c6d9c37ad00a78b31b8772f3c` | PASS |
-| M0000-002124 | DY Covers by Damian Yerrick (PD).nes | No bad/overdump label | `20b55a99a6cddc037feee1ce970783ed75e0bcd2d19ec15100bd7491af22a872` | INCONCLUSIVE |
+| M0000-002124 | DY Covers by Damian Yerrick (PD).nes | No bad/overdump label | `20b55a99a6cddc037feee1ce970783ed75e0bcd2d19ec15100bd7491af22a872` | PASS |
 | M0000-002125 | Decursus Demo (PD).nes | No bad/overdump label | `263bf13a3454aa36d3f3a1fe773303cd4ead8b5f7689801c326c190ba5e7552b` | PASS |
 | M0000-002126 | Defender II (U) [!].nes | No bad/overdump label | `56220eda8957836cc4979202c12404af691b789598786b54b0aeeb19523909d5` | PASS |
-| M0000-002127 | Demo 1 by zgh4000 (2006-03) (PD).nes | No bad/overdump label | `43439d887dc72f59e588501049f4c36e128ff0fb4fa8bd79a384769f5c1d0e9f` | INCONCLUSIVE |
+| M0000-002127 | Demo 1 by zgh4000 (2006-03) (PD).nes | No bad/overdump label | `43439d887dc72f59e588501049f4c36e128ff0fb4fa8bd79a384769f5c1d0e9f` | PASS |
 | M0000-002128 | Demo 2 by zgh4000 (2006-03) (PD).nes | No bad/overdump label | `5cf49262e2667d22a493ae3e584624aa222b431fc16d69e15d0f354fa77579d4` | PASS |
 | M0000-002129 | Demo 3 by zgh4000 (2006-07-26) (PD).nes | No bad/overdump label | `4c60d30b7ac61788003a8e00b8afd21aec9e4066f57e67a4fb76d532fb57da8f` | PASS |
 | M0000-002130 | Demo Boy 2.nes | No bad/overdump label | `ec282d2b34b84e000f7ec6753a5e39e58b00a4b5d876816d9d43f9e9e424ce13` | INCONCLUSIVE |
@@ -12436,8 +12438,8 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002170 | Elevator Action (U) (VC) [!].nes | No bad/overdump label | `2845e7831d47f8f06644bcac8f2909a06f0a85756a3f43d9ebe529cf20653491` | PASS |
 | M0000-002171 | Elevator Action (U) [!].nes | No bad/overdump label | `9b07078689ab1ad6592882aaddb93325dab1db117c0c1aa5aaec8add9b6c1f79` | PASS |
 | M0000-002172 | Emunespl Famicon1 Intro (PD).nes | No bad/overdump label | `b9784357812a37b48beaf57b0b01a62489c8f88eb4c8ff94d64bca5fe7e887fb` | INCONCLUSIVE |
-| M0000-002173 | Escape From Pong R4 by Adam Gashlin (PD).nes | No bad/overdump label | `7e2c75791a51fc7abacbc57860ce6e94383eff60376c42e137824588446da333` | INCONCLUSIVE |
-| M0000-002174 | Escape From Pong R4bw by Adam Gashlin (PD).nes | No bad/overdump label | `9081d4f38a2d8a0e46eb0e99325f5a47e43a4499d23c815d27e570f43ca88c3f` | INCONCLUSIVE |
+| M0000-002173 | Escape From Pong R4 by Adam Gashlin (PD).nes | No bad/overdump label | `7e2c75791a51fc7abacbc57860ce6e94383eff60376c42e137824588446da333` | HARDWARE_INCOMPATIBLE |
+| M0000-002174 | Escape From Pong R4bw by Adam Gashlin (PD).nes | No bad/overdump label | `9081d4f38a2d8a0e46eb0e99325f5a47e43a4499d23c815d27e570f43ca88c3f` | HARDWARE_INCOMPATIBLE |
 | M0000-002175 | Escape From Pong R5 by Adam Gashlin (PD).nes | No bad/overdump label | `20567889a92934710f535ad9e92c5c42637202fce423c29c2e92e49defbc64f5` | PASS |
 | M0000-002176 | Escape From Pong R5bw by Adam Gashlin (PD).nes | No bad/overdump label | `6ee51862126ac0099bbeab7915ca09629c6f19dc0dace2fc7589c86dbcfe60df` | PASS |
 | M0000-002177 | Escape from Base 57 [p1].nes | No bad/overdump label | `e01ca5a75cfd0750bcaf634d66290eb82b2b2bc1a50182552b552a5572d448a1` | PASS |
@@ -12463,8 +12465,8 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002197 | Famicom Disk Writer (PD).nes | No bad/overdump label | `d61132c153ef4954d13a8f4a405dc35049530e7dc297e54dba994ba9dc40df33` | PASS |
 | M0000-002198 | Famicom Pro Action Rocky Encoder-Decoder by Chris Covell, ReaperSMS & Jamethiel (PD).nes | No bad/overdump label | `a1aa915f18d65e4c0c61833b22b326835c2c49921612c79f9ccccecd1bfe9f5c` | PASS |
 | M0000-002199 | Famicom Sequencer V0.5 (PD).nes | No bad/overdump label | `330b5abfae61f94e4c41bca2733ec3761186898b0698cbd5124eb8e2dc1ed841` | PASS |
-| M0000-002200 | FamicomBox (J) (Menu Cart) [!].nes | No bad/overdump label | `39e92d423830667f5dbbf7bb886180654e9c4e4f77e716721c40cb6f68a8aaec` | INCONCLUSIVE |
-| M0000-002201 | FamicomStation (J) (Menu Cart) [!].nes | No bad/overdump label | `7afa668bec61fab32aa9a6d6f20c099cfa2dc10c06b9fb7473a74d16a64f8a37` | INCONCLUSIVE |
+| M0000-002200 | FamicomBox (J) (Menu Cart) [!].nes | No bad/overdump label | `39e92d423830667f5dbbf7bb886180654e9c4e4f77e716721c40cb6f68a8aaec` | HARDWARE_INCOMPATIBLE |
+| M0000-002201 | FamicomStation (J) (Menu Cart) [!].nes | No bad/overdump label | `7afa668bec61fab32aa9a6d6f20c099cfa2dc10c06b9fb7473a74d16a64f8a37` | HARDWARE_INCOMPATIBLE |
 | M0000-002202 | Family BASIC (J) (V1.0) [!].nes | No bad/overdump label | `117021596110014c794490ec9204b0553eee65c40b8ec1f87838f9942d629684` | PASS |
 | M0000-002203 | Family BASIC (J) (V1.1) [!].nes | No bad/overdump label | `14d84486edfe673f34e81ae8523e825eeb340cefa17fa714f742c7279e6de0da` | PASS |
 | M0000-002204 | Family BASIC (J) (V1.2) [!].nes | No bad/overdump label | `ee7e765495e34a10aabe24f2364dd6ff5549bd89cb46968daec9a8a342358363` | PASS |
@@ -12554,9 +12556,9 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002288 | Hyper Sports (J) (V1.1) [!].nes | No bad/overdump label | `d8c0e6cb51f919d5565e4365c198351b78d91f197ba376b0308caea82df6d0e1` | PASS |
 | M0000-002289 | I Wanna Flip The Sky by Tom Livak (PD).nes | No bad/overdump label | `2dfda7b43f46685b316cf87b17e25c4b310f81257f98c3b1631ba53eb2a9d4dc` | PASS |
 | M0000-002290 | INES Test Cart by Marat Fayzullin (PD) [o2].nes | Overdump only | `390ca7601b1717e5d325a9c57e7f03dc59f72bf6bcfb84b7d9bc47c8c15e930c` | PASS |
-| M0000-002291 | IRQ Flag Operation Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `6f71c7e3de4b6c00da92c20a86c1c2095196a55dc201ee3286004ecf33a08c2f` | INCONCLUSIVE |
-| M0000-002292 | IRQ Flag Timing Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `851c9698941d51da34b4bfbc9644aa08ee41b39c6c814cc9b8412c204ea68085` | INCONCLUSIVE |
-| M0000-002293 | IRQ Handler Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `0a20a2b9ca9a8e78d65b500b161294c889399f0ff048edd104b07b15255946ca` | INCONCLUSIVE |
+| M0000-002291 | IRQ Flag Operation Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `6f71c7e3de4b6c00da92c20a86c1c2095196a55dc201ee3286004ecf33a08c2f` | PASS |
+| M0000-002292 | IRQ Flag Timing Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `851c9698941d51da34b4bfbc9644aa08ee41b39c6c814cc9b8412c204ea68085` | PASS |
+| M0000-002293 | IRQ Handler Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `0a20a2b9ca9a8e78d65b500b161294c889399f0ff048edd104b07b15255946ca` | PASS |
 | M0000-002294 | Ice Climber (J) [!].nes | No bad/overdump label | `1fc465974e901e41cf7d260b74844cc3345a44904ff9722a1f5aced44cacc44a` | PASS |
 | M0000-002295 | Ice Climber (U) (e-Reader) [!].nes | No bad/overdump label | `719243259bb60e458be2cde2e1ec103420775be69a7ca5b6e02ad9eafb9b250e` | PASS |
 | M0000-002296 | Ice Climber (USA, Europe, Korea).nes | No bad/overdump label | `491898c9b0bf6b242d08bb0841141ca404f8e54383a1814cdb7feab451da8701` | PASS |
@@ -12597,9 +12599,9 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002331 | Lawn Mower by shiru (PD) (2011-05-30).nes | No bad/overdump label | `942f36376246dbdff99a0b94aad930b2cccf1f534e5390468ac9c0d50752d7dd` | PASS |
 | M0000-002332 | Lawn Mower by shiru (PD).nes | No bad/overdump label | `181ef3ff1769a85ae98736e02809e65e5d758b453ebb43ec4b9fe60c93ad224c` | PASS |
 | M0000-002333 | Legend of the Black Shawarma Medley (Music Demo) by Snowbro (PD).nes | No bad/overdump label | `dddfb1cedf6a1b846b86e4b2e98fa44bcaa0eff39ca2c4f14dc8581ca94e1571` | PASS |
-| M0000-002334 | Length Counter Halt Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `cbdaa9a5cf9c19ba2360d3349a47922eec25a3e610374d963c422f2b67c57ac9` | INCONCLUSIVE |
-| M0000-002335 | Length Counter Reload Timing Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `40e633285a4a8710780bfd80d346dee62406f4be161eb75615f469cd9e84e132` | INCONCLUSIVE |
-| M0000-002336 | Length Table Entries Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `63cc6a57fae3da5e30df9520d02b723c5b93789e8a6eef6793f876345b245b51` | INCONCLUSIVE |
+| M0000-002334 | Length Counter Halt Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `cbdaa9a5cf9c19ba2360d3349a47922eec25a3e610374d963c422f2b67c57ac9` | PASS |
+| M0000-002335 | Length Counter Reload Timing Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `40e633285a4a8710780bfd80d346dee62406f4be161eb75615f469cd9e84e132` | PASS |
+| M0000-002336 | Length Table Entries Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `63cc6a57fae3da5e30df9520d02b723c5b93789e8a6eef6793f876345b245b51` | PASS |
 | M0000-002337 | Libertango (Music Demo) by Snowbro (PD).nes | No bad/overdump label | `8123e8ce0577d27f9751317dc414a8545c5aeb4c7ec3de690b18eb533186c04f` | PASS |
 | M0000-002338 | Lickshot 0.1 by NO CARRIER (PD).nes | No bad/overdump label | `aa4733387fc7a681cf0687dd4131ca17a5838ef21b941ba5f86c46b947a7a5b1` | PASS |
 | M0000-002339 | Lode Runner (J) (VC) [!].nes | No bad/overdump label | `167300df8359bf9fc1d7ede67928fb0a553a404c32a4734a250610cfc8b8f709` | PASS |
@@ -12645,7 +12647,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002379 | Mario Bros. (U) (e-Reader) [!].nes | No bad/overdump label | `4b9b84b91207ee64eea1ec9217681c34426c144ba16d3e50baa213fe13e7097c` | PASS |
 | M0000-002380 | Mario Bros. (W) (GC) [!].nes | No bad/overdump label | `78f2ff15185bc4789aee7de126f34727e5eb9c2d1b70ddc7589babc42af22186` | PASS |
 | M0000-002381 | Mario Bros. (W) [!].nes | No bad/overdump label | `a2a0aa437a735cd36ed29a8e7c5b3dfa10590c6203e893f1668c7995bad2b309` | PASS |
-| M0000-002382 | Mario Music by CMU NESdev Team (PD).nes | No bad/overdump label | `8b81cb28fcd557f8d5ac7ffe92cfab6cb1d64b5017e1d51712f5f9b2eea7f38c` | INCONCLUSIVE |
+| M0000-002382 | Mario Music by CMU NESdev Team (PD).nes | No bad/overdump label | `8b81cb28fcd557f8d5ac7ffe92cfab6cb1d64b5017e1d51712f5f9b2eea7f38c` | PASS |
 | M0000-002383 | Maze 4 Demo (PD).nes | No bad/overdump label | `dd34c1bf87477a14cbc0bbe894320ae0d085f6b951cb26a513839238622eb624` | PASS |
 | M0000-002384 | Maze Demo (PD) [a1].nes | No bad/overdump label | `ab27e9001610d610a757cb1888bec7bcda2cef7969df664535ccf2062ad9849e` | PASS |
 | M0000-002385 | Melting Pot of Songs by Snowbro (PD).nes | No bad/overdump label | `28c6a950bcae218feddf195d6434411b1e00f7a2ae930eaf95064b39ca20751e` | PASS |
@@ -12655,17 +12657,17 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002389 | Millipede - Kyodai Konchuu no Gyakushuu (J) (Atari) [!].nes | No bad/overdump label | `d54ca5f1b76587c54470e1390ba713db4eb912571ec2584c3438a31a0d612d18` | PASS |
 | M0000-002390 | Mine Shaft (PD).nes | No bad/overdump label | `dc0e283309972c83982100391761a805f6652545cb0273adedc3167c5a717541` | PASS |
 | M0000-002391 | MiniGame 2003 4-in-1 (PD).nes | No bad/overdump label | `9ae5fed8da811a8a1ddf5e0d7b7f87572b20ccc9c40b5225e464e02e1ead8f50` | PASS |
-| M0000-002392 | Mode 0 Length Counter Timing Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `606802d6849ccfcf74e907a8512c03a50d443752d1f616e62a242a1fa7eca0ff` | INCONCLUSIVE |
-| M0000-002393 | Mode 1 Length Counter Timing Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `0f34e26d56ad235d8d6d63565ed4728fbd0b9b8590a4fd4048eaf64283b429d4` | INCONCLUSIVE |
+| M0000-002392 | Mode 0 Length Counter Timing Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `606802d6849ccfcf74e907a8512c03a50d443752d1f616e62a242a1fa7eca0ff` | PASS |
+| M0000-002393 | Mode 1 Length Counter Timing Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `0f34e26d56ad235d8d6d63565ed4728fbd0b9b8590a4fd4048eaf64283b429d4` | PASS |
 | M0000-002394 | Moon Magic Demo (PD).nes | No bad/overdump label | `e93e9b58a0181ec4eb26989c506ce990e984596836a0bc512e808a993cea4328` | PASS |
-| M0000-002395 | Mortal Kombat 30 Peoples (DH1043) (Ch).nes | No bad/overdump label | `670c223a2ed8175bedbc2229adc0dd756670650fd121978f51803a123b2efca4` | INCONCLUSIVE |
+| M0000-002395 | Mortal Kombat 30 Peoples (DH1043) (Ch).nes | No bad/overdump label | `670c223a2ed8175bedbc2229adc0dd756670650fd121978f51803a123b2efca4` | HARDWARE_INCOMPATIBLE |
 | M0000-002396 | Mr Brownstone by Snowbro (PD).nes | No bad/overdump label | `6923ee9d43a936fc3515b8aa0348809fc69ea2aeff3e4935678fc12bd974792b` | PASS |
 | M0000-002397 | Ms. Pac-Man (U) (Namco) [!].nes | No bad/overdump label | `66a71b9a8c21ce00f74c2646688f61015143dbf714d3d52a8a1d3237c352d4ad` | PASS |
 | M0000-002398 | Multi Dude (PD).nes | No bad/overdump label | `78a0b66d45600988b7c7e897ee8afae70c467dabb7aa42ec755613c51a628412` | PASS |
 | M0000-002399 | NES 6502 CLI Latency Test Rom by Blargg (PD).nes | No bad/overdump label | `c23eb97003a100f66d2d81024bf014c7c17004d42721dbc5616a0c7d80d09a19` | PASS |
 | M0000-002400 | NES 6502 Timing Test v.4 by Blargg (PD).nes | No bad/overdump label | `c95f6924d07784df32d7e52f168ec35756613f796032dcc29d325492445dbfeb` | PASS |
-| M0000-002401 | NES APU Sweep Cutoff Test by Blargg (PD).nes | No bad/overdump label | `651424d8afdbe04b3eef3af5d0676887388e2744c94ae9a91af3a9ee73b4dcc6` | INCONCLUSIVE |
-| M0000-002402 | NES APU Sweep Subtract Test by Blargg (PD).nes | No bad/overdump label | `f16cf1965d4c9a563b069463fa0efdc08141ac27bb6429583d7f3158f83a39e7` | INCONCLUSIVE |
+| M0000-002401 | NES APU Sweep Cutoff Test by Blargg (PD).nes | No bad/overdump label | `651424d8afdbe04b3eef3af5d0676887388e2744c94ae9a91af3a9ee73b4dcc6` | PASS |
+| M0000-002402 | NES APU Sweep Subtract Test by Blargg (PD).nes | No bad/overdump label | `f16cf1965d4c9a563b069463fa0efdc08141ac27bb6429583d7f3158f83a39e7` | PASS |
 | M0000-002403 | NES Audio Tester V1.3 (PD).nes | No bad/overdump label | `39aed9b836ebdc65a851d43557cb7a18c97bfc58a385eea2fd0bc59c92f82879` | INCONCLUSIVE |
 | M0000-002404 | NES Book Reader - GNU Licence by Blargg (PD).nes | No bad/overdump label | `a176628708f20f8e86789c93d66ffb26c62d6249029ec736d70bb117e1743405` | PASS |
 | M0000-002405 | NES Book Reader with Scrolling - GNU Licence 2 by Blargg (PD).nes | No bad/overdump label | `135d6ad9499f014cc9885b1f5ddfb2cadefe92a0e4d822a19dd22ae8737e8d2b` | PASS |
@@ -12675,10 +12677,10 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002409 | NES Color Bars Demo by Quietust (PD).nes | No bad/overdump label | `3a8f68e199c14be8ee27e4378690f0e82c71c799eaff87405c4cbdb2104f998e` | PASS |
 | M0000-002410 | NES Demo 2 (PD).nes | No bad/overdump label | `6b56725b74feb477560351e4dbd4631269bf8713c01305ce336b499cccb970e0` | INCONCLUSIVE |
 | M0000-002411 | NES Demo by Dark Breed (PD).nes | No bad/overdump label | `10b7fc7594af2bd7078fe07bfe72fff87f54f030fe8910d7109f4b39a5057327` | PASS |
-| M0000-002412 | NES Multi Threads Demo - Cooperative Version by Blargg (PD).nes | No bad/overdump label | `9c8d4fff8767d75c445787a810716e4c789405da959878dc866a694794f712de` | INCONCLUSIVE |
-| M0000-002413 | NES Multi Threads Demo - Pre-Emptive APU Version by Blargg (PD).nes | No bad/overdump label | `4de467c9f7b98583486233f521d9d6a269733ee7ed69db2b2ac12200d47d954a` | INCONCLUSIVE |
-| M0000-002414 | NES Multi Threads Demo - Pre-Emptive DMC Version by Blargg (PD).nes | No bad/overdump label | `b0ed425b268f2c4b1ed0b58abbdcdba9d15ad6753087567e2868961c2a4d3687` | INCONCLUSIVE |
-| M0000-002415 | NES Music Programming Language Example by Bob Rost (PD).nes | No bad/overdump label | `de93640be33c8122f95c6e519f84d5f2c64b6eb22fbf595b31f637f6851607e1` | INCONCLUSIVE |
+| M0000-002412 | NES Multi Threads Demo - Cooperative Version by Blargg (PD).nes | No bad/overdump label | `9c8d4fff8767d75c445787a810716e4c789405da959878dc866a694794f712de` | PASS |
+| M0000-002413 | NES Multi Threads Demo - Pre-Emptive APU Version by Blargg (PD).nes | No bad/overdump label | `4de467c9f7b98583486233f521d9d6a269733ee7ed69db2b2ac12200d47d954a` | PASS |
+| M0000-002414 | NES Multi Threads Demo - Pre-Emptive DMC Version by Blargg (PD).nes | No bad/overdump label | `b0ed425b268f2c4b1ed0b58abbdcdba9d15ad6753087567e2868961c2a4d3687` | PASS |
+| M0000-002415 | NES Music Programming Language Example by Bob Rost (PD).nes | No bad/overdump label | `de93640be33c8122f95c6e519f84d5f2c64b6eb22fbf595b31f637f6851607e1` | PASS |
 | M0000-002416 | NES NTSC Branch Timing Tests - Backward Branch by Shay Green (PD).nes | No bad/overdump label | `f7966e9b86b04b4adb987439a442e926e9cfe6bb71436dd5dd56f41f9eb029a4` | PASS |
 | M0000-002417 | NES NTSC Branch Timing Tests - Branch Basics by Shay Green (PD).nes | No bad/overdump label | `7b69e3044eaeb86317147a900d1f4a467b666f59d375ec1ba6658233f23786cd` | PASS |
 | M0000-002418 | NES NTSC Branch Timing Tests - Forward Branch by Shay Green (PD).nes | No bad/overdump label | `d0fbc6b1899bc948172c45f37a981eb0dade212d7e807cc56efedae93d6f9c9b` | PASS |
@@ -12696,59 +12698,59 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002430 | NES-Brainfuck by KHS (PD).nes | No bad/overdump label | `8efc94687207e3c6dc72d65292e0a5dd0140c8ef3285503cdc2b95ad146fc4c9` | PASS |
 | M0000-002431 | NES-Paint 2012 by KHS (PD).nes | No bad/overdump label | `f3f4605a4202761a4a1c773146a223bbc2ffc5cb6fed8cb4fbfc343023ccb072` | PASS |
 | M0000-002432 | NES-Paint by KHS (PD).nes | No bad/overdump label | `89dc70cc2057cab133cd46ded78a2f18ad877ae322e9aa94a8298336d829a8c4` | PASS |
-| M0000-002433 | NES071910-1 (PD) [b1].nes | Bad dump only | `98e0c0dda2f358b11cc461892cebae8bce88d6f16ca58ff2ca229d62a1ec33e7` | INCONCLUSIVE |
-| M0000-002434 | NES07210-1 (PD) [b1].nes | Bad dump only | `ab3b58d1af1e0aab718cd8f7d2576f5ff1af3e909a9d3dcad6dabfccd25fd591` | INCONCLUSIVE |
+| M0000-002433 | NES071910-1 (PD) [b1].nes | Bad dump only | `98e0c0dda2f358b11cc461892cebae8bce88d6f16ca58ff2ca229d62a1ec33e7` | PASS |
+| M0000-002434 | NES07210-1 (PD) [b1].nes | Bad dump only | `ab3b58d1af1e0aab718cd8f7d2576f5ff1af3e909a9d3dcad6dabfccd25fd591` | PASS |
 | M0000-002435 | NES15 2011-01-04NTSC by Matthew Brenaman (PD).nes | No bad/overdump label | `01b0507abdee44e6b78edcbe95f1de951c9d7ec39e7fcc5306f5e06b732ef92c` | PASS |
 | M0000-002436 | NES15 2011-01-04PAL by Matthew Brenaman (PD).nes | No bad/overdump label | `eae29885ae9b055d8b34d8589065ef112a27fd22c806ba3ea8e2ae97e76dd78b` | PASS |
 | M0000-002437 | NESHLA Demo Program - Hello, World by Brian Provinciano (PD).nes | No bad/overdump label | `3f2495121b84d5d0133bc35ead2e2e02fd9bf77a662a15e66033643ffbdcd653` | PASS |
-| M0000-002438 | NESMUSIC - Adventures in the Magic Kingdom (PD).nes | No bad/overdump label | `c7697d33c226263a7ec2964ea498a1a0235b5068abb9abef58fb290560bfb69f` | INCONCLUSIVE |
-| M0000-002439 | NESMUSIC - Batman (PD).nes | No bad/overdump label | `e42d6132d792b21b127fdbc973348bb58566b1c061ed5e9c00a9ee26a9c7270e` | INCONCLUSIVE |
+| M0000-002438 | NESMUSIC - Adventures in the Magic Kingdom (PD).nes | No bad/overdump label | `c7697d33c226263a7ec2964ea498a1a0235b5068abb9abef58fb290560bfb69f` | PASS |
+| M0000-002439 | NESMUSIC - Batman (PD).nes | No bad/overdump label | `e42d6132d792b21b127fdbc973348bb58566b1c061ed5e9c00a9ee26a9c7270e` | PASS |
 | M0000-002440 | NESMUSIC - Bionic Commando (PD).nes | No bad/overdump label | `414a5bf934a1f5a0a245914238b74a0e9ac4e7d63e3a253522c59162876d1073` | INCONCLUSIVE |
-| M0000-002441 | NESMUSIC - Castlevania II (PD).nes | No bad/overdump label | `4d1942d6879f538afacf7a0aade7c34e9986637e72a2c66647976ffce2cad54b` | INCONCLUSIVE |
-| M0000-002442 | NESMUSIC - Chip 'n Dale (PD).nes | No bad/overdump label | `b61338947d2c34a1a830025f2d4b4fa914838ffbe60c8253535ff3b5e661fbe7` | INCONCLUSIVE |
-| M0000-002443 | NESMUSIC - Code Name Viper (PD).nes | No bad/overdump label | `54b4f24185deee2b6c37207d481023ad1bbb173fd1d383a2094754b03f3bdb6a` | INCONCLUSIVE |
-| M0000-002444 | NESMUSIC - Crystalis (PD).nes | No bad/overdump label | `89ea49b185cbcb45d26a24983c17afba968fab71e26ad07c03b224a8d34b86fa` | INCONCLUSIVE |
-| M0000-002445 | NESMUSIC - Duck Tales (PD) [a1].nes | No bad/overdump label | `251259544e4c765ca50c7e9a8db06c066fb3ce6c54178fa56a21463c75e856a2` | INCONCLUSIVE |
-| M0000-002446 | NESMUSIC - Duck Tales (PD).nes | No bad/overdump label | `5384fbb54487deb10dd617bbe573305503ad204825d5224c774e5e6b4a8c92ab` | INCONCLUSIVE |
-| M0000-002447 | NESMUSIC - Gargoyle's Quest II (PD).nes | No bad/overdump label | `b9e7986bf6e02403d0cdce22ef2d221d813a2dfaa407442ece71dd6dd1fbf997` | INCONCLUSIVE |
-| M0000-002448 | NESMUSIC - Gun.Smoke (PD).nes | No bad/overdump label | `4cb7065c9be07d8b405c262a10b89aa9586e1d05ea05aef3add400b8a0c1fd4f` | INCONCLUSIVE |
-| M0000-002449 | NESMUSIC - Journey to Silius (PD).nes | No bad/overdump label | `8fb0f0f1b589fd4ef6cf67bc21eb4ddf28bebd2e48a711bdee27fd586cb0457e` | INCONCLUSIVE |
-| M0000-002450 | NESMUSIC - Little Nemo - The Dream Master (PD) [a1].nes | No bad/overdump label | `3c9705a8f8e165a2a6aa0bcca1092e173894b36021a11c5cc2a9300869e4c4be` | INCONCLUSIVE |
-| M0000-002451 | NESMUSIC - Little Nemo - The Dream Master (PD).nes | No bad/overdump label | `45cfdfd7c06f2d36fe3657985bf07aeb0d3d87532d72af4e75135c27062cafed` | INCONCLUSIVE |
-| M0000-002452 | NESMUSIC - Megaman (PD) [a1].nes | No bad/overdump label | `9120d84cf4c9e5fab6fc2f8bb85e75a4f7dfddde32f2cc956aee5e5cab16dd8f` | INCONCLUSIVE |
-| M0000-002453 | NESMUSIC - Megaman (PD).nes | No bad/overdump label | `0c4f7ae0ad4e0fc8aff99d0c2b93e78d8697c48e52112560a7a06e02847f402e` | INCONCLUSIVE |
-| M0000-002454 | NESMUSIC - Megaman II (PD) [a1].nes | No bad/overdump label | `9db4c4853fa54cd22cca276b1c6f6677c16f5a30b14ad1c90b59b92a6667d4ba` | INCONCLUSIVE |
-| M0000-002455 | NESMUSIC - Megaman II (PD).nes | No bad/overdump label | `3c67e9b1052fcfc66a326c1a27bb577b96040803913ae10b763429fef0b17a6c` | INCONCLUSIVE |
-| M0000-002456 | NESMUSIC - Megaman III (PD) [a1].nes | No bad/overdump label | `33ac0e9ac62288c6b04f75226fdf29d2aae8076fa75695a85f3c9f6419c52ca6` | INCONCLUSIVE |
-| M0000-002457 | NESMUSIC - Megaman III (PD).nes | No bad/overdump label | `2291aebac6f8f5a0693d4db388ab06617bfb69af51d91e3e36ebb9de571f3512` | INCONCLUSIVE |
-| M0000-002458 | NESMUSIC - Megaman IV (PD).nes | No bad/overdump label | `686bb72bc4f6f112e64979e198fbed58e0e04ab375cc66dc5db52b5647783e32` | INCONCLUSIVE |
-| M0000-002459 | NESMUSIC - Megaman V (PD).nes | No bad/overdump label | `f1faeba24dcc054bd340218cfe2de9f45346d89d26641e98d0e955d3343699e1` | INCONCLUSIVE |
-| M0000-002460 | NESMUSIC - Megaman VI (PD).nes | No bad/overdump label | `ed3408f20fa105880992f5cbf69ee4f7bec136ea7276cbcd7b9caff62016f767` | INCONCLUSIVE |
-| M0000-002461 | NESMUSIC - Micro Machines (PD).nes | No bad/overdump label | `9d9747073aaff03835c1caeff8e38c32ba7bf4e4da5e38968a2c6a6a8a609b84` | INCONCLUSIVE |
-| M0000-002462 | NESMUSIC - Snake's Revenge (PD).nes | No bad/overdump label | `985780177f8e1c62972b544496397a8ea06e33c2773cee54da8a682c1c45bd64` | INCONCLUSIVE |
-| M0000-002463 | NESMUSIC - Solstice - The Quest for the Staff of Demnos (PD).nes | No bad/overdump label | `f10d940ed3f9ecc18c2e6220cc5758e43fec0551097a87f5bb500de2cd207e61` | INCONCLUSIVE |
+| M0000-002441 | NESMUSIC - Castlevania II (PD).nes | No bad/overdump label | `4d1942d6879f538afacf7a0aade7c34e9986637e72a2c66647976ffce2cad54b` | PASS |
+| M0000-002442 | NESMUSIC - Chip 'n Dale (PD).nes | No bad/overdump label | `b61338947d2c34a1a830025f2d4b4fa914838ffbe60c8253535ff3b5e661fbe7` | PASS |
+| M0000-002443 | NESMUSIC - Code Name Viper (PD).nes | No bad/overdump label | `54b4f24185deee2b6c37207d481023ad1bbb173fd1d383a2094754b03f3bdb6a` | PASS |
+| M0000-002444 | NESMUSIC - Crystalis (PD).nes | No bad/overdump label | `89ea49b185cbcb45d26a24983c17afba968fab71e26ad07c03b224a8d34b86fa` | PASS |
+| M0000-002445 | NESMUSIC - Duck Tales (PD) [a1].nes | No bad/overdump label | `251259544e4c765ca50c7e9a8db06c066fb3ce6c54178fa56a21463c75e856a2` | PASS |
+| M0000-002446 | NESMUSIC - Duck Tales (PD).nes | No bad/overdump label | `5384fbb54487deb10dd617bbe573305503ad204825d5224c774e5e6b4a8c92ab` | PASS |
+| M0000-002447 | NESMUSIC - Gargoyle's Quest II (PD).nes | No bad/overdump label | `b9e7986bf6e02403d0cdce22ef2d221d813a2dfaa407442ece71dd6dd1fbf997` | PASS |
+| M0000-002448 | NESMUSIC - Gun.Smoke (PD).nes | No bad/overdump label | `4cb7065c9be07d8b405c262a10b89aa9586e1d05ea05aef3add400b8a0c1fd4f` | PASS |
+| M0000-002449 | NESMUSIC - Journey to Silius (PD).nes | No bad/overdump label | `8fb0f0f1b589fd4ef6cf67bc21eb4ddf28bebd2e48a711bdee27fd586cb0457e` | PASS |
+| M0000-002450 | NESMUSIC - Little Nemo - The Dream Master (PD) [a1].nes | No bad/overdump label | `3c9705a8f8e165a2a6aa0bcca1092e173894b36021a11c5cc2a9300869e4c4be` | PASS |
+| M0000-002451 | NESMUSIC - Little Nemo - The Dream Master (PD).nes | No bad/overdump label | `45cfdfd7c06f2d36fe3657985bf07aeb0d3d87532d72af4e75135c27062cafed` | PASS |
+| M0000-002452 | NESMUSIC - Megaman (PD) [a1].nes | No bad/overdump label | `9120d84cf4c9e5fab6fc2f8bb85e75a4f7dfddde32f2cc956aee5e5cab16dd8f` | PASS |
+| M0000-002453 | NESMUSIC - Megaman (PD).nes | No bad/overdump label | `0c4f7ae0ad4e0fc8aff99d0c2b93e78d8697c48e52112560a7a06e02847f402e` | PASS |
+| M0000-002454 | NESMUSIC - Megaman II (PD) [a1].nes | No bad/overdump label | `9db4c4853fa54cd22cca276b1c6f6677c16f5a30b14ad1c90b59b92a6667d4ba` | PASS |
+| M0000-002455 | NESMUSIC - Megaman II (PD).nes | No bad/overdump label | `3c67e9b1052fcfc66a326c1a27bb577b96040803913ae10b763429fef0b17a6c` | PASS |
+| M0000-002456 | NESMUSIC - Megaman III (PD) [a1].nes | No bad/overdump label | `33ac0e9ac62288c6b04f75226fdf29d2aae8076fa75695a85f3c9f6419c52ca6` | PASS |
+| M0000-002457 | NESMUSIC - Megaman III (PD).nes | No bad/overdump label | `2291aebac6f8f5a0693d4db388ab06617bfb69af51d91e3e36ebb9de571f3512` | PASS |
+| M0000-002458 | NESMUSIC - Megaman IV (PD).nes | No bad/overdump label | `686bb72bc4f6f112e64979e198fbed58e0e04ab375cc66dc5db52b5647783e32` | PASS |
+| M0000-002459 | NESMUSIC - Megaman V (PD).nes | No bad/overdump label | `f1faeba24dcc054bd340218cfe2de9f45346d89d26641e98d0e955d3343699e1` | PASS |
+| M0000-002460 | NESMUSIC - Megaman VI (PD).nes | No bad/overdump label | `ed3408f20fa105880992f5cbf69ee4f7bec136ea7276cbcd7b9caff62016f767` | PASS |
+| M0000-002461 | NESMUSIC - Micro Machines (PD).nes | No bad/overdump label | `9d9747073aaff03835c1caeff8e38c32ba7bf4e4da5e38968a2c6a6a8a609b84` | PASS |
+| M0000-002462 | NESMUSIC - Snake's Revenge (PD).nes | No bad/overdump label | `985780177f8e1c62972b544496397a8ea06e33c2773cee54da8a682c1c45bd64` | PASS |
+| M0000-002463 | NESMUSIC - Solstice - The Quest for the Staff of Demnos (PD).nes | No bad/overdump label | `f10d940ed3f9ecc18c2e6220cc5758e43fec0551097a87f5bb500de2cd207e61` | PASS |
 | M0000-002464 | NESMUSIC - Somari (PD).nes | No bad/overdump label | `6e923db113300678026b6d5e46a2513478d0a06da10fdd3d0835a932cdecf208` | INCONCLUSIVE |
-| M0000-002465 | NESMUSIC - Street Fighter 2010 (PD) [a1].nes | No bad/overdump label | `93b1ebcd0106516c4ea26dedcfe37b2a006db3c89cf562515a0ca7d283e9a776` | INCONCLUSIVE |
-| M0000-002466 | NESMUSIC - Street Fighter 2010 (PD).nes | No bad/overdump label | `8de7380fa9ca2a518b3edc1a6adf0b82cc542fc17d0e824d7001d1c33c45fa6d` | INCONCLUSIVE |
-| M0000-002467 | NESMUSIC - Strider (PD) [a1].nes | No bad/overdump label | `36f8b9370a0ef4243bdfb63eb34e3d6128b3450d8346ddf78c38b15ff8723154` | INCONCLUSIVE |
-| M0000-002468 | NESMUSIC - Strider (PD).nes | No bad/overdump label | `82f29d13fd09e4bc15e9251ab89ab1647ae24d9cd766ddc03faedd2e9676588b` | INCONCLUSIVE |
-| M0000-002469 | NESMUSIC - Super Mario Bros. 2 (PD).nes | No bad/overdump label | `cf2aca4793794612ffce1a071f21cedaad3601fcddd2fcc06ead7c8e7a9e4d67` | INCONCLUSIVE |
-| M0000-002470 | NESMUSIC - Super Mario Bros. 3 (PD).nes | No bad/overdump label | `67b7761760f5acd6573b15366b4c91d6f3d220fba054133fac7ff82e2fcc4752` | INCONCLUSIVE |
+| M0000-002465 | NESMUSIC - Street Fighter 2010 (PD) [a1].nes | No bad/overdump label | `93b1ebcd0106516c4ea26dedcfe37b2a006db3c89cf562515a0ca7d283e9a776` | PASS |
+| M0000-002466 | NESMUSIC - Street Fighter 2010 (PD).nes | No bad/overdump label | `8de7380fa9ca2a518b3edc1a6adf0b82cc542fc17d0e824d7001d1c33c45fa6d` | PASS |
+| M0000-002467 | NESMUSIC - Strider (PD) [a1].nes | No bad/overdump label | `36f8b9370a0ef4243bdfb63eb34e3d6128b3450d8346ddf78c38b15ff8723154` | PASS |
+| M0000-002468 | NESMUSIC - Strider (PD).nes | No bad/overdump label | `82f29d13fd09e4bc15e9251ab89ab1647ae24d9cd766ddc03faedd2e9676588b` | PASS |
+| M0000-002469 | NESMUSIC - Super Mario Bros. 2 (PD).nes | No bad/overdump label | `cf2aca4793794612ffce1a071f21cedaad3601fcddd2fcc06ead7c8e7a9e4d67` | PASS |
+| M0000-002470 | NESMUSIC - Super Mario Bros. 3 (PD).nes | No bad/overdump label | `67b7761760f5acd6573b15366b4c91d6f3d220fba054133fac7ff82e2fcc4752` | PASS |
 | M0000-002471 | NESMUSIC - Ultimate Stuntman (PD).nes | No bad/overdump label | `21db638b191d7a4f95d045c21e11e466f33e0fddd8395566cbd99f3ef4954288` | INCONCLUSIVE |
-| M0000-002472 | NESMUSIC - Willow (PD).nes | No bad/overdump label | `03546310526af322c2cc017f28905c4bd77210930063ea85789bda75304175ab` | INCONCLUSIVE |
+| M0000-002472 | NESMUSIC - Willow (PD).nes | No bad/overdump label | `03546310526af322c2cc017f28905c4bd77210930063ea85789bda75304175ab` | PASS |
 | M0000-002473 | NESdev Anthem (PD).nes | No bad/overdump label | `745f4e0a94825900e89fe7594732bb867e9a7d089d6d601a0872f1b6005c03b3` | INCONCLUSIVE |
 | M0000-002474 | NESdev Project v022_2004 (PD).nes | No bad/overdump label | `06ad3f40cc953def5ece1729d6cfdac89d1a13a7d5575a1d46584d61e0e64ceb` | PASS |
 | M0000-002475 | NESert Golfing (PD).nes | No bad/overdump label | `244690f908a41b71b2bad6cb3c32fe243374a9c7f55a754895981e70a757d598` | PASS |
 | M0000-002476 | NESert Golfing Tournament Edition (PD).nes | No bad/overdump label | `d58f6f8966c435c65eec568611ad4860f308dc884d27a6f12d1a9d3470476775` | PASS |
 | M0000-002477 | NESertBus (PD).nes | No bad/overdump label | `76c6cc2e9e1b66615f567adcefe7787eaa5709e8402b3ee25c76a6ed67b4ae06` | PASS |
 | M0000-002478 | NESmas '05 by Mic (PD).nes | No bad/overdump label | `fb1d214d700103c39f36ddbc1a324b959efbbd3362df38d5e9ab689b7f60b52b` | PASS |
-| M0000-002479 | NEStify V1 by HCS (PD).nes | No bad/overdump label | `472f3c81bdd371110c9ff69cf98d590dfec9d6f4c140f772b1e7eb39c6be332b` | INCONCLUSIVE |
-| M0000-002480 | NEStify V2 by HCS (PD).nes | No bad/overdump label | `5e1fcf7281b8edbdd4f91f21333e3ad78dfba92735884bcfbb5cd02262bd3d29` | INCONCLUSIVE |
-| M0000-002481 | NEStify V3 by HCS (PD).nes | No bad/overdump label | `873a7b71431919a452dd483db8cc4354e4bd96e1c5728a5aea07948b8e5972f7` | INCONCLUSIVE |
-| M0000-002482 | NEStify V4 by HCS (PD).nes | No bad/overdump label | `93d97b999fd2d1a9d1f0a976180518e946483c5f738f0f4ee6800e8328c2ba08` | INCONCLUSIVE |
-| M0000-002483 | NEStify V5 by HCS (PD).nes | No bad/overdump label | `8f395f945789f3d2931baaf78dc249ffba5639f2db079563650cb92af7c18db6` | INCONCLUSIVE |
-| M0000-002484 | NEStify V6 by HCS (PD).nes | No bad/overdump label | `ad760a08cc9754a5d0a783d3d759341cea39d1e3c76a02d60cf4e3eb2839839f` | INCONCLUSIVE |
-| M0000-002485 | NEStify V7 by HCS (PD).nes | No bad/overdump label | `6c00b14a2708e79e4a02f1ee3c65cfe9c9054e71be57fc4a31533ab8c02c1c51` | INCONCLUSIVE |
+| M0000-002479 | NEStify V1 by HCS (PD).nes | No bad/overdump label | `472f3c81bdd371110c9ff69cf98d590dfec9d6f4c140f772b1e7eb39c6be332b` | PASS |
+| M0000-002480 | NEStify V2 by HCS (PD).nes | No bad/overdump label | `5e1fcf7281b8edbdd4f91f21333e3ad78dfba92735884bcfbb5cd02262bd3d29` | PASS |
+| M0000-002481 | NEStify V3 by HCS (PD).nes | No bad/overdump label | `873a7b71431919a452dd483db8cc4354e4bd96e1c5728a5aea07948b8e5972f7` | PASS |
+| M0000-002482 | NEStify V4 by HCS (PD).nes | No bad/overdump label | `93d97b999fd2d1a9d1f0a976180518e946483c5f738f0f4ee6800e8328c2ba08` | PASS |
+| M0000-002483 | NEStify V5 by HCS (PD).nes | No bad/overdump label | `8f395f945789f3d2931baaf78dc249ffba5639f2db079563650cb92af7c18db6` | PASS |
+| M0000-002484 | NEStify V6 by HCS (PD).nes | No bad/overdump label | `ad760a08cc9754a5d0a783d3d759341cea39d1e3c76a02d60cf4e3eb2839839f` | PASS |
+| M0000-002485 | NEStify V7 by HCS (PD).nes | No bad/overdump label | `6c00b14a2708e79e4a02f1ee3c65cfe9c9054e71be57fc4a31533ab8c02c1c51` | PASS |
 | M0000-002486 | NEStronome by Ernesto Borio (2009) (PD).nes | No bad/overdump label | `b8b2ffe0be1cc84d3cd510e0b264fe9e2529b13eec4dd59d3e96f13eb10f76eb` | PASS |
 | M0000-002487 | NMI Music Test (PD).nes | No bad/overdump label | `f272ea5558d71662c1a5ef14f3bce6f321f37f4bd67249149af7257c0635187b` | INCONCLUSIVE |
 | M0000-002488 | NMI Suppression Timing Test by Shay Green (6 Nov 2005) (PD).nes | No bad/overdump label | `059c8df6a9b41a95e827608f1c0edb496b763e0c2b861f22614f5f228f1e10aa` | PASS |
@@ -12774,7 +12776,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002508 | Night Time Bastards Main.29.12.2010.22.03 (PD).nes | No bad/overdump label | `a2d3a42caee44c921081f4e216d48833570b16268898d49bee60fcdafb334e4f` | PASS |
 | M0000-002509 | Night Time Bastards Main.31.03.2011 (PD).nes | No bad/overdump label | `3ede3b6e2bfb45ff9797d36a32b735310a630ce0322a4ef2f191bebe05f295df` | PASS |
 | M0000-002510 | Night of the Lee High Slayer by MAG Productions (PD).nes | No bad/overdump label | `b3b168f78be76c7a423fddf2ea537f09bb655e86bd49520aba071283293d8156` | PASS |
-| M0000-002511 | Nim-tendo by Erik Jakobsson 2004 (PD).nes | No bad/overdump label | `eb90d5b085fb68d595f21c3080e7397a5310b61c2bcfa557dbc250a5fc93833d` | INCONCLUSIVE |
+| M0000-002511 | Nim-tendo by Erik Jakobsson 2004 (PD).nes | No bad/overdump label | `eb90d5b085fb68d595f21c3080e7397a5310b61c2bcfa557dbc250a5fc93833d` | PASS |
 | M0000-002512 | Ninja Hattori-kun - Ninja wa Shuugyou de Gozaru no Maki (J) (Beta) [!].nes | No bad/overdump label | `f220258e4331777b9cc99a24effd9ef4abc973923d8e0ed2554d8e6710fc352b` | PASS |
 | M0000-002513 | Ninja Hattori-kun - Ninja wa Shuugyou de Gozaru no Maki (J) [!].nes | No bad/overdump label | `86da9b2c3666eddb2769329def3c82fc680510777613bf3055976f35ffccde17` | PASS |
 | M0000-002514 | Ninja Hattori-kun - Ninja wa Shuugyou de Gozaru no Maki (J) [b1].nes | Bad dump only | `9ad381bff2cd3869b4b94606c163b6dab4fdf353d93f7876ef63c011640f685d` | PASS |
@@ -12789,7 +12791,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002523 | Nintendo World Class Service - Power Pad Test Cartridge (U) [!].nes | No bad/overdump label | `1f37644280e1b65a23501748dbd89890ae0afa8f3324dc1b1f680df6a95c2808` | PASS |
 | M0000-002524 | NintendoAge Halloween v1.0 (2009) (PD).nes | No bad/overdump label | `f3d523246f32564c8ae8f2c8d98ea7008bdadc2ed507734404fa1c1e8cd17270` | PASS |
 | M0000-002525 | Nothing Demo (PD).nes | No bad/overdump label | `05dd4a42e8bc044fe0249abf525b785123923fb95da6adfb1df38f15cad23dae` | INCONCLUSIVE |
-| M0000-002526 | Nullsleep - Kuribos Requiem (PD).nes | No bad/overdump label | `7f534f3b8d20cee0dcaa65946adf3717ac632284a900f686036426c3e3b6b5a0` | INCONCLUSIVE |
+| M0000-002526 | Nullsleep - Kuribos Requiem (PD).nes | No bad/overdump label | `7f534f3b8d20cee0dcaa65946adf3717ac632284a900f686036426c3e3b6b5a0` | PASS |
 | M0000-002527 | NumberGuess by Vincent van der Leun (PD).nes | No bad/overdump label | `49005576270f4895ef418daada0d057b52c1bdf0ee3010b8787f11e29d7852ee` | PASS |
 | M0000-002528 | Nuts & Milk (J) [!].nes | No bad/overdump label | `28cacb1ba7c28f510f5e30fb96013dafdf48b11af90e2e39a7bd23f72dfe05d2` | PASS |
 | M0000-002529 | Nyancat V1 by DerekB (PD).nes | No bad/overdump label | `676db2cd67954b27ea61284807451e1e394a0f8ca4b85bd7ec02fd4b0b5d8806` | PASS |
@@ -12808,7 +12810,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002542 | PAL NES APU Test Rom 10 - Length Counter Halt Timing by Blargg (PD).nes | No bad/overdump label | `c41238ed0e7f4044c21fcd14c99b9e4516611adbee5c5f139d3bb95bebebcec9` | PASS |
 | M0000-002543 | PAL NES APU Test Rom 11 - Length Counter Reload Timing by Blargg (PD).nes | No bad/overdump label | `1e94a9c0d829378f93b460c2c5f875418490401afd50c30cd05ea22113819909` | PASS |
 | M0000-002544 | PCM Demo (PD)_1.nes | No bad/overdump label | `bdee6951f0a1b08ca853710c8ec3e87e5eae538f56e1704b6e2ec8cbe962c4a9` | INCONCLUSIVE |
-| M0000-002545 | PPU Palette RAM Access & Mirroring Test by Shay Green (15 Sep 2005) (PD).nes | No bad/overdump label | `11c1de16c67795b247169819a34b9d4dd46165478d6de19d7cd6e7311e906a80` | INCONCLUSIVE |
+| M0000-002545 | PPU Palette RAM Access & Mirroring Test by Shay Green (15 Sep 2005) (PD).nes | No bad/overdump label | `11c1de16c67795b247169819a34b9d4dd46165478d6de19d7cd6e7311e906a80` | PASS |
 | M0000-002546 | PPU Timing V2 by Kevin Horton (PD).nes | No bad/overdump label | `4634e6fa555c98e6e933504c7da7b2b24aac5c8f4a418b570940070580454739` | INCONCLUSIVE |
 | M0000-002547 | Pac-Land (J) (Namcot Collection, Namco Museum Archives Vol 2) [!].nes | No bad/overdump label | `46ec2a9911f927a8be12f3e29ae9a64c282df011c63c965a2526c9ca0506299e` | PASS |
 | M0000-002548 | Pac-Land (J) [!].nes | No bad/overdump label | `41a6a4f56d9d7c6662a83a6f58a150fa7d621736e3ac6dff572a9085c84c8126` | PASS |
@@ -12822,14 +12824,14 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002556 | Pac-Man Saw (J) (BattleCity Hack).nes | No bad/overdump label | `78fd564e96335c0c063f90453102545f2dc1d2aafd781f64fca1e8ad30b90d2b` | PASS |
 | M0000-002557 | Pachicom (J) [!].nes | No bad/overdump label | `a931dbda6edc4f65ad6b3d2a6fc162b78b586f724e647832bd13fa233610260b` | PASS |
 | M0000-002558 | Paranoiz by Nurv Cockyman (PD).nes | No bad/overdump label | `696abd119ee4c04c114fa24516a4cee27b3b5ee803007d9c77402b058e6e2047` | PASS |
-| M0000-002559 | Particle by Julius Rieck (PD).nes | No bad/overdump label | `a3bdbcf83a6e460e534739c10a55b9b8d5d41de20deebc500015b07dd1798848` | INCONCLUSIVE |
+| M0000-002559 | Particle by Julius Rieck (PD).nes | No bad/overdump label | `a3bdbcf83a6e460e534739c10a55b9b8d5d41de20deebc500015b07dd1798848` | PASS |
 | M0000-002560 | Password Save Generator Demo by Damian Yerrick (PD).nes | No bad/overdump label | `3169c79e09efb2f32fc580be88147177bdd05f4b2a04597ec6d0db39132a952e` | PASS |
 | M0000-002561 | Password Save Test Demo by Damian Yerrick (PD).nes | No bad/overdump label | `6213838d7e07f52e0c5684450356caf42f0a0ebd9268842726ee18fa1de5b0a8` | PASS |
 | M0000-002562 | Pegs by Sly Dog Studios (Older) (PD).nes | No bad/overdump label | `25de9510eb1374258e2f7696ea3edf31880f4bac0aa8afd05aced72d3e9d8a71` | PASS |
 | M0000-002563 | Pegs by Sly Dog Studios (PD).nes | No bad/overdump label | `f93893c08ce2f8924ecd940ef211ebc6d469232d59ea68c31a54728c65bc151e` | PASS |
 | M0000-002564 | Penguin Hunter [p1].nes | No bad/overdump label | `02c8fcfafe49c5d5198c41916a0d4a4d111ec296263121cf475c4ffd27bf2b91` | PASS |
 | M0000-002565 | Penguin-kun Wars (J) [!].nes | No bad/overdump label | `e4d141c3cb24c724a1e3c15042d4b2f992f083dfdbbb92ca668ce025ca309247` | PASS |
-| M0000-002566 | Physics V0.1 (PD).nes | No bad/overdump label | `c10a336a66a4703d41886902d6fc4343d0013fb98f5896c2fb74c7e5e198e664` | INCONCLUSIVE |
+| M0000-002566 | Physics V0.1 (PD).nes | No bad/overdump label | `c10a336a66a4703d41886902d6fc4343d0013fb98f5896c2fb74c7e5e198e664` | PASS |
 | M0000-002567 | Pinball (E) [!]_1.nes | No bad/overdump label | `187434a4e860862595e754e9057517c71b8bad8aa7ed05d275114b016b6adbf1` | PASS |
 | M0000-002568 | Pinball (J) (GC) [!].nes | No bad/overdump label | `26ee7a4ca6319e645e34488a4925022c3d99bc26f709b897bcd65d4649d84ad3` | PASS |
 | M0000-002569 | Pinball (JU) (GC) [!].nes | No bad/overdump label | `e04074ace8d0a6bec4ec6f835bae48611f9645c203b0d6dc84d5c73e1e4700bd` | PASS |
@@ -12863,10 +12865,10 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002597 | Popeye (W) (V1.1) [!].nes | No bad/overdump label | `627778c32328dbd8865a0f2cc1d5a4a0c1b4f897b28597a37a3ac83a39800849` | PASS |
 | M0000-002598 | Popeye no Eigo Asobi (J) [!].nes | No bad/overdump label | `c9051d2feaa94bc062975a69855f69002c3b97865b0a2f47833fe831c951b50d` | PASS |
 | M0000-002599 | Portopia Renzoku Satsujin Jiken (J) [!].nes | No bad/overdump label | `4e711f78d0f7f31a3fa395159d51556370d8a361d26e2b2910c43efc2fe1ea53` | PASS |
-| M0000-002600 | Power Up Palette Table Contents Test by Shay Green (15 Sep 2005) (PD).nes | No bad/overdump label | `4a02958db36d1e1affb6e6b80d556e4a6840847cc42027d2c875fbe917db9f49` | INCONCLUSIVE |
+| M0000-002600 | Power Up Palette Table Contents Test by Shay Green (15 Sep 2005) (PD).nes | No bad/overdump label | `4a02958db36d1e1affb6e6b80d556e4a6840847cc42027d2c875fbe917db9f49` | PASS |
 | M0000-002601 | PowerJoy 84-in-1 Split Game 00-Menu [p1].nes | No bad/overdump label | `b293098e9a38d6c96e492d390c2b93d700e2cf09986e6a8d66efe08dcfd096ff` | PASS |
-| M0000-002602 | Powerpak NSF V1.20 (PD).nes | No bad/overdump label | `1aab5a8c762dcf0618c237eb8f86322b8beee7ae0e93e9fe7a8729d66a0428e1` | INCONCLUSIVE |
-| M0000-002603 | Powerpak NSF V1.34 (PD).nes | No bad/overdump label | `cf1b63a910f684cd73757a74d72a9d78aff8941524785f58973373057fc3657f` | INCONCLUSIVE |
+| M0000-002602 | Powerpak NSF V1.20 (PD).nes | No bad/overdump label | `1aab5a8c762dcf0618c237eb8f86322b8beee7ae0e93e9fe7a8729d66a0428e1` | HARDWARE_INCOMPATIBLE |
+| M0000-002603 | Powerpak NSF V1.34 (PD).nes | No bad/overdump label | `cf1b63a910f684cd73757a74d72a9d78aff8941524785f58973373057fc3657f` | HARDWARE_INCOMPATIBLE |
 | M0000-002604 | Project P V0.01 by Julius Rieck (PD).nes | No bad/overdump label | `d64b8512b83273223d01073838355e549b71b0027941ccd3f5b936c07b792dd3` | PASS |
 | M0000-002605 | Project P V0.02 by Julius Rieck (PD).nes | No bad/overdump label | `07eeffaa1839c9261b437a39cfdd1faf5c6477e619aa944827c1996d97632e26` | PASS |
 | M0000-002606 | Project P V0.03 by Julius Rieck (PD).nes | No bad/overdump label | `4a4645840a98973392e3ea505b39cc6f9b5132311cd711145614a539ae371ccc` | PASS |
@@ -12897,25 +12899,25 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002631 | Raid on Bungeling Bay (J) (V1.1) [!].nes | No bad/overdump label | `46e976cc2d166906dfc796b2f3557de3552f84f054061c80ea74a1df63fd2ec1` | PASS |
 | M0000-002632 | Raid on Bungeling Bay (U) [!].nes | No bad/overdump label | `1afcb866a6931b007d2c2c304d90c1196c019ef648bedf3b54b3b9766d7ab453` | PASS |
 | M0000-002633 | Rapid-Roll Demo by Dezarpilli (PD).nes | No bad/overdump label | `2200a383857e4f79a6d3ef810c52b2744d772c37aec4c3d9d54050c285904b69` | PASS |
-| M0000-002634 | Reflex Timer by Blargg (PD).nes | No bad/overdump label | `f720c66c56ff4d74aebc0ec9cada07f36c11a82ae22176338612dbb734226abd` | INCONCLUSIVE |
-| M0000-002635 | Reset Timing Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `bb04f8328a51abb2d17e6e5362b8375f3cbfbf0641733d068b22f23e7dc588e6` | INCONCLUSIVE |
+| M0000-002634 | Reflex Timer by Blargg (PD).nes | No bad/overdump label | `f720c66c56ff4d74aebc0ec9cada07f36c11a82ae22176338612dbb734226abd` | PASS |
+| M0000-002635 | Reset Timing Test by Shay Green (30 Jun 2005) (PD).nes | No bad/overdump label | `bb04f8328a51abb2d17e6e5362b8375f3cbfbf0641733d068b22f23e7dc588e6` | PASS |
 | M0000-002636 | Rinkaku Page Koukoku by Rinkaku (PD).nes | No bad/overdump label | `6124e500b5ac5764a5ab35ea4ab4d00c31e1e29edc33e8735dcb7a21bb23302f` | PASS |
 | M0000-002637 | Ripe Seeds, Praying Hands by Snowbro (PD).nes | No bad/overdump label | `81535dbdaff40678adff2db276b364733dcb673ddcb0d0c43080c5cd2a00cc6d` | PASS |
 | M0000-002638 | Road Fighter (E) [!]_1.nes | No bad/overdump label | `21faf868260bbc26a38127d31e98561679a7d0d17bb04ea747d8a549112e4812` | PASS |
 | M0000-002639 | Road Fighter (J) [!].nes | No bad/overdump label | `6b366c269830dd1c72a5e7d2526f8ce60e55cfc477cdb0c360778af00f8186ff` | PASS |
-| M0000-002640 | Rotation by Bregalad (PD) [a1].nes | No bad/overdump label | `3e9b5966aed94ca4d9db6a8c694117e998cbcbcad167bde892e6414c7957c7bf` | INCONCLUSIVE |
+| M0000-002640 | Rotation by Bregalad (PD) [a1].nes | No bad/overdump label | `3e9b5966aed94ca4d9db6a8c694117e998cbcbcad167bde892e6414c7957c7bf` | PASS |
 | M0000-002641 | Rotation by Bregalad (PD).nes | No bad/overdump label | `3f558c8ab3f25c81f87e5ee9e2eb7309bd45cc7bba55075c22ac8c45f28b4b91` | PASS |
 | M0000-002642 | Route-16 Turbo (J) [!].nes | No bad/overdump label | `20cb0d8e549a629bc853b6fb22b83cf78bc75d38e9b327455394d3538e60548b` | PASS |
 | M0000-002643 | Russian Roulette V0.01 by Damian Yerrick (PD).nes | No bad/overdump label | `b3f9ed336a16eb1242d8633616233f9f1dc4654dc6588ccf17a3b5662ce1d8bb` | PASS |
 | M0000-002644 | S.T.I.N.G by SMKDAN (PD).nes | No bad/overdump label | `10666f828bbd6259cc68f91dda0d3fbbba169c2a0a79cea2e7e022d15958fc9e` | PASS |
 | M0000-002645 | SMPTE Bars v0.1 by Damian Yerrick (PD).nes | No bad/overdump label | `d1fb474a6877b3efc634869eeaf2a455eccd6e2aab0917b6fae7c3225ab20766` | PASS |
 | M0000-002646 | Sack of Flour - Early Egypt Test by CMU NESdev Team (PD).nes | No bad/overdump label | `54ac24ec907f04a601a1b88723d754974776d914ff5f90efbe261f6114b64ac2` | PASS |
-| M0000-002647 | Sack of Flour - Forest Music by CMU NESdev Team (PD).nes | No bad/overdump label | `a71c952eed9ce0f5618843c6fc84b36e2b0c0693ff8c2c51f981e3d1d1fe22f3` | INCONCLUSIVE |
-| M0000-002648 | Sack of Flour - Hills Music by CMU NESdev Team (PD).nes | No bad/overdump label | `e2f73f0748882665c01c86aef27d6a25aa1dc1bbb5aa4059862ca7b88fb671d5` | INCONCLUSIVE |
-| M0000-002649 | Sack of Flour - Plains Music by CMU NESdev Team (PD).nes | No bad/overdump label | `76a762b6a0a61f42d2be7ae43f3a8bd80d33a85e31d7034b96fe0856ba83d681` | INCONCLUSIVE |
-| M0000-002650 | Sack of Flour - Space Music by CMU NESdev Team (PD).nes | No bad/overdump label | `9530b718a0d23da2b427ad2a9f00c48a9d8b639e19bdaad7afed4a06dc477884` | INCONCLUSIVE |
-| M0000-002651 | Saw Scale Demo (PD).nes | No bad/overdump label | `451b70614918439d76e1c2ed339d093c7420751c1ec7d6789ba09b37d1ffb31b` | INCONCLUSIVE |
-| M0000-002652 | Saw Song Demo (PD).nes | No bad/overdump label | `49e58b1c6e91a5985a96e6c77968039bfdb6eccdfad59ff9e1e175cc52ef4d77` | INCONCLUSIVE |
+| M0000-002647 | Sack of Flour - Forest Music by CMU NESdev Team (PD).nes | No bad/overdump label | `a71c952eed9ce0f5618843c6fc84b36e2b0c0693ff8c2c51f981e3d1d1fe22f3` | PASS |
+| M0000-002648 | Sack of Flour - Hills Music by CMU NESdev Team (PD).nes | No bad/overdump label | `e2f73f0748882665c01c86aef27d6a25aa1dc1bbb5aa4059862ca7b88fb671d5` | PASS |
+| M0000-002649 | Sack of Flour - Plains Music by CMU NESdev Team (PD).nes | No bad/overdump label | `76a762b6a0a61f42d2be7ae43f3a8bd80d33a85e31d7034b96fe0856ba83d681` | PASS |
+| M0000-002650 | Sack of Flour - Space Music by CMU NESdev Team (PD).nes | No bad/overdump label | `9530b718a0d23da2b427ad2a9f00c48a9d8b639e19bdaad7afed4a06dc477884` | PASS |
+| M0000-002651 | Saw Scale Demo (PD).nes | No bad/overdump label | `451b70614918439d76e1c2ed339d093c7420751c1ec7d6789ba09b37d1ffb31b` | PASS |
+| M0000-002652 | Saw Song Demo (PD).nes | No bad/overdump label | `49e58b1c6e91a5985a96e6c77968039bfdb6eccdfad59ff9e1e175cc52ef4d77` | PASS |
 | M0000-002653 | Scanline PPU Test by Quietust (PD) [a1].nes | No bad/overdump label | `cde711acf138fa8287c7173f2d4862ae17f898d76ca282b12511dbeec1c264ff` | PASS |
 | M0000-002654 | Scanline PPU Test by Quietust (PD).nes | No bad/overdump label | `140e2042f7e7f410c9aa4b2c27d50aa18e221c825b71306cdfde3ba886130eca` | PASS |
 | M0000-002655 | Screen Saver Demo by KZ-S (PD).nes | No bad/overdump label | `20c2aeb519ae503af3b4440da1ea207e5233ae1fc1c43fe907d27239a942d773` | INCONCLUSIVE |
@@ -12924,7 +12926,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002658 | ScrollNES 0.1 2010 by NO CARRIER & Batsly Adams (PD).nes | No bad/overdump label | `cfc9d43ca87fbd7ebe1df94e9ed89158dedc85ef0b50eb1604a0885e1fb3215d` | PASS |
 | M0000-002659 | Seicross (J) (V1.0) [!].nes | No bad/overdump label | `b2d274fa404b85673712cde0ea717810ede2e3177ad612ff5213a5733b3fcb4f` | PASS |
 | M0000-002660 | Seicross (U) [!].nes | No bad/overdump label | `e756e1654324f4b19e1ca22c712a40f481c848401af1b4288076015a25f5adf4` | PASS |
-| M0000-002661 | Shui Guo Li [a2].nes | No bad/overdump label | `ffb5a54c60be487d74a6bd1a2317ee76ca9cc2e79d4996428905496a5f38e221` | GRAPHICS_FAIL |
+| M0000-002661 | Shui Guo Li [a2].nes | No bad/overdump label | `ffb5a54c60be487d74a6bd1a2317ee76ca9cc2e79d4996428905496a5f38e221` | HARDWARE_INCOMPATIBLE |
 | M0000-002662 | Siamond (Early Version) by Sivak (PD).nes | No bad/overdump label | `33aee386bb4cf773a28bf5dd92de4cfc50069e7cb89cb181edff7507acc3d954` | PASS |
 | M0000-002663 | Siamond V2 by Sivak (PD).nes | No bad/overdump label | `eee073ad7251b6e168b227b2717980385f3b31c740f1ded6ab093434337f415f` | PASS |
 | M0000-002664 | Siamond V3 by Sivak (PD).nes | No bad/overdump label | `1f301b14cdbf3d4deddb7c0c2ed63835165c9ef2a754f2ce8f2d771bbb1c99ee` | PASS |
@@ -12935,7 +12937,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002669 | Slap Dash Demo (PD).nes | No bad/overdump label | `9b827cef9c02b501bd819386d91470e464cfebb86caf3c19967b0571c245c1ea` | PASS |
 | M0000-002670 | Slappin Bxtches - Final V1.0 (Right Nut Games) (PD).nes | No bad/overdump label | `de2fa274b3e93e7809596e64955e96294d881cd06ef04c16f8a67ce2fa6f63ae` | PASS |
 | M0000-002671 | Smooth Criminal by Snowbro (PD).nes | No bad/overdump label | `f854ae74308d7e7fa66786a728bee8e3c8df9a3970dc32f33dc48a8f1f40bc29` | PASS |
-| M0000-002672 | Smooth Vibrato Demo by Blargg (PD).nes | No bad/overdump label | `48518a5462d1fbd628ef076e19c49b04646d28fb5485ab9469d1de702a21ca4f` | INCONCLUSIVE |
+| M0000-002672 | Smooth Vibrato Demo by Blargg (PD).nes | No bad/overdump label | `48518a5462d1fbd628ef076e19c49b04646d28fb5485ab9469d1de702a21ca4f` | PASS |
 | M0000-002673 | Snail Maze by Sly Dog Studios (PD).nes | No bad/overdump label | `1f6d866458dac2d1d857037f55339f2531447d0032608e8cf28bd34353366184` | PASS |
 | M0000-002674 | Soccer (E) [!]_1.nes | No bad/overdump label | `284ad03d10deab52d3f20b05d1ebdeef9cfa0673b1125b9c546dd67a117e6061` | PASS |
 | M0000-002675 | Soccer (JU) [!].nes | No bad/overdump label | `389282534c2df8dcafba28b004b9ffa3f0e84fc110696a9a7dfed5c5307fc521` | PASS |
@@ -12965,20 +12967,20 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002699 | Sprite 0 Hit Timing Test by Shay Green (5 Oct 2005) (PD).nes | No bad/overdump label | `311698c717e50150edd0b5fd0016c41de686463205c20efb5630d6adb90859fd` | PASS |
 | M0000-002700 | Sprite 0 Hit Timing With Clipped Pixels Test by Shay Green (5 Oct 2005) (PD).nes | No bad/overdump label | `5a7c121f6e76617be88a0a7035c0e402293be5c685c95b97190a8d70835736ab` | PASS |
 | M0000-002701 | Sprite Background Demo by Bob Rost (PD).nes | No bad/overdump label | `8e16ba9cdb96e7679883d99f024afe948ee9513a47a8232e3b1c2bee7146c8ed` | PASS |
-| M0000-002702 | Sprite Demo, A by Bob Rost (PD).nes | No bad/overdump label | `08d01ad7cf1a92ea4cbb9e71ed5764757bdaa7537daea9bd3527a04c1a874503` | INCONCLUSIVE |
+| M0000-002702 | Sprite Demo, A by Bob Rost (PD).nes | No bad/overdump label | `08d01ad7cf1a92ea4cbb9e71ed5764757bdaa7537daea9bd3527a04c1a874503` | PASS |
 | M0000-002703 | Sprite Hit Alignment Test by Shay Green (5 Oct 2005) (PD).nes | No bad/overdump label | `125bbb3ce1e67370f1f4559c2ad3221e52a3e98880b9789400292b5f3a8b39e6` | PASS |
 | M0000-002704 | Sprite Hit Timing Test by Shay Green (PD).nes | No bad/overdump label | `a3a46ef62a1cc704faf322f72e6770fe9058b394bb0c81bca968539d872364a8` | PASS |
-| M0000-002705 | Sprite RAM Access Test by Shay Green (15 Sep 2005) (PD).nes | No bad/overdump label | `81275795ea64dfe22f05e35ef3316e6cf84eba40fc9538fc637a08bf263a3110` | INCONCLUSIVE |
+| M0000-002705 | Sprite RAM Access Test by Shay Green (15 Sep 2005) (PD).nes | No bad/overdump label | `81275795ea64dfe22f05e35ef3316e6cf84eba40fc9538fc637a08bf263a3110` | PASS |
 | M0000-002706 | Spy vs Spy (E) [!].nes | No bad/overdump label | `4f28a7cedfbf831299103f45cbf165e548eb3248b2789b9789e461363b881757` | PASS |
 | M0000-002707 | Spy vs Spy (U) [!].nes | No bad/overdump label | `c5fb5d8afcddced549bda80259d7da7642f1ee13ddf324c567a77e9f740126f6` | PASS |
 | M0000-002708 | Sqoon (J) (V1.0) [!].nes | No bad/overdump label | `415c0b96c5b97796c4f52c3a550f24b2dc778a503907be35ed62194e9edcff18` | PASS |
 | M0000-002709 | Sqoon (J) (V1.1) [!].nes | No bad/overdump label | `8a40a97174e28ff55b1bf898a7c33b1fa19ad1215d4fa2cb230b0e694e6dbbc0` | PASS |
 | M0000-002710 | Sqoon (U) [!].nes | No bad/overdump label | `1e8cda20a7a12e256ca1d03e29db89bb1338e516e8d80e9427ab8750b78ac99f` | PASS |
-| M0000-002711 | Square Box by Quietust (PD).nes | No bad/overdump label | `fbfb396f5652e39494a1a140be8171d7a58f500b5b5ee53e34f5601341b748ee` | INCONCLUSIVE |
-| M0000-002712 | Square Scale Demo (PD).nes | No bad/overdump label | `b22261d2e0f08e44fe02fc6b40d85ec3894d192670d4dc4daa86705c7f1aa79a` | INCONCLUSIVE |
-| M0000-002713 | Square Timer DIV2 Test by Shay Green (PD).nes | No bad/overdump label | `8a5aa5fc2d73d298e094f5d48bbe011a9433457ad5f17fdfdb7da11ddbe609cd` | INCONCLUSIVE |
+| M0000-002711 | Square Box by Quietust (PD).nes | No bad/overdump label | `fbfb396f5652e39494a1a140be8171d7a58f500b5b5ee53e34f5601341b748ee` | PASS |
+| M0000-002712 | Square Scale Demo (PD).nes | No bad/overdump label | `b22261d2e0f08e44fe02fc6b40d85ec3894d192670d4dc4daa86705c7f1aa79a` | PASS |
+| M0000-002713 | Square Timer DIV2 Test by Shay Green (PD).nes | No bad/overdump label | `8a5aa5fc2d73d298e094f5d48bbe011a9433457ad5f17fdfdb7da11ddbe609cd` | PASS |
 | M0000-002714 | Stack-Up (W) [!].nes | No bad/overdump label | `f47492c8991587091c1d1e2e6732bfdfa80e41de02b2f3f0a1da9415d90fdf1f` | PASS |
-| M0000-002715 | Stage7 - Modus Operandi Music (PD).nes | No bad/overdump label | `29de91e63dc7a8a2a7a35b4035c40dcfb18a03d965dd2917354ee9ff3fabd86c` | INCONCLUSIVE |
+| M0000-002715 | Stage7 - Modus Operandi Music (PD).nes | No bad/overdump label | `29de91e63dc7a8a2a7a35b4035c40dcfb18a03d965dd2917354ee9ff3fabd86c` | PASS |
 | M0000-002716 | Star Gate (J) [!].nes | No bad/overdump label | `af827734c3b05aa923c997d441524bd43f718f1bae703107b31a130a5041d861` | PASS |
 | M0000-002717 | Star Luster (J) (Namco Anthology 1) [!].nes | No bad/overdump label | `7dad11549eeabd5abdb504999f10efce258b3e05dbf5505908b4a2fb5d299ced` | PASS |
 | M0000-002718 | Star Luster (J) (Namcot Collection) [!].nes | No bad/overdump label | `a55124aacb207a7d172303e8e87280b61b1de6f4530c1e36b3a46e2d4101b060` | PASS |
@@ -12989,9 +12991,9 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002723 | Stuck in Castle Nessenstein by Micol972 (PD) (PAL).nes | No bad/overdump label | `61169ceac6a60f35aeaf55d90e3987db1f894d5c4c902028e4e8d21b0a818192` | PASS |
 | M0000-002724 | Sudo King (Asia) (En) (Unl).nes | No bad/overdump label | `16551271b8c98ebe6b2e597470bee7cd13b8b8fe35e7206065da683c235df7cf` | PASS |
 | M0000-002725 | Sudoku by Al Bailey (PD).nes | No bad/overdump label | `769a778dfab4d42710daf421ebe3f5ffbc1602bfe561a9c0498a8d6082244906` | PASS |
-| M0000-002726 | Super 2-in-1 (Soccer Game & Crazy Dance) (Unl) [!].nes | No bad/overdump label | `9fd0e83692e5372e2c87978a3b5dbfc23a7f671081f3ff0c9c3e4625750eaedd` | INCONCLUSIVE |
+| M0000-002726 | Super 2-in-1 (Soccer Game & Crazy Dance) (Unl) [!].nes | No bad/overdump label | `9fd0e83692e5372e2c87978a3b5dbfc23a7f671081f3ff0c9c3e4625750eaedd` | HARDWARE_INCOMPATIBLE |
 | M0000-002727 | Super Arabian (J) [!].nes | No bad/overdump label | `ded5347d6c3e3b40eefc3513f8048295db00a2cb09a06834ce6d8105b5d98c68` | PASS |
-| M0000-002728 | Super HIK 8-in-1 King Fighter (Unl) [b2].nes | Bad dump only | `23f88cdc164c252ce17df252183489684cd8032adf15f014686852f81d043364` | INCONCLUSIVE |
+| M0000-002728 | Super HIK 8-in-1 King Fighter (Unl) [b2].nes | Bad dump only | `23f88cdc164c252ce17df252183489684cd8032adf15f014686852f81d043364` | HARDWARE_INCOMPATIBLE |
 | M0000-002729 | Super Mario Bros (PC10).nes | No bad/overdump label | `f586afeaaaa7a6cf2e3b69e5b17f2f0f1eb3fd9aa1de1e3e14b75f90dc21ae87` | PASS |
 | M0000-002730 | Super Mario Bros. (E) (V1.1) [!].nes | No bad/overdump label | `ff69421b584ce898b3d4b3ab57202900c079c45cdface84d654d0368ad796ffe` | PASS |
 | M0000-002731 | Super Mario Bros. (World).nes | No bad/overdump label | `0b3d9e1f01ed1668205bab34d6c82b0e281456e137352e4f36a9b2cfa3b66dea` | PASS |
@@ -13012,9 +13014,9 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002746 | Tall Pixel Demo by Damian Yerrick (PD).nes | No bad/overdump label | `799516ea7dc08831d83c1a1e79a70c2822cc47ddd9d526e219100f1336200f27` | PASS |
 | M0000-002747 | Tanki 2 [p1].nes | No bad/overdump label | `b8bb873860b469393e47768a4e19601ef65e4571d1b70e46e9bcd47a80b348de` | PASS |
 | M0000-002748 | TapeDump by Chris Covell (NTSC) (PD).nes | No bad/overdump label | `3ba66fb973155162fcdd9512f0256e55fd5f289835114850762df4d38e560494` | PASS |
-| M0000-002749 | TapeDump by Chris Covell (NTSC-older) (PD).nes | No bad/overdump label | `421ec8957bbf00e6cc429306c93b2a57e821aef2b00e758ea8b4908ed6d9c7d9` | INCONCLUSIVE |
+| M0000-002749 | TapeDump by Chris Covell (NTSC-older) (PD).nes | No bad/overdump label | `421ec8957bbf00e6cc429306c93b2a57e821aef2b00e758ea8b4908ed6d9c7d9` | PASS |
 | M0000-002750 | TapeDump by Chris Covell (PAL) (PD).nes | No bad/overdump label | `d829a6060851e7e89dd0870a00ed0ea3c4f4f3c15c5b637d33ea47577b916128` | PASS |
-| M0000-002751 | TapeDump by Chris Covell (PAL-older) (PD).nes | No bad/overdump label | `31aa706a83bc1306bbd2d0006d14786c37794dc9a1be63f15c6cabd33f832019` | INCONCLUSIVE |
+| M0000-002751 | TapeDump by Chris Covell (PAL-older) (PD).nes | No bad/overdump label | `31aa706a83bc1306bbd2d0006d14786c37794dc9a1be63f15c6cabd33f832019` | PASS |
 | M0000-002752 | Target Blitz (PD).nes | No bad/overdump label | `4ee54fd87075d2908aced6932fecda2a6c4cb24c6ce099619c49063d68596bd6` | PASS |
 | M0000-002753 | Tarot (Fixed) by Joseph Andrew Parsell II (PD).nes | No bad/overdump label | `b2c4644272ec185741ad17f69d0d257462b77042dd55f6304d7b06bff4315d1d` | PASS |
 | M0000-002754 | Tarot by Memblers (PD).nes | No bad/overdump label | `eaaae23100e2898bab8fde697f9eb29afefb248de0201eec5cfc7c5d682afcb3` | PASS |
@@ -13044,7 +13046,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002778 | Tetramino v0.38 by Damian Yerrick (PD).nes | No bad/overdump label | `65e83430b111d06c0fa71be1e11059f04efac52de7e54c70566ef3fc645f44b7` | PASS |
 | M0000-002779 | Tetramino v0.38PAL by Damian Yerrick (PD).nes | No bad/overdump label | `37e6e9ef52012d7a053004227e805fc55e6d8ee5786fa0e870d677f44d0e7831` | PASS |
 | M0000-002780 | Tetris (Super Alpha Version) (PD).nes | No bad/overdump label | `ca6110e8da4bc6d97ebdb8ab6a56d213b045305f21697ec2a818f1c67ca9151d` | PASS |
-| M0000-002781 | Tetris Family 12-in-1 (GS-2013) [b1].nes | Bad dump only | `2c6b445cc06d31113a1cb81d314c61b4dfb82f089c3f40f47669e63e673274f8` | INCONCLUSIVE |
+| M0000-002781 | Tetris Family 12-in-1 (GS-2013) [b1].nes | Bad dump only | `2c6b445cc06d31113a1cb81d314c61b4dfb82f089c3f40f47669e63e673274f8` | HARDWARE_INCOMPATIBLE |
 | M0000-002782 | TextReader - 7 veljesta 2012 by KHS (PD).nes | No bad/overdump label | `ebd6495c21f87c05f9407e79d804c4b36213d0d16865baa63078556bfa58c23b` | PASS |
 | M0000-002783 | TextReader - NES 2012 by KHS (PD).nes | No bad/overdump label | `022aaeebc5fbdc09f04bc6eab96905c98ae3474dbe4de6edf79effc3dca5e4f8` | PASS |
 | M0000-002784 | There's Evidence by Hummer (2012) (PD).nes | No bad/overdump label | `1bb800d4709f6ca4225ddd96caa531d4b7053f985cf10a8962d8ae840b26206e` | PASS |
@@ -13054,7 +13056,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002788 | Tic-Tac XO by Sly Dog Studios (PD).nes | No bad/overdump label | `075088585adaa80dba40f594f33bcd2d83241f7231de603b951757a563db9bcb` | PASS |
 | M0000-002789 | Tic-Tac by Sly Dog Studios (PD).nes | No bad/overdump label | `e0063758350b2349366090dce4f6f130d3af018e1fc231fea4096ef0bf691503` | PASS |
 | M0000-002790 | Time Latency Test by Blargg (PD).nes | No bad/overdump label | `a5ea193356abd1c35a9af0cf2bd7e5a55dfbd8b11ce902b7c6eea4c2ce445011` | PASS |
-| M0000-002791 | Tri Scale Demo (PD).nes | No bad/overdump label | `c1e94c0d9e75499a616af97ab02d43022676a4b04fecdaa6a8dde38c9c02ebfb` | INCONCLUSIVE |
+| M0000-002791 | Tri Scale Demo (PD).nes | No bad/overdump label | `c1e94c0d9e75499a616af97ab02d43022676a4b04fecdaa6a8dde38c9c02ebfb` | PASS |
 | M0000-002792 | Turbochk by Quietust (PD).nes | No bad/overdump label | `aea66e55bfbd30e1dc163a67e1c64d13e11757c79fe95bcc2f32e172edd3463c` | PASS |
 | M0000-002793 | Turquoise Palace EP Demo by Morphcat (PD).nes | No bad/overdump label | `e269faebd8f4b865f25c943226a2db5a19f67edd89d133826c22dd97815919c6` | PASS |
 | M0000-002794 | U-Force Test (U).nes | No bad/overdump label | `5afbfd73788fb1459f2836a7ebd3635ee5c13b2ee6f0150fc59b6b8c34a34b5f` | PASS |
@@ -13066,13 +13068,13 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002800 | VBL Flag Clearing Timing Test by Shay Green (6 Nov 2005) (PD).nes | No bad/overdump label | `8552a65de49b677cdf7fd419f5ac51f96766786e1e1442f6f9d62c87f4c15c2c` | PASS |
 | M0000-002801 | VBL Flag Operation & PPU Timing Test by Shay Green (7 Nov 2005) (PD).nes | No bad/overdump label | `719bf4b4ea9022aad4216b159f59846ea57f98c8bddc5069b70286f5b810e998` | PASS |
 | M0000-002802 | VBL Timing Test by Shay Green (6 Nov 2005) (PD).nes | No bad/overdump label | `39231f002784b62e5d0ab67735855198b6b62c6c6ef06b0549333cd818879fb2` | PASS |
-| M0000-002803 | VRAM Access & Internal Read Buffer Operation Test by Shay Green (15 Sep 2005) (PD).nes | No bad/overdump label | `a0cde2a3c98d9f62afcba62d4e8f4f4228574ff96ce96fbfdc777e1393c16ee6` | INCONCLUSIVE |
+| M0000-002803 | VRAM Access & Internal Read Buffer Operation Test by Shay Green (15 Sep 2005) (PD).nes | No bad/overdump label | `a0cde2a3c98d9f62afcba62d4e8f4f4228574ff96ce96fbfdc777e1393c16ee6` | PASS |
 | M0000-002804 | Variable Width Font Demo 2 v0.01 by Damian Yerrick+Blargg (PD).nes | No bad/overdump label | `e463685e9a15e1556768320b7529f7abb26572918c1b53d625d4952c6e602572` | PASS |
 | M0000-002805 | Variable Width Font Demo v0.03 by Damian Yerrick+Blargg (PD).nes | No bad/overdump label | `415deacccb73bb94fe68b4ad1791c0f9cb2407fd8e44ff61cdfdc60a8fa06f96` | PASS |
 | M0000-002806 | Vectest3 (PD).nes | No bad/overdump label | `57c111b7d3ab1c05134a636e9173cb7d32d23d3021a16f3e3a0831996fbd7497` | PASS |
 | M0000-002807 | Vector Demo (PD).nes | No bad/overdump label | `8cd27d484d2d52806f0adeb0760c02971e76d5dad3da4e46c87df54b7f9cc84b` | PASS |
 | M0000-002808 | Vegavox II Music Disc by Alex Mauer (PD).nes | No bad/overdump label | `21e11e39bc0a0ca59d2a629d434f63c241f556fde87e67d023500fba2ba92d4b` | PASS |
-| M0000-002809 | Venus Senki Russian Intro by Chief-Net.ru, Rex O'Connor, Guyver (PD).nes | No bad/overdump label | `a49e3fd162cebf43e34b9732d3e6857df10a9ebf60f39eddc3e83b19a8eedbda` | INCONCLUSIVE |
+| M0000-002809 | Venus Senki Russian Intro by Chief-Net.ru, Rex O'Connor, Guyver (PD).nes | No bad/overdump label | `a49e3fd162cebf43e34b9732d3e6857df10a9ebf60f39eddc3e83b19a8eedbda` | HARDWARE_INCOMPATIBLE |
 | M0000-002810 | Video Chewits 2012 by KHS (PD).nes | No bad/overdump label | `eb6256801e8031f2224747a91d30c233f13e0614789c5bd3be6039e152a345a8` | PASS |
 | M0000-002811 | Video Doom 2012 by KHS (PD).nes | No bad/overdump label | `66bb473ae25ebe26e7aa27e2cb34fa0f3a7e3cb1f6e485b4b67601491186d79f` | PASS |
 | M0000-002812 | Video Ravingz (PD).nes | No bad/overdump label | `6e2c2f24a73fbb07d9182d4a68b2f38f1acf902597e42c71310dee28f3e736a6` | INCONCLUSIVE |
@@ -13085,7 +13087,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002819 | Warpman (J) (V1.0) (Namcot Collection) [!].nes | No bad/overdump label | `21ec748119e2d6ab5c5bd235a430af5a5719fa6e2858b4014b06cff2a3e843e4` | PASS |
 | M0000-002820 | Warpman (J) (V1.0) [!].nes | No bad/overdump label | `9e11b19c1c7558fa8137b801e55e6e6563cb812b9de5b27c6a3ba8b83299eb46` | PASS |
 | M0000-002821 | Warpman (J) (V1.1) (Namcot Collection) [!].nes | No bad/overdump label | `307d7914f2a2bec2f7919ecc2c5d06b3db7cef482f693b573e1f0f23c7ace0cc` | PASS |
-| M0000-002822 | Wei Jing - Ji Suan Sheng Xiao (The Lunar Year Mascots of China) (V2009-04-12) (PD).nes | No bad/overdump label | `90dfcbb4f418933cb609dac48fcace5553463fd95bb7d7893e5a2944c6d5e747` | GRAPHICS_FAIL |
+| M0000-002822 | Wei Jing - Ji Suan Sheng Xiao (The Lunar Year Mascots of China) (V2009-04-12) (PD).nes | No bad/overdump label | `90dfcbb4f418933cb609dac48fcace5553463fd95bb7d7893e5a2944c6d5e747` | HARDWARE_INCOMPATIBLE |
 | M0000-002823 | Wei Jing - Ji Suan Sheng Xiao (The Lunar Year Mascots of China) (V2009-04-13) (PD).nes | No bad/overdump label | `4f362bed8108400b3478ffff510cdfdcbff9546445ee6a9607bd8bc077fe5d42` | PASS |
 | M0000-002824 | WideBoy 2-CHR by Chris Covell (PD).nes | No bad/overdump label | `3dbb4083c1344488383b7759c547ebd7e0c1f12e3c3ba7d7a0d1f674cffc561a` | PASS |
 | M0000-002825 | Wild Gunman (JU) (V1.0) [!].nes | No bad/overdump label | `463c3c3b5b0e5e5cfcf970f92df28b5ca3581f7033e3e9401c249a460197314e` | PASS |
@@ -13101,26 +13103,26 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002835 | Xmas 2008 Demo (PD).nes | No bad/overdump label | `51c068bb2239b967f032569290dff595278d644ac01b7c662e85d73167f5e23e` | PASS |
 | M0000-002836 | Xmas 2009 Demo (PD).nes | No bad/overdump label | `fb76a8acc25a44e8122101caa67574c2e049088ea32367bd4271584c932c3554` | PASS |
 | M0000-002837 | Xmas 2010 Demo (PD).nes | No bad/overdump label | `86a41e4d54b1442cc5f654c86217f7b88c7e7c8af8d527b6495ec20ee6bde75c` | PASS |
-| M0000-002838 | Xtreme Graphics NES Demo (PD).nes | No bad/overdump label | `4496303e2d45cd9f78d8bd00330c89fc8486962fba1ce391204ad58d9242f881` | INCONCLUSIVE |
+| M0000-002838 | Xtreme Graphics NES Demo (PD).nes | No bad/overdump label | `4496303e2d45cd9f78d8bd00330c89fc8486962fba1ce391204ad58d9242f881` | HARDWARE_INCOMPATIBLE |
 | M0000-002839 | Yie Ar Kung-Fu (J) (V1.2) [!].nes | No bad/overdump label | `4ea66d2bb37ccb80f5edeba0c0d4e728f6669a30ec6e4567b46b84e2ee277a3e` | PASS |
 | M0000-002840 | Yie Ar Kung-Fu (J) (V1.4) [!].nes | No bad/overdump label | `e79e9e6c4c108dc77aed199c011a71fd93acf8d9ad0e7a5623bc1ea07f6bff00` | PASS |
 | M0000-002841 | ZZZ_UNK_MARIO98.nes | No bad/overdump label | `f4ad0f25b7abf669bce6b58d291a3d20b630dddb4343c57edd139d6e9b533cb9` | PASS |
-| M0000-002842 | Zabucom - It Could Be a MOTHERSHIP (PD).nes | No bad/overdump label | `dc2efb65edd17eb56e13394119b3da9eece606ceceb5c0552565a6f2b002a5cd` | INCONCLUSIVE |
+| M0000-002842 | Zabucom - It Could Be a MOTHERSHIP (PD).nes | No bad/overdump label | `dc2efb65edd17eb56e13394119b3da9eece606ceceb5c0552565a6f2b002a5cd` | PASS |
 | M0000-002843 | Zacner2 by Famibe (PD).nes | No bad/overdump label | `c910336e504b952c8aedd70c497ec6af1bca8d2a04fafedbff28c48bd1c52c2b` | PASS |
 | M0000-002844 | Zap Ruder! 0.01 (2011) (PD).nes | No bad/overdump label | `0eb383bfd96ea3b08b1d65df81380f64a2f40085b7ed1e109f04a1d3bb58ffb2` | PASS |
 | M0000-002845 | Zap Ruder! 0.02 (2011) (PD).nes | No bad/overdump label | `780c1fc7acb5d0e57852648d6c0de3acc03dd1aa409e8598c797d23a71609052` | PASS |
 | M0000-002846 | Zap Ruder! 0.03 (2011) (PD).nes | No bad/overdump label | `0934c8ed93fe6ee2b2dde25b6d44a8eb7cbe1514fe4378513f0e51b3eb4a31e1` | PASS |
-| M0000-002847 | Zapper Demo by Memblers (PD).nes | No bad/overdump label | `1dbceea68cfead2a2d7763e08e7836855bdbafa2d6fe85a85c0fe351a7515ef1` | INCONCLUSIVE |
-| M0000-002848 | Zapper Demo by zgh4000 (2006-06-18) (PD).nes | No bad/overdump label | `745a25dc81a51e1da6cce0e45bd470d0a0a3bf02017ec64c19f7ca31abefcc4f` | INCONCLUSIVE |
-| M0000-002849 | Zapper Demo v.2 by zgh4000 (2006-07-17) (PD).nes | No bad/overdump label | `77900b1d6e30fe17d87258b2b095359cb342e91d871ae33104006b12a5a84562` | INCONCLUSIVE |
-| M0000-002850 | Zapper Demo v.3 zgh4000 (2006-07-17) (PD).nes | No bad/overdump label | `b60375e3a3515eece20cb2905d4172b968d6a7ebd359ba4a58882cde05f569cf` | INCONCLUSIVE |
+| M0000-002847 | Zapper Demo by Memblers (PD).nes | No bad/overdump label | `1dbceea68cfead2a2d7763e08e7836855bdbafa2d6fe85a85c0fe351a7515ef1` | PASS |
+| M0000-002848 | Zapper Demo by zgh4000 (2006-06-18) (PD).nes | No bad/overdump label | `745a25dc81a51e1da6cce0e45bd470d0a0a3bf02017ec64c19f7ca31abefcc4f` | PASS |
+| M0000-002849 | Zapper Demo v.2 by zgh4000 (2006-07-17) (PD).nes | No bad/overdump label | `77900b1d6e30fe17d87258b2b095359cb342e91d871ae33104006b12a5a84562` | PASS |
+| M0000-002850 | Zapper Demo v.3 zgh4000 (2006-07-17) (PD).nes | No bad/overdump label | `b60375e3a3515eece20cb2905d4172b968d6a7ebd359ba4a58882cde05f569cf` | PASS |
 | M0000-002851 | Zippy Race (J) [!].nes | No bad/overdump label | `025ccab9a6bbdb653eb46a314ef01fda5f88abb646d7297f882011c733d5d489` | PASS |
 | M0000-002852 | Zooming Secretary by shiru (PD) [a1].nes | No bad/overdump label | `2f9415bd8d38177e9e58f3497caa90f98f046e19d9be99047cbf78edb1aacb1c` | PASS |
 | M0000-002853 | Zooming Secretary by shiru (PD).nes | No bad/overdump label | `315adee10052367298959d55256e9f2621381da9f7c839f50832e13516b61770` | PASS |
 | M0000-002854 | Zounds by Roni (2009-02-27) (PD).nes | No bad/overdump label | `a799bed77545771683856df6b261757790d2fbff4b6e126b7cfbb57764ca148c` | PASS |
 | M0000-002855 | Zunou Senkan Galg (J) (Beta) [!].nes | No bad/overdump label | `9fc08ba7941cf86d61b2ad629730903dd04eac64ef8953cf2ed46f136d813da5` | PASS |
 | M0000-002856 | Zunou Senkan Galg (J) [!].nes | No bad/overdump label | `996510932abb21856add056158d101cd7701ba1d4f11efed8919c4f2356f1058` | PASS |
-| M0000-002857 | ambushed.nes | No bad/overdump label | `c4efb1e252e39dd957ecc76ff2a868159bb3a6dc66e07addfcdbf9e6660dfb62` | INCONCLUSIVE |
+| M0000-002857 | ambushed.nes | No bad/overdump label | `c4efb1e252e39dd957ecc76ff2a868159bb3a6dc66e07addfcdbf9e6660dfb62` | PASS |
 | M0000-002858 | blaster.nes | No bad/overdump label | `ae7bc6a44c58ca4895de10a9838cebc58db7de9bcac8060cd4542bf7a4f878bf` | PASS |
 | M0000-002859 | bombarray.nes | No bad/overdump label | `561b3f35c73177482fc8a482e818cbf1853f5e0546a59ac722c028c0a5c1e7fc` | PASS |
 | M0000-002860 | bootee.nes | No bad/overdump label | `9e3daee355eb56a80e73ce314feabe8f0bae380cb80a32468e0a1962e8c9c9ec` | PASS |
@@ -13157,7 +13159,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002891 | robotfindskitten.nes | No bad/overdump label | `13abbea91f553780c88c2a85a40b7e86fd5916026c01bfc4f88a8b9b9a9abfe1` | PASS |
 | M0000-002892 | rpsls.nes | No bad/overdump label | `5469bca406809d7e81abbd9909a1e8be03df92acc6269634bc56ac0f739d506e` | PASS |
 | M0000-002893 | sgthelmet.nes | No bad/overdump label | `dc7dfe0becee89c9de81c03a68b86cd4e4fab92ae4906dfd58b44fbeed187fbf` | PASS |
-| M0000-002894 | simonesays.nes | No bad/overdump label | `13b53dcc1e826b1bd983b90afb206c28e2bc65a206181cddee7c12f2470df62b` | INCONCLUSIVE |
+| M0000-002894 | simonesays.nes | No bad/overdump label | `13b53dcc1e826b1bd983b90afb206c28e2bc65a206181cddee7c12f2470df62b` | PASS |
 | M0000-002895 | sir-ababol-remastered.nes | No bad/overdump label | `849555eaccdd2739ad484084505ad68d66de762f55364ade735d3ab9ad4b0d0a` | PASS |
 | M0000-002896 | spaceymcracey.nes | No bad/overdump label | `e150603ced31fc65c917ea6eae376f085863bdc06a36186409f3a9af6d5b85a0` | PASS |
 | M0000-002897 | starevil.nes | No bad/overdump label | `a1559cc5b15c05109484ab1b1470a4f6160cb0747cb15fad61cbeffe91fb02ff` | PASS |
@@ -13295,7 +13297,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0001-002874 | Bikkuriman World - Gekitou Sei Senshi (J) [!].nes | No bad/overdump label | `abf562d0ce0b8445a57fd4f2b82c030ae790b8046babd6a600c113c25826c272` | PASS |
 | M0001-002875 | Bill & Ted's Excellent Video Game Adventure (U) [!].nes | No bad/overdump label | `91bec5317cad54ea4f888bce34d1efacad4e506445fa6d40a17e1381bbc7b109` | PASS |
 | M0001-002876 | Bionic Commando (E) [!].nes | No bad/overdump label | `2eacd77b710c1ee8772def389bb64be8a90232702b5979527c74a7909b1336e4` | PASS |
-| M0001-002877 | Bionic Commando (U) (Capcom Classics Mini Mix) [!].nes | No bad/overdump label | `5c38e24ae0c7ce8b0447ddd87dbd06590159148c382a754cbb0c06245967dd42` | INCONCLUSIVE |
+| M0001-002877 | Bionic Commando (U) (Capcom Classics Mini Mix) [!].nes | No bad/overdump label | `5c38e24ae0c7ce8b0447ddd87dbd06590159148c382a754cbb0c06245967dd42` | HARDWARE_INCOMPATIBLE |
 | M0001-002878 | Bionic Commando (U).nes | No bad/overdump label | `6492e8d8b7526c5dbf2462d8a584073e59daab78d5b99758247caef716bb9ae1` | PASS |
 | M0001-002879 | Bionic Commando (USA).nes | No bad/overdump label | `ade9a70b5cdb94ff24e2f37a0327262e5f94037580256dc36c483fae729f31f2` | PASS |
 | M0001-002880 | Blaster Master (E) [!].nes | No bad/overdump label | `fd06330ec2510eed2e5e8810bec050681b395c9153f70ff3b4f193ce72141848` | PASS |
@@ -13407,7 +13409,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0001-002986 | Double Dragon (E) (VC) [!].nes | No bad/overdump label | `32e2ec57a92946cc7df8e26e9ef78e5889acd4052e7fe20bbd24497e05643668` | PASS |
 | M0001-002987 | Double Dragon (E) [!].nes | No bad/overdump label | `d2984563d7c75b1f7ef77f4a18642ae86a66af47ef9e4d4635514c30c095060e` | PASS |
 | M0001-002988 | Double Dragon (USA).nes | No bad/overdump label | `0fb38127f0df4345d91895e3ea582ac07907671090da798f6f465fa570041e4d` | PASS |
-| M0001-002989 | Dr Mario (PC10) [a1].nes | No bad/overdump label | `0a178cc6dfe9ead0f08271befc74a745a69544922f7beaed7e7984caffbd7beb` | GRAPHICS_FAIL |
+| M0001-002989 | Dr Mario (PC10) [a1].nes | No bad/overdump label | `0a178cc6dfe9ead0f08271befc74a745a69544922f7beaed7e7984caffbd7beb` | HARDWARE_INCOMPATIBLE |
 | M0001-002990 | Dr Mario (PC10).nes | No bad/overdump label | `e41397848add73bcd6deb0c372653dba06d676bdad6139945f154831d3d459ef` | PASS |
 | M0001-002991 | Dr. Jekyll and Mr. Hyde (U) [!].nes | No bad/overdump label | `fc9f83df8e71954941d781289c4b8486c53fccfaa85a2c5c9d065df624c917a6` | PASS |
 | M0001-002992 | Dr. Mario (E) [!].nes | No bad/overdump label | `4cbeff53601ab83d60fa6dad3f535ca4de3c0e8cb923a7b7235a3e39b5d41719` | PASS |
@@ -13537,7 +13539,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0001-003116 | Great Tank (J) (SNK 40th Anniversary Collection) [!].nes | No bad/overdump label | `be7d54b37d2905e6517f077bffad52266caeed4f82ce626fb1133d4d6586b88c` | PASS |
 | M0001-003117 | Great Tank (J) [!].nes | No bad/overdump label | `95515681917e94d3950a1abe8c9fb3598372314b06bf6768bf9c6e3f3ba49097` | PASS |
 | M0001-003118 | Great Waldo Search, The (U) [!].nes | No bad/overdump label | `14bcb71f001a65fb653a86269e1101c7c8e8b35429f744ded6ba49fdd640127a` | PASS |
-| M0001-003119 | Greedy Snake Demo by Fogota (v2008-12-14) (PD).nes | No bad/overdump label | `19bd7ebfddd669e9684368783b62bf54e1da1004c21de20a48b0cfcab1bfccba` | INCONCLUSIVE |
+| M0001-003119 | Greedy Snake Demo by Fogota (v2008-12-14) (PD).nes | No bad/overdump label | `19bd7ebfddd669e9684368783b62bf54e1da1004c21de20a48b0cfcab1bfccba` | PASS |
 | M0001-003120 | Greg Norman's Golf Power (U) [!].nes | No bad/overdump label | `b9aa72fd5526ff6a0b7b57c5782eaa8143e2163e08bae5e1fd3afb4f386e6861` | PASS |
 | M0001-003121 | Guerrilla War (E) [!].nes | No bad/overdump label | `1115082021e33c29369964202df879636624b43da14421ae615e2389b9587e0e` | PASS |
 | M0001-003122 | Guerrilla War (USA).nes | No bad/overdump label | `d42032b8fa954a22346c11439831eefe0c0ea1a1cb6fa4dd4029cef9878395af` | PASS |
@@ -13761,7 +13763,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0001-003340 | Nigel Mansell's World Championship Racing (U) (Beta) [!].nes | No bad/overdump label | `f63323104ae22abe76a230274de1e9173e23b5a968b5b76c4049c7ae3b5735bd` | PASS |
 | M0001-003341 | Nigel Mansell's World Championship Racing (U) [!].nes | No bad/overdump label | `3b500bac83024f06f33c682710d48e0fa461c0fff50bb6fb7486dc330cb994fb` | PASS |
 | M0001-003342 | Nightman vs Justice Incarnate Demo (r1_11.12.09) (PD).nes | No bad/overdump label | `9e69688a6678931eec266391aec89b472877ed6a79d8d4ece45690481510426f` | INCONCLUSIVE |
-| M0001-003343 | Nightman vs Justice Incarnate Demo (r2_12.16.09) (PD).nes | No bad/overdump label | `984a3899e55d6222782a860005c0b21612aeef1b04e3a6c494cef3d8aeab15a6` | INCONCLUSIVE |
+| M0001-003343 | Nightman vs Justice Incarnate Demo (r2_12.16.09) (PD).nes | No bad/overdump label | `984a3899e55d6222782a860005c0b21612aeef1b04e3a6c494cef3d8aeab15a6` | PASS |
 | M0001-003344 | Nihonichi no Mei Kantoku (J) [!].nes | No bad/overdump label | `a75c8862ef6a54214abdb270c2ad351c84670f02bc0555554e11e7d295e5781a` | PASS |
 | M0001-003345 | Ninja Cop Saizou (J) [!].nes | No bad/overdump label | `090821ddd6526b307d4adc6fe5153535baf23c39ed5195160e1d67be02dca288` | PASS |
 | M0001-003346 | Ninja Gaiden (U) (Beta) [!].nes | No bad/overdump label | `6bfde368cc949a02aedabb3d98c9d0c3f81f9372f4f3ff73713fe9fb4541735b` | PASS |
@@ -13825,7 +13827,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0001-003404 | Prisoners of War (U) [!].nes | No bad/overdump label | `5e121d8da5600dda436c248369930570afc5015f064f5147bf73d59ebc387733` | PASS |
 | M0001-003405 | Pro Yakyuu Satsujin Jiken! (J) [!].nes | No bad/overdump label | `d941c3d4cde0c33d208a719493ed84c15dbe9f5b793de0bd8cbcb176073e5f7d` | PASS |
 | M0001-003406 | Pulsar Early Progress Sample by Neil Baldwin (PD).nes | No bad/overdump label | `d459f057888c32f70125a9a805627c27f8aa8014cb8053813cf25f08fc749e8a` | PASS |
-| M0001-003407 | Pulsar Synth Demo 1 by Neil Baldwin (PD)pulsar.nes | No bad/overdump label | `c981a307a00bf06df27c24bbaa51461e2b42b74bca20aa02f8eac7a144642591` | INCONCLUSIVE |
+| M0001-003407 | Pulsar Synth Demo 1 by Neil Baldwin (PD)pulsar.nes | No bad/overdump label | `c981a307a00bf06df27c24bbaa51461e2b42b74bca20aa02f8eac7a144642591` | PASS |
 | M0001-003408 | Puzslot (J) [!].nes | No bad/overdump label | `e59a6d5e4291d6840a9c28c96b76b774bd713fd5ff0e325381522e814c365881` | PASS |
 | M0001-003409 | QIX (USA).nes | No bad/overdump label | `10806ddfecfa7529eec58885345a6c5f77b0b3bab0e7467fec98887d5872a794` | PASS |
 | M0001-003410 | Quarter Back Scramble (J) [!].nes | No bad/overdump label | `7e39bcf0d62838a47a94c5bd6071ac84e926d1e9ce1ed1cdc0588486e029bd7b` | PASS |
@@ -13885,7 +13887,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0001-003464 | Sangokushi (J) (V1.1) [!].nes | No bad/overdump label | `aeb7aa3b2a80117278478007c8002ac65eecc606c4517fb13f99492820947936` | PASS |
 | M0001-003465 | Santa's Magical Christmas Sleigh Demo by RetroplayerNL (PD).nes | No bad/overdump label | `f6f947ed972b2dd3d98129b0deb3d5c6d4af4142d4c7762085f3b50de37a7e41` | PASS |
 | M0001-003466 | Satomi Hakkenden (J) [!].nes | No bad/overdump label | `c423a44f8fe3ff6889af7a4e819069a0e30d6693254d2d0ab8202c9b9fc5f462` | PASS |
-| M0001-003467 | Satsui no Kaisou - Soft House Renzoku Satsujin Jiken (J) [!].nes | No bad/overdump label | `534570d41c9b9a705848bf6b4e62f8e96f66a8934f859b98501269ed6685b2a9` | INCONCLUSIVE |
+| M0001-003467 | Satsui no Kaisou - Soft House Renzoku Satsujin Jiken (J) [!].nes | No bad/overdump label | `534570d41c9b9a705848bf6b4e62f8e96f66a8934f859b98501269ed6685b2a9` | PASS |
 | M0001-003468 | Scarabeus (U) (Proto) [!].nes | No bad/overdump label | `53c6e58d76c0bd781a835961b70754483a1c8960100f89d20187d399366fcddf` | PASS |
 | M0001-003469 | Scroll Demo by HollowOne11 (PD).nes | No bad/overdump label | `079d75530111f1bc54fea9fca62296aede30520e5e923965a34a9c35ce5b0cd5` | INCONCLUSIVE |
 | M0001-003470 | Sekiryuuou (J) [!].nes | No bad/overdump label | `4b344994df1dc2caa2f3bed622f627d71b1e20d66f1f7a0a1ea207709bcd336d` | PASS |
@@ -13949,7 +13951,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0001-003528 | Stealth ATF (E) [!].nes | No bad/overdump label | `6cf866b7394a51bfbc6d0ae1cf67d1771d9a8bf5a91b3936841cd2c5a2059543` | PASS |
 | M0001-003529 | Stealth ATF (U) [!].nes | No bad/overdump label | `db0d7f20a45bc515825a67bbd82b0bc6587dc628ae45110d5c1dae56860d1aa1` | PASS |
 | M0001-003530 | Street Cop (U) [!].nes | No bad/overdump label | `93885152854a7b2904bdb6d179f665f6e731f0ee83f70479b92011a7635ef41c` | PASS |
-| M0001-003531 | Strider (U) (Capcom Classics Mini Mix) [!].nes | No bad/overdump label | `63bc32fcf4d36c5732edbcdf727b6aa31be8fbed8d8804b84a1fb16213c8de3f` | INCONCLUSIVE |
+| M0001-003531 | Strider (U) (Capcom Classics Mini Mix) [!].nes | No bad/overdump label | `63bc32fcf4d36c5732edbcdf727b6aa31be8fbed8d8804b84a1fb16213c8de3f` | HARDWARE_INCOMPATIBLE |
 | M0001-003532 | Strider (U) [!].nes | No bad/overdump label | `02c255a2d21105b63b460025f257c4f86ccb597c06494690aba28e6f921f5fe6` | PASS |
 | M0001-003533 | Strider Hiryu (J) (Proto) [!].nes | No bad/overdump label | `300a76216bcc9627f5ac6e8164fafae049bb7ea41d8cd305be00227c5a356dbe` | PASS |
 | M0001-003534 | Super Bat Puncher Demo (PD).nes | No bad/overdump label | `0ff4e19ed3ad6b62330688d0d8e8fb33bafef853f7c5c54214403839925a6955` | PASS |
@@ -14157,7 +14159,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0002-001137 | Bomber King (J) [!].nes | No bad/overdump label | `a6668e1c139ae6d4f79fbd7269f0ce63b8f1ea80fd9a8165ccf52d3d26985f1f` | PASS |
 | M0002-001138 | Bomberman 2 (J) [p1][hM02].nes | No bad/overdump label | `d2331d175e3c8060e8f1f56573075ec16783cc54a2e59c12e801be1f3914f221` | PASS |
 | M0002-001139 | Booby Kids (J) [!].nes | No bad/overdump label | `429d861bc23751f2bfd67f7a138762d1d4641c64becac3a7625a481912ebd594` | PASS |
-| M0002-001140 | C64Play Parallax Music Demo by Chris Covell (PD).nes | No bad/overdump label | `8f1b5e5423b9f0730556039838ff34b5e54d0304f1cd27a7c4b62e563180cdd1` | INCONCLUSIVE |
+| M0002-001140 | C64Play Parallax Music Demo by Chris Covell (PD).nes | No bad/overdump label | `8f1b5e5423b9f0730556039838ff34b5e54d0304f1cd27a7c4b62e563180cdd1` | PASS |
 | M0002-001141 | Caesars Palace (U) (Beta-1).nes | No bad/overdump label | `ebd236aaf4fde306ff12eccb477c60cc2baebea1ab8afc0b533b8b61fd618999` | PASS |
 | M0002-001142 | Caesars Palace (U) (Beta-2) [!].nes | No bad/overdump label | `de3b13e43e844f9add2d4d0c6aa9d31e1348e6ecc844341b848657e93d218ea1` | PASS |
 | M0002-001143 | Caesars Palace (U) [!].nes | No bad/overdump label | `56c5afa1cb3663bb813bb55e97dc3a3ea76073f607c5d7b3978a020807299ae0` | PASS |
@@ -14327,7 +14329,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0002-001307 | Makai Island (U) (Proto) [!].nes | No bad/overdump label | `827920a03c3461e42f55e1e5224df3e877164341238cd855f59b49c18d21b277` | PASS |
 | M0002-001308 | Makaimura (J) [!].nes | No bad/overdump label | `b1ca53bc69a291b52e8c8f38415e118c3b10ac0ebbfb1cd72a408caadcc108e0` | PASS |
 | M0002-001309 | Maniac Mansion (J) [!].nes | No bad/overdump label | `7cba1e7d265e8c9e7dadfe51f0ee331bb9c2c48e4f50a86a30aa575fbba9ca98` | PASS |
-| M0002-001310 | Master Fighter 2.nes | No bad/overdump label | `c42a6cd5dd88b4be9f76bcd222d5a31276211f480e02d71cf4cf6db9f1a2c974` | INCONCLUSIVE |
+| M0002-001310 | Master Fighter 2.nes | No bad/overdump label | `c42a6cd5dd88b4be9f76bcd222d5a31276211f480e02d71cf4cf6db9f1a2c974` | HARDWARE_INCOMPATIBLE |
 | M0002-001311 | Maze Game by Siudym (PD).nes | No bad/overdump label | `54517fe1f93f110a1e4faf65a1b1dabe4713cf70dee24a77aa105f6ba4c147ff` | PASS |
 | M0002-001312 | Mega Man (E) [!]_1.nes | No bad/overdump label | `d6ecb186efebdad63099cb9add2a8cf2e15bd120d7c18fa633ce5d8a6d75c920` | PASS |
 | M0002-001313 | Mega Man (U) (Capcom Town) [!].nes | No bad/overdump label | `c5977c74c95967de3d7ef5b4a946dde10f26f383a3e1fce98edeac73eda44fcc` | PASS |
@@ -14357,7 +14359,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0002-001337 | Nomolos - Storming the Catsle Demo (PD).nes | No bad/overdump label | `ed9b6ed3320b6ec8f038302a6dcb9dadf12f254aff799349144fbf1d8feff1b6` | PASS |
 | M0002-001338 | Objmovement by Siudym (PD).nes | No bad/overdump label | `663d2ee1754078eec843f6ec47d8989c7f9ddba9cc21c53f8db41f97e6214c10` | PASS |
 | M0002-001339 | Outlanders (J) [!].nes | No bad/overdump label | `455ee829e5a2182cdc2252236a8fadd206822bcd99b7b5bebd6bf44c0edd7423` | PASS |
-| M0002-001340 | PCM Demo (PD) [a1].nes | No bad/overdump label | `a40a300c16c497253229f67e02929baf2a31a0d44692f00ecf8694f75cde4c53` | INCONCLUSIVE |
+| M0002-001340 | PCM Demo (PD) [a1].nes | No bad/overdump label | `a40a300c16c497253229f67e02929baf2a31a0d44692f00ecf8694f75cde4c53` | PASS |
 | M0002-001341 | Pac-Style by Siudym (PD).nes | No bad/overdump label | `bb6c50eb002a8c298dd0f7d28ce42eeacc369eaf49abba1651746218c3b79667` | PASS |
 | M0002-001342 | PanesianPower by bunnyboy (2011) (PD).nes | No bad/overdump label | `a8480c1af0e41812a7b38d3770416d172967a70dc58fceab4ece5c9b493e35a9` | PASS |
 | M0002-001343 | Paperboy 2 (E) [!].nes | No bad/overdump label | `cce184bc7f009899dde5f03a34552821f87c0c5794faceea38b4e75928e80477` | PASS |
@@ -14366,9 +14368,9 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0002-001346 | Phantom Air Mission (E) [!].nes | No bad/overdump label | `de5ee82bc4a7da0553a168d48ded6871e0f9f313a57614c20a219496c3c13910` | PASS |
 | M0002-001347 | PipsCollectionVol1(1).nes | No bad/overdump label | `abb26114429396a7c7114c429bcc51a75fa8f7a145f621c1f65d879809773fbe` | PASS |
 | M0002-001348 | PipsCollectionVol1.nes | No bad/overdump label | `2b2373c91b4101430ed6f32d579ac32c1d9a77ffb4b3f0ee9dca2bc5f8d403bd` | PASS |
-| M0002-001349 | Powerpak Boot Loader V1.00 (PD).nes | No bad/overdump label | `43c3ac97a5f2be373750550b850140bb7d3a0f3c11590b5fb8cf0d93f72efe7c` | INCONCLUSIVE |
-| M0002-001350 | Powerpak Boot Loader V1.10 (PD).nes | No bad/overdump label | `c89b80861654d4020bf33deac4a8bd3211fc9d091fc7c351a1ba800054a49842` | INCONCLUSIVE |
-| M0002-001351 | Powerpak Boot Loader V1.11 (PD).nes | No bad/overdump label | `ed0b6625a077feaeb919c4cc1a9d78aaf6fd14fffe87fbf641b66a3eb3a90a66` | INCONCLUSIVE |
+| M0002-001349 | Powerpak Boot Loader V1.00 (PD).nes | No bad/overdump label | `43c3ac97a5f2be373750550b850140bb7d3a0f3c11590b5fb8cf0d93f72efe7c` | HARDWARE_INCOMPATIBLE |
+| M0002-001350 | Powerpak Boot Loader V1.10 (PD).nes | No bad/overdump label | `c89b80861654d4020bf33deac4a8bd3211fc9d091fc7c351a1ba800054a49842` | HARDWARE_INCOMPATIBLE |
+| M0002-001351 | Powerpak Boot Loader V1.11 (PD).nes | No bad/overdump label | `ed0b6625a077feaeb919c4cc1a9d78aaf6fd14fffe87fbf641b66a3eb3a90a66` | HARDWARE_INCOMPATIBLE |
 | M0002-001352 | Prince of Persia (E) [!].nes | No bad/overdump label | `15cc80bf234a0b94316d7237c9b310d5050d075adad888e13eac7a7d98a73e89` | PASS |
 | M0002-001353 | Prince of Persia (U) [!].nes | No bad/overdump label | `5f14d4d31cc588ddcdfb2b4d46eb7051b06d02655c9208037ef7ae137c4740e4` | PASS |
 | M0002-001354 | Pro Wres (J) (FamicomBox) [!].nes | No bad/overdump label | `54dbdaa74e0b15c06cb43533bb8f170cbbfa919bac16871bae1af31a8aaa93df` | PASS |
@@ -14483,7 +14485,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0002-001463 | UWC (U) (Proto) [!].nes | No bad/overdump label | `0c6a651fa82afa72e196550b134628d850096b6c3ac51a337097e6984513babb` | PASS |
 | M0002-001464 | Uncanny X-Men, The (U) [!].nes | No bad/overdump label | `da923479d2ceb29536e5926a2723902d77ce621aae2198ebce2645ef36523be4` | PASS |
 | M0002-001465 | Untitled Demo by Siudym (PD).nes | No bad/overdump label | `2249de432067eeb532762c15a5ce67e01729128266ef7488f731f9579cb6c8fc` | PASS |
-| M0002-001466 | V PCM Demo (PD).nes | No bad/overdump label | `7ac5c52aa9dd07a272102a9f35c8468449e838d62b325a7bdb7cce7cdfae1a8a` | INCONCLUSIVE |
+| M0002-001466 | V PCM Demo (PD).nes | No bad/overdump label | `7ac5c52aa9dd07a272102a9f35c8468449e838d62b325a7bdb7cce7cdfae1a8a` | PASS |
 | M0002-001467 | Valis++ (v1.00) [p1].nes | No bad/overdump label | `64c1a9cc0904f1f70a690b2f20c7e6f0b9302b54a470685428e3ccd6b6bfdf86` | PASS |
 | M0002-001468 | Valis++ (v1.01) [p1].nes | No bad/overdump label | `b15e72a4cbd6dffe5cd0857d81a1bbf55c8e7d21c8e2387bf1b06d8511bb1615` | PASS |
 | M0002-001469 | Valis++ (v1.10) [p1].nes | No bad/overdump label | `44dcb783d2238f3443a362296ed6025a0bca778972ad70e8e0351270b05820db` | PASS |
@@ -14724,7 +14726,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0003-000927 | Ultimate Frogger Championship Demo (PD).nes | No bad/overdump label | `5c50bf04ed274115b300c97826a306dfdd6b4314b4fbeaa4e0105bd3b8550c4a` | PASS |
 | M0003-000928 | Ultimate Frogger Championship Webdemo (PD).nes | No bad/overdump label | `0fbfa955343fa6ec0b8fd8742a8dc4c2cf976e32434767a85c2d613c432bc810` | PASS |
 | M0003-000929 | Universe Soldiers, The (Asia) (En) (Unl).nes | No bad/overdump label | `c1b4b0157eb4d23b71c8c2839fec077543901e530652ee0a4519c373df518216` | PASS |
-| M0003-000930 | VS Super Mario Bros (VS).nes | No bad/overdump label | `95a9c2b6d1456f5b460fdb3d1a2908e438afa4e493b9aaded21647e6e06735c0` | GRAPHICS_FAIL |
+| M0003-000930 | VS Super Mario Bros (VS).nes | No bad/overdump label | `95a9c2b6d1456f5b460fdb3d1a2908e438afa4e493b9aaded21647e6e06735c0` | HARDWARE_INCOMPATIBLE |
 | M0003-000931 | Wavetable5 Demo by Blargg (PD).nes | No bad/overdump label | `b8f9df1d6450adf7ef26c04f149dd1447cc921f22d1857ccef20d8328406b38e` | INCONCLUSIVE |
 | M0003-000932 | Wavetable6 4-Channel Music Demo by Blargg (PD).nes | No bad/overdump label | `5e2675b29f202333be6c151303e01e2df133548dba5b4ef27a18a9f63dae0149` | PASS |
 | M0003-000933 | World Class Track Meet (U) (V1.0) [!].nes | No bad/overdump label | `cb473dd9946d7c348b2e161a2f683f75ff84d8f7f5e2b7e3243e1e57088c9c22` | PASS |
@@ -14740,9 +14742,9 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0004-002602 | 125-in-1 (K) [p1][b1].nes | Bad dump only | `19838f9eb319feae3084f829d56e009665b9ff4fcf5bfc79660421fcd178e3d2` | PASS |
 | M0004-002603 | 1966 Batman by Macbee v1.0 (PD).nes | No bad/overdump label | `1109c3eefca535e55dd3ec23cc82cf276f3d022aa176eca79a16c222d83b4fc0` | PASS |
 | M0004-002604 | 1999 - Hore, Mitakotoka! Seikimatsu (J) [!].nes | No bad/overdump label | `235a86a29f2b6afda090d32afc2c138236b36aa41a6c9eba1c60c62ac8b6bfd5` | PASS |
-| M0004-002605 | 2-in-1 - Aladdin + Lion King, The (Unl) [p1][!].nes | No bad/overdump label | `11a17895f2443a7b654d8f0d188d635db234e25716c5193bb041a282c8ebfb7b` | INCONCLUSIVE |
-| M0004-002606 | 2-in-1 - Boogerman + Flintstones, The (Unl) [p1][!].nes | No bad/overdump label | `c09eebf0bb48eeb086d86eb6436964bca5091d964c21550a80737020b72fb87f` | INCONCLUSIVE |
-| M0004-002607 | 2-in-1 - Mortal Kombat V Turbo 30 + Super Aladdin (Unl) [p1][!].nes | No bad/overdump label | `0b0081fe3945e49600a9b30dafd911c4a8b66fa30961404afd4eac271caa55ce` | INCONCLUSIVE |
+| M0004-002605 | 2-in-1 - Aladdin + Lion King, The (Unl) [p1][!].nes | No bad/overdump label | `11a17895f2443a7b654d8f0d188d635db234e25716c5193bb041a282c8ebfb7b` | HARDWARE_INCOMPATIBLE |
+| M0004-002606 | 2-in-1 - Boogerman + Flintstones, The (Unl) [p1][!].nes | No bad/overdump label | `c09eebf0bb48eeb086d86eb6436964bca5091d964c21550a80737020b72fb87f` | HARDWARE_INCOMPATIBLE |
+| M0004-002607 | 2-in-1 - Mortal Kombat V Turbo 30 + Super Aladdin (Unl) [p1][!].nes | No bad/overdump label | `0b0081fe3945e49600a9b30dafd911c4a8b66fa30961404afd4eac271caa55ce` | HARDWARE_INCOMPATIBLE |
 | M0004-002608 | 2-in-1 Fight 12Peoples [p1].nes | No bad/overdump label | `5d5c4e2728ac77057f33ba39a5c3f494d0a1985b84d08731d56f7b8510994046` | PASS |
 | M0004-002609 | 2010 Street Fighter (J) [!].nes | No bad/overdump label | `1ffac510ce854c9c0ff3e00d525c3391a0715c3418f0ade7b40e53cc51459e75` | PASS |
 | M0004-002610 | 3-in-1 Street Blaster II Pro (Unl) [p1].nes | No bad/overdump label | `2ae976a0f00f2d610b82e345e0eb776780b7c78cc4cfc1c92b19a09416b070fc` | PASS |
@@ -14793,7 +14795,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0004-002655 | Adventures of Lolo 2 (U) (VC) [!].nes | No bad/overdump label | `86f94c55cd72157b06b03030a9090066c98bb0b0dbad920de32c5ac7292e22d8` | PASS |
 | M0004-002656 | Adventures of Lolo 2 (USA).nes | No bad/overdump label | `90e150a53bc7ecdc078f9be04e8da2038ea9bc2eee0cf80c97dc1b7ff2db3fe3` | PASS |
 | M0004-002657 | Adventures of Rocky and Bullwinkle and Friends, The (U) [!].nes | No bad/overdump label | `972b6ecad458fa729d87faaf67961e5e56367db4b2921ed016bd585b82675c62` | PASS |
-| M0004-002658 | Adventures of Tomley Kleene by Bob Rost (PD).nes | No bad/overdump label | `5397bfebb1b35492ffb73fde36b6673ee839b6d320e9f6f7183efc1b2d28b6de` | INCONCLUSIVE |
+| M0004-002658 | Adventures of Tomley Kleene by Bob Rost (PD).nes | No bad/overdump label | `5397bfebb1b35492ffb73fde36b6673ee839b6d320e9f6f7183efc1b2d28b6de` | PASS |
 | M0004-002659 | Akuma no Shoutaijou (J) [!].nes | No bad/overdump label | `d65c4c62221d9e504f104906412fe85faa01683eb9e817d53ef1d6f0b18e0b3d` | PASS |
 | M0004-002660 | Aladdin Hummer Team Deluxe [p1].nes | No bad/overdump label | `90944305fd01149799eaf3f51f21d9c9b979d301ef857ce841464c2f348ee554` | PASS |
 | M0004-002661 | Alien 3 (E) [!]_1.nes | No bad/overdump label | `f11a6f348fc83e5a6760d669426f00824280d38fe576291eb6c3d735b630db29` | PASS |
@@ -14872,7 +14874,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0004-002734 | Bucky O'Hare (J) [!].nes | No bad/overdump label | `14614dbea37ccd84ff0ae859af62f69be50166c183cb0aae8d7d13cfd1751048` | PASS |
 | M0004-002735 | Bucky O'Hare (USA).nes | No bad/overdump label | `160a5be6bb94d7085386f1e41076f6085f7d26ff49e2a268a3bd9b116ce78989` | PASS |
 | M0004-002736 | Bugs Bunny - Birthday Bash (U) (Beta) [!].nes | No bad/overdump label | `ab3d0e5476c4c13f8f9cbf2a5d0165df5c21ab1b5bf1438bd41be6235639bb75` | PASS |
-| M0004-002737 | Bugs Bunny - Birthday Bash (U) (Beta) [b1].nes | Bad dump only | `5a2f7a7ac4010a5526a0ba80d579d459f92d4f0fc26f4c5e9b56e0b7b2f03d40` | INCONCLUSIVE |
+| M0004-002737 | Bugs Bunny - Birthday Bash (U) (Beta) [b1].nes | Bad dump only | `5a2f7a7ac4010a5526a0ba80d579d459f92d4f0fc26f4c5e9b56e0b7b2f03d40` | BAD_ROM |
 | M0004-002738 | Bugs Bunny - Birthday Bash (U) (Beta) [b1][f1].nes | Bad dump only | `050d8aecd1f7028c5809cb25b68ce29884fda9df570900ed19da189ce0001a96` | PASS |
 | M0004-002739 | Bugs Bunny Birthday Blowout Title Screen Remake by Macbee v1.0 (PD).nes | No bad/overdump label | `1b106c4a2651e161299f648e32a36954e76a738c9c9424ff542b8c54300f1567` | PASS |
 | M0004-002740 | Bugs Bunny Birthday Blowout, The (USA).nes | No bad/overdump label | `b93582fb807af0eab95fefde7e188feb42b98571feb75533d29327203bfe2097` | PASS |
@@ -14886,7 +14888,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0004-002748 | Capcom Barcelona '92 (J) [!].nes | No bad/overdump label | `f87747ac697d34f6742783849c3acd650f919916c1af00a0690889128e84824a` | PASS |
 | M0004-002749 | Capcom Music 30-in-1 [p1][b1].nes | Bad dump only | `b764e23e9d9e7ec6ed6c8864e0b2b506f6867406732b9bc9197f380b3be93a33` | INCONCLUSIVE |
 | M0004-002750 | Capcom OSTs (PD) [b1].nes | Bad dump only | `df0365c056dd340ade119c0e050c605a297a47c6965957b22b9c56c222a0f3ce` | INCONCLUSIVE |
-| M0004-002751 | Capcom OSTs (PD).nes | No bad/overdump label | `a36669dd1abd09766ef6bb54d4676456b7aa45771163e617aa1d83fae4f2c2fb` | INCONCLUSIVE |
+| M0004-002751 | Capcom OSTs (PD).nes | No bad/overdump label | `a36669dd1abd09766ef6bb54d4676456b7aa45771163e617aa1d83fae4f2c2fb` | PASS |
 | M0004-002752 | Capcom's Gold Medal Challenge '92 (E) [!].nes | No bad/overdump label | `f39f7df4c252dbf058900e98a58dd7ab66e0532f62632da073618ecaaa841bdf` | PASS |
 | M0004-002753 | Capcom's Gold Medal Challenge '92 (U) [!].nes | No bad/overdump label | `baaac253cd4d9e7e4ae3925261c7010f1a5c89ea32667e7d38cda0b684e950f8` | PASS |
 | M0004-002754 | Captain America - Winter Soldier (v1.0) [p1].nes | No bad/overdump label | `e14ce533cfbeb0687b232c2bb479fb55ddadc3ceb3168ec3f470e3c02d6c0e29` | PASS |
@@ -15016,7 +15018,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0004-002878 | Final Fantasy 3 (J) [T-Eng0.46].nes | No bad/overdump label | `c16a96801594d62988a9e8d4d770a210aa0d29d6f1db89d23931c9f56fa52f5d` | PASS |
 | M0004-002879 | Final Fantasy 3 (J) [T-Eng10-25-97].nes | No bad/overdump label | `4e87843e2a228f9214f1fafb16b70f98d7b99cda30b1b3b9d7e3a4eff7431167` | PASS |
 | M0004-002880 | Final Fantasy 3 (J) [T-Eng][a2].nes | No bad/overdump label | `cde78af13ef5f158be691d473e1e49338cecffe1a9c83ec4bb6dc12baa4c8205` | PASS |
-| M0004-002881 | Final Fantasy 3 (J) [T-Eng][a5].nes | No bad/overdump label | `e3f10288769a7fa48c0fbec66cd95bcb89c2cf18abf1aea83fc11eda6826e16b` | GRAPHICS_FAIL |
+| M0004-002881 | Final Fantasy 3 (J) [T-Eng][a5].nes | No bad/overdump label | `e3f10288769a7fa48c0fbec66cd95bcb89c2cf18abf1aea83fc11eda6826e16b` | PASS |
 | M0004-002882 | Final Fantasy III (J) (3DS) [!].nes | No bad/overdump label | `11615acb85f393b234e5e74bc658c27e061c5a2e894c83611370cf78b054a24e` | PASS |
 | M0004-002883 | Final Fantasy III (J) (Wii U VC) [!].nes | No bad/overdump label | `d441ed694c1c622c43add8e1262a895c939f55a4adf07a97fb90b047e9f51d54` | PASS |
 | M0004-002884 | Final Fantasy III (J) (Wii VC).nes | No bad/overdump label | `f022c7f8a9ed3d4b76dd76a26d1ee97a8334fb63b65d18cc298c65f82ac02687` | PASS |
@@ -15069,7 +15071,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0004-002931 | Gremlins 2 - The New Batch (E) [!]_1.nes | No bad/overdump label | `9f1da01fcf2de1b29cc2db6b165b880014296475c9ffd5b222389704da222151` | PASS |
 | M0004-002932 | Gremlins 2 - The New Batch (U) (Beta) [!].nes | No bad/overdump label | `923464e78640e5373477372cc947592e90a5375b726b2d3741bd22603cebe324` | PASS |
 | M0004-002933 | Gremlins 2 - The New Batch (USA).nes | No bad/overdump label | `504fddf8e5429c16632662c3a042c71532c692e8651a482208e2868f075dcac9` | PASS |
-| M0004-002934 | Guardian Legend, The (U) [f1] (SRAM).nes | No bad/overdump label | `760da1a300c4fd797295841d37418b54110f5140831c62a913bbeee6cb569337` | GRAPHICS_FAIL |
+| M0004-002934 | Guardian Legend, The (U) [f1] (SRAM).nes | No bad/overdump label | `760da1a300c4fd797295841d37418b54110f5140831c62a913bbeee6cb569337` | HARDWARE_INCOMPATIBLE |
 | M0004-002935 | Gun Nac (J) [!].nes | No bad/overdump label | `6c107f9f9bd0ba4097177efcb09e2e30130c1899ab056d2f7e18dc571cd2d90a` | PASS |
 | M0004-002936 | Gun Nac (USA).nes | No bad/overdump label | `16fb92ac135f5762d3242004cf0c12cbd55d2034c86bbaa92a28d356f916ef3e` | PASS |
 | M0004-002937 | Gun-Dec (J) [!].nes | No bad/overdump label | `e53f4eec4cc1aa4e41869b16e68ee315f66b0d724096c7de112e9f03af1acb83` | PASS |
@@ -15117,7 +15119,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0004-002979 | Jax vs Sonya Blade by Macbee v1.0 (PD).nes | No bad/overdump label | `2ce44644611980d7de838785a123d8e320df9a53262c692240d641e3fd59a866` | PASS |
 | M0004-002980 | Jetsons, The - Cogswell's Caper (E) [!].nes | No bad/overdump label | `4f760248ff200f3d0f1cf49bb9b291171098af7da3400efb822d05919c86bbfb` | PASS |
 | M0004-002981 | Jetsons, The - Cogswell's Caper (USA).nes | No bad/overdump label | `e14b2d1492d757a7d5fa0770a4b2c5235e6a8cc3e91ba08aa67a3ceae179db27` | PASS |
-| M0004-002982 | Jigoku Gokuraku Maru (J) [!].nes | No bad/overdump label | `ca55ef449fd9cbc0ae969c4ee4428161a5aff6ef96c022033e48cdb86d83b5aa` | INCONCLUSIVE |
+| M0004-002982 | Jigoku Gokuraku Maru (J) [!].nes | No bad/overdump label | `ca55ef449fd9cbc0ae969c4ee4428161a5aff6ef96c022033e48cdb86d83b5aa` | PASS |
 | M0004-002983 | Joe & Mac (U) [!].nes | No bad/overdump label | `851a79ac18458d60b85f8ed1027558875fa2cc22a2b3656959cfce73cf366b1e` | PASS |
 | M0004-002984 | Joe & Mac - Caveman Ninja (E) [!].nes | No bad/overdump label | `29505233cee5e3821fce7eba4f0bce37de2ecc588127aa86186adb551149b77c` | PASS |
 | M0004-002985 | John's Quest Engine Demo6 (PD).nes | No bad/overdump label | `4edc0d7a1d656ed010e038eabc9cf9cb65f44701803fe0a1423c00acef1b57f9` | PASS |
@@ -15138,8 +15140,8 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0004-003000 | Jurassic Park Title Screen Remake v1.0 by Macbee (PD).nes | No bad/overdump label | `bd6e43c765ce9906e4f3240ee077214f481517a4177e2a8f8083e693a75e2fc5` | PASS |
 | M0004-003001 | Juuouki (J) [!].nes | No bad/overdump label | `e0e01d33ac3b6fc87369466ddef4b3401a0adf8ca84d1149b508c013e29354ff` | PASS |
 | M0004-003002 | Juuryoku Soukou Metal Storm (J) [!].nes | No bad/overdump label | `b09fb4e11060f0033c00cd5e4b19039b96d0b3ee9e061059a1fb42cd257f08ae` | PASS |
-| M0004-003003 | Kabuki - Quantum Fighter (E) [!].nes | No bad/overdump label | `866351cfab3d17c3ed0a500f822d55b7b9739a6bfd8d58231cc30bceed3b68b9` | INCONCLUSIVE |
-| M0004-003004 | Kabuki - Quantum Fighter (USA).nes | No bad/overdump label | `4a2dc8b1c166aa309fda6ee1058c0699ab3039446fd48861508a90f290f88b15` | INCONCLUSIVE |
+| M0004-003003 | Kabuki - Quantum Fighter (E) [!].nes | No bad/overdump label | `866351cfab3d17c3ed0a500f822d55b7b9739a6bfd8d58231cc30bceed3b68b9` | PASS |
+| M0004-003004 | Kabuki - Quantum Fighter (USA).nes | No bad/overdump label | `4a2dc8b1c166aa309fda6ee1058c0699ab3039446fd48861508a90f290f88b15` | PASS |
 | M0004-003005 | Kagerou Densetsu (J) [!].nes | No bad/overdump label | `dbc24a8754555ef4a4a39241cac8d90580151dc2cc4d3c7b45390527803b6171` | PASS |
 | M0004-003006 | Kaiketsu Yancha Maru 3 - Taiketsu! Zouringen (J) [hM04].nes | No bad/overdump label | `98bb58dad1881989b0d33776c067e4c2f68300def3ba636729238381ea253ccd` | PASS |
 | M0004-003007 | Kamen Rider SD - Granshocker no Yabou (J) [!].nes | No bad/overdump label | `05f70b46a2bde1a02a87ca175f70d3364f9d9ef307e7a503d636cb801b8a8a02` | PASS |
@@ -15205,9 +15207,9 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0004-003067 | MMC3 IRQ Clocking Details Test by Shay Green (17 Oct 2005) (PD).nes | No bad/overdump label | `0af95238b69806c072c28aed0fa8ad812157dfee928a6c9cea8d5420268baade` | PASS |
 | M0004-003068 | MMC3 IRQ Clocking Operation Test by Shay Green (17 Oct 2005) (PD).nes | No bad/overdump label | `699d0644bd2b6ff4c9ba598c9609f4a3da536594b6363585b2caf82cf337ac88` | PASS |
 | M0004-003069 | MMC3 IRQ Clocking Scanline Timing Test by Shay Green (17 Oct 2005) (PD).nes | No bad/overdump label | `3369e8f73a96ec97918c6c9440804a369a19256c57df91e62881555f21528894` | PASS |
-| M0004-003070 | MMC3 IRQ Demo by Allan Blomquist (PD).nes | No bad/overdump label | `e35ddec4457da43c617f3ddaf10fd07055730e9f68b6b23f27da8cf640fb5913` | INCONCLUSIVE |
+| M0004-003070 | MMC3 IRQ Demo by Allan Blomquist (PD).nes | No bad/overdump label | `e35ddec4457da43c617f3ddaf10fd07055730e9f68b6b23f27da8cf640fb5913` | HARDWARE_INCOMPATIBLE |
 | M0004-003071 | Mad Max (U) [!]_1.nes | No bad/overdump label | `498def79723be90e352ad329be3c0ee57e21fb486f0b35a4f595b677d04f5a3b` | PASS |
-| M0004-003072 | Mafat Conspiracy, The (USA).nes | No bad/overdump label | `7381624f5a5cdb3486fde69ab08e01ed0b47cc79a4d8ec8e176b494d0cdca071` | INCONCLUSIVE |
+| M0004-003072 | Mafat Conspiracy, The (USA).nes | No bad/overdump label | `7381624f5a5cdb3486fde69ab08e01ed0b47cc79a4d8ec8e176b494d0cdca071` | PASS |
 | M0004-003073 | Magic Candle, The (J) [!].nes | No bad/overdump label | `3616c71c80294e911998b9b6e86c69b718e8642563917f12e7e9783b06a5cb55` | PASS |
 | M0004-003074 | Magical Kid's Doropie (J) (Beta) [!].nes | No bad/overdump label | `86b8b2a8b58a19a0cbcef922208a3d3225af74e084f92a805a27623026c2c550` | PASS |
 | M0004-003075 | Magical Kid's Doropie (J) [!].nes | No bad/overdump label | `e7c05d78684879d2c7802ddff736b1534c9b9dfe9ab9aaa8ed4b752eaa6fff37` | PASS |
@@ -15219,7 +15221,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0004-003081 | Mahjong Taisen (J) [!].nes | No bad/overdump label | `39e1957049b6b1b14364a8b70ccf35f7fdfbb0cff774206260c8076ddb38f0ab` | PASS |
 | M0004-003082 | Mappy-Land (U) (VC) [!].nes | No bad/overdump label | `c4faa9c3aec5c638602df8fca131e45e2588949a416a2f6b02cdddd15f993722` | PASS |
 | M0004-003083 | Mappy-Land (USA).nes | No bad/overdump label | `9f94282f008bb443f0d77e29bec33334722ae6146ad60a1f09f787330550500a` | PASS |
-| M0004-003084 | Mario Family 10-in-1 [p1][b1].nes | Bad dump only | `08c6822a50a7af03115bfefd00ec9640a7788f231427a93bb3f26e6660631dae` | GRAPHICS_FAIL |
+| M0004-003084 | Mario Family 10-in-1 [p1][b1].nes | Bad dump only | `08c6822a50a7af03115bfefd00ec9640a7788f231427a93bb3f26e6660631dae` | BAD_ROM |
 | M0004-003085 | Mario Flicker-Color Demo 3mario by strfr (2007) (PD).nes | No bad/overdump label | `c9a9c6657012d1ea8d5912285a11c9e09cd2bd5f9f9809cbb6b692389376a71c` | PASS |
 | M0004-003086 | Mario Flicker-Color Demo 3mario2 by strfr (2007) (PD).nes | No bad/overdump label | `fbed0d631dbe6b2bb13c51cb8851e5869d820604e17fe140e0d16cb8a1e1971b` | PASS |
 | M0004-003087 | Mario Flicker-Color Demo Mario by strfr (2007) (PD).nes | No bad/overdump label | `604415871c4dc8e3a05168df21d2489756d1aff942a221a2ec1a00549b752b7c` | PASS |
@@ -15284,7 +15286,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0004-003146 | Might and Magic - Book One - Secret of the Inner Sanctum (J) [!].nes | No bad/overdump label | `fd6e62d044ce9f5e7e789ffac3e89bdc92c3e21f0acb991e4bdfa6d3ab360458` | PASS |
 | M0004-003147 | Mighty Final Fight (E) [!].nes | No bad/overdump label | `b0b5025b5985501dee7ec3a34e3b6706e19f34095d1abc81161b6d204875c71f` | PASS |
 | M0004-003148 | Mighty Final Fight (J) [!].nes | No bad/overdump label | `60d9da4e904996494b88792e815655d92178b3cab63dc324063bc44ca602cb4b` | PASS |
-| M0004-003149 | Mighty Final Fight (U) (Capcom Classics Mini Mix) [!].nes | No bad/overdump label | `9434bc1353a42e34582af71987e07d0b497e5b7ef68bfa97f1b24ae76726df7a` | INCONCLUSIVE |
+| M0004-003149 | Mighty Final Fight (U) (Capcom Classics Mini Mix) [!].nes | No bad/overdump label | `9434bc1353a42e34582af71987e07d0b497e5b7ef68bfa97f1b24ae76726df7a` | HARDWARE_INCOMPATIBLE |
 | M0004-003150 | Mighty Final Fight (USA).nes | No bad/overdump label | `5e70be9de1c0d272c456873216a568eb2377f5c211456c8f8330c601f3920b26` | PASS |
 | M0004-003151 | Mighty Morphin Power Rangers [p1].nes | No bad/overdump label | `f99b5ad8045dd28f1b3ce4240146b0801eca60b89242eefdd7bcdf4593ab89e4` | PASS |
 | M0004-003152 | Mike Tyson's Intergalactic Power Punch (U) (Beta) (NintendoAge) [h1].nes | No bad/overdump label | `ccaa63e501eea4d9b5ddaff9068d74de8f01a14a16def92ae5e6efe7f80fbc75` | PASS |
@@ -15309,7 +15311,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0004-003171 | MyFirstSample 2008-09-28 Test (PD).nes | No bad/overdump label | `5e7b4ee4a317c622f195ddfa4f2a78696a76834913d4a1c63fd4bb841c785875` | INCONCLUSIVE |
 | M0004-003172 | NANACA-CRASH!! (NES Ver.) (PD) [a1].nes | No bad/overdump label | `575e0d19722d5e2dcd791508d20e4269a8d45745d7ac53a51784454a95ff04cb` | PASS |
 | M0004-003173 | NANACA-CRASH!! (NES Ver.) (PD).nes | No bad/overdump label | `409ee4b47ed35d43abeaedf336518d47285797021ecfd162b39351ba448f9d89` | PASS |
-| M0004-003174 | NESMUSIC - Kirby's Adventure (PD).nes | No bad/overdump label | `a19a2c74011401e3bac60b68a6b2b33cff0b5fa6c889e64cb9f13d86aa5b91ad` | INCONCLUSIVE |
+| M0004-003174 | NESMUSIC - Kirby's Adventure (PD).nes | No bad/overdump label | `a19a2c74011401e3bac60b68a6b2b33cff0b5fa6c889e64cb9f13d86aa5b91ad` | PASS |
 | M0004-003175 | NESdev Project v02x_2004 (PD).nes | No bad/overdump label | `e8e518c1fffb24d82ca72f10c84b94bbc0959f6b240505f57a9879aa4397bfae` | PASS |
 | M0004-003176 | Nakajima Satoru - F-1 Hero (J) [!].nes | No bad/overdump label | `f6ca2faa0af361d39c9353fd3292af683bd3416d97903d64c04bed595b1486fb` | PASS |
 | M0004-003177 | Nakajima Satoru Kanshuu - F-1 Hero 2 (J) [!].nes | No bad/overdump label | `293c433a6bffe2ce8ac0e935339c86a423b96fc2a8a007e976dd8253e4938a8b` | PASS |
@@ -15369,8 +15371,8 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0004-003231 | Parasol Henbee (J) [!].nes | No bad/overdump label | `f8c928ae59b96200d5862b85ab114beb6bc8ae75e292384ab85663186c2afc5b` | PASS |
 | M0004-003232 | Parodius (E) (Beta) [!].nes | No bad/overdump label | `6d30b6e2effaca6a66fc03ae83505f92f45ff8fbd2569f84b5b1765940d6b313` | PASS |
 | M0004-003233 | Parodius (Europe).nes | No bad/overdump label | `880af8fe0591a8382e62f4c6ae29aa31a3013a499fc25ba811b613eb0f5fd44f` | PASS |
-| M0004-003234 | Pattern Table Pixel-Flickering Demo Flicky by strfr (2007) (PD).nes | No bad/overdump label | `d2e76d4742d423685dc81913cf84e3c2b6f9dbaed579b0c91f859319dd4bc758` | INCONCLUSIVE |
-| M0004-003235 | Pattern Table Pixel-Flickering Demo Flicky2 by strfr (2007) (PD).nes | No bad/overdump label | `9f67a7befe70e8e26e4126eafc2c100c2a63ae1c9dd04ba976e3047301051966` | INCONCLUSIVE |
+| M0004-003234 | Pattern Table Pixel-Flickering Demo Flicky by strfr (2007) (PD).nes | No bad/overdump label | `d2e76d4742d423685dc81913cf84e3c2b6f9dbaed579b0c91f859319dd4bc758` | PASS |
+| M0004-003235 | Pattern Table Pixel-Flickering Demo Flicky2 by strfr (2007) (PD).nes | No bad/overdump label | `9f67a7befe70e8e26e4126eafc2c100c2a63ae1c9dd04ba976e3047301051966` | PASS |
 | M0004-003236 | Pennant League, The - Home Run Nighter '90 (J) [!].nes | No bad/overdump label | `398ba301d85456baae499a23fa13b82b8496710dd1a68f786a182c5a6045685f` | PASS |
 | M0004-003237 | Pet 4-in-1 (Unl).nes | No bad/overdump label | `a009a10ba6596a17522f22030542ec49f6da587557a152126c539065e5822641` | PASS |
 | M0004-003238 | Platform Maze Game Test by Siudym (PD).nes | No bad/overdump label | `faccb98c8bdc93d39ba8e3ef570c8c0129734aea53f96ed1d612508a36a16470` | PASS |
@@ -15427,7 +15429,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0004-003289 | Rockman 4 - Aratanaru Yabou!! (J) (V1.0) [!].nes | No bad/overdump label | `a3651200431be955896ada9152a0499e0f10a090db290e8ddf737215e80df712` | PASS |
 | M0004-003290 | Rockman 4 - Aratanaru Yabou!! (J) (V1.1) (VC) [!].nes | No bad/overdump label | `223bdca0f6bd6366ff602477ca8042255fc755fdd162061672f6e34c2023c259` | PASS |
 | M0004-003291 | Rockman 4 - Aratanaru Yabou!! (J) (V1.1) [!].nes | No bad/overdump label | `36f06bce77e2b1d523ab10813177ab15137b367322f03f8b45468238945fea32` | PASS |
-| M0004-003292 | Rockman 4 - Minus Infinity [p1] (MMC3).nes | No bad/overdump label | `46f22baf0211d197ab243faea58debd8766366823a8945d80a27cbc94bad5560` | INCONCLUSIVE |
+| M0004-003292 | Rockman 4 - Minus Infinity [p1] (MMC3).nes | No bad/overdump label | `46f22baf0211d197ab243faea58debd8766366823a8945d80a27cbc94bad5560` | HARDWARE_INCOMPATIBLE |
 | M0004-003293 | Rockman 5 - Blues no Wana! (J) (VC) [!].nes | No bad/overdump label | `0bce793c1956d7aa12e694df809645a894ec2b9530637b350b084585529988e8` | PASS |
 | M0004-003294 | Rockman 5 - Blues no Wana! (J) [!].nes | No bad/overdump label | `fa2e8b0afe8d8b9a4debefba71d53d0ada93768df58b8dc887de0f9f1ef6f69a` | PASS |
 | M0004-003295 | Rockman 6 - Shijou Saidai no Tatakai!! (J) [!].nes | No bad/overdump label | `d603894fa78e4d511c1b9dedf2f74a65221260edf78a4e97da37aed102293a70` | PASS |
@@ -15750,15 +15752,15 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0005-000080 | 2-Frame Flicker Palette Demo (br-gr) by strfr (2007) (PD).nes | No bad/overdump label | `ba94288653b6237c06d20f7a2e6a5e7020a722e9aa19c44825c206391ef8870d` | INCONCLUSIVE |
-| M0005-000081 | 2-Frame Flicker Palette Demo (gm-by) by strfr (2007) (PD).nes | No bad/overdump label | `73c6523c60f36b6346eda07b628b25699594fe0dc870b711f4e180431ab79981` | INCONCLUSIVE |
-| M0005-000082 | 2-Frame Flicker Palette Demo (rb-gb) by strfr (2007) (PD).nes | No bad/overdump label | `a7cef88f58420efb6ab53528bd8e36c63df5701a5f66512e300ace69345eb456` | INCONCLUSIVE |
-| M0005-000083 | 2-Frame Flicker Palette Demo (rb-gk) by strfr (2007) (PD).nes | No bad/overdump label | `9678e038d866c9de1c42071d8365b717b4b6b0aac2cf968bceb2b434e69d50b4` | INCONCLUSIVE |
-| M0005-000084 | 2-Frame Flicker Palette Demo (rc-by) by strfr (2007) (PD).nes | No bad/overdump label | `fdb87d87dd5a536fae4d78a313c55bc0fc0666530645903bc0abf294b6b5cba2` | INCONCLUSIVE |
-| M0005-000085 | 2-Frame Flicker Palette Demo (rc-gm) by strfr (2007) (PD).nes | No bad/overdump label | `3709912a4f834bbf446ac98bf62df0b8aff656aac194b77b1e7deed775561557` | INCONCLUSIVE |
-| M0005-000086 | 2-Frame Flicker Palette Demo (rg-bg) by strfr (2007) (PD).nes | No bad/overdump label | `f57ec7ed04400ebe2d94a522233e537258305fda94fee90c46ad7060afca40b6` | INCONCLUSIVE |
-| M0005-000087 | 2-Frame Flicker Palette Demo (rg-bk) by strfr (2007) (PD).nes | No bad/overdump label | `5fa2046ae2f5da0895165f1cc2813bb5ed2f4ffb6d5ceb9bd14f6cbbc2f0624a` | INCONCLUSIVE |
-| M0005-000088 | 2-Frame Flicker Palette Demo (rk-bg) by strfr (2007) (PD).nes | No bad/overdump label | `3a7e4118745a660c58f0d44856733c2a8647c43bad31cf41dcf548bf366213e7` | INCONCLUSIVE |
+| M0005-000080 | 2-Frame Flicker Palette Demo (br-gr) by strfr (2007) (PD).nes | No bad/overdump label | `ba94288653b6237c06d20f7a2e6a5e7020a722e9aa19c44825c206391ef8870d` | PASS |
+| M0005-000081 | 2-Frame Flicker Palette Demo (gm-by) by strfr (2007) (PD).nes | No bad/overdump label | `73c6523c60f36b6346eda07b628b25699594fe0dc870b711f4e180431ab79981` | PASS |
+| M0005-000082 | 2-Frame Flicker Palette Demo (rb-gb) by strfr (2007) (PD).nes | No bad/overdump label | `a7cef88f58420efb6ab53528bd8e36c63df5701a5f66512e300ace69345eb456` | PASS |
+| M0005-000083 | 2-Frame Flicker Palette Demo (rb-gk) by strfr (2007) (PD).nes | No bad/overdump label | `9678e038d866c9de1c42071d8365b717b4b6b0aac2cf968bceb2b434e69d50b4` | PASS |
+| M0005-000084 | 2-Frame Flicker Palette Demo (rc-by) by strfr (2007) (PD).nes | No bad/overdump label | `fdb87d87dd5a536fae4d78a313c55bc0fc0666530645903bc0abf294b6b5cba2` | PASS |
+| M0005-000085 | 2-Frame Flicker Palette Demo (rc-gm) by strfr (2007) (PD).nes | No bad/overdump label | `3709912a4f834bbf446ac98bf62df0b8aff656aac194b77b1e7deed775561557` | PASS |
+| M0005-000086 | 2-Frame Flicker Palette Demo (rg-bg) by strfr (2007) (PD).nes | No bad/overdump label | `f57ec7ed04400ebe2d94a522233e537258305fda94fee90c46ad7060afca40b6` | PASS |
+| M0005-000087 | 2-Frame Flicker Palette Demo (rg-bk) by strfr (2007) (PD).nes | No bad/overdump label | `5fa2046ae2f5da0895165f1cc2813bb5ed2f4ffb6d5ceb9bd14f6cbbc2f0624a` | PASS |
+| M0005-000088 | 2-Frame Flicker Palette Demo (rk-bg) by strfr (2007) (PD).nes | No bad/overdump label | `3a7e4118745a660c58f0d44856733c2a8647c43bad31cf41dcf548bf366213e7` | PASS |
 | M0005-000089 | AIR Demo for MMC5 by KZ-S (20050625) (PD).nes | No bad/overdump label | `d2434298c8bf67450ae6b00b075b0fb8ef9da852b50884b30179f345c8e658f1` | INCONCLUSIVE |
 | M0005-000090 | AIR Demo for MMC5 by KZ-S (20050718) (PD).nes | No bad/overdump label | `6b5366c94aa5b39b3720a1d8e130da822dc1dccc320afb28fa5034b836c76da1` | INCONCLUSIVE |
 | M0005-000091 | AIR Demo for MMC5 by KZ-S (20050719) (PD).nes | No bad/overdump label | `f39b4c28d493ac0d73f1ea08a96f534d1d4119b110c9e20068344c2c7bc88295` | INCONCLUSIVE |
@@ -15766,8 +15768,8 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0005-000093 | AIR Demo for MMC5 by KZ-S (20051123) (PD).nes | No bad/overdump label | `e18cea60ea8eea12219749b4a4eadd0209e40f119486e13ebb65ff92aeaf52bd` | INCONCLUSIVE |
 | M0005-000094 | AIR Opening for MMC5 by KZ-S (20060225) (PD).nes | No bad/overdump label | `e3ffb25b71b2cd42fe20a5be4496d446a32303974b38ec1c04f327d4e7b648f4` | INCONCLUSIVE |
 | M0005-000095 | Aoki Ookami to Shiroki Mejika - Genchou Hishi (J) [!].nes | No bad/overdump label | `0869c82467f00daa0d6fea48406bb41818ae42b06273409fdee214609ccb60ee` | PASS |
-| M0005-000096 | BAPSACRSTRKCGTF (Demo Phase 1) (AKA B00daw's Folly) (PD)_1.nes | No bad/overdump label | `3cafbade1dcd14f328bc79df273089bc72b64532fdf132b6c317e9bdd5a68484` | INCONCLUSIVE |
-| M0005-000097 | BAPSACRSTRKCGTF (Demo Phase 2) (AKA B00daw's Folly) (PD)_1.nes | No bad/overdump label | `763fa92c21741b39a24330b536c9edcf1b5364f4961a94c91877f76b65031120` | INCONCLUSIVE |
+| M0005-000096 | BAPSACRSTRKCGTF (Demo Phase 1) (AKA B00daw's Folly) (PD)_1.nes | No bad/overdump label | `3cafbade1dcd14f328bc79df273089bc72b64532fdf132b6c317e9bdd5a68484` | HARDWARE_INCOMPATIBLE |
+| M0005-000097 | BAPSACRSTRKCGTF (Demo Phase 2) (AKA B00daw's Folly) (PD)_1.nes | No bad/overdump label | `763fa92c21741b39a24330b536c9edcf1b5364f4961a94c91877f76b65031120` | HARDWARE_INCOMPATIBLE |
 | M0005-000098 | Bandit Kings of Ancient China (U) [!].nes | No bad/overdump label | `2959b80b3f8197186a4865178c25839c98cb7afe87d46f8ad723228b8b130dfd` | PASS |
 | M0005-000099 | Castlevania III - Dracula's Curse (E) (VC) [!].nes | No bad/overdump label | `a9b5467c4350e4123f98b76b26e2121af3b7e116062e051eb94983a501650a72` | PASS |
 | M0005-000100 | Castlevania III - Dracula's Curse (E) [!].nes | No bad/overdump label | `cc6688cf1a79eadb9758458f83c7e38d5d8f9faa20a8d3ff66e21f74abb51016` | PASS |
@@ -15866,8 +15868,8 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0007-000185 | NARC (U) (Beta) [!].nes | No bad/overdump label | `6711447a7fdc9967cddddd85fbf0304e98c7c4101495611c640565a008297de3` | PASS |
 | M0007-000186 | NARC (U) [!].nes | No bad/overdump label | `7503a02b2acc73d31921d70d7e70552b45e6fa2a438a275ca75ca468ede5e55d` | PASS |
 | M0007-000187 | Nightmare on Elm Street, A (U) [!].nes | No bad/overdump label | `7d441bd193d45216c4ca40b5b83c2ab05a4652ef0aa1061de631b17d626e2695` | PASS |
-| M0007-000188 | Pegasus 5-in-1 (Golden Five) (Unl) [o1].nes | Overdump only | `cc70020546b6a7aef07121ef0895b4b554a76262edb9316dc539a233a7e49606` | INCONCLUSIVE |
-| M0007-000189 | Pegasus 5-in-1 (Golden Five) (Unl).nes | No bad/overdump label | `ddba78d511e893d3020dca853597d118838c52ea7829243d5115966c5b0a000f` | INCONCLUSIVE |
+| M0007-000188 | Pegasus 5-in-1 (Golden Five) (Unl) [o1].nes | Overdump only | `cc70020546b6a7aef07121ef0895b4b554a76262edb9316dc539a233a7e49606` | HARDWARE_INCOMPATIBLE |
+| M0007-000189 | Pegasus 5-in-1 (Golden Five) (Unl).nes | No bad/overdump label | `ddba78d511e893d3020dca853597d118838c52ea7829243d5115966c5b0a000f` | HARDWARE_INCOMPATIBLE |
 | M0007-000190 | R.C. Pro-Am (E) (V1.0) [!].nes | No bad/overdump label | `a69791aa067511b7f4922adf86f71414503b90e76ac2ac0c00308aeaa4953eb9` | PASS |
 | M0007-000191 | R.C. Pro-Am (U) (V1.0) [!].nes | No bad/overdump label | `384bd10abd2fc3c657db3757ca7a2481ac5b1e805cee8315fd9ebdbda107c705` | PASS |
 | M0007-000192 | R.C. Pro-Am II (E) [!].nes | No bad/overdump label | `d9f608a719565a361872c627a20344fb9c195c9482ccb5267889055e5b6de9f7` | PASS |
@@ -15954,9 +15956,9 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0013-000003 | Glider Expansion - Mad House (PD).nes | No bad/overdump label | `752a05aeca46bd20340ad4b9f2e65380645276b83ebf9acf6a65e317f3551ec2` | INCONCLUSIVE |
-| M0013-000004 | Glider Expansion - Plato's Bath House (PD).nes | No bad/overdump label | `c745f4213a71d2822c230619b0d4bdad0fa639d14411e7e534062f08d1a37a70` | INCONCLUSIVE |
-| M0013-000005 | Glider Expansion - The House (PD).nes | No bad/overdump label | `d56bb5e83179a381410419fd28b716a834a5e6e591a80f2febf44d8e28cf8892` | INCONCLUSIVE |
+| M0013-000003 | Glider Expansion - Mad House (PD).nes | No bad/overdump label | `752a05aeca46bd20340ad4b9f2e65380645276b83ebf9acf6a65e317f3551ec2` | HARDWARE_INCOMPATIBLE |
+| M0013-000004 | Glider Expansion - Plato's Bath House (PD).nes | No bad/overdump label | `c745f4213a71d2822c230619b0d4bdad0fa639d14411e7e534062f08d1a37a70` | PASS |
+| M0013-000005 | Glider Expansion - The House (PD).nes | No bad/overdump label | `d56bb5e83179a381410419fd28b716a834a5e6e591a80f2febf44d8e28cf8892` | PASS |
 | M0013-000006 | Videomation (U) [!].nes | No bad/overdump label | `3b33fe1b73d99b1231b1b384ded66504905e3169876648e06bf557edf3ebe7bd` | PASS |
 
 ### M0015 — new inventory
@@ -15967,13 +15969,13 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0015-000045 | 100-in-1 Contra Function 16 [p1][b1]_1.nes | Bad dump only | `9917b9f0adb5976906cb2b52332a30516b62ae0c12e6ab0578852743e2ae7d40` | PASS |
 | M0015-000046 | 100-in-1 Contra Function 16 [p1][b2]_1.nes | Bad dump only | `dffda16ec80de6e0a0d0b54f7c0bd2a5a2214822bbe204205cb27e2631acab2f` | PASS |
 | M0015-000047 | 100-in-1 Contra Function 16 [p1][b5]_1.nes | Bad dump only | `a5c3c5a96e168e455887048e655827bd725d7504115d6c304d94b3a398425ee6` | PASS |
-| M0015-000048 | 100-in-1 Contra Function 16 [p1][b6]_1.nes | Bad dump only | `a1c7b4b39c8e81fead5f323f51c2a6e9a95bb6f67712f6a55964a4888a40170d` | LOAD_FAIL |
+| M0015-000048 | 100-in-1 Contra Function 16 [p1][b6]_1.nes | Bad dump only | `a1c7b4b39c8e81fead5f323f51c2a6e9a95bb6f67712f6a55964a4888a40170d` | BAD_ROM |
 | M0015-000049 | 100-in-1 Contra Function 16 [p1][b7]_1.nes | Bad dump only | `ab15c86a700cc0ba2f3640b9e6c9d37f80627e6deadb1eb63c30b35ed21a23f1` | PASS |
 | M0015-000050 | 100-in-1 Contra Function 16.nes | No bad/overdump label | `771bb80ed6753a2d7659b72c5e6b3c15f55abf80853650bfe52e7620abb38275` | PASS |
 | M0015-000051 | Bao Xiao Tien Guo (Explosion Sangokushi) (Unl) [a1].nes | No bad/overdump label | `c3f6f08c08e325f41b0c683ad24096053753a94b9a1e6c4bda34dac13139a13f` | PASS |
 | M0015-000052 | Bao Xiao Tien Guo (Explosion Sangokushi) (Unl).nes | No bad/overdump label | `ce0be0a196858c2f1fa38ae6ba49c63b1410432c803314feae650e55b920ebd1` | PASS |
 | M0015-000053 | Doraemon (J) (V1.0) [hM15].nes | No bad/overdump label | `022f8849cb9d909f5e94ed8688cb0a12d88cd4ff77b24d08c157302c2f18a7f2` | INCONCLUSIVE |
-| M0015-000054 | Ice Climber (FDS Hack) (J).nes | No bad/overdump label | `62c20a044ab0e2fc7fce6756da5feee4f970e5ab577864595bf6eab052ee170e` | INCONCLUSIVE |
+| M0015-000054 | Ice Climber (FDS Hack) (J).nes | No bad/overdump label | `62c20a044ab0e2fc7fce6756da5feee4f970e5ab577864595bf6eab052ee170e` | BAD_ROM |
 
 ### M0016 — new inventory
 
@@ -16094,8 +16096,8 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0023-000052 | 2-in-1 - Yuu Yuu + Dragon Ball Z [p1][!].nes | No bad/overdump label | `1549fa74e3cee85e6db76c99c2ea728397c5d4f23a0e0090fb0f13d2dc4dbce7` | INCONCLUSIVE |
-| M0023-000053 | Akumajou Special - Boku Dracula Kun (J) [h1].nes | No bad/overdump label | `d158f2df2ba2606564fc9d5c89d477ed3efbbc32218efcbff87aca46055ee6b6` | INCONCLUSIVE |
+| M0023-000052 | 2-in-1 - Yuu Yuu + Dragon Ball Z [p1][!].nes | No bad/overdump label | `1549fa74e3cee85e6db76c99c2ea728397c5d4f23a0e0090fb0f13d2dc4dbce7` | HARDWARE_INCOMPATIBLE |
+| M0023-000053 | Akumajou Special - Boku Dracula Kun (J) [h1].nes | No bad/overdump label | `d158f2df2ba2606564fc9d5c89d477ed3efbbc32218efcbff87aca46055ee6b6` | PASS |
 | M0023-000054 | Akumajou Special - Boku Dracula-kun (J) (Castlevania Anniversary Collection) [!].nes | No bad/overdump label | `fb130f2d80db1479e81170a8c6e6f98120f8193d2ae9babe77d1beb41a38eb5d` | PASS |
 | M0023-000055 | Akumajou Special - Boku Dracula-kun (J) [!].nes | No bad/overdump label | `69e077fe6d830d3deefc8e0ab2b732d3f1a0550bc6f65555ac640d0c5f6b2efc` | PASS |
 | M0023-000056 | Contra (J) (Contra Anniversary Collection) [!].nes | No bad/overdump label | `efa37ba494fd0ac72a83441ba3dd7273ab00493b427a6bfdf9c2ab2517c6fe3d` | PASS |
@@ -16113,7 +16115,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0023-000068 | Getsu Fuuma Den (J) (VC) [!].nes | No bad/overdump label | `0e713ff584db8d092dae86ea0e5d96dcccad430be1d7f629546444ad12622c09` | PASS |
 | M0023-000069 | Getsu Fuuma Den (J) [!].nes | No bad/overdump label | `a413567542aab4cf27ff835fd390773455bb61f2af9711ad85043e0a9196033e` | PASS |
 | M0023-000070 | Jarinko Chie - Bakudan Musume no Shiawase Sagashi (J) [!].nes | No bad/overdump label | `7f3d05d9145044cbdf8e957ba0b49298e6a5acf29c81b52521d6e3efc6aed4a9` | PASS |
-| M0023-000071 | Kid Dracula (UE) (Castlevania Anniversary Collection) [f1].nes | No bad/overdump label | `6f3f483effe8f13ea496701e5fa88e46cf00284289b89130b48a74d4696dba99` | INCONCLUSIVE |
+| M0023-000071 | Kid Dracula (UE) (Castlevania Anniversary Collection) [f1].nes | No bad/overdump label | `6f3f483effe8f13ea496701e5fa88e46cf00284289b89130b48a74d4696dba99` | HARDWARE_INCOMPATIBLE |
 | M0023-000072 | Kid Dracula (World) (Castlevania Anniversary Collection).nes | No bad/overdump label | `da3981562721db98dbb306ccb9d22b49ce5f3be75f6a9be629298ef23f29df37` | INCONCLUSIVE |
 | M0023-000073 | Konami Wai Wai World (J) [!].nes | No bad/overdump label | `245383464f16b0d674489863c77401b38b1a5a24bc0204c5cffd463d3d45760a` | PASS |
 | M0023-000074 | Konami Wai Wai World (J) [f1] (SCROLL).nes | No bad/overdump label | `c6183c68db6cef428bcfac1feae79e68466122fa7bcb59f39bf08f15a15a6b8f` | PASS |
@@ -16176,9 +16178,9 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0027-000001 | Mi Hun Che (Asia) (Unl).nes | No bad/overdump label | `00327209f02b35d3c523b9eef5dd9317759aa5bf6ddeccb6dc5f47ce1b8a4793` | LOAD_FAIL |
-| M0027-000002 | Mihu Che (Asia) (Unl).nes | No bad/overdump label | `a449106b1094701e4b8cc80b29f42957289250cd6f49dfc8b056b29de5b89215` | LOAD_FAIL |
-| M0027-000003 | Super Car (Asia) (Unl).nes | No bad/overdump label | `8b4a3475a26ee0a8532c30f2ab96ec34245c2f0b1ed6efa2c080b7d1d4d5647c` | LOAD_FAIL |
+| M0027-000001 | Mi Hun Che (Asia) (Unl).nes | No bad/overdump label | `00327209f02b35d3c523b9eef5dd9317759aa5bf6ddeccb6dc5f47ce1b8a4793` | PASS |
+| M0027-000002 | Mihu Che (Asia) (Unl).nes | No bad/overdump label | `a449106b1094701e4b8cc80b29f42957289250cd6f49dfc8b056b29de5b89215` | PASS |
+| M0027-000003 | Super Car (Asia) (Unl).nes | No bad/overdump label | `8b4a3475a26ee0a8532c30f2ab96ec34245c2f0b1ed6efa2c080b7d1d4d5647c` | PASS |
 
 ### M0028 — new inventory
 
@@ -16201,31 +16203,31 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0030-000001 | 8-bit Xmas 2013 (PD).nes | No bad/overdump label | `722703d16cf397a63aef6642b05ffba036d47adc3d8d3c20bfdf0c20c336f0a5` | LOAD_FAIL |
-| M0030-000002 | 8-bit Xmas 2014 (PD).nes | No bad/overdump label | `1a6cdf0dffe14a5420c8c63c504c3a05e00292662e0403cf973d41ec14186159` | LOAD_FAIL |
-| M0030-000003 | 8-bit Xmas 2016 (PD).nes | No bad/overdump label | `7d2cca4bc723c7dc648d2468ce4cf1dd2409fd85424847d8d8d1882e6eb91fc3` | LOAD_FAIL |
-| M0030-000004 | 8-bit Xmas 2016 Demo (PD).nes | No bad/overdump label | `e66b7d4c920b9b2ddcf356b2eabcd094e3fa5eb469fdb70db6d62255175065a1` | LOAD_FAIL |
-| M0030-000005 | 8-bit Xmas 2020 (PD).nes | No bad/overdump label | `c63b7a8ce9544c6c82e6fb94b1e41524ef04a5481c3850b7af9eebadc175acde` | LOAD_FAIL |
-| M0030-000006 | Battle Kid - Fortress of Peril (Japan) (En,Ja) (v2.000) (Aftermarket) (Unl).nes | No bad/overdump label | `cf25464e16b8b953a58a5691290393cceecd28aae245a8ef1e44c35f7a7182c3` | LOAD_FAIL |
-| M0030-000007 | Battle Kid - Fortress of Peril (World) (v2.100) (Aftermarket) (Unl).nes | No bad/overdump label | `503de0bbb691f9a148962a8280b182e5321a8063695a435c85be0c99e068bdfe` | LOAD_FAIL |
-| M0030-000008 | Battle Kid - Fortress of Peril (World) (v2.110) (Aftermarket) (Unl).nes | No bad/overdump label | `f772410d4a4009a641b5ea64cbbdad374281fb7a0e0615aba4b0d7e45f664a21` | LOAD_FAIL |
-| M0030-000009 | Battle Kid 2 - Mountain of Torment (USA) (V1.000) (Aftermarket) (Unl).nes | No bad/overdump label | `751110bef779f054f7eacbe4be8a7b993b590b00e5ff4bbd34110905bccf94a9` | LOAD_FAIL |
-| M0030-000010 | Carpet Shark (PD).nes | No bad/overdump label | `2a3a1a9b8a1826a80d175bf458607cd8005e728faa7dfebfedc3cbc2566b7939` | LOAD_FAIL |
-| M0030-000011 | Larry and the Long Look for a Luscious Lover (USA) (Aftermarket) (Unl).nes | No bad/overdump label | `c2e260e81cbcea1863fe300de33ef9fb2dc2ed88edc58d09ebe0c7a1ab798dd1` | LOAD_FAIL |
-| M0030-000012 | Proto Dere (PD).nes | No bad/overdump label | `b2b192460af81eeec817e70785fef322879635164df77621a57366f5879b66dd` | LOAD_FAIL |
-| M0030-000013 | Slow Mole (V1.2b) (PD).nes | No bad/overdump label | `92d05e282a178eab36a7dbc4261ca527af9937c5ac15b8cf6623910449348f96` | LOAD_FAIL |
-| M0030-000014 | Super Tilt Bro. (PAL) (Alpha, V2.1) (PD).nes | No bad/overdump label | `6f02e278bc41e49896e0b042e8ec7b612c698c181f2d7736847e19fa3cb880b2` | LOAD_FAIL |
-| M0030-000015 | Super Tilt Bro. (PAL) (Alpha, V2.2) (PD).nes | No bad/overdump label | `453b9431754122a4e73c64413fe348d80ecf4ae55ee3dd703932b24ad909dcbc` | LOAD_FAIL |
-| M0030-000016 | babelblox.nes | No bad/overdump label | `78234282c9220afdc873cfadf8daea043945aff1e431012d6b9bd5b1dab43975` | LOAD_FAIL |
-| M0030-000017 | blackboxchallenge.nes | No bad/overdump label | `0b988e5aff8b44f9eb9f20988111b7767f6316a5bd78dabc0a2b566c07ff9a62` | LOAD_FAIL |
+| M0030-000001 | 8-bit Xmas 2013 (PD).nes | No bad/overdump label | `722703d16cf397a63aef6642b05ffba036d47adc3d8d3c20bfdf0c20c336f0a5` | PASS |
+| M0030-000002 | 8-bit Xmas 2014 (PD).nes | No bad/overdump label | `1a6cdf0dffe14a5420c8c63c504c3a05e00292662e0403cf973d41ec14186159` | PASS |
+| M0030-000003 | 8-bit Xmas 2016 (PD).nes | No bad/overdump label | `7d2cca4bc723c7dc648d2468ce4cf1dd2409fd85424847d8d8d1882e6eb91fc3` | PASS |
+| M0030-000004 | 8-bit Xmas 2016 Demo (PD).nes | No bad/overdump label | `e66b7d4c920b9b2ddcf356b2eabcd094e3fa5eb469fdb70db6d62255175065a1` | PASS |
+| M0030-000005 | 8-bit Xmas 2020 (PD).nes | No bad/overdump label | `c63b7a8ce9544c6c82e6fb94b1e41524ef04a5481c3850b7af9eebadc175acde` | PASS |
+| M0030-000006 | Battle Kid - Fortress of Peril (Japan) (En,Ja) (v2.000) (Aftermarket) (Unl).nes | No bad/overdump label | `cf25464e16b8b953a58a5691290393cceecd28aae245a8ef1e44c35f7a7182c3` | PASS |
+| M0030-000007 | Battle Kid - Fortress of Peril (World) (v2.100) (Aftermarket) (Unl).nes | No bad/overdump label | `503de0bbb691f9a148962a8280b182e5321a8063695a435c85be0c99e068bdfe` | PASS |
+| M0030-000008 | Battle Kid - Fortress of Peril (World) (v2.110) (Aftermarket) (Unl).nes | No bad/overdump label | `f772410d4a4009a641b5ea64cbbdad374281fb7a0e0615aba4b0d7e45f664a21` | PASS |
+| M0030-000009 | Battle Kid 2 - Mountain of Torment (USA) (V1.000) (Aftermarket) (Unl).nes | No bad/overdump label | `751110bef779f054f7eacbe4be8a7b993b590b00e5ff4bbd34110905bccf94a9` | PASS |
+| M0030-000010 | Carpet Shark (PD).nes | No bad/overdump label | `2a3a1a9b8a1826a80d175bf458607cd8005e728faa7dfebfedc3cbc2566b7939` | PASS |
+| M0030-000011 | Larry and the Long Look for a Luscious Lover (USA) (Aftermarket) (Unl).nes | No bad/overdump label | `c2e260e81cbcea1863fe300de33ef9fb2dc2ed88edc58d09ebe0c7a1ab798dd1` | PASS |
+| M0030-000012 | Proto Dere (PD).nes | No bad/overdump label | `b2b192460af81eeec817e70785fef322879635164df77621a57366f5879b66dd` | PASS |
+| M0030-000013 | Slow Mole (V1.2b) (PD).nes | No bad/overdump label | `92d05e282a178eab36a7dbc4261ca527af9937c5ac15b8cf6623910449348f96` | PASS |
+| M0030-000014 | Super Tilt Bro. (PAL) (Alpha, V2.1) (PD).nes | No bad/overdump label | `6f02e278bc41e49896e0b042e8ec7b612c698c181f2d7736847e19fa3cb880b2` | PASS |
+| M0030-000015 | Super Tilt Bro. (PAL) (Alpha, V2.2) (PD).nes | No bad/overdump label | `453b9431754122a4e73c64413fe348d80ecf4ae55ee3dd703932b24ad909dcbc` | PASS |
+| M0030-000016 | babelblox.nes | No bad/overdump label | `78234282c9220afdc873cfadf8daea043945aff1e431012d6b9bd5b1dab43975` | PASS |
+| M0030-000017 | blackboxchallenge.nes | No bad/overdump label | `0b988e5aff8b44f9eb9f20988111b7767f6316a5bd78dabc0a2b566c07ff9a62` | PASS |
 
 ### M0031 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0031-000001 | Super Mario Bro-Op OST Music (PD).nes | No bad/overdump label | `8c8e367fa68094ef813168facb240fc0fa6f5f51e078976e5b7dc894cf9c0c8e` | LOAD_FAIL |
-| M0031-000002 | Super Mario Co-Op Coin Challenge OST Music (PD).nes | No bad/overdump label | `a01219248dc65c07d8239aedeb3588b3eff0f039de0f4c7c362d66668842b969` | LOAD_FAIL |
-| M0031-000003 | Teenage Super Ninja Plumbers OST Music (PD).nes | No bad/overdump label | `fb2a62ca4cd719e869d17e234844fdd47f337a3206f9ff61da9e87db5a6b89e8` | LOAD_FAIL |
+| M0031-000001 | Super Mario Bro-Op OST Music (PD).nes | No bad/overdump label | `8c8e367fa68094ef813168facb240fc0fa6f5f51e078976e5b7dc894cf9c0c8e` | PASS |
+| M0031-000002 | Super Mario Co-Op Coin Challenge OST Music (PD).nes | No bad/overdump label | `a01219248dc65c07d8239aedeb3588b3eff0f039de0f4c7c362d66668842b969` | PASS |
+| M0031-000003 | Teenage Super Ninja Plumbers OST Music (PD).nes | No bad/overdump label | `fb2a62ca4cd719e869d17e234844fdd47f337a3206f9ff61da9e87db5a6b89e8` | PASS |
 
 ### M0032 — new inventory
 
@@ -16269,7 +16271,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0034-000039 | Action53 Games MGC2012_2MBIT by Damian Yerrick (PD).nes | No bad/overdump label | `9a68aba1057835b6d2ce7bf30c4b7bd8ff0ebb5743ff1d65a5ca52e99fe87f77` | PASS |
 | M0034-000040 | Action53 Games MGC2012_4MBIT by Damian Yerrick (PD).nes | No bad/overdump label | `1ee824cb4993b66d23adab87e0787d4d5a8e48001cd4b58cdf2a101dfcbb1598` | PASS |
 | M0034-000041 | Deadly Towers (U) [!].nes | No bad/overdump label | `9a9a33dfe4f51e66465c323850be66412010b9f6d156ffe2c563c1ddcc1fa1fa` | PASS |
-| M0034-000042 | Dragon Ball - Shen Long no Nazo (J) [hM34]_1.nes | No bad/overdump label | `b448b799320007331fddac48e5de9615595fa92910f5d4ce384b49c947f8d818` | INCONCLUSIVE |
+| M0034-000042 | Dragon Ball - Shen Long no Nazo (J) [hM34]_1.nes | No bad/overdump label | `b448b799320007331fddac48e5de9615595fa92910f5d4ce384b49c947f8d818` | HARDWARE_INCOMPATIBLE |
 | M0034-000043 | Mashou (J) [!].nes | No bad/overdump label | `60b5a4ec96cf76ed7dac75eff5881307ae6e8ab17651f6559a047fdda516fa67` | PASS |
 | M0034-000044 | Variable Width Font Demo v0.02 by Damian Yerrick+Blargg (PD).nes | No bad/overdump label | `3a4877f92f96b9a76a9156d3a770d2370e1a5215c8ebc84fc8278c84055964b1` | PASS |
 
@@ -16318,7 +16320,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0045-000028 | Mario 10-in-1 (MMK-014-01) (Unl).nes | No bad/overdump label | `bd9ffe51b857e051b7c887ebef35c0b098b3b280e68fba62d590297ac80e77cc` | PASS |
 | M0045-000029 | Mario Party (Unl) [p1].nes | No bad/overdump label | `cacf15a6e9ccafcd127f5830a764f43f4de8f7f17824126b9eed2a0b40754447` | PASS |
 | M0045-000030 | Music King! 4-in-1 [p1].nes | No bad/overdump label | `46c002829d8a5e47012ace71725348560901e4d531f592906b236d10b7043ccf` | PASS |
-| M0045-000031 | Small Game 15-in-1 (Unl).nes | No bad/overdump label | `e0b1581aaaeb577e2d49db613053586920ca21f7f887a5f046b3c04f5971285e` | GRAPHICS_FAIL |
+| M0045-000031 | Small Game 15-in-1 (Unl).nes | No bad/overdump label | `e0b1581aaaeb577e2d49db613053586920ca21f7f887a5f046b3c04f5971285e` | PASS |
 | M0045-000032 | Small Game 4-in-1 (Unl).nes | No bad/overdump label | `7cb86eca1319ef3da873b404fc8337f52e13c9a3df8874f5638f95b6f7cd3e2d` | PASS |
 | M0045-000033 | Small Game 8-in-1 (Unl).nes | No bad/overdump label | `962df6b9fe30c04d99ac55540c051caf9638ce63d60b4ed8a833aaff716a6d89` | PASS |
 | M0045-000034 | Small Games 75-in-1 (Unl).nes | No bad/overdump label | `355e095e52bf29088be37f53261f3ecfbb90e2c4dffe6ae7eb5d7e07ef28cf38` | PASS |
@@ -16333,7 +16335,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0046-000002 | RumbleStation 15-in-1 (Unl) [b1].nes | Bad dump only | `930a94bffa1a5518792a781045c33ce5545dd2ce66c9fbbce53eee8a7ddceea3` | GRAPHICS_FAIL |
+| M0046-000002 | RumbleStation 15-in-1 (Unl) [b1].nes | Bad dump only | `930a94bffa1a5518792a781045c33ce5545dd2ce66c9fbbce53eee8a7ddceea3` | BAD_ROM |
 
 ### M0047 — new inventory
 
@@ -16414,7 +16416,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0063-000001 | 255-in-1 (As) [!].nes | No bad/overdump label | `4db2cc54471a97f3a091fe5820d97ae86f1a72c4ead38b235370da9897f4f49e` | LOAD_FAIL |
+| M0063-000001 | 255-in-1 (As) [!].nes | No bad/overdump label | `4db2cc54471a97f3a091fe5820d97ae86f1a72c4ead38b235370da9897f4f49e` | PASS |
 
 ### M0064 — new inventory
 
@@ -16426,9 +16428,9 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0065-000032 | Adventures in the Magic Kingdom (U) [a1].nes | No bad/overdump label | `42c8172d49872998dee37d0272431f71038c4f4461d27d7165a47d24c8f7f9bf` | GRAPHICS_FAIL |
+| M0065-000032 | Adventures in the Magic Kingdom (U) [a1].nes | No bad/overdump label | `42c8172d49872998dee37d0272431f71038c4f4461d27d7165a47d24c8f7f9bf` | HARDWARE_INCOMPATIBLE |
 | M0065-000033 | Daiku no Gen-san 2 - Akage no Dan no Gyakushuu (J) [!].nes | No bad/overdump label | `616120712f8c509c8288f64b88f4ff3f2ac238d0cd6c506a0d9138cbf20d6fc9` | PASS |
-| M0065-000034 | Dr Blario (Dr Mario Hack).nes | No bad/overdump label | `5008a89ac70392d4c030e30e87cf1e79004f2626ccd54e06087ca2f7c1f9a1df` | GRAPHICS_FAIL |
+| M0065-000034 | Dr Blario (Dr Mario Hack).nes | No bad/overdump label | `5008a89ac70392d4c030e30e87cf1e79004f2626ccd54e06087ca2f7c1f9a1df` | HARDWARE_INCOMPATIBLE |
 | M0065-000035 | Kaiketsu Yancha Maru 3 - Taiketsu! Zouringen (J) [!].nes | No bad/overdump label | `5835723f41de219ae895c6fb66d75183a9221ac25e3f0899d90dfc6b452fa25a` | PASS |
 | M0065-000036 | Spartan X 2 (J) [!].nes | No bad/overdump label | `50bb673309277782901ad6acbfb8398f6873d0a27a3185214235ce135b1e63d3` | PASS |
 
@@ -16468,10 +16470,10 @@ These 5,120 identities were originally imported without testing. Each value belo
 | --- | --- | --- | --- | --- |
 | M0068-000019 | After Burner (J) [!].nes | No bad/overdump label | `39ebf799007a0aee2c73c664026c711dc7f78c17f108962b9aef834dd69e0f50` | PASS |
 | M0068-000020 | Maharaja (J) [!].nes | No bad/overdump label | `667d6816d8f9b92453a879086a38c32790d2a119da38d3f0be90ddb2a535a2b1` | PASS |
-| M0068-000021 | Nantettatte!! Baseball (J) (Beta-1989.12.22) [!].nes | No bad/overdump label | `75aa4fdf91d14f29a3e8aee22cc26dc31cd51eb161ceabfa97a2e15ac1edf42d` | INCONCLUSIVE |
-| M0068-000022 | Nantettatte!! Baseball (J) [!].nes | No bad/overdump label | `6ccf1215cc91bc78b3b174a2cd4da411cfde86378cb3a03795518f02efbaab29` | INCONCLUSIVE |
-| M0068-000023 | Nantettatte!! Baseball + Nantettatte!! Baseball - Ko-Game Cassette - '91 Kaimaku Hen (J) [!].nes | No bad/overdump label | `280ef7ef79eb30ce9c259e91c441c43244daf5f76d42d24669ac5c8937d67b91` | INCONCLUSIVE |
-| M0068-000024 | Nantettatte!! Baseball + Nantettatte!! Baseball - Ko-Game Cassette - OB All Star Hen (J) [!].nes | No bad/overdump label | `afbf83ba8d57dab24c47bbac639e70062b3d5ac391b7ceb812838b2f5d3a356b` | INCONCLUSIVE |
+| M0068-000021 | Nantettatte!! Baseball (J) (Beta-1989.12.22) [!].nes | No bad/overdump label | `75aa4fdf91d14f29a3e8aee22cc26dc31cd51eb161ceabfa97a2e15ac1edf42d` | PASS |
+| M0068-000022 | Nantettatte!! Baseball (J) [!].nes | No bad/overdump label | `6ccf1215cc91bc78b3b174a2cd4da411cfde86378cb3a03795518f02efbaab29` | PASS |
+| M0068-000023 | Nantettatte!! Baseball + Nantettatte!! Baseball - Ko-Game Cassette - '91 Kaimaku Hen (J) [!].nes | No bad/overdump label | `280ef7ef79eb30ce9c259e91c441c43244daf5f76d42d24669ac5c8937d67b91` | PASS |
+| M0068-000024 | Nantettatte!! Baseball + Nantettatte!! Baseball - Ko-Game Cassette - OB All Star Hen (J) [!].nes | No bad/overdump label | `afbf83ba8d57dab24c47bbac639e70062b3d5ac391b7ceb812838b2f5d3a356b` | PASS |
 
 ### M0069 — new inventory
 
@@ -16493,7 +16495,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0069-000032 | Mr. Gimmick (Europe).nes | No bad/overdump label | `61be90519a54af61dd9969e46d21832eed06ee04b450d06074bc3bb118297afd` | PASS |
 | M0069-000033 | Mr. Gimmick (U) (Proto) [!].nes | No bad/overdump label | `51e4856aee8bb9ed3b0f32494c8592b3623fc6074675cb01f18bedfbe6818f72` | PASS |
 | M0069-000034 | Pyokotan no Daimeiro (J) [!].nes | No bad/overdump label | `0ca72351e1025d5dc18d2ae08f64b55c1c2d2fd74a790c557f593a453e1333bf` | PASS |
-| M0069-000035 | Ufouria - The Saga (U) (Proto-1) [b1].nes | Bad dump only | `48d132ccdb66890731717da42309b9b24a8336142004e7f6ced77488fd295296` | INCONCLUSIVE |
+| M0069-000035 | Ufouria - The Saga (U) (Proto-1) [b1].nes | Bad dump only | `48d132ccdb66890731717da42309b9b24a8336142004e7f6ced77488fd295296` | BAD_ROM |
 
 ### M0070 — new inventory
 
@@ -16590,7 +16592,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0082-000011 | Kyuukyoku Harikiri Koushien (J) [!].nes | No bad/overdump label | `4b044adb00d0a0635d1fd26ff9d0374d9e323b1eee417734ef21e8a20242b9f3` | INCONCLUSIVE |
+| M0082-000011 | Kyuukyoku Harikiri Koushien (J) [!].nes | No bad/overdump label | `4b044adb00d0a0635d1fd26ff9d0374d9e323b1eee417734ef21e8a20242b9f3` | PASS |
 | M0082-000012 | Kyuukyoku Harikiri Stadium - Heisei Gannen Ban (J) [!].nes | No bad/overdump label | `48a79201cd544345a0582d5d2745b515b52c12737ee866498ddad2161048e571` | PASS |
 | M0082-000013 | Kyuukyoku Harikiri Stadium III (J) [!].nes | No bad/overdump label | `85b16b31524236eaddcc5c844cd2bec6f0a74c3bdf3bca9ebaa3bdf2379b7eb4` | PASS |
 | M0082-000014 | SD Keiji - Blader (J) [!].nes | No bad/overdump label | `9aeeb899da64c4211bcc0de25b9ae8a5fbcc21fe9a89946c394128e63f6dd3cb` | PASS |
@@ -16661,7 +16663,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0090-000021 | 1997 Super HIK 4-in-1 (JY-052) [p1][!].nes | No bad/overdump label | `2e7a7a0ce8aaac8a1f147c58553ad47d18cf5a10cc6da092be52adc6cd3ac2e8` | INCONCLUSIVE |
+| M0090-000021 | 1997 Super HIK 4-in-1 (JY-052) [p1][!].nes | No bad/overdump label | `2e7a7a0ce8aaac8a1f147c58553ad47d18cf5a10cc6da092be52adc6cd3ac2e8` | HARDWARE_INCOMPATIBLE |
 | M0090-000022 | 45-in-1 (JY-120A) (Unl) [b1].nes | Bad dump only | `a024e8f2f2b93c4c17ec86589abdd44f34b7dd801d3e0c900ccce8ce172a376f` | PASS |
 | M0090-000023 | Final Fight 3 [!].nes | No bad/overdump label | `c5d84f046f4da3f77d6ec537fd7b68e9752338a217911cfbb967604c1be8c390` | PASS |
 
@@ -16711,7 +16713,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0099-000044 | VS Super Mario Bros (VS) [a1].nes | No bad/overdump label | `3707175f2ad8cefb4d4f941d99d0ea67eb404e9f9866d54f38a6a533469aa206` | INCONCLUSIVE |
+| M0099-000044 | VS Super Mario Bros (VS) [a1].nes | No bad/overdump label | `3707175f2ad8cefb4d4f941d99d0ea67eb404e9f9866d54f38a6a533469aa206` | HARDWARE_INCOMPATIBLE |
 
 ### M0105 — new inventory
 
@@ -16736,9 +16738,9 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0116-000001 | Kart Fighter (Asia) (En) (Pirate).nes | No bad/overdump label | `ed2aa2452433c6fee41ccdd2191e70811743468deb3c0aced8327d536a0a7fdb` | LOAD_FAIL |
-| M0116-000002 | Somari (Asia) (En) (v1.0) (Pirate).nes | No bad/overdump label | `66b13cffba6b29acfe28843d79b03d4b3052e54afd5594e07aa2658b47f5b990` | LOAD_FAIL |
-| M0116-000003 | Somari (Asia) (En) (v1.1) (Pirate).nes | No bad/overdump label | `80fd4e1c33fb2a99d29e3efc32687f7e5b55961dd29a0f8a6681689e9ce3bc42` | LOAD_FAIL |
+| M0116-000001 | Kart Fighter (Asia) (En) (Pirate).nes | No bad/overdump label | `ed2aa2452433c6fee41ccdd2191e70811743468deb3c0aced8327d536a0a7fdb` | PASS |
+| M0116-000002 | Somari (Asia) (En) (v1.0) (Pirate).nes | No bad/overdump label | `66b13cffba6b29acfe28843d79b03d4b3052e54afd5594e07aa2658b47f5b990` | PASS |
+| M0116-000003 | Somari (Asia) (En) (v1.1) (Pirate).nes | No bad/overdump label | `80fd4e1c33fb2a99d29e3efc32687f7e5b55961dd29a0f8a6681689e9ce3bc42` | PASS |
 
 ### M0118 — new inventory
 
@@ -16752,7 +16754,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0118-000018 | NES Play Action Football (U) (VC) [!].nes | No bad/overdump label | `c058b5ebd10b97c412cc9dd1085f52cbee9db5543b1b94b2db1a445ad90cf839` | PASS |
 | M0118-000019 | NES Play Action Football (U) [!].nes | No bad/overdump label | `1e7f3886f6d92e8ae53473e255ac25d202abebeccd92da15b9f8b25ede391966` | PASS |
 | M0118-000020 | Pro Sport Hockey (U) [!].nes | No bad/overdump label | `49da8c59e4cadda2e8d8d56e10228c46c862a8746a57a7d2d00b0e85effb1759` | PASS |
-| M0118-000021 | RPG Jinsei Game (J) [!].nes | No bad/overdump label | `7a44f1e658900a3530122ed69be3cc160f9982696d80664bdbec3eef8a04260c` | INCONCLUSIVE |
+| M0118-000021 | RPG Jinsei Game (J) [!].nes | No bad/overdump label | `7a44f1e658900a3530122ed69be3cc160f9982696d80664bdbec3eef8a04260c` | PASS |
 | M0118-000022 | Ys III - Wanderers from Ys (J) [!].nes | No bad/overdump label | `6ed1249941c66bfc545db92bac543aa063d659c55ff2a15c92fe6b8d63e3e61c` | PASS |
 
 ### M0119 — new inventory
@@ -16776,21 +16778,21 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0126-000001 | PowerJoy 84-in-1 (PJ-008) (Unl) [!].nes | No bad/overdump label | `1c74160bcd68be0151913d1b66d0be233585967d9029023f999037ee3655346b` | LOAD_FAIL |
+| M0126-000001 | PowerJoy 84-in-1 (PJ-008) (Unl) [!].nes | No bad/overdump label | `1c74160bcd68be0151913d1b66d0be233585967d9029023f999037ee3655346b` | HARDWARE_INCOMPATIBLE |
 
 ### M0133 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0133-000002 | 21-in-1 [p1][!].nes | No bad/overdump label | `c85bcc30f7848add954daed8e4126637d49cb85822c899a67b0d846a9fb1b613` | GRAPHICS_FAIL |
-| M0133-000003 | 21-in-1 [p1][f1].nes | No bad/overdump label | `046208e0e9e431c9f9f9cdf13f2a39a2b95356a3ce76c6f7fb479a56ab2d2a2d` | GRAPHICS_FAIL |
-| M0133-000004 | 21-in-1 [p2].nes | No bad/overdump label | `206b46e2124df05cb1b4961af3926a1b1a204bb37d981e7cca57ba0d24438836` | GRAPHICS_FAIL |
+| M0133-000002 | 21-in-1 [p1][!].nes | No bad/overdump label | `c85bcc30f7848add954daed8e4126637d49cb85822c899a67b0d846a9fb1b613` | HARDWARE_INCOMPATIBLE |
+| M0133-000003 | 21-in-1 [p1][f1].nes | No bad/overdump label | `046208e0e9e431c9f9f9cdf13f2a39a2b95356a3ce76c6f7fb479a56ab2d2a2d` | HARDWARE_INCOMPATIBLE |
+| M0133-000004 | 21-in-1 [p2].nes | No bad/overdump label | `206b46e2124df05cb1b4961af3926a1b1a204bb37d981e7cca57ba0d24438836` | HARDWARE_INCOMPATIBLE |
 
 ### M0134 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0134-000001 | 2-in-1 - Family Kid & Aladdin 4 (Ch) [!].nes | No bad/overdump label | `67a281b543fedc693ccecd7a2b4c9e8b6be3b2d493f99ab803627aa765f67fe8` | LOAD_FAIL |
+| M0134-000001 | 2-in-1 - Family Kid & Aladdin 4 (Ch) [!].nes | No bad/overdump label | `67a281b543fedc693ccecd7a2b4c9e8b6be3b2d493f99ab803627aa765f67fe8` | PASS |
 
 ### M0140 — new inventory
 
@@ -16819,20 +16821,20 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0143-000001 | Magical Mathematics (Asia) (En) (NTSC) (Unl).nes | No bad/overdump label | `cbd8e6e442340d933b6acdfb12a390dc9ae6ab214f5f7ad8db2be1321e0b6d7f` | LOAD_FAIL |
+| M0143-000001 | Magical Mathematics (Asia) (En) (NTSC) (Unl).nes | No bad/overdump label | `cbd8e6e442340d933b6acdfb12a390dc9ae6ab214f5f7ad8db2be1321e0b6d7f` | PASS |
 
 ### M0148 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0148-000001 | Pyramid - Cleopatra Kikiippatsu (Japan) (Unl).nes | No bad/overdump label | `ec23726baae018818145cb0bf3438b146e832f3ffcfeaf5759a831735ef82445` | LOAD_FAIL |
+| M0148-000001 | Pyramid - Cleopatra Kikiippatsu (Japan) (Unl).nes | No bad/overdump label | `ec23726baae018818145cb0bf3438b146e832f3ffcfeaf5759a831735ef82445` | PASS |
 
 ### M0150 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
 | M0150-000001 | Chess Academy (Asia) (Ja) (NTSC) (Unl).nes | No bad/overdump label | `e51e150126990038b1d84bffeddb6a099d99031e7eed2c6761717f6f01849cd2` | PASS |
-| M0150-000002 | Olympic I.Q. (Asia) (Ja) (PAL) (Unl).nes | No bad/overdump label | `556d4b8996088289986d03a577dd7e19f5eea8d638f92c832c0b8e70dcc9f3fd` | INCONCLUSIVE |
+| M0150-000002 | Olympic I.Q. (Asia) (Ja) (PAL) (Unl).nes | No bad/overdump label | `556d4b8996088289986d03a577dd7e19f5eea8d638f92c832c0b8e70dcc9f3fd` | PASS |
 | M0150-000003 | Olympic I.Q. (Korea) (En) (Unl).nes | No bad/overdump label | `5d7c803a4ed937d8211f9275573e686d0cf15cbe2e569d2819dcdb4e840df2a7` | PASS |
 
 ### M0152 — new inventory
@@ -16858,7 +16860,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0154-000001 | Devil Man (J) [!].nes | No bad/overdump label | `b81f3a2ebf5c7452aec4d75153752586f5741fcd994c9cc1d17c96fc0335d852` | LOAD_FAIL |
+| M0154-000001 | Devil Man (J) [!].nes | No bad/overdump label | `b81f3a2ebf5c7452aec4d75153752586f5741fcd994c9cc1d17c96fc0335d852` | PASS |
 
 ### M0155 — new inventory
 
@@ -16871,7 +16873,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0156-000001 | Buzz & Waldog (U) (Proto) [!].nes | No bad/overdump label | `067cd721f8bfb412d8f1178e2a76307c62a48b0a02f9d32d8b23e34f7612be41` | LOAD_FAIL |
+| M0156-000001 | Buzz & Waldog (U) (Proto) [!].nes | No bad/overdump label | `067cd721f8bfb412d8f1178e2a76307c62a48b0a02f9d32d8b23e34f7612be41` | PASS |
 
 ### M0157 — new inventory
 
@@ -16901,14 +16903,14 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0162-000001 | Zelda Chuanshuo - San Shen Zhili (China) (Aftermarket) (Pirate).nes | No bad/overdump label | `d2780010a53dc6901ec28d113429b1d3d319b9d80cde9fafccf7450c88e3718f` | INCONCLUSIVE |
+| M0162-000001 | Zelda Chuanshuo - San Shen Zhili (China) (Aftermarket) (Pirate).nes | No bad/overdump label | `d2780010a53dc6901ec28d113429b1d3d319b9d80cde9fafccf7450c88e3718f` | PASS |
 
 ### M0163 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
 | M0163-000001 | Anhei Pohuai Shen - Diablo (China) (Aftermarket) (Pirate).nes | No bad/overdump label | `dffac21f9b7884fbb50934e06114c025b453dd87e8c1f7b0309dc71536f560e4` | PASS |
-| M0163-000002 | Chong Wu Gao Da Zhan Ji (NJ088) (Ch).nes | No bad/overdump label | `22ecb680bc70288dceef0bda36cb617acbee2d836c359760652c3c4d77ff2af5` | INCONCLUSIVE |
+| M0163-000002 | Chong Wu Gao Da Zhan Ji (NJ088) (Ch).nes | No bad/overdump label | `22ecb680bc70288dceef0bda36cb617acbee2d836c359760652c3c4d77ff2af5` | HARDWARE_INCOMPATIBLE |
 | M0163-000003 | Chongwu Gaoda Zhan Ji (China) (Unl).nes | No bad/overdump label | `cbeaa060b7d42b8d4a068debec3e400f5545b30b392e2a8ceb9c48caa3e13754` | PASS |
 | M0163-000004 | Diablo II (World) (Aftermarket) (Pirate).nes | No bad/overdump label | `fff2731769aa8d75c58f53598dab00386e4c2a223c1ed2973177dff6fcba7342` | PASS |
 | M0163-000005 | Huimie Zhi Shen (China) (Aftermarket) (Pirate).nes | No bad/overdump label | `998a54285a4fbb8b1b8cc3fd593b0a3d42063818af18b12112b90a67e6ae7b2f` | PASS |
@@ -16917,55 +16919,55 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0169-000001 | 168-in-1 [p1][!].nes | No bad/overdump label | `d857848f763837e8009aa87ecbfaa4d710269cd12202ce1eb4882e6d00a1a4cf` | LOAD_FAIL |
+| M0169-000001 | 168-in-1 [p1][!].nes | No bad/overdump label | `d857848f763837e8009aa87ecbfaa4d710269cd12202ce1eb4882e6d00a1a4cf` | PASS |
 
 ### M0175 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0175-000001 | 15-in-1 (Kaiser - KS-122) (Unl).nes | No bad/overdump label | `42016b42cbe1375f61b9b3b51af824a9e746c918361b79b24cd71b26d39b829a` | LOAD_FAIL |
+| M0175-000001 | 15-in-1 (Kaiser - KS-122) (Unl).nes | No bad/overdump label | `42016b42cbe1375f61b9b3b51af824a9e746c918361b79b24cd71b26d39b829a` | PASS |
 
 ### M0176 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0176-000001 | 12-in-1 Console TV Game Cartridge (Unl) [!].nes | No bad/overdump label | `65e79d0f50ae040473da64b9140fc41c22055a83bd194613ae5d0ac5017e0a13` | LOAD_FAIL |
-| M0176-000002 | 3-in-1 (ES-Q800C PCB) [p1].nes | No bad/overdump label | `d39bb82fef1894ec473f77bf99508bafb80ec76afeaf486be7512813109ef83e` | LOAD_FAIL |
-| M0176-000003 | 4-in-1 (BS-8088) [p1][!].nes | No bad/overdump label | `c478dbc0fcb25855c15578c49bada10235c0a18114e889d01a187ec6637c1113` | LOAD_FAIL |
-| M0176-000004 | 4-in-1 (FK-8008) [p1][!].nes | No bad/overdump label | `03ab7d5258225702effcbdfda8dd8000a5ac40f3464a50e099a8e0cf44fcdfd7` | LOAD_FAIL |
-| M0176-000005 | 4-in-1 (FK-8050) [p1][!].nes | No bad/overdump label | `77246c05fa79af0a4c93459ad1fae45ab22e5297ae623fa469be091140411ab6` | LOAD_FAIL |
-| M0176-000006 | 4-in-1 (FK23C8021) [p1][!].nes | No bad/overdump label | `816a28331b10d9e92f360eda0deb51a4adce82677e459e26bc9809972f117952` | LOAD_FAIL |
-| M0176-000007 | 4-in-1 (FK23C8026) [p1][!].nes | No bad/overdump label | `d6c5aa3383fbe0ef3ae52d767f168b2f18b7cfc5284a9988c73ebe07c203e3ff` | LOAD_FAIL |
-| M0176-000008 | 4-in-1 (FK23C8033) [p1][!].nes | No bad/overdump label | `c7b8d4d0bcc72142c081b09d2cf4e864342a3dbd8cf0de03a516c1fdf1698df1` | LOAD_FAIL |
-| M0176-000009 | 4-in-1 (FK23C8043) [p1][!].nes | No bad/overdump label | `2d3fa608aca786e6f563e0ac2966a6707d8cddca38295164d6890fdd1d73a805` | LOAD_FAIL |
-| M0176-000010 | 4-in-1 (FK23C8045) [p1][!].nes | No bad/overdump label | `e300315d03aae912a77b485cf52d9dd464b4b876c3eb7e2710b32c3796b38fa0` | LOAD_FAIL |
-| M0176-000011 | 4-in-1 (FK23C8052) [p1][!].nes | No bad/overdump label | `d86bf87a572f633f385f56c29422cb71cf79f7542295df188bda4bc939031920` | LOAD_FAIL |
-| M0176-000012 | 4-in-1 (FK23C8056) [p1][!].nes | No bad/overdump label | `b3aeb7a8ef9e8fc5c82ef2f474764621c30f24c8680ac94368b2d4bd182d48b2` | LOAD_FAIL |
-| M0176-000013 | 4-in-1 (FK23C8078) (Ch) [p1].nes | No bad/overdump label | `0a1fa66855eb3a954043b2c05a1483aa68562d84c7f0c4d177384ef58552bc10` | LOAD_FAIL |
-| M0176-000014 | 4-in-1 (FK23C8079) [p1][!].nes | No bad/overdump label | `b57c0ea9a1d7f0aea7b61880808bc64eeb381bfa16638fd77466b208bdc38005` | LOAD_FAIL |
-| M0176-000015 | 4-in-1 (FK23Cxxxx, S-0210A PCB) [p1][!].nes | No bad/overdump label | `bb6df52b529b46430b166edf1b5040801a2f968f85e55748824ee454baf09f2c` | LOAD_FAIL |
-| M0176-000016 | 4-in-1 (KT-3445AB) [p1].nes | No bad/overdump label | `1b48ce57e98e2ff81d71181cc93355afda89018a580d71ebf79f06fbcae4dca3` | LOAD_FAIL |
-| M0176-000017 | 4-in-1 (KT-443B) [p1].nes | No bad/overdump label | `36685627f575ed83d8ff7c8236ba38bd046e10ffc9361c235c98820456c59a35` | LOAD_FAIL |
-| M0176-000018 | 4-in-1 (VT087) [p1][!].nes | No bad/overdump label | `5ce84fe9fac2d07359e61e29a2d07c945e1c091ac333ada9745835c030386e57` | LOAD_FAIL |
-| M0176-000019 | 4-in-1 (VT089) [p1][!].nes | No bad/overdump label | `c3f3f768921c3bf4780b4729173134bd0f838fc4d8f1f0b556a72b2d6659927c` | LOAD_FAIL |
-| M0176-000020 | 4-in-1 (VTxxx, 0208 PCB) [p1][!].nes | No bad/overdump label | `ce26ba3fee75da346d1a8a90c6650d32d135563697818b54a3c37a806b4f5ce9` | LOAD_FAIL |
-| M0176-000021 | 4-in-1 (YH-4102) [p1].nes | No bad/overdump label | `d8f4a365c50c3126660db193b669287b68eb537991d820b49e803ca7161c7b83` | LOAD_FAIL |
-| M0176-000022 | 4-in-1 (YH4237) [p1].nes | No bad/overdump label | `91fe8c0089b7c91ad9991254d5edd84d2d4af9ec58928be29d2291a7bb6a4fc0` | LOAD_FAIL |
-| M0176-000023 | 4-in-1 Fighter (ES-Q800C1 PCB) [p1].nes | No bad/overdump label | `6222d925c8b14309536847e077f5d2105f5b1e4098f8f21ec0531240634e199e` | LOAD_FAIL |
-| M0176-000024 | 44-in-1 (Super Game KT-A) [p1][!].nes | No bad/overdump label | `09e6bd2c96c54dfb0ef0b5e4f0d21170095b30676a26f3ade435916fa7ef23f0` | LOAD_FAIL |
-| M0176-000025 | 5-in-1 (K5003) [p1][!].nes | No bad/overdump label | `383bd6bdc4b75b40cd60e141917eeab97d1466b37efaa031caa84a005d0e2fe4` | LOAD_FAIL |
-| M0176-000026 | 6-in-1 (FK-3004) [p1][!].nes | No bad/overdump label | `4cb61adfa6edb1acd41b3e5c83801d9e931cc3e32c43501b77cc54140a7c54e0` | LOAD_FAIL |
-| M0176-000027 | 9-in-1 (KY-9005) [p1][U].nes | No bad/overdump label | `57efec5dc49d2a0d93beb76b7635320ce592211e7b035984cba4cd2fa4cbbced` | LOAD_FAIL |
-| M0176-000028 | Diguo Fengbao - Napoleon's War (China) (980340) (Unl).nes | No bad/overdump label | `e673c00060c343b2eed7350a05db497786985374f197298c32da733de53c3c60` | LOAD_FAIL |
-| M0176-000029 | Super 3-in-1 (KT-4403) [p1].nes | No bad/overdump label | `35989672e5c65e3db738f90b305c621ef1cf1184820dd0d2c3a22f9201817368` | LOAD_FAIL |
-| M0176-000030 | Super 4-in-1 (BRC-4) [p1].nes | No bad/overdump label | `96bed62c5a3e454e8b7e45f9629c987124f30333f70e686b6ac61c089d1d5dea` | LOAD_FAIL |
+| M0176-000001 | 12-in-1 Console TV Game Cartridge (Unl) [!].nes | No bad/overdump label | `65e79d0f50ae040473da64b9140fc41c22055a83bd194613ae5d0ac5017e0a13` | PASS |
+| M0176-000002 | 3-in-1 (ES-Q800C PCB) [p1].nes | No bad/overdump label | `d39bb82fef1894ec473f77bf99508bafb80ec76afeaf486be7512813109ef83e` | PASS |
+| M0176-000003 | 4-in-1 (BS-8088) [p1][!].nes | No bad/overdump label | `c478dbc0fcb25855c15578c49bada10235c0a18114e889d01a187ec6637c1113` | PASS |
+| M0176-000004 | 4-in-1 (FK-8008) [p1][!].nes | No bad/overdump label | `03ab7d5258225702effcbdfda8dd8000a5ac40f3464a50e099a8e0cf44fcdfd7` | PASS |
+| M0176-000005 | 4-in-1 (FK-8050) [p1][!].nes | No bad/overdump label | `77246c05fa79af0a4c93459ad1fae45ab22e5297ae623fa469be091140411ab6` | PASS |
+| M0176-000006 | 4-in-1 (FK23C8021) [p1][!].nes | No bad/overdump label | `816a28331b10d9e92f360eda0deb51a4adce82677e459e26bc9809972f117952` | PASS |
+| M0176-000007 | 4-in-1 (FK23C8026) [p1][!].nes | No bad/overdump label | `d6c5aa3383fbe0ef3ae52d767f168b2f18b7cfc5284a9988c73ebe07c203e3ff` | PASS |
+| M0176-000008 | 4-in-1 (FK23C8033) [p1][!].nes | No bad/overdump label | `c7b8d4d0bcc72142c081b09d2cf4e864342a3dbd8cf0de03a516c1fdf1698df1` | PASS |
+| M0176-000009 | 4-in-1 (FK23C8043) [p1][!].nes | No bad/overdump label | `2d3fa608aca786e6f563e0ac2966a6707d8cddca38295164d6890fdd1d73a805` | PASS |
+| M0176-000010 | 4-in-1 (FK23C8045) [p1][!].nes | No bad/overdump label | `e300315d03aae912a77b485cf52d9dd464b4b876c3eb7e2710b32c3796b38fa0` | PASS |
+| M0176-000011 | 4-in-1 (FK23C8052) [p1][!].nes | No bad/overdump label | `d86bf87a572f633f385f56c29422cb71cf79f7542295df188bda4bc939031920` | PASS |
+| M0176-000012 | 4-in-1 (FK23C8056) [p1][!].nes | No bad/overdump label | `b3aeb7a8ef9e8fc5c82ef2f474764621c30f24c8680ac94368b2d4bd182d48b2` | PASS |
+| M0176-000013 | 4-in-1 (FK23C8078) (Ch) [p1].nes | No bad/overdump label | `0a1fa66855eb3a954043b2c05a1483aa68562d84c7f0c4d177384ef58552bc10` | PASS |
+| M0176-000014 | 4-in-1 (FK23C8079) [p1][!].nes | No bad/overdump label | `b57c0ea9a1d7f0aea7b61880808bc64eeb381bfa16638fd77466b208bdc38005` | PASS |
+| M0176-000015 | 4-in-1 (FK23Cxxxx, S-0210A PCB) [p1][!].nes | No bad/overdump label | `bb6df52b529b46430b166edf1b5040801a2f968f85e55748824ee454baf09f2c` | PASS |
+| M0176-000016 | 4-in-1 (KT-3445AB) [p1].nes | No bad/overdump label | `1b48ce57e98e2ff81d71181cc93355afda89018a580d71ebf79f06fbcae4dca3` | PASS |
+| M0176-000017 | 4-in-1 (KT-443B) [p1].nes | No bad/overdump label | `36685627f575ed83d8ff7c8236ba38bd046e10ffc9361c235c98820456c59a35` | PASS |
+| M0176-000018 | 4-in-1 (VT087) [p1][!].nes | No bad/overdump label | `5ce84fe9fac2d07359e61e29a2d07c945e1c091ac333ada9745835c030386e57` | PASS |
+| M0176-000019 | 4-in-1 (VT089) [p1][!].nes | No bad/overdump label | `c3f3f768921c3bf4780b4729173134bd0f838fc4d8f1f0b556a72b2d6659927c` | PASS |
+| M0176-000020 | 4-in-1 (VTxxx, 0208 PCB) [p1][!].nes | No bad/overdump label | `ce26ba3fee75da346d1a8a90c6650d32d135563697818b54a3c37a806b4f5ce9` | PASS |
+| M0176-000021 | 4-in-1 (YH-4102) [p1].nes | No bad/overdump label | `d8f4a365c50c3126660db193b669287b68eb537991d820b49e803ca7161c7b83` | PASS |
+| M0176-000022 | 4-in-1 (YH4237) [p1].nes | No bad/overdump label | `91fe8c0089b7c91ad9991254d5edd84d2d4af9ec58928be29d2291a7bb6a4fc0` | PASS |
+| M0176-000023 | 4-in-1 Fighter (ES-Q800C1 PCB) [p1].nes | No bad/overdump label | `6222d925c8b14309536847e077f5d2105f5b1e4098f8f21ec0531240634e199e` | PASS |
+| M0176-000024 | 44-in-1 (Super Game KT-A) [p1][!].nes | No bad/overdump label | `09e6bd2c96c54dfb0ef0b5e4f0d21170095b30676a26f3ade435916fa7ef23f0` | PASS |
+| M0176-000025 | 5-in-1 (K5003) [p1][!].nes | No bad/overdump label | `383bd6bdc4b75b40cd60e141917eeab97d1466b37efaa031caa84a005d0e2fe4` | PASS |
+| M0176-000026 | 6-in-1 (FK-3004) [p1][!].nes | No bad/overdump label | `4cb61adfa6edb1acd41b3e5c83801d9e931cc3e32c43501b77cc54140a7c54e0` | PASS |
+| M0176-000027 | 9-in-1 (KY-9005) [p1][U].nes | No bad/overdump label | `57efec5dc49d2a0d93beb76b7635320ce592211e7b035984cba4cd2fa4cbbced` | HARDWARE_INCOMPATIBLE |
+| M0176-000028 | Diguo Fengbao - Napoleon's War (China) (980340) (Unl).nes | No bad/overdump label | `e673c00060c343b2eed7350a05db497786985374f197298c32da733de53c3c60` | PASS |
+| M0176-000029 | Super 3-in-1 (KT-4403) [p1].nes | No bad/overdump label | `35989672e5c65e3db738f90b305c621ef1cf1184820dd0d2c3a22f9201817368` | PASS |
+| M0176-000030 | Super 4-in-1 (BRC-4) [p1].nes | No bad/overdump label | `96bed62c5a3e454e8b7e45f9629c987124f30333f70e686b6ac61c089d1d5dea` | PASS |
 
 ### M0178 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0178-000001 | Education Computer 32-in-1 (Game Star) [!].nes | No bad/overdump label | `0d494e1174d651a3dc0808eced79357cd9a055685c69af85d191f5202fa5c435` | LOAD_FAIL |
-| M0178-000002 | Education Computer 48-in-1 (Game Star) [!].nes | No bad/overdump label | `44e141e35140a9b4d156f8764a4ae67495f8ef64e738e23e077d143a1ae0c399` | LOAD_FAIL |
+| M0178-000001 | Education Computer 32-in-1 (Game Star) [!].nes | No bad/overdump label | `0d494e1174d651a3dc0808eced79357cd9a055685c69af85d191f5202fa5c435` | PASS |
+| M0178-000002 | Education Computer 48-in-1 (Game Star) [!].nes | No bad/overdump label | `44e141e35140a9b4d156f8764a4ae67495f8ef64e738e23e077d143a1ae0c399` | PASS |
 
 ### M0180 — new inventory
 
@@ -17005,7 +17007,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0186-000001 | Study Box (J) [!].nes | No bad/overdump label | `a1ab96cba2efd69da352f56159c8ef9841a45b04c98f77fa2fe5f5462d30a5ec` | LOAD_FAIL |
+| M0186-000001 | Study Box (J) [!].nes | No bad/overdump label | `a1ab96cba2efd69da352f56159c8ef9841a45b04c98f77fa2fe5f5462d30a5ec` | PASS |
 
 ### M0188 — new inventory
 
@@ -17031,7 +17033,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0203-000003 | 35-in-1 [p1][b1].nes | Bad dump only | `f23395fe7f56f3cba7ac5a4d0c0b5fc1cf9524df339bb3bf126b4679399b4f3d` | GRAPHICS_FAIL |
 | M0203-000004 | 35-in-1 [p1][b2].nes | Bad dump only | `be897b2c993e1066fbd2e81d650b83ab1bd07e59f7b8390879f39ab738af2fb3` | GRAPHICS_FAIL |
 | M0203-000005 | 35-in-1 [p1][b3].nes | Bad dump only | `fc4cd091505bd720a8001ddef76aa58d207c7014c7f837307749e072ea68da35` | GRAPHICS_FAIL |
-| M0203-000006 | 35-in-1 [p1][b4].nes | Bad dump only | `e16a16d83b46cf7a6a73306b586de705dbd8a9afca2b680c6f71c40112f02fc1` | LOAD_FAIL |
+| M0203-000006 | 35-in-1 [p1][b4].nes | Bad dump only | `e16a16d83b46cf7a6a73306b586de705dbd8a9afca2b680c6f71c40112f02fc1` | BAD_ROM |
 | M0203-000007 | 35-in-1 [p1][b5].nes | Bad dump only | `3b2302d2b26f73e58ffcae2dc84d9b19553fd07ed70961a2eacbdcaa612c699a` | GRAPHICS_FAIL |
 | M0203-000008 | 42-in-1 [p1][!].nes | No bad/overdump label | `c4532756dac28462695a96e63f2a34fdfff1ffb45b851004d5d4f3b6fbe23f28` | PASS |
 
@@ -17040,7 +17042,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
 | M0204-000002 | 150-in-1 (Mapper 204) [p1].nes | No bad/overdump label | `569d89fc1881bb50c56e702156161c14e847e2ca522366dc7b452ab854467b88` | PASS |
-| M0204-000003 | 255-in-1 (Mapper 204) [p1].nes | No bad/overdump label | `490fb86e4597d8181600e8a0cd062b5fbe9da9b605bb369170ef108afaa4b44c` | INCONCLUSIVE |
+| M0204-000003 | 255-in-1 (Mapper 204) [p1].nes | No bad/overdump label | `490fb86e4597d8181600e8a0cd062b5fbe9da9b605bb369170ef108afaa4b44c` | HARDWARE_INCOMPATIBLE |
 | M0204-000004 | 4-in-1 (Mapper 204) [p1].nes | No bad/overdump label | `e5a3f0591538100a0b85ecc261ed4da3823cf6c38ce85b872162a573d3a76fee` | PASS |
 | M0204-000005 | 80-in-1 [p1].nes | No bad/overdump label | `a57a84dec340f9e0acea4249d66730c4deb8ad91550cff4edca5cc3d953381aa` | PASS |
 | M0204-000006 | 999-in-1 [p1][!].nes | No bad/overdump label | `07a4a030aa32b07e0e934c3a09a0cf6b48d266623838717a426badfb43c5395d` | PASS |
@@ -17049,65 +17051,65 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0205-000003 | 4-in-1 (K-3131GS, GN-45) [p1][!].nes | No bad/overdump label | `6f79dcc1a53c99d733d0cc5f0f95d2b403cf5259430f97c3a8341eac5f7f2f2e` | INCONCLUSIVE |
-| M0205-000004 | 4-in-1 (K-3131SS, GN-45) [p1][!].nes | No bad/overdump label | `ca5ee49755e0bce413ca81b5473b6a14bb0c431b973c45e4293010678a79aa13` | INCONCLUSIVE |
+| M0205-000003 | 4-in-1 (K-3131GS, GN-45) [p1][!].nes | No bad/overdump label | `6f79dcc1a53c99d733d0cc5f0f95d2b403cf5259430f97c3a8341eac5f7f2f2e` | HARDWARE_INCOMPATIBLE |
+| M0205-000004 | 4-in-1 (K-3131SS, GN-45) [p1][!].nes | No bad/overdump label | `ca5ee49755e0bce413ca81b5473b6a14bb0c431b973c45e4293010678a79aa13` | HARDWARE_INCOMPATIBLE |
 
 ### M0206 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0206-000001 | Babel no Tou (J) (V1.0) (Namcot Collection) [!].nes | No bad/overdump label | `725464d462eaa7b14d15df1423a3f46897340e7ee957d98453622e9a8cd2f33e` | LOAD_FAIL |
-| M0206-000002 | Babel no Tou (J) (V1.0) [!].nes | No bad/overdump label | `ca7a449e3bbb58cc27d1bacbc674bff21a0e9bfac6c2bccb0b38aedc5a6ad283` | LOAD_FAIL |
-| M0206-000003 | Babel no Tou (J) (V1.1) (Namcot Collection) [!].nes | No bad/overdump label | `548c05ab294916fe1306a5f703b6037232ac7db859a667bf999a5b5fed4590a1` | LOAD_FAIL |
-| M0206-000004 | Dragon Buster II - Yami no Fuuin (J) (Namco Museum Archives Vol 2) [!].nes | No bad/overdump label | `80e9b97ceda4862102cb7a70ecfba8fa1fd2a5f5a17b39625b583a0143d20306` | LOAD_FAIL |
-| M0206-000005 | Dragon Buster II - Yami no Fuuin (J) [!].nes | No bad/overdump label | `8704317c8a4595ebe5511fecb16371213252ed1490f74e95af75925cd90df34c` | LOAD_FAIL |
-| M0206-000006 | Dragon Slayer IV - Drasle Family (J) [!].nes | No bad/overdump label | `93eb0f901d4b3d66061c0ee9cae97b58e7a664b9ef6383f20acf264c5495e4f9` | LOAD_FAIL |
-| M0206-000007 | Family Boxing (J) [!].nes | No bad/overdump label | `8800d57d348af3ac48d0d373718cd571e790618652b2fe5f509e0eaf8a8313c9` | LOAD_FAIL |
-| M0206-000008 | Family Circuit (J) (Namcot Collection) [!].nes | No bad/overdump label | `4b034f661dc6bb2e484385e56fc3777d29b815a9950ad7bd472056495cff9139` | LOAD_FAIL |
-| M0206-000009 | Family Circuit (J) [!].nes | No bad/overdump label | `4dfbb8ecda1e2b758cf470252a53a8fbd4990e0d433ca5b0a5aec2df777ec2c2` | LOAD_FAIL |
-| M0206-000010 | Family Jockey (J) (Namcot Collection) [!].nes | No bad/overdump label | `d67afeecc27d6e99da7af2e02fd885f9d771503080366bf16f0f3bb14436a084` | LOAD_FAIL |
-| M0206-000011 | Family Jockey (J) [!].nes | No bad/overdump label | `dfc15e2b835f2acfd555a7c1bb88d9f7350666dc8273b8207fe153e67215c93a` | LOAD_FAIL |
-| M0206-000012 | Family Mahjong (J) (V1.0) [!].nes | No bad/overdump label | `2ef3c3e4f742b724c70564c0c19604fb1e0678b5d32984edda4fd3bd755b5cca` | LOAD_FAIL |
-| M0206-000013 | Family Mahjong (J) (V1.1) [!].nes | No bad/overdump label | `41ffca6fa1a6067ecd0ba9d1cf8938799f84b83b151dde679a65bd57c5210daf` | LOAD_FAIL |
-| M0206-000014 | Family Mahjong II - Shanghai e no Michi (J) [!].nes | No bad/overdump label | `8a071c1c0acf3d3893033ef5cc22cd98a56dedfe48bd50810c14a3ca9a7f10f1` | LOAD_FAIL |
-| M0206-000015 | Family Pinball (J) (Namcot Collection) [!].nes | No bad/overdump label | `a2c34aa252f61efc484594edf40fee07136bb3a7ab5c0887a156b6cb5f17ad4a` | LOAD_FAIL |
-| M0206-000016 | Family Pinball (J) [!].nes | No bad/overdump label | `fc71bd49704abe6aa2dc69832f0197da1b93bd3c9a3c08ad7df22b649de1a483` | LOAD_FAIL |
-| M0206-000017 | Family Tennis (J) [!].nes | No bad/overdump label | `fcda2f7e9e610286ba5845b78d97caa0ebcb54c14f576f6289e2093edd36c8d2` | LOAD_FAIL |
-| M0206-000018 | Famista '89 - Kaimaku Ban!! (J) [!].nes | No bad/overdump label | `c91684a219a51d44036b5a75be6f548635546b313b4c031b20a01eaab1dfe9b3` | LOAD_FAIL |
-| M0206-000019 | Genpei Touma Den - Computer Boardgame (J) [!].nes | No bad/overdump label | `f361a593f0cab08d365ae48c3884d97217b93c0b9f068fe277b32e54f2d66d61` | LOAD_FAIL |
-| M0206-000020 | Jikuu Yuuden - Debias (J) [!].nes | No bad/overdump label | `9f20a4c81dca19afe6bdca115e19e33732792ec4b636423e5cafacf4a608d65d` | LOAD_FAIL |
-| M0206-000021 | Karnov (J) (V1.0) [!].nes | No bad/overdump label | `35dc8db31f150aa3beb4aae9b9e8241d0c23aab6826b527ebb2504c4a95a58b5` | LOAD_FAIL |
-| M0206-000022 | Karnov (J) (V1.1) [!].nes | No bad/overdump label | `41107f43537926e0ad9b47878c385838ae9f93c945d90438ec8ab0daecc6ff8b` | LOAD_FAIL |
-| M0206-000023 | Karnov (U) [!].nes | No bad/overdump label | `0d49c1120fc13ead1efe4429f7cbb4f01b90e2486c66661c46e922dda6dc830a` | LOAD_FAIL |
-| M0206-000024 | Ki no Bouken - The Quest of Ki (J) (Namcot Collection) [!].nes | No bad/overdump label | `525aa1a40a0cf8830125c2dc0a4379ccc41c08b56850719695797b9cfe50157b` | LOAD_FAIL |
-| M0206-000025 | Ki no Bouken - The Quest of Ki (J) [!].nes | No bad/overdump label | `76722a414255659f48f7bed76ad9f80903739545f092e6c5e60f6e6fb88b8a6d` | LOAD_FAIL |
-| M0206-000026 | LaSalle Ishii no Child's Quest (J) [!].nes | No bad/overdump label | `b7f8ac2332d787385e1651fc03ad8d858be2491505bf8be5ab5c379cd1ab97fb` | LOAD_FAIL |
-| M0206-000027 | LaSalle Ishii's KAIZO Quest [p1].nes | No bad/overdump label | `ef7da739d0561e4b9d26a61635d40512b0521b1fde60dc8c498819dfdc64dac6` | LOAD_FAIL |
-| M0206-000028 | Lupin Sansei - Pandora no Isan (J) [!].nes | No bad/overdump label | `bbedc7b8735c8cdbb6f313011df7ca87d520dcedd21a252131641cf4bf77171a` | LOAD_FAIL |
-| M0206-000029 | Mappy-Land (J) (Namco Museum Archives Vol 2) [!].nes | No bad/overdump label | `f381f1f9ad0bb01546e703b66972455997fea8cedd2129a1f714ca3ff2121d62` | LOAD_FAIL |
-| M0206-000030 | Mappy-Land (J) [!].nes | No bad/overdump label | `d12bcda317d22f92f848cfa4f47760e9dafaadf17ddffc4759a9647e9e555ab6` | LOAD_FAIL |
-| M0206-000031 | Metro-Cross (J) (Namcot Collection) [!].nes | No bad/overdump label | `941c3f8ba56c55247ce0b3f4f413cd6ecfbd16c7d5077ae9713af6c5fbd16560` | LOAD_FAIL |
-| M0206-000032 | Metro-Cross (J) [!].nes | No bad/overdump label | `974ad23c1998f17c3d5c7f3232a8d1467207c0d3fbaa55f0503278beab9c4985` | LOAD_FAIL |
-| M0206-000033 | Pro Yakyuu - Family Stadium '87 (J) [!].nes | No bad/overdump label | `9438aa510cfe93d3ca6236dde8b0a444e70939eddab992c86f67370e4583b5a6` | LOAD_FAIL |
-| M0206-000034 | Pro Yakyuu - Family Stadium '88 (J) [!].nes | No bad/overdump label | `613fd1e594cbe4173e3813d9cab4adaa2b720aa93b78c02d4277ea658d232aca` | LOAD_FAIL |
-| M0206-000035 | Pro Yakyuu - Family Stadium (J) [!].nes | No bad/overdump label | `628a9144d2d33e59d3301168d1608d53bf07b6e716ae6888a3fd3a972496463f` | LOAD_FAIL |
-| M0206-000036 | R.B.I. Baseball (U) [!].nes | No bad/overdump label | `233d55cc8dfc3405e3702994f55e09f84f0c2f1c7b424ad6f4a75ba9130e6695` | LOAD_FAIL |
-| M0206-000037 | Ring King (USA).nes | No bad/overdump label | `e4b5989bc51d4c970ce52a6bf50c215a1edf58eba025b3882f97b835b3a6b452` | LOAD_FAIL |
-| M0206-000038 | Sanma no Meitantei (J) [!].nes | No bad/overdump label | `e07c0a6a2142b251f95e2d1be8b379cbe2390ccbbf27cbb9b20b8f9a8e05cf88` | LOAD_FAIL |
-| M0206-000039 | Side Pocket (J) [!].nes | No bad/overdump label | `5954bbe3b716f6a36d3e0279fdb0959af69b214efe37d8367ad676ce9e170f1c` | LOAD_FAIL |
-| M0206-000040 | Sky Kid (J) (Namcot Collection,Namco Museum Archives Vol 1) [!].nes | No bad/overdump label | `405e3e30bf4ea4b1371e914c430fac59f9ea936e97f8001b8667bdaa449b63a5` | LOAD_FAIL |
-| M0206-000041 | Sky Kid (J) (VC) [!].nes | No bad/overdump label | `a29e067b0a0f513f1501b5cf432e9185bf6d65500137cdeec615cbb38c02ab1e` | LOAD_FAIL |
-| M0206-000042 | Sky Kid (J) [!].nes | No bad/overdump label | `0441d82fc542424025fa1fec181e5b5a963fca1b25d331091b26f012bad481a7` | LOAD_FAIL |
-| M0206-000043 | Super Chinese (J) [!].nes | No bad/overdump label | `d621e639f24758b5a67cb262a409a2db25fd1ebdac0aa51ec4a896be7913174b` | LOAD_FAIL |
-| M0206-000044 | Super Xevious - Gump no Nazo (J) (Namco Museum Archives Vol 2) [!].nes | No bad/overdump label | `9bfea55dec32db4a2f9dfb659bfd7d824acff4624c87be3fa51f0f4192845a66` | LOAD_FAIL |
-| M0206-000045 | Super Xevious - Gump no Nazo (J) [!].nes | No bad/overdump label | `6fff9e82a223330e68dfb631227d016d2ece2d237916ef10a592ba09a10379fb` | LOAD_FAIL |
-| M0206-000046 | Tenkaichi Bushi - Keru Naguuru (J) (Namcot Collection) [!].nes | No bad/overdump label | `e7ece758b3f52c9b225c6911394c70eb282babc8be07c16859417543df5c96e7` | LOAD_FAIL |
-| M0206-000047 | Tenkaichi Bushi - Keru Naguuru (J) [!].nes | No bad/overdump label | `d2f3daa866ee3b4c64d41480eb9a1e772a0c42ec43c7e860bc4ceaeabe75cb6c` | LOAD_FAIL |
-| M0206-000048 | Valkyrie no Bouken - Toki no Kagi Densetsu (J) (Namcot Collection) [!].nes | No bad/overdump label | `65813499151842c48f43f560ce91ce074a0fed0de55de6b7d961a81142827efa` | LOAD_FAIL |
-| M0206-000049 | Valkyrie no Bouken - Toki no Kagi Densetsu (J) (VC) [!].nes | No bad/overdump label | `6957e03f72e70da8cee244f5bf3cfefdc4fefa17b29b0c5f08942e9d2a373e4c` | LOAD_FAIL |
-| M0206-000050 | Valkyrie no Bouken - Toki no Kagi Densetsu (J) [!].nes | No bad/overdump label | `ebc7d8a42e374c77770165cca941baaa5cf18933140a516c787e08adba323789` | LOAD_FAIL |
-| M0206-000051 | Wagyan Land (J) (Namcot Collection) [!].nes | No bad/overdump label | `b7a2e96328a0acfb704f8af5fadc94ca651b3211117deae22ba852fcb9b7dc3c` | LOAD_FAIL |
-| M0206-000052 | Wagyan Land (J) [!].nes | No bad/overdump label | `07c321274afbcf72b14b2ce4eb50fe32a72ec3654f12e869bad99d39cd4c5d0d` | LOAD_FAIL |
+| M0206-000001 | Babel no Tou (J) (V1.0) (Namcot Collection) [!].nes | No bad/overdump label | `725464d462eaa7b14d15df1423a3f46897340e7ee957d98453622e9a8cd2f33e` | PASS |
+| M0206-000002 | Babel no Tou (J) (V1.0) [!].nes | No bad/overdump label | `ca7a449e3bbb58cc27d1bacbc674bff21a0e9bfac6c2bccb0b38aedc5a6ad283` | PASS |
+| M0206-000003 | Babel no Tou (J) (V1.1) (Namcot Collection) [!].nes | No bad/overdump label | `548c05ab294916fe1306a5f703b6037232ac7db859a667bf999a5b5fed4590a1` | PASS |
+| M0206-000004 | Dragon Buster II - Yami no Fuuin (J) (Namco Museum Archives Vol 2) [!].nes | No bad/overdump label | `80e9b97ceda4862102cb7a70ecfba8fa1fd2a5f5a17b39625b583a0143d20306` | PASS |
+| M0206-000005 | Dragon Buster II - Yami no Fuuin (J) [!].nes | No bad/overdump label | `8704317c8a4595ebe5511fecb16371213252ed1490f74e95af75925cd90df34c` | PASS |
+| M0206-000006 | Dragon Slayer IV - Drasle Family (J) [!].nes | No bad/overdump label | `93eb0f901d4b3d66061c0ee9cae97b58e7a664b9ef6383f20acf264c5495e4f9` | PASS |
+| M0206-000007 | Family Boxing (J) [!].nes | No bad/overdump label | `8800d57d348af3ac48d0d373718cd571e790618652b2fe5f509e0eaf8a8313c9` | PASS |
+| M0206-000008 | Family Circuit (J) (Namcot Collection) [!].nes | No bad/overdump label | `4b034f661dc6bb2e484385e56fc3777d29b815a9950ad7bd472056495cff9139` | PASS |
+| M0206-000009 | Family Circuit (J) [!].nes | No bad/overdump label | `4dfbb8ecda1e2b758cf470252a53a8fbd4990e0d433ca5b0a5aec2df777ec2c2` | PASS |
+| M0206-000010 | Family Jockey (J) (Namcot Collection) [!].nes | No bad/overdump label | `d67afeecc27d6e99da7af2e02fd885f9d771503080366bf16f0f3bb14436a084` | PASS |
+| M0206-000011 | Family Jockey (J) [!].nes | No bad/overdump label | `dfc15e2b835f2acfd555a7c1bb88d9f7350666dc8273b8207fe153e67215c93a` | PASS |
+| M0206-000012 | Family Mahjong (J) (V1.0) [!].nes | No bad/overdump label | `2ef3c3e4f742b724c70564c0c19604fb1e0678b5d32984edda4fd3bd755b5cca` | PASS |
+| M0206-000013 | Family Mahjong (J) (V1.1) [!].nes | No bad/overdump label | `41ffca6fa1a6067ecd0ba9d1cf8938799f84b83b151dde679a65bd57c5210daf` | PASS |
+| M0206-000014 | Family Mahjong II - Shanghai e no Michi (J) [!].nes | No bad/overdump label | `8a071c1c0acf3d3893033ef5cc22cd98a56dedfe48bd50810c14a3ca9a7f10f1` | PASS |
+| M0206-000015 | Family Pinball (J) (Namcot Collection) [!].nes | No bad/overdump label | `a2c34aa252f61efc484594edf40fee07136bb3a7ab5c0887a156b6cb5f17ad4a` | PASS |
+| M0206-000016 | Family Pinball (J) [!].nes | No bad/overdump label | `fc71bd49704abe6aa2dc69832f0197da1b93bd3c9a3c08ad7df22b649de1a483` | PASS |
+| M0206-000017 | Family Tennis (J) [!].nes | No bad/overdump label | `fcda2f7e9e610286ba5845b78d97caa0ebcb54c14f576f6289e2093edd36c8d2` | PASS |
+| M0206-000018 | Famista '89 - Kaimaku Ban!! (J) [!].nes | No bad/overdump label | `c91684a219a51d44036b5a75be6f548635546b313b4c031b20a01eaab1dfe9b3` | PASS |
+| M0206-000019 | Genpei Touma Den - Computer Boardgame (J) [!].nes | No bad/overdump label | `f361a593f0cab08d365ae48c3884d97217b93c0b9f068fe277b32e54f2d66d61` | PASS |
+| M0206-000020 | Jikuu Yuuden - Debias (J) [!].nes | No bad/overdump label | `9f20a4c81dca19afe6bdca115e19e33732792ec4b636423e5cafacf4a608d65d` | PASS |
+| M0206-000021 | Karnov (J) (V1.0) [!].nes | No bad/overdump label | `35dc8db31f150aa3beb4aae9b9e8241d0c23aab6826b527ebb2504c4a95a58b5` | PASS |
+| M0206-000022 | Karnov (J) (V1.1) [!].nes | No bad/overdump label | `41107f43537926e0ad9b47878c385838ae9f93c945d90438ec8ab0daecc6ff8b` | PASS |
+| M0206-000023 | Karnov (U) [!].nes | No bad/overdump label | `0d49c1120fc13ead1efe4429f7cbb4f01b90e2486c66661c46e922dda6dc830a` | PASS |
+| M0206-000024 | Ki no Bouken - The Quest of Ki (J) (Namcot Collection) [!].nes | No bad/overdump label | `525aa1a40a0cf8830125c2dc0a4379ccc41c08b56850719695797b9cfe50157b` | PASS |
+| M0206-000025 | Ki no Bouken - The Quest of Ki (J) [!].nes | No bad/overdump label | `76722a414255659f48f7bed76ad9f80903739545f092e6c5e60f6e6fb88b8a6d` | PASS |
+| M0206-000026 | LaSalle Ishii no Child's Quest (J) [!].nes | No bad/overdump label | `b7f8ac2332d787385e1651fc03ad8d858be2491505bf8be5ab5c379cd1ab97fb` | PASS |
+| M0206-000027 | LaSalle Ishii's KAIZO Quest [p1].nes | No bad/overdump label | `ef7da739d0561e4b9d26a61635d40512b0521b1fde60dc8c498819dfdc64dac6` | PASS |
+| M0206-000028 | Lupin Sansei - Pandora no Isan (J) [!].nes | No bad/overdump label | `bbedc7b8735c8cdbb6f313011df7ca87d520dcedd21a252131641cf4bf77171a` | PASS |
+| M0206-000029 | Mappy-Land (J) (Namco Museum Archives Vol 2) [!].nes | No bad/overdump label | `f381f1f9ad0bb01546e703b66972455997fea8cedd2129a1f714ca3ff2121d62` | PASS |
+| M0206-000030 | Mappy-Land (J) [!].nes | No bad/overdump label | `d12bcda317d22f92f848cfa4f47760e9dafaadf17ddffc4759a9647e9e555ab6` | PASS |
+| M0206-000031 | Metro-Cross (J) (Namcot Collection) [!].nes | No bad/overdump label | `941c3f8ba56c55247ce0b3f4f413cd6ecfbd16c7d5077ae9713af6c5fbd16560` | PASS |
+| M0206-000032 | Metro-Cross (J) [!].nes | No bad/overdump label | `974ad23c1998f17c3d5c7f3232a8d1467207c0d3fbaa55f0503278beab9c4985` | PASS |
+| M0206-000033 | Pro Yakyuu - Family Stadium '87 (J) [!].nes | No bad/overdump label | `9438aa510cfe93d3ca6236dde8b0a444e70939eddab992c86f67370e4583b5a6` | PASS |
+| M0206-000034 | Pro Yakyuu - Family Stadium '88 (J) [!].nes | No bad/overdump label | `613fd1e594cbe4173e3813d9cab4adaa2b720aa93b78c02d4277ea658d232aca` | PASS |
+| M0206-000035 | Pro Yakyuu - Family Stadium (J) [!].nes | No bad/overdump label | `628a9144d2d33e59d3301168d1608d53bf07b6e716ae6888a3fd3a972496463f` | PASS |
+| M0206-000036 | R.B.I. Baseball (U) [!].nes | No bad/overdump label | `233d55cc8dfc3405e3702994f55e09f84f0c2f1c7b424ad6f4a75ba9130e6695` | PASS |
+| M0206-000037 | Ring King (USA).nes | No bad/overdump label | `e4b5989bc51d4c970ce52a6bf50c215a1edf58eba025b3882f97b835b3a6b452` | PASS |
+| M0206-000038 | Sanma no Meitantei (J) [!].nes | No bad/overdump label | `e07c0a6a2142b251f95e2d1be8b379cbe2390ccbbf27cbb9b20b8f9a8e05cf88` | PASS |
+| M0206-000039 | Side Pocket (J) [!].nes | No bad/overdump label | `5954bbe3b716f6a36d3e0279fdb0959af69b214efe37d8367ad676ce9e170f1c` | PASS |
+| M0206-000040 | Sky Kid (J) (Namcot Collection,Namco Museum Archives Vol 1) [!].nes | No bad/overdump label | `405e3e30bf4ea4b1371e914c430fac59f9ea936e97f8001b8667bdaa449b63a5` | PASS |
+| M0206-000041 | Sky Kid (J) (VC) [!].nes | No bad/overdump label | `a29e067b0a0f513f1501b5cf432e9185bf6d65500137cdeec615cbb38c02ab1e` | PASS |
+| M0206-000042 | Sky Kid (J) [!].nes | No bad/overdump label | `0441d82fc542424025fa1fec181e5b5a963fca1b25d331091b26f012bad481a7` | PASS |
+| M0206-000043 | Super Chinese (J) [!].nes | No bad/overdump label | `d621e639f24758b5a67cb262a409a2db25fd1ebdac0aa51ec4a896be7913174b` | PASS |
+| M0206-000044 | Super Xevious - Gump no Nazo (J) (Namco Museum Archives Vol 2) [!].nes | No bad/overdump label | `9bfea55dec32db4a2f9dfb659bfd7d824acff4624c87be3fa51f0f4192845a66` | PASS |
+| M0206-000045 | Super Xevious - Gump no Nazo (J) [!].nes | No bad/overdump label | `6fff9e82a223330e68dfb631227d016d2ece2d237916ef10a592ba09a10379fb` | PASS |
+| M0206-000046 | Tenkaichi Bushi - Keru Naguuru (J) (Namcot Collection) [!].nes | No bad/overdump label | `e7ece758b3f52c9b225c6911394c70eb282babc8be07c16859417543df5c96e7` | PASS |
+| M0206-000047 | Tenkaichi Bushi - Keru Naguuru (J) [!].nes | No bad/overdump label | `d2f3daa866ee3b4c64d41480eb9a1e772a0c42ec43c7e860bc4ceaeabe75cb6c` | PASS |
+| M0206-000048 | Valkyrie no Bouken - Toki no Kagi Densetsu (J) (Namcot Collection) [!].nes | No bad/overdump label | `65813499151842c48f43f560ce91ce074a0fed0de55de6b7d961a81142827efa` | PASS |
+| M0206-000049 | Valkyrie no Bouken - Toki no Kagi Densetsu (J) (VC) [!].nes | No bad/overdump label | `6957e03f72e70da8cee244f5bf3cfefdc4fefa17b29b0c5f08942e9d2a373e4c` | PASS |
+| M0206-000050 | Valkyrie no Bouken - Toki no Kagi Densetsu (J) [!].nes | No bad/overdump label | `ebc7d8a42e374c77770165cca941baaa5cf18933140a516c787e08adba323789` | PASS |
+| M0206-000051 | Wagyan Land (J) (Namcot Collection) [!].nes | No bad/overdump label | `b7a2e96328a0acfb704f8af5fadc94ca651b3211117deae22ba852fcb9b7dc3c` | PASS |
+| M0206-000052 | Wagyan Land (J) [!].nes | No bad/overdump label | `07c321274afbcf72b14b2ce4eb50fe32a72ec3654f12e869bad99d39cd4c5d0d` | PASS |
 
 ### M0207 — new inventory
 
@@ -17148,23 +17150,23 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0212-000001 | 100-in-1 (MG109) [p1][!].nes | No bad/overdump label | `60cf5f81ebd0192a0bedfb87fc317fcb6d34f920a7339ebe79b1644f1e6844f4` | LOAD_FAIL |
-| M0212-000002 | 10000000-in-1 [p1][!].nes | No bad/overdump label | `aa5ea08e32bf5fac93c239bd2904eaafc5f4f11993999a7af0f2986e87a3f8ed` | LOAD_FAIL |
-| M0212-000003 | 150-in-1 (Anim Splash, no rev)[p1][!].nes | No bad/overdump label | `1e0a6b2a356791e264058abce528939c96ad6e405a7f9eef3dd733ca6a39aac6` | LOAD_FAIL |
-| M0212-000004 | 1993 Super HIK 300-in-1 (Anim Splash, protected, no rev)[p1][!].nes | No bad/overdump label | `785e2ad371031b532887f002886ec1ffd3949eb55cfd425f960c66e51ab2fbf7` | LOAD_FAIL |
-| M0212-000005 | 1997-in-1 (Anim Splash, no rev)[p1][!].nes | No bad/overdump label | `4104bbe28d2255ceb7c45af79e365555ef178836d76a8aae140581571f74b3ef` | LOAD_FAIL |
-| M0212-000006 | 1997-in-1 [p1][!].nes | No bad/overdump label | `d11a119325c97586799d53db243340fb29867c4694dee65f7d7d8bdef8fc8a80` | LOAD_FAIL |
-| M0212-000007 | 200-in-1 (Unchained Melody)[p1][!].nes | No bad/overdump label | `a2742eb341254e7ad099c99c71eab8aaa92226bb2cb5f2856048972d617edbd7` | LOAD_FAIL |
-| M0212-000008 | 50-in-1 [p1].nes | No bad/overdump label | `3933ab7a617972dbdf080addcdf7580b8bbef38662dc565336e5a94de53b91f8` | LOAD_FAIL |
-| M0212-000009 | 66-in-1 (Mapper 212) [p1].nes | No bad/overdump label | `d38f00e1864f638b2eee78655334f5bdc16f81a2b75948c696784f7ac6f07c21` | LOAD_FAIL |
-| M0212-000010 | 83-in-1 [p1].nes | No bad/overdump label | `831979d885c249200dc1bd64734aac04de9650e62fab98c0eca1246851c4b146` | LOAD_FAIL |
-| M0212-000011 | 9999-in-1 (Anim Splash, rev 12)[p2][!].nes | No bad/overdump label | `6e22e529672fb03867259f9e5a4ca9c7e4b797da4616d2f895dc6cb7ac6081de` | LOAD_FAIL |
-| M0212-000012 | 9999-in-1 (Anim Splash, rev 13)[p1][!].nes | No bad/overdump label | `5cd1d2308336046ea60ebdc2e3f2b18b57ce2ce621b039717076f753cee310c1` | LOAD_FAIL |
-| M0212-000013 | 9999-in-1 [p1][!].nes | No bad/overdump label | `9fce49cf3bb42b082e58338b4ce234b21fad8368dcedfdb3e8179e2eabbf1eda` | LOAD_FAIL |
-| M0212-000014 | 9999-in-1 [p2][!].nes | No bad/overdump label | `eb07ec6506ec1cbd3914fd449ce9d9b08f9dc46a885c473aa168e74d54a0434a` | LOAD_FAIL |
-| M0212-000015 | 9999999-in-1 (Static Splash, rev 10)[p1].nes | No bad/overdump label | `d9e513b7b5cd42da22f465ba6414cf5d36f657c93f72a382a982284c3985027c` | LOAD_FAIL |
-| M0212-000016 | 9999999-in-1 [p1].nes | No bad/overdump label | `7aa9646592f9079dd6a3ee034ad49240f0a3140d9b948dfdd72812ab18a1974b` | LOAD_FAIL |
-| M0212-000017 | Super HIK 300-in-1 1994 [p1][!].nes | No bad/overdump label | `aa46b78527c6cdb6127129138d647e9b141051fc6c0eac7268d9686f97386f6b` | LOAD_FAIL |
+| M0212-000001 | 100-in-1 (MG109) [p1][!].nes | No bad/overdump label | `60cf5f81ebd0192a0bedfb87fc317fcb6d34f920a7339ebe79b1644f1e6844f4` | PASS |
+| M0212-000002 | 10000000-in-1 [p1][!].nes | No bad/overdump label | `aa5ea08e32bf5fac93c239bd2904eaafc5f4f11993999a7af0f2986e87a3f8ed` | PASS |
+| M0212-000003 | 150-in-1 (Anim Splash, no rev)[p1][!].nes | No bad/overdump label | `1e0a6b2a356791e264058abce528939c96ad6e405a7f9eef3dd733ca6a39aac6` | PASS |
+| M0212-000004 | 1993 Super HIK 300-in-1 (Anim Splash, protected, no rev)[p1][!].nes | No bad/overdump label | `785e2ad371031b532887f002886ec1ffd3949eb55cfd425f960c66e51ab2fbf7` | PASS |
+| M0212-000005 | 1997-in-1 (Anim Splash, no rev)[p1][!].nes | No bad/overdump label | `4104bbe28d2255ceb7c45af79e365555ef178836d76a8aae140581571f74b3ef` | PASS |
+| M0212-000006 | 1997-in-1 [p1][!].nes | No bad/overdump label | `d11a119325c97586799d53db243340fb29867c4694dee65f7d7d8bdef8fc8a80` | PASS |
+| M0212-000007 | 200-in-1 (Unchained Melody)[p1][!].nes | No bad/overdump label | `a2742eb341254e7ad099c99c71eab8aaa92226bb2cb5f2856048972d617edbd7` | PASS |
+| M0212-000008 | 50-in-1 [p1].nes | No bad/overdump label | `3933ab7a617972dbdf080addcdf7580b8bbef38662dc565336e5a94de53b91f8` | PASS |
+| M0212-000009 | 66-in-1 (Mapper 212) [p1].nes | No bad/overdump label | `d38f00e1864f638b2eee78655334f5bdc16f81a2b75948c696784f7ac6f07c21` | PASS |
+| M0212-000010 | 83-in-1 [p1].nes | No bad/overdump label | `831979d885c249200dc1bd64734aac04de9650e62fab98c0eca1246851c4b146` | PASS |
+| M0212-000011 | 9999-in-1 (Anim Splash, rev 12)[p2][!].nes | No bad/overdump label | `6e22e529672fb03867259f9e5a4ca9c7e4b797da4616d2f895dc6cb7ac6081de` | PASS |
+| M0212-000012 | 9999-in-1 (Anim Splash, rev 13)[p1][!].nes | No bad/overdump label | `5cd1d2308336046ea60ebdc2e3f2b18b57ce2ce621b039717076f753cee310c1` | PASS |
+| M0212-000013 | 9999-in-1 [p1][!].nes | No bad/overdump label | `9fce49cf3bb42b082e58338b4ce234b21fad8368dcedfdb3e8179e2eabbf1eda` | PASS |
+| M0212-000014 | 9999-in-1 [p2][!].nes | No bad/overdump label | `eb07ec6506ec1cbd3914fd449ce9d9b08f9dc46a885c473aa168e74d54a0434a` | PASS |
+| M0212-000015 | 9999999-in-1 (Static Splash, rev 10)[p1].nes | No bad/overdump label | `d9e513b7b5cd42da22f465ba6414cf5d36f657c93f72a382a982284c3985027c` | PASS |
+| M0212-000016 | 9999999-in-1 [p1].nes | No bad/overdump label | `7aa9646592f9079dd6a3ee034ad49240f0a3140d9b948dfdd72812ab18a1974b` | PASS |
+| M0212-000017 | Super HIK 300-in-1 1994 [p1][!].nes | No bad/overdump label | `aa46b78527c6cdb6127129138d647e9b141051fc6c0eac7268d9686f97386f6b` | PASS |
 
 ### M0213 — new inventory
 
@@ -17176,7 +17178,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0214-000001 | Super Gun 20-in-1 [p1][!].nes | No bad/overdump label | `ad32af817fcb829536cdc6d3103b065318a07c0b6128d317be87bc4baca620aa` | LOAD_FAIL |
+| M0214-000001 | Super Gun 20-in-1 [p1][!].nes | No bad/overdump label | `ad32af817fcb829536cdc6d3103b065318a07c0b6128d317be87bc4baca620aa` | PASS |
 
 ### M0215 — new inventory
 
@@ -17192,42 +17194,42 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0217-000001 | 2000-in-1 (No splash, no rev, Alt mapper)[p1][!].nes | No bad/overdump label | `50d5fb1157333ad645cc57e5d19d5024cf40e042f8aab2789bbc2764fc6996f5` | LOAD_FAIL |
-| M0217-000002 | 500-in-1 (Anim Splash, no rev, Alt Mapper)[p1][!].nes | No bad/overdump label | `ff0816863fd1a78a950aeaf5253da9fd9058e705fbaeffd25917df8b2f7f3ee9` | LOAD_FAIL |
-| M0217-000003 | 500-in-1 (Static Splash, no rev, Alt Mapper)[p1][!].nes | No bad/overdump label | `efc49788b04f601516841ef3575be6d6efe88a9d83654140c6b22ee6fd332932` | LOAD_FAIL |
-| M0217-000004 | 9999999-in-1 (Static Splash, no rev, Alt Mapper)[p1][!].nes | No bad/overdump label | `671311cea20bb9ba3942c16e11bfa3f8362791c0aa3817839f49e6a0ed30d004` | LOAD_FAIL |
-| M0217-000005 | Golden Card 6-in-1 (Unl) [!].nes | No bad/overdump label | `3ac233b4dfe5f51837c0d855135b5130c97c818441e46d6687b1645d532f7a23` | LOAD_FAIL |
+| M0217-000001 | 2000-in-1 (No splash, no rev, Alt mapper)[p1][!].nes | No bad/overdump label | `50d5fb1157333ad645cc57e5d19d5024cf40e042f8aab2789bbc2764fc6996f5` | PASS |
+| M0217-000002 | 500-in-1 (Anim Splash, no rev, Alt Mapper)[p1][!].nes | No bad/overdump label | `ff0816863fd1a78a950aeaf5253da9fd9058e705fbaeffd25917df8b2f7f3ee9` | PASS |
+| M0217-000003 | 500-in-1 (Static Splash, no rev, Alt Mapper)[p1][!].nes | No bad/overdump label | `efc49788b04f601516841ef3575be6d6efe88a9d83654140c6b22ee6fd332932` | PASS |
+| M0217-000004 | 9999999-in-1 (Static Splash, no rev, Alt Mapper)[p1][!].nes | No bad/overdump label | `671311cea20bb9ba3942c16e11bfa3f8362791c0aa3817839f49e6a0ed30d004` | PASS |
+| M0217-000005 | Golden Card 6-in-1 (Unl) [!].nes | No bad/overdump label | `3ac233b4dfe5f51837c0d855135b5130c97c818441e46d6687b1645d532f7a23` | HARDWARE_INCOMPATIBLE |
 
 ### M0218 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0218-000001 | Magic Floor by Martin Korth (2012) (PC10 Version) (PD) [a1].nes | No bad/overdump label | `08ccb37ca8843168bd9d739e0961af3fdaf18b5eae6c31f3b2641bd22dff8cbb` | LOAD_FAIL |
-| M0218-000002 | Magic Floor by Martin Korth (2012) (PC10 Version) (PD).nes | No bad/overdump label | `ad62b74460d06cb82e9b6bca78f996896240ed0ca05df04c736bc27a45c6f8ba` | LOAD_FAIL |
+| M0218-000001 | Magic Floor by Martin Korth (2012) (PC10 Version) (PD) [a1].nes | No bad/overdump label | `08ccb37ca8843168bd9d739e0961af3fdaf18b5eae6c31f3b2641bd22dff8cbb` | PASS |
+| M0218-000002 | Magic Floor by Martin Korth (2012) (PC10 Version) (PD).nes | No bad/overdump label | `ad62b74460d06cb82e9b6bca78f996896240ed0ca05df04c736bc27a45c6f8ba` | PASS |
 
 ### M0219 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0219-000001 | Super 1997 4-in-1 [p1].nes | No bad/overdump label | `3cd84b4636dae201b1eaba34853df289e799672dc1a1afba85a0c143093edf01` | LOAD_FAIL |
-| M0219-000002 | Toy Story (Asia) (En) (Pirate).nes | No bad/overdump label | `8990e80f9df690fd1633d6ceea87dc1adf27b4ec66991a42c18bdddba956b062` | LOAD_FAIL |
+| M0219-000001 | Super 1997 4-in-1 [p1].nes | No bad/overdump label | `3cd84b4636dae201b1eaba34853df289e799672dc1a1afba85a0c143093edf01` | PASS |
+| M0219-000002 | Toy Story (Asia) (En) (Pirate).nes | No bad/overdump label | `8990e80f9df690fd1633d6ceea87dc1adf27b4ec66991a42c18bdddba956b062` | PASS |
 
 ### M0220 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0220-000001 | 2-in-1 - Street Dance + Hit Mouse (Unl) [!].nes | No bad/overdump label | `3e9de7c02f152c52da5fe28daa4958ef1c6af99dd492f0d0a6563237dd9a0587` | LOAD_FAIL |
+| M0220-000001 | 2-in-1 - Street Dance + Hit Mouse (Unl) [!].nes | No bad/overdump label | `3e9de7c02f152c52da5fe28daa4958ef1c6af99dd492f0d0a6563237dd9a0587` | HARDWARE_INCOMPATIBLE |
 
 ### M0221 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0221-000001 | 1000-in-1 (JPx72) [p1][!].nes | No bad/overdump label | `b2e9208f113486b43e3dadc06a2d6cd4185c28c27b8a81856bf77fe7ab1d0af2` | LOAD_FAIL |
-| M0221-000002 | 320-in-1 [p1][!].nes | No bad/overdump label | `3b481fbba8c1dadc0f79ca94ff4a742983efc75601070f325587e22d2a7768f2` | LOAD_FAIL |
-| M0221-000003 | 400-in-1 [p1][!].nes | No bad/overdump label | `1f44f9aa17800006c775dadd35e20e81ba6d4f7dc8342995d2b5adb27174a693` | LOAD_FAIL |
-| M0221-000004 | 5000000-in-1 (JPx72) [p1][!].nes | No bad/overdump label | `33af3bc1043cb64bc7b1c56ba54ad7bae54fc01232ad0c7e5c95c55ff8080df8` | LOAD_FAIL |
-| M0221-000005 | 700-in-1 [p1][!].nes | No bad/overdump label | `7ea683081e1809677ee6c919694b4539adaa46c356d3a24a46adeb2f8658dc82` | LOAD_FAIL |
-| M0221-000006 | 800-in-1 (Unl) [p1].nes | No bad/overdump label | `244f56e1fab6bb37e71a35a318f14c84ec25338c08fb39dff72477a95192b038` | LOAD_FAIL |
+| M0221-000001 | 1000-in-1 (JPx72) [p1][!].nes | No bad/overdump label | `b2e9208f113486b43e3dadc06a2d6cd4185c28c27b8a81856bf77fe7ab1d0af2` | PASS |
+| M0221-000002 | 320-in-1 [p1][!].nes | No bad/overdump label | `3b481fbba8c1dadc0f79ca94ff4a742983efc75601070f325587e22d2a7768f2` | PASS |
+| M0221-000003 | 400-in-1 [p1][!].nes | No bad/overdump label | `1f44f9aa17800006c775dadd35e20e81ba6d4f7dc8342995d2b5adb27174a693` | PASS |
+| M0221-000004 | 5000000-in-1 (JPx72) [p1][!].nes | No bad/overdump label | `33af3bc1043cb64bc7b1c56ba54ad7bae54fc01232ad0c7e5c95c55ff8080df8` | PASS |
+| M0221-000005 | 700-in-1 [p1][!].nes | No bad/overdump label | `7ea683081e1809677ee6c919694b4539adaa46c356d3a24a46adeb2f8658dc82` | PASS |
+| M0221-000006 | 800-in-1 (Unl) [p1].nes | No bad/overdump label | `244f56e1fab6bb37e71a35a318f14c84ec25338c08fb39dff72477a95192b038` | PASS |
 
 ### M0225 — new inventory
 
@@ -17281,7 +17283,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0235-000001 | 260-in-1 [p1][!].nes | No bad/overdump label | `9006bc5c0d6f206917ebd8cb17c1feb0c2e0a55c0cb0be1b1a4072746a80ae91` | LOAD_FAIL |
+| M0235-000001 | 260-in-1 [p1][!].nes | No bad/overdump label | `9006bc5c0d6f206917ebd8cb17c1feb0c2e0a55c0cb0be1b1a4072746a80ae91` | PASS |
 | M0235-000002 | 260-in-1 [p1][b1].nes | Bad dump only | `3696154422a36eb56e962e8cb981feb9569beea7337c3b3f53dd3ef525b6de20` | PASS |
 
 ### M0241 — new inventory
@@ -17304,69 +17306,69 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0243-000005 | 2-in-1 - Cosmo Cop + Cyber Monster (Sachen) [!].nes | No bad/overdump label | `3ad6388994d89b8d42f93a79f2942161373dadb363f0bab69b3004ebd2b720e9` | GRAPHICS_FAIL |
-| M0243-000006 | 2-in-1 - Tough Cop + Super Tough Cop (Sachen) [!].nes | No bad/overdump label | `b2bd3ac6a86ccf7fe4b0a4fcfcc2e75afe9b3df36da8daab9711cebf84f2d1ab` | GRAPHICS_FAIL |
-| M0243-000007 | Poker III 5-in-1 (Sachen) [!]_1.nes | No bad/overdump label | `27007bb372a6b8c831e710bb2858d4bae4e4d86b3d05c3510f0ff011c697898f` | GRAPHICS_FAIL |
+| M0243-000005 | 2-in-1 - Cosmo Cop + Cyber Monster (Sachen) [!].nes | No bad/overdump label | `3ad6388994d89b8d42f93a79f2942161373dadb363f0bab69b3004ebd2b720e9` | HARDWARE_INCOMPATIBLE |
+| M0243-000006 | 2-in-1 - Tough Cop + Super Tough Cop (Sachen) [!].nes | No bad/overdump label | `b2bd3ac6a86ccf7fe4b0a4fcfcc2e75afe9b3df36da8daab9711cebf84f2d1ab` | HARDWARE_INCOMPATIBLE |
+| M0243-000007 | Poker III 5-in-1 (Sachen) [!]_1.nes | No bad/overdump label | `27007bb372a6b8c831e710bb2858d4bae4e4d86b3d05c3510f0ff011c697898f` | HARDWARE_INCOMPATIBLE |
 
 ### M0251 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0251-000002 | Super 8-in-1 Fighting.nes | No bad/overdump label | `bde6bba6f1f937d12493b55226a7b07e38e283dbd382e5a3cbc84900193df949` | INCONCLUSIVE |
+| M0251-000002 | Super 8-in-1 Fighting.nes | No bad/overdump label | `bde6bba6f1f937d12493b55226a7b07e38e283dbd382e5a3cbc84900193df949` | HARDWARE_INCOMPATIBLE |
 
 ### M0256 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0256-000001 | 200 in 1 Retro TV Game (VT02).nes | No bad/overdump label | `a5b8cc46b78d47f44948df253c9c835ee28b5149f5f4ac74c1aa21b83bc176fa` | LOAD_FAIL |
-| M0256-000002 | Monkey King (China) (En) (Aftermarket) (Unl).nes | No bad/overdump label | `720700a0380d55d19d5d54588838029fc4a2c79b133fdec9fa465ba7fd35b960` | LOAD_FAIL |
+| M0256-000001 | 200 in 1 Retro TV Game (VT02).nes | No bad/overdump label | `a5b8cc46b78d47f44948df253c9c835ee28b5149f5f4ac74c1aa21b83bc176fa` | HARDWARE_INCOMPATIBLE |
+| M0256-000002 | Monkey King (China) (En) (Aftermarket) (Unl).nes | No bad/overdump label | `720700a0380d55d19d5d54588838029fc4a2c79b133fdec9fa465ba7fd35b960` | HARDWARE_INCOMPATIBLE |
 
 ### M0268 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0268-000001 | Kirakira Star Night DX (U) (PD).nes | No bad/overdump label | `f4eb83f3ee1d942279b6d5638f2d3898085446a6dbb0fec8e9998e7621479260` | LOAD_FAIL |
+| M0268-000001 | Kirakira Star Night DX (U) (PD).nes | No bad/overdump label | `f4eb83f3ee1d942279b6d5638f2d3898085446a6dbb0fec8e9998e7621479260` | PASS |
 
 ### M0355 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0355-000001 | 3D Block (Asia) (En) (Hwang Shinwei) (Unl).nes | No bad/overdump label | `f5c7cff5cf49feb15c6fa07a3f21d63f793f726c732ce81c9146af37e1c17152` | LOAD_FAIL |
+| M0355-000001 | 3D Block (Asia) (En) (Hwang Shinwei) (Unl).nes | No bad/overdump label | `f5c7cff5cf49feb15c6fa07a3f21d63f793f726c732ce81c9146af37e1c17152` | PASS |
 
 ### M0369 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0369-000001 | Super Mario Bros Party 6-in-1 (Unl).nes | No bad/overdump label | `aba90882830d036b2a32bae79c33a4135c761a9c9a8c62efdb13acf73cd43e1a` | LOAD_FAIL |
+| M0369-000001 | Super Mario Bros Party 6-in-1 (Unl).nes | No bad/overdump label | `aba90882830d036b2a32bae79c33a4135c761a9c9a8c62efdb13acf73cd43e1a` | PASS |
 
 ### M0400 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0400-000001 | 8-bit Xmas 2017 (PD).nes | No bad/overdump label | `6f78adef84902d9d0adf476a7c67645e1464ee3e04e4bd05550e8c28938deae5` | LOAD_FAIL |
+| M0400-000001 | 8-bit Xmas 2017 (PD).nes | No bad/overdump label | `6f78adef84902d9d0adf476a7c67645e1464ee3e04e4bd05550e8c28938deae5` | PASS |
 
 ### M0547 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0547-000001 | Idemitsu - Space College - Kikenbutsu no Yasashii Butsuri to Kagaku (J) [!].nes | No bad/overdump label | `2eebb924af62409cd8eac1724f4777a55f6912101e9ea9faf5637480f1d0dae6` | LOAD_FAIL |
-| M0547-000002 | NHK Gakuen - Space School - Sansu 5 Nen (Jou) (J) [!].nes | No bad/overdump label | `46bdf8ba5192484dba764109f1a992d9cab3d48773a9ab76470ea76cc6253830` | LOAD_FAIL |
-| M0547-000003 | NHK Gakuen - Space School - Sansu 6 Nen (Ge) (J).nes | No bad/overdump label | `dccfe53e7d30c86c3263c9cf24f926e1ace59ce24cc34ba6832f7b61798f4c76` | LOAD_FAIL |
-| M0547-000004 | NHK Gakuen - Space School - Sansu 6 Nen (Jou) (J).nes | No bad/overdump label | `81e14e90ad0809699b653b101d5fffeb41fddb4e3b50ac7ffd29f9969424abb4` | LOAD_FAIL |
+| M0547-000001 | Idemitsu - Space College - Kikenbutsu no Yasashii Butsuri to Kagaku (J) [!].nes | No bad/overdump label | `2eebb924af62409cd8eac1724f4777a55f6912101e9ea9faf5637480f1d0dae6` | PASS |
+| M0547-000002 | NHK Gakuen - Space School - Sansu 5 Nen (Jou) (J) [!].nes | No bad/overdump label | `46bdf8ba5192484dba764109f1a992d9cab3d48773a9ab76470ea76cc6253830` | PASS |
+| M0547-000003 | NHK Gakuen - Space School - Sansu 6 Nen (Ge) (J).nes | No bad/overdump label | `dccfe53e7d30c86c3263c9cf24f926e1ace59ce24cc34ba6832f7b61798f4c76` | PASS |
+| M0547-000004 | NHK Gakuen - Space School - Sansu 6 Nen (Jou) (J).nes | No bad/overdump label | `81e14e90ad0809699b653b101d5fffeb41fddb4e3b50ac7ffd29f9969424abb4` | PASS |
 
 ### M0555 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M0555-000001 | Nintendo Campus Challenge 1991 (U) [b1].nes | Bad dump only | `ef84049ce8ff2cab27b646d1ec543fa36ab347d7c8c1fcac0ab553cd2e883e6e` | LOAD_FAIL |
+| M0555-000001 | Nintendo Campus Challenge 1991 (U) [b1].nes | Bad dump only | `ef84049ce8ff2cab27b646d1ec543fa36ab347d7c8c1fcac0ab553cd2e883e6e` | PASS |
 
 ### M3870 — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| M3870-000001 | Super Tilt Bro. (PAL) (Network) (Prototype 1) (PD).nes | No bad/overdump label | `00c624d0644a4f192dbd784e380bef726d64b20090e99a87da087e8e88782ad8` | LOAD_FAIL |
-| M3870-000002 | Super Tilt Bro. (PAL) (Network) (Prototype 2) (PD).nes | No bad/overdump label | `34ecb7252f839729e47b75a5f34e24ec35d770d77979d45a3c7c629d1b444459` | LOAD_FAIL |
-| M3870-000003 | Super Tilt Bro. (PAL) (Network) (Prototype 3) (PD).nes | No bad/overdump label | `e49a493b1c5de84d1b21d4b751178e313ff0514c3970e22d039ba948584a1f9f` | LOAD_FAIL |
+| M3870-000001 | Super Tilt Bro. (PAL) (Network) (Prototype 1) (PD).nes | No bad/overdump label | `00c624d0644a4f192dbd784e380bef726d64b20090e99a87da087e8e88782ad8` | PASS |
+| M3870-000002 | Super Tilt Bro. (PAL) (Network) (Prototype 2) (PD).nes | No bad/overdump label | `34ecb7252f839729e47b75a5f34e24ec35d770d77979d45a3c7c629d1b444459` | PASS |
+| M3870-000003 | Super Tilt Bro. (PAL) (Network) (Prototype 3) (PD).nes | No bad/overdump label | `e49a493b1c5de84d1b21d4b751178e313ff0514c3970e22d039ba948584a1f9f` | PASS |
 
 ### SFDS — new inventory
 
@@ -17389,8 +17391,8 @@ These 5,120 identities were originally imported without testing. Each value belo
 | SFDS-000015 | All Night Nippon Super Mario Bros. (English Translated by Psyklax).fds | No bad/overdump label | `ee75a4215734abe9593d1c5e85d2e0665ab96ada4c0d5c01f96caf59eedc1fa2` | PASS |
 | SFDS-000016 | All Night Nippon Super Mario Brothers (Japan) (Promotion Cart).fds | No bad/overdump label | `a762d0a90d16c84b5f2b014816b37675cf5115320be7e815effbb64d91b2014d` | PASS |
 | SFDS-000017 | Ao no Senritsu (JP).fds | No bad/overdump label | `c9581f0f123754a346dcdb55bdeabbecb52c665b8e7aa9c47de400cc51066aff` | PASS |
-| SFDS-000018 | Apple Town Monogatari - Little Computer People (JP).fds | No bad/overdump label | `de2d85e94e11dd5df0f6bc8e7eea925667a40ce8e689d10c12ce9f609d9462e2` | INCONCLUSIVE |
-| SFDS-000019 | Apple Town Monogatari - Little Computer People (Japan).fds | No bad/overdump label | `99dc425b21606c3f65d8bc6e0a5d5a61e1b260038ed17335d2d4bb14d0275b04` | INCONCLUSIVE |
+| SFDS-000018 | Apple Town Monogatari - Little Computer People (JP).fds | No bad/overdump label | `de2d85e94e11dd5df0f6bc8e7eea925667a40ce8e689d10c12ce9f609d9462e2` | PASS |
+| SFDS-000019 | Apple Town Monogatari - Little Computer People (Japan).fds | No bad/overdump label | `99dc425b21606c3f65d8bc6e0a5d5a61e1b260038ed17335d2d4bb14d0275b04` | PASS |
 | SFDS-000020 | Armana no Kiseki (Japan).fds | No bad/overdump label | `6418b273ca6c0320f5f49f720cc3bf417fd3fc3cc884313a32ce1230112e092f` | PASS |
 | SFDS-000021 | Arumana no Kiseki (English Translated, Rev A, by DvD Translations).fds | No bad/overdump label | `5c97d163bb58cad5a6d73ea1a973cbcf82f473075e1d2e0a59ba01e715ed1ffb` | PASS |
 | SFDS-000022 | Aspic - Mahebiou no Noroi (English Translated by BlackPaladin).fds | No bad/overdump label | `de4c3affe3b79e3a59b95e1cc23e3a86cb29f37fbe4dbf5a708358c2e0196f4c` | PASS |
@@ -17546,16 +17548,16 @@ These 5,120 identities were originally imported without testing. Each value belo
 | SFDS-000172 | Fire Rock (JP).fds | No bad/overdump label | `3697e426892accdb641db3112ebf610767d077d3f03c7d97b8a641945cc57606` | PASS |
 | SFDS-000173 | Fire Rock (Japan).fds | No bad/overdump label | `886ee93c02f048c89b4efcd94ecac3e587ff5e41b30c3aad2337d09c9e83a322` | PASS |
 | SFDS-000174 | Fruits Mahjong 1 (Disk 1 - Mahjong Game Hontai - JP).fds | No bad/overdump label | `1404303605b01e1747b109ecd345f9e5e94b598f56988c0d131e9dfba5878fe5` | PASS |
-| SFDS-000175 | Fruits Mahjong 1 (Disk 2 - Dai H Taikai - JP).fds | No bad/overdump label | `767c1f92a440024063e8c2336b503c9b386e02a7077bb9cc7a0b087d929b3651` | INCONCLUSIVE |
+| SFDS-000175 | Fruits Mahjong 1 (Disk 2 - Dai H Taikai - JP).fds | No bad/overdump label | `767c1f92a440024063e8c2336b503c9b386e02a7077bb9cc7a0b087d929b3651` | PASS |
 | SFDS-000176 | Fruits Mahjong 1 Disk #1 - Dai H Taikai (Japan) (Unl).fds | No bad/overdump label | `e06932b0d08211845b0fe992d10fc0e09b91e051f7e4be7f2b41d5edcb05dc76` | PASS |
-| SFDS-000177 | Fruits Mahjong 2 (Disk 1 - Tokimeki Gals - JP).fds | No bad/overdump label | `08a8c4ad86914f0b287522c8be4e2c2d74f01033217f5e5d84d3cc1148698a14` | INCONCLUSIVE |
-| SFDS-000178 | Fruits Mahjong 2 (Disk 2 - Yonin to Dai H Taikai - JP).fds | No bad/overdump label | `b35b61335f432790cc4f8af836fc1b301794ab7bf599f5a9b36e36d92eeb38ec` | INCONCLUSIVE |
-| SFDS-000179 | Fruits Mahjong 3 (Disk 1 - Yonin no Tenshi Tachi - JP).fds | No bad/overdump label | `79ca74e4c3c210beaccc6193c1df4b711acd9fd08fcb38e953645dcdf1a59b49` | INCONCLUSIVE |
-| SFDS-000180 | Fruits Mahjong 3 (Disk 2 - Tottemo H na Gogo - JP).fds | No bad/overdump label | `2060f2896851ede4213d9ed4d6b42a233f61b87074441a9e315cf29407abe5f6` | INCONCLUSIVE |
+| SFDS-000177 | Fruits Mahjong 2 (Disk 1 - Tokimeki Gals - JP).fds | No bad/overdump label | `08a8c4ad86914f0b287522c8be4e2c2d74f01033217f5e5d84d3cc1148698a14` | PASS |
+| SFDS-000178 | Fruits Mahjong 2 (Disk 2 - Yonin to Dai H Taikai - JP).fds | No bad/overdump label | `b35b61335f432790cc4f8af836fc1b301794ab7bf599f5a9b36e36d92eeb38ec` | PASS |
+| SFDS-000179 | Fruits Mahjong 3 (Disk 1 - Yonin no Tenshi Tachi - JP).fds | No bad/overdump label | `79ca74e4c3c210beaccc6193c1df4b711acd9fd08fcb38e953645dcdf1a59b49` | PASS |
+| SFDS-000180 | Fruits Mahjong 3 (Disk 2 - Tottemo H na Gogo - JP).fds | No bad/overdump label | `2060f2896851ede4213d9ed4d6b42a233f61b87074441a9e315cf29407abe5f6` | PASS |
 | SFDS-000181 | Fruits Mahjong 3 Disk #4 - Yonin no Tenshi Tachi (Japan) (Unl).fds | No bad/overdump label | `16c96ebc5ba397c46d35482be4cd0e2954d83749727d04627e4bdffe8c1cc191` | PASS |
 | SFDS-000182 | Fruits Mahjong 3 Disk #5 - Tottemo H na Gogo (Japan) (Unl).fds | No bad/overdump label | `96187aaafe048b5d7b35307c292b3c364677e0d7c059aaa64c3bbc5ce3883415` | PASS |
-| SFDS-000183 | Fruits Mahjong 4 (Disk 1 - Bishoujo Connection - JP).fds | No bad/overdump label | `fbfcc2b5774eefb6e5138cee0d54245c903ea1d18d9cbabeae5f5cf40a234b21` | INCONCLUSIVE |
-| SFDS-000184 | Fruits Mahjong 4 (Disk 2 - Daitan H na Hirusagari - JP).fds | No bad/overdump label | `ea3fbc5ffabe992d92d9a6be0c1a489f41628b385b14c69dd7c8466e30d2d6f8` | INCONCLUSIVE |
+| SFDS-000183 | Fruits Mahjong 4 (Disk 1 - Bishoujo Connection - JP).fds | No bad/overdump label | `fbfcc2b5774eefb6e5138cee0d54245c903ea1d18d9cbabeae5f5cf40a234b21` | PASS |
+| SFDS-000184 | Fruits Mahjong 4 (Disk 2 - Daitan H na Hirusagari - JP).fds | No bad/overdump label | `ea3fbc5ffabe992d92d9a6be0c1a489f41628b385b14c69dd7c8466e30d2d6f8` | PASS |
 | SFDS-000185 | Fruits Mahjong 4 Disk #6 - Bishoujo Connection (Japan) (Unl).fds | No bad/overdump label | `9f413d6a430495fb58ddc3c6afa6ca875a0de3a31ff54ccc8a752badef944622` | PASS |
 | SFDS-000186 | Fruits Mahjong 4 Disk #7 - Daitan H na Hirusagari (Japan) (Unl).fds | No bad/overdump label | `67748c09d3da4f290815cbcf70d824d1f6a6e20b6021b76a2ef30790093e354c` | PASS |
 | SFDS-000187 | Fuuun Shaolin Kyo (1987)(Jaleco)(J).fds | No bad/overdump label | `2e74a35035c0301e4560661f2cdba2f19e828e494dbe2f39a74ca061ce277132` | PASS |
@@ -17582,7 +17584,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | SFDS-000208 | Gomoku Narabe (Prototype).fds | No bad/overdump label | `345e03795129cc846cbc50d6f1516a26eccf214e8fe73512b6f93859e10472da` | PASS |
 | SFDS-000209 | Goonies (JP).fds | No bad/overdump label | `a4f9a81a9832a875675b0b126a0d1126f71c6e0e1b99e82e3eabe6a4520ddff9` | PASS |
 | SFDS-000210 | Goonies, The (1988)(Konami)(J).fds | No bad/overdump label | `bc77c2c10dab4d1e4847e684a27b5b1d629322ae9711ec82b1abb93ee5e0873e` | PASS |
-| SFDS-000211 | Graphic Editor Hokusai - Version 1.2 (JP).fds | No bad/overdump label | `3a219d015a47867da8ddb652b5a8579e4d1060064ee78ba2bdbd01474746a871` | INCONCLUSIVE |
+| SFDS-000211 | Graphic Editor Hokusai - Version 1.2 (JP).fds | No bad/overdump label | `3a219d015a47867da8ddb652b5a8579e4d1060064ee78ba2bdbd01474746a871` | PASS |
 | SFDS-000212 | Green Beret (1987)(Konami)(J).fds | No bad/overdump label | `5c62871e314e18791023b8f0a9db63f0dc07b13a260c39e25d81e3e40d4d8068` | PASS |
 | SFDS-000213 | Green Beret (JP).fds | No bad/overdump label | `dc4ebf6fb2820011b61de77e04f5502c4e2dad34316d5929dd9804fdd95f5375` | PASS |
 | SFDS-000214 | Gun.Smoke (1988)(Capcom)(J).fds | No bad/overdump label | `cf56c91dc2c01197485ad645bb246076d8ecd01c5a1706bcd4b02c9d3fb70d6a` | PASS |
@@ -17612,7 +17614,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | SFDS-000238 | Jaaman Tanteidan - Matonarikumi (JP).fds | No bad/overdump label | `f90c99072e2cae79737327cf2e0e46230873e12799833a2bd0ac3a6b30b268f5` | PASS |
 | SFDS-000239 | Jikai Shounen Met Mag (1987)(Thinking Rabbit Co.)(J).fds | No bad/overdump label | `67251dcadad6e1fcca35b68f298b2e27c97cd2afa63cedcd4032309adfd09191` | PASS |
 | SFDS-000240 | Jikai Shounen Met Mag (JP).fds | No bad/overdump label | `cda5bb2f2f743830d1d6beedb3eb34191d31a2cdcadda4059e51687ffb9220a5` | PASS |
-| SFDS-000241 | Jingorou (JP).fds | No bad/overdump label | `a74aca3728aa696ff0b900cddd3821f6c63e8e13745e5c5e8511a1abac95795f` | INCONCLUSIVE |
+| SFDS-000241 | Jingorou (JP).fds | No bad/overdump label | `a74aca3728aa696ff0b900cddd3821f6c63e8e13745e5c5e8511a1abac95795f` | PASS |
 | SFDS-000242 | Kaettekita Mario Bros. (1988)(Nintendo)(J).fds | No bad/overdump label | `fe97644708169a2d57773129a1293bd96d13f5a93c0cc2e016b66e14f0f3bb58` | PASS |
 | SFDS-000243 | Kaettekita Mario Bros. (Ads) (1988)(Nintendo)(J).fds | No bad/overdump label | `c0d1310d6a5f0e2ec77363fb09b222fe35741236e34c2be113c7a522ec36f29a` | PASS |
 | SFDS-000244 | Kaettekita Mario Bros. (English Translated by FCandChill).fds | No bad/overdump label | `57dcc16af48a87150c13f9e155e0d62f39b4d611ed90d26e3cef8525047ff172` | PASS |
@@ -17707,7 +17709,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | SFDS-000333 | Nazoraa Land Dai 3 Gou (Japan) (Nazo Magazine Disk) [b].fds | Bad dump only | `383028893ae57e6646a7b51545b96a345353360420c1f60bffc2cd7fcc69b54e` | PASS |
 | SFDS-000334 | Nazoraa Land Soukan Gou (Japan) (Nazo Magazine Disk) [b].fds | Bad dump only | `91c04a5e62d688080a7f41b35f2189633c3a31884ffc336d26608be7feaf4866` | PASS |
 | SFDS-000335 | Neunzehn (Japan) [b].fds | Bad dump only | `c5ff7ffb462bf15543d8a43a185b8aad2e6021d04f5ad4d0ba00eae4291dfc18` | PASS |
-| SFDS-000336 | Nomura no Famicom Trade (Prototype).fds | No bad/overdump label | `70950cc9a3386f6c9e5bc91b0f7786f7b8c15c0442e531367bdfc832d0818afb` | INCONCLUSIVE |
+| SFDS-000336 | Nomura no Famicom Trade (Prototype).fds | No bad/overdump label | `70950cc9a3386f6c9e5bc91b0f7786f7b8c15c0442e531367bdfc832d0818afb` | HARDWARE_INCOMPATIBLE |
 | SFDS-000337 | Omoikkiri Tanteidan Haado Gumi - Matenrou no Chousenjou (1988)(Bandai)(J).fds | No bad/overdump label | `56425157d7494d0684ffad27bb34eb476e2ba41a50aa13d21feb9dd23ae6b73c` | PASS |
 | SFDS-000338 | Omoikkiri Tanteidan HaadoGumi - Matenrou no Chousenjou (JP).fds | No bad/overdump label | `ef4ca55b8933f749b1eed53f6bcaa8b009d01e9c079148745df143ebfcb0303a` | PASS |
 | SFDS-000339 | Othello (JP, Rev 5).fds | No bad/overdump label | `a6084406c132cb3d4edc16b3c2d64d730f0a1c36f791a6a5d9da076f402b0102` | PASS |
@@ -17731,7 +17733,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | SFDS-000357 | Putt Putt Golf (19xx)(Pack-in-Video)(J).fds | No bad/overdump label | `241046435fbda3156c0e2c6e32039ee3adeccbd3b8d5022c6d78e1c5d11e744e` | PASS |
 | SFDS-000358 | Putt Putt Golf (JP).fds | No bad/overdump label | `83d0c07f20611ad8f9a83c718ce3c3eeb5b5f3a8b3b6b990e32cf8d5bd471d32` | PASS |
 | SFDS-000359 | Puzzle Boys (English Translated, Rev A, by DvD Translations).fds | No bad/overdump label | `f790956c3d2a6b117cbdfaff4acdf4f424f86a740f2c2cc61b2efa6c2e5f8a91` | PASS |
-| SFDS-000360 | Quick Hunter (JP).fds | No bad/overdump label | `6984e5f5225c9e8f91ed562fbc638d595440ea1f4b3bf8ea332467b2363d3c04` | GRAPHICS_FAIL |
+| SFDS-000360 | Quick Hunter (JP).fds | No bad/overdump label | `6984e5f5225c9e8f91ed562fbc638d595440ea1f4b3bf8ea332467b2363d3c04` | BAD_ROM |
 | SFDS-000361 | Quick Hunter - Parameter Disk Vol. 1 (JP).fds | No bad/overdump label | `0797ee1741948b4830067c2861d4ef994230bc136392a02f409c99e2b4e8298b` | INCONCLUSIVE |
 | SFDS-000362 | Radical Bomber!! Jirai Kun (1988)(Jaleco)(J).fds | No bad/overdump label | `4be9cce77aec6daecb9af9508ed63e40d16090acf70ef1a810a0a2c39a4ae1a4` | PASS |
 | SFDS-000363 | Radical Bomber!! Jirai-kun (JP).fds | No bad/overdump label | `3b6dbeb35bd0bb6ada0ddc4d63976557982a1b910072c697c013641e45155b53` | PASS |
@@ -17774,7 +17776,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | SFDS-000400 | Soccer (JP).fds | No bad/overdump label | `01e395b3a0a66d7ee62e71b4f5ed7b3c072cda86a0edfa1bdf952fb4635a8417` | PASS |
 | SFDS-000401 | Soccer (Japan).fds | No bad/overdump label | `983df466eb5d356deaa7d2472de00f17ada87593381f9f54431b294f43c863ad` | PASS |
 | SFDS-000402 | Solomon no Kagi (JP).fds | No bad/overdump label | `79f1dd072833f067eebb193c6ae83b5f3ea1a1e3bee7872720acc50dbba10419` | PASS |
-| SFDS-000403 | Souseiki Fammy - ROM-QD for 256K+64K (JP).fds | No bad/overdump label | `12d7ba32361b7476da84710ca2f986e2f94c48826246f94a91a21c262c11bba8` | INCONCLUSIVE |
+| SFDS-000403 | Souseiki Fammy - ROM-QD for 256K+64K (JP).fds | No bad/overdump label | `12d7ba32361b7476da84710ca2f986e2f94c48826246f94a91a21c262c11bba8` | HARDWARE_INCOMPATIBLE |
 | SFDS-000404 | Suishou no Dragon (English Translated by Mute).fds | No bad/overdump label | `6f471e5159684549c2e8ed9c3bd327df8abb49e897bc319efa217fd6a39d8d07` | PASS |
 | SFDS-000405 | Super Boy Allan (1987)(Sunsoft)(J).fds | No bad/overdump label | `7a8160e7bc3e4c56f61f2d677c0dcc69488c9ac66a6cde4f039fc34a717da981` | PASS |
 | SFDS-000406 | Super Boy Allan (JP).fds | No bad/overdump label | `1cbd01bde1cd82af950b5a773dfeca93ebce68c9becd91e7d94830e14e516296` | PASS |
@@ -17862,83 +17864,83 @@ These 5,120 identities were originally imported without testing. Each value belo
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| SOTHER-000001 | 2011 Super HiK 105-in-1 Turbo Edition [b1]_1_1_1.nes | Bad dump only | `eb72b193568a84dbb0a13c03a88b713a355a497428c40a76bfc8723f32707bcb` | LOAD_FAIL |
-| SOTHER-000002 | Educational Computer 2000 (Ru) [U][!]_1_1_1.nes | No bad/overdump label | `6f212c5796c367652d9a3420df42d59dad4a6b42d5ed8b53dead5bbddba6794a` | LOAD_FAIL |
+| SOTHER-000001 | 2011 Super HiK 105-in-1 Turbo Edition [b1]_1_1_1.nes | Bad dump only | `eb72b193568a84dbb0a13c03a88b713a355a497428c40a76bfc8723f32707bcb` | HARDWARE_INCOMPATIBLE |
+| SOTHER-000002 | Educational Computer 2000 (Ru) [U][!]_1_1_1.nes | No bad/overdump label | `6f212c5796c367652d9a3420df42d59dad4a6b42d5ed8b53dead5bbddba6794a` | PASS |
 
 ### SUNIF_UNKNOWN — new inventory
 
 | Stable ID | Original filename | Dump label | SHA-256 | Status |
 | --- | --- | --- | --- | --- |
-| SUNIF_UNKNOWN-000002 | 10-in-1 Omake Game (FC Mobile) [U][!].unf | No bad/overdump label | `1392495263e7494d7753790954e3e977faa5e0b405539f238bb9932e64c826ac` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000003 | 100-in-1 (D-CAT8 Console, v5.01.11-frd, BL 20041217) (Unl) [U][!].unf | No bad/overdump label | `5dc9d35da420c3235d8bc1a54392fabbb68e32ce7d485d02470fc644ee91e941` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000004 | 100-in-1 Arcade Action II (AT-103) (Unl) [U][!].unf | No bad/overdump label | `d893e56ff169e75a74026b208039127a4f2ab5e41dabc8ea2df7e8994a8a85f8` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000005 | 1000-in-1 (JPx72) [p1][U][!].unf | No bad/overdump label | `55141acbed2fdcb2ec969c55f9fe82e1c43053578497bd1baa611a16b451a56e` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000006 | 11-in-1 (A-042) (Unl) [p1][U][!].unf | No bad/overdump label | `78e107dac6506b952e2a899e13183dfc9158b50dacff67bdb58e16e0de00c6ad` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000007 | 126-in-1 (5-in-1, 16-in-1, 22-in-1, 42-in-1, 56-in-1, 62-in-1) [p1][U][!].unf | No bad/overdump label | `6d576274fb68b45ab1e2f4c24e6f53f4806a8b2674b81abcc606bcb44b9d3adc` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000008 | 138-in-1 CoolBaby (CoolBoy RS-5, PCB060-10009011V1.3) (Unl) [U][!].unf | No bad/overdump label | `1a8b3e345bce5ba98d164bd43abf4cb1860142f7a3ea1031152fda1c0b83afa0` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000009 | 150-in-1 Unchained Melody (FIGHT 150 ver LOVE) [p1][U][!].unf | No bad/overdump label | `5dce504339d04a1fdd40b3f097689a8585e7ba4d7e560b2fa67b7735cc62ea10` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000010 | 17-in-1 (60311C) (Unl) [U].unf | No bad/overdump label | `ebf2c2a7a32e717ba11c1602e385f7373cf8b76409cfe377305d81d4bea21fbd` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000011 | 180-in-1 (15-in-1, 18-in-1, 30-in-1, 52-in-1, 58-in-1, 160-in-1, 288-in-1) (SJ-0027) [p1][U][!].unf | No bad/overdump label | `5e7abf8c4a341d53b44eb2dd457d86d857b67af8590ee04cfca0930585bcb177` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000012 | 190-in-1 [p1][U][!].unf | No bad/overdump label | `7cfac8a8ec479e4fa0d65facc1843379fc478678e3b7f35c9b566a0cf00494be` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000013 | 1994 Super HIK 6-in-1 (EK-601) [p1][U][!].unf | No bad/overdump label | `3935e324a51bdf6e97b1973e4ce59ae4f3e43243aa5f53bd4327a686974108ec` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000014 | 1995 New Series Super 2-in-1 (Unl) [U].unf | No bad/overdump label | `3c2f5f06d8194f1cbb56c91e1dd5a981e7c10c70c5de51a830d10e0f95c52eec` | LOAD_FAIL |
+| SUNIF_UNKNOWN-000002 | 10-in-1 Omake Game (FC Mobile) [U][!].unf | No bad/overdump label | `1392495263e7494d7753790954e3e977faa5e0b405539f238bb9932e64c826ac` | PASS |
+| SUNIF_UNKNOWN-000003 | 100-in-1 (D-CAT8 Console, v5.01.11-frd, BL 20041217) (Unl) [U][!].unf | No bad/overdump label | `5dc9d35da420c3235d8bc1a54392fabbb68e32ce7d485d02470fc644ee91e941` | HARDWARE_INCOMPATIBLE |
+| SUNIF_UNKNOWN-000004 | 100-in-1 Arcade Action II (AT-103) (Unl) [U][!].unf | No bad/overdump label | `d893e56ff169e75a74026b208039127a4f2ab5e41dabc8ea2df7e8994a8a85f8` | HARDWARE_INCOMPATIBLE |
+| SUNIF_UNKNOWN-000005 | 1000-in-1 (JPx72) [p1][U][!].unf | No bad/overdump label | `55141acbed2fdcb2ec969c55f9fe82e1c43053578497bd1baa611a16b451a56e` | PASS |
+| SUNIF_UNKNOWN-000006 | 11-in-1 (A-042) (Unl) [p1][U][!].unf | No bad/overdump label | `78e107dac6506b952e2a899e13183dfc9158b50dacff67bdb58e16e0de00c6ad` | PASS |
+| SUNIF_UNKNOWN-000007 | 126-in-1 (5-in-1, 16-in-1, 22-in-1, 42-in-1, 56-in-1, 62-in-1) [p1][U][!].unf | No bad/overdump label | `6d576274fb68b45ab1e2f4c24e6f53f4806a8b2674b81abcc606bcb44b9d3adc` | PASS |
+| SUNIF_UNKNOWN-000008 | 138-in-1 CoolBaby (CoolBoy RS-5, PCB060-10009011V1.3) (Unl) [U][!].unf | No bad/overdump label | `1a8b3e345bce5ba98d164bd43abf4cb1860142f7a3ea1031152fda1c0b83afa0` | HARDWARE_INCOMPATIBLE |
+| SUNIF_UNKNOWN-000009 | 150-in-1 Unchained Melody (FIGHT 150 ver LOVE) [p1][U][!].unf | No bad/overdump label | `5dce504339d04a1fdd40b3f097689a8585e7ba4d7e560b2fa67b7735cc62ea10` | PASS |
+| SUNIF_UNKNOWN-000010 | 17-in-1 (60311C) (Unl) [U].unf | No bad/overdump label | `ebf2c2a7a32e717ba11c1602e385f7373cf8b76409cfe377305d81d4bea21fbd` | PASS |
+| SUNIF_UNKNOWN-000011 | 180-in-1 (15-in-1, 18-in-1, 30-in-1, 52-in-1, 58-in-1, 160-in-1, 288-in-1) (SJ-0027) [p1][U][!].unf | No bad/overdump label | `5e7abf8c4a341d53b44eb2dd457d86d857b67af8590ee04cfca0930585bcb177` | PASS |
+| SUNIF_UNKNOWN-000012 | 190-in-1 [p1][U][!].unf | No bad/overdump label | `7cfac8a8ec479e4fa0d65facc1843379fc478678e3b7f35c9b566a0cf00494be` | PASS |
+| SUNIF_UNKNOWN-000013 | 1994 Super HIK 6-in-1 (EK-601) [p1][U][!].unf | No bad/overdump label | `3935e324a51bdf6e97b1973e4ce59ae4f3e43243aa5f53bd4327a686974108ec` | PASS |
+| SUNIF_UNKNOWN-000014 | 1995 New Series Super 2-in-1 (Unl) [U].unf | No bad/overdump label | `3c2f5f06d8194f1cbb56c91e1dd5a981e7c10c70c5de51a830d10e0f95c52eec` | PASS |
 | SUNIF_UNKNOWN-000015 | 2-in-1 - Cosmo Cop + Cyber Monster (Sachen) [U][!].unf | No bad/overdump label | `2aee8671c9a35ea2823ab804d643b708b1898ef9343dc394344374617588d898` | PASS |
-| SUNIF_UNKNOWN-000016 | 2-in-1 - Sonic 5 + Earth Worm Jim 3 (Unl) [U][!].unf | No bad/overdump label | `c049594e90bcb02e7ec42f8d783fbbe0af9ff39b68c38a34361f3fdb5128e80e` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000017 | 2-in-1 - Street Dance + Hit Mouse (Unl) [U][!].unf | No bad/overdump label | `361ca7e62ffff469de05bdada632b7bfb6074f0521f6b9740b4ac6cbba763849` | LOAD_FAIL |
+| SUNIF_UNKNOWN-000016 | 2-in-1 - Sonic 5 + Earth Worm Jim 3 (Unl) [U][!].unf | No bad/overdump label | `c049594e90bcb02e7ec42f8d783fbbe0af9ff39b68c38a34361f3fdb5128e80e` | PASS |
+| SUNIF_UNKNOWN-000017 | 2-in-1 - Street Dance + Hit Mouse (Unl) [U][!].unf | No bad/overdump label | `361ca7e62ffff469de05bdada632b7bfb6074f0521f6b9740b4ac6cbba763849` | HARDWARE_INCOMPATIBLE |
 | SUNIF_UNKNOWN-000018 | 2-in-1 - Tough Cop + Super Tough Cop (Sachen) [U][!].unf | No bad/overdump label | `b7d2e7cb72aa6e3f2bd5becbdbc4ce92129548980fd1a7285872f05804af03f4` | PASS |
-| SUNIF_UNKNOWN-000019 | 20-in-1 (15-in-1, 80-in-1, 160-in-1) [p1][U][!].unf | No bad/overdump label | `bd442d9c6ad139abef68f143cd9770754b6d52f0b8a0234c1538a276f8464f37` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000020 | 20-in-1 (Asder) [U][!].unf | No bad/overdump label | `78ae9a7a94eb7681f231894fbec77468c8147060c0ecf0fefdd892877956d063` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000021 | 200-in-1 - Elfland (Unl) [U][!].unf | No bad/overdump label | `e1e93f2344af1285c52bb094b9b11338af6474024452fa444a5228ef3e097db9` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000022 | 200-in-1 - Elfland (Unl) [U][!][t1].unf | No bad/overdump label | `8a7bf35c2297229285242a97ce229f410ed32cd3e7e12ceb7315ad4c872d0867` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000023 | 2011 Super HiK 105-in-1 Turbo Edition [U][!].unf | No bad/overdump label | `38f55e2d86323a5b7fbf17fe5c284ba4076f27fcc247c2565e64896fbeaeb61d` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000024 | 2011 Super HiK 105-in-1 Turbo Edition [a1][U][!].unf | No bad/overdump label | `1218c09985abdd1393d397d4f9957e5dee73099791ddff6d07b1d8d41de8c6da` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000025 | 23 Plus 222-in-1 (Unl) [U][!].unf | No bad/overdump label | `c7c985677741cc953d9bc8a9583e916a1e83391a1099f55ba784a90d4567fafe` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000026 | 3-in-1 (N068) [p1][U][!].unf | No bad/overdump label | `8e60559d815a840e8101f3e1b3d4909decb37a214ad15093cc46974dd81789a4` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000027 | 3-in-1 - Lion King 5, The (Unl) [U][!].unf | No bad/overdump label | `e81030398db0c95125bb717045676551b54e46e0e94de4a81f049f41a5be33bb` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000028 | 35-in-1 (HM5511) [p1][U].unf | No bad/overdump label | `38154113a8ca25ad415c6746d6bfb062acc4960e8bb391b73ef1358a1627f114` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000029 | 4-in-1 (28-in-1 + 68-in-1 + 128-in-1) (BMC-BS-5) [U].unf | No bad/overdump label | `fff91a6cd842e374ea70e57edfb184008c7ca77f0cd9c5b296ae105bd2617018` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000030 | 4-in-1 (411120-C) [p1][U][!].unf | No bad/overdump label | `b7833feb59e325bc58b30308d68333aa973bce87a495d8acc4845647d63925e1` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000031 | 4-in-1 (D-010) [p1][U][!].unf | No bad/overdump label | `c35ce1054536b44b7f33efaf8a96134a52a57d7a97b634d3002762f589970389` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000032 | 4-in-1 (FK23C8078) (Ch) [p1][U][!].unf | No bad/overdump label | `8b4a4351d032431b7d5e7d5a6c377727f939c41d8d6e114ec3093bf73dd46cfa` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000033 | 4-in-1 (FK23C8244) (Ch) [p1][U][!].unf | No bad/overdump label | `a3d13148fea679aee70bb53867e581253989f00698628c02d7df33b622b47cfa` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000034 | 4-in-1 (JY-066) [p1][U][!].unf | No bad/overdump label | `e3128075442361dae26060d5401a53088c713aac2cd8c03d81f9be005d6e70a1` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000035 | 4-in-1 1993 (CK-001) [U][!].unf | No bad/overdump label | `3e562f5ad53ea717aff5629d85fc30b2c9c618250f21191bbbb5f2dce15caed9` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000036 | 4-in-1 Bensheng (BS-7083) [U][!].unf | No bad/overdump label | `98a270b6353061370e70a840ba7f2406090784f47c96c7277f073688e988f59b` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000037 | 4-in-1 Bensheng (BS-7090) [U][!].unf | No bad/overdump label | `34478b51c9f8aa5f346756b38b798767153ed3b4d87272c1c4ee4f1ddef05982` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000038 | 4-in-1 Bensheng (BS-7092) [U][!].unf | No bad/overdump label | `a00e42c2b86c55174a83ec83e4536007709724b89fdc8ff54c0cacdc3e6153d6` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000039 | 4-in-1 Digital Adventure (Unl) [U][!].unf | No bad/overdump label | `540a4b2e9acfce87e621f2657bd00657af007c3c5032ecad0ae4e1d010930cfe` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000040 | 4-in-1 [p1][U][!].unf | No bad/overdump label | `2597d38595e6d3f10bdff1cea9b3b15c32bc3ce0a30a0e06ec959b5d888593f1` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000041 | 400-in-1 [p1][U][!] (PAL Mode).unf | No bad/overdump label | `c9b346c68e06acceb0dffb6304d0379ad18bea02b1efc01d550bb6a41d58fdef` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000042 | 400-in-1 [p1][U][!].unf | No bad/overdump label | `db89354d7d0274ab8164259f6604f0bfe759dd8adec0ade28264041ee81d11e0` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000043 | 42-in-1 (Reset Based) [U][p1][!].unf | No bad/overdump label | `9b86a762d8d8a1bc748b1a4a7496301f55cbda4e58f34ed5f4ff2220470f7d74` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000044 | 45-in-1 (JY-120A) (Unl) [U][!].unf | No bad/overdump label | `08ef139667ffd8585f86e761b578ae8f89ca55aee4440dec4086b6f198c421af` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000045 | 46-in-1 (D1038) [p1][U][!].unf | No bad/overdump label | `8338fd1d772ac89998859569c092f9186150f77230d68e3f11aeff6e550f3d9e` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000046 | 5000000-in-1 (JPx72) [p1][U][!] (PAL Mode).unf | No bad/overdump label | `b5bd52c983ffe15481ad0ef3041adb2348f0442d371589ce1c240d973009e463` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000047 | 6-in-1 (KY-6006) [p1][U][!].unf | No bad/overdump label | `6f63310923985ae9b9e28073fc11e6b85caf929b66e2cc22e50e7008cd02b671` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000048 | 6-in-1 (KY-6009) [p1][U][!].unf | No bad/overdump label | `7201ea9f690b92d73b70b78646bf7c539d05fd421e97594c6714a31810b2235a` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000049 | 6-in-1 Rockman (Unl) [U][!].unf | No bad/overdump label | `75c97b5e98b6889bf3862b9910e7f529e043d83bf5915eb2f5a6472373093d89` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000050 | 6-in-1 [ET40, 840726c, 43-203] [p1] [U][!].unf | No bad/overdump label | `77e35fa02634da9f8803ba4dbec3e85f83386994933f2408566af47256d5e939` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000051 | 6-in-1 [MGC-023] (Unl) [U][!].unf | No bad/overdump label | `a8735d113f07552773b7c9400c656a718d66558dca70435bf5a9520059b6123d` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000052 | 63-in-1 (Ghostbusters 63-in-1) [p1][U][!].unf | No bad/overdump label | `040dad1fdb378cc75e268f9dc4e84b8552fe4c6b743291c89c7401cb2b77742b` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000053 | 64-in-1 Y2K [p1][U][!].unf | No bad/overdump label | `7cea13107d7d4519b9fbd97b2304250a255f612c1ec052e551539e6cd011b688` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000054 | 65-in-1 (NT766) [p1][U][!].unf | No bad/overdump label | `3732865b563e6f3381834e3bf73904ae1c97250df23bb936da44e9273d7087c5` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000055 | 68-in-1 (HM5511) [p1][U].unf | No bad/overdump label | `0eafd0bec5307706b338ea5019866df2828debf910ca9d992bd396181a2a4a8a` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000056 | 7-in-1 (M-022) [p1][U][!].unf | No bad/overdump label | `e8bc2a295fe4bd038cf616a7a9f503e71626f70193b8055df0585adc2e392e09` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000057 | 7-in-1 (NS03) [p1][U][!].unf | No bad/overdump label | `27286ed81d9e31f28fd8fbd3d503d6737915b4b9e439a5aaf949919afd0b1d0b` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000058 | 70-in-1 [p1][U][!].unf | No bad/overdump label | `980173cedb93e99702968d9815267079e0ffe22f23328585421c5fde75dcc3ac` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000059 | 700-in-1 [p1][U][!] (PAL Mode).unf | No bad/overdump label | `5cfdfcb593274708193734fd08da291de598d38396f607b8202e046862dfc692` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000060 | 700-in-1 [p1][U][!].unf | No bad/overdump label | `fd362f4065d82d4331b696ba304585e608da0399e21e0cd217fa0e71c828a3a6` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000061 | 74-in-1 (NT886) [p1][U][!].unf | No bad/overdump label | `ade4ab80787ed40653feec42fc52da8fc57b73a58a0e033009b8b228bbd7be1b` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000062 | 77-in-1 (NT141) [p1][U][!].unf | No bad/overdump label | `2ac56077d63c2be908067299d6b946cb1030b35d962e6697e8a6038f92d6b35a` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000063 | 777777-in-1 (8 bit Slim Station, NEWPXP-DVT22-A PCB) (Unl) [U][!].unf | No bad/overdump label | `9b595f33cb27bb136b5ecad7dee683ab6476a4a4f8cee957b0b38e630ff29be7` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000064 | 8-in-1 (A-020) [p1][U][!].unf | No bad/overdump label | `3d00cf319748f97a038cff51fd58e1d8b3f055b4628d49d417a2eb35c0375471` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000065 | 8-in-1 Supergame (KY8002) [p1][U].unf | No bad/overdump label | `cb4568cba0d07b5eadbee34a7b88541bf3a897a0dc4255ad319aefe2f24ba3e9` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000066 | 800-in-1 [p1][U][!].unf | No bad/overdump label | `da0ead11db591bc305d5d2063fbc47a5cf11f439c6a13e8a87c9bc0be1ecf8c3` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000067 | 888888-in-1 (8 bit Slim Station, NEWPXP-DVT22-A PCB) (Unl) [U][!].unf | No bad/overdump label | `7848608f4e9403b3114286747092bbc6971b4e4f0e8bb053aee9bb83963cc730` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000068 | 888888-in-1 [CoolBoy AEF-390 8bit Console, B8VPCBVer03 20130703 0401E2015897A] (Unl) [U][!].unf | No bad/overdump label | `2f35a63d89d9fb483defe5dfd5f6147154c0df76b67314e9ea99b97db3bf58f9` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000069 | 9-in-1 (KY-9005) [p1][U][!].unf | No bad/overdump label | `c76307a526d0e23c4a8d70d09716ccb6857a2185234cec8d0c6ddf011ec57648` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000070 | 9-in-1 King001 (Unl) [U][!].unf | No bad/overdump label | `4305479b274fb5b56443861edb6a95b8096eb120e27bf11e6c213ba443433e5f` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000071 | 999999-in-1 (8 bit Slim Station, NEWPXP-DVT22-A PCB) (Unl) [U][!].unf | No bad/overdump label | `28b0242ad46887c1d6418dfa4488fc4e216e3d95a91feeb36f876d35e0624196` | LOAD_FAIL |
+| SUNIF_UNKNOWN-000019 | 20-in-1 (15-in-1, 80-in-1, 160-in-1) [p1][U][!].unf | No bad/overdump label | `bd442d9c6ad139abef68f143cd9770754b6d52f0b8a0234c1538a276f8464f37` | PASS |
+| SUNIF_UNKNOWN-000020 | 20-in-1 (Asder) [U][!].unf | No bad/overdump label | `78ae9a7a94eb7681f231894fbec77468c8147060c0ecf0fefdd892877956d063` | PASS |
+| SUNIF_UNKNOWN-000021 | 200-in-1 - Elfland (Unl) [U][!].unf | No bad/overdump label | `e1e93f2344af1285c52bb094b9b11338af6474024452fa444a5228ef3e097db9` | PASS |
+| SUNIF_UNKNOWN-000022 | 200-in-1 - Elfland (Unl) [U][!][t1].unf | No bad/overdump label | `8a7bf35c2297229285242a97ce229f410ed32cd3e7e12ceb7315ad4c872d0867` | PASS |
+| SUNIF_UNKNOWN-000023 | 2011 Super HiK 105-in-1 Turbo Edition [U][!].unf | No bad/overdump label | `38f55e2d86323a5b7fbf17fe5c284ba4076f27fcc247c2565e64896fbeaeb61d` | HARDWARE_INCOMPATIBLE |
+| SUNIF_UNKNOWN-000024 | 2011 Super HiK 105-in-1 Turbo Edition [a1][U][!].unf | No bad/overdump label | `1218c09985abdd1393d397d4f9957e5dee73099791ddff6d07b1d8d41de8c6da` | HARDWARE_INCOMPATIBLE |
+| SUNIF_UNKNOWN-000025 | 23 Plus 222-in-1 (Unl) [U][!].unf | No bad/overdump label | `c7c985677741cc953d9bc8a9583e916a1e83391a1099f55ba784a90d4567fafe` | PASS |
+| SUNIF_UNKNOWN-000026 | 3-in-1 (N068) [p1][U][!].unf | No bad/overdump label | `8e60559d815a840e8101f3e1b3d4909decb37a214ad15093cc46974dd81789a4` | PASS |
+| SUNIF_UNKNOWN-000027 | 3-in-1 - Lion King 5, The (Unl) [U][!].unf | No bad/overdump label | `e81030398db0c95125bb717045676551b54e46e0e94de4a81f049f41a5be33bb` | PASS |
+| SUNIF_UNKNOWN-000028 | 35-in-1 (HM5511) [p1][U].unf | No bad/overdump label | `38154113a8ca25ad415c6746d6bfb062acc4960e8bb391b73ef1358a1627f114` | PASS |
+| SUNIF_UNKNOWN-000029 | 4-in-1 (28-in-1 + 68-in-1 + 128-in-1) (BMC-BS-5) [U].unf | No bad/overdump label | `fff91a6cd842e374ea70e57edfb184008c7ca77f0cd9c5b296ae105bd2617018` | PASS |
+| SUNIF_UNKNOWN-000030 | 4-in-1 (411120-C) [p1][U][!].unf | No bad/overdump label | `b7833feb59e325bc58b30308d68333aa973bce87a495d8acc4845647d63925e1` | PASS |
+| SUNIF_UNKNOWN-000031 | 4-in-1 (D-010) [p1][U][!].unf | No bad/overdump label | `c35ce1054536b44b7f33efaf8a96134a52a57d7a97b634d3002762f589970389` | PASS |
+| SUNIF_UNKNOWN-000032 | 4-in-1 (FK23C8078) (Ch) [p1][U][!].unf | No bad/overdump label | `8b4a4351d032431b7d5e7d5a6c377727f939c41d8d6e114ec3093bf73dd46cfa` | PASS |
+| SUNIF_UNKNOWN-000033 | 4-in-1 (FK23C8244) (Ch) [p1][U][!].unf | No bad/overdump label | `a3d13148fea679aee70bb53867e581253989f00698628c02d7df33b622b47cfa` | PASS |
+| SUNIF_UNKNOWN-000034 | 4-in-1 (JY-066) [p1][U][!].unf | No bad/overdump label | `e3128075442361dae26060d5401a53088c713aac2cd8c03d81f9be005d6e70a1` | PASS |
+| SUNIF_UNKNOWN-000035 | 4-in-1 1993 (CK-001) [U][!].unf | No bad/overdump label | `3e562f5ad53ea717aff5629d85fc30b2c9c618250f21191bbbb5f2dce15caed9` | PASS |
+| SUNIF_UNKNOWN-000036 | 4-in-1 Bensheng (BS-7083) [U][!].unf | No bad/overdump label | `98a270b6353061370e70a840ba7f2406090784f47c96c7277f073688e988f59b` | PASS |
+| SUNIF_UNKNOWN-000037 | 4-in-1 Bensheng (BS-7090) [U][!].unf | No bad/overdump label | `34478b51c9f8aa5f346756b38b798767153ed3b4d87272c1c4ee4f1ddef05982` | PASS |
+| SUNIF_UNKNOWN-000038 | 4-in-1 Bensheng (BS-7092) [U][!].unf | No bad/overdump label | `a00e42c2b86c55174a83ec83e4536007709724b89fdc8ff54c0cacdc3e6153d6` | PASS |
+| SUNIF_UNKNOWN-000039 | 4-in-1 Digital Adventure (Unl) [U][!].unf | No bad/overdump label | `540a4b2e9acfce87e621f2657bd00657af007c3c5032ecad0ae4e1d010930cfe` | PASS |
+| SUNIF_UNKNOWN-000040 | 4-in-1 [p1][U][!].unf | No bad/overdump label | `2597d38595e6d3f10bdff1cea9b3b15c32bc3ce0a30a0e06ec959b5d888593f1` | PASS |
+| SUNIF_UNKNOWN-000041 | 400-in-1 [p1][U][!] (PAL Mode).unf | No bad/overdump label | `c9b346c68e06acceb0dffb6304d0379ad18bea02b1efc01d550bb6a41d58fdef` | PASS |
+| SUNIF_UNKNOWN-000042 | 400-in-1 [p1][U][!].unf | No bad/overdump label | `db89354d7d0274ab8164259f6604f0bfe759dd8adec0ade28264041ee81d11e0` | PASS |
+| SUNIF_UNKNOWN-000043 | 42-in-1 (Reset Based) [U][p1][!].unf | No bad/overdump label | `9b86a762d8d8a1bc748b1a4a7496301f55cbda4e58f34ed5f4ff2220470f7d74` | PASS |
+| SUNIF_UNKNOWN-000044 | 45-in-1 (JY-120A) (Unl) [U][!].unf | No bad/overdump label | `08ef139667ffd8585f86e761b578ae8f89ca55aee4440dec4086b6f198c421af` | PASS |
+| SUNIF_UNKNOWN-000045 | 46-in-1 (D1038) [p1][U][!].unf | No bad/overdump label | `8338fd1d772ac89998859569c092f9186150f77230d68e3f11aeff6e550f3d9e` | PASS |
+| SUNIF_UNKNOWN-000046 | 5000000-in-1 (JPx72) [p1][U][!] (PAL Mode).unf | No bad/overdump label | `b5bd52c983ffe15481ad0ef3041adb2348f0442d371589ce1c240d973009e463` | PASS |
+| SUNIF_UNKNOWN-000047 | 6-in-1 (KY-6006) [p1][U][!].unf | No bad/overdump label | `6f63310923985ae9b9e28073fc11e6b85caf929b66e2cc22e50e7008cd02b671` | PASS |
+| SUNIF_UNKNOWN-000048 | 6-in-1 (KY-6009) [p1][U][!].unf | No bad/overdump label | `7201ea9f690b92d73b70b78646bf7c539d05fd421e97594c6714a31810b2235a` | PASS |
+| SUNIF_UNKNOWN-000049 | 6-in-1 Rockman (Unl) [U][!].unf | No bad/overdump label | `75c97b5e98b6889bf3862b9910e7f529e043d83bf5915eb2f5a6472373093d89` | PASS |
+| SUNIF_UNKNOWN-000050 | 6-in-1 [ET40, 840726c, 43-203] [p1] [U][!].unf | No bad/overdump label | `77e35fa02634da9f8803ba4dbec3e85f83386994933f2408566af47256d5e939` | PASS |
+| SUNIF_UNKNOWN-000051 | 6-in-1 [MGC-023] (Unl) [U][!].unf | No bad/overdump label | `a8735d113f07552773b7c9400c656a718d66558dca70435bf5a9520059b6123d` | PASS |
+| SUNIF_UNKNOWN-000052 | 63-in-1 (Ghostbusters 63-in-1) [p1][U][!].unf | No bad/overdump label | `040dad1fdb378cc75e268f9dc4e84b8552fe4c6b743291c89c7401cb2b77742b` | PASS |
+| SUNIF_UNKNOWN-000053 | 64-in-1 Y2K [p1][U][!].unf | No bad/overdump label | `7cea13107d7d4519b9fbd97b2304250a255f612c1ec052e551539e6cd011b688` | PASS |
+| SUNIF_UNKNOWN-000054 | 65-in-1 (NT766) [p1][U][!].unf | No bad/overdump label | `3732865b563e6f3381834e3bf73904ae1c97250df23bb936da44e9273d7087c5` | PASS |
+| SUNIF_UNKNOWN-000055 | 68-in-1 (HM5511) [p1][U].unf | No bad/overdump label | `0eafd0bec5307706b338ea5019866df2828debf910ca9d992bd396181a2a4a8a` | PASS |
+| SUNIF_UNKNOWN-000056 | 7-in-1 (M-022) [p1][U][!].unf | No bad/overdump label | `e8bc2a295fe4bd038cf616a7a9f503e71626f70193b8055df0585adc2e392e09` | PASS |
+| SUNIF_UNKNOWN-000057 | 7-in-1 (NS03) [p1][U][!].unf | No bad/overdump label | `27286ed81d9e31f28fd8fbd3d503d6737915b4b9e439a5aaf949919afd0b1d0b` | PASS |
+| SUNIF_UNKNOWN-000058 | 70-in-1 [p1][U][!].unf | No bad/overdump label | `980173cedb93e99702968d9815267079e0ffe22f23328585421c5fde75dcc3ac` | PASS |
+| SUNIF_UNKNOWN-000059 | 700-in-1 [p1][U][!] (PAL Mode).unf | No bad/overdump label | `5cfdfcb593274708193734fd08da291de598d38396f607b8202e046862dfc692` | PASS |
+| SUNIF_UNKNOWN-000060 | 700-in-1 [p1][U][!].unf | No bad/overdump label | `fd362f4065d82d4331b696ba304585e608da0399e21e0cd217fa0e71c828a3a6` | PASS |
+| SUNIF_UNKNOWN-000061 | 74-in-1 (NT886) [p1][U][!].unf | No bad/overdump label | `ade4ab80787ed40653feec42fc52da8fc57b73a58a0e033009b8b228bbd7be1b` | PASS |
+| SUNIF_UNKNOWN-000062 | 77-in-1 (NT141) [p1][U][!].unf | No bad/overdump label | `2ac56077d63c2be908067299d6b946cb1030b35d962e6697e8a6038f92d6b35a` | PASS |
+| SUNIF_UNKNOWN-000063 | 777777-in-1 (8 bit Slim Station, NEWPXP-DVT22-A PCB) (Unl) [U][!].unf | No bad/overdump label | `9b595f33cb27bb136b5ecad7dee683ab6476a4a4f8cee957b0b38e630ff29be7` | HARDWARE_INCOMPATIBLE |
+| SUNIF_UNKNOWN-000064 | 8-in-1 (A-020) [p1][U][!].unf | No bad/overdump label | `3d00cf319748f97a038cff51fd58e1d8b3f055b4628d49d417a2eb35c0375471` | PASS |
+| SUNIF_UNKNOWN-000065 | 8-in-1 Supergame (KY8002) [p1][U].unf | No bad/overdump label | `cb4568cba0d07b5eadbee34a7b88541bf3a897a0dc4255ad319aefe2f24ba3e9` | PASS |
+| SUNIF_UNKNOWN-000066 | 800-in-1 [p1][U][!].unf | No bad/overdump label | `da0ead11db591bc305d5d2063fbc47a5cf11f439c6a13e8a87c9bc0be1ecf8c3` | PASS |
+| SUNIF_UNKNOWN-000067 | 888888-in-1 (8 bit Slim Station, NEWPXP-DVT22-A PCB) (Unl) [U][!].unf | No bad/overdump label | `7848608f4e9403b3114286747092bbc6971b4e4f0e8bb053aee9bb83963cc730` | HARDWARE_INCOMPATIBLE |
+| SUNIF_UNKNOWN-000068 | 888888-in-1 [CoolBoy AEF-390 8bit Console, B8VPCBVer03 20130703 0401E2015897A] (Unl) [U][!].unf | No bad/overdump label | `2f35a63d89d9fb483defe5dfd5f6147154c0df76b67314e9ea99b97db3bf58f9` | HARDWARE_INCOMPATIBLE |
+| SUNIF_UNKNOWN-000069 | 9-in-1 (KY-9005) [p1][U][!].unf | No bad/overdump label | `c76307a526d0e23c4a8d70d09716ccb6857a2185234cec8d0c6ddf011ec57648` | PASS |
+| SUNIF_UNKNOWN-000070 | 9-in-1 King001 (Unl) [U][!].unf | No bad/overdump label | `4305479b274fb5b56443861edb6a95b8096eb120e27bf11e6c213ba443433e5f` | PASS |
+| SUNIF_UNKNOWN-000071 | 999999-in-1 (8 bit Slim Station, NEWPXP-DVT22-A PCB) (Unl) [U][!].unf | No bad/overdump label | `28b0242ad46887c1d6418dfa4488fc4e216e3d95a91feeb36f876d35e0624196` | HARDWARE_INCOMPATIBLE |
 | SUNIF_UNKNOWN-000072 | COOLBOY MIRROR (Unl) [U][!].unf | No bad/overdump label | `3334ab0d426032da704b69408e337806258d638e7663935a808a5fb95810066f` | UNVERIFIED |
 | SUNIF_UNKNOWN-000073 | CoolBoy 208-in-1 Real Game (Unl) [U][!].unf | No bad/overdump label | `3bf81fdd2a15535f588e506bef90c759347bef979f787186149432b5430d9837` | UNVERIFIED |
 | SUNIF_UNKNOWN-000074 | CoolBoy 400-in-1 (Alt Version, 403 games) (Unl) [!].unf | No bad/overdump label | `e90eeec942880cd8c2ed0179f3a06d1d81607bb05d9b4868f266c446888ea4c2` | UNVERIFIED |
@@ -17946,26 +17948,26 @@ These 5,120 identities were originally imported without testing. Each value belo
 | SUNIF_UNKNOWN-000076 | CoolBoy 400-in-1 Real Game (Alt Verison) (Unl) [U][!].unf | No bad/overdump label | `b40395c8162e7990fff54a8cda5a6334e7c5935fb77fdf9257387cb8dec4d435` | UNVERIFIED |
 | SUNIF_UNKNOWN-000077 | CoolBoy 400-in-1 Real Game (Unl) [U][!].unf | No bad/overdump label | `2b35862fd0b2b288ccc13874b8e37e904b8aa1b37337116ef6f97fadd0e99671` | UNVERIFIED |
 | SUNIF_UNKNOWN-000078 | Copper Bars Demo by Quietust (PD) [U].unf | No bad/overdump label | `56fcf6f9c072777b5ad7904f5d0ff9dcbf02f70b37611186a7113c5bef89f1a3` | PASS |
-| SUNIF_UNKNOWN-000079 | DreamGEAR 101-in-1 (Unl) [U][!].unf | No bad/overdump label | `b4e123cb59a9d0d947d4da237f6cd5ebe94f0a52c425b4a42a89f62fefdfd762` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000080 | DreamGEAR 75-in-1 (Unl) [U][!].unf | No bad/overdump label | `5da6bddf4c4ac7466626283727d69db03ac0fcad2809a03b7d4038c7d1e80565` | LOAD_FAIL |
+| SUNIF_UNKNOWN-000079 | DreamGEAR 101-in-1 (Unl) [U][!].unf | No bad/overdump label | `b4e123cb59a9d0d947d4da237f6cd5ebe94f0a52c425b4a42a89f62fefdfd762` | HARDWARE_INCOMPATIBLE |
+| SUNIF_UNKNOWN-000080 | DreamGEAR 75-in-1 (Unl) [U][!].unf | No bad/overdump label | `5da6bddf4c4ac7466626283727d69db03ac0fcad2809a03b7d4038c7d1e80565` | HARDWARE_INCOMPATIBLE |
 | SUNIF_UNKNOWN-000081 | Drip for NES Ported by quietust (2006-08-16) (PD) [U].unf | No bad/overdump label | `9bf93a3602892b246ff9cac5a49f1b6503bc4f5bce12c20538a34ae7a4767655` | LOAD_FAIL |
 | SUNIF_UNKNOWN-000082 | Drip for NES Ported by quietust (2006-10) (PD) [U].unf | No bad/overdump label | `cae75fcad537bdaea33bd3165004d44dbf16c49dbdef9b0982c6e97db6cc6aa6` | LOAD_FAIL |
 | SUNIF_UNKNOWN-000083 | Drip for NES Ported by quietust (2006-12) (PD) [U].unf | No bad/overdump label | `f1247cee155cd0e4eefae783605855ac1ac35b470d850de1e5b9bd70cebbe00f` | LOAD_FAIL |
 | SUNIF_UNKNOWN-000084 | Drip for NES Ported by quietust (PD) [U].unf | No bad/overdump label | `6cd1791c0d6ed993edb2a9fd81ef685b5b28631483eb71c0419e45bba354c5f1` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000085 | He Jin Zhuang Bei 150-in-1 Real Game (Unl) [U][!].unf | No bad/overdump label | `118183fb088489625502cfe0ed80ebc2ab51a0d400135fda343a59f320ed7369` | LOAD_FAIL |
+| SUNIF_UNKNOWN-000085 | He Jin Zhuang Bei 150-in-1 Real Game (Unl) [U][!].unf | No bad/overdump label | `118183fb088489625502cfe0ed80ebc2ab51a0d400135fda343a59f320ed7369` | PASS |
 | SUNIF_UNKNOWN-000086 | NES Color Bars Demo V2 by Quietust (PD) [U].unf | No bad/overdump label | `8e66be2c24cfc71c2a2dca9859f5156efe7a3b0cd5766be9b324a61b8bb458ea` | PASS |
 | SUNIF_UNKNOWN-000087 | NES Color Bars Demo by Quietust (PD) [U].unf | No bad/overdump label | `68b1b2cfbb5baeeac9403ceed5a6b85b1d0a164814ba0a3ceb7fb24d78e8c4b8` | PASS |
-| SUNIF_UNKNOWN-000088 | New 4-in-1 Supergame (YH4239) [p1][U][!].unf | No bad/overdump label | `ea096d0be560f1a4606521ce4a4394e3778b5d6e9d22a6269d7ea6b0ee18c67c` | LOAD_FAIL |
+| SUNIF_UNKNOWN-000088 | New 4-in-1 Supergame (YH4239) [p1][U][!].unf | No bad/overdump label | `ea096d0be560f1a4606521ce4a4394e3778b5d6e9d22a6269d7ea6b0ee18c67c` | PASS |
 | SUNIF_UNKNOWN-000089 | PocketGames 150-in-1 (CoolBoy,Unl) [U][!].unf | No bad/overdump label | `ba6ddf86a3fa565c87d27f9fa2a109eca6580b5f47761acd1fa46b57fc435770` | UNVERIFIED |
 | SUNIF_UNKNOWN-000090 | Poker III 5-in-1 (Sachen) [U][!].unf | No bad/overdump label | `7436a90a4573cd4e749b9c27e4df4e5146b55144cba22a8d1a2bb8ad719b2d89` | PASS |
 | SUNIF_UNKNOWN-000091 | Poker III 5-in-1 (Sachen) [U][a1].unf | No bad/overdump label | `5a69e64ab8a43967e98a2ae58e40150c4aa4c245d90f047a281095f245b9fa15` | PASS |
-| SUNIF_UNKNOWN-000092 | Power Joy Navigator 50-in-1 (Unl) [U][!].unf | No bad/overdump label | `3bcfd2906bc49580acce1e85fe1b336779be50d8ff301e2db84fe0a3f1e2da04` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000093 | Power Joy Supermax 30-in-1 (Unl) [U][!].unf | No bad/overdump label | `c3484a73fa91c227d0c9a2acd5a327400e34cd4f0c4425ae2b72a6200fcb970f` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000094 | Power Joy Supermax 60-in-1 (Unl) [U][!].unf | No bad/overdump label | `a70aae02e46373e84b9ac33c0211a762af4519b885c266844503eafd2bae3fd9` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000095 | Prima Soft 9999999-in-1 (02 8807870-3) (Unl) [U][!].unf | No bad/overdump label | `414054d8cefb08f2e57d087e05a35b3628ee531cbff6aa13efbed348ec124fa8` | LOAD_FAIL |
+| SUNIF_UNKNOWN-000092 | Power Joy Navigator 50-in-1 (Unl) [U][!].unf | No bad/overdump label | `3bcfd2906bc49580acce1e85fe1b336779be50d8ff301e2db84fe0a3f1e2da04` | HARDWARE_INCOMPATIBLE |
+| SUNIF_UNKNOWN-000093 | Power Joy Supermax 30-in-1 (Unl) [U][!].unf | No bad/overdump label | `c3484a73fa91c227d0c9a2acd5a327400e34cd4f0c4425ae2b72a6200fcb970f` | HARDWARE_INCOMPATIBLE |
+| SUNIF_UNKNOWN-000094 | Power Joy Supermax 60-in-1 (Unl) [U][!].unf | No bad/overdump label | `a70aae02e46373e84b9ac33c0211a762af4519b885c266844503eafd2bae3fd9` | HARDWARE_INCOMPATIBLE |
+| SUNIF_UNKNOWN-000095 | Prima Soft 9999999-in-1 (02 8807870-3) (Unl) [U][!].unf | No bad/overdump label | `414054d8cefb08f2e57d087e05a35b3628ee531cbff6aa13efbed348ec124fa8` | PASS |
 | SUNIF_UNKNOWN-000096 | Scanline PPU Test by Quietust (PD) [U].unf | No bad/overdump label | `645dafcb0b3efcc61e3f12786e5677d29e184785a4fed4698660ad5fd6ec3243` | PASS |
-| SUNIF_UNKNOWN-000097 | Shudu (5-in-1 + 15-in-1 + 138-in-1) (WX-105D, BS-5 PCB) (Unl) [U][!].unf | No bad/overdump label | `56e49ad37cb86d374d4b57d500bda2c18105f3612ab2b3fb995f64d6dd094b4f` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000098 | Sports Game 69-in-1 (Unl) [U][!].unf | No bad/overdump label | `48e6dc443bb99d758a71169b5c6b766d4be1ff4442c14ac6d44fc00144927987` | LOAD_FAIL |
+| SUNIF_UNKNOWN-000097 | Shudu (5-in-1 + 15-in-1 + 138-in-1) (WX-105D, BS-5 PCB) (Unl) [U][!].unf | No bad/overdump label | `56e49ad37cb86d374d4b57d500bda2c18105f3612ab2b3fb995f64d6dd094b4f` | PASS |
+| SUNIF_UNKNOWN-000098 | Sports Game 69-in-1 (Unl) [U][!].unf | No bad/overdump label | `48e6dc443bb99d758a71169b5c6b766d4be1ff4442c14ac6d44fc00144927987` | HARDWARE_INCOMPATIBLE |
 | SUNIF_UNKNOWN-000099 | Square Box by Quietust [U] (PD).unf | No bad/overdump label | `6bdf90f77b71a4ec801b47aa86a5481fed3598f6467a0a8b527279a4be062d19` | PASS |
 | SUNIF_UNKNOWN-000100 | Super Cartridge Version 1 - 4-in-1 (Sachen) [U][!].unf | No bad/overdump label | `68a57151d6f227b911de8a215e80f455d17bdbfbfb7c8517951700d35aae6338` | PASS |
 | SUNIF_UNKNOWN-000101 | Super Cartridge Version 2 - 10-in-1 (Sachen) [U][!].unf | No bad/overdump label | `c4ea30bf42ed37007d179f842685eb0e6de6a29ca97b214fbef0a199de9445bf` | PASS |
@@ -17976,12 +17978,12 @@ These 5,120 identities were originally imported without testing. Each value belo
 | SUNIF_UNKNOWN-000106 | Super Cartridge Version 7 - 4-in-1 (Sachen) [U][!].unf | No bad/overdump label | `286cb32c6765bc21862a65ab289a46d6fd5ddda649ad9fecac170078c6247d64` | PASS |
 | SUNIF_UNKNOWN-000107 | Super Cartridge Version 8 - 4-in-1 (Sachen) [U][!].unf | No bad/overdump label | `83a8b7cd77a3a2206f1f79f04267d8db24933ab0ed9010d81b6d788520303150` | PASS |
 | SUNIF_UNKNOWN-000108 | Super Cartridge Version 9 - 3-in-1 (Sachen) [U][!].unf | No bad/overdump label | `6aa99f895beac4f074ba3cb5ecf0652d7d2436cab43e9f572524f3340af56453` | PASS |
-| SUNIF_UNKNOWN-000109 | Super HIK 8-in-1 King Fighter [U][p1][!].unf | No bad/overdump label | `eb2c8fedc4b48e8bc9f6d2f1eecc62fcf34ff1e55388daba1730ea14d6ac73b4` | LOAD_FAIL |
+| SUNIF_UNKNOWN-000109 | Super HIK 8-in-1 King Fighter [U][p1][!].unf | No bad/overdump label | `eb2c8fedc4b48e8bc9f6d2f1eecc62fcf34ff1e55388daba1730ea14d6ac73b4` | PASS |
 | SUNIF_UNKNOWN-000110 | Super Mario World Stomp Demo by Quietust (PD) [U].unf | No bad/overdump label | `d1358a557f5e48962d628639b6d87b147435c1e6d0791ea71e9e02f0a04971bf` | PASS |
 | SUNIF_UNKNOWN-000111 | Tao of 007, The by Quietust (PD) [U][a1].unf | No bad/overdump label | `647b74b0024dfe2d3c849388c8ae998b1aeb47d7056c4884ec4c3a352751e848` | PASS |
-| SUNIF_UNKNOWN-000112 | Tetris Family 12-in-1 (GS-2013) [U][!].unf | No bad/overdump label | `45874f8e1974a696cc888ed907251a615e126c9183718cabc77e0d16306349d9` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000113 | Tetris Family 6-in-1 (GS-2004) [U][!].unf | No bad/overdump label | `87838bd8cd881b0dbc296313bc1712c7910ca5bcde19373e9677336048eb66af` | LOAD_FAIL |
-| SUNIF_UNKNOWN-000114 | Turbochk by Quietust (PD) [U].unf | No bad/overdump label | `347b58cbb88f1c0764053a53f6c08c518212cd256d0bc74d8989254dadb5823b` | LOAD_FAIL |
+| SUNIF_UNKNOWN-000112 | Tetris Family 12-in-1 (GS-2013) [U][!].unf | No bad/overdump label | `45874f8e1974a696cc888ed907251a615e126c9183718cabc77e0d16306349d9` | PASS |
+| SUNIF_UNKNOWN-000113 | Tetris Family 6-in-1 (GS-2004) [U][!].unf | No bad/overdump label | `87838bd8cd881b0dbc296313bc1712c7910ca5bcde19373e9677336048eb66af` | PASS |
+| SUNIF_UNKNOWN-000114 | Turbochk by Quietust (PD) [U].unf | No bad/overdump label | `347b58cbb88f1c0764053a53f6c08c518212cd256d0bc74d8989254dadb5823b` | PASS |
 
 
 ## Alternate filenames for existing identities
@@ -19510,3 +19512,10 @@ Each newly cataloged filename is UNVERIFIED as a separate file occurrence; SHA-2
 | Home Alone 2 - Lost in New York (U) [b3]_1_1_1.nes | Home Alone 2 - Lost in New York (U) [b3].nes | `63a71155720ceaec2e4b549b6dd81f18086079e1c3a733dccd0a06137a2cb2b0` | UNVERIFIED | BAD_ROM |
 | Linus Music Demo (PD)_1_1_1.nes | Linus Music Demo (PD).nes | `604f62f39f4212e4719cd12d1ea9e5a3be802e879070a0806e3b0d55a6ff0d4f` | UNVERIFIED | PASS |
 | Tao of 007, The by Quietust (PD) [U][a2].unf | Tao of 007, The (Unl) [U][!].unf | `d59670a949478e50543c61a1c6f6eb474c3b3cb58dc5621862d9ae59232e6808` | UNVERIFIED | PASS |
+
+
+## Optional compatibility profiles
+
+Compatibility Mode is disabled by default. The 139 exact complete-file SHA-256 and byte-length profiles have verified startup-equivalent evidence under the selected optional interpretation; their strict verdict remains HARDWARE_INCOMPATIBLE. Twelve standard VT02 profiles, six further VT02/legacy-host profiles, and two enhanced VT03 profiles are included among these 139. The setting does not alter the source ROM. Incompatible topology states are not interchangeable; close or reload the ROM when changing the setting if required. See the [exact profile register](COMPATIBILITY_PROFILES.csv), [hardware evidence](HARDWARE_INCOMPATIBLE.csv), [VT02/VT03 startup captures register](VT02_QUALIFIED_STARTUPS.csv) and [enhanced video qualification](VT03_ENHANCED_QUALIFICATION.csv).
+
+[Specialized hardware and prerequisites](SPECIALIZED_HARDWARE_ROADMAP.md) · [Audio-only startup evidence](AUDIO_ONLY_STARTUP_EVIDENCE.md) · [Conditional startup evidence](CONDITIONAL_STARTUP_EVIDENCE.md) · [Remaining investigation evidence](REMAINING_REMEDIATION_EVIDENCE.csv).

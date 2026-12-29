@@ -21,6 +21,7 @@ void Mapper023::reset() {
     prg0 = 0;
     prg1 = 1;
     swapMode = false;
+    outerChrBusSlot = 0;
     for (int i = 0; i < 8; i++) chr[i] = uint16_t(i);
     irqEnable = false;
     irqEnableAfterAck = false;
@@ -88,7 +89,7 @@ bool Mapper023::cpuReadDirect(uint16_t addr, uint8_t& data) {
 }
 
 bool Mapper023::mapRam(uint16_t addr, uint32_t& mappedAddr) const {
-    if (addr < 0x6000u || addr >= 0x8000u || !ramBytes || !ramEnabled) return false;
+    if (addr < 0x6000u || addr >= 0x8000u || !ramBytes || (!ramEnabled && !legacyHostGate)) return false;
     if (!exactBoard && vrc2Only) return false;
     if (exactBoard && ramBytes == 2048u && addr >= 0x7000u) return false;
     mappedAddr = PRG_RAM_FLAG | (uint32_t(addr - 0x6000u) % ramBytes);
@@ -101,8 +102,8 @@ bool Mapper023::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 
     const uint32_t offset = addr & 0x1FFFu;
     const uint32_t slot = (addr - 0x8000u) >> 13;
-    const uint32_t last = prgBanks8k ? prgBanks8k - 1u : 0u;
-    const uint32_t secondLast = prgBanks8k > 1u ? prgBanks8k - 2u : 0u;
+    const uint32_t last = mapperNumber == 520u ? 31u : prgBanks8k ? prgBanks8k - 1u : 0u;
+    const uint32_t secondLast = mapperNumber == 520u ? 30u : prgBanks8k > 1u ? prgBanks8k - 2u : 0u;
     uint32_t page = 0;
     switch (slot) {
         case 0: page = swapMode ? secondLast : prg0; break;
@@ -110,6 +111,9 @@ bool Mapper023::cpuMapRead(uint16_t addr, uint32_t& mappedAddr) {
         case 2: page = swapMode ? prg0 : secondLast; break;
         default: page = last; break;
     }
+    // 520: bit 3 of the currently selected CHR bank is the 256 KiB
+    // outer PRG select. The physical CHR-RAM uses only low three bits.
+    if (mapperNumber == 520u) page = (page & 0x1Fu) | (uint32_t(chr[outerChrBusSlot] & 8u) << 2);
     if (prgBanks8k) page %= prgBanks8k;
     mappedAddr = page * 0x2000u + offset;
     return true;
@@ -201,6 +205,7 @@ void Mapper023::saveState(std::vector<uint8_t>& out) const {
     write_bool(out, irqEnable); write_bool(out, irqEnableAfterAck); write_bool(out, irqModeCycle);
     write_u8(out, irqLatch); write_u8(out, irqCounter); write_pod(out, prescaler); write_bool(out, irqActive);
     if (exactBoard) { write_bool(out, ramEnabled); write_u8(out, latch); }
+    if (mapperNumber == 520u) write_u8(out, outerChrBusSlot);
 }
 
 bool Mapper023::loadState(const uint8_t*& p, const uint8_t* end) {
@@ -209,5 +214,6 @@ bool Mapper023::loadState(const uint8_t*& p, const uint8_t* end) {
     for (uint16_t& v : chr) if (!read_u16(p, end, v)) return false;
     return read_bool(p, end, irqEnable) && read_bool(p, end, irqEnableAfterAck) && read_bool(p, end, irqModeCycle) &&
            read_u8(p, end, irqLatch) && read_u8(p, end, irqCounter) && read_pod(p, end, prescaler) && read_bool(p, end, irqActive) &&
-           (!exactBoard || (read_bool(p, end, ramEnabled) && read_u8(p, end, latch)));
+           (!exactBoard || (read_bool(p, end, ramEnabled) && read_u8(p, end, latch))) &&
+           (mapperNumber != 520u || (read_u8(p, end, outerChrBusSlot) && outerChrBusSlot < 8u));
 }
