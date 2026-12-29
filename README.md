@@ -28,7 +28,7 @@ CipherNES is an NES and Famicom emulator for Linux written in C++17 with an SDL2
 
 | AccuracyCoin (NTSC) | ROM-free regressions | Startup compatibility |
 | :---: | :---: | :---: |
-| **147 / 147** | **142 / 142** in scope | **99.50%** of previously evaluated non-defective images |
+| **147 / 147** | **142 / 142** in scope | **91.51%** of evaluated images |
 
 Source version: **v0.4.0**. Pre-release: **v0.4.0**.
 
@@ -73,26 +73,27 @@ The table covers 310 diagnostic file entries (307 unique SHA-256 hashes), not in
 
 ## Compatibility
 
-The compatibility register contains **15,903 unique ROM images**, of which 10,783 have existing startup/classification records and 5,120 are UNVERIFIED. The collection is not exhaustive; additional games, revisions, regional releases, translations and homebrew may remain untested.
+The compatibility register contains **15,903 unique ROM images**, of which 15,896 have a startup/classification verdict and 7 remain UNVERIFIED. The collection is not exhaustive; additional games, revisions, regional releases, translations and homebrew may remain untested.
 
 | Status | ROMs | Share of inventory |
 | --- | --- | --- |
-| PASS | 10,099 | 63.50% |
-| GRAPHICS_FAIL | 5 | 0.03% |
-| LOAD_FAIL | 0 | 0.00% |
+| PASS | 14,547 | 91.47% |
+| GRAPHICS_FAIL | 37 | 0.23% |
+| LOAD_FAIL | 262 | 1.65% |
 | BAD_ROM | 633 | 3.98% |
-| INCONCLUSIVE | 28 | 0.18% |
+| INCONCLUSIVE | 399 | 2.51% |
 | HARDWARE_INCOMPATIBLE | 18 | 0.11% |
-| UNVERIFIED | 5,120 | 32.20% |
+| UNVERIFIED | 7 | 0.04% |
 | **Total** | **15,903** | **100.00%** |
 
 - **93.66%** across the previously evaluated collection (10,099 / 10,783).
 - **99.50%** excluding the 633 confirmed bad ROMs from that evaluated collection (10,099 / 10,150).
-- **63.50%** of the expanded inventory has recorded startup passes. This is coverage, not a new compatibility test score.
-- **29 active cold-start cases** (three have verified normal soft-reset routes), plus four deferred accessory/kiosk titles.
+- **91.47%** of the full inventory has a recorded startup pass (14,547 / 15,903).
+- **91.51%** of evaluated identities pass (14,547 / 15,896), or **95.31%** excluding independently proven defective originals (14,547 / 15,263).
+- **698 unresolved evaluated identities**: 33 historical cases and 665 newly tested cases; see the [remaining worklist](docs/REMAINING_STARTUP.md).
 - 1,520 alternate filenames match existing hashes and do not increase the unique-image count.
 
-A pass indicates that a ROM reaches its title screen, menu or equivalent. These results do not establish full-game playability. ROMs are counted by unique SHA-256 hash; non-ROM files are excluded. The new inventory was imported from original-file checksum metadata without ROM execution. All existing verdicts are preserved.
+A pass indicates that a ROM reaches its title screen, menu or equivalent. These results do not establish full-game playability. ROMs are counted by unique SHA-256 hash; non-ROM files are excluded. The December 29, 2026 sweep tested 5,113 of the 5,120 newly cataloged originals on the unchanged v0.4.0 release. It recorded 4,448 startup passes (86.99% of those tested): 3,855 through passive release execution, 561 through independently matched controller routes, 29 through corroborated normal FDS side changes, and three through keyboard routes. Of the 665 remaining tested cases, 371 are inconclusive, 262 were rejected by the loader, and 32 show material graphics failures. Seven oversized UNIF originals could not be transferred for testing and remain UNVERIFIED. No previously recorded verdict was changed. Controller and device routes establish a headless core milestone, not desktop or physical hardware validation. [Per-image observations](docs/INVENTORY_SWEEP_PROGRESS.csv) · [test method](docs/INVENTORY_SWEEP_METHOD.md).
 
 [Unverified ROM queue](docs/ROM_UNVERIFIED.csv) · [Filename aliases](docs/ROM_FILENAME_ALIASES.csv)
 

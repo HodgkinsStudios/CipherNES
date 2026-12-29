@@ -14,9 +14,13 @@ Filename labels are independent of actual startup status, not proof of corruptio
 | Both labels | 54 | 49 | 0 | 0 | 5 | 0 | 0 | 90.74% |
 | **All ROMs** | 10,783 | 10,099 | 5 | 0 | 633 | 28 | 18 | 93.66% |
 
-The table above describes the evaluated 10,783-identity baseline. The expanded [compatibility register](COMPATIBILITY.md) additionally contains 5,120 UNVERIFIED identities; no startup evidence exists for those entries.
+The table above describes the evaluated 10,783-identity baseline. The expanded [compatibility register](COMPATIBILITY.md) also tracks 5,120 subsequent identities, of which 7 currently lack a canonical verdict. See [follow-up observations](INVENTORY_SWEEP_PROGRESS.csv).
 
-A PASS indicates a recognizable title, menu or equivalent startup milestone, not complete gameplay. There are 33 unresolved entries (29 active and 4 deferred): 28 inconclusive, 5 graphics failures and 0 load failures. All 633 independently proven defective originals remain in the headline denominator; excluding them gives 10,099 / 10,150 (99.50%). The v1.3.1 resweep covered all 1,158 previously non-passing originals. Previously passing entries are carried forward; the entire collection was not freshly retested for this version.
+A PASS indicates a recognizable title, menu or equivalent startup milestone, not complete gameplay. The historical baseline had 33 unresolved entries (29 active and 4 deferred): 28 inconclusive, 5 graphics failures and 0 load failures. All 633 independently proven defective originals remain in the headline denominator; excluding them gives 10,099 / 10,150 (99.50%). The v1.3.1 resweep covered all 1,158 previously non-passing originals. Previously passing entries are carried forward; the entire collection was not freshly retested for this version.
+
+## Expanded inventory sweep (December 29, 2026)
+
+The December 29, 2026 sweep tested 5,113 of the 5,120 newly cataloged originals on the unchanged v0.4.0 release. It recorded 4,448 startup passes (86.99% of those tested): 3,855 through passive release execution, 561 through independently matched controller routes, 29 through corroborated normal FDS side changes, and three through keyboard routes. Of the 665 remaining tested cases, 371 are inconclusive, 262 were rejected by the loader, and 32 show material graphics failures. Seven oversized UNIF originals could not be transferred for testing and remain UNVERIFIED. No previously recorded verdict was changed. Consult the [verification method](INVENTORY_SWEEP_METHOD.md), [per-image results](INVENTORY_SWEEP_PROGRESS.csv) and [unresolved observations](INVENTORY_FOLLOWUP_RESULTS.csv).
 
 <details>
 <summary>Compatibility development history (CP131–STARTUP004)</summary>

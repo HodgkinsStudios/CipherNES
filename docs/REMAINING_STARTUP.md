@@ -1,21 +1,24 @@
 # Remaining startup compatibility cases
 
-Current source: v0.4.0. Startup results through STARTUP107. The records below are cumulative title/menu or equivalent-startup evidence, not completed playthroughs. Exact original identity is the full SHA-256 in [the CSV](REMAINING_STARTUP.csv).
+Current source: v0.4.0. Historical startup records through STARTUP107 and the December 29, 2026 inventory sweep. The records below are cumulative title/menu or equivalent-startup evidence, not completed playthroughs. Exact original identity is the full SHA-256 in [the CSV](REMAINING_STARTUP.csv).
 
 | Status | Images |
 |---|---:|
-| Verified regional startup | 10,099 |
+| Verified regional startup | 14,547 |
 | Proven bad originals | 633 |
 | Hardware-incompatible (not strict passes) | 18 |
-| Inconclusive (four deferred) | 28 |
-| Graphics failure | 5 |
-| Previously evaluated total | 10,783 |
-| Newly cataloged, UNVERIFIED | 5,120 |
+| Inconclusive (four historically deferred) | 399 |
+| Graphics failure | 37 |
+| Loader rejection | 262 |
+| Evaluated total | 15,896 |
+| Newly cataloged, UNVERIFIED | 7 |
 | Full inventory | 15,903 |
 
-Default NTSC has 10,096 verified starts. Optional exact-image profiles are off by default and do not count as strict passes. The remaining 29 active cold-start cases (including three with supported normal-reset title routes) need independent evidence: a documented original loader/board startup, hardware capture or authenticated matching revision. Repeated software observations do not establish missing facts. Demo Boy II is separately deferred until linked Game Boy display/capture hardware is supported. Three exact Pro Action Replay firmware revisions are also deferred as optional accessory support. The standalone Chris Covell Game Genie Decoder remains active/unresolved.
+The historical baseline had 10,096 default-NTSC starts. The additional inventory is tested using region-qualified settings. Optional exact-image profiles are off by default and do not count as strict passes. The 29 historically active cold-start cases (including three with supported normal-reset title routes) need independent evidence: a documented original loader/board startup, hardware capture or authenticated matching revision. Repeated software observations do not establish missing facts. Demo Boy II is separately deferred until linked Game Boy display/capture hardware is supported. Three exact Pro Action Replay firmware revisions are also deferred as optional accessory support. The standalone Chris Covell Game Genie Decoder remains active/unresolved.
 
 See [hardware-incompatible records](HARDWARE_INCOMPATIBLE.csv), [full register](ROM_STATUS.csv), and [exact unresolved worklist](REMAINING_STARTUP.csv).
+
+The additional sweep tested all 5,113 transferable originals; the seven untested UNIF entries are tracked separately and not counted as unresolved tested cases.
 
 ## Current work queue
 
@@ -25,9 +28,10 @@ See [hardware-incompatible records](HARDWARE_INCOMPATIBLE.csv), [full register](
 | Active cold-start unresolved, standard soft-reset title route verified | 3 |
 | Deferred Pro Action Replay accessory revisions | 3 |
 | Deferred Demo Boy II kiosk | 1 |
-| Total unresolved | 33 |
+| Additional sweep cases pending resolution | 665 |
+| Total unresolved | 698 |
 
-## Every outstanding original
+## Historical outstanding originals
 
 ### M0000-000356 — Crap Demo Shooter by Jandar (PD).nes
 
@@ -304,3 +308,8 @@ Archived bounded normal test found a terminal CPU state in sampled frame 60. Nei
 **STARTUP106 current scope:** 29 active cold-start unresolved (including 3 with verified normal Soft Reset routes), and 4 deferred device originals: 3 Pro Action Replay revisions and the Demo Boy II kiosk. All four remain INCONCLUSIVE. [Deferral evidence and counts](PROBLEM_SWEEP_STARTUP106.md).
 
 **STARTUP107 research and validation:** Documented F003 board wiring corrected and validated with 20/20 exact strict regression identities, 147/147 both modes, 122/122 native and 40/40 desktop; no new strict passes or classifications. The 29 active cold-start cases and four explicit device deferrals remain unchanged. [Evidence and current limitations](PROBLEM_SWEEP_STARTUP107.md).
+
+
+## Additional inventory observations
+
+All 665 newly unresolved originals are identified by SHA-256 in [the exact outstanding worklist](REMAINING_STARTUP.csv), with the observed failure and what evidence would resolve it. This baseline sweep did not change the emulator or try game-specific fixes.
