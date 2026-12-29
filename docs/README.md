@@ -17,7 +17,7 @@
 | [Game Genie](GAME_GENIE.md) | Firmware import and cheats |
 | [Architecture](ARCHITECTURE.md) | Core and cartridge implementation |
 | [Accuracy](ACCURACY.md) | Hardware diagnostics and reproduction |
-| [Compatibility](COMPATIBILITY.md) | All 10,783 original identities and methodology |
+| [Compatibility](COMPATIBILITY.md) | All 15,903 unique identities, including 5,120 unverified, and methodology |
 | [Remaining startup cases](REMAINING_STARTUP.md) | 33 unresolved (29 active, four deferred); 633 proven defective; 18 hardware-incompatible |
 | [Dump quality](DUMP_QUALITY.md) | Independent filename labels and verdicts |
 | [Verification history](VERIFICATION_HISTORY.md) | Release evidence and scope |

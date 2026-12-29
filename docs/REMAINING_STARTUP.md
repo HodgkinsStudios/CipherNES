@@ -9,7 +9,9 @@ Current source: v0.4.0. Startup results through STARTUP107. The records below ar
 | Hardware-incompatible (not strict passes) | 18 |
 | Inconclusive (four deferred) | 28 |
 | Graphics failure | 5 |
-| Total | 10,783 |
+| Previously evaluated total | 10,783 |
+| Newly cataloged, UNVERIFIED | 5,120 |
+| Full inventory | 15,903 |
 
 Default NTSC has 10,096 verified starts. Optional exact-image profiles are off by default and do not count as strict passes. The remaining 29 active cold-start cases (including three with supported normal-reset title routes) need independent evidence: a documented original loader/board startup, hardware capture or authenticated matching revision. Repeated software observations do not establish missing facts. Demo Boy II is separately deferred until linked Game Boy display/capture hardware is supported. Three exact Pro Action Replay firmware revisions are also deferred as optional accessory support. The standalone Chris Covell Game Genie Decoder remains active/unresolved.
 

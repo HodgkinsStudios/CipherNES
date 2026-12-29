@@ -28,7 +28,7 @@ CipherNES is an NES and Famicom emulator for Linux written in C++17 with an SDL2
 
 | AccuracyCoin (NTSC) | ROM-free regressions | Startup compatibility |
 | :---: | :---: | :---: |
-| **147 / 147** | **142 / 142** in scope | **99.50%** excluding confirmed bad dumps |
+| **147 / 147** | **142 / 142** in scope | **99.50%** of previously evaluated non-defective images |
 
 Source version: **v0.4.0**. Pre-release: **v0.4.0**.
 
@@ -73,23 +73,28 @@ The table covers 310 diagnostic file entries (307 unique SHA-256 hashes), not in
 
 ## Compatibility
 
-Compatibility testing covers 10,783 unique ROM images. The collection is not exhaustive; additional games, revisions, regional releases, translations and homebrew may remain untested. All percentages refer to this collection only.
+The compatibility register contains **15,903 unique ROM images**, of which 10,783 have existing startup/classification records and 5,120 are UNVERIFIED. The collection is not exhaustive; additional games, revisions, regional releases, translations and homebrew may remain untested.
 
-| Startup status | ROMs |
-|---|---:|
-| Passed | 10,099 |
-| Graphics failure | 5 |
-| Inconclusive | 28 |
-| Hardware incompatible | 18 |
-| Confirmed bad ROM | 633 |
-| Load failure / boot failure / crash / timeout | 0 |
-| **Total** | **10,783** |
+| Status | ROMs | Share of inventory |
+| --- | --- | --- |
+| PASS | 10,099 | 63.50% |
+| GRAPHICS_FAIL | 5 | 0.03% |
+| LOAD_FAIL | 0 | 0.00% |
+| BAD_ROM | 633 | 3.98% |
+| INCONCLUSIVE | 28 | 0.18% |
+| HARDWARE_INCOMPATIBLE | 18 | 0.11% |
+| UNVERIFIED | 5,120 | 32.20% |
+| **Total** | **15,903** | **100.00%** |
 
-- **93.66%** across all original ROM images (10,099 / 10,783).
-- **99.50%** excluding confirmed bad ROMs (10,099 / 10,150).
+- **93.66%** across the previously evaluated collection (10,099 / 10,783).
+- **99.50%** excluding the 633 confirmed bad ROMs from that evaluated collection (10,099 / 10,150).
+- **63.50%** of the expanded inventory has recorded startup passes. This is coverage, not a new compatibility test score.
 - **29 active cold-start cases** (three have verified normal soft-reset routes), plus four deferred accessory/kiosk titles.
+- 1,520 alternate filenames match existing hashes and do not increase the unique-image count.
 
-A pass indicates that a ROM reaches its title screen, menu or equivalent. These results do not establish full-game playability. ROMs are counted by unique SHA-256 hash; non-ROM files are excluded. Results are cumulative. See the compatibility documentation for test methodology and verification history.
+A pass indicates that a ROM reaches its title screen, menu or equivalent. These results do not establish full-game playability. ROMs are counted by unique SHA-256 hash; non-ROM files are excluded. The new inventory was imported from original-file checksum metadata without ROM execution. All existing verdicts are preserved.
+
+[Unverified ROM queue](docs/ROM_UNVERIFIED.csv) · [Filename aliases](docs/ROM_FILENAME_ALIASES.csv)
 
 ### Optional compatibility mode
 
