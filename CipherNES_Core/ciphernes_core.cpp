@@ -581,6 +581,12 @@ CIPHERNES_API const uint32_t* ciphernes_get_rgb_presentation_framebuffer(CIPHERN
     if (!h) return nullptr;
     return h->nsf ? ciphernes_get_framebuffer(h) : h->bus.ppu.getPresentationFrame();
 }
+CIPHERNES_API void ciphernes_enable_sprite_limit_removal(CIPHERNES_Handle* h, int enabled) {
+    if (h) h->bus.ppu.setSpriteLimitRemoval(enabled!=0);
+}
+CIPHERNES_API int ciphernes_sprite_limit_removal_supported(CIPHERNES_Handle* h) {
+    return h && !h->nsf && h->bus.ppu.spriteLimitRemovalSupported();
+}
 CIPHERNES_API void ciphernes_enable_composite_video(CIPHERNES_Handle* h, int enabled) {
     if (h) {
         h->bus.ppu.setCompositeCapture(enabled != 0);

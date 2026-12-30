@@ -343,7 +343,7 @@ Preferences are divided by purpose. Use the category rail or Left/Right arrows, 
 | General | System/Light/Dark appearance, Show status bar, Performance overlay, Pause on focus loss, High contrast, Desktop scale 100/125/150/200% (clamped for usable geometry). |
 | Game Library | Add/remove folders, rescan/cancel, recursive scan, scan at startup, remember recently played, track playtime, clear recent history with confirmation, screenshot rotation, Library Image. |
 | NSF Library | Local music folders, rescan/cancel, recursive scan, scan at startup, history and playtime controls. |
-| Video | Windowed, Fullscreen, Fullscreen stretched, RGB (default), experimental Composite, Integer scaling, 4:3 correction, nearest/linear filters, VSync (restart required), window size. |
+| Video | Windowed, Fullscreen, Fullscreen stretched, RGB (default), experimental Composite, Remove sprite limit (RGB; off by default), Integer scaling, 4:3 correction, nearest/linear filters, VSync (restart required), window size. |
 | Palette | Import 64/512-color raw RGB .pal, preview base colors and switch built-in/custom. Composite suspends the selection. |
 | Audio | Mute, individual APU channels, All on/off, Volume +/-5%, output device (default system), requested latency. NSF playback supplies music-specific controls. |
 | Input | Input Configuration, Input Test, Keyboard shortcuts, stick deadzone. |

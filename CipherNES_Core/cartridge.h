@@ -91,6 +91,9 @@ public:
 
     // PPU bus access (pattern tables / CHR)
     bool ppuRead(uint16_t addr, uint8_t& data);
+    // Non-electrical CHR mapping query for optional RGB sprite presentation.
+    bool supportsPassiveSpritePresentation() const;
+    bool peekSpritePattern(uint16_t addr, uint8_t& data);
     bool vt03Enabled()const;
     uint8_t vt03Control()const;
     uint8_t vt03Pattern(uint16_t addr,uint8_t kind,uint8_t attr,unsigned plane)const;

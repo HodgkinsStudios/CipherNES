@@ -89,7 +89,7 @@ constexpr char ABOUT_VERSION[] = "Version 0.4.1";
 const char* PLATFORM_SDL_MAPPING_TAG = "Linux";
 
 enum CommandId {
-    CMD_CUSTOM_PALETTE_TOGGLE = 1600, CMD_CUSTOM_PALETTE_IMPORT,
+    CMD_CUSTOM_PALETTE_TOGGLE = 1600, CMD_CUSTOM_PALETTE_IMPORT, CMD_SPRITE_LIMIT_REMOVAL,
     CMD_PREFERENCES = 1100, CMD_UI_STATUS, CMD_SHORTCUTS, CMD_UI_SYSTEM, CMD_UI_LIGHT, CMD_UI_DARK, CMD_UI_RGB, CMD_UI_COMPOSITE, CMD_UI_NTSC, CMD_UI_PAL, CMD_UI_DENDY, CMD_UI_MMC3_AUTO, CMD_UI_MMC3_NEC, CMD_UI_MMC3_SHARP, CMD_UI_PORT1, CMD_UI_PORT2, CMD_UI_COMPATIBILITY,
     CMD_HOME=1400, CMD_LIBRARY, CMD_CLOSE_ROM, CMD_UNUSED_LIBRARY_START, CMD_SAVE_MANAGER, CMD_ROM_DETAILS, CMD_PERFORMANCE, CMD_UI_PERF_OVERLAY, CMD_FRAME_STEP, CMD_VOLUME_UP, CMD_VOLUME_DOWN, CMD_ASPECT_CORRECT, CMD_PIXEL_INTEGER, CMD_FILTER_NEAREST, CMD_FILTER_LINEAR, CMD_AUDIO_DEVICE, CMD_AUDIO_LATENCY, CMD_PAUSE_FOCUS, CMD_TRACK_PLAYTIME, CMD_LIBRARY_FOLDERS, CMD_SAVE_BACKUP, CMD_SAVE_IMPORT, CMD_SAVE_EXPORT, CMD_INPUT_DIAGNOSTICS, CMD_SCREENSHOT_RAW, CMD_REWIND_MEMORY, CMD_WINDOW_SCALE, CMD_UI_VSYNC, CMD_INPUT_DEADZONE, CMD_PROFILE_SAVE, CMD_PROFILE_CLEAR, CMD_AUTO_RECOVERY, CMD_LOAD_RECOVERY, CMD_SCREENSHOT_DISPLAY, CMD_HIGH_CONTRAST, CMD_UI_SCALE, CMD_LIBRARY_RECURSIVE, CMD_LIBRARY_SCAN_STARTUP, CMD_LIBRARY_HISTORY, CMD_LIBRARY_CLEAR_HISTORY, CMD_LIBRARY_RESCAN, CMD_LIBRARY_ADD, CMD_LIBRARY_CANCEL, CMD_FIRMWARE_VERIFY, CMD_ARTWORK_ROTATION, CMD_NSF_LIBRARY, CMD_NSF_PLAYER, CMD_NSF_FOLDERS, CMD_SPEED_CUSTOM, CMD_SPEED_RESET, CMD_AUDIO_ALL_ON=CMD_SPEED_RESET+6, CMD_AUDIO_ALL_OFF, CMD_ART_PACK, CMD_ART_PACK_REPLACE, CMD_ART_PACK_CANCEL, CMD_BASIC_CONFIG, CMD_LIBRARY_IMAGE, CMD_ART_PACK_SKIP,
     CMD_EXTENDED_INPUTS=1300, CMD_ARCADE_COIN1=1200,CMD_ARCADE_COIN2,CMD_ARCADE_SERVICE,CMD_ARCADE_SETTINGS,CMD_OPEN_DUAL,
@@ -997,6 +997,13 @@ private:
     bool importGameGenie(const std::string& path);
     std::vector<uint8_t> customPaletteBytes;
     bool useCustomPalette = false;
+    bool removeSpriteLimit = false;
+    bool spriteLimitOptionAvailable() const {
+        return !requestedCompositeVideo && (!romLoaded || ciphernes_sprite_limit_removal_supported(core));
+    }
+    void applySpriteLimit(CIPHERNES_Handle* target) const {
+        ciphernes_enable_sprite_limit_removal(target,removeSpriteLimit && !requestedCompositeVideo);
+    }
     void applyCustomPalette(CIPHERNES_Handle* target) const {
         ciphernes_set_custom_palette(target,customPaletteBytes.data(),
             useCustomPalette && !requestedCompositeVideo ? uint32_t(customPaletteBytes.size()) : 0);
@@ -1689,6 +1696,8 @@ bool App::loadInputBindings() {
     customPaletteBytes=readPaletteFile("CustomPalette.pal");
     useCustomPalette=!customPaletteBytes.empty() && xmlTag(xml,"CustomPaletteEnabled")=="1";
     applyCustomPalette(core);
+    removeSpriteLimit=xmlTag(xml,"RemoveSpriteLimit")=="1";
+    applySpriteLimit(core);
     ciphernes_set_compatibility_mode(core,xmlTag(xml,"CompatibilityMode")=="1");
     auto dz=xmlTag(xml,"InputDeadzone");if(!dz.empty())inputDeadzone=std::clamp(std::atoi(dz.c_str()),4000,24000);
     auto rm=xmlTag(xml,"RewindMemory");if(!rm.empty()){int n=std::atoi(rm.c_str());if(n==32||n==64||n==128||n==256)rewindMemory=n;}rewindHistory.configure(rewindMemory,ciphernes_rewind::kRewindMaxFrames);
@@ -1756,6 +1765,7 @@ bool App::saveInputBindings() {
     std::ostringstream xml; xml << "<CipherNES>\r\n"; xml<<"<UiAppearance>"<<desktop::appearance<<"</UiAppearance>\n<UiStatusBar>"<<desktop::statusBar<<"</UiStatusBar>\n";
     xml<<"<UiScale>"<<uiScalePercent<<"</UiScale>\n";
     xml<<"<HighContrast>"<<desktop::highContrast<<"</HighContrast>\n<ZapperOffsetX>"<<zapperOffsetX<<"</ZapperOffsetX>\n<ZapperOffsetY>"<<zapperOffsetY<<"</ZapperOffsetY>\n";
+    xml<<"<RemoveSpriteLimit>"<<removeSpriteLimit<<"</RemoveSpriteLimit>\n";
     xml<<"<CustomPaletteEnabled>"<<useCustomPalette<<"</CustomPaletteEnabled>\n";
     xml<<"<AutoRecovery>"<<autoRecovery<<"</AutoRecovery>\n";
     xml<<"<InputDeadzone>"<<inputDeadzone<<"</InputDeadzone>\n";
@@ -1894,6 +1904,7 @@ bool App::freshRomForExternalTas() {
     ciphernes_set_compatibility_mode(fresh.get(), ciphernes_get_compatibility_mode(core));
     ciphernes_enable_composite_video(fresh.get(), requestedCompositeVideo);
     applyCustomPalette(fresh.get());
+    applySpriteLimit(fresh.get());
     ciphernes_set_audio_sample_rate(fresh.get(), audioSampleRate);
     const bool loaded = ciphernes_load_rom(fresh.get(), prepared.corePath.c_str()) != 0;
     cleanupPreparedRom(prepared);
@@ -2987,6 +2998,7 @@ bool App::menuChecked(int command) const {
     if(command==CMD_LIBRARY_HISTORY)return rememberHistory;
     if(command==CMD_UI_PERF_OVERLAY)return perfOverlay;
     if(command>=CMD_UI_SYSTEM&&command<=CMD_UI_DARK)return desktop::appearance==command-CMD_UI_SYSTEM;
+    if(command==CMD_SPRITE_LIMIT_REMOVAL)return removeSpriteLimit;
     if(command==CMD_CUSTOM_PALETTE_TOGGLE)return useCustomPalette;
     if(command==CMD_UI_RGB||command==CMD_UI_COMPOSITE)return requestedCompositeVideo==(command==CMD_UI_COMPOSITE);
     if(command>=CMD_UI_NTSC&&command<=CMD_UI_DENDY)return requestedTimingRegion==command-CMD_UI_NTSC;
@@ -3117,6 +3129,13 @@ void App::dispatchCommand(int command) {
         }
         case CMD_UI_STATUS: desktop::statusBar=!desktop::statusBar;saveInputBindings();break;
         case CMD_UI_SYSTEM: case CMD_UI_LIGHT: case CMD_UI_DARK: desktop::appearance=command-CMD_UI_SYSTEM;saveInputBindings();break;
+        case CMD_SPRITE_LIMIT_REMOVAL:
+            if (spriteLimitOptionAvailable()) {
+                removeSpriteLimit=!removeSpriteLimit; applySpriteLimit(core);
+                restoredDisplayVisible=false; frameTextureDirty=true;
+                if(!saveInputBindings())toast("COULD NOT SAVE SPRITE LIMIT PREFERENCE");
+                else toast(removeSpriteLimit?"SPRITE LIMIT REMOVAL ON":"HARDWARE SPRITE LIMIT ON");
+            } break;
         case CMD_CUSTOM_PALETTE_TOGGLE:
             if (!customPaletteBytes.empty() && !requestedCompositeVideo) {
                 useCustomPalette=!useCustomPalette; applyCustomPalette(core); restoredDisplayVisible=false; frameTextureDirty=true;
@@ -3129,7 +3148,7 @@ void App::dispatchCommand(int command) {
             else if (c.result==nesui::NativeChoice::Unavailable) toast("FILE CHOOSER UNAVAILABLE");
             resetAudioQueue(!paused); break;
         }
-        case CMD_UI_RGB: case CMD_UI_COMPOSITE: if(!romLoaded){requestedCompositeVideo=command==CMD_UI_COMPOSITE;ciphernes_enable_composite_video(core,requestedCompositeVideo);applyCustomPalette(core);}break;
+        case CMD_UI_RGB: case CMD_UI_COMPOSITE: if(!romLoaded){requestedCompositeVideo=command==CMD_UI_COMPOSITE;ciphernes_enable_composite_video(core,requestedCompositeVideo);applyCustomPalette(core);applySpriteLimit(core);}break;
         case CMD_UI_NTSC: case CMD_UI_PAL: case CMD_UI_DENDY: if(!romLoaded&&ciphernes_set_timing_region(core,command-CMD_UI_NTSC)){requestedTimingRegion=command-CMD_UI_NTSC;updateTitle();}break;
         case CMD_UI_MMC3_AUTO: case CMD_UI_MMC3_NEC: case CMD_UI_MMC3_SHARP: if(!romLoaded)requestedMmc3IrqProfile=command==CMD_UI_MMC3_AUTO?-1:command==CMD_UI_MMC3_NEC?1:0;break;
         case CMD_UI_PORT1: case CMD_UI_PORT2: preferencesPort=command-CMD_UI_PORT1;break;
@@ -4830,6 +4849,11 @@ int App::runDesktopUiSelfTest(){
     click(preferencesRow(w,h,0));check(useCustomPalette&&loadInputBindings()&&useCustomPalette&&customPaletteBytes==paletteFixture,"palette setting and bytes reload");
     click(preferencesNav(w,h,1));click(preferencesRow(w,h,4));click(preferencesNav(w,h,13));check(!preferenceItems()[0].enabled&&useCustomPalette,"composite suspends custom palette without forgetting selection");
     click(preferencesNav(w,h,1));click(preferencesRow(w,h,3));click(preferencesNav(w,h,13));click(preferencesRow(w,h,0));check(!useCustomPalette,"RGB restores custom toggle access");
+    click(preferencesNav(w,h,1));
+    check(preferenceItems()[5].command==CMD_SPRITE_LIMIT_REMOVAL&&preferenceItems()[5].enabled&&!removeSpriteLimit,"sprite limit removal defaults off under Video");
+    click(preferencesRow(w,h,5));check(removeSpriteLimit&&menuChecked(CMD_SPRITE_LIMIT_REMOVAL)&&loadInputBindings()&&removeSpriteLimit,"sprite limit selection saves and reloads");
+    click(preferencesRow(w,h,4));check(requestedCompositeVideo&&!preferenceItems()[5].enabled&&removeSpriteLimit,"composite suspends extra sprites without forgetting selection");
+    click(preferencesRow(w,h,3));click(preferencesRow(w,h,5));check(!removeSpriteLimit,"RGB sprite limit toggle restores original hardware display");
     click(preferencesNav(w,h,3));click(preferencesRow(w,h,0));check(screenMode==SCREEN_CONTROLLER,"controller configuration opens");
     const auto old=controllerKeys[0][0];click(inputControlRect(w,h,21));click(inputControlRect(w,h,100));press(SDL_SCANCODE_B);check(controllerKeys[1][0]==SDL_SCANCODE_B&&controllerKeys[0][0]==old,"port 2 remap isolated from port 1");
     click(inputControlRect(w,h,72));click(inputControlRect(w,h,100));press(SDL_SCANCODE_C);click(inputControlRect(w,h,73));check(controllerKeys[1][0]==SDL_SCANCODE_B&&screenMode==SCREEN_PREFERENCES,"Save persists; Return discards unsaved change");

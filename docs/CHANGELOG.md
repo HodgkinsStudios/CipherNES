@@ -2,6 +2,10 @@
 
 ## v0.4.1 — December 29, 2026 (source only)
 
+### Sprite-limit removal source update
+
+- Add an opt-in RGB presentation enhancement for sprites beyond the eight hardware lanes. Preserve native OAM evaluation, overflow, sprite-zero hit, mapper timing and raw output. Support custom palettes in the enhanced display; fall back for special hardware or unsupported CHR mapping. See [video enhancements](VIDEO_ENHANCEMENTS.md).
+
 ### Custom palette source update
 
 - Add persistent .pal import, base-bank preview and built-in/custom selection under Preferences → Palette. RGB presentation only; original core frame, Zapper behavior and state format remain unchanged. See [video enhancements](VIDEO_ENHANCEMENTS.md).

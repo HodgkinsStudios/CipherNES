@@ -12,7 +12,7 @@ class Cartridge;
 // NES PPU (2C02) - cycle-accurate core
 class PPU2C02 {
 public:
-    void setGenieMenu(bool enabled) { if (genieMenu != enabled) { customFrameValid=false; customPixelsWritten=0; } genieMenu=enabled; }
+    void setGenieMenu(bool enabled) { if (genieMenu != enabled) invalidatePresentation(); genieMenu=enabled; }
     void connectCartridge(const std::shared_ptr<Cartridge>& cart);
 
     // CPU register access ($2000-$2007)
@@ -58,8 +58,10 @@ public:
     const std::array<uint32_t, 256 * 240>& getFrame() const { return frame; }
     bool setCustomPalette(const uint8_t* bytes, std::size_t size);
     bool customPaletteSupported() const { return !vt03Enabled && !vsRgbTiming && !genieMenu; }
+    void setSpriteLimitRemoval(bool enabled);
+    bool spriteLimitRemovalSupported() const { return customPaletteSupported() && passiveSpriteSupported; }
     const uint32_t* getPresentationFrame() const {
-        return customPaletteEnabled && customPaletteSupported() && customFrameValid ? customFrame.data() : frame.data();
+        return presentationActive() && presentationFrameValid ? enhancedFrame.data() : frame.data();
     }
     friend class VsDualMachine;
 
@@ -238,9 +240,25 @@ private:
     std::array<uint32_t, 256 * 240> frame{};
     // Presentation-only data, not serialized or fed back into the emulation.
     ciphernes_palette::Table customPalette{};
-    std::vector<uint32_t> customFrame;
-    bool customPaletteEnabled = false, customFrameValid = false;
-    unsigned customPixelsWritten = 0;
+    std::vector<uint32_t> enhancedFrame;
+    bool customPaletteEnabled = false, spriteLimitRemovalEnabled = false;
+    bool presentationFrameValid = false, passiveSpriteSupported = false;
+    unsigned presentationPixelsWritten = 0;
+    // Values are palette addresses 0x11..0x1f, bit 5 = behind background,
+    // 0xff = no supplemental pixel. Only the independent visual pipeline
+    // reads these values; nothing here is serialized or drives the bus.
+    std::array<uint8_t, 256> extraSpritePixels{};
+    std::array<uint8_t, VideoOutputDelay> extraSpritePipeline{{0xff,0xff,0xff}};
+    int extraSpriteLine = -1;
+    bool presentationActive() const {
+        return (customPaletteEnabled && customPaletteSupported()) ||
+            (spriteLimitRemovalEnabled && spriteLimitRemovalSupported());
+    }
+    void invalidatePresentation() {
+        presentationFrameValid=false; presentationPixelsWritten=0;
+        extraSpriteLine=-1; extraSpritePipeline.fill(0xff);
+    }
+    void prepareExtraSprites(int16_t sl);
     std::array<uint16_t, 256 * 240> compositeCodes{};
     bool compositeCapture = false, compositeFrameValid = false;
     unsigned compositePhase = 0, compositePixelsWritten = 0;

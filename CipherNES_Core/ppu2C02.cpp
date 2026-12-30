@@ -8,9 +8,10 @@
 
 void PPU2C02::connectCartridge(const std::shared_ptr<Cartridge>& cart) {
     legacyWriterEnabled=false; legacyWriter={}; legacyPreRenderOam=false; legacyRightEdgeSpriteHit=false; legacyIgnoreMonochrome=false; legacyCpuOamWriter=false; legacyCpuOamAddress=0;
-    customFrameValid = false; customPixelsWritten = 0;
+    invalidatePresentation();
     cartridge = cart;
     cartridgeRaw = cart.get();
+    passiveSpriteSupported = cart && cart->supportsPassiveSpritePresentation();
     vt03Enabled=cart&&cart->vt03Enabled();
     if(vt03Enabled){vt03={};for(unsigned i=0;i<32;++i)vt03.cgram[i]=PowerOnPalette[i];}
     vsPpuModel = cart ? cart->vsPpuModel() : vs_ppu::Unknown;
@@ -163,15 +164,20 @@ uint8_t PPU2C02::cpuReadOAMData() const {
 bool PPU2C02::setCustomPalette(const uint8_t* bytes, std::size_t size) {
     if (size && !ciphernes_palette::decode(bytes, size, customPalette)) return false;
     customPaletteEnabled = size != 0;
-    if (customPaletteEnabled) customFrame.resize(256*240);
-    customFrameValid = false;
-    customPixelsWritten = 0;
+    if (customPaletteEnabled) enhancedFrame.resize(256*240);
+    invalidatePresentation();
     return true;
+}
+
+void PPU2C02::setSpriteLimitRemoval(bool enabled) {
+    spriteLimitRemovalEnabled=enabled;
+    if (enabled) enhancedFrame.resize(256*240);
+    invalidatePresentation();
 }
 
 void PPU2C02::reset() {
     legacyWriterEnabled=false; legacyWriter={}; legacyPreRenderOam=false; legacyRightEdgeSpriteHit=false; legacyIgnoreMonochrome=false; legacyCpuOamWriter=false; legacyCpuOamAddress=0;
-    customFrameValid = false; customPixelsWritten = 0;
+    invalidatePresentation();
     compositeFrameValid = false;
     compositePhase = 0;
     compositePixelsWritten = 0;
@@ -1024,6 +1030,54 @@ uint16_t PPU2C02::spritePatternAddress(uint8_t slot, int16_t sl, bool highPlane)
     return address;
 }
 
+void PPU2C02::prepareExtraSprites(int16_t sl) {
+    extraSpriteLine=-1;
+    // No primary-OAM evaluation occurs for scanline zero. If the actual
+    // first eight latch entries cannot be matched, keep native presentation.
+    if (sl<0 || sl>=239 || !renderingEnabled() || !spriteLimitRemovalSupported() ||
+        !secondary_oam_full || secondary_oam_fetch_frozen) return;
+    const unsigned height=control.sprite_size?16:8;
+    unsigned normal=0, next=64;
+    for (unsigned i=0;i<64;++i) {
+        const uint8_t* s=oam.data()+4*i;
+        const int row=sl-int(s[0]);
+        if (row<0 || row>=int(height)) continue;
+        const auto& physical=sprite_scanline[normal];
+        if (physical.y!=s[0] || physical.id!=s[1] ||
+            physical.attr!=(s[2]&0xe7u) || physical.x!=s[3]) return;
+        if (++normal==8) { next=i+1; break; }
+    }
+    if (normal!=8 || next>=64) return;
+    extraSpritePixels.fill(0xff);
+    bool any=false;
+    for(unsigned i=next;i<64;++i) {
+        const uint8_t* s=oam.data()+i*4;
+        int row=sl-int(s[0]);
+        if (row<0 || row>=int(height)) continue;
+        if (s[2]&0x80) row=int(height)-1-row;
+        unsigned tile=s[1], bank=control.pattern_sprite?0x1000u:0u;
+        if (height==16) {
+            bank=(tile&1u)*0x1000u;
+            tile=(tile&0xfeu)+unsigned(row/8);
+            row&=7;
+        }
+        const uint16_t address=uint16_t(bank+tile*16u+unsigned(row));
+        uint8_t lo=0,hi=0;
+        if(!cartridgeRaw->peekSpritePattern(address,lo) ||
+            !cartridgeRaw->peekSpritePattern(uint16_t(address+8),hi)) continue;
+        for(unsigned col=0;col<8 && unsigned(s[3])+col<256;++col) {
+            const unsigned x=unsigned(s[3])+col;
+            if(extraSpritePixels[x]!=0xff) continue;
+            const uint8_t bit=uint8_t(1u<<((s[2]&0x40)?col:7-col));
+            const uint8_t pixel=uint8_t((lo&bit?1:0)|(hi&bit?2:0));
+            if(!pixel) continue;
+            extraSpritePixels[x]=uint8_t(0x10u|((s[2]&3u)<<2)|pixel|(s[2]&0x20u));
+            any=true;
+        }
+    }
+    if(any) extraSpriteLine=sl+1;
+}
+
 void PPU2C02::clockRenderingDataBus(int16_t sl) {
     const auto reverseByte = [](uint8_t b) {
         b = uint8_t((b >> 4) | (b << 4));
@@ -1575,12 +1629,18 @@ void PPU2C02::clock() {
                 frame[size_t(sl)*256+size_t(x)]=(v&0x1000u)?vt03_video::color(v):decodeOutputColor(v&63u,mask.reg,vsPpuModel,(palTiming||dendyTiming));
             }else frame[size_t(sl) * 256 + size_t(x)] = palBorder ? 0xFF000000u :
                 (sampled ? decodeOutputColor(tag & 63, mask.reg, vsPpuModel, (palTiming || dendyTiming)) : palette_color_cache[tag]);
-            if (customPaletteEnabled && customPaletteSupported()) {
-                if (customPixelsWritten == 0) customFrameValid = false;
-                ++customPixelsWritten;
-                const uint8_t index = sampled ? tag & 63 : tbl_palette[tag] & 63;
-                customFrame[size_t(sl)*256+size_t(x)] = palBorder ? 0xff000000u :
-                    ciphernes_palette::color(customPalette,index,mask.reg,palTiming||dendyTiming);
+            if (presentationActive()) {
+                if (presentationPixelsWritten == 0) presentationFrameValid = false;
+                ++presentationPixelsWritten;
+                const uint8_t extra=extraSpritePipeline[0];
+                const bool supplemental=spriteLimitRemovalEnabled && spriteLimitRemovalSupported() && extra!=0xff;
+                const uint8_t index=supplemental ? tbl_palette[extra & 0x1f] & 63 :
+                    (sampled ? tag & 63 : tbl_palette[tag] & 63);
+                const unsigned pos=size_t(sl)*256+size_t(x);
+                enhancedFrame[pos]=palBorder ? 0xff000000u :
+                    customPaletteEnabled && customPaletteSupported() ?
+                        ciphernes_palette::color(customPalette,index,mask.reg,palTiming||dendyTiming) :
+                        supplemental ? palette_color_cache[extra&0x1f] : frame[pos];
             }
             if (compositeCapture&&!vt03Enabled) {
                 if (compositePixelsWritten == 0) compositeFrameValid = false;
@@ -1588,6 +1648,11 @@ void PPU2C02::clock() {
                 const uint8_t color = (sampled ? tag & 63 : tbl_palette[tag]) & (mask.grayscale ? 0x30 : 0x3f);
                 compositeCodes[size_t(sl)*256+size_t(x)] = uint16_t(color | ((mask.reg >> 5) << 6) | (compositePhase << 9));
             }
+        }
+        if (spriteLimitRemovalEnabled) {
+            extraSpritePipeline[0]=extraSpritePipeline[1];
+            extraSpritePipeline[1]=extraSpritePipeline[2];
+            extraSpritePipeline[2]=0xff;
         }
         video_palette_pipeline[0] = video_palette_pipeline[1];
         video_palette_pipeline[1] = video_palette_pipeline[2];
@@ -1657,6 +1722,7 @@ void PPU2C02::clock() {
     // Fetch commits follow the shifter edge on a dot. Keeping that ordering
     // is observable when a hybrid nametable fetch supplies a one-pixel tile.
     clockPpuDataBus(sl);
+    if (spriteLimitRemovalEnabled && cycle==320) prepareExtraSprites(sl);
 
     // The video commutator samples the shifted pattern data, independently
     // of the sprite-zero status circuit. Keep the full three-dot output
@@ -1770,6 +1836,14 @@ void PPU2C02::clock() {
         }
         if(vt03Enabled){uint8_t mode=cartridgeRaw->vt03Control();bool sprite=final_palette>=4u;uint8_t index=vt03_video::select(sprite,final_palette&3u,final_pixel,(mode&6u)!=0);vt03.video[2]=vt03.sample(index,(mode&128u)!=0);}
         else video_palette_pipeline[2] = pixelPaletteAddress(final_palette, final_pixel);
+        // A physical opaque sprite always wins the OAM priority contest,
+        // even when its behind-background bit subsequently hides it.
+        if (spriteLimitRemovalEnabled && extraSpriteLine==sl && !spr_pixel &&
+            pixelMask.render_sprites && (cycle>8 || pixelMask.render_sprites_left)) {
+            const uint8_t extra=extraSpritePixels[cycle-1];
+            if (extra!=0xff && (!(extra&0x20) || !bg_pixel))
+                extraSpritePipeline[2]=extra&0x1f;
+        }
     }
 
     if ((mask.render_background || mask.render_sprites) && sl >= -1 && sl < 240) {
@@ -1853,8 +1927,8 @@ void PPU2C02::clock() {
             scanline = 0;
             odd_frame = !odd_frame;
             frame_complete = true;
-            customFrameValid = customPaletteEnabled && customPaletteSupported() && customPixelsWritten == 256*240;
-            customPixelsWritten = 0;
+            presentationFrameValid = presentationActive() && presentationPixelsWritten == 256*240;
+            presentationPixelsWritten = 0;
             compositeFrameValid = compositeCapture && !vt03Enabled && compositePixelsWritten == 256*240;
             compositePixelsWritten = 0;
 #ifdef CIPHERNES_DIAGNOSTIC_TRACE
@@ -1974,7 +2048,7 @@ void PPU2C02::saveState(std::vector<uint8_t>& out) const {
 }
 
 bool PPU2C02::loadState(const uint8_t*& p, const uint8_t* end) {
-    customFrameValid = false; customPixelsWritten = 0;
+    invalidatePresentation();
     compositeFrameValid = false;
     compositePixelsWritten = 0;
     using namespace ciphernes_state;

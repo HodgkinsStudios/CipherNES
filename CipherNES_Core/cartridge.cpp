@@ -3302,6 +3302,28 @@ bool Cartridge::cpuWrite(uint16_t addr, uint8_t data) {
     return false;
 }
 
+bool Cartridge::supportsPassiveSpritePresentation() const {
+    // Direct/generated CHR, fetch-context mapping and read-triggered latches
+    // cannot be represented by an ordinary passive address translation.
+    constexpr uint32_t unsupported = MAPPER_CAP_PPU_DIRECT | MAPPER_CAP_PPU_FETCH_HOOKS |
+        MAPPER_CAP_PPU_OBSERVE | MAPPER_CAP_PPU_ADDR_LATCH;
+    return mapperImpl && !(mapperCapabilities & unsupported) && mapper != 256u;
+}
+
+bool Cartridge::peekSpritePattern(uint16_t addr, uint8_t& data) {
+    if (addr >= 0x2000 || !supportsPassiveSpritePresentation()) return false;
+    uint32_t mapped=0;
+    // ppuMapRead translates an address; no before/after read hooks, fetch
+    // callbacks, address-bus observation or latch clocks are allowed here.
+    if (!mapperImpl->ppuMapRead(addr,mapped) || mapped==Mapper::CHR_OPEN_BUS ||
+        mapped==Mapper::CHR_OPEN_BUS_D0_PULLUP) return false;
+    if (mapped & Mapper::CHR_RAM_FLAG) {
+        const uint32_t i=mapped&0x3fffffffu;
+        data=i<chrRam.size()?chrRam[i]:0;
+    } else data=mapped<chrMemory.size()?chrMemory[mapped]:0;
+    return true;
+}
+
 bool Cartridge::ppuRead(uint16_t addr, uint8_t& data) {
     if (!mapperImpl) return false;
     const bool observe = (mapperCapabilities & MAPPER_CAP_PPU_OBSERVE) != 0;

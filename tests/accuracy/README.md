@@ -49,3 +49,18 @@ The public `tests/startup_probe.cpp` accepts `--zero-ram` or `--pattern-ram`; `t
 ## PERF003 differential performance qualification
 
 The source tree includes `tests/accuracy/perf003/` benchmark and diagnostic sources. Build each checkout with the same release flags via `./build_ubuntu.sh`. Link public-API probes (`frame_benchmark`, `pcm_gate`, `realistic_pack_bench`) with all core objects; link `coin_gate` and `paddle_gate` with all objects except `ciphernes_core.o` because these include the internal implementation. Use the same include flags, compiler, LTO mode and fresh working directories; do not compare instrumented profiles against optimized timing. Supply personally available test ROMs with matching hashes. See [PERF003 performance qualification](../../docs/PERFORMANCE_PERF003.md) for test scope and host-relative timings.
+
+
+## Optional video presentation probe
+
+With the exact locally supplied AccuracyCoin ROM listed in [accuracy](../../docs/ACCURACY.md), build the non-LTO core, then compile and run the separate API probe from the repository root:
+
+```sh
+CIPHERNES_LTO=0 ./build_ubuntu.sh
+g++ -std=gnu++17 -O2 -UNDEBUG -I CipherNES_Core tests/accuracy/video_options_accuracy_probe.cpp build/ubuntu/obj/core/*.o -lz -o /tmp/ciphernes-video-options
+work="$(mktemp -d)"
+CIPHERNES_RUNTIME_DIR="$work" /tmp/ciphernes-video-options /absolute/path/AccuracyCoin.nes strict
+CIPHERNES_RUNTIME_DIR="$work" /tmp/ciphernes-video-options /absolute/path/AccuracyCoin.nes enabled-unlisted
+```
+
+The probe enables both custom RGB and sprite-limit removal, runs 6,000 frames with the documented diagnostic input, and checks the 147 results and canonical RAM/RGB hashes. No ROM or firmware is distributed.

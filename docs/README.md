@@ -9,6 +9,7 @@
 | [User guide](USER_GUIDE.md) | Controls, preferences, peripherals and data storage |
 | [Cipher design system](CIPHER_DESIGN_SYSTEM.md) | Official shared colour tokens and interface guidelines |
 | [Desktop workspace](UI_OVERHAUL_PROGRESS.md) | Desktop interface, feature scope and release qualification |
+| [Video enhancements](VIDEO_ENHANCEMENTS.md) | Custom RGB palettes, optional sprite-limit removal and native-output boundaries |
 | [TAS movie playback](TAS_PLAYBACK.md) | CI, FM2 and BK2 input replay, controls and restrictions |
 | [Extended input](EXTENDED_INPUT.md) | Controller and mouse types, host settings, and device limitations |
 | [Karaoke Studio](KARAOKE_STUDIO.md) | Mapper 188 input and CHR RAM verification |

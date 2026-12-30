@@ -80,6 +80,7 @@ public:
 
     // Return true if the mapper handles this PPU address.
     // When true, mappedAddr is an index into the CHR ROM/RAM array.
+    // Mapping only: bus events and read side effects belong in the separate hooks.
     virtual bool ppuMapRead(uint16_t addr, uint32_t& mappedAddr) = 0;
     virtual bool ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) = 0;
 
