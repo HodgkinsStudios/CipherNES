@@ -44,6 +44,10 @@ AccuracyCoin does not establish complete hardware accuracy. The screenshot is th
 
 After the custom palette and sprite-limit source changes, the configured CP007 native regression list plus two new synthetic tests passed **183/183**. Fresh 6,000-frame AccuracyCoin runs in strict and enabled-but-unlisted mode each returned **147/147**, identical native RGB and RAM hashes. The same results and hashes were obtained with **both video options enabled** using the isolated [core API probe](../tests/accuracy/video_options_accuracy_probe.cpp); its presentation hash differed, as expected. The new sprite test includes 16 NROM/MMC3 crowded-scene matrices, a 64th 8×16 sprite, hardware and extra-sprite priority, clipping, flips, a passive-mapping fallback, and byte-identical hardware PPU/mapper state with the enhancement selected. The palette test covers bank mapping, grayscale, PAL border and canonical output/state parity. These are presentation-option checks, not new commercial compatibility verdicts. See [video enhancements](VIDEO_ENHANCEMENTS.md).
 
+## Extended diagnostic baseline — December 2026
+
+A separate [filename-searchable diagnostic baseline](NEW_TEST_BASELINE.md) records tests on the unchanged v0.4.1 development source, including RAMBO-1, cycle-position PPU tests, mapper board checks, controllers and NSF diagnostics. Its explicit file, subtest and unavailable-configuration counts are not combined with the historical register or the AccuracyCoin result.
+
 ## Verification scope
 
 CP185 independently decoded 147/147 result rows from emulated RAM with zero skips or failures. The corrected PPU presentation changes the framebuffer, not the decoded result. See [decoded results](CP185_ACCURACY_COUNT.json) and [109 configured headless regressions](CP185_FULL_REGRESSIONS.csv).

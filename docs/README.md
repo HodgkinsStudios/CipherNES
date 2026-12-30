@@ -19,6 +19,7 @@
 | [Game Genie](GAME_GENIE.md) | Firmware import and cheats |
 | [Architecture](ARCHITECTURE.md) | Core and cartridge implementation |
 | [Accuracy](ACCURACY.md) | Hardware diagnostics and reproduction |
+| [Extended diagnostic baseline](NEW_TEST_BASELINE.md) | New test file identities, scoped results, hardware dependencies and unresolved timing cases |
 | [Compatibility](COMPATIBILITY.md) | All 15,903 unique identities, including 7 currently unverified, and methodology |
 | [Remaining startup cases](REMAINING_STARTUP.md) | 149 unresolved (33 historical, 116 expanded sweep); 641 proven defective; 162 hardware-incompatible |
 | [Dump quality](DUMP_QUALITY.md) | Independent filename labels and verdicts |

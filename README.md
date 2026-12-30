@@ -77,6 +77,8 @@ The subsequent video presentation development checks passed **183/183** configur
 
 The table covers 310 diagnostic file entries (307 unique SHA-256 hashes), not individual hardware tests. The [accuracy documentation](docs/ACCURACY.md) lists the test ROMs used, their SHA-256 hashes, individual results, supporting evidence and reproduction procedures.
 
+The separate [extended diagnostic baseline](docs/NEW_TEST_BASELINE.md) covers 135 executable identities and 145 initial configuration runs on unchanged v0.4.1 development source. It reports newly observed failures, absent phase controls, dependent skips, and manual measurements separately from the historical register.
+
 [Primary test ROM register](docs/ACCURACY.md#full-primary-test-rom-register) · [NTSC results (CSV)](docs/TEST_ROM_RESULTS.csv) · [Core architecture](docs/ARCHITECTURE.md)
 
 ## Compatibility
