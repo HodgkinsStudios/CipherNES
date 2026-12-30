@@ -1158,6 +1158,7 @@ private:
     int speedMeasureFrames;
     size_t tasPlaybackPosition;
     bool externalTasPlayback = false;
+    tas_movie::FrameBoundary tasPlaybackBoundary = tas_movie::FrameBoundary::Render;
     SDL_Scancode controllerKeys[2][8], specialKeys[2][SPECIAL_ACTION_COUNT];
     PadBinding controllerPadBindings[2][8], specialPadBindings[2][SPECIAL_ACTION_COUNT];
     SDL_Scancode matKeys[2][12];
@@ -2065,6 +2066,7 @@ void App::startTasPlayback(const std::string& path) {
     const bool external = hasExtension(path, ".fm2") || hasExtension(path, ".bk2");
     std::vector<TasInputFrame> frames;
     std::string recordedRom, errorText;
+    auto boundary = tas_movie::FrameBoundary::Render;
     if (external) {
         if (ciphernes_is_fds(core)) { toast("EXTERNAL MOVIES DO NOT SUPPORT FDS"); return; }
         if (cheatsEnabled) { toast("DISABLE CHEATS BEFORE EXTERNAL TAS PLAYBACK"); return; }
@@ -2073,7 +2075,7 @@ void App::startTasPlayback(const std::string& path) {
         if (movie.region >= 0 && movie.region != ciphernes_get_timing_region(core)) {
             toast("MOVIE REGION DIFFERS - REOPEN ROM WITH MATCHING REGION", 3500); return;
         }
-        frames.swap(movie.frames); recordedRom = movie.romName;
+        frames.swap(movie.frames); recordedRom = movie.romName; boundary = movie.boundary;
     } else if (!loadTasRecording(path, frames, recordedRom, errorText)) {
         toast(errorText.empty() ? "COULD NOT LOAD .CI FILE" : errorText); return;
     }
@@ -2085,6 +2087,7 @@ void App::startTasPlayback(const std::string& path) {
     tasPlaybackPosition = 0;
     tasPlaybackPath = path;
     externalTasPlayback = external;
+    tasPlaybackBoundary = boundary;
     tasTitleMessage.clear();
     tasTitleMessageUntil = 0;
     if (!external && tasResetBeforeInputRecording) restartRomForTas();
@@ -2107,6 +2110,7 @@ void App::stopTasPlayback(bool completed) {
     const bool pauseAtEnd = completed && externalTasPlayback;
     tasMode = TAS_IDLE;
     externalTasPlayback = false;
+    tasPlaybackBoundary = tas_movie::FrameBoundary::Render;
     tasPlaybackPosition = 0;
     tasPlaybackPath.clear();
     tasFrames.clear();
@@ -2256,7 +2260,7 @@ void App::unloadRom() {
     romLoaded = false;pageOrigins.clear();screenMode=SCREEN_HOME;uiDirty=true;pendingPlaySeconds=0;currentGame={};activatePresentationProfile();
     syncArcade();
     clearRewindHistory();
-    tasMode = TAS_IDLE; externalTasPlayback = false; tasFrames.clear(); tasPlaybackPosition = 0; tasPlaybackPath.clear();
+    tasMode = TAS_IDLE; externalTasPlayback = false; tasPlaybackBoundary = tas_movie::FrameBoundary::Render; tasFrames.clear(); tasPlaybackPosition = 0; tasPlaybackPath.clear();
     stateBufferCapacity = 0; frameTextureDirty = true; updateTasMenuState(); updateTitle();
 }
 
@@ -2642,7 +2646,13 @@ void App::runOneFrame(bool unpaced) {
     }
 
     arcadeFrame();
-    ciphernes_run_frame_with_input(core, p1, p2);
+    if (playingTasFrame && tasPlaybackBoundary == tas_movie::FrameBoundary::Vblank) {
+        if (!ciphernes_run_vblank_frame_with_input(core, p1, p2)) {
+            stopTasPlayback(false); paused = true; resetAudioQueue(false);
+            toast("FM2 FRAME TIMING FAILED"); return;
+        }
+    } else
+        ciphernes_run_frame_with_input(core, p1, p2);
     if(wasGenieMenu&&!ggMenuActive()){ syncArcade(); clearRewindHistory(); updateTasMenuState(); toast("GAME GENIE: "+std::to_string(ciphernes_game_genie_boot_code_count(core))+" TEMPORARY CODES"); }
     restoredDisplayVisible = false; restoredDisplay.clear();
     frameTextureDirty = true;
@@ -4345,11 +4355,12 @@ int App::runExternalTasSelfTest(const std::string& rom) {
         }
         return true;
     };
-    for(auto name:{"movie.fm2","binary.FM2","movie.bk2","stored.BK2"}) {
+    for(auto name:{"movie.fm2","binary.FM2","neutral-lead.fm2","movie.bk2","stored.BK2"}) {
         tas_movie::Movie m;std::string error;
-        check(tas_movie::load(file(name),m,error)&&match(m),std::string("all pad bits / reset / power ")+name+" "+error);
+        const auto boundary = hasExtension(name,".fm2") ? tas_movie::FrameBoundary::Vblank : tas_movie::FrameBoundary::Render;
+        check(tas_movie::load(file(name),m,error)&&match(m)&&m.boundary==boundary,std::string("all pad bits / reset / power / boundary ")+name+" "+error);
     }
-    for(auto name:{"bad.fm2","state.fm2","fds.fm2","truncated.fm2","wrong.bk2","state.bk2","bad.bk2","width.bk2","duplicate.bk2","crc.bk2"}) {
+    for(auto name:{"bad.fm2","state.fm2","fds.fm2","truncated.fm2","active-lead.fm2","active-lead-binary.fm2","lead-only.fm2","short-length.fm2","wrong.bk2","state.bk2","bad.bk2","width.bk2","duplicate.bk2","crc.bk2"}) {
         tas_movie::Movie m;std::string error;
         check(!tas_movie::load(file(name),m,error)&&m.frames.empty()&&!error.empty(),std::string("reject ")+name);
     }
@@ -4357,6 +4368,24 @@ int App::runExternalTasSelfTest(const std::string& rom) {
      check(tas_movie::load(file("length.fm2"),m,e)&&m.frames.size()==1,"FM2 length-bounded log");
      check(tas_movie::load(file("none.fm2"),m,e)&&m.frames.size()==1&&m.frames[0].port1==128&&m.frames[0].port2==0,"FM2 unplugged port");
      check(tas_movie::load(file("pal.bk2"),m,e)&&m.region==1,"BK2 sync region");}
+    // Exercise each clock profile on a ROM that never enables rendering.
+    // In PAL two CPU boundaries may fall in the vblank dot window; a movie
+    // step must never stop twice in that same scanline.
+    for(int region=0;region<3;++region) {
+        std::unique_ptr<CIPHERNES_Handle, decltype(&ciphernes_destroy)> probe(ciphernes_create(), ciphernes_destroy);
+        bool exact=probe&&ciphernes_set_timing_region(probe.get(),region)&&ciphernes_load_rom(probe.get(),rom.c_str());
+        if(exact) {
+            const uint64_t first=uint64_t(region==2?291:241)*341;
+            const auto ticks=ciphernes_run_vblank_frame_with_input(probe.get(),0,0);
+            exact=ticks>=first+2&&ticks<=first+(region==1?5:4);
+            const uint64_t full=uint64_t(region==0?262:312)*341;
+            for(int i=0;i<12;++i) {
+                const auto step=ciphernes_run_vblank_frame_with_input(probe.get(),0,0);
+                exact &= step>=full-4&&step<=full+4;
+            }
+        }
+        check(exact,std::string("one vblank per step in ")+(region==0?"NTSC":region==1?"PAL":"Dendy"));
+    }
     if(!loadRom(rom))return 31;
     runOneFrame(true);
     const auto before = captureState();
@@ -4366,32 +4395,42 @@ int App::runExternalTasSelfTest(const std::string& rom) {
         check(tasMode==TAS_IDLE&&captureState()==before&&rewindHistory.size()==history,std::string("rejection preserves machine/timeline ")+name);
     }
     tasResetBeforeInputRecording=false; // external movies must ignore the CI toggle.
-    std::vector<std::vector<unsigned char>> reference;
-    startTasPlayback(file("movie.fm2"));
-    if(!check(tasMode==TAS_PLAYBACK&&tasPlaybackPosition==0&&rewindHistory.tasCursor()==0,"power-on baseline/cursor"))return 32;
-    const auto baseline=captureState();
-    stopTasPlayback(false);
-    for(auto f:expected) {
-        if(f.commands&2)ciphernes_reset_hard(core);else if(f.commands&1)ciphernes_reset_soft(core);
-        ciphernes_run_frame_with_input(core,f.port1,f.port2);drainAudio(false,false);
-        reference.push_back(captureState());
-    }
-    for(auto name:{"movie.fm2","binary.FM2","movie.bk2","stored.BK2"}) {
-        startTasPlayback(file(name));
-        if(!check(tasMode==TAS_PLAYBACK&&captureState()==baseline,std::string("fresh repeatable boot ")+name))return 33;
-        dispatchCommand(CMD_HARD_RESET);toggleCheats();
-        check(captureState()==baseline&&!cheatsEnabled&&tasMode==TAS_PLAYBACK,"manual reset/cheats blocked");
-        bool exact=true;
+    // Independent reference states for each scheduler. Only FM2 uses the
+    // vblank-aligned movie clock; CI/BK2 retain the legacy renderer boundary.
+    for (const auto boundary : {tas_movie::FrameBoundary::Vblank, tas_movie::FrameBoundary::Render}) {
+        const bool fm2 = boundary == tas_movie::FrameBoundary::Vblank;
+        const char* first = fm2 ? "movie.fm2" : "movie.bk2";
+        std::vector<std::vector<unsigned char>> reference;
+        startTasPlayback(file(first));
+        if(!check(tasMode==TAS_PLAYBACK&&tasPlaybackPosition==0&&rewindHistory.tasCursor()==0&&tasPlaybackBoundary==boundary,std::string("power-on baseline/cursor ")+first))return 32;
+        const auto baseline=captureState();
+        stopTasPlayback(false);
         for(size_t i=0;i<expected.size();++i) {
-            runOneFrame(true);exact &= captureState()==reference[i];
-            if(i==4){
-                exact &= rewindOneFrame()&&tasPlaybackPosition==4&&captureState()==reference[3];
-                commitRewindBranch();runOneFrame(true);
-                exact &= tasPlaybackPosition==5&&captureState()==reference[4];
-            }
+            const auto f=expected[i];
+            if(f.commands&2)ciphernes_reset_hard(core);else if(f.commands&1)ciphernes_reset_soft(core);
+            const auto ticks = fm2 ? ciphernes_run_vblank_frame_with_input(core,f.port1,f.port2) : ciphernes_run_frame_with_input(core,f.port1,f.port2);
+            if(i==0) check(ticks==(fm2?82185u:89342u),std::string("cold first frame ticks ")+first);
+            drainAudio(false,false);
+            reference.push_back(captureState());
         }
-        check(exact,std::string("exact frame states and rewind across power event ")+name);
-        check(tasMode==TAS_IDLE&&paused&&rewindHistory.tasCursor()==expected.size(),"EOF stops at last movie frame");
+        const std::vector<const char*> names = fm2 ? std::vector<const char*>{"movie.fm2","binary.FM2","neutral-lead.fm2"} : std::vector<const char*>{"movie.bk2","stored.BK2"};
+        for(auto name:names) {
+            startTasPlayback(file(name));
+            if(!check(tasMode==TAS_PLAYBACK&&captureState()==baseline,std::string("fresh repeatable boot ")+name))return 33;
+            dispatchCommand(CMD_HARD_RESET);toggleCheats();
+            check(captureState()==baseline&&!cheatsEnabled&&tasMode==TAS_PLAYBACK,"manual reset/cheats blocked");
+            bool exact=true;
+            for(size_t i=0;i<expected.size();++i) {
+                runOneFrame(true);exact &= captureState()==reference[i];
+                if(i==4){
+                    exact &= rewindOneFrame()&&tasPlaybackPosition==4&&captureState()==reference[3];
+                    commitRewindBranch();runOneFrame(true);
+                    exact &= tasPlaybackPosition==5&&captureState()==reference[4];
+                }
+            }
+            check(exact,std::string("exact frame states and rewind across power event ")+name);
+            check(tasMode==TAS_IDLE&&paused&&rewindHistory.tasCursor()==expected.size()&&tasPlaybackBoundary==tas_movie::FrameBoundary::Render,"EOF stops at last movie frame");
+        }
     }
     std::cout<<"EXTERNAL TAS "<<passed<<"/"<<count<<" "<<(passed==count?"PASS":"FAIL")<<"\n";
     return passed==count?0:34;

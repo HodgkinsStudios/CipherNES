@@ -11,9 +11,11 @@ struct TasInputFrame {
 };
 
 namespace tas_movie {
+enum class FrameBoundary { Render, Vblank };
 struct Movie {
     std::vector<TasInputFrame> frames;
     std::string romName;
+    FrameBoundary boundary = FrameBoundary::Render;
     int region = -1; // -1: not specified; 0: NTSC, 1: PAL, 2: Dendy
 };
 

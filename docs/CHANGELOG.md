@@ -2,6 +2,10 @@
 
 ## v0.4.1 — December 29, 2026 (source only)
 
+### FM2 playback synchronization fix
+
+- Consume the neutral FCEUX power-on lead row in FM2 text/binary imports and step subsequent inputs at the next CPU-aligned vblank boundary. Keep native CI, BK2, normal gameplay, physical PPU behavior and save-state format unchanged. Reject unsupported active lead rows instead of losing input. See [TAS movie playback](TAS_PLAYBACK.md) for verification and limitations.
+
 ### Sprite-limit removal source update
 
 - Add an opt-in RGB presentation enhancement for sprites beyond the eight hardware lanes. Preserve native OAM evaluation, overflow, sprite-zero hit, mapper timing and raw output. Support custom palettes in the enhanced display; fall back for special hardware or unsupported CHR mapping. See [video enhancements](VIDEO_ENHANCEMENTS.md).

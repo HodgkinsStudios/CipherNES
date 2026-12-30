@@ -27,15 +27,22 @@ def fm2pad(bits):
     return ''.join(c if bits & (1 << (7-i)) else '.' for i,c in enumerate('RLDUTSBA'))
 def textrows():
     return ''.join(f'|{c}|{fm2pad(p1)}|{fm2pad(p2)}||\n' for c,p1,p2 in rows)
-(root/'movie.fm2').write_text(header+textrows())
-(root/'binary.FM2').write_bytes((header+'binary 1\nlength 9\n|').encode()+bytes(v for row in rows for v in row))
-(root/'pal.fm2').write_text(header+'palFlag 1\n'+textrows())
+lead = '|1|........|........||\n'
+(root/'movie.fm2').write_text(header+lead+textrows())
+(root/'binary.FM2').write_bytes((header+'binary 1\nlength 10\n|').encode()+bytes([2,0,0])+bytes(v for row in rows for v in row))
+(root/'pal.fm2').write_text(header+'palFlag 1\n'+lead+textrows())
 (root/'bad.fm2').write_text(header+'|0|A|........||\n')
-(root/'state.fm2').write_text(header+'savestate 0x00\n'+textrows())
+(root/'state.fm2').write_text(header+'savestate 0x00\n'+lead+textrows())
 (root/'fds.fm2').write_text(header+'|4|........|........||\n')
 (root/'truncated.fm2').write_bytes((header+'binary 1\n|').encode()+bytes([0,1]))
-(root/'length.fm2').write_text(header+'length 1\n'+textrows()+'ignored tail\n')
-(root/'none.fm2').write_text(header.replace('port1 1','port1 0')+'|0|.......A|||\n')
+(root/'length.fm2').write_text(header+'length 2\n'+lead+textrows()+'ignored tail\n')
+(root/'none.fm2').write_text(header.replace('port1 1','port1 0')+'|0|........|||\n|0|.......A|||\n')
+(root/'neutral-lead.fm2').write_text(header+'|0|........|........||\n'+textrows())
+(root/'active-lead.fm2').write_text(header+textrows())
+(root/'active-lead-binary.fm2').write_bytes((header+'binary 1\n|').encode()+bytes(v for row in rows for v in row))
+(root/'lead-only.fm2').write_text(header+lead)
+(root/'short-length.fm2').write_text(header+'length 3\n'+lead+textrows().splitlines()[0]+'\n')
+
 # Deliberately change both the order of system buttons and pad columns.
 keys = 'LogKey:#Reset|Power|#P2 A|P2 B|P2 Select|P2 Start|P2 Up|P2 Down|P2 Left|P2 Right|#P1 A|P1 B|P1 Select|P1 Start|P1 Up|P1 Down|P1 Left|P1 Right|'
 def bkpad(bits):

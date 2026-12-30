@@ -117,6 +117,12 @@ CIPHERNES_API uint64_t ciphernes_run_frame(CIPHERNES_Handle* h);
 // This is the preferred deterministic stepping primitive for automation and headless hosts.
 CIPHERNES_API uint64_t ciphernes_run_frame_with_input(CIPHERNES_Handle* h, uint8_t port1_buttons, uint8_t port2_buttons);
 
+// FM2/movie stepping: hold both pad states until the next vblank boundary,
+// aligned to the next CPU bus cycle. The first cold frame is partial. This
+// does not change the normal rendering-frame API or save-state format.
+// Returns 0 for an invalid/unloaded/non-cartridge session.
+CIPHERNES_API uint64_t ciphernes_run_vblank_frame_with_input(CIPHERNES_Handle* h, uint8_t port1_buttons, uint8_t port2_buttons);
+
 // Input
 // Zapper replaces the standard controller on the selected port (0 or 1).
 // Native PPU coordinates; invalid coordinates mean off-screen. Trigger is 0/1.

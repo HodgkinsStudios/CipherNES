@@ -558,6 +558,34 @@ CIPHERNES_API uint64_t ciphernes_run_frame_with_input(CIPHERNES_Handle* h, uint8
     return ciphernes_run_frame(h);
 }
 
+CIPHERNES_API uint64_t ciphernes_run_vblank_frame_with_input(CIPHERNES_Handle* h, uint8_t port1_buttons, uint8_t port2_buttons) {
+    if (!h || !h->romLoaded || !h->cart || h->nsf) return 0;
+    safe_set_controller(h->bus, 0, port1_buttons);
+    safe_set_controller(h->bus, 1, port2_buttons);
+    auto& bus = h->bus;
+    uint64_t ticks = 0;
+    const int vblankLine = bus.ppu.vblankStartLine();
+    // PAL can have two CPU boundaries in a four-dot window. If already
+    // on the vblank line after the flag set, require leaving that line
+    // before accepting another boundary.
+    bool eligible = bus.ppu.currentScanline() != vblankLine || bus.ppu.currentCycle() < 2;
+    // Advance at least one tick so a call at the boundary reaches the next
+    // one. Vblank begins at dot 1; choose the first CPU-cycle boundary
+    // afterwards (NTSC/Dendy 3 dots per CPU cycle, PAL 3/4 dots).
+    // Use the existing clocks, including odd-frame skip and reset timing.
+    // A saved state already includes the PPU position and CPU divider.
+    do {
+        bus.clock();
+        ++ticks;
+        const int dot = bus.ppu.currentCycle();
+        if (bus.ppu.currentScanline() != vblankLine) eligible = true;
+        else if (eligible && dot >= 2 && dot <= (bus.palTiming ? 5 : 4) &&
+            (bus.palTiming ? bus.cpuClockDivider < 5 : bus.cpuClockDivider == 0))
+            return ticks;
+    } while (ticks < 200000);
+    return 0; // A valid NES frame is well below this guard in every region.
+}
+
 CIPHERNES_API void ciphernes_set_controller(CIPHERNES_Handle* h, int controller_port, uint8_t buttons) {
     if (!h) return;
     safe_set_controller(h->bus, controller_port, buttons);

@@ -187,7 +187,7 @@ Power Pad / Family Trainer state (including serial progress and selected rows) w
 
 **Fast-forward:** Raises emulation playback to about 150% with continuous audio resampling; it is disabled during active TAS recording. Forward-only AVI capture also limits rewind/fast-forward.
 
-**External TAS playback:** Load the exact matching NES ROM and region, then choose TAS → Replay CI / FM2 / BK2... (or drop a movie onto the window). FM2 and BK2 replay standard digital pads, soft reset and power events from a fresh machine. They pause at end; rewind tracks movie position during playback. See [TAS movie playback](TAS_PLAYBACK.md) for limitations, including foreign emulator synchronization. Native recording remains CI only.
+**External TAS playback:** Load the exact matching NES ROM and region, then choose TAS → Replay CI / FM2 / BK2... (or drop a movie onto the window). FM2 and BK2 replay standard digital pads, soft reset and power events from a fresh machine. FM2 consumes its neutral power-on lead row and steps at vblank; BK2 retains rendering-frame stepping. They pause at end; rewind tracks movie position during playback. See [TAS movie playback](TAS_PLAYBACK.md) for limitations, including foreign emulator synchronization. Native recording remains CI only.
 
 **States and movies:** Save-state and host TAS formats are versioned. Current states may not load in older app builds (or vice versa); keep a backup. Do not load a state without necessary recorded-input history while a TAS recording is active.
 

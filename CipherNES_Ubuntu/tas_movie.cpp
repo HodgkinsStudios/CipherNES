@@ -136,6 +136,15 @@ bool fm2(std::string bytes, Movie& m, std::string& error) {
         }
         if(length>=0 && m.frames.size()!=size_t(length)) return fail(error,"Truncated FM2 text log.");
     }
+    // FCEUX's power-on PPU suppresses the initial vblank/NMI. Its first
+    // log row represents a lead frame rather than a hardware input frame.
+    // Do not execute its reset/power indication on a freshly powered NES.
+    // Reject active input rather than silently dropping controller actions.
+    if(m.frames.empty()) return fail(error,"FM2 has no input log.");
+    if(m.frames.front().port1 || m.frames.front().port2)
+        return fail(error,"FM2 power-on lead row must have neutral controllers.");
+    m.frames.erase(m.frames.begin());
+    m.boundary = FrameBoundary::Vblank;
     return true;
 }
 int regionSetting(const std::string& raw) {
