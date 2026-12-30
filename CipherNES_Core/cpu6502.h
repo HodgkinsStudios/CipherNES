@@ -35,6 +35,7 @@ struct CPU6502 {
     };
 
     void connect(Bus* b) { bus = b; }
+    void setLegacyBitmasterDecA(bool enabled) { legacyBitmasterDecA=enabled; }
 
     void reset(bool hardReset = true);
 
@@ -277,4 +278,6 @@ private:
 
     // Interrupt helper (common entry for IRQ/NMI)
     void interrupt(uint16_t vectorAddr);
+    // Derived from the currently installed exact optional profile, not serialized.
+    bool legacyBitmasterDecA=false;
 };

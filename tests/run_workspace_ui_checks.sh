@@ -8,6 +8,7 @@ if [[ -n "$FIRMWARE" ]]; then FIRMWARE="$(realpath "$FIRMWARE")"; fi
 BASE="$(mktemp -d)"
 trap 'rm -rf "$BASE"' EXIT
 python3 "$ROOT/tests/desktop_ui_fixtures.py" "$BASE/fixtures"
+python3 "$ROOT/tests/tas_movie_fixtures.py" "$BASE/fixtures"
 export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1
 run() {
     local suite="$1"; shift
@@ -24,6 +25,7 @@ run controller-test "$BASE/fixtures/neutral.nes"
 run family-basic-test "$BASE/fixtures/basic.nes"
 run nsf-ui-test "$BASE/fixtures/many.nsf"
 run tas-branch-test "$BASE/fixtures/neutral.nes"
+run tas-external-test "$BASE/fixtures/movie.nes"
 run vs-dual-input-test
 run sdl-runtime-test
 if [[ -n "$FIRMWARE" ]]; then run game-genie-test "$FIRMWARE"

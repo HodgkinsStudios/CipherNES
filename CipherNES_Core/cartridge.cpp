@@ -1983,7 +1983,8 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
                 explicitMmc6, mirror == Mirror::FOUR_SCREEN || (isNes2 && submapperNumber == 2),
                 uint32_t(chrBankCount == 0 ? chrMemory.size() : 0u),
                 isNes2 && submapperNumber == 3, isNes2 && submapperNumber == 5,
-                metadataApplied && compatibilityId==ciphernes_compat::BlomquistIrqDemo);
+                metadataApplied && compatibilityId==ciphernes_compat::BlomquistIrqDemo,
+                metadataApplied && compatibilityId==ciphernes_compat::HBlankDiagnosticFrameIrq);
             // NES 2.0 submapper 4 denotes alternate MMC3 IRQ behavior.
             // MMC6 (submapper 1) also uses the alternate IRQ behavior, as
             // documented by the original MMC6 IRQ diagnostic. Only exact
@@ -2919,6 +2920,15 @@ void Cartridge::restoreFfePrgDram() {
         if (!ffeLegacyPrgPreload) break;
     }
     if (ffeMagicCard4m) std::copy(ffe4mChrPayload.begin(), ffe4mChrPayload.end(), first + 0x40000u);
+}
+
+void Cartridge::clearAudioTesterAssistedChrRam() {
+    // Only the exact opted-in NROM CHR-RAM utility. A profile transition
+    // cannot carry the permissive writes into a strict power-cycle session.
+    if (compatibilityImageId()==ciphernes_compat::AudioTester13LegacyWriter && mapper==0 && chrBankCount==0) {
+        std::fill(chrMemory.begin(),chrMemory.end(),0);
+        std::fill(chrRam.begin(),chrRam.end(),0);
+    }
 }
 
 void Cartridge::resetMapper(bool hardReset) {

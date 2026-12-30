@@ -302,7 +302,7 @@ With a compatible cartridge, use **Input Configuration → Device tools** to sel
 
 ## TAS
 
-The TAS page provides Record inputs, Start from reset, Stop recording, View recorded inputs and Stop viewing. Recording begins with a countdown. Replay applies the stored standard-controller inputs to a matching session. Use the same ROM and region. Rewind/recording restrictions depend on the active session. The ordinary TAS format does not encode extended peripherals, Family BASIC, recognized arcade contacts, karaoke input or Game Genie sessions; paired Vs. has its own movie timeline.
+The TAS page provides Record inputs, Reset before recording, Stop recording inputs, Replay CI / FM2 / BK2..., and Stop replay. Recording begins with a countdown. Replay supports native CI, FCEUX FM2 and BizHawk BK2 files. Open the same ROM and region first; external movies start from a fresh machine and pause at completion. Drag and drop is also supported. See [TAS playback](TAS_PLAYBACK.md) for format limits and cross-emulator synchronization caveats. Rewind/recording restrictions depend on the active session. The ordinary TAS format does not encode extended peripherals, Family BASIC, recognized arcade contacts, karaoke input or Game Genie sessions; paired Vs. has its own movie timeline.
 
 ## Arcade and Vs. DualSystem
 

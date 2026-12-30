@@ -36,8 +36,13 @@ public:
         tbl_name={}; tbl_palette=PowerOnPalette; oam={}; rebuildPaletteColorCache();
     }
     void enableLegacyVideoWriter() { legacyWriterEnabled=true; legacyWriter={}; }
+    void setLegacyCpuOamWriter(bool enabled) {legacyCpuOamWriter=enabled; legacyCpuOamAddress=0;}
+    uint8_t legacyCpuOamLatch() const {return legacyCpuOamAddress;}
+    void restoreLegacyCpuOamLatch(uint8_t addr) {legacyCpuOamAddress=addr;}
     void setLegacyPreRenderOam(bool enabled) { legacyPreRenderOam=enabled; }
     void setLegacyRightEdgeSpriteHit(bool enabled) { legacyRightEdgeSpriteHit=enabled; }
+    // Exact optional legacy display interpretation, derived from profile.
+    void setLegacyIgnoreMonochrome(bool enabled) { legacyIgnoreMonochrome=enabled; }
     const LegacyVideoWriter& legacyVideoWriter()const { return legacyWriter; }
     void restoreLegacyVideoWriter(LegacyVideoWriter value) { legacyWriter=value; }
     void reset();
@@ -78,6 +83,9 @@ private:
     bool legacyWriterEnabled=false;
     bool legacyPreRenderOam=false; // opt-in configuration, strict physical default
     bool legacyRightEdgeSpriteHit=false; // opt-in, never stored in strict state
+    bool legacyIgnoreMonochrome=false; // exact profile, state namespace isolates it
+    bool legacyCpuOamWriter=false; // only the exact opted-in early demo
+    uint8_t legacyCpuOamAddress=0;
     LegacyVideoWriter legacyWriter;
     bool palTiming = false;
     bool dendyTiming = false;

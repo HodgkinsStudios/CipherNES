@@ -2,11 +2,11 @@
 
 [Compatibility](COMPATIBILITY.md) · [CSV worklist](ROM_PROBLEMS.csv)
 
-965 non-PASS originals: 170 unresolved, 641 proven defective and 154 hardware-incompatible. Inconclusive entries are not confirmed emulator failures. The historical v1.3.1 resweep covered the then-known problem set; subsequent CP131–CP185 targeted replays updated individual verdicts. The 29 historically active cold-start cases need new evidence rather than another identical sweep; three have verified normal-reset routes and four accessory/kiosk identities are deferred. See [remaining cases](REMAINING_STARTUP.md) and the [exact per-image CSV](REMAINING_STARTUP.csv). Use ROM_PROBLEMS.csv as the evaluated-problem worklist; the 7 remaining UNVERIFIED identities are tracked separately in [ROM_UNVERIFIED.csv](ROM_UNVERIFIED.csv); INCONCLUSIVE_ROMS.csv is a frozen historical snapshot.
+952 non-PASS originals: 149 unresolved, 641 proven defective and 162 hardware-incompatible. Inconclusive entries are not confirmed emulator failures. The historical v1.3.1 resweep covered the then-known problem set; subsequent CP131–CP185 targeted replays updated individual verdicts. The 29 historically active cold-start cases need new evidence rather than another identical sweep; three have verified normal-reset routes and four accessory/kiosk identities are deferred. See [remaining cases](REMAINING_STARTUP.md) and the [exact per-image CSV](REMAINING_STARTUP.csv). Use ROM_PROBLEMS.csv as the evaluated-problem worklist; the 7 remaining UNVERIFIED identities are tracked separately in [ROM_UNVERIFIED.csv](ROM_UNVERIFIED.csv); INCONCLUSIVE_ROMS.csv is a frozen historical snapshot.
 
 The December 29, 2026 sweep tested 5,113 of the 5,120 newly cataloged originals on the unchanged v0.4.0 release. It recorded 4,448 startup passes (86.99% of those tested): 3,855 through passive release execution, 561 through independently matched controller routes, 29 through corroborated normal FDS side changes, and three through keyboard routes. Of the 665 remaining tested cases, 371 are inconclusive, 262 were rejected by the loader, and 32 show material graphics failures. Seven oversized UNIF originals could not be transferred for testing and remain UNVERIFIED. The historical register was preserved during the initial sweep; subsequent follow-up results are recorded separately. See the historical [initial follow-up register](INVENTORY_FOLLOWUP_RESULTS.csv) and the current [qualification results](COMPATIBILITY_FOLLOWUP_RESULTS.csv).
 
-The v0.4.1 source qualifies 528 of 665 tested follow-up cases: 384 additional strict startup passes, 8 proven defective originals and 136 documented hardware-dependent programs. 137 remain open; seven untested originals remain UNVERIFIED. The existing v0.4.0 pre-release and its initial sweep remain historical.
+The CP007 qualification incorporated into v0.4.1 source covers 549 of 665 tested follow-up cases (397 additional strict startup passes, 8 proven defective originals, 144 documented hardware-dependent programs). 116 remain open; seven untested originals remain UNVERIFIED. The TAS update carries these verdicts forward without a new compatibility sweep.
 
 CP133: all 187 LOAD_FAIL identities were verified and replayed with specific diagnostic reasons. See [loader audit](LOAD_DIAGNOSTICS_CP133.md) and [per-image results](CP133_LOADER_REPLAY.csv). No automatic damage reclassification.
 
@@ -122,11 +122,11 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 
 | Group | Non-PASS | LOAD_FAIL | BAD_ROM | GRAPHICS_FAIL | INCONCLUSIVE | HARDWARE_INCOMPATIBLE |
 |---|---:|---:|---:|---:|---:|---:|
-| M0004 | 216 | 0 | 168 | 1 | 38 | 9 |
-| M0000 | 215 | 0 | 90 | 4 | 44 | 77 |
+| M0004 | 212 | 0 | 168 | 1 | 33 | 10 |
+| M0000 | 207 | 0 | 90 | 4 | 29 | 84 |
 | M0001 | 176 | 0 | 155 | 3 | 13 | 5 |
 | M0002 | 59 | 0 | 51 | 0 | 4 | 4 |
-| M0003 | 24 | 0 | 22 | 0 | 1 | 1 |
+| M0003 | 23 | 0 | 22 | 0 | 0 | 1 |
 | SUNIF_UNKNOWN | 20 | 4 | 0 | 0 | 0 | 16 |
 | M0006 | 18 | 0 | 14 | 0 | 4 | 0 |
 | M0005 | 17 | 0 | 6 | 0 | 7 | 4 |
@@ -873,7 +873,7 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0203-000006 | 35-in-1 [p1][b4].nes | Bad dump only | `e16a16d83b46cf7a6a73306b586de705dbd8a9afca2b680c6f71c40112f02fc1` | BAD_ROM |
 | SFDS-000360 | Quick Hunter (JP).fds | No bad/overdump label | `6984e5f5225c9e8f91ed562fbc638d595440ea1f4b3bf8ea332467b2363d3c04` | BAD_ROM |
 
-## INCONCLUSIVE (151)
+## INCONCLUSIVE (130)
 
 | ID | Original filename | Dump label | SHA-256 | Status |
 |---|---|---|---|---|
@@ -906,24 +906,16 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0249-000007 | Shui Hu Zhuan (As) [a2].nes | No bad/overdump label | `210ae74863f9649b2059dd1f0e2240a7625deafae0e8dedd39b1274503f0435c` | INCONCLUSIVE |
 | M0254-000002 | Pikachu Y2K (Unl) [b1].nes | Bad dump only | `d9c0a056c7ef24d1c94675e49be85b7e284cdf2c82d439bf161cafbc8f56cd7f` | INCONCLUSIVE |
 | M0000-001992 | Background Music by Tony Young (PD).nes | No bad/overdump label | `1bd479ddf6d5603875b6a3f893abc34ed8b39f0531f26f608ddc4126b5a7fff2` | INCONCLUSIVE |
-| M0000-002040 | Blasted Cats 1k by Eric Wright (PD).nes | No bad/overdump label | `197e7ac76d953c46160ba29235c3f1616c6bbfdf525d91cfb6a8633cec0d26f5` | INCONCLUSIVE |
-| M0000-002057 | CPUtime (PD).nes | No bad/overdump label | `8aa5cb8d8400e21b066786bf52422f1a8b9159d7d0f28894830e88d8b390e774` | INCONCLUSIVE |
-| M0000-002110 | Colour Bars Mapper 0 V1.1 by Mark Knibbs (PD).nes | No bad/overdump label | `92fbbf918fd03669ba3a97dda07dc3e5511d748c6f7c407d340f117ff4ab801a` | INCONCLUSIVE |
-| M0000-002119 | Crap Demo Shooter by Jandar (PD)_1.nes | No bad/overdump label | `00ece4c9f25733890741890f067516893b09ffd2c4170a99043062bf98d43ccb` | INCONCLUSIVE |
 | M0000-002130 | Demo Boy 2.nes | No bad/overdump label | `ec282d2b34b84e000f7ec6753a5e39e58b00a4b5d876816d9d43f9e9e424ce13` | INCONCLUSIVE |
 | M0000-002165 | Dumbass (PD) [b1].nes | Bad dump only | `0b9b5c81a85604f4294d653d4f3d9b83b0d3287ff8a7744faf7311089f31d1d4` | INCONCLUSIVE |
 | M0000-002172 | Emunespl Famicon1 Intro (PD).nes | No bad/overdump label | `b9784357812a37b48beaf57b0b01a62489c8f88eb4c8ff94d64bca5fe7e887fb` | INCONCLUSIVE |
 | M0000-002208 | Final Fantasy X - Test 3 (PD).nes | No bad/overdump label | `3623e510493065a724e3f731e1ec668cc0aa1bd3cb9c055dd278b519f86242bf` | INCONCLUSIVE |
 | M0000-002209 | Final Fantasy X - Test 4 (PD).nes | No bad/overdump label | `00c5d6eb9543afedf8737f13c6944281e70e0ce7417f4911497abdaaa49bb7e5` | INCONCLUSIVE |
 | M0000-002210 | Final Fantasy X - Test 4a (PD).nes | No bad/overdump label | `dcfc7eb82d64392cc5cd2b9dbf71a3a546b2c588f143b9ffef61d2dfc806a472` | INCONCLUSIVE |
-| M0000-002309 | Joystick Demo (PD).nes | No bad/overdump label | `144ab3922a015020f95881f7aac87101f265cb9dd1dd47dcc001d65c0686139a` | INCONCLUSIVE |
 | M0000-002310 | Junk Demo by Tony Young (PD) [a2].nes | No bad/overdump label | `d7ddc2e4eeabe0e26c2def8544925741a437ff792fcfdd32bfc3e0f773ba5764` | INCONCLUSIVE |
-| M0000-002315 | Kap3Del4 Tech Demo (PD).nes | No bad/overdump label | `3017f9ea8a3c8fe34516b38147a55eaf6bf281743676d8fb9f2cf4ef65fe95df` | INCONCLUSIVE |
 | M0000-002344 | Lucky's Cheap Demo (PD).nes | No bad/overdump label | `ba9a13ac5345d64241172b81b375a90d68b886fd40fbfd4ba1c537e0888f80cc` | INCONCLUSIVE |
 | M0000-002371 | Make NES Music Demo (PD) [a1].nes | No bad/overdump label | `73f0ad94761e5ab3cea151d302e8753ddce9a960431931ae5037e86745575e80` | INCONCLUSIVE |
 | M0000-002372 | Make NES Music Demo (PD).nes | No bad/overdump label | `58aa37b7aa2b46d86eafe6185fd772f210b822ff672b16a4aab20b8f391d4672` | INCONCLUSIVE |
-| M0000-002403 | NES Audio Tester V1.3 (PD).nes | No bad/overdump label | `39aed9b836ebdc65a851d43557cb7a18c97bfc58a385eea2fd0bc59c92f82879` | INCONCLUSIVE |
-| M0000-002410 | NES Demo 2 (PD).nes | No bad/overdump label | `6b56725b74feb477560351e4dbd4631269bf8713c01305ce336b499cccb970e0` | INCONCLUSIVE |
 | M0000-002440 | NESMUSIC - Bionic Commando (PD).nes | No bad/overdump label | `414a5bf934a1f5a0a245914238b74a0e9ac4e7d63e3a253522c59162876d1073` | INCONCLUSIVE |
 | M0000-002464 | NESMUSIC - Somari (PD).nes | No bad/overdump label | `6e923db113300678026b6d5e46a2513478d0a06da10fdd3d0835a932cdecf208` | INCONCLUSIVE |
 | M0000-002471 | NESMUSIC - Ultimate Stuntman (PD).nes | No bad/overdump label | `21db638b191d7a4f95d045c21e11e466f33e0fddd8395566cbd99f3ef4954288` | INCONCLUSIVE |
@@ -931,17 +923,10 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0000-002487 | NMI Music Test (PD).nes | No bad/overdump label | `f272ea5558d71662c1a5ef14f3bce6f321f37f4bd67249149af7257c0635187b` | INCONCLUSIVE |
 | M0000-002525 | Nothing Demo (PD).nes | No bad/overdump label | `05dd4a42e8bc044fe0249abf525b785123923fb95da6adfb1df38f15cad23dae` | INCONCLUSIVE |
 | M0000-002544 | PCM Demo (PD)_1.nes | No bad/overdump label | `bdee6951f0a1b08ca853710c8ec3e87e5eae538f56e1704b6e2ec8cbe962c4a9` | INCONCLUSIVE |
-| M0000-002546 | PPU Timing V2 by Kevin Horton (PD).nes | No bad/overdump label | `4634e6fa555c98e6e933504c7da7b2b24aac5c8f4a418b570940070580454739` | INCONCLUSIVE |
-| M0000-002655 | Screen Saver Demo by KZ-S (PD).nes | No bad/overdump label | `20c2aeb519ae503af3b4440da1ea207e5233ae1fc1c43fe907d27239a942d773` | INCONCLUSIVE |
-| M0000-002665 | Sierpinski Curve Program by KZ-S (PD).nes | No bad/overdump label | `63e13d2c83940ee108a1019e0937a9337bfe91edb015f7819d1f4aa0ebae0ca1` | INCONCLUSIVE |
 | M0000-002679 | Sounds (PD).nes | No bad/overdump label | `6793a7f85bad4082f9b61979a5d4a8b877d08b2509a1f4decc623b8bde0d78bb` | INCONCLUSIVE |
 | M0000-002734 | Super Mario Land 2 Jackblack (PD).nes | No bad/overdump label | `1f2e41f9fc742af9000b965d73e09cdd73e95c15e46082a63e7c16bd292c5725` | INCONCLUSIVE |
-| M0000-002760 | Test1 by Goldmomo (PD).nes | No bad/overdump label | `3e9a3becfa8abd02156d7153560d95ff360d301f50d2a2c35a951a2f4db37d35` | INCONCLUSIVE |
-| M0000-002761 | Testing 1 Buzzing Demo by Bitmaster (PD).nes | No bad/overdump label | `7932f966f6ddc8e69ead57af60cbbff71c655c20fdb40fe0f46e60c7b940181a` | INCONCLUSIVE |
-| M0000-002762 | Testing 2 Buzzing Demo with Changable Pitch by Bitmaster (PD).nes | No bad/overdump label | `16885bda9b0815df799ad69f2bb7ac82bc4345519bba86e79f729bd2a03e5e56` | INCONCLUSIVE |
 | M0000-002763 | Testing 3 Demo by Bitmaster (PD).nes | No bad/overdump label | `409579f84332b22a4e883fc85455215abcecab1cb815da88ada7bb4f8b100912` | INCONCLUSIVE |
 | M0000-002812 | Video Ravingz (PD).nes | No bad/overdump label | `6e2c2f24a73fbb07d9182d4a68b2f38f1acf902597e42c71310dee28f3e736a6` | INCONCLUSIVE |
-| M0000-002869 | gsm.nes | No bad/overdump label | `2ef0b643b4881edbfcc8c08cea14eb957229b717bc567e18418588f6aa235709` | INCONCLUSIVE |
 | M0001-003342 | Nightman vs Justice Incarnate Demo (r1_11.12.09) (PD).nes | No bad/overdump label | `9e69688a6678931eec266391aec89b472877ed6a79d8d4ece45690481510426f` | INCONCLUSIVE |
 | M0001-003356 | Nobunaga's Ambition (USA).nes | No bad/overdump label | `fa2ceb4df19338823f32f66440399c5b6b46e6602c4b9dc968f2f6b091ec842a` | INCONCLUSIVE |
 | M0001-003392 | PolyNES 3D (PD) [a1].nes | No bad/overdump label | `9aee4ef95f381efc1be2632455ac7aef87dd9621ea1ff188323ead9480de7ef3` | INCONCLUSIVE |
@@ -956,7 +941,6 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0002-001223 | Forever Country (PD).nes | No bad/overdump label | `436d576d64b019f4aaf7e98af93c53d8b6ed2d360db55322297057e39a004db4` | INCONCLUSIVE |
 | M0002-001330 | Music (PD).nes | No bad/overdump label | `a21878c6c7a79d74151e2e256cc0c520e807fecce58bc60c3c4e714dced68bb3` | INCONCLUSIVE |
 | M0002-001481 | Yin She MV (PD).nes | No bad/overdump label | `4d09163e0728ccb65057fa9465af6c21073ef607e21dfd02640ddbf8539cb7a0` | INCONCLUSIVE |
-| M0003-000931 | Wavetable5 Demo by Blargg (PD).nes | No bad/overdump label | `b8f9df1d6450adf7ef26c04f149dd1447cc921f22d1857ccef20d8328406b38e` | INCONCLUSIVE |
 | M0004-002625 | AIR Demo (PD) [b1].nes | Bad dump only | `f96b24016e23b3667306ae8e1f0e0e20d7e5efd48080da1a5584966d03f7a2f5` | INCONCLUSIVE |
 | M0004-002626 | AIR Demo 00 by NES Hack Factory (PD).nes | No bad/overdump label | `5e2ae9c45d92d3230c0238879f848dcd2d8a8d80cd71031c05959cece22db30d` | INCONCLUSIVE |
 | M0004-002627 | AIR Demo 01 by NES Hack Factory (PD).nes | No bad/overdump label | `c777645047bcbbdad3e7a8b60318e7aed9ff9361306498ff3e14cc336546787f` | INCONCLUSIVE |
@@ -978,9 +962,6 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0004-002750 | Capcom OSTs (PD) [b1].nes | Bad dump only | `df0365c056dd340ade119c0e050c605a297a47c6965957b22b9c56c222a0f3ce` | INCONCLUSIVE |
 | M0004-002791 | Colorful by strfr (2007) (PD).nes | No bad/overdump label | `921f49a96e904c0d120d102524e5000533546bebc7d7bf1f040a3bd0663979ad` | INCONCLUSIVE |
 | M0004-002893 | Fullscreen Madness by wamma (PD).nes | No bad/overdump label | `3eb259ce6c36d31edadab0ea6d470d0042323570546156f35505448d9d39f0bb` | INCONCLUSIVE |
-| M0004-002944 | High Hopes by aspekt (PD) [a1].nes | No bad/overdump label | `c4ce89b820971ffdc65e7f605d1cd27471fb6351106a997abdc7da04a0f9edb6` | INCONCLUSIVE |
-| M0004-002945 | High Hopes by aspekt (PD).nes | No bad/overdump label | `99f369c753c142366f695e8ecf85486bf1774596ac27f02a8a8c22c6d6c1fa4a` | INCONCLUSIVE |
-| M0004-003169 | Mustard Demo (PD).nes | No bad/overdump label | `215d11462d6bb514db7a0eba42bb3834f40e830dab4bf5afdd39eaba4d74977f` | INCONCLUSIVE |
 | M0004-003171 | MyFirstSample 2008-09-28 Test (PD).nes | No bad/overdump label | `5e7b4ee4a317c622f195ddfa4f2a78696a76834913d4a1c63fd4bb841c785875` | INCONCLUSIVE |
 | M0004-003250 | Pulsewave Invite (2008-03-29) (PD).nes | No bad/overdump label | `b46092e7819045cd8859e5226619904888cbc123a9dbd204660beae053322c3e` | INCONCLUSIVE |
 | M0004-003252 | Pulsewave Invite (2008-08-xx) (PD).nes | No bad/overdump label | `91cef393e06d05a1fd9e54700de17d8f97a9f851a62f2ee3c07b9034b5f0f560` | INCONCLUSIVE |
@@ -991,9 +972,7 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 | M0004-003272 | Return to Camelot by Castle Masters (PD).nes | No bad/overdump label | `4fb50cfb28121ab789fccf02d762150822ba8ea43535d8b6669cd5f6a265925b` | INCONCLUSIVE |
 | M0004-003322 | Serial by strfr (2007) (PD).nes | No bad/overdump label | `8fc1846ea76e6380b12c8c498e20ac8cf3910bdcf1421fa39bacc37643af80bd` | INCONCLUSIVE |
 | M0004-003425 | Super Snake by FC Rookie School (20091024) (PD).nes | No bad/overdump label | `803e4493baad65dc26faa4d3bf781cf890ae518ad0c88a72a2ec7b90e73760a0` | INCONCLUSIVE |
-| M0004-003494 | Test HBlank (PD).nes | No bad/overdump label | `8fc6749dc7593d282cc739b831cd46fa48515de44861e7e9a85a86c0fd6f44c4` | INCONCLUSIVE |
 | M0004-003529 | Turpasauna 2006 Invitation by wAMMA (PD) (PAL).nes | No bad/overdump label | `22fb55a6192ce8bb4ff896314a5d58dd828e79afe3d3c9ec7a67b24ca03f0143` | INCONCLUSIVE |
-| M0004-003558 | WAV2NES Sample (PD).nes | No bad/overdump label | `bfd6593e983192deb5c100b9b6f66e4ad8a34415d298294167e3274437ec2935` | INCONCLUSIVE |
 | M0005-000089 | AIR Demo for MMC5 by KZ-S (20050625) (PD).nes | No bad/overdump label | `d2434298c8bf67450ae6b00b075b0fb8ef9da852b50884b30179f345c8e658f1` | INCONCLUSIVE |
 | M0005-000090 | AIR Demo for MMC5 by KZ-S (20050718) (PD).nes | No bad/overdump label | `6b5366c94aa5b39b3720a1d8e130da822dc1dccc320afb28fa5034b836c76da1` | INCONCLUSIVE |
 | M0005-000091 | AIR Demo for MMC5 by KZ-S (20050719) (PD).nes | No bad/overdump label | `f39b4c28d493ac0d73f1ea08a96f534d1d4119b110c9e20068344c2c7bc88295` | INCONCLUSIVE |
@@ -1145,7 +1124,7 @@ Demo Boy II [p1] is verified original kiosk firmware, not a defective ROM. See t
 
 [STARTUP076 exact-original evidence](PROBLEM_SWEEP_STARTUP076.md)
 
-## HARDWARE_INCOMPATIBLE (154)
+## HARDWARE_INCOMPATIBLE (162)
 
 | ID | Original filename | Dump label | SHA-256 | Status |
 |---|---|---|---|---|
@@ -1226,16 +1205,23 @@ Demo Boy II [p1] is verified original kiosk firmware, not a defective ROM. See t
 | M0000-001975 | About Kyatto Ninden Teyandee (R) (PD).nes | No bad/overdump label | `e862e6010fcaa2f99263a390436275a9d96455ef42b6db65458337e099fc4f86` | HARDWARE_INCOMPATIBLE |
 | M0000-001976 | About Mirai Senshi - Lios (R) (PD).nes | No bad/overdump label | `f8e6fdc7ed8588d8b432dcff8baa42fc6627504f9ab2e3d7c2d6a21c1d5d230d` | HARDWARE_INCOMPATIBLE |
 | M0000-001977 | About Zoids Mokushiroku (R) (PD).nes | No bad/overdump label | `96f79746c5466c07b306512d49b85aabd6dcf3e535ba2f383294022b5874743e` | HARDWARE_INCOMPATIBLE |
+| M0000-002110 | Colour Bars Mapper 0 V1.1 by Mark Knibbs (PD).nes | No bad/overdump label | `92fbbf918fd03669ba3a97dda07dc3e5511d748c6f7c407d340f117ff4ab801a` | HARDWARE_INCOMPATIBLE |
+| M0000-002119 | Crap Demo Shooter by Jandar (PD)_1.nes | No bad/overdump label | `00ece4c9f25733890741890f067516893b09ffd2c4170a99043062bf98d43ccb` | HARDWARE_INCOMPATIBLE |
 | M0000-002173 | Escape From Pong R4 by Adam Gashlin (PD).nes | No bad/overdump label | `7e2c75791a51fc7abacbc57860ce6e94383eff60376c42e137824588446da333` | HARDWARE_INCOMPATIBLE |
 | M0000-002174 | Escape From Pong R4bw by Adam Gashlin (PD).nes | No bad/overdump label | `9081d4f38a2d8a0e46eb0e99325f5a47e43a4499d23c815d27e570f43ca88c3f` | HARDWARE_INCOMPATIBLE |
 | M0000-002200 | FamicomBox (J) (Menu Cart) [!].nes | No bad/overdump label | `39e92d423830667f5dbbf7bb886180654e9c4e4f77e716721c40cb6f68a8aaec` | HARDWARE_INCOMPATIBLE |
 | M0000-002201 | FamicomStation (J) (Menu Cart) [!].nes | No bad/overdump label | `7afa668bec61fab32aa9a6d6f20c099cfa2dc10c06b9fb7473a74d16a64f8a37` | HARDWARE_INCOMPATIBLE |
 | M0000-002395 | Mortal Kombat 30 Peoples (DH1043) (Ch).nes | No bad/overdump label | `670c223a2ed8175bedbc2229adc0dd756670650fd121978f51803a123b2efca4` | HARDWARE_INCOMPATIBLE |
+| M0000-002403 | NES Audio Tester V1.3 (PD).nes | No bad/overdump label | `39aed9b836ebdc65a851d43557cb7a18c97bfc58a385eea2fd0bc59c92f82879` | HARDWARE_INCOMPATIBLE |
 | M0000-002602 | Powerpak NSF V1.20 (PD).nes | No bad/overdump label | `1aab5a8c762dcf0618c237eb8f86322b8beee7ae0e93e9fe7a8729d66a0428e1` | HARDWARE_INCOMPATIBLE |
 | M0000-002603 | Powerpak NSF V1.34 (PD).nes | No bad/overdump label | `cf1b63a910f684cd73757a74d72a9d78aff8941524785f58973373057fc3657f` | HARDWARE_INCOMPATIBLE |
+| M0000-002655 | Screen Saver Demo by KZ-S (PD).nes | No bad/overdump label | `20c2aeb519ae503af3b4440da1ea207e5233ae1fc1c43fe907d27239a942d773` | HARDWARE_INCOMPATIBLE |
 | M0000-002661 | Shui Guo Li [a2].nes | No bad/overdump label | `ffb5a54c60be487d74a6bd1a2317ee76ca9cc2e79d4996428905496a5f38e221` | HARDWARE_INCOMPATIBLE |
+| M0000-002665 | Sierpinski Curve Program by KZ-S (PD).nes | No bad/overdump label | `63e13d2c83940ee108a1019e0937a9337bfe91edb015f7819d1f4aa0ebae0ca1` | HARDWARE_INCOMPATIBLE |
 | M0000-002726 | Super 2-in-1 (Soccer Game & Crazy Dance) (Unl) [!].nes | No bad/overdump label | `9fd0e83692e5372e2c87978a3b5dbfc23a7f671081f3ff0c9c3e4625750eaedd` | HARDWARE_INCOMPATIBLE |
 | M0000-002728 | Super HIK 8-in-1 King Fighter (Unl) [b2].nes | Bad dump only | `23f88cdc164c252ce17df252183489684cd8032adf15f014686852f81d043364` | HARDWARE_INCOMPATIBLE |
+| M0000-002760 | Test1 by Goldmomo (PD).nes | No bad/overdump label | `3e9a3becfa8abd02156d7153560d95ff360d301f50d2a2c35a951a2f4db37d35` | HARDWARE_INCOMPATIBLE |
+| M0000-002762 | Testing 2 Buzzing Demo with Changable Pitch by Bitmaster (PD).nes | No bad/overdump label | `16885bda9b0815df799ad69f2bb7ac82bc4345519bba86e79f729bd2a03e5e56` | HARDWARE_INCOMPATIBLE |
 | M0000-002781 | Tetris Family 12-in-1 (GS-2013) [b1].nes | Bad dump only | `2c6b445cc06d31113a1cb81d314c61b4dfb82f089c3f40f47669e63e673274f8` | HARDWARE_INCOMPATIBLE |
 | M0000-002809 | Venus Senki Russian Intro by Chief-Net.ru, Rex O'Connor, Guyver (PD).nes | No bad/overdump label | `a49e3fd162cebf43e34b9732d3e6857df10a9ebf60f39eddc3e83b19a8eedbda` | HARDWARE_INCOMPATIBLE |
 | M0000-002822 | Wei Jing - Ji Suan Sheng Xiao (The Lunar Year Mascots of China) (V2009-04-12) (PD).nes | No bad/overdump label | `90dfcbb4f418933cb609dac48fcace5553463fd95bb7d7893e5a2944c6d5e747` | HARDWARE_INCOMPATIBLE |
@@ -1255,6 +1241,7 @@ Demo Boy II [p1] is verified original kiosk firmware, not a defective ROM. See t
 | M0004-003070 | MMC3 IRQ Demo by Allan Blomquist (PD).nes | No bad/overdump label | `e35ddec4457da43c617f3ddaf10fd07055730e9f68b6b23f27da8cf640fb5913` | HARDWARE_INCOMPATIBLE |
 | M0004-003149 | Mighty Final Fight (U) (Capcom Classics Mini Mix) [!].nes | No bad/overdump label | `9434bc1353a42e34582af71987e07d0b497e5b7ef68bfa97f1b24ae76726df7a` | HARDWARE_INCOMPATIBLE |
 | M0004-003292 | Rockman 4 - Minus Infinity [p1] (MMC3).nes | No bad/overdump label | `46f22baf0211d197ab243faea58debd8766366823a8945d80a27cbc94bad5560` | HARDWARE_INCOMPATIBLE |
+| M0004-003494 | Test HBlank (PD).nes | No bad/overdump label | `8fc6749dc7593d282cc739b831cd46fa48515de44861e7e9a85a86c0fd6f44c4` | HARDWARE_INCOMPATIBLE |
 | M0005-000096 | BAPSACRSTRKCGTF (Demo Phase 1) (AKA B00daw's Folly) (PD)_1.nes | No bad/overdump label | `3cafbade1dcd14f328bc79df273089bc72b64532fdf132b6c317e9bdd5a68484` | HARDWARE_INCOMPATIBLE |
 | M0005-000097 | BAPSACRSTRKCGTF (Demo Phase 2) (AKA B00daw's Folly) (PD)_1.nes | No bad/overdump label | `763fa92c21741b39a24330b536c9edcf1b5364f4961a94c91877f76b65031120` | HARDWARE_INCOMPATIBLE |
 | M0007-000188 | Pegasus 5-in-1 (Golden Five) (Unl) [o1].nes | Overdump only | `cc70020546b6a7aef07121ef0895b4b554a76262edb9316dc539a233a7e49606` | HARDWARE_INCOMPATIBLE |

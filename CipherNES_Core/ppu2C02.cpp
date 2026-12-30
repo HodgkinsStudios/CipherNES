@@ -7,7 +7,7 @@
 #include "sprite_shift_lanes.h"
 
 void PPU2C02::connectCartridge(const std::shared_ptr<Cartridge>& cart) {
-    legacyWriterEnabled=false; legacyWriter={}; legacyPreRenderOam=false; legacyRightEdgeSpriteHit=false;
+    legacyWriterEnabled=false; legacyWriter={}; legacyPreRenderOam=false; legacyRightEdgeSpriteHit=false; legacyIgnoreMonochrome=false; legacyCpuOamWriter=false; legacyCpuOamAddress=0;
     cartridge = cart;
     cartridgeRaw = cart.get();
     vt03Enabled=cart&&cart->vt03Enabled();
@@ -160,7 +160,7 @@ uint8_t PPU2C02::cpuReadOAMData() const {
 // ------------------------------------------------------------
 
 void PPU2C02::reset() {
-    legacyWriterEnabled=false; legacyWriter={}; legacyPreRenderOam=false; legacyRightEdgeSpriteHit=false;
+    legacyWriterEnabled=false; legacyWriter={}; legacyPreRenderOam=false; legacyRightEdgeSpriteHit=false; legacyIgnoreMonochrome=false; legacyCpuOamWriter=false; legacyCpuOamAddress=0;
     compositeFrameValid = false;
     compositePhase = 0;
     compositePixelsWritten = 0;
@@ -419,6 +419,9 @@ void PPU2C02::cpuWrite(uint16_t addr, uint8_t data) {
             break;
         }
         case 0x1: { // PPUMASK
+            // Exact legacy color-bar diagnostic opts out of the physical
+            // monochrome output bit. Bus writes above remain unchanged.
+            if (legacyIgnoreMonochrome) data &= 0xFEu;
             // The monochrome path and (on RP2C02/07) the blue tint pin
             // follow the register cell while the write strobe is asserted.
             // The red/green output latches hold until the write is released.
@@ -435,6 +438,7 @@ void PPU2C02::cpuWrite(uint16_t addr, uint8_t data) {
             break;
         }
         case 0x3: { // OAMADDR
+            if (legacyCpuOamWriter) legacyCpuOamAddress=data;
             oam_addr = data;
             // A CPU-side OAM address write during forced blanking takes control
             // of the OAM address path.  In particular, the conventional
@@ -444,6 +448,13 @@ void PPU2C02::cpuWrite(uint16_t addr, uint8_t data) {
             break;
         }
         case 0x4: { // OAMDATA -- same physical port as DMA PUT
+            if (legacyCpuOamWriter) {
+                // Exact optional nonphysical CPU write latch; DMA still uses
+                // the normal physical OAM port and evaluation timing.
+                if ((legacyCpuOamAddress & 3u)==2u) data &= 0xE3u;
+                oam[legacyCpuOamAddress++]=data;
+                break;
+            }
             dmaWriteOam(data);
             break;
         }

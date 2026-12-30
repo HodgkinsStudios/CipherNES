@@ -1,0 +1,5 @@
+#include "ppu2C02.h"
+#include <cassert>
+#include <cstdint>
+static void waitAt(PPU2C02&p,int sl,int dot){for(int i=0;i<180000;i++){if(p.currentScanline()==sl&&p.currentCycle()==dot)return;p.clock();}assert(false);}
+int main(){for(bool pal:{false,true}){PPU2C02 p;p.setPalTiming(pal);p.reset();p.oam.fill(0xa5);p.cpuWrite(1,0x18);waitAt(p,10,100);auto strict=p.oam;p.cpuWrite(3,0x10);p.cpuWrite(4,0x55);assert(p.oam==strict);p.setLegacyCpuOamWriter(true);p.cpuWrite(3,0x10);p.cpuWrite(4,0x55);for(int i=0;i<20;i++)p.clock();p.cpuWrite(4,0x66);p.cpuWrite(4,0xff);assert(p.oam[0x10]==0x55&&p.oam[0x11]==0x66&&p.oam[0x12]==0xe3&&p.legacyCpuOamLatch()==0x13);auto saved=p.oam;p.dmaWriteOam(0x99);assert(p.oam==saved);p.restoreLegacyCpuOamLatch(0xff);p.cpuWrite(4,0x77);p.cpuWrite(4,0x88);assert(p.oam[255]==0x77&&p.oam[0]==0x88&&p.legacyCpuOamLatch()==1);p.setLegacyCpuOamWriter(false);saved=p.oam;p.cpuWrite(3,0x15);p.cpuWrite(4,0x12);assert(p.oam==saved);p.reset();p.oam.fill(0x54);p.cpuWrite(1,0x18);waitAt(p,10,100);saved=p.oam;p.cpuWrite(3,0x15);p.cpuWrite(4,0x11);assert(p.oam==saved);}}

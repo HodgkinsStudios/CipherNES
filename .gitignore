@@ -44,6 +44,10 @@
 *.nss
 *.sav
 *.ci
+*.fm2
+*.FM2
+*.bk2
+*.BK2
 *.avi
 *.log
 __pycache__/

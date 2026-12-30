@@ -4,9 +4,9 @@
 
 | ROM identities | Startup PASS | Unresolved (incl. deferred) | Confirmed damaged | Hardware incompatible | UNVERIFIED |
 | --- | --- | --- | --- | --- | --- |
-| 15,903 | 14,931 | 170 | 641 | 154 | 7 |
+| 15,903 | 14,944 | 149 | 641 | 162 | 7 |
 
-The v0.4.1 source qualifies 528 of 665 tested follow-up cases: 384 additional strict startup passes, 8 proven defective originals and 136 documented hardware-dependent programs. 137 remain open; seven untested originals remain UNVERIFIED. The existing v0.4.0 pre-release and its initial sweep remain historical.
+The CP007 qualification incorporated into v0.4.1 source covers 549 of 665 tested follow-up cases (397 additional strict startup passes, 8 proven defective originals, 144 documented hardware-dependent programs). 116 remain open; seven untested originals remain UNVERIFIED. The TAS update carries these verdicts forward without a new compatibility sweep.
 
 **Published v0.4.0 baseline coverage:** 14,547 / 15,903 (91.47%) have recorded startup passes, and 7 still lack a final verdict. The earlier 10,783-image baseline had 10,099 passes (93.66%), or 10,099 / 10,150 (99.50%) excluding proven defective originals. This is startup coverage, not game-completion coverage.
 
@@ -154,12 +154,12 @@ STARTUP004: verified Mechanized Attack [b5] title and normal Start transition, w
 
 | Status | ROMs | Share of inventory |
 | --- | --- | --- |
-| PASS | 14,931 | 93.89% |
+| PASS | 14,944 | 93.97% |
 | GRAPHICS_FAIL | 12 | 0.08% |
 | LOAD_FAIL | 7 | 0.04% |
 | BAD_ROM | 641 | 4.03% |
-| INCONCLUSIVE | 151 | 0.95% |
-| HARDWARE_INCOMPATIBLE | 154 | 0.97% |
+| INCONCLUSIVE | 130 | 0.82% |
+| HARDWARE_INCOMPATIBLE | 162 | 1.02% |
 | UNVERIFIED | 7 | 0.04% |
 | **Total** | **15,903** | **100.00%** |
 
@@ -171,15 +171,15 @@ Filename labels are independent of startup status and do not prove corruption. B
 
 | Dump classification | Total | PASS | GRAPHICS_FAIL | LOAD_FAIL | BAD_ROM | INCONCLUSIVE | HARDWARE_INCOMPATIBLE | UNVERIFIED | PASS share of inventory |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| No bad/overdump label | 10,831 | 10,464 | 8 | 5 | 100 | 134 | 113 | 7 | 96.61% |
+| No bad/overdump label | 10,831 | 10,477 | 8 | 5 | 100 | 113 | 121 | 7 | 96.73% |
 | Bad dump only | 2,701 | 2,112 | 4 | 2 | 526 | 17 | 40 | 0 | 78.19% |
 | Overdump only | 2,313 | 2,302 | 0 | 0 | 10 | 0 | 1 | 0 | 99.52% |
 | Both labels | 58 | 53 | 0 | 0 | 5 | 0 | 0 | 0 | 91.38% |
-| **All ROMs** | 15,903 | 14,931 | 12 | 7 | 641 | 151 | 154 | 7 | 93.89% |
+| **All ROMs** | 15,903 | 14,944 | 12 | 7 | 641 | 130 | 162 | 7 | 93.97% |
 
 ## Targeted retests and limitations
 
-The baseline had 33 unresolved entries, including four deferred devices. The current register has 170 unresolved classifications and 7 never-tested identities. The 633 historically proven damaged originals still have their original evidence. See [pending identities](ROM_UNVERIFIED.csv) and [recorded observations](INVENTORY_SWEEP_PROGRESS.csv).
+The baseline had 33 unresolved entries, including four deferred devices. The current register has 149 unresolved classifications and 7 never-tested identities. The 633 historically proven damaged originals still have their original evidence. See [pending identities](ROM_UNVERIFIED.csv) and [recorded observations](INVENTORY_SWEEP_PROGRESS.csv).
 
 ## Mapper coverage (all ROMs)
 
@@ -187,11 +187,11 @@ Archive group is the catalog group, not a verified runtime mapper. An archive gr
 
 | Group | Total | PASS | GRAPHICS_FAIL | LOAD_FAIL | BAD_ROM | INCONCLUSIVE | HARDWARE_INCOMPATIBLE | UNVERIFIED | PASS share of inventory |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M0000 | 2,906 | 2,691 | 4 | 0 | 90 | 44 | 77 | 0 | 92.60% |
+| M0000 | 2,906 | 2,699 | 4 | 0 | 90 | 29 | 84 | 0 | 92.88% |
 | M0001 | 3,670 | 3,494 | 3 | 0 | 155 | 13 | 5 | 0 | 95.20% |
 | M0002 | 1,493 | 1,434 | 0 | 0 | 51 | 4 | 4 | 0 | 96.05% |
-| M0003 | 937 | 913 | 0 | 0 | 22 | 1 | 1 | 0 | 97.44% |
-| M0004 | 3,609 | 3,393 | 1 | 0 | 168 | 38 | 9 | 0 | 94.01% |
+| M0003 | 937 | 914 | 0 | 0 | 22 | 0 | 1 | 0 | 97.55% |
+| M0004 | 3,609 | 3,397 | 1 | 0 | 168 | 33 | 10 | 0 | 94.13% |
 | M0005 | 139 | 122 | 0 | 0 | 6 | 7 | 4 | 0 | 87.77% |
 | M0006 | 115 | 97 | 0 | 0 | 14 | 4 | 0 | 0 | 84.35% |
 | M0007 | 217 | 200 | 0 | 0 | 15 | 0 | 2 | 0 | 92.17% |
@@ -12305,7 +12305,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002037 | Blanking Demo (PD).nes | No bad/overdump label | `c402ee17d5e638729789c09b4759a7b4d8bf0c8e00ddde8ae1e4c974551a4f25` | PASS |
 | M0000-002038 | Blanking3 - NTSC (PD).nes | No bad/overdump label | `61aac46c7e58cdcd383f2ee31d7dcf5640d82f6f566bb793bc82ec86536978ce` | PASS |
 | M0000-002039 | Blanking3 - PAL (PD).nes | No bad/overdump label | `5b69a82c3680d1f6ec3ad4bd222c712ecf00af1a070f6c43123dd51e41b21634` | PASS |
-| M0000-002040 | Blasted Cats 1k by Eric Wright (PD).nes | No bad/overdump label | `197e7ac76d953c46160ba29235c3f1616c6bbfdf525d91cfb6a8633cec0d26f5` | INCONCLUSIVE |
+| M0000-002040 | Blasted Cats 1k by Eric Wright (PD).nes | No bad/overdump label | `197e7ac76d953c46160ba29235c3f1616c6bbfdf525d91cfb6a8633cec0d26f5` | PASS |
 | M0000-002041 | Block Dude by Mitch3a (PD).nes | No bad/overdump label | `fe5b2aeb876c47c715e06a46e33c92c7dcfe5f68074bcfc32408c08f7a82c760` | PASS |
 | M0000-002042 | BoXBoY by Neal Tew (PD).nes | No bad/overdump label | `7cb514598dc379b861d7ec86a5c9c1e115152d0b1310256a7504a5d37e8d9f26` | PASS |
 | M0000-002043 | Boing2k7 (PD).nes | No bad/overdump label | `028065eb704f96aa9b21d8eee6c23227e18365ccab927ff9ceb90c77711ab43e` | PASS |
@@ -12322,7 +12322,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002054 | CPU Timing Test by Shay Green (09-14-2006) (PD).nes | No bad/overdump label | `6c35c4323e60cca6cb8a9c039fc1173b706869953ee3c2b56dae1a69a0b415af` | PASS |
 | M0000-002055 | CPU Timing Test by Shay Green (09-19-2006) (PD).nes | No bad/overdump label | `7691f99cbf6a0fec6f3fa244008d4c9850108535ab2158d6e5c1d0e79ec8e15f` | PASS |
 | M0000-002056 | CPU Timing Test by Shay Green (09-20-2006) (PD).nes | No bad/overdump label | `6ab4fe8af23b12ca0dfccfc030de3d4069bf2498e3ef20ddcf1ca75555065b85` | PASS |
-| M0000-002057 | CPUtime (PD).nes | No bad/overdump label | `8aa5cb8d8400e21b066786bf52422f1a8b9159d7d0f28894830e88d8b390e774` | INCONCLUSIVE |
+| M0000-002057 | CPUtime (PD).nes | No bad/overdump label | `8aa5cb8d8400e21b066786bf52422f1a8b9159d7d0f28894830e88d8b390e774` | PASS |
 | M0000-002058 | Candy Shop by Snowbro (PD).nes | No bad/overdump label | `34177ea96817c668b225815b2917c3694fccb478877d139533f5e32f2672c610` | PASS |
 | M0000-002059 | CartCollector's Generic Text Scroller (PD).nes | No bad/overdump label | `3c686876a565928f2d3a7afd98f106541698ea807bed7e495e3f12420a627d7a` | PASS |
 | M0000-002060 | CartCollector's Generic Text Scroller MOD (PD).nes | No bad/overdump label | `72ef405da08d5354be90e3b187ba0e786c25c70bf869a47ffc8585b036782095` | PASS |
@@ -12375,7 +12375,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002107 | Color Window Box V5_PAL (PD).nes | No bad/overdump label | `bdba02466efc8afbf84eb0de8cea418260cccb097f12dd19d8c3add394d8e233` | PASS |
 | M0000-002108 | Color Window Box Vx_NTSC (PD).nes | No bad/overdump label | `ea43ef6e742ad35eaeec70d6844ea996866265d7ba55266716dfb3aa5560141e` | PASS |
 | M0000-002109 | Color Window Box Vx_PAL (PD).nes | No bad/overdump label | `ac7b90feeec6524f09f338f075b81664078d8727d9c02a51da509aeca62478c4` | PASS |
-| M0000-002110 | Colour Bars Mapper 0 V1.1 by Mark Knibbs (PD).nes | No bad/overdump label | `92fbbf918fd03669ba3a97dda07dc3e5511d748c6f7c407d340f117ff4ab801a` | INCONCLUSIVE |
+| M0000-002110 | Colour Bars Mapper 0 V1.1 by Mark Knibbs (PD).nes | No bad/overdump label | `92fbbf918fd03669ba3a97dda07dc3e5511d748c6f7c407d340f117ff4ab801a` | HARDWARE_INCOMPATIBLE |
 | M0000-002111 | Columns by Sivak (PD).nes | No bad/overdump label | `e287ecd55c23b4c3f802cd19d6b3673245167503dcd54440e94cd99049458863` | PASS |
 | M0000-002112 | Concentration Room V.01 by Damian Yerrick (PD).nes | No bad/overdump label | `33905b739d4886b59f5e56973af036c37fff86d0509d8ccabb8df18b6153758f` | PASS |
 | M0000-002113 | Concentration Room V.02 by Damian Yerrick (PD).nes | No bad/overdump label | `6a43202f8b7793f78832c47b67ca3aeb12165140a1e38f0a5043855b2e3d53cd` | PASS |
@@ -12384,7 +12384,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002116 | Controller Test Program (J) [!].nes | No bad/overdump label | `4fc1bf2a637db5aa792aec9e8cb4fb8ed8af607b2fa1f5b78b1f10dd0c331af4` | PASS |
 | M0000-002117 | Copper Bars Demo by Quietust (PD) [a1].nes | No bad/overdump label | `83d4e2240e9b253b41f6ad1c30f700cf303426db82d1ae08bd58a6bc7390232e` | PASS |
 | M0000-002118 | Copper Bars Demo by Quietust (PD).nes | No bad/overdump label | `1c451fb986844f4cb64eb2110a6e79c9db41d195a8473b8fb26d0f3b3ef401c8` | PASS |
-| M0000-002119 | Crap Demo Shooter by Jandar (PD)_1.nes | No bad/overdump label | `00ece4c9f25733890741890f067516893b09ffd2c4170a99043062bf98d43ccb` | INCONCLUSIVE |
+| M0000-002119 | Crap Demo Shooter by Jandar (PD)_1.nes | No bad/overdump label | `00ece4c9f25733890741890f067516893b09ffd2c4170a99043062bf98d43ccb` | HARDWARE_INCOMPATIBLE |
 | M0000-002120 | DMA Delay Test (PD).nes | No bad/overdump label | `7a48e0a2ccbb98bc028b60206d148488a18b95263ce56fa25249d433a5f8098d` | PASS |
 | M0000-002121 | DMC Test Program v1.0 by Memblers (PD).nes | No bad/overdump label | `a1d60c7e6c71bc661f2c3b8281eb13ba030a1411c780e05f7ce516f213effc45` | PASS |
 | M0000-002122 | DPCM Demo by Damian Yerrick (PD).nes | No bad/overdump label | `54826704fd747f165da2daf346c81cf150464d0d31425b74766d72ba52aa65d6` | PASS |
@@ -12574,13 +12574,13 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002306 | Invaders Must Die! by Sebastian Mihai (PD).nes | No bad/overdump label | `47808051322a9c21bc34ee86cc55aedc29948be8bb42ab58c27c3e78d4b6f020` | PASS |
 | M0000-002307 | Jaco Pastorius Demo by TFG (PD).nes | No bad/overdump label | `0e3d3346e4b86d913f87558e457b15810ff378f123aa3b9354c4b6a4cb9409f8` | PASS |
 | M0000-002308 | Joust (J) [!].nes | No bad/overdump label | `10251fdeafa409d0c5d88a886d82745fb60b456fda5d2a592bf337bf05c69b20` | PASS |
-| M0000-002309 | Joystick Demo (PD).nes | No bad/overdump label | `144ab3922a015020f95881f7aac87101f265cb9dd1dd47dcc001d65c0686139a` | INCONCLUSIVE |
+| M0000-002309 | Joystick Demo (PD).nes | No bad/overdump label | `144ab3922a015020f95881f7aac87101f265cb9dd1dd47dcc001d65c0686139a` | PASS |
 | M0000-002310 | Junk Demo by Tony Young (PD) [a2].nes | No bad/overdump label | `d7ddc2e4eeabe0e26c2def8544925741a437ff792fcfdd32bfc3e0f773ba5764` | INCONCLUSIVE |
 | M0000-002311 | Kaboom 3 (PD).nes | No bad/overdump label | `d38f1daa49abd2d0411e5778a5dce8e3760c79d73d4717c534d58ac2c51c6e1f` | PASS |
 | M0000-002312 | Kaboom Controller Pad (PD) [a1].nes | No bad/overdump label | `e7ab2737cdc6effd295bfe31d925f751a7c6d3fae487e62e072355cadd6daea0` | PASS |
 | M0000-002313 | Kaboom Controller Pad (PD).nes | No bad/overdump label | `3db290b6fea588da25423960cae28d4a0328b37e4350faf066eb94956d2cb67e` | PASS |
 | M0000-002314 | Kaboom Demo1 (PD).nes | No bad/overdump label | `f4204d208fab8d0915b87358c88dd1db1024348e881690732cf697109565be7d` | PASS |
-| M0000-002315 | Kap3Del4 Tech Demo (PD).nes | No bad/overdump label | `3017f9ea8a3c8fe34516b38147a55eaf6bf281743676d8fb9f2cf4ef65fe95df` | INCONCLUSIVE |
+| M0000-002315 | Kap3Del4 Tech Demo (PD).nes | No bad/overdump label | `3017f9ea8a3c8fe34516b38147a55eaf6bf281743676d8fb9f2cf4ef65fe95df` | PASS |
 | M0000-002316 | Karateka (J) (Beta) [!].nes | No bad/overdump label | `cb3dea8341979f252677f3a266cfdd7dd83801852ad1dd5e43797d2b81a10082` | PASS |
 | M0000-002317 | Karateka (J) [!].nes | No bad/overdump label | `d0f22ceb6336700562a0577cd627f2f1c6e47214d83a0e1264c7a36075d845dc` | PASS |
 | M0000-002318 | Kekkyoku Nankyoku Daibouken (J) (V1.0) [!].nes | No bad/overdump label | `eb8c0f21f0db896d673651d173789dedc7df12033d1a352a302a6c7e41f0b239` | PASS |
@@ -12668,14 +12668,14 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002400 | NES 6502 Timing Test v.4 by Blargg (PD).nes | No bad/overdump label | `c95f6924d07784df32d7e52f168ec35756613f796032dcc29d325492445dbfeb` | PASS |
 | M0000-002401 | NES APU Sweep Cutoff Test by Blargg (PD).nes | No bad/overdump label | `651424d8afdbe04b3eef3af5d0676887388e2744c94ae9a91af3a9ee73b4dcc6` | PASS |
 | M0000-002402 | NES APU Sweep Subtract Test by Blargg (PD).nes | No bad/overdump label | `f16cf1965d4c9a563b069463fa0efdc08141ac27bb6429583d7f3158f83a39e7` | PASS |
-| M0000-002403 | NES Audio Tester V1.3 (PD).nes | No bad/overdump label | `39aed9b836ebdc65a851d43557cb7a18c97bfc58a385eea2fd0bc59c92f82879` | INCONCLUSIVE |
+| M0000-002403 | NES Audio Tester V1.3 (PD).nes | No bad/overdump label | `39aed9b836ebdc65a851d43557cb7a18c97bfc58a385eea2fd0bc59c92f82879` | HARDWARE_INCOMPATIBLE |
 | M0000-002404 | NES Book Reader - GNU Licence by Blargg (PD).nes | No bad/overdump label | `a176628708f20f8e86789c93d66ffb26c62d6249029ec736d70bb117e1743405` | PASS |
 | M0000-002405 | NES Book Reader with Scrolling - GNU Licence 2 by Blargg (PD).nes | No bad/overdump label | `135d6ad9499f014cc9885b1f5ddfb2cadefe92a0e4d822a19dd22ae8737e8d2b` | PASS |
 | M0000-002406 | NES Book Reader with Scrolling - GNU Licence by Blargg (PD).nes | No bad/overdump label | `d50377545f31836e75fdaa2efbde35b7654ae9eb55a234c6cd29712bef61b9d8` | PASS |
 | M0000-002407 | NES CPU Test by Kevin Horton (PD).nes | No bad/overdump label | `f67d55fd6b3cf0bad1cc85f1df0d739c65b53e79cecb7fea8f77ec0eadab0004` | PASS |
 | M0000-002408 | NES Color Bars Demo V2 by Quietust (PD).nes | No bad/overdump label | `effcd45f0c004b9f6661ae9912baa7811d78fb77823443e95a75405ba0054bb4` | PASS |
 | M0000-002409 | NES Color Bars Demo by Quietust (PD).nes | No bad/overdump label | `3a8f68e199c14be8ee27e4378690f0e82c71c799eaff87405c4cbdb2104f998e` | PASS |
-| M0000-002410 | NES Demo 2 (PD).nes | No bad/overdump label | `6b56725b74feb477560351e4dbd4631269bf8713c01305ce336b499cccb970e0` | INCONCLUSIVE |
+| M0000-002410 | NES Demo 2 (PD).nes | No bad/overdump label | `6b56725b74feb477560351e4dbd4631269bf8713c01305ce336b499cccb970e0` | PASS |
 | M0000-002411 | NES Demo by Dark Breed (PD).nes | No bad/overdump label | `10b7fc7594af2bd7078fe07bfe72fff87f54f030fe8910d7109f4b39a5057327` | PASS |
 | M0000-002412 | NES Multi Threads Demo - Cooperative Version by Blargg (PD).nes | No bad/overdump label | `9c8d4fff8767d75c445787a810716e4c789405da959878dc866a694794f712de` | PASS |
 | M0000-002413 | NES Multi Threads Demo - Pre-Emptive APU Version by Blargg (PD).nes | No bad/overdump label | `4de467c9f7b98583486233f521d9d6a269733ee7ed69db2b2ac12200d47d954a` | PASS |
@@ -12811,7 +12811,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002543 | PAL NES APU Test Rom 11 - Length Counter Reload Timing by Blargg (PD).nes | No bad/overdump label | `1e94a9c0d829378f93b460c2c5f875418490401afd50c30cd05ea22113819909` | PASS |
 | M0000-002544 | PCM Demo (PD)_1.nes | No bad/overdump label | `bdee6951f0a1b08ca853710c8ec3e87e5eae538f56e1704b6e2ec8cbe962c4a9` | INCONCLUSIVE |
 | M0000-002545 | PPU Palette RAM Access & Mirroring Test by Shay Green (15 Sep 2005) (PD).nes | No bad/overdump label | `11c1de16c67795b247169819a34b9d4dd46165478d6de19d7cd6e7311e906a80` | PASS |
-| M0000-002546 | PPU Timing V2 by Kevin Horton (PD).nes | No bad/overdump label | `4634e6fa555c98e6e933504c7da7b2b24aac5c8f4a418b570940070580454739` | INCONCLUSIVE |
+| M0000-002546 | PPU Timing V2 by Kevin Horton (PD).nes | No bad/overdump label | `4634e6fa555c98e6e933504c7da7b2b24aac5c8f4a418b570940070580454739` | PASS |
 | M0000-002547 | Pac-Land (J) (Namcot Collection, Namco Museum Archives Vol 2) [!].nes | No bad/overdump label | `46ec2a9911f927a8be12f3e29ae9a64c282df011c63c965a2526c9ca0506299e` | PASS |
 | M0000-002548 | Pac-Land (J) [!].nes | No bad/overdump label | `41a6a4f56d9d7c6662a83a6f58a150fa7d621736e3ac6dff572a9085c84c8126` | PASS |
 | M0000-002549 | Pac-Man (J) (V1.0) [!].nes | No bad/overdump label | `69887e4bbec540e1c1946a0d4b7263fc45c2e1822ce265339bbee3b2c7eb0a3b` | PASS |
@@ -12920,7 +12920,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002652 | Saw Song Demo (PD).nes | No bad/overdump label | `49e58b1c6e91a5985a96e6c77968039bfdb6eccdfad59ff9e1e175cc52ef4d77` | PASS |
 | M0000-002653 | Scanline PPU Test by Quietust (PD) [a1].nes | No bad/overdump label | `cde711acf138fa8287c7173f2d4862ae17f898d76ca282b12511dbeec1c264ff` | PASS |
 | M0000-002654 | Scanline PPU Test by Quietust (PD).nes | No bad/overdump label | `140e2042f7e7f410c9aa4b2c27d50aa18e221c825b71306cdfde3ba886130eca` | PASS |
-| M0000-002655 | Screen Saver Demo by KZ-S (PD).nes | No bad/overdump label | `20c2aeb519ae503af3b4440da1ea207e5233ae1fc1c43fe907d27239a942d773` | INCONCLUSIVE |
+| M0000-002655 | Screen Saver Demo by KZ-S (PD).nes | No bad/overdump label | `20c2aeb519ae503af3b4440da1ea207e5233ae1fc1c43fe907d27239a942d773` | HARDWARE_INCOMPATIBLE |
 | M0000-002656 | Screen2NES Zelda Demo V2 by Afroman (PD).nes | No bad/overdump label | `ca95844815b30151bee4ced0066c289fcd1c4ce440fed3471434b946f5613604` | PASS |
 | M0000-002657 | ScrollNES 0.1 2010 by NO CARRIER & Batsly Adams (PD) [a1].nes | No bad/overdump label | `05d53453e6d21f708a93964011672875aba3a6dc7bb5930160ff6496418da24f` | PASS |
 | M0000-002658 | ScrollNES 0.1 2010 by NO CARRIER & Batsly Adams (PD).nes | No bad/overdump label | `cfc9d43ca87fbd7ebe1df94e9ed89158dedc85ef0b50eb1604a0885e1fb3215d` | PASS |
@@ -12930,7 +12930,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002662 | Siamond (Early Version) by Sivak (PD).nes | No bad/overdump label | `33aee386bb4cf773a28bf5dd92de4cfc50069e7cb89cb181edff7507acc3d954` | PASS |
 | M0000-002663 | Siamond V2 by Sivak (PD).nes | No bad/overdump label | `eee073ad7251b6e168b227b2717980385f3b31c740f1ded6ab093434337f415f` | PASS |
 | M0000-002664 | Siamond V3 by Sivak (PD).nes | No bad/overdump label | `1f301b14cdbf3d4deddb7c0c2ed63835165c9ef2a754f2ce8f2d771bbb1c99ee` | PASS |
-| M0000-002665 | Sierpinski Curve Program by KZ-S (PD).nes | No bad/overdump label | `63e13d2c83940ee108a1019e0937a9337bfe91edb015f7819d1f4aa0ebae0ca1` | INCONCLUSIVE |
+| M0000-002665 | Sierpinski Curve Program by KZ-S (PD).nes | No bad/overdump label | `63e13d2c83940ee108a1019e0937a9337bfe91edb015f7819d1f4aa0ebae0ca1` | HARDWARE_INCOMPATIBLE |
 | M0000-002666 | Sky Destroyer (J) [!].nes | No bad/overdump label | `f973676a4b13f97292e12ae19e9317730b2a8b0c323fc9bea7da63b1f38dcfa4` | PASS |
 | M0000-002667 | Slalom (E) [!].nes | No bad/overdump label | `1a854400e1c5b5bc0e90c91b3927b01d9ea987ce9ff609402f782444c67b4029` | PASS |
 | M0000-002668 | Slalom (U) [!].nes | No bad/overdump label | `1c14e5d97b990822ce0466084092692d5085ff4892a2b0d37fd5c59f9c5a1272` | PASS |
@@ -13025,9 +13025,9 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002757 | Tennis (JU).nes | No bad/overdump label | `3c47b1b116092e042218273094a93e36506159b1d37d6c9d6915e4f7d584ed5d` | PASS |
 | M0000-002758 | Tennis (U) (e-Reader) [!].nes | No bad/overdump label | `259f21f5206d213f6205c82154629ceaaf4cad89f89e6186aebcdaf7188528d4` | PASS |
 | M0000-002759 | Test CPU SOUND (PD).nes | No bad/overdump label | `ef1b2c7f106f3a450b57488b88ccb09c9bd9799eeb131468d9e355242b4fbb00` | PASS |
-| M0000-002760 | Test1 by Goldmomo (PD).nes | No bad/overdump label | `3e9a3becfa8abd02156d7153560d95ff360d301f50d2a2c35a951a2f4db37d35` | INCONCLUSIVE |
-| M0000-002761 | Testing 1 Buzzing Demo by Bitmaster (PD).nes | No bad/overdump label | `7932f966f6ddc8e69ead57af60cbbff71c655c20fdb40fe0f46e60c7b940181a` | INCONCLUSIVE |
-| M0000-002762 | Testing 2 Buzzing Demo with Changable Pitch by Bitmaster (PD).nes | No bad/overdump label | `16885bda9b0815df799ad69f2bb7ac82bc4345519bba86e79f729bd2a03e5e56` | INCONCLUSIVE |
+| M0000-002760 | Test1 by Goldmomo (PD).nes | No bad/overdump label | `3e9a3becfa8abd02156d7153560d95ff360d301f50d2a2c35a951a2f4db37d35` | HARDWARE_INCOMPATIBLE |
+| M0000-002761 | Testing 1 Buzzing Demo by Bitmaster (PD).nes | No bad/overdump label | `7932f966f6ddc8e69ead57af60cbbff71c655c20fdb40fe0f46e60c7b940181a` | PASS |
+| M0000-002762 | Testing 2 Buzzing Demo with Changable Pitch by Bitmaster (PD).nes | No bad/overdump label | `16885bda9b0815df799ad69f2bb7ac82bc4345519bba86e79f729bd2a03e5e56` | HARDWARE_INCOMPATIBLE |
 | M0000-002763 | Testing 3 Demo by Bitmaster (PD).nes | No bad/overdump label | `409579f84332b22a4e883fc85455215abcecab1cb815da88ada7bb4f8b100912` | INCONCLUSIVE |
 | M0000-002764 | Testing 4 Demo by Bitmaster (PD).nes | No bad/overdump label | `399562333af4b7a8f10014f884e61fe655484e37a5ea6f8f80df04c763eb224c` | PASS |
 | M0000-002765 | Testing 5 Demo by Bitmaster (PD).nes | No bad/overdump label | `2396a7ddf1830adb8a672a90e76c2697eb23023f7ff8654b3560dee8dd5e17bf` | PASS |
@@ -13134,7 +13134,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0000-002866 | flappyblock.nes | No bad/overdump label | `2e5ba49fdcda83e0dc406887f2390e3fba3f46e11f38fd197de32168ccc3302f` | PASS |
 | M0000-002867 | flappyjack.nes | No bad/overdump label | `fcd0fee166618ad588a01ec216b06e776220bc6cc37f6e33276f5eb6df62fe1b` | PASS |
 | M0000-002868 | forpoints.nes | No bad/overdump label | `cf10da52753e7f62c1571fa706af8f42d82087c5d694efc26c165cd6a3cb3089` | PASS |
-| M0000-002869 | gsm.nes | No bad/overdump label | `2ef0b643b4881edbfcc8c08cea14eb957229b717bc567e18418588f6aa235709` | INCONCLUSIVE |
+| M0000-002869 | gsm.nes | No bad/overdump label | `2ef0b643b4881edbfcc8c08cea14eb957229b717bc567e18418588f6aa235709` | PASS |
 | M0000-002870 | jetpaco.nes | No bad/overdump label | `45838d03dd83372d70b3636852e9eb0547a9493c7bbad7b5daf4eaa055a35b93` | PASS |
 | M0000-002871 | kyff.nes | No bad/overdump label | `3892abc425923947f0092c4670a26778e4275e95361df5b2f0a1ab220cc9b30e` | PASS |
 | M0000-002872 | lightshields.nes | No bad/overdump label | `e00e59f1b511c887d3ddf3c3b6bbdec15804248fc4c8ae1eaaaf92a956e4f8c0` | PASS |
@@ -14727,7 +14727,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0003-000928 | Ultimate Frogger Championship Webdemo (PD).nes | No bad/overdump label | `0fbfa955343fa6ec0b8fd8742a8dc4c2cf976e32434767a85c2d613c432bc810` | PASS |
 | M0003-000929 | Universe Soldiers, The (Asia) (En) (Unl).nes | No bad/overdump label | `c1b4b0157eb4d23b71c8c2839fec077543901e530652ee0a4519c373df518216` | PASS |
 | M0003-000930 | VS Super Mario Bros (VS).nes | No bad/overdump label | `95a9c2b6d1456f5b460fdb3d1a2908e438afa4e493b9aaded21647e6e06735c0` | HARDWARE_INCOMPATIBLE |
-| M0003-000931 | Wavetable5 Demo by Blargg (PD).nes | No bad/overdump label | `b8f9df1d6450adf7ef26c04f149dd1447cc921f22d1857ccef20d8328406b38e` | INCONCLUSIVE |
+| M0003-000931 | Wavetable5 Demo by Blargg (PD).nes | No bad/overdump label | `b8f9df1d6450adf7ef26c04f149dd1447cc921f22d1857ccef20d8328406b38e` | PASS |
 | M0003-000932 | Wavetable6 4-Channel Music Demo by Blargg (PD).nes | No bad/overdump label | `5e2675b29f202333be6c151303e01e2df133548dba5b4ef27a18a9f63dae0149` | PASS |
 | M0003-000933 | World Class Track Meet (U) (V1.0) [!].nes | No bad/overdump label | `cb473dd9946d7c348b2e161a2f683f75ff84d8f7f5e2b7e3243e1e57088c9c22` | PASS |
 | M0003-000934 | World Class Track Meet (U) (V1.1) [!].nes | No bad/overdump label | `f05a1f2cc53d01d7386121f6f82c6c5d1ca3752355a3ff818ad5f5a044dc958f` | PASS |
@@ -15081,8 +15081,8 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0004-002941 | Heavy Barrel (USA).nes | No bad/overdump label | `583fd645e01b19b3127a584d84b045646947095474fe1fe28842c27eec33f654` | PASS |
 | M0004-002942 | Heosphoros - Embered Recollections (2009) (PD).nes | No bad/overdump label | `44938ed55971a33c1f24ed81100e601136eeefabc4eb0b1f689075b56f973352` | PASS |
 | M0004-002943 | Hiatus Ward Pre-Test Version0 by Sedwave (PD).nes | No bad/overdump label | `7248faa8cb43be3a9dcb1ceb7906789fb26d411fecfdb32eb144dfac162b4ff5` | PASS |
-| M0004-002944 | High Hopes by aspekt (PD) [a1].nes | No bad/overdump label | `c4ce89b820971ffdc65e7f605d1cd27471fb6351106a997abdc7da04a0f9edb6` | INCONCLUSIVE |
-| M0004-002945 | High Hopes by aspekt (PD).nes | No bad/overdump label | `99f369c753c142366f695e8ecf85486bf1774596ac27f02a8a8c22c6d6c1fa4a` | INCONCLUSIVE |
+| M0004-002944 | High Hopes by aspekt (PD) [a1].nes | No bad/overdump label | `c4ce89b820971ffdc65e7f605d1cd27471fb6351106a997abdc7da04a0f9edb6` | PASS |
+| M0004-002945 | High Hopes by aspekt (PD).nes | No bad/overdump label | `99f369c753c142366f695e8ecf85486bf1774596ac27f02a8a8c22c6d6c1fa4a` | PASS |
 | M0004-002946 | Hiryuu no Ken III - 5 Nin no Dragon (J) [!].nes | No bad/overdump label | `d151c36729cc36be4c0cd43736c3147344a6967d7592917df7c15ba200fb5df8` | PASS |
 | M0004-002947 | Hissatsu Shigoto Nin (J) [!].nes | No bad/overdump label | `fbd69b8946627dd414b3924b6ce506155e57761992ca9be081ff99fb9083eab7` | PASS |
 | M0004-002948 | Hit the Ice (U) (Proto-1) [!].nes | No bad/overdump label | `1283e9ab0fcaac228353b129f0943f97f75a93cefe9759b8191e66397b4984ac` | PASS |
@@ -15306,7 +15306,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0004-003166 | Mother (J) [!].nes | No bad/overdump label | `ac14a63c080d810adcc1f43c102fcab8740425bd7404050216790aedc396ee2b` | PASS |
 | M0004-003167 | Murder Club - Honkaku Mystery Adventure (J) [!].nes | No bad/overdump label | `f663106edbf968b78d704960cc7d7a57bb66040eee8b48a0d4655c2341389fe8` | PASS |
 | M0004-003168 | MusicBox (PD).nes | No bad/overdump label | `900e97e01c095e3b301bd06ebcfdd3c7278a699fc9fd8957806a536305c1d5ed` | PASS |
-| M0004-003169 | Mustard Demo (PD).nes | No bad/overdump label | `215d11462d6bb514db7a0eba42bb3834f40e830dab4bf5afdd39eaba4d74977f` | INCONCLUSIVE |
+| M0004-003169 | Mustard Demo (PD).nes | No bad/overdump label | `215d11462d6bb514db7a0eba42bb3834f40e830dab4bf5afdd39eaba4d74977f` | PASS |
 | M0004-003170 | My Life My Love - Boku no Yume - Watashi no Negai (J) [!].nes | No bad/overdump label | `b362bb4179c091e26d064b7285e632778642750f8fce9b2c59c95dc4b780ff8f` | PASS |
 | M0004-003171 | MyFirstSample 2008-09-28 Test (PD).nes | No bad/overdump label | `5e7b4ee4a317c622f195ddfa4f2a78696a76834913d4a1c63fd4bb841c785875` | INCONCLUSIVE |
 | M0004-003172 | NANACA-CRASH!! (NES Ver.) (PD) [a1].nes | No bad/overdump label | `575e0d19722d5e2dcd791508d20e4269a8d45745d7ac53a51784454a95ff04cb` | PASS |
@@ -15631,7 +15631,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0004-003491 | Terminator 2 - Judgment Day (U) [!].nes | No bad/overdump label | `a2f813d566ddfbb773a479703b6eebcb13a6e228f878fefedf7f85ea5e87ecec` | PASS |
 | M0004-003492 | Terminator 2 - Judgment Day (U) [b1]_1.nes | Bad dump only | `d43916127dd178f2ba0f44615805ba3d9fb27b998707853c72ee3a5324c7730a` | PASS |
 | M0004-003493 | Terminator, The (UE) [!].nes | No bad/overdump label | `27df17f71da3ba43e6f55afb24a1892239eae26580e6cfee55d0793edf93e570` | PASS |
-| M0004-003494 | Test HBlank (PD).nes | No bad/overdump label | `8fc6749dc7593d282cc739b831cd46fa48515de44861e7e9a85a86c0fd6f44c4` | INCONCLUSIVE |
+| M0004-003494 | Test HBlank (PD).nes | No bad/overdump label | `8fc6749dc7593d282cc739b831cd46fa48515de44861e7e9a85a86c0fd6f44c4` | HARDWARE_INCOMPATIBLE |
 | M0004-003495 | Tetrastar - The Fighter (J) [!].nes | No bad/overdump label | `5eefd3880e6dc4bb02f582761178ac4d2d28cd734b97bf8ef7f76f9be1c2b91b` | PASS |
 | M0004-003496 | Tetris 2 (E) [!].nes | No bad/overdump label | `70606ad02026561abef261986ae35f0b998ce0f395cbdc0f89037ff72dfe2680` | PASS |
 | M0004-003497 | Tetris 2 (USA).nes | No bad/overdump label | `6bfbc5b887d03cd53b7460fbef0e0ac76785af59ace9348c0676439b79d1b3ed` | PASS |
@@ -15695,7 +15695,7 @@ These 5,120 identities were originally imported without testing. Each value belo
 | M0004-003555 | VT03 Boxing Title Screen by Macbee v1.0 (PD).nes | No bad/overdump label | `33c9557793f1c1cae68020f363bf2daf739191c093d3017d84066bcb6f4704e5` | PASS |
 | M0004-003556 | Vice - Project Doom (USA).nes | No bad/overdump label | `4ce488710acc6ba9aba812c69ab7a7c2a08587f9fef95ec6e5a67b50792e2cf2` | PASS |
 | M0004-003557 | Vote for Oniken on Greenlight (PD).nes | No bad/overdump label | `b88d47f5c086dce921b589a6d43cd81a688ab4fc15a4fa807b4aa477307920be` | PASS |
-| M0004-003558 | WAV2NES Sample (PD).nes | No bad/overdump label | `bfd6593e983192deb5c100b9b6f66e4ad8a34415d298294167e3274437ec2935` | INCONCLUSIVE |
+| M0004-003558 | WAV2NES Sample (PD).nes | No bad/overdump label | `bfd6593e983192deb5c100b9b6f66e4ad8a34415d298294167e3274437ec2935` | PASS |
 | M0004-003559 | WCW World Championship Wrestling (U) [!].nes | No bad/overdump label | `5bdf7853cb871465109ea689066f50c646bf475b0cfa2553ed860335ab8cd0b0` | PASS |
 | M0004-003560 | WWF King of the Ring (E) [!].nes | No bad/overdump label | `8bf324ed775ad228009d081c056e0fe8250722c0a39bf0a8cbd66d10c0fca4cd` | PASS |
 | M0004-003561 | WWF King of the Ring (U) [!].nes | No bad/overdump label | `240c6c64bedef903ba8ebb85807f5b6bb1f06cc759b47999390a32650adb28c3` | PASS |
@@ -19516,6 +19516,6 @@ Each newly cataloged filename is UNVERIFIED as a separate file occurrence; SHA-2
 
 ## Optional compatibility profiles
 
-Compatibility Mode is disabled by default. The 139 exact complete-file SHA-256 and byte-length profiles have verified startup-equivalent evidence under the selected optional interpretation; their strict verdict remains HARDWARE_INCOMPATIBLE. Twelve standard VT02 profiles, six further VT02/legacy-host profiles, and two enhanced VT03 profiles are included among these 139. The setting does not alter the source ROM. Incompatible topology states are not interchangeable; close or reload the ROM when changing the setting if required. See the [exact profile register](COMPATIBILITY_PROFILES.csv), [hardware evidence](HARDWARE_INCOMPATIBLE.csv), [VT02/VT03 startup captures register](VT02_QUALIFIED_STARTUPS.csv) and [enhanced video qualification](VT03_ENHANCED_QUALIFICATION.csv).
+Compatibility Mode is disabled by default. The 147 exact complete-file SHA-256 and byte-length profiles have verified startup-equivalent evidence under the selected optional interpretation; their strict verdict remains HARDWARE_INCOMPATIBLE. Twelve standard VT02 profiles, six further VT02/legacy-host profiles, and two enhanced VT03 profiles are included among these 147. The setting does not alter the source ROM. Incompatible topology states are not interchangeable; close or reload the ROM when changing the setting if required. See the [exact profile register](COMPATIBILITY_PROFILES.csv), [hardware evidence](HARDWARE_INCOMPATIBLE.csv), [VT02/VT03 startup captures register](VT02_QUALIFIED_STARTUPS.csv) and [enhanced video qualification](VT03_ENHANCED_QUALIFICATION.csv).
 
 [Specialized hardware and prerequisites](SPECIALIZED_HARDWARE_ROADMAP.md) · [Audio-only startup evidence](AUDIO_ONLY_STARTUP_EVIDENCE.md) · [Conditional startup evidence](CONDITIONAL_STARTUP_EVIDENCE.md) · [Remaining investigation evidence](REMAINING_REMEDIATION_EVIDENCE.csv).

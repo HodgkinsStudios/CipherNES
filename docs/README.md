@@ -9,6 +9,7 @@
 | [User guide](USER_GUIDE.md) | Controls, preferences, peripherals and data storage |
 | [Cipher design system](CIPHER_DESIGN_SYSTEM.md) | Official shared colour tokens and interface guidelines |
 | [Desktop workspace](UI_OVERHAUL_PROGRESS.md) | Desktop interface, feature scope and release qualification |
+| [TAS movie playback](TAS_PLAYBACK.md) | CI, FM2 and BK2 input replay, controls and restrictions |
 | [Extended input](EXTENDED_INPUT.md) | Controller and mouse types, host settings, and device limitations |
 | [Karaoke Studio](KARAOKE_STUDIO.md) | Mapper 188 input and CHR RAM verification |
 | [Conversion support](CONVERSION_SUPPORT.md) | FDS cartridge boards and legacy conversion diagnostics |
@@ -18,7 +19,7 @@
 | [Architecture](ARCHITECTURE.md) | Core and cartridge implementation |
 | [Accuracy](ACCURACY.md) | Hardware diagnostics and reproduction |
 | [Compatibility](COMPATIBILITY.md) | All 15,903 unique identities, including 7 currently unverified, and methodology |
-| [Remaining startup cases](REMAINING_STARTUP.md) | 170 unresolved (33 historical, 137 expanded sweep); 641 proven defective; 154 hardware-incompatible |
+| [Remaining startup cases](REMAINING_STARTUP.md) | 149 unresolved (33 historical, 116 expanded sweep); 641 proven defective; 162 hardware-incompatible |
 | [Dump quality](DUMP_QUALITY.md) | Independent filename labels and verdicts |
 | [Verification history](VERIFICATION_HISTORY.md) | Release evidence and scope |
 | [Vs. DualSystem API](VS_DUAL_API.md) | Combined and split loading, paired state, cabinet I/O |
@@ -28,7 +29,7 @@
 | [Peripheral acceptance](PERIPHERAL_ACCEPTANCE.md) | Scoped manual tests |
 | [Manual test checklist](MANUAL_TEST_CHECKLIST.md) | Acceptance procedure |
 
-[v0.4.1 follow-up results](COMPATIBILITY_FOLLOWUP_RESULTS.csv) · [139 exact compatibility profiles](COMPATIBILITY_PROFILES.csv) · [Specialized hardware](SPECIALIZED_HARDWARE_ROADMAP.md) · [Conditional startup](CONDITIONAL_STARTUP_EVIDENCE.md) · [Current unresolved investigation](REMAINING_REMEDIATION_EVIDENCE.csv)
+[v0.4.1 follow-up results](COMPATIBILITY_FOLLOWUP_RESULTS.csv) · [147 exact compatibility profiles](COMPATIBILITY_PROFILES.csv) · [Specialized hardware](SPECIALIZED_HARDWARE_ROADMAP.md) · [Conditional startup](CONDITIONAL_STARTUP_EVIDENCE.md) · [Current unresolved investigation](REMAINING_REMEDIATION_EVIDENCE.csv)
 
 ## Data registers
 
@@ -279,3 +280,16 @@ Current release details: [Extended input qualification](EXTENDED_INPUT_QUALIFICA
 
 - [PERF004: native pacing, lossless rewind and compiler optimization](PERFORMANCE_PERF004.md)
 - [PERF005: remaining performance review and copyless state capture](PERFORMANCE_PERF005.md)
+
+
+[CP002 historical qualification](CP002_QUALIFICATION.md).
+
+[CP003 historical qualification](CP003_QUALIFICATION.md).
+
+[CP004 historical qualification](CP004_QUALIFICATION.md).
+
+[CP005 historical qualification](CP005_QUALIFICATION.md).
+
+[CP006 historical qualification](CP006_QUALIFICATION.md).
+
+[CP007 qualification](CP007_QUALIFICATION.md), incorporated into the v0.4.1 TAS source update.

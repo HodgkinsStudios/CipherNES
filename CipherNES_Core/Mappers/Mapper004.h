@@ -7,11 +7,11 @@
 class Mapper004 final : public Mapper {
 public:
     uint32_t capabilities() const override {
-        return MAPPER_CAP_MIRRORING | MAPPER_CAP_IRQ | (legacyScanlineIrq ? MAPPER_CAP_SCANLINE : MAPPER_CAP_PPU_ADDRESS_BUS) |
+        return MAPPER_CAP_MIRRORING | MAPPER_CAP_IRQ | ((legacyScanlineIrq || legacyScanlineClock) ? MAPPER_CAP_SCANLINE : MAPPER_CAP_PPU_ADDRESS_BUS) |
             (mmc6 ? MAPPER_CAP_CPU_DIRECT : 0u) | (!mmc6 && !t9552 ? MAPPER_CAP_CPU_RAM_READ_PASSIVE : 0u);
     }
     Mapper004(uint16_t prgBanks, uint16_t chrBanks, uint32_t ramBytes = 8192,
-              bool mmc6 = false, bool fixedMirroring = false, uint32_t chrRamBytes = 8192, bool mcAcc = false, bool t9552 = false, bool legacyScanlineIrq = false);
+              bool mmc6 = false, bool fixedMirroring = false, uint32_t chrRamBytes = 8192, bool mcAcc = false, bool t9552 = false, bool legacyScanlineIrq = false, bool legacyScanlineClock = false);
 
     void reset() override;
     void reset(bool hardReset) override;
@@ -61,6 +61,7 @@ private:
     uint8_t scramblePattern = 0;
     const bool mcAcc; // NES 2.0 submapper 4:3; falling-edge prescaler
     const bool legacyScanlineIrq; // disabled by default; exact archival tutorial mode only
+    const bool legacyScanlineClock; // exact nonphysical raster diagnostic, standard counter semantics
     uint8_t mmc6Protect = 0;
     bool prgRamEnabled = false;
     bool prgRamWriteProtected = false;

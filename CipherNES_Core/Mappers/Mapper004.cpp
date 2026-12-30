@@ -20,8 +20,8 @@ static_assert(CIPHERNES_MMC3_IRQ_DELAY_DOTS >= 0 && CIPHERNES_MMC3_IRQ_DELAY_DOT
 // Mapper004 (MMC3)
 // -----------------------------------------------------------------------------
 Mapper004::Mapper004(uint16_t prgBanks, uint16_t chrBanks, uint32_t ramBytes,
-                     bool mmc6, bool fixedMirroring, uint32_t chrRamBytes, bool mcAcc, bool t9552, bool legacyScanlineIrq)
-    : Mapper(prgBanks, chrBanks), ramBytes(ramBytes), mmc6(mmc6), fixedMirroring(fixedMirroring), chrRamBytes(chrRamBytes), t9552(t9552), mcAcc(mcAcc), legacyScanlineIrq(legacyScanlineIrq) {
+                     bool mmc6, bool fixedMirroring, uint32_t chrRamBytes, bool mcAcc, bool t9552, bool legacyScanlineIrq, bool legacyScanlineClock)
+    : Mapper(prgBanks, chrBanks), ramBytes(ramBytes), mmc6(mmc6), fixedMirroring(fixedMirroring), chrRamBytes(chrRamBytes), t9552(t9552), mcAcc(mcAcc), legacyScanlineIrq(legacyScanlineIrq), legacyScanlineClock(legacyScanlineClock) {
     reset();
 }
 
@@ -420,6 +420,13 @@ bool Mapper004::loadState(const uint8_t*& p, const uint8_t* end) {
 // scanlines rather than A12 edges, matching the author's old-emulator
 // assumptions. The strict mapper never enables this hook.
 void Mapper004::scanline() {
+    if (legacyScanlineClock) {
+        // Exact historical raster diagnostic: synthetic HBlank edge, but
+        // standard $C000 latch/$C001 reload semantics. No A12 assertion.
+        clockIrqCounter();
+        if (lastA12 & kIrqDelayMask) {irqActive=true;lastA12=uint16_t(lastA12 & ~kIrqDelayMask);}
+        return;
+    }
     if (!legacyScanlineIrq) return;
     if (irqCounter) --irqCounter;
     if (!irqCounter && irqEnabled) irqActive=true;
@@ -430,7 +437,7 @@ void Mapper004::ppuAddressLatch(uint16_t /*addr*/) {
 }
 
 void Mapper004::ppuAddressBus(uint16_t addr) {
-    if (legacyScanlineIrq) return;
+    if (legacyScanlineIrq || legacyScanlineClock) return;
 #if CIPHERNES_MMC3_IRQ_DELAY_DOTS != 0
     uint16_t irqDelay = uint16_t(lastA12 & kIrqDelayMask);
     if (irqDelay != 0) {

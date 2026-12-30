@@ -218,7 +218,7 @@ struct Entry {
     uint32_t localOffset;
 };
 
-bool parseEntries(const std::vector<unsigned char>& archive, std::vector<Entry>& entries, std::string& errorText) {
+bool parseEntries(const std::vector<unsigned char>& archive, std::vector<Entry>& entries, std::string& errorText, bool allFiles=false) {
     if (archive.size() < 22) {
         errorText = "ZIP archive is too short.";
         return false;
@@ -279,7 +279,7 @@ bool parseEntries(const std::vector<unsigned char>& archive, std::vector<Entry>&
         entry.uncompressedSize = read32(&archive[pos + 24]);
         entry.localOffset = read32(&archive[pos + 42]);
         entry.name.assign(reinterpret_cast<const char*>(&archive[pos + 46]), nameLength);
-        if (isSupportedRomName(entry.name) && !entry.name.empty() && entry.name[entry.name.size() - 1] != '/') entries.push_back(entry);
+        if ((allFiles || isSupportedRomName(entry.name)) && !entry.name.empty() && entry.name[entry.name.size() - 1] != '/') entries.push_back(entry);
         pos = next;
     }
     if (entries.empty()) {
@@ -386,4 +386,45 @@ bool loadNesRomFromZip(const std::string& archivePath, ZipRomLoadResult& result,
     }
     errorText = lastError.empty() ? "No valid NES/FDS/QD/NSF image could be extracted from the ZIP archive." : lastError;
     return false;
+}
+
+// Read only the BK2 movie metadata/input members, never extract paths on disk.
+bool loadBk2Zip(const std::string& path, Bk2ZipContents& result, std::string& error) {
+    result = {};
+    std::ifstream probe(path, std::ios::binary | std::ios::ate);
+    constexpr size_t maxArchive = 64u * 1024u * 1024u;
+    if (!probe || probe.tellg() < 22 || uint64_t(probe.tellg()) > maxArchive) {
+        error = "BK2 archive missing, truncated or exceeds 64 MiB."; return false;
+    }
+    probe.close();
+    const auto archive = readFile(path, error);
+    std::vector<Entry> entries;
+    if (!parseEntries(archive, entries, error, true)) return false;
+    Bk2ZipContents parsed;
+    ZlibApi zlib;
+    bool header = false, input = false, sync = false;
+    for (const auto& e : entries) {
+        const auto name = lowerText(baseName(e.name));
+        if (name == "core.bin" || name == "core.txt" || name == "corestate" ||
+            name.find("corestate.") == 0 || name.find("saveram") == 0) {
+            error = "BK2 movies starting from a state or SaveRAM are unsupported."; return false;
+        }
+        std::string* dest = nullptr;
+        bool* seen = nullptr;
+        size_t limit = 1024u * 1024u;
+        if (name == "header.txt") { dest = &parsed.header; seen = &header; }
+        else if (name == "input log.txt") { dest = &parsed.input; seen = &input; limit = maxArchive; }
+        else if (name == "syncsettings.json") { dest = &parsed.sync; seen = &sync; }
+        else continue;
+        if (*seen || e.uncompressedSize > limit) {
+            error = "Duplicate or oversized BK2 member: " + e.name; return false;
+        }
+        std::vector<unsigned char> bytes;
+        if (!extractEntry(archive, e, zlib, bytes, error)) return false;
+        dest->assign(bytes.begin(), bytes.end());
+        *seen = true;
+    }
+    if (!header || !input) { error = "BK2 is missing Header.txt or Input Log.txt."; return false; }
+    result = std::move(parsed);
+    return true;
 }

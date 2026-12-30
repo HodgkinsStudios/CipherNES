@@ -1,0 +1,10 @@
+{
+  "candidate_core_sha256": "8594217ca842ffa221d52e9807ab31f2691505dd6e86b8b66fd165ff6cb0c760",
+  "accuracycoin_rom_sha256": "76081aeafa8e0df857eb7cace90a826cb562282aabed3b42123d5b8bd9a9d622",
+  "strict": 147,
+  "enabled_unlisted": 147,
+  "canonical_framebuffer_sha256": "ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f",
+  "native": 178,
+  "vt_title_and_enhanced_exact": 22,
+  "unlisted_cold_warm_hard_controls": 3
+}

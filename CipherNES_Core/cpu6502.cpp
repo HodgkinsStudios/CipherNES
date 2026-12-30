@@ -1294,7 +1294,15 @@ uint8_t CPU6502::SEC() { setFlag(C, true);  return 0; }
 uint8_t CPU6502::SED() { setFlag(D, true);  return 0; }
 uint8_t CPU6502::SEI() { setFlag(I, true);  return 0; }
 
-uint8_t CPU6502::NOP_OP() { return 0; }
+uint8_t CPU6502::NOP_OP() {
+    // The exact opted-in utility uses the CMOS DEC A encoding between its
+    // two controller latch writes. No NMOS opcode or bus timing changes for
+    // any other address, image, strict session or Game Genie passthrough.
+    if (legacyBitmasterDecA && opcode == 0x3A && PC == 0x8006 && bus && !bus->genieSession) {
+        --A; setFlag(Z, A==0); setFlag(N, (A&0x80)!=0);
+    }
+    return 0;
+}
 
 // -------------------------
 // Undocumented opcodes

@@ -14,3 +14,8 @@ struct ZipRomLoadResult {
 // ZIP64 archives, validates CRC-32, and never writes archive paths to disk.
 // Loads the first valid NES/FDS/QD/NSF image from a ZIP archive.
 bool loadNesRomFromZip(const std::string& archivePath, ZipRomLoadResult& result, std::string& errorText, bool nsfOnly=false, bool gameOnly=false);
+
+struct Bk2ZipContents {
+    std::string header, input, sync;
+};
+bool loadBk2Zip(const std::string& path, Bk2ZipContents& result, std::string& error);

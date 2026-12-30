@@ -1,0 +1,16 @@
+{
+  "candidate_core_sha256": "948451dad1bba67887673c58b13b944a4733b34d349e1f38c585136cceb710ad",
+  "accuracycoin_rom_sha256": "76081aeafa8e0df857eb7cace90a826cb562282aabed3b42123d5b8bd9a9d622",
+  "strict": 147,
+  "enabled_unlisted": 147,
+  "canonical_framebuffer_sha256": "ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f",
+  "native": 179,
+  "vt_title_and_enhanced_exact": 22,
+  "unlisted_cold_warm_hard_controls": 3,
+  "combined_actual_profile_route_signature_exact": true,
+  "same_mode_save_restore_cross_mode_reject_and_mutation_exact": true,
+  "build_qualification": "actual production portable O3 build; both modes exact historical framebuffer",
+  "production_strict": 147,
+  "production_enabled_unlisted": 147,
+  "production_core_sha256": "e28db5e550290890cbac12c676837dfe78a1917cd44a8065e99621b55b1d0b4d"
+}

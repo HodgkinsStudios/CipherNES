@@ -2,6 +2,14 @@
 
 ## v0.4.1 — December 29, 2026 (source only)
 
+### TAS playback source update
+
+- Import FCEUX FM2 (text and binary) and BizHawk BK2 (ZIP) standard-controller input recordings, including two controller ports, recorded reset/power events, frame-cursor rewind, region checks and playback completion. Native CI recording and its file format are retained. See [TAS movie playback](TAS_PLAYBACK.md) for scope and cross-emulator synchronization limitations.
+- Incorporate the CP007 qualification: 549/665 follow-up cases qualified, including 397 additional strict startup passes, eight confirmed defective originals and 144 hardware-dependent cases. The register contains 14,944 startup passes, 641 defective, 162 hardware-incompatible, 149 unresolved and seven unverified identities (15,903 total). CP007 recorded 147/147 AccuracyCoin in both modes and 181/181 configured native regressions. See [CP007 qualification](CP007_QUALIFICATION.md). No compatibility verdicts changed in the TAS feature itself.
+- Source update only; no new downloadable release or version change.
+
+### Initial source publication
+
 - Qualify 528 of 665 expanded-sweep follow-ups: 384 additional strict title/startup equivalents, eight proven bad originals, 136 documented hardware-dependent images. Cumulative register: 14,931 startup passes, 641 proven defective, 154 hardware-incompatible, 170 unresolved and seven unverified out of 15,903 identities. Previous results are carried forward, not a full replay or gameplay certification.
 - Add and improve ordinary cartridge board decoding, UNIF metadata, FDS disk layout, mapper banking/IRQ and PPU behavior; register additional physical mapper families with actual qualified case evidence.
 - Provide 139 default-off exact SHA-256/size compatibility interpretations, including selected separate VT02/VT03 and Waixing host startup paths, and explicitly bounded empty-device/TV/offline hardware models. Strict standard behavior remains distinct; missing firmware/media and unsupported features are not fabricated.

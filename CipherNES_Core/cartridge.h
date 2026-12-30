@@ -105,6 +105,7 @@ public:
     // Reset/persistence hooks used by the core/frontend.
     // Mapper capability flags are cached for hot paths.
     void resetMapper(bool hardReset);
+    void clearAudioTesterAssistedChrRam();
     uint16_t trainerBootAddress() const { return trainerAddress; }
     uint16_t bungTrainerInit() const { return bungInit; }
     void installBungCpuTrainer(uint8_t* cpuRam, size_t size) const;
