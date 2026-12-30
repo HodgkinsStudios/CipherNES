@@ -47,9 +47,9 @@ bool Mapper011::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
 bool Mapper011::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (addr <= 0x1FFF) {
         // 8KB CHR banking
-        uint16_t banks8k = chrBanks ? chrBanks : 1;
-        uint8_t sel = uint8_t(chrBankSelect % banks8k);
-        mappedAddr = (uint32_t(sel) * 0x2000) + addr;
+        // The latch drives the upper CHR address lines for either ROM or RAM.
+        if (chrBanks) mappedAddr = uint32_t(chrBankSelect % chrBanks) * 0x2000u + addr;
+        else mappedAddr = chrRamBytes ? (uint32_t(chrBankSelect) * 0x2000u + addr) % chrRamBytes : Mapper::CHR_OPEN_BUS;
         return true;
     }
     return false;
@@ -58,8 +58,8 @@ bool Mapper011::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
 bool Mapper011::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t /*data*/) {
     if (addr <= 0x1FFF) {
         // If CHR RAM, allow writes
-        if (chrBanks == 0) {
-            mappedAddr = addr & 0x1FFF;
+        if (chrBanks == 0 && chrRamBytes) {
+            mappedAddr = (uint32_t(chrBankSelect) * 0x2000u + addr) % chrRamBytes;
             return true;
         }
         return false;

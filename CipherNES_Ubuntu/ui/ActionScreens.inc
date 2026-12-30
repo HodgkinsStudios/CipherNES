@@ -6,7 +6,13 @@ std::vector<MenuItemDef> App::pageActions()const{
     switch(screenMode){
     case SCREEN_SYSTEM:
         v={{CMD_SOFT_RESET,"Soft Reset"},{CMD_HARD_RESET,"Hard Reset"},{CMD_FRAME_STEP,"Advance one frame"},{CMD_ROM_DETAILS,"ROM information"}};
-        v[0].enabled=v[1].enabled=idle&&!avi.isOpen();v[2].enabled=idle&&!ggMenuActive()&&!avi.isOpen();v[3].enabled=game;break;
+        v[0].enabled=v[1].enabled=idle&&!avi.isOpen()&&!virtualSwapActive();v[2].enabled=idle&&!ggMenuActive()&&!avi.isOpen();v[3].enabled=game;
+        v.push_back({CMD_CONSOLE_NES001,"NES-001 controller I/O"});
+        v.push_back({CMD_CONSOLE_NES101,"NES-101 controller I/O"});
+        v.push_back({CMD_CONSOLE_HVC001,"HVC-001 Famicom controller I/O"});
+        for(int i=4;i<7;++i)v[i].enabled=!romLoaded&&!isNsf()&&hardwareSelectionAllowed(i-4,fourScore());
+        v.push_back({CMD_VIRTUAL_SWAP,"Virtual cartridge replacement (advanced)"});v.back().enabled=virtualSwapCanOpen();
+        break;
     case SCREEN_SPEED:
         v={{CMD_SPEED_100,"100%"},{CMD_SPEED_50,"50%"},{CMD_SPEED_25,"25%"},{CMD_SPEED_RESET,"Reset speed"},{CMD_SPEED_CUSTOM,"Custom speed (experimental)"}};
         for(auto& a:v)a.enabled=idle&&!avi.isOpen();break;
@@ -39,6 +45,7 @@ void App::drawActionPage(int w,int h){
     const char* title=screenMode==SCREEN_SYSTEM?"System":screenMode==SCREEN_SPEED?"Speed":screenMode==SCREEN_CAPTURE?"Screenshot / Record":screenMode==SCREEN_AUDIO?"Audio":screenMode==SCREEN_TAPE?"Data Recorder":screenMode==SCREEN_TAS?"TAS":screenMode==SCREEN_INPUT_SETUP?"Input Configuration":"Cheats";
     drawText(sdl,renderer,b.x,b.y,title,4,t.text.r,t.text.g,t.text.b);
     std::string status=romLoaded?romBase:"No ROM loaded";
+    if(screenMode==SCREEN_SYSTEM){status+=" | "+std::string(consoleModel()==0?"NES-001":consoleModel()==1?"NES-101":"HVC-001")+" I/O";if(virtualSwapActive())status+=" | Virtual replacement: cold reload required for states / TAS";else if(!romLoaded)status+=" (cold-load selection)";}
     if(screenMode==SCREEN_SPEED)status="Speed: "+std::to_string(speedPercent)+"%";
     if(screenMode==SCREEN_AUDIO)status="Volume: "+std::to_string(isNsf()?nsfVolume:volumeNow())+"%";
     if(screenMode==SCREEN_CAPTURE)status=avi.isOpen()?"AVI recording active":"Capture images or record video";
@@ -50,6 +57,10 @@ void App::drawActionPage(int w,int h){
         bool selected=pageActionFocus==i||pointInRect(mouseX,mouseY,r);fillUi(sdl,renderer,r,!a.enabled?t.field:checked?t.selected:selected?t.hover:t.panel);borderUi(sdl,renderer,r,selected&&a.enabled?t.accent:t.border);
         auto c=a.enabled?t.text:t.disabled;drawText(sdl,renderer,r.x+14,r.y+17,clipped(a.text,r.w-48),2,c.r,c.g,c.b);
         if(checked)drawText(sdl,renderer,r.x+r.w-32,r.y+17,"[X]",1,t.accent.r,t.accent.g,t.accent.b);
+    }
+    if(screenMode==SCREEN_SYSTEM&&romLoaded&&!isNsf()&&!virtualSwapActive()){
+        const auto msg=std::string("Virtual replacement: ")+ciphernes_virtual_swap_status_text(ciphernes_virtual_swap_status(core));
+        drawText(sdl,renderer,b.x,b.y+365,clipped(msg,b.w,1),1,t.secondary.r,t.secondary.g,t.secondary.b);
     }
     if(speedEdit&&screenMode==SCREEN_SPEED){auto r=SDL_Rect{b.x,b.y+300,b.w,48};fillUi(sdl,renderer,r,t.field);borderUi(sdl,renderer,r,t.accent);drawText(sdl,renderer,r.x+12,r.y+14,"Speed 10-400%: "+speedEntry+"  (Enter / Esc)",2,t.text.r,t.text.g,t.text.b);}
     drawButton(sdl,renderer,actionReturn(w,h),"Return",false);
@@ -76,6 +87,7 @@ int App::selectedPortKind(int p)const{
     return extChoice[p]?100+extChoice[p]:portMat[p]?1+portMat[p]:portZapper[p]?1:0;
 }
 void App::setPortKind(int p,int kind){
+    if(fourScore()||(consoleModel()==2&&kind!=0&&kind!=4&&kind!=5)){toast("Device incompatible with current controller hardware");return;}
     if(isNsf()||hasArcade()||ggMenuActive()||tasMode!=TAS_IDLE){toast("Port change unavailable during this session");return;}
     if(kind>=100){chooseExtended(p,kind-100);}
     else if(kind>=2){const int old=extChoice[p],options=extOptions[p];if(old)chooseExtended(p,0);selectMat(p,kind-1);if(old&&portMat[p]!=kind-1){chooseExtended(p,old);extOptions[p]=options;syncExtendedOptions(p);}}
@@ -91,6 +103,7 @@ void App::cyclePortKind(int p,int d){
 }
 void App::togglePortDisconnect(int p){
     if(isNsf()||hasArcade()||ggMenuActive()||tasMode!=TAS_IDLE){toast("Port change unavailable during this session");return;}
+    if(fourScore()||consoleModel()==2){toast("Hardwired or adapter controller cannot be disconnected");return;}
     if(portConnected[p]){disconnectedChoice[p]=selectedPortKind(p);disconnectedOptions[p]=extOptions[p];dispatchCommand(CMD_PORT1_NONE+p);saveInputBindings();}
     else{int k=disconnectedChoice[p]<0?0:disconnectedChoice[p];int option=disconnectedOptions[p];setPortKind(p,k);if(extChoice[p]){extOptions[p]=option;syncExtendedOptions(p);saveInputBindings();}}
 }

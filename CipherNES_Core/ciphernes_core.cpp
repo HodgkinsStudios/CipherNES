@@ -35,6 +35,7 @@ struct CIPHERNES_Handle {
     CPU6502 cpu;
     std::shared_ptr<Cartridge> cart;
     bool romLoaded = false;
+    bool virtualSwapSession = false;
     bool compatibilityMode = false;
     uint8_t activeProfile() const {
         if (!compatibilityMode || !romLoaded || !cart || nsf || bus.genieMenu) return ciphernes_compat::None;
@@ -133,7 +134,8 @@ struct CIPHERNES_Handle {
 
 static inline void safe_set_controller(Bus& bus, int port, uint8_t buttons) {
     if (port < 0) return;
-    if (port > 1) return;
+    if (port > 3) return;
+    if(port>=2){if(bus.controllerHardware.fourScore)bus.controllerHardware.extra[port-2]=buttons;return;}
     bus.controller[port] = buttons;
 }
 
@@ -158,9 +160,15 @@ static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_pt
     if (!h || !c) return 0;
     h->lastLoadDiagnostic = c->loadDiagnostic();
     if (!c->imageValid()) return 0;
+    const auto& hw=h->bus.controllerHardware;
+    if (hw.active() && (c->isVsUniSystem()||c->usesVsZapper()||c->vt03Enabled()||
+        ((hw.fourScore||hw.model==ciphernes_controller::Nes101)&&c->defaultsToFamilyKeyboard()))) {
+        h->lastLoadDiagnostic.code=CIPHERNES_ROM_LOAD_UNSUPPORTED_BOARD_OR_GEOMETRY;return 0;
+    }
     c->setExpansionAudioSampleRate(h->audioSampleRate);
     h->nsf.reset();
     if (ciphernes_compat::usesShenLongConversion(h->activeProfile()) || ciphernes_compat::isFighters97(h->activeProfile()) || ciphernes_compat::usesBoard15(h->activeProfile()) || h->activeProfile()==ciphernes_compat::BioSenshiM34 || (h->activeProfile()==ciphernes_compat::JumpyDemo || h->activeProfile()==ciphernes_compat::LunarYearEarly || h->activeProfile()==ciphernes_compat::AudioTester13LegacyWriter) || ciphernes_compat::usesLogicalLast(h->activeProfile()) || ciphernes_compat::usesLegacyPongOam(h->activeProfile()) || ciphernes_compat::usesLegacyIgnoreMonochrome(h->activeProfile()) || ciphernes_compat::usesLegacyInitialFrameIrqInhibit(h->activeProfile())) h->bus.ppu.clearAssistedDisplayMemory();
+    h->virtualSwapSession = false;
     h->cart = c;
     h->bus.insertCartridge(h->cart);
     // A new image must not read the replaced cartridge's cheat patches,
@@ -254,8 +262,86 @@ CIPHERNES_API const char* ciphernes_rom_load_code_text(uint32_t code) {
     default: return "ROM LOAD FAILED";
     }
 }
+static bool virtual_swap_home_cartridge(const Cartridge& c,bool allowFds){
+    return c.imageValid() && !c.metadataAssisted() && !c.isVsUniSystem() &&
+           !c.usesVsZapper() && c.mapperId()!=256u && c.mirroring()!=Cartridge::Mirror::FOUR_SCREEN &&
+           (c.mapperId()!=218u || c.chrBanks()==0u) &&
+           !c.trainerBootAddress() && !c.bungTrainerInit() &&
+           !c.defaultsToFamilyKeyboard() && (allowFds || !c.isDiskSystem());
+}
+CIPHERNES_API int ciphernes_virtual_swap_active(const CIPHERNES_Handle* h){return h&&h->virtualSwapSession;}
+CIPHERNES_API int ciphernes_virtual_swap_status(const CIPHERNES_Handle* h){
+    if(!h||!h->romLoaded||h->nsf||!h->cart||h->virtualSwapSession||
+       h->compatibilityMode||h->bus.genieSession||h->bus.nsfMemory||
+       !virtual_swap_home_cartridge(*h->cart,false))return CIPHERNES_SWAP_UNSUPPORTED;
+    const auto& b=h->bus;
+    if(b.controllerHardware.active()||b.extendedInputs.active()||b.familyKeyboard.connected||
+       b.familyTrainer.connected||b.vaus[0].connected||b.vaus[1].connected||b.vaus[2].connected||
+       b.zappers[0].connected||b.zappers[1].connected||b.powerPads[0].connected||b.powerPads[1].connected)
+        return CIPHERNES_SWAP_UNSUPPORTED;
+    if(!h->cpu.virtualSwapRamExecution())return CIPHERNES_SWAP_NOT_RAM;
+    if(b.dmaTransfer||b.dmaHalt||b.dmcDmaTransfer||b.dmcDmaHalt||b.apu.hasDmcDmaRequest()||
+       b.apu.isDmcDmaBusActive()||b.pendingBoardWrite||b.boardWriteClockWindow||b.nmiPending||
+       (!(h->cpu.P&CPU6502::I)&&(b.apu.irq||(b.cartridgeCanAssertIrq&&h->cart->irqState()))))
+        return CIPHERNES_SWAP_BUS_BUSY;
+    return h->cpu.complete()?CIPHERNES_SWAP_READY:CIPHERNES_SWAP_FINISH_INSTRUCTION;
+}
+CIPHERNES_API const char* ciphernes_virtual_swap_status_text(int s){
+    switch(s){
+      case CIPHERNES_SWAP_READY:return "Virtual replacement ready";
+      case CIPHERNES_SWAP_FINISH_INSTRUCTION:return "Finish current RAM instruction";
+      case CIPHERNES_SWAP_NOT_RAM:return "CPU not in ordinary internal RAM execution";
+      case CIPHERNES_SWAP_BUS_BUSY:return "DMA, interrupt or bus transaction pending";
+      case CIPHERNES_SWAP_INVALID_TARGET:return "Target image or required firmware is invalid";
+      case CIPHERNES_SWAP_PERSISTENCE_FAILED:return "Previous persistent save could not be flushed";
+      case CIPHERNES_SWAP_BACKING_CONFLICT:return "Images share the same persistent save backing";
+      default:return "Virtual replacement unsupported in this session";
+    }
+}
+CIPHERNES_API int ciphernes_virtual_swap_cartridge(CIPHERNES_Handle* h,const char* path,uint32_t* dots){
+    if(dots)*dots=0;
+    int status=ciphernes_virtual_swap_status(h);
+    if(status!=CIPHERNES_SWAP_READY&&status!=CIPHERNES_SWAP_FINISH_INSTRUCTION)return status;
+    if(!path||!*path)return CIPHERNES_SWAP_INVALID_TARGET;
+    // Validate strict actual bytes and required BIOS before advancing any guest
+    // cycle or changing the installed board. No compatibility metadata.
+    auto target=std::make_shared<Cartridge>(std::string(path),std::string(path),Cartridge::MetadataMode::Strict);
+    h->lastLoadDiagnostic=target->loadDiagnostic();
+    if(!virtual_swap_home_cartridge(*target,true))return CIPHERNES_SWAP_INVALID_TARGET;
+    if(h->cart->sharesSaveBacking(*target))return CIPHERNES_SWAP_BACKING_CONFLICT;
+    // Finishing the already started ordinary RAM instruction is real guest
+    // execution. It is bounded and any resulting bus/interrupt conflict stops.
+    uint32_t advanced=0;
+    while(status==CIPHERNES_SWAP_FINISH_INSTRUCTION&&advanced<24u){
+        h->bus.clock();++advanced;status=ciphernes_virtual_swap_status(h);
+    }
+    if(dots)*dots=advanced;
+    if(status!=CIPHERNES_SWAP_READY)return status;
+    if(!h->cart->flushForVirtualSwap())return CIPHERNES_SWAP_PERSISTENCE_FAILED;
+    target->setExpansionAudioSampleRate(h->audioSampleRate);
+    // CIRAM belongs to the console. Some boards need direct CIRAM accesses
+    // (e.g. pattern-table selection on N163 and mapper 218), and the existing
+    // mapper representation therefore stores the same motherboard chip
+    // internally. Transfer the actual two pages across those representations,
+    // not the old cartridge's CHR/ExRAM or any synthetic guest data.
+    std::array<uint8_t,2048> ciram{};
+    if(!h->cart->exportMotherboardCiram(ciram.data()))h->bus.ppu.exportMotherboardCiram(ciram.data());
+    h->bus.ppu.importMotherboardCiram(ciram.data());
+    target->importMotherboardCiram(ciram.data());
+    h->bus.clearPatches();
+    // Unlike ordinary installation, do not reset motherboard CPU/PPU/APU or
+    // recreate peripheral state. Only the target board and its bus wiring
+    // change. Its mapper was initialized by the strict cartridge constructor.
+    h->cart=std::move(target);
+    h->bus.connectBusCartridge(h->cart);
+    h->compositeInputCache.clear();
+    h->virtualSwapSession=true;
+    return CIPHERNES_SWAP_READY;
+}
+
 CIPHERNES_API void ciphernes_unload_rom(CIPHERNES_Handle* h) {
     if (!h) return;
+    h->virtualSwapSession=false;
     h->nsf.reset();
     if (h->cart) h->cart->flushSave();
     if (ciphernes_compat::usesShenLongConversion(h->activeProfile()) || ciphernes_compat::isFighters97(h->activeProfile()) || ciphernes_compat::usesBoard15(h->activeProfile()) || h->activeProfile()==ciphernes_compat::BioSenshiM34 || (h->activeProfile()==ciphernes_compat::JumpyDemo || h->activeProfile()==ciphernes_compat::LunarYearEarly || h->activeProfile()==ciphernes_compat::AudioTester13LegacyWriter) || ciphernes_compat::usesLogicalLast(h->activeProfile()) || ciphernes_compat::usesLegacyPongOam(h->activeProfile()) || ciphernes_compat::usesLegacyIgnoreMonochrome(h->activeProfile()) || ciphernes_compat::usesLegacyInitialFrameIrqInhibit(h->activeProfile())) h->bus.ppu.clearAssistedDisplayMemory();
@@ -268,7 +354,7 @@ CIPHERNES_API void ciphernes_unload_rom(CIPHERNES_Handle* h) {
 }
 
 CIPHERNES_API void ciphernes_reset_soft(CIPHERNES_Handle* h) {
-    if (!h) return;
+    if (!h || h->virtualSwapSession) return;
     if(h->nsf){h->nsf->select(h->nsf->track);return;}
     // Preserve battery saves before resetting.
     if (h->cart) h->cart->flushSave();
@@ -284,7 +370,7 @@ CIPHERNES_API void ciphernes_reset_soft(CIPHERNES_Handle* h) {
 }
 
 CIPHERNES_API void ciphernes_reset_hard(CIPHERNES_Handle* h) {
-    if (!h) return;
+    if (!h || h->virtualSwapSession) return;
     if(h->nsf){h->nsf->select(h->nsf->track);return;}
     // Preserve battery saves before resetting.
     if (h->cart) h->cart->flushSave();
@@ -308,7 +394,7 @@ CIPHERNES_API void ciphernes_reset_hard(CIPHERNES_Handle* h) {
 CIPHERNES_API int ciphernes_get_compatibility_mode(const CIPHERNES_Handle* h) { return h && h->compatibilityMode; }
 CIPHERNES_API int ciphernes_active_compatibility_profile(const CIPHERNES_Handle* h) { return h ? h->activeProfile() : 0; }
 CIPHERNES_API int ciphernes_set_compatibility_mode(CIPHERNES_Handle* h, int on) {
-    if (!h || (on != 0 && on != 1)) return 0;
+    if (!h || (on != 0 && on != 1) || (h->virtualSwapSession&&on)) return 0;
     const auto old=h->activeProfile();
     if (h->romLoaded && h->cart && !h->nsf && !h->cart->originalMetadataImage().empty()
             && (on!=0)!=h->cart->metadataAssisted()) {
@@ -344,6 +430,36 @@ CIPHERNES_API int ciphernes_set_power_on_ram_profile(CIPHERNES_Handle* h, int pr
     return 1;
 }
 
+CIPHERNES_API int ciphernes_set_console_model(CIPHERNES_Handle* h,int model){
+    using namespace ciphernes_controller;
+    if(!h||h->romLoaded||h->nsf||model<Nes001||model>Hvc001)return 0;
+    auto next=h->bus.controllerHardware;next.model=Model(model);next.microphone=false;
+    if(!h->bus.controllerHardwareAllowed(next))return 0;
+    h->bus.controllerHardware=next;return 1;
+}
+CIPHERNES_API int ciphernes_get_console_model(const CIPHERNES_Handle* h){return h?h->bus.controllerHardware.model:0;}
+CIPHERNES_API int ciphernes_set_four_score(CIPHERNES_Handle* h,int connected){
+    if(!h||h->nsf||(connected!=0&&connected!=1))return 0;
+    auto& b=h->bus;auto next=b.controllerHardware;next.fourScore=connected!=0;
+    if(!b.controllerHardwareAllowed(next))return 0;
+    if(next.fourScore!=b.controllerHardware.fourScore){next.extra={};next.resetSerial();b.controllerShiftDelay={};b.controllerStrobed=false;}
+    b.controllerHardware=next;return 1;
+}
+CIPHERNES_API int ciphernes_get_four_score(const CIPHERNES_Handle*h){return h&&h->bus.controllerHardware.fourScore;}
+CIPHERNES_API int ciphernes_set_standard_pad_connected(CIPHERNES_Handle*h,int port,int connected){
+    if(!h||h->nsf||port<0||port>1||(connected!=0&&connected!=1))return 0;
+    auto next=h->bus.controllerHardware;
+    if(connected)next.connected|=uint8_t(1u<<port);else next.connected&=uint8_t(~(1u<<port));
+    if(!h->bus.controllerHardwareAllowed(next))return 0;
+    if(next.connected!=h->bus.controllerHardware.connected){h->bus.controllerState[port]=0;h->bus.controllerShiftDelay[port]=0;h->bus.controllerStrobed=false;}
+    h->bus.controllerHardware=next;return 1;
+}
+CIPHERNES_API int ciphernes_get_standard_pad_connected(const CIPHERNES_Handle*h,int port){return h&&port>=0&&port<2&&h->bus.controllerHardware.padConnected(port);}
+CIPHERNES_API int ciphernes_set_famicom_microphone(CIPHERNES_Handle*h,int pressed){
+    if(!h||h->nsf||h->bus.controllerHardware.model!=ciphernes_controller::Hvc001||(pressed!=0&&pressed!=1))return 0;
+    h->bus.controllerHardware.microphone=pressed!=0;return 1;
+}
+CIPHERNES_API int ciphernes_has_nondefault_controller_hardware(const CIPHERNES_Handle*h){return h&&h->bus.controllerHardware.active();}
 CIPHERNES_API int ciphernes_set_extended_input_device(CIPHERNES_Handle*h,int slot,int kind){
     using namespace ciphernes_peripheral;if(!h||slot<0||slot>3||kind<0||kind>Ps2Invert)return 0;
     if(!h->bus.extendedDeviceAllowed(unsigned(slot),Kind(kind)))return 0;
@@ -365,6 +481,7 @@ CIPHERNES_API int ciphernes_piano_panel_button(CIPHERNES_Handle*h,int button,int
 CIPHERNES_API int ciphernes_piano_control(CIPHERNES_Handle*h,int c,int value){if(!h||c<0||c>127||value<0||value>127||h->bus.extendedInputs.device[0].kind!=ciphernes_peripheral::MiraclePiano)return 0;auto&m=h->bus.extendedInputs.miracle;const uint8_t b[]={uint8_t(0xb0|m.channel),uint8_t(c),uint8_t(value)};return m.push(b,3);}
 CIPHERNES_API int ciphernes_default_input_device(CIPHERNES_Handle*h){return h&&h->bus.cartridge?h->bus.cartridge->defaultInputDevice():0;}
 CIPHERNES_API int ciphernes_set_vaus_chain_mode(CIPHERNES_Handle*h,int mode){if(!h||mode<0||mode>2)return 0;auto&b=h->bus;
+    if(mode&&(b.controllerHardware.fourScore||b.controllerHardware.model==ciphernes_controller::Nes101))return 0;
     if(mode&&b.cartridge&&(b.cartridge->isVsUniSystem()||b.cartridge->usesVsZapper()))return 0;
     if(mode&&(b.extendedExpansionConnected()||b.familyKeyboard.connected||b.familyTrainer.connected||b.powerPads[1].connected||b.zappers[1].connected||b.vaus[1].connected))return 0;
     if(mode==b.extendedInputs.chainMode)return 1;
@@ -375,6 +492,7 @@ CIPHERNES_API int ciphernes_get_vaus_chain_mode(CIPHERNES_Handle*h){return h?h->
 CIPHERNES_API int ciphernes_get_vaus_connected(CIPHERNES_Handle*h,int p){if(!h||p<0||p>3)return 0;return p==3?h->bus.extendedInputs.chainSecond.connected:h->bus.vaus[p].connected;}
 CIPHERNES_API int ciphernes_set_vaus_connected(CIPHERNES_Handle* h, int port, int connected) {
     if (!h || port<0 || port>2 || (connected!=0 && connected!=1)) return 0;
+    if(connected&&(h->bus.controllerHardware.fourScore||(port<2&&h->bus.controllerHardware.model==ciphernes_controller::Hvc001)||(port==2&&h->bus.controllerHardware.model==ciphernes_controller::Nes101)))return 0;
     if (connected && (port<2 ? (h->bus.extendedFrontConnected(port)||h->bus.zappers[port].connected || h->bus.powerPads[port].connected || (port==1 && (h->bus.familyTrainer.connected||h->bus.familyKeyboard.connected||h->bus.extendedInputs.chainMode||h->bus.extendedInputs.device[3].kind==ciphernes_peripheral::PartyTap))) : (h->bus.familyKeyboard.connected || h->bus.familyTrainer.connected||h->bus.extendedExpansionConnected()))) return 0;
     if(port==2&&!connected)ciphernes_set_vaus_chain_mode(h,0);
     h->bus.vaus[port].attach(connected!=0,h->bus.controllerStrobe);
@@ -388,6 +506,7 @@ CIPHERNES_API int ciphernes_set_vaus_input(CIPHERNES_Handle* h,int port,int posi
 CIPHERNES_API int ciphernes_set_power_pad_connected(CIPHERNES_Handle* h,int port,int connected) {
     if(!h || port<0 || port>2 || (connected!=0 && connected!=1)) return 0;
     auto& b=h->bus;
+    if(connected&&(b.controllerHardware.fourScore||(port<2&&b.controllerHardware.model==ciphernes_controller::Hvc001)||(port==2&&b.controllerHardware.model==ciphernes_controller::Nes101)))return 0;
     if(port==2) {
         if(connected && (b.familyKeyboard.connected||b.vaus[2].connected||b.extendedExpansionConnected()||b.powerPads[1].connected||b.zappers[1].connected||b.vaus[1].connected)) return 0;
         b.familyTrainer.attach(connected!=0);
@@ -408,14 +527,14 @@ CIPHERNES_API int ciphernes_get_power_pad_connected(CIPHERNES_Handle* h,int port
 }
 
 CIPHERNES_API const char* ciphernes_get_vs_cabinet_sha256(CIPHERNES_Handle* h) {
-    if (!h || !h->romLoaded || h->bus.genieMenu || !h->bus.cartridge ||
+    if (!h || !h->romLoaded || h->bus.genieMenu || h->virtualSwapSession || !h->bus.cartridge ||
         !(h->bus.cartridge->isVsUniSystem() || h->bus.cartridge->usesVsZapper())) return nullptr;
     const auto& hash=h->bus.cartridge->vsImageSha256();
     return hash.empty()?nullptr:hash.c_str();
 }
 
 CIPHERNES_API int ciphernes_set_vs_cabinet_inputs(CIPHERNES_Handle* h, uint8_t dips, int coins, int service) {
-    if (!h || !h->romLoaded || h->bus.genieMenu || !h->bus.cartridge ||
+    if (!h || !h->romLoaded || h->bus.genieMenu || h->virtualSwapSession || !h->bus.cartridge ||
         !(h->bus.cartridge->isVsUniSystem() || h->bus.cartridge->usesVsZapper()) ||
         coins < 0 || coins > 3 || (service != 0 && service != 1)) return 0;
     h->bus.vsDipSwitches=dips;
@@ -430,6 +549,7 @@ CIPHERNES_API int ciphernes_get_vs_coin_line(CIPHERNES_Handle* h) {
 
 CIPHERNES_API int ciphernes_set_zapper_connected(CIPHERNES_Handle* h, int port, int connected) {
     if (!h || port < 0 || port > 1 || (connected != 0 && connected != 1)) return 0;
+    if(connected&&(h->bus.controllerHardware.fourScore||h->bus.controllerHardware.model==ciphernes_controller::Hvc001))return 0;
     if (connected && (h->bus.vaus[port].connected || h->bus.powerPads[port].connected || h->bus.extendedFrontConnected(port) || (port==1 && (h->bus.familyTrainer.connected||h->bus.familyKeyboard.connected||h->bus.extendedInputs.chainMode||h->bus.extendedInputs.device[3].kind==ciphernes_peripheral::PartyTap)))) return 0;
     h->bus.zappers[port].attach(connected != 0);
     return 1;
@@ -442,6 +562,7 @@ CIPHERNES_API int ciphernes_set_zapper_input(CIPHERNES_Handle* h, int port, int 
 
 CIPHERNES_API int ciphernes_set_family_keyboard_connected(CIPHERNES_Handle* h, int connected) {
     if (!h || (connected != 0 && connected != 1)) return 0;
+    if(connected&&(h->bus.controllerHardware.fourScore||h->bus.controllerHardware.model==ciphernes_controller::Nes101))return 0;
     if (connected && (h->bus.vaus[2].connected || h->bus.extendedExpansionConnected() || h->bus.familyTrainer.connected || h->bus.powerPads[1].connected || h->bus.zappers[1].connected || h->bus.vaus[1].connected)) return 0;
     if(h->bus.familyKeyboard.connected != (connected!=0)) h->bus.familyKeyboard.attach(connected != 0);
     if(!connected)h->bus.familyTape.mode=FamilyBasicTape::Stopped;
@@ -511,6 +632,7 @@ CIPHERNES_API int ciphernes_set_pal_timing(CIPHERNES_Handle* h, int pal) {
 
 CIPHERNES_API int ciphernes_set_timing_region(CIPHERNES_Handle* h, int region) {
     if (!h || h->romLoaded || h->nsf || region < 0 || region > 2) return 0;
+    if(region!=0&&h->bus.controllerHardware.model!=ciphernes_controller::Nes001)return 0;
     h->bus.setTimingRegion(uint8_t(region));
     h->bus.reset(true);
     return 1;
@@ -684,7 +806,11 @@ static inline std::vector<uint8_t>& build_state_blob(CIPHERNES_Handle* h, bool f
     // Quiescent states retain the previous v28 body and format marker.
     const uint32_t baseVersion = h->bus.apu.hasNes001OutputHistory() ? 31u :
         h->bus.ppu.hasPendingOamHalfCopy() ? 30u : h->bus.pendingBoardWrite ? 29u : 28u;
-    const uint32_t version=h->bus.extendedInputs.active()?32u:baseVersion;
+    // RAMBO-1's measured M2 model adds board state. The v33 wrapper retains
+    // the exact nested legacy digital/analog body version and optional
+    // peripheral extension. All unrelated board formats stay byte-identical.
+    const bool ramboState=h->cart && (h->cart->mapperId()==64u || h->cart->mapperId()==158u);
+    const uint32_t version=h->bus.controllerHardware.active()?34u:ramboState?33u:h->bus.extendedInputs.active()?32u:baseVersion;
     ciphernes_state::write_u32(tmp, version);
     ciphernes_state::write_u8(tmp, h->bus.timingRegion());
     ciphernes_state::write_bool(tmp, false); // State v6 legacy turbo field
@@ -697,7 +823,7 @@ static inline std::vector<uint8_t>& build_state_blob(CIPHERNES_Handle* h, bool f
         ciphernes_state::write_bool(tmp,a.latched);
     }
     if(h->activeProfile()==ciphernes_compat::JandarLegacyWriter) ciphernes_state::write_u8(tmp,h->bus.ppu.legacyCpuOamLatch());
-    if(version==32u){
+    if(version==32u || version==33u || version==34u){
         // Write the same length-prefixed base state directly into the
         // reusable scratch vector; avoid a second allocation and payload copy
         // on every extended-input rewind frame. Keep the existing native POD
@@ -709,26 +835,28 @@ static inline std::vector<uint8_t>& build_state_blob(CIPHERNES_Handle* h, bool f
         h->bus.saveState(tmp,baseVersion);
         const uint32_t payloadLength=uint32_t(tmp.size()-payloadOffset);
         std::memcpy(tmp.data()+lengthOffset,&payloadLength,sizeof(payloadLength));
-        h->bus.extendedInputs.save(tmp);
+        if(version>=33u) ciphernes_state::write_bool(tmp,h->bus.extendedInputs.active());
+        if(h->bus.extendedInputs.active()) h->bus.extendedInputs.save(tmp);
+        if(version==34u){h->bus.controllerHardware.save(tmp);ciphernes_state::write_bool(tmp,h->bus.controllerStrobed);}
     } else h->bus.saveState(tmp,version);
     return tmp;
 }
 
 ciphernes_rewind_state::View ciphernes_rewind_state::borrow(CIPHERNES_Handle* h) {
-    if (!h || !h->romLoaded || h->bus.genieMenu) return {};
+    if (!h || !h->romLoaded || h->bus.genieMenu || h->virtualSwapSession) return {};
     const auto& scratch=build_state_blob(h,false);
     if (scratch.empty() || scratch.size()>UINT32_MAX) return {};
     return {scratch.data(),static_cast<uint32_t>(scratch.size())};
 }
 
 CIPHERNES_API uint32_t ciphernes_get_state_size(CIPHERNES_Handle* h) {
-    if (!h || !h->romLoaded || h->bus.genieMenu) return 0;
+    if (!h || !h->romLoaded || h->bus.genieMenu || h->virtualSwapSession) return 0;
     std::vector<uint8_t>& tmp = build_state_blob(h, false);
     return (uint32_t)tmp.size();
 }
 
 CIPHERNES_API uint32_t ciphernes_save_state(CIPHERNES_Handle* h, uint8_t* out_state, uint32_t out_capacity) {
-    if (!h || !h->romLoaded || h->bus.genieMenu || !out_state || out_capacity == 0) return 0;
+    if (!h || !h->romLoaded || h->bus.genieMenu || h->virtualSwapSession || !out_state || out_capacity == 0) return 0;
     std::vector<uint8_t>& tmp = build_state_blob(h, true);
     if (tmp.size() > out_capacity) return 0;
     std::memcpy(out_state, tmp.data(), tmp.size());
@@ -737,7 +865,7 @@ CIPHERNES_API uint32_t ciphernes_save_state(CIPHERNES_Handle* h, uint8_t* out_st
 
 // Used for per-frame rewind snapshots; do not repeatedly persist battery RAM.
 CIPHERNES_API uint32_t ciphernes_save_state_transient(CIPHERNES_Handle* h, uint8_t* out_state, uint32_t out_capacity) {
-    if (!h || !h->romLoaded || h->bus.genieMenu || !out_state || !out_capacity) return 0;
+    if (!h || !h->romLoaded || h->bus.genieMenu || h->virtualSwapSession || !out_state || !out_capacity) return 0;
     std::vector<uint8_t>& tmp = build_state_blob(h, false);
     if (tmp.size() > out_capacity) return 0;
     std::memcpy(out_state, tmp.data(), tmp.size());
@@ -745,7 +873,7 @@ CIPHERNES_API uint32_t ciphernes_save_state_transient(CIPHERNES_Handle* h, uint8
 }
 
 CIPHERNES_API int ciphernes_load_state(CIPHERNES_Handle* h, const uint8_t* state, uint32_t state_size) {
-    if (!h || !h->romLoaded || h->bus.genieMenu || !state || state_size < 8) return 0;
+    if (!h || !h->romLoaded || h->bus.genieMenu || h->virtualSwapSession || !state || state_size < 8) return 0;
     const uint8_t* p = state;
     const uint8_t* end = state + state_size;
 
@@ -754,7 +882,7 @@ CIPHERNES_API int ciphernes_load_state(CIPHERNES_Handle* h, const uint8_t* state
     if (!ciphernes_state::read_u32(p,end,ver)) return 0;
     if (magic != h->stateMarker()) return 0;
     // Accept earlier formats; v13 records MMC1 consecutive-write latch flags.
-    if (ver != 11u && ver != 12u && ver != 13u && ver != 14u && ver != 15u && ver != 16u && ver != 17u && ver != 18u && ver != 19u && ver != 20u && ver != 21u && ver != 22u && ver != 23u && ver != 24u && ver != 25u && ver != 26u && ver != 27u && ver != 28u && ver != 29u && ver != 30u && ver != 31u && ver != CIPHERNES_STATE_VERSION) return 0;
+    if (ver != 11u && ver != 12u && ver != 13u && ver != 14u && ver != 15u && ver != 16u && ver != 17u && ver != 18u && ver != 19u && ver != 20u && ver != 21u && ver != 22u && ver != 23u && ver != 24u && ver != 25u && ver != 26u && ver != 27u && ver != 28u && ver != 29u && ver != 30u && ver != 31u && ver != 32u && ver != 33u && ver != CIPHERNES_STATE_VERSION) return 0;
 
     uint8_t stateRegion = 0;
     if (ver >= 19u && !ciphernes_state::read_u8(p,end,stateRegion)) return 0;
@@ -777,21 +905,30 @@ CIPHERNES_API int ciphernes_load_state(CIPHERNES_Handle* h, const uint8_t* state
     }
     uint8_t legacyOam=0;
     if(h->activeProfile()==ciphernes_compat::JandarLegacyWriter && !ciphernes_state::read_u8(p,end,legacyOam))return 0;
-    if(ver==32u){
+    if((ver==34u)!=h->bus.controllerHardware.active())return 0;
+    if(ver==32u || ver==33u || ver==34u){
+        if(ver==33u && (!h->cart || (h->cart->mapperId()!=64u && h->cart->mapperId()!=158u))) return 0;
         uint8_t baseVersion=0;uint32_t baseSize=0;
         if(!ciphernes_state::read_u8(p,end,baseVersion)||baseVersion<28||baseVersion>31||!ciphernes_state::read_u32(p,end,baseSize)||!baseSize||size_t(end-p)<baseSize)return 0;
         const uint8_t* baseEnd=p+baseSize;auto* tail=baseEnd;ciphernes_peripheral::Group ext;
-        if(!ext.load(tail,end,h->bus.palTiming)||!ext.active()||tail!=end)return 0;
+        bool hasExt=true;
+        if(ver>=33u && !ciphernes_state::read_bool(tail,end,hasExt))return 0;
+        if(hasExt && (!ext.load(tail,end,h->bus.palTiming)||!ext.active()))return 0;
+        auto hardware=h->bus.controllerHardware;
+        uint8_t strobeLatched=0;
+        if(ver==34u&&(!hardware.load(tail,end)||!hardware.sameConfiguration(h->bus.controllerHardware)||!ciphernes_state::read_u8(tail,end,strobeLatched)||strobeLatched>1))return 0;
+        if(tail!=end)return 0;
         // New-format snapshots validate the extension before mutating, and
         // preserve the prior complete bus state if an invalid nested body or
         // conflict is discovered only after parsing its legacy device fields.
         const unsigned previousVersion=h->bus.apu.hasNes001OutputHistory()?31u:
             h->bus.ppu.hasPendingOamHalfCopy()?30u:h->bus.pendingBoardWrite?29u:28u;
         std::vector<uint8_t> previous;h->bus.saveState(previous,previousVersion);
-        auto old=h->bus.extendedInputs;
-        auto rollback=[&](){const uint8_t*oldp=previous.data();h->bus.loadState(oldp,oldp+previous.size(),previousVersion);h->bus.extendedInputs=std::move(old);};
+        auto old=h->bus.extendedInputs;auto oldHardware=h->bus.controllerHardware;const bool oldStrobed=h->bus.controllerStrobed;
+        auto rollback=[&](){const uint8_t*oldp=previous.data();h->bus.loadState(oldp,oldp+previous.size(),previousVersion);h->bus.extendedInputs=std::move(old);h->bus.controllerHardware=oldHardware;h->bus.controllerStrobed=oldStrobed;};
         if(!h->bus.loadState(p,baseEnd,baseVersion)||p!=baseEnd){rollback();return 0;}
-        h->bus.extendedInputs=std::move(ext);
+        h->bus.extendedInputs=std::move(ext);h->bus.controllerHardware=hardware;
+        if(ver==34u){if(strobeLatched&&!h->bus.controllerStrobe){rollback();return 0;}h->bus.controllerStrobed=strobeLatched!=0;}
         if(!h->bus.extendedConnectionsValid()){rollback();return 0;}p=tail;
     } else {if(!h->bus.loadState(p,end,ver)||p!=end)return 0;h->bus.extendedInputs=ciphernes_peripheral::Group{};}
     if (p != end) return 0;
@@ -815,6 +952,7 @@ CIPHERNES_API int ciphernes_set_mmc3_alternate_irq_revision(CIPHERNES_Handle* h,
 }
 
 CIPHERNES_API int ciphernes_set_game_genie_codes(CIPHERNES_Handle* h, const char** codes_utf8, int count) {
+    if(h&&h->virtualSwapSession)return 0;
     if (!h || !codes_utf8 || count <= 0) return 0;
     int ok = 0;
     h->bus.clearPatches();
@@ -843,7 +981,7 @@ CIPHERNES_API int ciphernes_validate_game_genie_boot_rom(const uint8_t* image,ui
     return validate_game_genie_boot_rom(image,size);
 }
 CIPHERNES_API int ciphernes_begin_game_genie_boot(CIPHERNES_Handle* h,const uint8_t* image,uint32_t size){
-    if(!h||!h->romLoaded||h->nsf||!h->cart||h->cart->isDiskSystem()||h->cart->metadataAssisted()||h->cart->trainerBootAddress()||!validate_game_genie_boot_rom(image,size))return 0;
+    if(!h||!h->romLoaded||h->nsf||h->bus.controllerHardware.active()||h->virtualSwapSession||!h->cart||h->cart->isDiskSystem()||h->cart->metadataAssisted()||h->cart->trainerBootAddress()||!validate_game_genie_boot_rom(image,size))return 0;
     const auto previousProfile=h->activeProfile();
     if(!h->bus.beginGenieBoot(image+16))return 0;
     h->cpu.setLegacyBitmasterDecA(false);

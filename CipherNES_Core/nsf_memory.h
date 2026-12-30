@@ -43,7 +43,7 @@ struct NsfMemory {
     bool chunks(const uint8_t* p,size_t n,bool standalone){
         bool info=false,data=false,end=false;std::set<std::string> seen;
         while(n>=8){uint32_t len=dword(p);std::string id(reinterpret_cast<const char*>(p+4),4);p+=8;n-=8;if(len>n||!seen.insert(id).second)return false;
-            if(id=="NEND"){end=true;break;}
+            if(id=="NEND"){if(len||n)return false;end=true;break;}
             if(id=="INFO"&&standalone){if(len<8||data)return false;load=word(p);init=word(p+2);play=word(p+4);region=p[6];expansionMask=p[7];tracks=len>=9?p[8]:1;if(!tracks)return false;first=len>=10?uint8_t(p[9]+1):1;info=true;}
             else if(id=="DATA"&&standalone){if(!info||!len||len>maxProgram)return false;payload.assign(p,p+len);data=true;}
             else if(id=="BANK"&&standalone){banked=true;std::copy_n(p,std::min<uint32_t>(len,8),initialBanks.begin());}
@@ -60,7 +60,10 @@ struct NsfMemory {
             // Optional metadata including embedded playlist ordering is not used.
             p+=len;n-=len;
         }
-        return end&&(!standalone||(info&&data));
+        // Optional NSF2 metadata is bounded by the declared program size and EOF.
+        // Accept complete chunks even without the recommended NEND marker.
+        // Standalone NSFe and NSF2 required metadata retain strict final NEND.
+        return standalone ? end&&info&&data : end||(!(flags&0x80)&&n==0);
     }
     bool parse(const uint8_t* p,size_t n){
         if(!magic(p,n)||n>maxFile)return false;

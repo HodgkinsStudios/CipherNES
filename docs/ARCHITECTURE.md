@@ -42,6 +42,10 @@ API20 adds `ciphernes_set_timing_region` / `ciphernes_get_timing_region` (0 NTSC
 
 `nsf_memory.h` validates NTSC NSF v1, NSF2 and NSFe, linear and 4 KiB banked memory, timing and metadata. `nsf_player.h` owns a separate CPU/bus/APU machine; a reserved driver ($5000, or $4100 with MMC5) executes real INIT/PLAY calls. NSF2 IRQ timing and writable IRQ vectors are modeled; a two-stage INIT can run continuously while PLAY is invoked through an NMI wrapper preserving registers. NSF2 PLAY suppression is honored. Legacy nonreturning diagnostics are not recursively interrupted. `nsf_expansion.h` routes VRC6, VRC7, FDS, MMC5, Namco 163 and Sunsoft 5B audio registers to separate instances of existing mapper synthesis models, never to the game's active cartridge. Expansion signal calibration is not claimed. The shared N163 waveform product is now signed. `nsf_mix.h` supplies optional artistic stereo/gain/solo, raw sample-synchronous scopes and isolated channel/chip PCM. Default base-APU mono keeps the original nonlinear mixer. NSF-specific API functions are unchanged from v1.2; the shared API version is now 20 and game state format 23 in local verification record 23. Seeking re-executes at current timing with bounded cooperative frame budgets; a backward seek restarts the current track and replays to the target. Offline export uses a cloned NSF machine, configured clock/rate, original mono mix, and per-track time/fade or fallback settings; optional stems are isolated outputs, not a summation-exact decomposition of the nonlinear mixer. NSF custom timing does not change game timing; File → Load NSF is the only NSF-specific menubar entry. PAL-only NSF, VT02+/extra audio flags, nonstandard VRC7 patches and unrecognized mandatory chunks are not supported; optional metadata unrelated to the player is ignored. No music-library or playlist management.
 
+### NSF2 metadata
+
+Complete optional NSF2 metadata can end at EOF. Standalone NSFe and required NSF2 metadata retain required termination and existing malformed or unknown-required-chunk rejection. The observed scheduling tests are digital protocol checks, not acoustic conformance.
+
 ## Hardware components
 
 - **CPU (Ricoh 2A03):** 6502-family execution, page crossings, interrupt/reset sequencing, unofficial instruction behavior, dummy bus transactions and DMA-related stalls.
@@ -80,6 +84,10 @@ Run `bash tests/build_mmc5_tests.sh` for the ROM-free synthetic and integration 
 ### Known accuracy boundaries
 
 Fine scanline rendering, sprite evaluation/overflow, composite-video presentation, rare mapper revisions and certain analog/audio behaviors remain under investigation. There are also original ROM fixtures with contradictory or outdated hardware expectations. 
+
+### RAMBO-1 and qualified board geometry
+
+Mappers 64 and 158 share the measured RAMBO-1 bank and IRQ state model while retaining distinct CIRAM wiring. The new board counter/latch state uses extension v33; older states migrate without reconstructing previously unrecorded internal phase. NES2 mapper 118 respects explicit absent WRAM and supported discrete mapper 11/78.3 CHR RAM geometry uses the board latch rather than an invented generic bank. Fixed NROM remains limited to its physical aperture. See [qualified diagnostics](NEW_TEST_PROGRESS.md).
 
 ## Portable timeline
 

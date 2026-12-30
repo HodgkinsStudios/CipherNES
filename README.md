@@ -28,9 +28,9 @@ CipherNES is an NES and Famicom emulator for Linux written in C++17 with an SDL2
 
 | AccuracyCoin (NTSC) | ROM-free regressions | Startup compatibility |
 | :---: | :---: | :---: |
-| **147 / 147** | **181 / 181** in scope | **94.01%** of evaluated images |
+| **147 / 147** | **189 / 189** in scope | **94.01%** of evaluated images |
 
-Source on main: **v0.4.1**, including the CP007 qualification updates, FM2/BK2 TAS playback with corrected FM2 frame synchronization, custom RGB palettes and optional sprite-limit removal. Latest downloadable pre-release: **v0.4.0**. No v0.4.1 release package has been published.
+Source on main: **v0.4.1**, including the CP007 qualification updates, FM2/BK2 TAS playback with corrected FM2 frame synchronization, custom RGB palettes, optional sprite-limit removal, and the newly qualified controller, virtual-cartridge, NSF2 and mapper diagnostics. Latest downloadable pre-release: **v0.4.0**. No v0.4.1 release package has been published.
 
 The v0.4 series introduces the redesigned desktop workspace and accuracy-preserving performance improvements. The optional profile-guided build reduced median CPU time by 10.9–26.8% on twelve measured workloads relative to the ordinary v0.4 development build. Native-speed forward and rewind diagnostics presented all 7,680 measured frames at approximately the original console cadence. See [performance and qualification](docs/PERFORMANCE_PERF005.md) for the test scope, exact results and hardware limitations.
 
@@ -53,6 +53,8 @@ The v0.4.1 source adds ordinary cartridge mapper and board support, FDS disk-lay
 - **Local libraries:** exact-image indexing, covers/cartridge/title/screenshot artwork, favourites, persistent grid/list filters, recent history and presentation profiles. [Artwork ZIP packs](docs/ARTWORK_PACK_FORMAT.md) support batch import and validation.
 - **Session tools:** thumbnail save manager, optional clean-close recovery, configurable rewind, frame stepping, raw/displayed screenshots, input diagnostics and host performance monitoring.
 - **Unified input and appearance:** select **Input Configuration → Controllers** or **Expansion** for device-specific mapping. Dark, light, system and high-contrast appearances follow the shared [Cipher design system](docs/CIPHER_DESIGN_SYSTEM.md).
+- **Home-console controller hardware:** explicit NES-101 and HVC-001 controller I/O models, a four-logical-pad Four Score adapter and digital Famicom microphone contact. See [controller hardware and limitations](docs/CONTROLLER_HARDWARE.md).
+- **Virtual cartridge replacement:** the source supports explicitly confirmed, stable-power replacement of supported virtual cartridges during RAM-resident diagnostic execution, with a distinct ephemeral timeline. See [operation and limits](docs/VIRTUAL_CARTRIDGE.md).
 
 - **Sprite-limit removal:** Preferences → Video → Remove sprite limit (RGB) reduces hardware-limit flicker on supported ordinary NES/Famicom cartridges without changing PPU state or bus timing. Off by default. [Video enhancements](docs/VIDEO_ENHANCEMENTS.md).
 - **Custom RGB palettes:** Import 64-color or 512-color raw RGB .pal files in Preferences → Palette (next to Video). Toggle custom colors without changing hardware emulation. [Palette guide](docs/VIDEO_ENHANCEMENTS.md).
@@ -77,7 +79,7 @@ The subsequent video presentation development checks passed **183/183** configur
 
 The table covers 310 diagnostic file entries (307 unique SHA-256 hashes), not individual hardware tests. The [accuracy documentation](docs/ACCURACY.md) lists the test ROMs used, their SHA-256 hashes, individual results, supporting evidence and reproduction procedures.
 
-The separate [extended diagnostic baseline](docs/NEW_TEST_BASELINE.md) covers 135 executable identities and 145 initial configuration runs on unchanged v0.4.1 development source. It reports newly observed failures, absent phase controls, dependent skips, and manual measurements separately from the historical register.
+The separate [extended diagnostic baseline](docs/NEW_TEST_BASELINE.md) covers 135 executable identities and 145 initial configuration runs. The current [diagnostic follow-up](docs/NEW_TEST_PROGRESS.md) records 52 PASS, 34 scoped PASS, 2 native matches, 5 failures, 1 deliberate geometry rejection, 50 manual measurements and 1 timing follow-up. RAMBO-1 now passes 65/65 actual guest checks; Holy Mapperel passes 34/35 actual fixtures. All 19 previous virtual replacement dependencies have operational paths, not 19 full passes. The six additional virtual console/controller configurations passed separately. Production native tests pass 189/189 and actual AccuracyCoin remains 147/147 in both verified modes. [Current filename/hash register](docs/NEW_TEST_CURRENT_FILES.csv). Clock-alignment, physical acoustic and alternate console-revision criteria remain unqualified.
 
 [Primary test ROM register](docs/ACCURACY.md#full-primary-test-rom-register) · [NTSC results (CSV)](docs/TEST_ROM_RESULTS.csv) · [Core architecture](docs/ARCHITECTURE.md)
 

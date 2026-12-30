@@ -62,7 +62,7 @@ void App::refreshLibraryFilter(bool preserve){
 }
 void App::leavePage(){
     if(screenMode==SCREEN_CONTROLLER){resetInputBindings();loadInputBindings();}
-    capturePort=captureIndex=extCapture=arcadeCapture=-1;activeTextField=cheatEditMode=0;
+    microphoneCapture=false;capturePort=captureIndex=extCapture=arcadeCapture=-1;activeTextField=cheatEditMode=0;
     mouseCapture(false);releaseExtendedPiano();zapperHeld=zapperClick=false;extMotionX=extMotionY=extMousePulse=0;
     commitPlaytime();uiDirty=true;navFocus=homeFocus=-1;activeMenu=-1;sidebarGroup=-1;mediaMode=0;mediaPendingPath.clear();lastLibraryPath.clear();beginText(false);collectionEditing=false;confirmOverwrite=confirmClearHistory=false;
 }
@@ -214,11 +214,11 @@ void App::drawWorkspace(int w,int h){
     }else if(screenMode==SCREEN_INPUT_DIAGNOSTICS){
         text(b.x,b.y,"Input Test",4);text(b.x,b.y+47,"Live host input. Emulation stays suspended.",2,true);
         int n=0;const auto* keys=keyboardState?keyboardState:sdl.GetKeyboardState(&n);if(keyboardState)n=keyboardStateCount;
-        int total=hasBasic()?5:4;inputTestSlot=std::clamp(inputTestSlot,0,total-1);
+        int total=fourScore()?4:hasBasic()?5:4;inputTestSlot=std::clamp(inputTestSlot,0,total-1);
         int tw=(b.w-(total-1)*8)/total;
-        for(int i=0;i<total;++i)button({b.x+i*(tw+8),b.y+79,tw,32},i<2?"Port "+std::to_string(i+1):i<4?"Expansion "+std::to_string(i-1):"Family BASIC",inputTestSlot==i);
-        int slot=inputTestSlot,host=slot%2,k=slot<4?extChoice[slot]:0;
-        int kind=slot>=2?100+k:selectedPortKind(slot);bool connected=slot>=2?k!=0:portConnected[slot];
+        for(int i=0;i<total;++i)button({b.x+i*(tw+8),b.y+79,tw,32},fourScore()?"Player "+std::to_string(i+1):i<2?"Port "+std::to_string(i+1):i<4?"Expansion "+std::to_string(i-1):"Family BASIC",inputTestSlot==i);
+        int slot=inputTestSlot,host=fourScore()?slot:slot%2,k=!fourScore()&&slot<4?extChoice[slot]:0;
+        int kind=fourScore()?0:slot>=2?100+k:selectedPortKind(slot);bool connected=fourScore()|| (slot>=2?k!=0:portConnected[slot]);
         SDL_Rect r{b.x,b.y+122,b.w,std::max(160,b.h-208)};fillUi(sdl,renderer,r,t.panel);borderUi(sdl,renderer,r,t.border);
         text(r.x+14,r.y+13,slot==4?"Family BASIC keyboard":input_ui::device(kind).name,3);
         text(r.x+14,r.y+42,slot==4?"Keyboard capture preview":connected?assignedControllerName(host):"No accessory connected",1,true);
@@ -231,7 +231,8 @@ void App::drawWorkspace(int w,int h){
             fillUi(sdl,renderer,cell,active?t.selected:t.field);borderUi(sdl,renderer,cell,active?t.success:t.border);text(cell.x+6,cell.y+7,clipped(label,cell.w-12,1),1,!active);
         };
         int mx=mouseX,my=mouseY;auto buttons=sdl.GetMouseState(nullptr,nullptr);
-        if(slot==4){for(int i=0;i<72;++i){int key=basicMap[i];indicator(i,scancodeName(SDL_Scancode(key)),keys&&key>0&&key<n&&keys[key],12,27);}}
+        if(fourScore()){const char* names[]={"Up","Down","Left","Right","A","B","Start","Select"};for(int i=0;i<8;++i)indicator(i,names[i],padDown(i,host),4,48);}
+        else if(slot==4){for(int i=0;i<72;++i){int key=basicMap[i];indicator(i,scancodeName(SDL_Scancode(key)),keys&&key>0&&key<n&&keys[key],12,27);}}
         else if(!connected)text(r.x+14,r.y+79,"Connect a device in Input Configuration.",2,true);
         else if(slot<2&&portMat[slot])for(int i=0;i<12;++i)indicator(i,"Sensor "+std::to_string(i+1),keyDown(matKeys[slot][i],matPadBindings[slot][i]),4,44);
         else if(k==9){for(int i=0;i<6;++i)indicator(i,"Buzzer "+std::to_string(i+1),extra(i+4),3,58);}
@@ -259,7 +260,8 @@ void App::drawWorkspace(int w,int h){
             if(k==8)for(int i=0;i<4;++i)indicator(i,std::string("AXLR").substr(i,1),extra(i),4,34,207);
         }else{
             const char* names[]={"Up","Down","Left","Right","A","B","Start","Select"};
-            for(int i=0;i<8;++i)indicator(i,k==1&&i==4?"B":k==1&&i==5?"Y":names[i],padDown(i,host),4,48);
+            for(int i=0;i<(consoleModel()==2&&slot==1?6:8);++i)indicator(i,k==1&&i==4?"B":k==1&&i==5?"Y":names[i],padDown(i,host),4,48);
+            if(consoleModel()==2&&slot==1)indicator(8,"Microphone",microphoneDown(),4,48);
             if(k==1)for(int i=0;i<4;++i)indicator(8+i,std::string("AXLR").substr(i,1),extra(i),4,48);
         }
         if(slot<2&&portZapper[slot]){button({b.x,b.y+b.h-78,150,32},"Zapper X: "+std::to_string(zapperOffsetX));button({b.x+162,b.y+b.h-78,150,32},"Zapper Y: "+std::to_string(zapperOffsetY));button({b.x+324,b.y+b.h-78,150,32},"Reset offset");}
@@ -347,12 +349,12 @@ void App::workspaceClick(int x,int y,int w,int h){
         if(pointInRect(x,y,slotSave(w,h))){if(slotPresent[stateSlot-1]&&!confirmOverwrite){confirmOverwrite=true;return;}saveState();confirmOverwrite=false;refreshSlots();}
         else if(pointInRect(x,y,slotLoad(w,h))){loadState();confirmOverwrite=false;}else if(pointInRect(x,y,{b.x+344,b.y+b.h-38,175,34}))dispatchCommand(CMD_LOAD_RECOVERY);
     }else if(screenMode==SCREEN_ROM_DETAILS&&romLoaded&&!isNsf()){auto b=body(w,h);if(pointInRect(x,y,{b.x,b.y+b.h-38,205,34}))dispatchCommand(CMD_PROFILE_SAVE);else if(pointInRect(x,y,{b.x+217,b.y+b.h-38,185,34}))dispatchCommand(CMD_PROFILE_CLEAR);
-    }else if(screenMode==SCREEN_INPUT_DIAGNOSTICS){auto b=body(w,h);int total=hasBasic()?5:4,tw=(b.w-(total-1)*8)/total;
+    }else if(screenMode==SCREEN_INPUT_DIAGNOSTICS){auto b=body(w,h);int total=fourScore()?4:hasBasic()?5:4,tw=(b.w-(total-1)*8)/total;
         for(int i=0;i<total;++i)if(pointInRect(x,y,{b.x+i*(tw+8),b.y+79,tw,32})){inputTestSlot=i;return;}
         if(inputTestSlot<2&&portZapper[inputTestSlot]&&pointInRect(x,y,{b.x,b.y+b.h-78,150,32})){zapperOffsetX=zapperOffsetX>=16?-16:zapperOffsetX+4;saveInputBindings();}
         else if(inputTestSlot<2&&portZapper[inputTestSlot]&&pointInRect(x,y,{b.x+162,b.y+b.h-78,150,32})){zapperOffsetY=zapperOffsetY>=16?-16:zapperOffsetY+4;saveInputBindings();}
         else if(inputTestSlot<2&&portZapper[inputTestSlot]&&pointInRect(x,y,{b.x+324,b.y+b.h-78,150,32})){zapperOffsetX=zapperOffsetY=0;saveInputBindings();}
-        else if(pointInRect(x,y,{b.x,b.y+b.h-38,200,34})){if(!pageOrigins.empty()&&pageOrigins.back().screen==SCREEN_CONTROLLER)returnPage();else{dispatchCommand(inputTestSlot>=2&&inputTestSlot<4?CMD_EXTENDED_INPUTS:CMD_CONFIG_CONTROLLER_INPUT);if(inputTestSlot<2)controllerTab=inputTestSlot;else if(inputTestSlot<4)extSelected=inputTestSlot;}}
+        else if(pointInRect(x,y,{b.x,b.y+b.h-38,200,34})){if(!pageOrigins.empty()&&pageOrigins.back().screen==SCREEN_CONTROLLER)returnPage();else{dispatchCommand(!fourScore()&&inputTestSlot>=2&&inputTestSlot<4?CMD_EXTENDED_INPUTS:CMD_CONFIG_CONTROLLER_INPUT);if(fourScore())fourScorePlayer=inputTestSlot;else if(inputTestSlot<2)controllerTab=inputTestSlot;else if(inputTestSlot<4)extSelected=inputTestSlot;}}
         else if(pointInRect(x,y,{b.x+210,b.y+b.h-38,150,34}))inputTestTechnical=!inputTestTechnical;else if(pointInRect(x,y,{b.x+b.w-140,b.y+b.h-38,140,34}))returnPage();}
     else if(screenMode==SCREEN_PERFORMANCE){auto b=body(w,h);if(pointInRect(x,y,{b.x,b.y+b.h-38,200,34}))dispatchCommand(CMD_UI_PERF_OVERLAY);}
 }
@@ -369,7 +371,7 @@ bool App::workspaceKey(const SDL_KeyboardEvent& ev){
         return true;
     }
     if(key==SDL_SCANCODE_ESCAPE){if(librarySearchActive){beginText(false);return true;}if(screenMode==SCREEN_HOME){if(romLoaded)returnToGame();}else if(screenMode==SCREEN_LIBRARY||screenMode==SCREEN_NSF_LIBRARY)navigateWorkspace(SCREEN_HOME);else returnPage();return true;}
-    if(screenMode==SCREEN_INPUT_DIAGNOSTICS&&key==SDL_SCANCODE_TAB){int n=hasBasic()?5:4;inputTestSlot=(inputTestSlot+n+((ev.keysym.mod&(KMOD_LSHIFT|KMOD_RSHIFT))?-1:1))%n;uiDirty=true;return true;}
+    if(screenMode==SCREEN_INPUT_DIAGNOSTICS&&key==SDL_SCANCODE_TAB){int n=fourScore()?4:hasBasic()?5:4;inputTestSlot=(inputTestSlot+n+((ev.keysym.mod&(KMOD_LSHIFT|KMOD_RSHIFT))?-1:1))%n;uiDirty=true;return true;}
     if(screenMode==SCREEN_LIBRARY||screenMode==SCREEN_NSF_LIBRARY){
         if(ctrl&&(key==SDL_SCANCODE_1||key==SDL_SCANCODE_2||key==SDL_SCANCODE_G||key==SDL_SCANCODE_L)){if(key==SDL_SCANCODE_1||key==SDL_SCANCODE_2){if(screenMode==SCREEN_NSF_LIBRARY)musicRecentView=false;libraryFavourites=key==SDL_SCANCODE_2;}else libraryGrid=key==SDL_SCANCODE_G;refreshLibraryFilter(true);saveInputBindings();return true;}
         if(ctrl&&key==SDL_SCANCODE_F){beginText(true);return true;}

@@ -6,7 +6,7 @@
 // Mapper 11 (Color Dreams)
 class Mapper011 final : public Mapper {
 public:
-    Mapper011(uint8_t prgBanks, uint8_t chrBanks, uint8_t submapper = 0) : Mapper(prgBanks, chrBanks), submapper(submapper) { reset(); }
+    Mapper011(uint8_t prgBanks, uint8_t chrBanks, uint8_t submapper = 0, uint32_t chrRamBytes = 8192) : Mapper(prgBanks, chrBanks), submapper(submapper), chrRamBytes(chrRamBytes) { reset(); }
 
     uint32_t capabilities() const override { return (submapper == 2) ? MAPPER_CAP_BUS_CONFLICT : 0u; }
     void reset() override;
@@ -23,6 +23,7 @@ public:
 
 private:
     const uint8_t submapper;
+    const uint32_t chrRamBytes;
     uint8_t prgBankSelect = 0; // 32KB units
     uint8_t chrBankSelect = 0; // 8KB units
 };

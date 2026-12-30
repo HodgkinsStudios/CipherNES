@@ -3,6 +3,11 @@
 #include "Mapper.h"
 class Mapper080 final : public Mapper {
 public:
+    // Physical motherboard CIRAM transfer only at the explicitly approved
+    // virtual cartridge boundary. Existing cold-load/state paths unchanged.
+    void exportMotherboardCiram(uint8_t* out) const {for(unsigned i=0;i<2048;++i)out[i]=ciram[i];}
+    void importMotherboardCiram(const uint8_t* in) {for(unsigned i=0;i<2048;++i)ciram[i]=in[i];}
+
     Mapper080(uint16_t prgBanks,uint16_t chrBanks,bool variant207=false):Mapper(prgBanks,chrBanks),variant207(variant207){reset();}
     uint32_t capabilities() const override { return variant207 ? MAPPER_CAP_NAMETABLE : MAPPER_CAP_MIRRORING; }
     void reset() override;

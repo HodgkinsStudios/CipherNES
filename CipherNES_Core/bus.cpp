@@ -32,13 +32,29 @@ uint8_t Bus::controllerPortValue(unsigned port, uint8_t openBus) const {
             | (vsDualLink && vsDualSide == VsDualLink::Side::Secondary ? 0x80u : 0u));
         return uint8_t(protection | serial | (vsDipSwitches & 0xFCu));
     }
-    return uint8_t((openBus & 0xE0u) | controllerPins(port));
+    const uint8_t pins=controllerPins(port);
+    switch(controllerHardware.model){
+        case ciphernes_controller::Nes101:
+            // Input D2 is disconnected on $4016, grounded on $4017.
+            return port==0?uint8_t((openBus&0xe4u)|(pins&0x19u)):uint8_t((openBus&0xe0u)|(pins&0x19u));
+        case ciphernes_controller::Hvc001:
+            // HVC-001: D3/D4 are undriven on $4016; D2 is pad 2's
+            // microphone. $4017 low five bits carry controller/expansion.
+            return port==0?uint8_t((openBus&0xf8u)|(pins&3u)|(controllerHardware.microphone?4u:0u)):
+                uint8_t((openBus&0xe0u)|(pins&0x1fu));
+        default:
+            // Preserve the verified historical accessory model.
+            return uint8_t((openBus&0xe0u)|pins);
+    }
 }
 
 bool Bus::extendedDeviceAllowed(unsigned slot,ciphernes_peripheral::Kind kind) const {
     using namespace ciphernes_peripheral;
     if(!slotAllows(slot,kind))return false;
     if(kind==None)return true;
+    if(controllerHardware.fourScore ||
+       (controllerHardware.model==ciphernes_controller::Hvc001 && slot<2) ||
+       (controllerHardware.model==ciphernes_controller::Nes101 && slot>=2))return false;
     if((cartridge&&(cartridge->isVsUniSystem()||cartridge->usesVsZapper()))||genieMenu)return false;
     if(slot<2) {
         if(zappers[slot].connected||powerPads[slot].connected||vaus[slot].connected)return false;
@@ -48,7 +64,22 @@ bool Bus::extendedDeviceAllowed(unsigned slot,ciphernes_peripheral::Kind kind) c
     if(kind==PartyTap&&(zappers[1].connected||powerPads[1].connected||vaus[1].connected))return false;
     return true;
 }
+bool Bus::controllerHardwareAllowed(const ciphernes_controller::Hardware& h) const {
+    using namespace ciphernes_controller;
+    if(!h.valid() || (h.model!=Nes001 && timingRegion()!=0) ||
+       (h.active() && (genieSession || vsDualLink || (cartridge && (cartridge->isVsUniSystem()||cartridge->usesVsZapper()||cartridge->vt03Enabled())))))return false;
+    if(h.fourScore){
+        if(extendedInputs.active() || familyKeyboard.connected || familyTrainer.connected ||
+           vaus[2].connected || zappers[0].connected || zappers[1].connected ||
+           powerPads[0].connected || powerPads[1].connected || vaus[0].connected || vaus[1].connected)return false;
+    }
+    if(h.model==Hvc001 && (extendedFrontConnected(0)||extendedFrontConnected(1)||
+        zappers[0].connected||zappers[1].connected||powerPads[0].connected||powerPads[1].connected||vaus[0].connected||vaus[1].connected))return false;
+    if(h.model==Nes101 && (extendedExpansionConnected()||familyKeyboard.connected||familyTrainer.connected||vaus[2].connected))return false;
+    return true;
+}
 bool Bus::extendedConnectionsValid() const {
+    if(!controllerHardwareAllowed(controllerHardware))return false;
     using namespace ciphernes_peripheral;
     for(unsigned i=0;i<4;++i)if(!extendedDeviceAllowed(i,extendedInputs.device[i].kind))return false;
     return !extendedInputs.chainMode||(vaus[2].connected&&!familyKeyboard.connected&&!familyTrainer.connected&&!extendedExpansionConnected()&&!zappers[1].connected&&!powerPads[1].connected&&!vaus[1].connected);
@@ -190,6 +221,7 @@ void Bus::reset(bool hardReset) {
     controllerShiftDelay[0] = 0;
     controllerShiftDelay[1] = 0;
     controllerStrobed = false;
+    controllerHardware.resetSerial();
     lastControllerRead = false;
     lastControllerReadIndex = 0;
 
@@ -394,6 +426,12 @@ void Bus::clock() {
         pendingBoardWrite = false;
         if (cartridge) cartridge->cpuWrite(pendingBoardAddress, pendingBoardData);
     }
+    // RAMBO-1 samples PPU A12 on M2's falling edge, after the actual CPU
+    // access and one following dot in this established NTSC timing model.
+    // Leave other cycle-clocked mappers on their existing callback.
+    const bool ramboM2 = cartridgeUsesCpuClock && (cartridge->mapperId()==64 || cartridge->mapperId()==158);
+    if (ramboM2 && (!palTiming ? cpuClockDivider==1 : cpuClockDivider>=5 && cpuClockDivider<10))
+        cartridge->cpuClockEx(systemClockCounter,cpuAddressBus,false,dmaTransfer||dmcDmaTransfer);
     if (cartridgeUsesPpuClock) {
         cartridge->ppuClock(ppu.currentScanline(), ppu.currentCycle(), systemClockCounter);
     }
@@ -442,7 +480,7 @@ void Bus::clock() {
             && !dmcRequestBeforeApu && dmcRequestAfterApu;
 
         // Mappers that use cycle IRQs need to see every CPU cycle (M2), even during DMA stalls.
-        if (cartridgeUsesCpuClock) {
+        if (cartridgeUsesCpuClock && !ramboM2) {
             cartridge->cpuClockEx(systemClockCounter, cpuAddressBus, upcomingCpuWrite, dmaTransfer || dmcDmaTransfer || dmaHalt || dmcDmaHalt);
         }
 
@@ -548,12 +586,16 @@ void Bus::clock() {
             if (cycleWasGet && !controllerStrobed) {
                 controllerStrobed = true;
                 controllerState[0] = controller[0];
-                controllerState[1] = controller[1];
+                controllerState[1] = controllerHardware.model==ciphernes_controller::Hvc001
+                    ? uint8_t(controller[1]&0xcfu):controller[1];
+                if(controllerHardware.fourScore)for(unsigned p=0;p<2;++p)
+                    controllerHardware.latch(p,controller[p]);
             }
         } else controllerStrobed = false;
         for (uint8_t i=0;i<2;i++) {
             if (controllerShiftDelay[i] && --controllerShiftDelay[i]==0) {
                 if (!controllerStrobe) {
+                    if(controllerHardware.fourScore)controllerHardware.advance(i);
                     controllerState[i]<<=1;
                     if (genieMenu || !cartridge || !cartridge->usesVsZapper()) controllerState[i]|=1;
                     powerPads[i].advance();
@@ -779,6 +821,7 @@ void Bus::cpuWrite(uint16_t addr, uint8_t data) {
     }
     // Cartridge address space
     if (cartridge && cartridge->cpuWrite(addr, data)) {
+        CN_TRACE("CART_WRITE_ACCEPTED",addr,cartridge->mapperId());
         // Vs. System mapper 99 observes the $4016 write for CHR banking.
         // The controller strobe still receives the very same bus write.
         if (addr == 0x4016) {

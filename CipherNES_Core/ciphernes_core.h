@@ -11,7 +11,7 @@ typedef struct CIPHERNES_Handle CIPHERNES_Handle;
 // Increment CIPHERNES_API_VERSION whenever you change any exported function signature
 // or exported struct layout.
 #define CIPHERNES_API_VERSION 25
-#define CIPHERNES_STATE_VERSION 32
+#define CIPHERNES_STATE_VERSION 34
 
 // Buttons bitmask (per controller port)
 enum CIPHERNES_Button : uint8_t {
@@ -35,6 +35,26 @@ CIPHERNES_API const char*   ciphernes_get_core_version_string();
 
 // ROM / reset
 CIPHERNES_API int  ciphernes_load_rom(CIPHERNES_Handle* h, const char* nes_file_path); // returns 1 on success
+// Advanced laboratory operation: stable-power virtual-only cartridge
+// replacement, not physical hardware swapping. The host must suspend the
+// running machine and obtain explicit confirmation. A successful replacement
+// preserves the motherboard and starts a fresh strict target cartridge bus.
+// Existing save-state/movie formats cannot represent this event.
+enum CIPHERNES_VirtualSwapStatus {
+    CIPHERNES_SWAP_UNSUPPORTED=0, CIPHERNES_SWAP_READY=1,
+    CIPHERNES_SWAP_FINISH_INSTRUCTION=2, CIPHERNES_SWAP_NOT_RAM=3,
+    CIPHERNES_SWAP_BUS_BUSY=4, CIPHERNES_SWAP_INVALID_TARGET=5,
+    CIPHERNES_SWAP_PERSISTENCE_FAILED=6, CIPHERNES_SWAP_BACKING_CONFLICT=7
+};
+CIPHERNES_API int ciphernes_virtual_swap_status(const CIPHERNES_Handle*);
+CIPHERNES_API int ciphernes_virtual_swap_active(const CIPHERNES_Handle*);
+// Target is fully validated first, then at most 24 real master dots may
+// finish the current RAM-resident instruction. advanced_dots reports actual
+// emulation performed, also on an unsuccessful boundary attempt.
+// Returns READY only when replacement committed.
+CIPHERNES_API int ciphernes_virtual_swap_cartridge(CIPHERNES_Handle*,const char* target_path,uint32_t* advanced_dots);
+CIPHERNES_API const char* ciphernes_virtual_swap_status_text(int status);
+
 // Loads a complete iNES/NES 2.0 image directly from caller-owned memory. The core
 // copies all required bytes before returning. virtual_path is used only as the
 // display/save identity (for example, an original .gb path); no persistent .nes file is kept.
@@ -170,7 +190,18 @@ CIPHERNES_API int ciphernes_set_power_pad_connected(CIPHERNES_Handle* h, int por
 CIPHERNES_API int ciphernes_set_power_pad_input(CIPHERNES_Handle* h, int port, uint16_t pressed);
 CIPHERNES_API int ciphernes_get_power_pad_connected(CIPHERNES_Handle* h, int port);
 
-// controller_port: 0 or 1
+// Explicit controller I/O model. Nondefault home-console wiring is NTSC
+// only and selected before loading a cartridge; no analog circuit claim.
+enum CIPHERNES_ConsoleModel { CIPHERNES_CONSOLE_NES001=0,CIPHERNES_CONSOLE_NES101=1,CIPHERNES_CONSOLE_HVC001=2 };
+CIPHERNES_API int ciphernes_set_console_model(CIPHERNES_Handle*,int model);
+CIPHERNES_API int ciphernes_get_console_model(const CIPHERNES_Handle*);
+CIPHERNES_API int ciphernes_set_four_score(CIPHERNES_Handle*,int connected);
+CIPHERNES_API int ciphernes_get_four_score(const CIPHERNES_Handle*);
+CIPHERNES_API int ciphernes_set_standard_pad_connected(CIPHERNES_Handle*,int port,int connected);
+CIPHERNES_API int ciphernes_get_standard_pad_connected(const CIPHERNES_Handle*,int port);
+CIPHERNES_API int ciphernes_set_famicom_microphone(CIPHERNES_Handle*,int pressed);
+CIPHERNES_API int ciphernes_has_nondefault_controller_hardware(const CIPHERNES_Handle*);
+// controller_port: 0 or 1, and 2 or 3 when Four Score is connected
 // buttons: bitmask using CIPHERNES_Button
 CIPHERNES_API void ciphernes_set_controller(CIPHERNES_Handle* h, int controller_port, uint8_t buttons);
 

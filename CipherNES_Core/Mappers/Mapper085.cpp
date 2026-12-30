@@ -132,7 +132,17 @@ bool Mapper085::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
         case 0xE000: {
             const bool newMute = (data & 0x40u) != 0;
             control = data;
-            if (newMute && !audioMuted) resetAudio();
+            if (newMute && !audioMuted) {
+                // Audio reset clears registers and AM state, but the independent
+                // PM oscillator and FM update clock continue to run.
+                const double retainedVibrato = vibratoPhase;
+                const uint8_t retainedDivider = fmDivider;
+                const double retainedOutputClock = outputAccumulator;
+                resetAudio();
+                vibratoPhase = retainedVibrato;
+                fmDivider = retainedDivider;
+                outputAccumulator = retainedOutputClock;
+            }
             audioMuted = newMute;
             break;
         }
@@ -195,7 +205,12 @@ void Mapper085::cpuClock() {
     if (++fmDivider >= 36u) {
         fmDivider = 0;
         if (!audioMuted) stepFm();
-        else audioOut = 0.0f;
+        else {
+            // Reset remains asserted, so AM/registers stay reset. PM is free-running.
+            vibratoPhase += 6.1 / VRC7_RATE;
+            if (vibratoPhase >= 1.0) vibratoPhase -= 1.0;
+            audioOut = 0.0f;
+        }
     }
 
     // The mapper is advanced on every CPU cycle, while the frontend pulls
@@ -248,6 +263,20 @@ void Mapper085::keyOff(Channel& ch) {
 
 void Mapper085::writeAudioRegister(uint8_t reg, uint8_t data) {
     reg &= 0x3Fu;
+    if (reg == 0x0Fu) {
+        // OPLL test register, only the low four bits are implemented on VRC7.
+        audioRegs[reg] = data & 0x0Fu;
+        if (data & 2u) tremoloPhase = vibratoPhase = 0.0;
+        if (data & 4u) {
+            for (Channel& ch : channels) {
+                ch.mod.phase = ch.car.phase = 0.0;
+                ch.mod.feedback1 = ch.mod.feedback2 = 0.0;
+                ch.car.feedback1 = ch.car.feedback2 = 0.0;
+            }
+            audioOut = 0.0f;
+        }
+        return;
+    }
     audioRegs[reg] = data;
     if (reg <= 7u) {
         customPatch[reg] = data;
@@ -310,12 +339,22 @@ void Mapper085::stepEnvelope(Operator& op, uint8_t attack, uint8_t decay,
 }
 
 void Mapper085::stepFm() {
-    tremoloPhase += 3.7 / VRC7_RATE;
-    vibratoPhase += 6.1 / VRC7_RATE;
-    if (tremoloPhase >= 1.0) tremoloPhase -= 1.0;
-    if (vibratoPhase >= 1.0) vibratoPhase -= 1.0;
-    const double tremolo = 0.5 + 0.5 * std::sin(tremoloPhase * 2.0 * PI_D);
-    const double vibrato = std::sin(vibratoPhase * 2.0 * PI_D);
+    const uint8_t test = audioRegs[0x0F] & 0x0Fu;
+    const bool forceEnvelope = (test & 1u) != 0;
+    const bool holdLfo = (test & 2u) != 0;
+    const bool holdPhase = (test & 4u) != 0;
+    const bool fastLfo = (test & 8u) != 0;
+    if (holdLfo) {
+        tremoloPhase = vibratoPhase = 0.0;
+    } else {
+        tremoloPhase += (3.7 / VRC7_RATE) * (fastLfo ? 64.0 : 1.0);
+        vibratoPhase += (6.1 / VRC7_RATE) * (fastLfo ? 1024.0 : 1.0);
+        if (tremoloPhase >= 1.0) tremoloPhase -= 1.0;
+        if (vibratoPhase >= 1.0) vibratoPhase -= 1.0;
+    }
+    // Test bit 1 bypasses AM attenuation and PM modulation while held.
+    const double tremolo = holdLfo ? 1.0 : 0.5 + 0.5 * std::sin(tremoloPhase * 2.0 * PI_D);
+    const double vibrato = holdLfo ? 0.0 : std::sin(vibratoPhase * 2.0 * PI_D);
 
     double mix = 0.0;
     for (unsigned index = 0; index < 6; ++index) {
@@ -331,7 +370,14 @@ void Mapper085::stepFm() {
                      (carFlags & 0x20u) != 0, ch.sustain, false,
                      (carFlags & 0x10u) ? keyRate : 1.0);
 
-        if (ch.mod.state == ENV_OFF && ch.car.state == ENV_OFF) continue;
+        // Test controls affect the output path, not the underlying envelopes.
+        if (holdPhase) {
+            ch.mod.phase = ch.car.phase = 0.0;
+            ch.mod.feedback1 = ch.mod.feedback2 = 0.0;
+            ch.car.feedback1 = ch.car.feedback2 = 0.0;
+            continue;
+        }
+        if (!forceEnvelope && ch.mod.state == ENV_OFF && ch.car.state == ENV_OFF) continue;
 
         const double baseInc = double(ch.frequency & 0x1FFu) / std::pow(2.0, 19.0 - double(ch.octave));
         const double modVib = (modFlags & 0x40u) ? (1.0 + vibrato * 0.008) : 1.0;
@@ -348,13 +394,13 @@ void Mapper085::stepFm() {
 
         double modLevel = dbToLinear(-0.75 * double(p[2] & 0x3Fu));
         if (modFlags & 0x80u) modLevel *= (0.80 + 0.20 * tremolo);
-        const double modSample = waveform(ch.mod.phase + fbInput / (2.0 * PI_D), modHalf) * ch.mod.envelope * modLevel;
+        const double modSample = waveform(ch.mod.phase + fbInput / (2.0 * PI_D), modHalf) * (forceEnvelope ? 1.0 : ch.mod.envelope) * modLevel;
         ch.mod.feedback2 = ch.mod.feedback1;
         ch.mod.feedback1 = modSample;
 
         double carLevel = dbToLinear(-3.0 * double(ch.volume));
         if (carFlags & 0x80u) carLevel *= (0.80 + 0.20 * tremolo);
-        const double carrier = waveform(ch.car.phase + modSample * 1.75, carHalf) * ch.car.envelope * carLevel;
+        const double carrier = waveform(ch.car.phase + modSample * 1.75, carHalf) * (forceEnvelope ? 1.0 : ch.car.envelope) * carLevel;
         mix += carrier;
     }
 

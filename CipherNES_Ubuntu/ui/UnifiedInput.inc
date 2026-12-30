@@ -52,6 +52,7 @@ std::vector<int> App::inputConflicts(int slot,int id)const{
  return v;
 }
 void App::inputSelectDevice(int slot,int id,bool approved){
+ if(fourScore()||(consoleModel()==2&&slot<2&&id!=0&&id!=4&&id!=5)||(consoleModel()==1&&slot>=2&&id!=100)){toast("Device unavailable with selected controller hardware");return;}
  auto conflicts=inputConflicts(slot,id);
  if(!conflicts.empty()&&!approved){inputPendingSlot=slot;inputPendingKind=id;inputFocus=-1;return;}
  if(approved){
@@ -60,7 +61,7 @@ void App::inputSelectDevice(int slot,int id,bool approved){
   for(int at:conflicts)if(at<2){if(portConnected[at])togglePortDisconnect(at);}else if(at<4)chooseExtended(at,0);
  }
  if(slot<2){if(!portConnected[slot]&&id==selectedPortKind(slot))togglePortDisconnect(slot);else setPortKind(slot,id);}else chooseExtended(slot,id-100);
- inputPendingSlot=-1;inputPicker=false;inputBindingPage=0;inputFocus=-1;inputHintConfirm=false;capturePort=captureIndex=extCapture=-1;
+ inputPendingSlot=-1;inputPicker=false;inputBindingPage=0;inputFocus=-1;inputHintConfirm=false;capturePort=captureIndex=extCapture=-1;microphoneCapture=false;
 }
 std::vector<App::InputControl> App::inputControls(int w,int h,bool paint){
  using namespace input_ui;
@@ -76,15 +77,46 @@ std::vector<App::InputControl> App::inputControls(int w,int h,bool paint){
     drawCenteredText(sdl,renderer,r.x+r.w/2,r.y+(r.h-14)/2,input_ui::clip(label,r.w-10),2,c.r,c.g,c.b);}
   controls.push_back({id,r,enabled,std::move(f)});
  };
- auto resetNav=[this]{inputBindingPage=0;inputPicker=false;inputPendingSlot=-1;inputHintConfirm=false;inputFocus=-1;capturePort=captureIndex=extCapture=-1;};
+ auto resetNav=[this]{microphoneCapture=false;inputBindingPage=0;inputPicker=false;inputPendingSlot=-1;inputHintConfirm=false;inputFocus=-1;capturePort=captureIndex=extCapture=-1;};
  if(paint)fillUi(sdl,renderer,{0,0,w,h-STATUS_BAR_H},t.surface);
  text(x,12,"Input Configuration",3);
  bool locked=isNsf()||hasArcade()||ggMenuActive()||tasMode!=TAS_IDLE;
  int tabw=(wide-24)/4;
  btn(10,{x,48,tabw,32},"Controllers",[=]{inputExpansion=false;extSelected=controllerTab;resetNav();},!inputExpansion);
  btn(11,{x+tabw+8,48,tabw,32},"Expansion",[=]{inputExpansion=true;extSelected=2;resetNav();},inputExpansion);
- btn(12,{x+2*(tabw+8),48,tabw,32},"Input Test",[this]{inputTestSlot=extSelected;saveInputBindings();dispatchCommand(CMD_INPUT_DIAGNOSTICS);});
+ btn(12,{x+2*(tabw+8),48,tabw,32},"Input Test",[this]{inputTestSlot=fourScore()?fourScorePlayer:extSelected;saveInputBindings();dispatchCommand(CMD_INPUT_DIAGNOSTICS);});
  btn(13,{x+3*(tabw+8),48,tabw,32},"Shortcuts",[this]{saveInputBindings();dispatchCommand(CMD_SHORTCUTS);});
+ if(fourScore()){
+  text(x,94,"Four Score: four logical pads / two front ports",2);
+  const int pw=(wide-24)/4;
+  for(int i=0;i<4;++i)btn(200+i,{x+i*(pw+8),120,pw,32},"Player "+std::to_string(i+1),[=]{fourScorePlayer=i;inputExpansion=false;resetNav();},fourScorePlayer==i);
+  btn(38,{x,158,wide,32},"Disconnect Four Score",[this]{toggleFourScore();},false,!locked&&!avi.isOpen());
+  text(x,197,"Expansion accessories unavailable while Four Score is connected.",1,true);
+  const int player=fourScorePlayer;
+  btn(33,{x,220,wide,30},"Host: "+assignedControllerName(player),[=]{cycleControllerForPort(player);saveInputBindings();});
+  int yy=258,per=std::max(1,(foot-yy-48)/29),pages=(8+per-1)/per;
+  inputBindingPage=std::clamp(inputBindingPage,0,pages-1);
+  const char* labels[]={"Up","Down","Left","Right","A","B","Start","Select"};
+  int kx=x+wide*36/100,kw=wide*30/100,px=kx+kw+6,gw=w-x-px;
+  text(x,yy,"Action",1,true);text(kx,yy,"Keyboard",1,true);text(px,yy,"Gamepad",1,true);yy+=16;
+  for(int i=inputBindingPage*per;i<std::min(8,(inputBindingPage+1)*per);++i){
+    int row=yy+(i-inputBindingPage*per)*29;text(x,row+6,labels[i],2);
+    for(int b=0;b<2;++b){bool active=capturePort==player&&captureIndex==i&&capturePad==bool(b);
+      std::string label=active?(b?"Press gamepad":"Press key"):b?desktopPadName(controllerPadBindings[player][i]):desktopKeyName(controllerKeys[player][i]);
+      if(!active&&bindingConflict(player,i,b))label+=" *";
+      btn(100+i*2+b,{b?px:kx,row,b?gw:kw,26},label,[=]{microphoneCapture=false;extCapture=-1;capturePort=player;captureIndex=i;capturePad=b!=0;},active);
+    }
+  }
+  btn(60,{x,foot-30,94,26},"Previous",[this]{--inputBindingPage;},false,inputBindingPage>0);
+  btn(61,{x+102,foot-30,94,26},"Next",[this]{++inputBindingPage;},false,inputBindingPage+1<pages);
+  text(x+208,foot-24,"Bindings "+std::to_string(inputBindingPage+1)+" / "+std::to_string(pages),1,true);
+  int fw=(wide-32)/5;
+  btn(70,{x,foot,fw,34},"Reset mappings",[this]{if(inputResetConfirm){resetInputBindings();inputResetConfirm=false;saveInputBindings();}else{inputResetConfirm=true;toast("Select Reset mappings again to reset all bindings");}});
+  btn(71,{x+fw+8,foot,fw,34},"Unassign",[this]{if(capturePort>=0&&captureIndex>=0&&captureIndex<8){if(capturePad)controllerPadBindings[capturePort][captureIndex]=PadBinding();else controllerKeys[capturePort][captureIndex]=SDL_SCANCODE_UNKNOWN;capturePort=captureIndex=-1;}},false,capturePort>=0);
+  btn(72,{x+2*(fw+8),foot,fw,34},"Save",[this]{toast(saveInputBindings()?"Bindings saved":"Save failed");});
+  btn(74,{x+3*(fw+8),foot,fw,34},"Save & Return",[this]{if(saveInputBindings())returnPage();else toast("Save failed");});
+  btn(73,{x+4*(fw+8),foot,fw,34},"Return",[this]{returnPage();});return controls;
+ }
  int slot=inputExpansion?std::clamp(extSelected,2,3):controllerTab;extSelected=slot;
  int host=slot%2,kind=slot<2?selectedPortKind(slot):100+extChoice[slot];
  int k=kind>=100?kind-100:0;
@@ -121,10 +153,10 @@ std::vector<App::InputControl> App::inputControls(int w,int h,bool paint){
  if(!inputTechnical&&!locked&&k==8&&slot<2)text(x,216,"Experimental front-port prototype.",1,true);
  if(locked&&!inputTechnical)text(x,216,"Device changes unavailable in this session.",1,true);
  int bw=(wide-24)/4;
- btn(35,{x,234,24,32},"<",[=]{auto v=choices(slot);auto it=std::find(v.begin(),v.end(),kind);int i=it==v.end()?0:int(it-v.begin());select(v[(i+int(v.size())-1)%v.size()]);},false,!locked&&(slot>=2||connected));
- btn(30,{x+29,234,bw-58,32},"Change",[this]{inputPicker=true;inputPickerPage=0;inputFocus=-1;},false,!locked&&(slot>=2||connected));
- btn(36,{x+bw-24,234,24,32},">",[=]{auto v=choices(slot);auto it=std::find(v.begin(),v.end(),kind);int i=it==v.end()?0:int(it-v.begin());select(v[(i+1)%v.size()]);},false,!locked&&(slot>=2||connected));
- btn(31,{x+bw+8,234,bw,32},slot<2?(connected?"Disconnect":"Reconnect"):"Remove accessory",[=]{if(slot<2&&!connected){inputSelectDevice(slot,kind);return;}if(slot<2)togglePortDisconnect(slot);else chooseExtended(slot,0);resetNav();},false,!locked&&(slot<2||connected));
+ btn(35,{x,234,24,32},"<",[=]{auto v=choices(slot);auto it=std::find(v.begin(),v.end(),kind);int i=it==v.end()?0:int(it-v.begin());select(v[(i+int(v.size())-1)%v.size()]);},false,!locked&&(slot>=2||connected)&&!(consoleModel()==2&&slot<2)&&!(consoleModel()==1&&slot>=2));
+ btn(30,{x+29,234,bw-58,32},"Change",[this]{inputPicker=true;inputPickerPage=0;inputFocus=-1;},false,!locked&&(slot>=2||connected)&&!(consoleModel()==2&&slot<2)&&!(consoleModel()==1&&slot>=2));
+ btn(36,{x+bw-24,234,24,32},">",[=]{auto v=choices(slot);auto it=std::find(v.begin(),v.end(),kind);int i=it==v.end()?0:int(it-v.begin());select(v[(i+1)%v.size()]);},false,!locked&&(slot>=2||connected)&&!(consoleModel()==2&&slot<2)&&!(consoleModel()==1&&slot>=2));
+ btn(31,{x+bw+8,234,bw,32},slot<2?(connected?"Disconnect":"Reconnect"):"Remove accessory",[=]{if(slot<2&&!connected){inputSelectDevice(slot,kind);return;}if(slot<2)togglePortDisconnect(slot);else chooseExtended(slot,0);resetNav();},false,!locked&&(slot<2||connected)&&!(consoleModel()==2&&slot<2));
  btn(32,{x+2*(bw+8),234,bw,32},"Device tools",[this]{saveInputBindings();dispatchCommand(CMD_BASIC_CONFIG);});
  btn(37,{x+3*(bw+8),234,bw,32},"Technical details",[this]{inputTechnical=!inputTechnical;},inputTechnical);
  if(inputTechnical){const char* signals[]={"Front port 1: $4016 D0","Front port 2: $4017 D0","Expansion 1: $4016 D1","Expansion 2: $4017 data"};text(x,216,std::string(signals[slot])+" | Device ID "+std::to_string(kind),1,true);}
@@ -143,6 +175,14 @@ std::vector<App::InputControl> App::inputControls(int w,int h,bool paint){
  auto addPad=[&](int i,std::string n){rows.push_back({std::move(n),i,false});};
  auto addExt=[&](int i,std::string n){rows.push_back({std::move(n),i,true});};
  int oy=310;
+ if(!inputExpansion){
+  if(consoleModel()!=2){
+   btn(38,{x,oy,wide,28},"Connect Four Score (four pads)",[this]{toggleFourScore();},false,!locked&&!avi.isOpen()&&hardwareSelectionAllowed(consoleModel(),true));oy+=32;
+  }else if(slot==1){
+   btn(39,{x,oy,wide,28},microphoneCapture?"Press microphone key":"Microphone: "+desktopKeyName(microphoneKey),[this]{capturePort=captureIndex=extCapture=-1;microphoneCapture=true;},microphoneCapture,!locked);oy+=31;
+   text(x,oy,"Famicom pad 2 has no Start/Select buttons.",1,true);oy+=17;
+  }
+ }
  auto option=[&](int id,std::string label,std::function<void()> f){btn(id,{x,oy,wide,27},label,std::move(f));oy+=31;};
  if(connected){
   if(kind>=2&&kind<=5){for(int i=0;i<12;++i)addPad(16+i,"Sensor "+std::to_string(i+1));}
@@ -168,7 +208,7 @@ std::vector<App::InputControl> App::inputControls(int w,int h,bool paint){
    else{for(int i=0;i<4;++i)addPad(i,std::array<const char*,4>{"Up","Down","Left","Right"}[i]);addPad(4,"Left button");addPad(5,"Right button");if(k>=14)addExt(0,"Middle button");if(k==8)for(int i=0;i<4;++i)addExt(i,std::array<const char*,4>{"A","X","L","R"}[i]);}
   }else if(kind==0||k==1){
    const char* labels[]={"Up","Down","Left","Right","A","B","Start","Select"};
-   for(int i=0;i<8;++i)addPad(i,k==1&&i==4?"B":k==1&&i==5?"Y":labels[i]);if(k==1)for(int i=0;i<4;++i)addExt(i,std::array<const char*,4>{"A","X","L","R"}[i]);
+   for(int i=0;i<(consoleModel()==2&&slot==1?6:8);++i)addPad(i,k==1&&i==4?"B":k==1&&i==5?"Y":labels[i]);if(k==1)for(int i=0;i<4;++i)addExt(i,std::array<const char*,4>{"A","X","L","R"}[i]);
   }
  }
  if(slot<2&&connected&&!portMat[slot]&&!portZapper[slot]){
@@ -185,7 +225,7 @@ std::vector<App::InputControl> App::inputControls(int w,int h,bool paint){
    text(x+4,yy+7,r.name,2);
    for(int b=0;b<2;++b){bool active=r.ext?extCapture==idx&&extCapturePad==bool(b):capturePort==host&&captureIndex==idx&&capturePad==bool(b);
     std::string label=active?(b?"Press gamepad":"Press key"):b?desktopPadName(pad):desktopKeyName(SDL_Scancode(key));if(!active&&!r.ext&&bindingConflict(host,idx,b))label+=" *";
-    btn((r.ext?300:100)+idx*2+b,{b?px:kx,yy,b?pw:kw,26},label,[=]{capturePort=captureIndex=extCapture=-1;if(r.ext){extSelected=slot;extCapture=idx;extCapturePad=b!=0;}else{capturePort=host;captureIndex=idx;capturePad=b!=0;}},active);
+    btn((r.ext?300:100)+idx*2+b,{b?px:kx,yy,b?pw:kw,26},label,[=]{microphoneCapture=false;capturePort=captureIndex=extCapture=-1;if(r.ext){extSelected=slot;extCapture=idx;extCapturePad=b!=0;}else{capturePort=host;captureIndex=idx;capturePad=b!=0;}},active);
    }
   }
   btn(60,{x,foot-30,94,26},"Previous",[this]{--inputBindingPage;},false,inputBindingPage>0);
@@ -194,7 +234,7 @@ std::vector<App::InputControl> App::inputControls(int w,int h,bool paint){
  }else if(!connected)text(x,oy,"Select or reconnect a device to configure it.",2,true);
  int fw=(wide-32)/5;
  btn(70,{x,foot,fw,34},"Reset mappings",[this]{if(inputResetConfirm){resetInputBindings();resetExtendedBindings();inputResetConfirm=false;saveInputBindings();}else{inputResetConfirm=true;toast("Select Reset mappings again to reset all bindings");}});
- btn(71,{x+fw+8,foot,fw,34},"Unassign",[this]{if(extCapture>=0){if(extCapturePad)extPads[extSelected][extCapture]=PadBinding();else extKeys[extSelected][extCapture]=0;extCapture=-1;}else if(capturePort>=0){int p=capturePort,i=captureIndex;if(capturePad){if(i>=16)matPadBindings[p][i-16]=PadBinding();else if(i<8)controllerPadBindings[p][i]=PadBinding();else specialPadBindings[p][i-8]=PadBinding();}else{if(i>=16)matKeys[p][i-16]=0;else if(i<8)controllerKeys[p][i]=SDL_SCANCODE_UNKNOWN;else specialKeys[p][i-8]=SDL_SCANCODE_UNKNOWN;}capturePort=captureIndex=-1;}saveInputBindings();},false,capturePort>=0||extCapture>=0);
+ btn(71,{x+fw+8,foot,fw,34},"Unassign",[this]{if(microphoneCapture){microphoneKey=SDL_SCANCODE_UNKNOWN;microphoneCapture=false;}else if(extCapture>=0){if(extCapturePad)extPads[extSelected][extCapture]=PadBinding();else extKeys[extSelected][extCapture]=0;extCapture=-1;}else if(capturePort>=0){int p=capturePort,i=captureIndex;if(capturePad){if(i>=16)matPadBindings[p][i-16]=PadBinding();else if(i<8)controllerPadBindings[p][i]=PadBinding();else specialPadBindings[p][i-8]=PadBinding();}else{if(i>=16)matKeys[p][i-16]=0;else if(i<8)controllerKeys[p][i]=SDL_SCANCODE_UNKNOWN;else specialKeys[p][i-8]=SDL_SCANCODE_UNKNOWN;}capturePort=captureIndex=-1;}saveInputBindings();},false,capturePort>=0||extCapture>=0||microphoneCapture);
  btn(72,{x+2*(fw+8),foot,fw,34},"Save",[this]{toast(saveInputBindings()?"Bindings saved":"Save failed");});
  btn(74,{x+3*(fw+8),foot,fw,34},"Save & Return",[this]{if(saveInputBindings())returnPage();else toast("Save failed");});
  btn(73,{x+4*(fw+8),foot,fw,34},"Return",[this]{returnPage();});

@@ -3,8 +3,8 @@
 #include <algorithm>
 #include <cstring>
 
-MapperMmc3Variant::MapperMmc3Variant(uint16_t p, uint16_t c, uint16_t m, bool explicitF003)
-    : Mapper(p, c), mapperNumber(m), f003(m == 245u && c == 0u && (p == 64u || explicitF003)), core(uint8_t(p), uint8_t(c)) {
+MapperMmc3Variant::MapperMmc3Variant(uint16_t p, uint16_t c, uint16_t m, bool explicitF003, uint32_t ramBytes)
+    : Mapper(p, c), mapperNumber(m), f003(m == 245u && c == 0u && (p == 64u || explicitF003)), core(uint8_t(p), uint8_t(c), ramBytes) {
     switch (mapperNumber) {
         case 74:
             chrRamFirstPage = 0x08;

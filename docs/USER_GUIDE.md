@@ -55,6 +55,12 @@ The option also works without a ROM path; then open a game from the Home screen.
 
 **Save-state compatibility:** Format 23 distinguishes all three regions and rejects cross-region loads. Older supported NTSC/PAL states are intended to migrate, but actual legacy-file migration is not certified; older executables cannot read format 23. Corrected mapper identities may reject older states. Back up your saves and states before upgrading. TAS files do not record region, so replay using the original timing profile. Physical Dendy hardware and full gameplay are unverified; see [accuracy](ACCURACY.md).
 
+## Home-console controller models and advanced diagnostics
+
+Close the ROM before selecting NES-001 (default), NES-101 or HVC-001 I/O in System. Supported NES models can connect a Four Score adapter in Input Configuration → Controllers, with four independently mapped logical players. HVC-001 has hardwired controllers and a digital microphone contact; it does not record host microphone audio. [Controller model and movie/state limitations](CONTROLLER_HARDWARE.md).
+
+System also exposes [virtual cartridge replacement](VIRTUAL_CARTRIDGE.md) for authored RAM-resident diagnostics at a validated safe virtual boundary. This is not physical hot-swap support. Ordinary cold loads retain their normal behavior; a confirmed replacement disables incompatible timeline features until the next cold load.
+
 ## MMC3 IRQ hardware profiles
 
 - `./run_ciphernes.sh --mmc3-irq=auto game.nes` (default): select the alternate IRQ behavior for explicitly tagged NES 2.0 mapper 4 submappers 1 (MMC6) and 4 (NEC); for legacy iNES only, consult the exact-image SHA-256 table before falling back to standard IRQ behavior for unknown images. MC-ACC remains a separate fixed counter.

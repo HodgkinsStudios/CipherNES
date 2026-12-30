@@ -1520,7 +1520,7 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
             prgRamBytes = volatileBytes + mmc5NVRamBytes;
         } else if (volatileShift != 0) prgRamBytes = 64u << volatileShift;
         else if (batteryShift != 0) prgRamBytes = 64u << batteryShift;
-        else prgRamBytes = (mapper == 19u || mapper == 5u || mapper == 520u) ? 0u : 8192u; // N163 chip-RAM and MMC5 no-SRAM boards.
+        else prgRamBytes = (mapper == 19u || mapper == 5u || mapper == 520u || mapper == 118u) ? 0u : 8192u; // N163 chip-RAM and MMC5 no-SRAM boards.
         if (batteryShift != 0) batteryBacked = true;
     } else {
         prgRamBytes = uint32_t(header.prgRamSize) * 8192u;
@@ -1865,6 +1865,16 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
                 valid = false; return;
             }
         }
+        // Discrete CHR bank latch D4-D7 can address up to 16 8 KiB
+        // pages, irrespective of whether the installed memory is ROM or RAM.
+        if ((mapper == 11u || mapper == 78u) && isNes2 && (header.padding[0] >> 4) == 0u) {
+            const uint8_t shift = header.padding[0] & 0x0Fu;
+            chrRamBytes = shift ? (size_t(64) << shift) : 0u;
+            if (chrRamBytes > 131072u) {
+                std::cerr << "Unsupported discrete CHR RAM geometry\n";
+                valid = false; return;
+            }
+        }
         if (mapper == 28u && isNes2 && (header.padding[0] >> 4) == 0u) {
             const uint8_t shift = header.padding[0] & 0x0Fu;
             chrRamBytes = shift ? (size_t(64) << shift) : 0u;
@@ -2026,7 +2036,7 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
             mapperImpl = std::make_shared<Mapper011>(prgBankCount, chrBankCount, 2);
             break;
         case 11:
-            mapperImpl = std::make_shared<Mapper011>(prgBankCount, chrBankCount, submapperNumber);
+            mapperImpl = std::make_shared<Mapper011>(prgBankCount, chrBankCount, submapperNumber, uint32_t(chrMemory.size()));
             break;
         case 12:
             if (ffeMagicCard4m) mapperImpl = std::make_shared<Mapper017>(prgBankCount, chrBankCount, mirror == Mirror::VERTICAL, true);
@@ -2291,7 +2301,7 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
                 wiring = Mapper078::Wiring::SingleScreen;
             else if (submapperNumber == 3u)
                 wiring = Mapper078::Wiring::HorizontalVertical;
-            mapperImpl = std::make_shared<Mapper078>(prgBankCount, chrBankCount, wiring);
+            mapperImpl = std::make_shared<Mapper078>(prgBankCount, chrBankCount, wiring, uint32_t(chrMemory.size()));
             break;
         }
         case 76:
@@ -2381,7 +2391,7 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
             }
             mapperImpl=std::make_shared<MapperSomari116>(prgBankCount,chrBankCount,submapperNumber);break;
         case 118:
-            mapperImpl = std::make_shared<MapperMmc3Variant>(prgBankCount, chrBankCount, 118);
+            mapperImpl = std::make_shared<MapperMmc3Variant>(prgBankCount, chrBankCount, 118, false, prgRamBytes);
             break;
         case 119:
             mapperImpl = std::make_shared<MapperMmc3Variant>(prgBankCount, chrBankCount, 119);
@@ -3075,6 +3085,34 @@ void Cartridge::flushSave() {
     }
 }
 
+bool Cartridge::exportMotherboardCiram(uint8_t* out) const {
+    if(!out||!mapperImpl)return false;
+    switch(mapper){
+      case 5:static_cast<const Mapper005*>(mapperImpl.get())->exportMotherboardCiram(out);return true;
+      case 19:static_cast<const Mapper019*>(mapperImpl.get())->exportMotherboardCiram(out);return true;
+      case 158:static_cast<const Mapper064*>(mapperImpl.get())->exportMotherboardCiram(out);return true;
+      case 207:static_cast<const Mapper080*>(mapperImpl.get())->exportMotherboardCiram(out);return true;
+      case 218:if(chrMemory.size()==2048u){std::copy_n(chrMemory.begin(),2048,out);return true;}return false;
+      default:return false;
+    }
+}
+bool Cartridge::importMotherboardCiram(const uint8_t* in) {
+    if(!in||!mapperImpl)return false;
+    switch(mapper){
+      case 5:static_cast<Mapper005*>(mapperImpl.get())->importMotherboardCiram(in);return true;
+      case 19:static_cast<Mapper019*>(mapperImpl.get())->importMotherboardCiram(in);return true;
+      case 158:static_cast<Mapper064*>(mapperImpl.get())->importMotherboardCiram(in);return true;
+      case 207:static_cast<Mapper080*>(mapperImpl.get())->importMotherboardCiram(in);return true;
+      case 218:if(chrMemory.size()==2048u){std::copy_n(in,2048,chrMemory.begin());return true;}return false;
+      default:return false;
+    }
+}
+bool Cartridge::flushForVirtualSwap() {
+    flushSave();
+    return (!batteryBacked || (!prgRamDirty && !(mapperImpl&&mapperImpl->persistentRamDirty()))) &&
+           !(mapperImpl && mapperImpl->sharedPersistentRamDirty());
+}
+
 bool Cartridge::setKaraokeInput(uint8_t pressed, bool level) {
     auto* karaoke = dynamic_cast<Mapper188*>(mapperImpl.get());
     if (!karaoke || !valid || pressed>3u) return false;
@@ -3614,7 +3652,7 @@ bool Cartridge::loadStateInternal(const uint8_t*& p, const uint8_t* end, uint32_
         if (prgRam.size()!=configuredRamBytes) return false;
     } else if (ciphernes_compat::usesShenLongConversion(compatibilityId)) {
         if(prgRam.size()!=configuredRamBytes)return false;
-    } else if (vsUniSystem || mapper == 4u || mapper == 5u || mapper == 9u || mapper == 10u || mapper == 15u || mapper == 18u || mapper == 28u || mapper == 34u || mapper == 40u || mapper == 103u || mapper == 108u || (mapper == 0u && familyKeyboardDefault)) prgRam.resize(configuredRamBytes, 0);
+    } else if (vsUniSystem || mapper == 4u || mapper == 5u || mapper == 9u || mapper == 10u || mapper == 15u || mapper == 18u || mapper == 28u || mapper == 34u || mapper == 40u || mapper == 103u || mapper == 108u || mapper == 118u || (mapper == 0u && familyKeyboardDefault)) prgRam.resize(configuredRamBytes, 0);
     if (mapper == 246 && prgRam.size() == 8192u) {
         // CP009 and older serialized the physical 2 KiB SRAM into offset
         // $0800 of a mistakenly oversized 8 KiB buffer. Keep old states
@@ -3630,7 +3668,7 @@ bool Cartridge::loadStateInternal(const uint8_t*& p, const uint8_t* end, uint32_
         if (!read_vec(p,end,savedChrRom) || savedChrRom!=chrMemory) return false;
     } else if (!read_vec(p,end,chrMemory)) return false;
     if ((MapperKaiserFds::supported(mapper) || archivalChrLayout || mapper==100u || mapper==184u || mapper==400u || mapper==186u || mapper==256u) && chrMemory.size()!=configuredChrBytes) return false;
-    if ((mapper == 0u || mapper == 1u || mapper == 155u || mapper == 4u || mapper == 28u) && chrBankCount == 0u) chrMemory.resize(configuredChrBytes, 0);
+    if ((mapper == 0u || mapper == 1u || mapper == 155u || mapper == 4u || mapper == 28u || mapper == 11u || mapper == 78u) && chrBankCount == 0u) chrMemory.resize(configuredChrBytes, 0);
     if (ffeRam && stateVersion >= 26u && chrMemory.size() != configuredChrBytes) return false;
     if (mapper == 17u || mapper == 6u || mapper == 8u || ffeMagicCard4m) chrMemory.resize(ffeInitialChr.size(),0);
     const size_t configuredSeparateChrRamBytes = chrRam.size();

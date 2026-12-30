@@ -184,6 +184,8 @@ Use playback controls to restart, pause, stop and switch tracks. Host volume is 
 
 All speed percentages scale host scheduling relative to the native cadence of the selected region; they do not change the emulated CPU, PPU or APU clock. At 100% the original cadence is restored. NSF Timing & Audio controls remain independent. Speed and reset actions are restricted during incompatible recording/TAS sessions.
 
+The System page also permits cold selection of the [home-console controller I/O model](CONTROLLER_HARDWARE.md), including when no cartridge is loaded. The explicitly confirmed [virtual cartridge replacement](VIRTUAL_CARTRIDGE.md) action is available only at a validated RAM-execution boundary and creates an ephemeral timeline. In Input Configuration → Controllers, a supported NES Four Score selection exposes Player 1–4; HVC-001 exposes the digital microphone contact and hardwired-pad restrictions.
+
 ## Save States
 
 First open a game. Select **Save States** and select one of the five numbered slots. Occupied slots show a timestamp and framebuffer preview where available.

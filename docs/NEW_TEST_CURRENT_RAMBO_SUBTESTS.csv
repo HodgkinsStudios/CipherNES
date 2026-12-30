@@ -1,0 +1,66 @@
+suite,filename,identity_sha256,case,baseline_status,current_status,qualification_scope
+RAMBO-1,g1_power_on.nes,f0e918174b9e36009ae2dffb82c067985a86dd935093e3efedcb4ee71d694e2e,01 IRQ ASSERTED AT POWER-ON,FAIL,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g1_power_on.nes,f0e918174b9e36009ae2dffb82c067985a86dd935093e3efedcb4ee71d694e2e,02 PRG BANK 1F AT POWER-ON,FAIL,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g1_power_on.nes,f0e918174b9e36009ae2dffb82c067985a86dd935093e3efedcb4ee71d694e2e,03 CHR BANK 0 AT POWER-ON,FAIL,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g1_power_on.nes,f0e918174b9e36009ae2dffb82c067985a86dd935093e3efedcb4ee71d694e2e,04 MIRRORING VERTICAL,FAIL,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g1_power_on.nes,f0e918174b9e36009ae2dffb82c067985a86dd935093e3efedcb4ee71d694e2e,05 IRQ LATCH FF (CPU MODE),FAIL,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g1_power_on.nes,f0e918174b9e36009ae2dffb82c067985a86dd935093e3efedcb4ee71d694e2e,06 $8001 FIRST WRITES RF,FAIL,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g2_banking.nes,4d24d2f9a60ccd1b36e88d6732aae2961bdb94b02e6e828b500ff9993815ff1f,01 PRG R6 R7 RF BANKS,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g2_banking.nes,4d24d2f9a60ccd1b36e88d6732aae2961bdb94b02e6e828b500ff9993815ff1f,02 PRG MODE BIT SWAPS,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g2_banking.nes,4d24d2f9a60ccd1b36e88d6732aae2961bdb94b02e6e828b500ff9993815ff1f,03 PRG 5-BIT BANK WIDTH,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g2_banking.nes,4d24d2f9a60ccd1b36e88d6732aae2961bdb94b02e6e828b500ff9993815ff1f,04 PRG ALL 32 BANKS,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g2_banking.nes,4d24d2f9a60ccd1b36e88d6732aae2961bdb94b02e6e828b500ff9993815ff1f,05 CHR 1K MODE R0-R5 R8 R9,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g2_banking.nes,4d24d2f9a60ccd1b36e88d6732aae2961bdb94b02e6e828b500ff9993815ff1f,06 CHR 2K MODE PAIRS,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g2_banking.nes,4d24d2f9a60ccd1b36e88d6732aae2961bdb94b02e6e828b500ff9993815ff1f,07 CHR INVERSION BIT,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g2_banking.nes,4d24d2f9a60ccd1b36e88d6732aae2961bdb94b02e6e828b500ff9993815ff1f,08 CHR 8-BIT BANK WIDTH,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g2_banking.nes,4d24d2f9a60ccd1b36e88d6732aae2961bdb94b02e6e828b500ff9993815ff1f,09 CHR 2K ODD R0 R1 (A10),PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g2_banking.nes,4d24d2f9a60ccd1b36e88d6732aae2961bdb94b02e6e828b500ff9993815ff1f,0A R8 R9 ONLY WITH K=1,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g2_banking.nes,4d24d2f9a60ccd1b36e88d6732aae2961bdb94b02e6e828b500ff9993815ff1f,0B MODE BITS BY $8000 ALONE,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g2_banking.nes,4d24d2f9a60ccd1b36e88d6732aae2961bdb94b02e6e828b500ff9993815ff1f,"0C INDEX A-E, BIT 4 IGNORED",PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g2_banking.nes,4d24d2f9a60ccd1b36e88d6732aae2961bdb94b02e6e828b500ff9993815ff1f,0D MIRRORING $A000 BIT 0,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g2_banking.nes,4d24d2f9a60ccd1b36e88d6732aae2961bdb94b02e6e828b500ff9993815ff1f,0E $A001 NO VISIBLE EFFECT,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g3_bus.nes,4938282b0054aad9ef94c2909a552d13a0a556f7374cbedfb55623c400fae3aa,01 NO BUS CONFLICT,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g3_bus.nes,4938282b0054aad9ef94c2909a552d13a0a556f7374cbedfb55623c400fae3aa,02 READ-MODIFY-WRITE FINAL,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g3_bus.nes,4938282b0054aad9ef94c2909a552d13a0a556f7374cbedfb55623c400fae3aa,03 ALIASES A1-A12 DECODE,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g3_bus.nes,4938282b0054aad9ef94c2909a552d13a0a556f7374cbedfb55623c400fae3aa,"04 NO ROMSEL, NO REGISTER",PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g3_bus.nes,4938282b0054aad9ef94c2909a552d13a0a556f7374cbedfb55623c400fae3aa,05 READS DO NOT WRITE,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g3_bus.nes,4938282b0054aad9ef94c2909a552d13a0a556f7374cbedfb55623c400fae3aa,06 READS LEAVE IRQ ALONE,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g3_bus.nes,4938282b0054aad9ef94c2909a552d13a0a556f7374cbedfb55623c400fae3aa,07 OPEN BUS $4020/5000/6000,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g4_cpu_irq.nes,d46b25e0923c5ebd21ad7bec831fd94816a0b130978e8ef98f4e558529e2ab03,01 IRQ RELEASE AND DISABLE,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g4_cpu_irq.nes,d46b25e0923c5ebd21ad7bec831fd94816a0b130978e8ef98f4e558529e2ab03,02 FIRST EXPIRY SLOPE 4/L,FAIL,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g4_cpu_irq.nes,d46b25e0923c5ebd21ad7bec831fd94816a0b130978e8ef98f4e558529e2ab03,03 THRESHOLD REPEATABLE,DEPENDENT_SKIP,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g4_cpu_irq.nes,d46b25e0923c5ebd21ad7bec831fd94816a0b130978e8ef98f4e558529e2ab03,04 REPEAT PERIOD 4(L+1),DEPENDENT_SKIP,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g4_cpu_irq.nes,d46b25e0923c5ebd21ad7bec831fd94816a0b130978e8ef98f4e558529e2ab03,05 EXPIRY WHILE DISABLED,DEPENDENT_SKIP,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g4_cpu_irq.nes,d46b25e0923c5ebd21ad7bec831fd94816a0b130978e8ef98f4e558529e2ab03,06 E000+E001 KEEP COUNT,DEPENDENT_SKIP,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g4_cpu_irq.nes,d46b25e0923c5ebd21ad7bec831fd94816a0b130978e8ef98f4e558529e2ab03,"07 C001 RESTARTS, KEEPS IRQ",DEPENDENT_SKIP,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g4_cpu_irq.nes,d46b25e0923c5ebd21ad7bec831fd94816a0b130978e8ef98f4e558529e2ab03,08 LATCH TAKEN BY CYCLE 5,DEPENDENT_SKIP,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g4_cpu_irq.nes,d46b25e0923c5ebd21ad7bec831fd94816a0b130978e8ef98f4e558529e2ab03,09 C001 MODE SWITCH CANCELS,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g4_cpu_irq.nes,d46b25e0923c5ebd21ad7bec831fd94816a0b130978e8ef98f4e558529e2ab03,0A FIRST EXPIRY ABSOLUTE,DEPENDENT_SKIP,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g4_cpu_irq.nes,d46b25e0923c5ebd21ad7bec831fd94816a0b130978e8ef98f4e558529e2ab03,0B E001 IN EXPIRY CYCLE,FAIL,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g4_cpu_irq.nes,d46b25e0923c5ebd21ad7bec831fd94816a0b130978e8ef98f4e558529e2ab03,0C E000 IN EXPIRY CYCLE,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g4_cpu_irq.nes,d46b25e0923c5ebd21ad7bec831fd94816a0b130978e8ef98f4e558529e2ab03,"0D A12 TO CPU, FILTER LOW",FAIL,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g4_cpu_irq.nes,d46b25e0923c5ebd21ad7bec831fd94816a0b130978e8ef98f4e558529e2ab03,0E LATCH 0: ONE EXPIRY,FAIL,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g4_cpu_irq.nes,d46b25e0923c5ebd21ad7bec831fd94816a0b130978e8ef98f4e558529e2ab03,0F LATCH READ AT EXPIRY+3,FAIL,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g5_a12_irq.nes,e3ee69c9d489fcc7c82458b2a8a8e25f7285cf14576513edd73d3739ef4e2963,01 FIRST EXPIRY AT L+2,FAIL,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g5_a12_irq.nes,e3ee69c9d489fcc7c82458b2a8a8e25f7285cf14576513edd73d3739ef4e2963,"02 FIRST EXPIRY L=0, L=1",DEPENDENT_SKIP,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g5_a12_irq.nes,e3ee69c9d489fcc7c82458b2a8a8e25f7285cf14576513edd73d3739ef4e2963,03 REPEAT PERIOD L+1,DEPENDENT_SKIP,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g5_a12_irq.nes,e3ee69c9d489fcc7c82458b2a8a8e25f7285cf14576513edd73d3739ef4e2963,04 FILTER NEEDS 16 FALLS,DEPENDENT_SKIP,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g5_a12_irq.nes,e3ee69c9d489fcc7c82458b2a8a8e25f7285cf14576513edd73d3739ef4e2963,05 FILTER THRESHOLD,DEPENDENT_SKIP,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g5_a12_irq.nes,e3ee69c9d489fcc7c82458b2a8a8e25f7285cf14576513edd73d3739ef4e2963,06 C000 AT FIRST COUNT,DEPENDENT_SKIP,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g5_a12_irq.nes,e3ee69c9d489fcc7c82458b2a8a8e25f7285cf14576513edd73d3739ef4e2963,07 FILTER NOT FULL AT C001,DEPENDENT_SKIP,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g5_a12_irq.nes,e3ee69c9d489fcc7c82458b2a8a8e25f7285cf14576513edd73d3739ef4e2963,08 E000/E001 IN A12 MODE,DEPENDENT_SKIP,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g5_a12_irq.nes,e3ee69c9d489fcc7c82458b2a8a8e25f7285cf14576513edd73d3739ef4e2963,09 A12 TO CPU MODE,DEPENDENT_SKIP,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g5_a12_irq.nes,e3ee69c9d489fcc7c82458b2a8a8e25f7285cf14576513edd73d3739ef4e2963,0A CPU TO A12 MODE,DEPENDENT_SKIP,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g5_a12_irq.nes,e3ee69c9d489fcc7c82458b2a8a8e25f7285cf14576513edd73d3739ef4e2963,0B LATCH 0: ONE EXPIRY,DEPENDENT_SKIP,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g5_a12_irq.nes,e3ee69c9d489fcc7c82458b2a8a8e25f7285cf14576513edd73d3739ef4e2963,0C LATCH 1: EVERY 2ND PULSE,DEPENDENT_SKIP,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g6_raster.nes,01a6eab964f8e2f824bd4f296e5b6aa1c2d311f5da2d6dfd68cc5c695ccbd157,01 RASTER SPLIT DEMO,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g6_raster.nes,01a6eab964f8e2f824bd4f296e5b6aa1c2d311f5da2d6dfd68cc5c695ccbd157,02 SPRITE 0 HIT REFERENCE,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g6_raster.nes,01a6eab964f8e2f824bd4f296e5b6aa1c2d311f5da2d6dfd68cc5c695ccbd157,03 IRQ LINE FOLLOWS LATCH,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g6_raster.nes,01a6eab964f8e2f824bd4f296e5b6aa1c2d311f5da2d6dfd68cc5c695ccbd157,04 IRQ LINE OFFSET,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g6_raster.nes,01a6eab964f8e2f824bd4f296e5b6aa1c2d311f5da2d6dfd68cc5c695ccbd157,05 BG $1000: LINE L-1,FAIL,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g6_raster.nes,01a6eab964f8e2f824bd4f296e5b6aa1c2d311f5da2d6dfd68cc5c695ccbd157,06 8X16 SPRITES,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g6_raster.nes,01a6eab964f8e2f824bd4f296e5b6aa1c2d311f5da2d6dfd68cc5c695ccbd157,07 CHR INVERSION BIT,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g6_raster.nes,01a6eab964f8e2f824bd4f296e5b6aa1c2d311f5da2d6dfd68cc5c695ccbd157,08 NO A12 EDGE: NO IRQ,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g6_raster.nes,01a6eab964f8e2f824bd4f296e5b6aa1c2d311f5da2d6dfd68cc5c695ccbd157,09 REPEATED SPLITS,FAIL,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g6_raster.nes,01a6eab964f8e2f824bd4f296e5b6aa1c2d311f5da2d6dfd68cc5c695ccbd157,0A CPU-CYCLE SPLITS,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.
+RAMBO-1,g6_raster.nes,01a6eab964f8e2f824bd4f296e5b6aa1c2d311f5da2d6dfd68cc5c695ccbd157,0B BOTH TABLES AT $1000,PASS,PASS,Actual original guest terminal report and exact repeated group qualification.

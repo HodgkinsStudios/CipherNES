@@ -55,6 +55,7 @@ bool App::attachExtended(int slot,int choice){
 }
 void App::chooseExtended(int slot,int choice){
     if(tasMode!=TAS_IDLE||hasArcade()||isNsf()||ggMenuActive()){toast("PERIPHERAL SELECTION UNAVAILABLE");return;}
+    if(choice&&(fourScore()||(slot<2&&consoleModel()==2)||(slot>=2&&consoleModel()==1))){toast("Device incompatible with selected controller hardware");return;}
     auto options=extChoices(slot);if(std::find(options.begin(),options.end(),choice)==options.end())return;
     const int old=extChoice[slot];if(old==choice)return;
     const int mat=slot<2?portMat[slot]:0;const bool gun=slot<2&&portZapper[slot];
@@ -64,7 +65,7 @@ void App::chooseExtended(int slot,int choice){
         attachExtended(slot,old);syncExtendedOptions(slot);if(slot<2){if(gun)ciphernes_set_zapper_connected(core,slot,1);if(mat)ciphernes_set_power_pad_connected(core,mat>=3?2:slot,1);}
         toast("DEVICE CONFLICT - DISCONNECT OTHER PERIPHERAL");return;
     }
-    extChoice[slot]=choice;extOptions[slot]=0;syncExtendedOptions(slot);if((isExtPointer(choice)||choice>=11)&&!(isExtPointer(extChoice[extMouseSlot])||extChoice[extMouseSlot]>=11))extMouseSlot=slot;if(slot<2&&choice){portMat[slot]=0;portZapper[slot]=false;portConnected[slot]=true;}
+    extChoice[slot]=choice;extOptions[slot]=0;syncExtendedOptions(slot);if((isExtPointer(choice)||choice>=11)&&!(isExtPointer(extChoice[extMouseSlot])||extChoice[extMouseSlot]>=11))extMouseSlot=slot;if(slot<2&&choice){portMat[slot]=0;portZapper[slot]=false;portConnected[slot]=true;ciphernes_set_standard_pad_connected(core,slot,1);}
     if(choice==9||choice==10)extMotionX=extMotionY=0;
     clearRewindHistory();saveInputBindings();updateTasMenuState();
 }

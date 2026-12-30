@@ -96,3 +96,5 @@ Final portable O3/LTO build and integration results:
 | Documentation and compatibility register reconciliation | PASS |
 
 The PAL check also exercises reset and power commands in a nine-frame synthetic FM2. The firmware-dependent Game Genie test remains skipped without a supplied accepted image. No new commercial PAL/BK2 movie or full native regression sweep is claimed; earlier hardware/compatibility qualification remains historical. The development version remains 0.4.1, without a new release.
+
+The development source also supports [nondefault controller I/O and Four Score](CONTROLLER_HARDWARE.md) and [advanced virtual cartridge replacement](VIRTUAL_CARTRIDGE.md). These are not representable in the existing two-controller movie formats. TAS playback/recording reject incompatible topology and virtual replacement sessions rather than discarding inputs or silently reverting hardware. An ordinary cold load restores the supported timeline.

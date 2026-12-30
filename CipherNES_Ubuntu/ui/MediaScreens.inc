@@ -87,6 +87,16 @@ void App::drawMediaDialog(int w,int h){
     auto button=[&](SDL_Rect r,const std::string& v,bool danger=false,bool enabled=true){fillUi(sdl,renderer,r,danger?t.selected:pointInRect(mouseX,mouseY,r)?t.hover:t.field);borderUi(sdl,renderer,r,danger?t.accent:t.border);auto color=enabled?t.text:t.disabled;drawCenteredText(sdl,renderer,r.x+r.w/2,r.y+9,v,1,color.r,color.g,color.b);};
     if(mediaMode==1){auto p=media_ui::popup(mediaCtxX,mediaCtxY,w,h);fillUi(sdl,renderer,p,t.panel);borderUi(sdl,renderer,p,t.border);const char* labels[]={"Import game box image","Import cartridge image","Import title screen image","Import screenshots","Game details","Manage artwork","Toggle favourite"};for(int i=0;i<7;++i){SDL_Rect r{p.x+6,p.y+6+i*35,p.w-12,32};if(pointInRect(mouseX,mouseY,r)||mediaFocus==i)fillUi(sdl,renderer,r,t.hover);label(r.x+9,r.y+9,labels[i],1);}return;}
     sdl.SetRenderDrawColor(renderer,0,0,0,160);SDL_Rect shade{0,0,w,h};sdl.RenderFillRect(renderer,&shade);auto d=media_ui::dialog(w,h);fillUi(sdl,renderer,d,t.panel);borderUi(sdl,renderer,d,t.border);
+    if(mediaMode==5){
+        label(d.x+20,d.y+22,"Confirm virtual cartridge replacement",3);
+        label(d.x+20,d.y+65,"Target: "+input_ui::clip(mediaSwapName,d.w-40),2);
+        label(d.x+20,d.y+94,"SHA-256: "+mediaSwapHash.substr(0,24)+"...",1);
+        label(d.x+20,d.y+132,"Stable-power virtual operation only.",2);
+        label(d.x+20,d.y+164,"May finish the current RAM instruction.",2);
+        label(d.x+20,d.y+196,"States, rewind and TAS require a cold ROM reload.",1);
+        button(media_ui::modalButton(d,0,2),"Cancel");button(media_ui::modalButton(d,1,2),"Replace virtually",true);
+        borderUi(sdl,renderer,media_ui::modalButton(d,mediaFocus==1?1:0,2),t.accent);return;
+    }
     if(mediaMode==2||mediaMode==4){label(d.x+20,d.y+22,mediaMode==2?"Replace existing image?":"Remove this imported image?",3);label(d.x+20,d.y+70,std::string(desktop::mediaName(desktop::MediaKind(mediaKind))),2);label(d.x+20,d.y+105,"The original file on disk will not be changed.",2);
         button(media_ui::modalButton(d,0,2),"Cancel");button(media_ui::modalButton(d,1,2),mediaMode==2?"Replace":"Remove",true);borderUi(sdl,renderer,media_ui::modalButton(d,mediaFocus==1?1:0,2),t.accent);return;}
     auto kind=desktop::MediaKind(mediaKind);auto files=desktop::mediaFiles(mediaHash,kind);mediaIndex=std::clamp(mediaIndex,0,std::max(0,int(files.size())-1));
@@ -104,7 +114,13 @@ bool App::mediaDialogClick(int x,int y,int w,int h){
         else if(item==5){mediaMode=3;mediaKind=0;mediaIndex=0;}
         else if(item==6){if(!library.favourites.erase(mediaHash))library.favourites.insert(mediaHash);library.save();if(libraryFavourites)refreshLibraryFilter(true);}
         return true;}
-    auto d=media_ui::dialog(w,h);if(mediaMode==2||mediaMode==4){
+    auto d=media_ui::dialog(w,h);
+    if(mediaMode==5){
+        if(pointInRect(x,y,media_ui::modalButton(d,0,2))){mediaMode=0;mediaPendingPath.clear();mediaSwapName.clear();mediaSwapHash.clear();}
+        else if(pointInRect(x,y,media_ui::modalButton(d,1,2)))confirmVirtualSwap();
+        return true;
+    }
+    if(mediaMode==2||mediaMode==4){
         if(pointInRect(x,y,media_ui::modalButton(d,0,2))){mediaMode=mediaMode==4?3:0;mediaPendingPath.clear();}
         else if(pointInRect(x,y,media_ui::modalButton(d,1,2))){if(mediaMode==2){importMediaPath(mediaHash,desktop::MediaKind(mediaKind),mediaPendingPath,true);mediaPendingPath.clear();mediaMode=0;}else{if(!artPackBusy&&desktop::removeMedia(mediaHash,desktop::MediaKind(mediaKind),mediaIndex)){clearArtwork();toast("Artwork removed");}else toast("Artwork removal failed");mediaMode=3;mediaFocus=0;}}
         return true;}
@@ -117,10 +133,10 @@ bool App::mediaDialogClick(int x,int y,int w,int h){
 }
 bool App::mediaDialogKey(const SDL_KeyboardEvent& e){
     if(!mediaMode)return false;auto k=e.keysym.scancode;uiDirty=true;
-    if(k==SDL_SCANCODE_ESCAPE){mediaMode=mediaMode==4?3:0;mediaPendingPath.clear();return true;}
+    if(k==SDL_SCANCODE_ESCAPE){mediaMode=mediaMode==4?3:0;mediaPendingPath.clear();mediaSwapName.clear();mediaSwapHash.clear();return true;}
     if(mediaMode==1){if(k==SDL_SCANCODE_DOWN||k==SDL_SCANCODE_UP||k==SDL_SCANCODE_TAB)mediaFocus=(mediaFocus+(k==SDL_SCANCODE_UP?6:1))%7;
         else if(k==SDL_SCANCODE_RETURN){int w=0,h=0;uiDimensions(w,h);auto r=media_ui::popup(mediaCtxX,mediaCtxY,w,h);mediaDialogClick(r.x+12,r.y+15+mediaFocus*35,w,h);}return true;}
-    if(mediaMode==2||mediaMode==4){if(k==SDL_SCANCODE_TAB||k==SDL_SCANCODE_LEFT||k==SDL_SCANCODE_RIGHT)mediaFocus=1-(mediaFocus==1?1:0);
+    if(mediaMode==2||mediaMode==4||mediaMode==5){if(k==SDL_SCANCODE_TAB||k==SDL_SCANCODE_LEFT||k==SDL_SCANCODE_RIGHT)mediaFocus=1-(mediaFocus==1?1:0);
         else if(k==SDL_SCANCODE_RETURN){int w=0,h=0;uiDimensions(w,h);auto r=media_ui::modalButton(media_ui::dialog(w,h),mediaFocus==1?1:0,2);mediaDialogClick(r.x+5,r.y+5,w,h);}return true;}
     if(mediaMode==3){
         if(k==SDL_SCANCODE_TAB){mediaFocus=(mediaFocus+((e.keysym.mod&(KMOD_LSHIFT|KMOD_RSHIFT))?9:1))%10;return true;}

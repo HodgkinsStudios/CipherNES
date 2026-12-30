@@ -14,6 +14,11 @@
 // timing are still subject to hardware validation.
 class Mapper005 final : public Mapper {
 public:
+    // Physical motherboard CIRAM transfer only at the explicitly approved
+    // virtual cartridge boundary. Existing cold-load/state paths unchanged.
+    void exportMotherboardCiram(uint8_t* out) const {for(unsigned i=0;i<2048;++i)out[i]=ciram[i/1024][i%1024];}
+    void importMotherboardCiram(const uint8_t* in) {for(unsigned i=0;i<2048;++i)ciram[i/1024][i%1024]=in[i];}
+
     uint32_t capabilities() const override {
         return MAPPER_CAP_CPU_DIRECT
              | MAPPER_CAP_CPU_OBSERVE

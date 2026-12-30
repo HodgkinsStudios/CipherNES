@@ -2,6 +2,14 @@
 
 ## v0.4.1 — December 29, 2026 (source only)
 
+### Extended diagnostic and hardware source update
+
+- Correct NSF2 optional metadata termination, explicit NES2 absent WRAM and banked CHR RAM geometry, and measured RAMBO-1 bank/IRQ behavior across mappers 64 and 158. Correct VRC7 digital test-register controls without asserting full physical OPLL fidelity.
+- Add cold-selectable NES-101/HVC-001 controller I/O, Four Score four-player mapping, digital Famicom microphone and physical empty-port behavior. Preserve existing default state layout; nondefault controller state v34 and RAMBO-1 v33 require matching topology. See [controller hardware](CONTROLLER_HARDWARE.md).
+- Add explicitly confirmed, virtual-only RAM-resident cartridge replacement for supported diagnostic workflows, with an ephemeral timeline and clear state/movie restrictions. See [virtual replacement](VIRTUAL_CARTRIDGE.md).
+- Qualified 189/189 configured native regressions, actual dual 147/147 AccuracyCoin, 65/65 RAMBO-1 guest checks and 34/35 geometry fixtures; [current diagnostic results](NEW_TEST_PROGRESS.md) distinguish 145 configurations, six additional supported configurations and unqualified timing, acoustic and alternate-revision cases. No new ROM compatibility sweep.
+- Source-development update only; version 0.4.1 unchanged, no tag or package.
+
 ### FM2 playback synchronization fix
 
 - Consume the neutral FCEUX power-on lead row in FM2 text/binary imports and step subsequent inputs at the next CPU-aligned vblank boundary. Keep native CI, BK2, normal gameplay, physical PPU behavior and save-state format unchanged. Reject unsupported active lead rows instead of losing input. See [TAS movie playback](TAS_PLAYBACK.md) for verification and limitations.

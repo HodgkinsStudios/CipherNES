@@ -113,6 +113,19 @@ public:
     uint16_t bungTrainerInit() const { return bungInit; }
     void installBungCpuTrainer(uint8_t* cpuRam, size_t size) const;
     void flushSave();
+    // Use the existing persistence path and refuse a virtual replacement if
+    // a known dirty battery/shared backing could not be persisted.
+    bool flushForVirtualSwap();
+    // Returns true if the active board representation holds the motherboard
+    // CIRAM instead of the ordinary PPU backing. Board-owned ExRAM/CHR-RAM
+    // and external four-screen memories are not copied between cartridges.
+    bool exportMotherboardCiram(uint8_t* out) const;
+    bool importMotherboardCiram(const uint8_t* in);
+
+    bool sharesSaveBacking(const Cartridge& other) const {
+        return (!saveFilePath.empty() && saveFilePath==other.saveFilePath) ||
+               (!sharedSaveFilePath.empty() && sharedSaveFilePath==other.sharedSaveFilePath);
+    }
     bool queueDatachBarcode(const std::string& digits);
     bool setKaraokeInput(uint8_t pressed, bool level);
 

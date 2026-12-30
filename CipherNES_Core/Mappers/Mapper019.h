@@ -8,6 +8,11 @@
 // synthesis. NES 2.0 submappers 1/2 lack expansion audio.
 class Mapper019 final : public Mapper {
 public:
+    // Physical motherboard CIRAM transfer only at the explicitly approved
+    // virtual cartridge boundary. Existing cold-load/state paths unchanged.
+    void exportMotherboardCiram(uint8_t* out) const {for(unsigned i=0;i<2048;++i)out[i]=ciram[i];}
+    void importMotherboardCiram(const uint8_t* in) {for(unsigned i=0;i<2048;++i)ciram[i]=in[i];}
+
     // Internal compatibility selector; never a NES 2.0 submapper.
     static constexpr uint8_t LegacyFixedVerticalNametables = 0x80;
     Mapper019(uint16_t prgBanks, uint16_t chrBanks, uint8_t submapper = 0, bool externalRamPresent = true);

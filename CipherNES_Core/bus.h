@@ -12,6 +12,7 @@
 #include "Zapper.h"
 #include "Vaus.h"
 #include "ExtendedInput.h"
+#include "ControllerHardware.h"
 #include "PowerPad.h"
 #include "vs_dual_link.h"
 
@@ -62,6 +63,7 @@ struct Bus {
     std::array<uint8_t, 2> controllerShiftDelay{};
     bool controllerStrobe = false;
     bool controllerStrobed = false;
+    ciphernes_controller::Hardware controllerHardware;
     // External Vs. cabinet input levels, supplied by the host. Like physical
     // switches, they survive console reset/state restoration, but a new
     // cartridge session starts with all lines inactive.
@@ -169,16 +171,18 @@ public:
     bool extendedFrontConnected(unsigned port) const {return extendedInputs.device[port].kind!=ciphernes_peripheral::None;}
     bool extendedDeviceAllowed(unsigned slot, ciphernes_peripheral::Kind kind) const;
     bool extendedConnectionsValid() const;
+    bool controllerHardwareAllowed(const ciphernes_controller::Hardware&) const;
     bool hasVaus(unsigned port) const { return !genieMenu && (vaus[port].connected || (vaus[2].connected && (port==1 || extendedInputs.chainMode==2))); }
     uint8_t controllerPortValue(unsigned port, uint8_t openBus) const;
     uint8_t controllerPins(unsigned port) const {
         if (genieMenu) return ((controllerStrobe ? controller[port] : controllerState[port]) >> 7) & 1;
+        if(controllerHardware.fourScore) return controllerHardware.serial(port,controllerStrobe,controller[port]);
         uint8_t result;
         if (powerPads[port].connected) result=powerPads[port].read(controllerStrobe);
         else if (vaus[port].connected) result=uint8_t((vaus[port].trigger?8:0)|(vaus[port].serial()?16:0));
         else if (zappers[port].connected) result=zappers[port].read(systemClockCounter);
         else if (extendedFrontConnected(port)) result=uint8_t(extendedInputs.front(port) | (port==1 ? familyKeyboard.read() : 0));
-        else result=uint8_t(((controllerStrobe ? controller[port] : controllerState[port]) & 0x80 ? 1 : 0)
+        else result=uint8_t((controllerHardware.padConnected(port) && ((controllerStrobe ? controller[port] : controllerState[port]) & 0x80) ? 1 : 0)
             | (port == 1 ? familyKeyboard.read() : 0));
         if (port==0 && familyKeyboard.connected) result|=familyTape.read((familyKeyboard.output&4)!=0);
         if (port==1 && familyTrainer.connected) result|=familyTrainer.read();

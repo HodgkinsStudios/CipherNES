@@ -10,6 +10,8 @@
 | [Cipher design system](CIPHER_DESIGN_SYSTEM.md) | Official shared colour tokens and interface guidelines |
 | [Desktop workspace](UI_OVERHAUL_PROGRESS.md) | Desktop interface, feature scope and release qualification |
 | [Video enhancements](VIDEO_ENHANCEMENTS.md) | Custom RGB palettes, optional sprite-limit removal and native-output boundaries |
+| [Virtual cartridge replacement](VIRTUAL_CARTRIDGE.md) | Advanced RAM-resident diagnostic sessions and state/movie restrictions |
+| [Home-console controller I/O](CONTROLLER_HARDWARE.md) | NES-001, NES-101, HVC-001, Four Score, Famicom microphone and state/movie boundaries |
 | [TAS movie playback](TAS_PLAYBACK.md) | CI, FM2 and BK2 input replay, FM2 synchronization, controls and restrictions |
 | [Extended input](EXTENDED_INPUT.md) | Controller and mouse types, host settings, and device limitations |
 | [Karaoke Studio](KARAOKE_STUDIO.md) | Mapper 188 input and CHR RAM verification |
@@ -19,7 +21,9 @@
 | [Game Genie](GAME_GENIE.md) | Firmware import and cheats |
 | [Architecture](ARCHITECTURE.md) | Core and cartridge implementation |
 | [Accuracy](ACCURACY.md) | Hardware diagnostics and reproduction |
-| [Extended diagnostic baseline](NEW_TEST_BASELINE.md) | New test file identities, scoped results, hardware dependencies and unresolved timing cases |
+| [Extended diagnostic baseline](NEW_TEST_BASELINE.md) | Immutable initial file, subtest and configuration observations |
+| [Current extended diagnostic results](NEW_TEST_PROGRESS.md) | Targeted v0.4.1 fixes, actual results and remaining hardware/measurement scope |
+| [Current filename/hash register](NEW_TEST_CURRENT_FILES.csv) | Exact 145 baseline configurations plus six separately qualified hardware configurations |
 | [Compatibility](COMPATIBILITY.md) | All 15,903 unique identities, including 7 currently unverified, and methodology |
 | [Remaining startup cases](REMAINING_STARTUP.md) | 149 unresolved (33 historical, 116 expanded sweep); 641 proven defective; 162 hardware-incompatible |
 | [Dump quality](DUMP_QUALITY.md) | Independent filename labels and verdicts |

@@ -2,6 +2,10 @@
 
 The source contains **243 mapper-number factory paths**, up from 189 in v0.4.0 (including the separate FDS path). This is not a claim of complete submapper, PCB, timing or all-game support. Every path is constrained by its image geometry and declared or exactly identified board. Some identifiers require exact default-off metadata/profile selection; mapper 256 is a separate optional OneBus/VT mode, not a standard NES motherboard feature. Mapper 284 (DripGame) and specialized devices remain incomplete. For actual compatibility consult the [per-image evidence](COMPATIBILITY_FOLLOWUP_RESULTS.csv) and [hardware boundaries](SPECIALIZED_HARDWARE_ROADMAP.md).
 
+## Current development qualification
+
+The mapper-number factory count is unchanged in this development update. Actual diagnostic follow-ups correct NES 2.0 mapper 118 absent WRAM, explicit banked 32 KiB CHR RAM for mapper 11 and mapper 78.3, measured RAMBO-1 banking and IRQ behavior in mappers 64/158 (65/65 guest checks), and VRC7 test-register digital controls (mapper 85). Mapper 158 retains its distinct CIRAM wiring. These are targeted board and diagnostic results, not new sweeping compatibility verdicts or claims of complete physical/audio equivalence. NROM's fixed 8 KiB CHR aperture remains a deliberate rejection for the unsupported 32 KiB unbanked fixture. [Current results and exact files](NEW_TEST_PROGRESS.md).
+
 ## Newly registered identifiers (54)
 
 27, 29, 30, 31, 63, 104, 116, 126, 134, 143, 148, 154, 156, 175, 178, 186, 212, 213, 214, 217, 218, 219, 221, 236, 256, 259, 260, 261, 265, 268, 281, 283, 285, 286, 287, 289, 290, 291, 299, 300, 314, 319, 329, 331, 348, 355, 366, 369, 400, 520, 528, 547, 555, 3870

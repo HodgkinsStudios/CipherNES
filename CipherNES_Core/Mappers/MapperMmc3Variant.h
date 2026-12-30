@@ -10,7 +10,7 @@
 // mixes CHR ROM with CHR RAM, or repurposes CHR A17 for nametable selection.
 class MapperMmc3Variant final : public Mapper {
 public:
-    MapperMmc3Variant(uint16_t prgBanks16k, uint16_t chrBanks8k, uint16_t mapperNumber, bool explicitF003 = false);
+    MapperMmc3Variant(uint16_t prgBanks16k, uint16_t chrBanks8k, uint16_t mapperNumber, bool explicitF003 = false, uint32_t ramBytes = 8192);
     uint32_t capabilities() const override;
     void reset() override;
     void reset(bool hardReset) override;

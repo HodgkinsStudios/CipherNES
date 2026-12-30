@@ -18,39 +18,50 @@ uint16_t Mapper064::chrBankCount1k() const {
 }
 
 void Mapper064::reset() {
-    bankSelect = 0;
-    regSelect = 0;
-    chrInvert = false;
-    prgMode = false;
-    chr1kMode = false;
+    // Cold chip cells observed on the characterized Tengen RAMBO-1.
+    // All PRG banks are $1F, CHR is 1 KiB bank zero, RF is selected.
+    bankSelect = 0xef;
+    regSelect = 0x0f;
+    chrInvert = true;
+    prgMode = true;
+    chr1kMode = true;
     std::memset(reg, 0, sizeof(reg));
+    reg[6] = reg[7] = reg[15] = 0x1f;
 
-    mirrorMode = 0xFF;
+    mirrorMode = 1;
     ciram.fill(0);
     std::memset(ntPage, 0, sizeof(ntPage));
 
-    irqLatch = 0;
+    irqLatch = 0xff;
     irqCounter = 0;
-    irqReload = false;
+    irqReload = true;
     irqEnabled = false;
-    irqActive = false;
-    irqCycleMode = false;
+    irqActive = true;
+    irqCycleMode = true;
     cpuPrescaler = 0;
     irqDelay = 0;
     a12Previous = false;
     a12LowDots = 0;
-
+    a12Filter = 2; // deterministic long-power-off approximation; measured 2–5.
+    cpuStage = CpuStage::Expiry;
+    cpuTicks = 1018;
+    cpuRestart = false;
     updateBanks();
+}
+
+void Mapper064::reset(bool hardReset) {
+    // The chip has no console RESET input. A warm reset preserves all cells.
+    if (hardReset) reset();
 }
 
 void Mapper064::updateBanks() {
     // --- PRG banks (8KB)
     const uint8_t prgCount = std::max<uint8_t>(1, prgBankCount8k());
-    const uint8_t last = uint8_t(prgCount - 1);
+    const uint8_t last = uint8_t(0x1fu % prgCount);
 
-    const uint8_t r6 = uint8_t(reg[0x6] % prgCount);
-    const uint8_t r7 = uint8_t(reg[0x7] % prgCount);
-    const uint8_t rF = uint8_t(reg[0xF] % prgCount);
+    const uint8_t r6 = uint8_t((reg[0x6] & 0x1f) % prgCount);
+    const uint8_t r7 = uint8_t((reg[0x7] & 0x1f) % prgCount);
+    const uint8_t rF = uint8_t((reg[0xF] & 0x1f) % prgCount);
 
     if (!prgMode) {
         prgBank[0] = r6;
@@ -186,8 +197,12 @@ bool Mapper064::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
             chr1kMode = (data & 0x20) != 0;
             updateBanks();
         } else {
-            // Only known registers are updated; others ignored.
-            reg[regSelect] = data;
+            // The measured PRG latch is five bits. Unwired indices A–E
+            // have no observable effect; eight CHR latches retain all bits.
+            if (regSelect == 6 || regSelect == 7 || regSelect == 15)
+                reg[regSelect] = data & 0x1f;
+            else if (regSelect < 6 || regSelect == 8 || regSelect == 9)
+                reg[regSelect] = data;
             updateBanks();
         }
         return true;
@@ -207,11 +222,25 @@ bool Mapper064::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
         if ((addr & 0x0001) == 0) {
             irqLatch = data;
         } else {
-            // Mode select + reload request
-            irqCycleMode = (data & 0x01) != 0;
+            // Restart counter, not /IRQ. If the A12 filter is full the
+            // next qualified high sample is swallowed; CPU mode samples
+            // its latch at +5 M2, or +1 on an early A12->CPU transition.
+            const bool cpuMode = (data & 1u) != 0;
+            const bool early = cpuMode && !irqCycleMode && a12Filter < 16;
+            irqCycleMode = cpuMode;
+            irqDelay = 0;
             irqReload = true;
             irqCounter = 0;
-            cpuPrescaler = 0;
+            if (cpuMode) {
+                cpuStage = CpuStage::Capture;
+                cpuTicks = early ? 1 : 5;
+                cpuRestart = true; // the write's own M2 fall is time zero
+            } else {
+                cpuStage = CpuStage::Hold;
+                cpuTicks = 0;
+                cpuRestart = false;
+                if (a12Filter == 16) a12Filter = 17;
+            }
         }
         return true;
     }
@@ -220,7 +249,6 @@ bool Mapper064::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
         if ((addr & 0x0001) == 0) {
             irqEnabled = false;
             irqActive = false;
-            irqDelay = 0;
         } else {
             irqEnabled = true;
         }
@@ -252,58 +280,69 @@ bool Mapper064::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t /*data*
 }
 
 void Mapper064::clockIrqCounter() {
-    // RAMBO-1 differs from MMC3: an explicit $C001 reload gives an odd
-    // latch value (nonzero latches OR 1), followed by conventional 0/reload
-    // or decrement clocks. The IRQ is delayed on the CPU/M2 domain.
+    // Reload on the first counted edge after C001, including zero latch.
+    // Subsequent automatic zero reloads never assert; a nonzero latch
+    // resumes the ordinary decrement-to-zero behavior.
     if (irqReload) {
-        irqCounter = uint8_t(irqLatch | (irqLatch ? 1u : 0u));
-        irqReload = false;
-    } else if (irqCounter == 0) {
         irqCounter = irqLatch;
-    } else {
-        --irqCounter;
-    }
-    if (irqCounter == 0 && irqEnabled && !irqActive && !irqDelay) {
-        // RAMBO-1 /IRQ is delayed to the M2 domain: two falling edges
-        // after PPU A12 in scanline mode, one after the CPU-prescaled
-        // counter event in cycle mode.  These are not interchangeable.
-        irqDelay = irqCycleMode ? 1u : 2u;
-    }
+        irqReload = false;
+        if (!irqCounter) irqDelay = 1;
+    } else if (irqCounter) {
+        if (--irqCounter == 0) irqDelay = 1;
+    } else irqCounter = irqLatch;
 }
 
 void Mapper064::ppuAddressBus(uint16_t addr) {
-    // Sample the real PPU bus each dot, not a synthetic once-per-scanline
-    // callback. Ignore closely-spaced rises when A12 has not been held low
-    // for approximately three CPU cycles (8 PPU dots).
-    const bool high = (addr & 0x1000u) != 0;
-    if (!high) {
-        if (a12LowDots != 255u) ++a12LowDots;
-    } else {
-        if (!a12Previous && a12LowDots >= 8u && !irqCycleMode)
-            clockIrqCounter();
-        a12LowDots = 0;
-    }
-    a12Previous = high;
+    // Retain only the actual current address level. This chip samples it
+    // at M2 falling edges; glitches between samples cannot clock it.
+    a12Previous = (addr & 0x1000u) != 0;
 }
 
 void Mapper064::scanline() {
-    // Do not double-clock the counter: PPU address sampling owns scanline IRQs.
+    // Physical address-line sampling owns the counter.
 }
 
 void Mapper064::cpuClock() {
-    if (irqDelay) {
-        --irqDelay;
-        if (!irqDelay && irqEnabled) irqActive = true;
-    }
+    // A12 IRQ is asserted at the fall AFTER the counting fall. E000/E001
+    // writes in that cycle are already visible; a disabled expiry is lost.
+    if (irqDelay && --irqDelay == 0 && irqEnabled) irqActive = true;
+    if (a12Previous) {
+        if (a12Filter == 16 && !irqCycleMode) clockIrqCounter();
+        a12Filter = 0;
+    } else if (a12Filter < 16) ++a12Filter;
     if (!irqCycleMode) return;
-    if (++cpuPrescaler < 4u) return;
-    cpuPrescaler = 0;
-    clockIrqCounter();
+    if (cpuRestart) { cpuRestart = false; return; }
+    if (cpuStage == CpuStage::Hold || !cpuTicks || --cpuTicks) return;
+    switch (cpuStage) {
+        case CpuStage::Capture:
+            // The first load's expiry is one plus four times latch later.
+            cpuTicks = uint16_t(4u * irqLatch + 1u);
+            cpuStage = CpuStage::Expiry;
+            break;
+        case CpuStage::Expiry:
+            if (irqEnabled) irqActive = true;
+            cpuTicks = 3;
+            cpuStage = CpuStage::Reload;
+            break;
+        case CpuStage::Reload:
+            // Latch read is three M2 after each expiry. Zero disables
+            // repeating expiration until a later reload sees nonzero.
+            if (irqLatch) {
+                cpuTicks = uint16_t(4u * irqLatch + 1u);
+                cpuStage = CpuStage::Expiry;
+            } else cpuTicks = 4;
+            break;
+        case CpuStage::Hold:
+            break;
+    }
 }
 
 // Exact mutable registers and IRQ state; constant ROM geometry is not serialized.
 void Mapper064::saveState(std::vector<uint8_t>& out) const {
     using namespace ciphernes_state;
+    // Marker cannot collide with a valid old prefix: regSelect <= 15.
+    write_u8(out, 0xffu);
+    write_u8(out, 0xfeu);
     write_u8(out, bankSelect);
     write_u8(out, regSelect);
     write_bool(out, chrInvert);
@@ -322,8 +361,12 @@ void Mapper064::saveState(std::vector<uint8_t>& out) const {
     write_bool(out, a12Previous);
     write_u8(out, a12LowDots);
     if (variant158) write_bytes(out, ciram.data(), ciram.size());
+    write_u8(out, uint8_t(cpuStage));
+    write_u16(out, cpuTicks);
+    write_bool(out, cpuRestart);
+    write_u8(out, a12Filter);
 }
-bool Mapper064::loadState(const uint8_t*& p, const uint8_t* end) {
+bool Mapper064::loadCommon(const uint8_t*& p, const uint8_t* end) {
     using namespace ciphernes_state;
     if (!read_u8(p, end, bankSelect)) return false;
     if (!read_u8(p, end, regSelect)) return false;
@@ -342,8 +385,32 @@ bool Mapper064::loadState(const uint8_t*& p, const uint8_t* end) {
     if (!read_u8(p, end, irqDelay)) return false;
     if (!read_bool(p, end, a12Previous)) return false;
     if (!read_u8(p, end, a12LowDots)) return false;
-    if (cpuPrescaler >= 4 || irqDelay > 2) return false;
+    if (regSelect > 15 || cpuPrescaler >= 4 || irqDelay > 2) return false;
     if (variant158 && !read_bytes(p, end, ciram.data(), ciram.size())) return false;
     updateBanks();
+    return true;
+}
+bool Mapper064::loadState(const uint8_t*& p,const uint8_t* end) {
+    using namespace ciphernes_state;
+    if (size_t(end-p)<2 || p[0]!=0xffu || p[1]!=0xfeu) return loadLegacyState(p,end);
+    p+=2;
+    uint8_t stage=0;
+    if (!loadCommon(p,end) || !read_u8(p,end,stage) || stage>uint8_t(CpuStage::Reload) ||
+        !read_u16(p,end,cpuTicks) || cpuTicks>1025 ||
+        !read_bool(p,end,cpuRestart) || !read_u8(p,end,a12Filter) || a12Filter>17 ||
+        irqDelay>1) return false;
+    cpuStage=CpuStage(stage);
+    return true;
+}
+bool Mapper064::loadLegacyState(const uint8_t*& p,const uint8_t* end) {
+    if (!loadCommon(p,end)) return false;
+    // Older states do not contain an M2 filter or exact latch capture phase.
+    // Preserve visible banks/latches and IRQ level, migrate to the nearest
+    // deterministic countdown; exact cross-model cycle replay is not implied.
+    a12Filter=uint8_t(std::min<unsigned>(16,a12LowDots/3));
+    irqDelay=uint8_t(std::min<unsigned>(irqDelay,1));
+    cpuRestart=false;
+    cpuStage=irqCycleMode ? (irqReload ? CpuStage::Capture : CpuStage::Expiry) : CpuStage::Hold;
+    cpuTicks=irqCycleMode ? uint16_t(irqReload ? 4u-cpuPrescaler : 4u*irqCounter + 4u-cpuPrescaler) : 0;
     return true;
 }

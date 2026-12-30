@@ -8,10 +8,16 @@
 // MMC3-like with extra CHR registers and an optional CPU-cycle IRQ mode.
 class Mapper064 final : public Mapper {
 public:
+    // Physical motherboard CIRAM transfer only at the explicitly approved
+    // virtual cartridge boundary. Existing cold-load/state paths unchanged.
+    void exportMotherboardCiram(uint8_t* out) const {for(unsigned i=0;i<2048;++i)out[i]=ciram[i];}
+    void importMotherboardCiram(const uint8_t* in) {for(unsigned i=0;i<2048;++i)ciram[i]=in[i];}
+
     uint32_t capabilities() const override { return (variant158 ? MAPPER_CAP_NAMETABLE : MAPPER_CAP_MIRRORING) | MAPPER_CAP_IRQ | MAPPER_CAP_PPU_ADDRESS_BUS; }
     Mapper064(uint8_t prgBanks, uint8_t chrBanks, bool variant158 = false);
 
     void reset() override;
+    void reset(bool hardReset) override;
 
     bool cpuMapRead(uint16_t addr, uint32_t& mappedAddr) override;
     bool cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) override;
@@ -31,9 +37,10 @@ public:
     bool usesCpuClock() const override { return true; }
     void cpuClock() override;
 
-    uint32_t saveStateVersion() const override { return variant158 ? 1u : 3u; }
+    uint32_t saveStateVersion() const override { return 4u; }
     void saveState(std::vector<uint8_t>& out) const override;
     bool loadState(const uint8_t*& p, const uint8_t* end) override;
+    bool loadLegacyState(const uint8_t*& p, const uint8_t* end);
 
 private:
     const bool variant158;
@@ -77,5 +84,13 @@ private:
     uint16_t chrBankCount1k() const;
 
     void updateBanks();
+    // Explicit M2 intervals, not PPU-dot approximations. Countdown stages
+    // represent latch sampling, an expiry, or post-expiry reload.
+    enum class CpuStage : uint8_t { Hold, Capture, Expiry, Reload };
+    CpuStage cpuStage = CpuStage::Expiry;
+    uint16_t cpuTicks = 1018;
+    bool cpuRestart = false;
+    uint8_t a12Filter = 0;
     void clockIrqCounter();
+    bool loadCommon(const uint8_t*& p, const uint8_t* end);
 };

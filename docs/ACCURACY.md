@@ -46,7 +46,7 @@ After the custom palette and sprite-limit source changes, the configured CP007 n
 
 ## Extended diagnostic baseline — December 2026
 
-A separate [filename-searchable diagnostic baseline](NEW_TEST_BASELINE.md) records tests on the unchanged v0.4.1 development source, including RAMBO-1, cycle-position PPU tests, mapper board checks, controllers and NSF diagnostics. Its explicit file, subtest and unavailable-configuration counts are not combined with the historical register or the AccuracyCoin result.
+A separate [filename-searchable diagnostic baseline](NEW_TEST_BASELINE.md) records tests on the unchanged v0.4.1 development source, including RAMBO-1, cycle-position PPU tests, mapper board checks, controllers and NSF diagnostics. [Current development follow-ups](NEW_TEST_PROGRESS.md) report 189/189 configured native regressions, actual dual 147/147 AccuracyCoin, 65/65 RAMBO-1 guest checks, 34/35 geometry fixtures and separately scoped controller, virtual replacement and digital expansion-audio diagnostics. The [current filename/hash register](NEW_TEST_CURRENT_FILES.csv) preserves the fixed 145 configurations and six additional hardware configurations; phase-specific, analog and revision-dependent results remain explicitly unqualified. These counts are not combined with the historical register or the AccuracyCoin result.
 
 ## Verification scope
 

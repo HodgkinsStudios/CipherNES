@@ -61,6 +61,12 @@ struct CPU6502 {
     // True when the CPU is ready to start a new instruction (i.e. no remaining
     // cycles for the current instruction/interrupt).
     bool complete() const { return cycles == 0; }
+    // Virtual laboratory replacement is possible only at an ordinary RAM
+    // instruction boundary, not at a JAM or pending interrupt-vector fetch.
+    bool virtualSwapRamExecution() const {
+        return PC < 0x2000u && cycles != JammedCycles && !interruptArmed &&
+               !nmiPending && !(irqPending && !(P & I));
+    }
 
     // Execute one instruction or tick the JAM bus. Returns -1 on bus null.
     int step();

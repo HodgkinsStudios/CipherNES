@@ -78,6 +78,12 @@ public:
     // Exposed OAM for DMA
     std::array<uint8_t, 256> oam{};
 
+    // The ordinary PPU storage holds the console's two physical CIRAM pages.
+    // Boards with separately represented CIRAM transfer these exact bytes at
+    // a virtual cartridge boundary, never by copying rendered pixels.
+    void exportMotherboardCiram(uint8_t* out) const {for(unsigned i=0;i<2048;++i)out[i]=tbl_name[i/1024][i%1024];}
+    void importMotherboardCiram(const uint8_t* in) {for(unsigned i=0;i<2048;++i)tbl_name[i/1024][i%1024]=in[i];}
+
     // Save-state support
     void saveState(std::vector<uint8_t>& out) const;
     bool loadState(const uint8_t*& p, const uint8_t* end);

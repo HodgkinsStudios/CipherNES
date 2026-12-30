@@ -35,7 +35,7 @@ void App::closeSidebar(){
 void App::sidebarSelect(int i){
     using namespace sidebar_ui;if(i<0||i>=count)return;
     const auto& d=destinations[i];
-    if((i==3&&!isNsf())||((i==4||i==5||i==6)&&(!romLoaded||isNsf()))||(i==6&&ggMenuActive())||(i==13&&!hasArcade()))return;
+    if((i==3&&!isNsf())||(i==4&&isNsf())||((i==5||i==6)&&(!romLoaded||isNsf()))||(i==6&&(ggMenuActive()||virtualSwapActive()))||(i==13&&!hasArcade()))return;
     closeSidebar();pageActionFocus=-1;speedEdit=false;
     if(d.command)dispatchCommand(d.command);else openPage(d.view);
 }
@@ -74,7 +74,7 @@ void App::drawSidebar(int w,int h,bool controls){
         int per=visibleRows(h);sidebarScroll=std::clamp(sidebarScroll,0,std::max(0,count-per));
         for(int n=0;n<per&&n+sidebarScroll<count;++n){
             int i=n+sidebarScroll;auto r=nav(n);auto& d=destinations[i];
-            bool enabled=!((i==3&&!isNsf())||((i==4||i==5||i==6)&&(!romLoaded||isNsf()))||(i==6&&ggMenuActive())||(i==13&&!hasArcade()));
+            bool enabled=!((i==3&&!isNsf())||(i==4&&isNsf())||((i==5||i==6)&&(!romLoaded||isNsf()))||(i==6&&(ggMenuActive()||virtualSwapActive()))||(i==13&&!hasArcade()));
             bool selected=screenMode==d.view&&(i!=3||isNsf());selected|=i==1&&screenMode==SCREEN_LIBRARY_DETAIL;selected|=i==9&&(screenMode==SCREEN_INPUT_SETUP);selected|=i==10&&(screenMode==SCREEN_CHEATS||screenMode==SCREEN_GAME_GENIE);
             if(selected||pointInRect(mouseX,mouseY,r))fillUi(sdl,renderer,r,selected?t.selected:t.hover);
             if(selected)fillUi(sdl,renderer,{r.x,r.y,3,r.h},t.accent);

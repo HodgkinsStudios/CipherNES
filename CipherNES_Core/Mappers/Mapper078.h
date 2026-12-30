@@ -6,8 +6,8 @@
 class Mapper078 final : public Mapper {
 public:
     enum class Wiring : uint8_t { LegacyUnspecified, SingleScreen, HorizontalVertical };
-    Mapper078(uint8_t prgBanks, uint8_t chrBanks, Wiring wiring = Wiring::LegacyUnspecified)
-        : Mapper(prgBanks, chrBanks), wiring(wiring) { reset(); }
+    Mapper078(uint8_t prgBanks, uint8_t chrBanks, Wiring wiring = Wiring::LegacyUnspecified, uint32_t chrRamBytes = 8192)
+        : Mapper(prgBanks, chrBanks), wiring(wiring), chrRamBytes(chrRamBytes) { reset(); }
     uint32_t capabilities() const override {
         // Both identified physical boards have AND-type PRG bus conflicts.
         // Keep the earlier latch behavior for ambiguous/undeclared images.
@@ -24,6 +24,7 @@ public:
     bool loadState(const uint8_t*& p, const uint8_t* end) override;
 private:
     const Wiring wiring;
+    const uint32_t chrRamBytes;
     uint8_t prgBank = 0;
     uint8_t chrBank = 0;
     uint8_t mirrorBit = 0xFF; // CP164-compatible latch encoding; FF = no writes since reset.

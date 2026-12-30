@@ -29,7 +29,8 @@ bool Mapper078::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
         prgBank = data & 0x07;
         if (prgBanks) prgBank %= prgBanks;
         chrBank = (data >> 4) & 0x0F;
-        chrBank = chrBanks ? uint8_t(chrBank % chrBanks) : 0;
+        if (chrBanks) chrBank = uint8_t(chrBank % chrBanks);
+        else if (chrRamBytes <= 8192) chrBank = 0;
         mirrorBit = (data & 0x08) ? 1 : 0;
         mappedAddr = 0;
         return true;
@@ -39,14 +40,16 @@ bool Mapper078::cpuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t data) {
 
 bool Mapper078::ppuMapRead(uint16_t addr, uint32_t& mappedAddr) {
     if (addr <= 0x1FFF) {
-        mappedAddr = chrBanks ? (uint32_t(chrBank) * 0x2000u + addr) : uint32_t(addr);
+        mappedAddr = chrBanks ? (uint32_t(chrBank) * 0x2000u + addr) :
+            (chrRamBytes ? (uint32_t(chrBank) * 0x2000u + addr) % chrRamBytes : Mapper::CHR_OPEN_BUS);
         return true;
     }
     return false;
 }
 
 bool Mapper078::ppuMapWrite(uint16_t addr, uint32_t& mappedAddr, uint8_t /*data*/) {
-    if (addr <= 0x1FFF) { mappedAddr = chrBanks ? (uint32_t(chrBank) * 0x2000u + addr) : uint32_t(addr); return chrBanks == 0; }
+    if (addr <= 0x1FFF) { mappedAddr = chrBanks ? (uint32_t(chrBank) * 0x2000u + addr) :
+            (chrRamBytes ? (uint32_t(chrBank) * 0x2000u + addr) % chrRamBytes : Mapper::CHR_OPEN_BUS); return chrBanks == 0 && chrRamBytes != 0; }
     return false;
 }
 
