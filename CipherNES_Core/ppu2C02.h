@@ -5,13 +5,14 @@
 #include <memory>
 #include <vector>
 #include "Vt03Video.h"
+#include "custom_palette.h"
 
 class Cartridge;
 
 // NES PPU (2C02) - cycle-accurate core
 class PPU2C02 {
 public:
-    void setGenieMenu(bool enabled) { genieMenu=enabled; }
+    void setGenieMenu(bool enabled) { if (genieMenu != enabled) { customFrameValid=false; customPixelsWritten=0; } genieMenu=enabled; }
     void connectCartridge(const std::shared_ptr<Cartridge>& cart);
 
     // CPU register access ($2000-$2007)
@@ -55,6 +56,11 @@ public:
     // Frame output (ARGB)
     bool frame_complete = false;
     const std::array<uint32_t, 256 * 240>& getFrame() const { return frame; }
+    bool setCustomPalette(const uint8_t* bytes, std::size_t size);
+    bool customPaletteSupported() const { return !vt03Enabled && !vsRgbTiming && !genieMenu; }
+    const uint32_t* getPresentationFrame() const {
+        return customPaletteEnabled && customPaletteSupported() && customFrameValid ? customFrame.data() : frame.data();
+    }
     friend class VsDualMachine;
 
 
@@ -231,6 +237,10 @@ private:
     // Framebuffer
     std::array<uint32_t, 256 * 240> frame{};
     // Presentation-only data, not serialized or fed back into the emulation.
+    ciphernes_palette::Table customPalette{};
+    std::vector<uint32_t> customFrame;
+    bool customPaletteEnabled = false, customFrameValid = false;
+    unsigned customPixelsWritten = 0;
     std::array<uint16_t, 256 * 240> compositeCodes{};
     bool compositeCapture = false, compositeFrameValid = false;
     unsigned compositePhase = 0, compositePixelsWritten = 0;

@@ -1,6 +1,6 @@
 // Shared geometry and command definitions for preferences and shortcut views.
 static SDL_Rect preferencesArea(int w,int h){int width=std::min(920,w-48);return {(w-width)/2,56,width,h-STATUS_BAR_H-80};}
-static SDL_Rect preferencesNav(int w,int h,int i){auto a=preferencesArea(w,h);const int order[]={0,8,10,1,2,3,4,7,5,9,6,11,12};int pos=int(std::find(std::begin(order),std::end(order),i)-std::begin(order));return {a.x+12,a.y+54+pos*29,150,27};}
+static SDL_Rect preferencesNav(int w,int h,int i){auto a=preferencesArea(w,h);const int order[]={0,8,10,1,13,2,3,4,7,5,9,6,11,12};int pos=int(std::find(std::begin(order),std::end(order),i)-std::begin(order));const int step=std::clamp((a.h-60)/14,22,29);return {a.x+12,a.y+54+pos*step,150,step-2};}
 static SDL_Rect preferencesRow(int w,int h,int i){auto a=preferencesArea(w,h);return {a.x+186,a.y+84+i*30,a.w-204,27};}
 static SDL_Rect desktopReturn(int w,int h){auto a=preferencesArea(w,h);return {a.x+a.w-150,a.y+a.h-46,136,34};}
 // The sidebar About and Preferences > About render exactly the same identity
@@ -87,6 +87,7 @@ std::vector<MenuItemDef> App::preferenceItems() const{
     case 7: v={{CMD_SAVE_MANAGER,"Save state manager..."},{CMD_CUSTOM_AVI,"Recording output folder..."},{CMD_NSF_WAV_FOLDER,"Music export folder..."},{CMD_REWIND_MEMORY,"Cycle rewind memory"}};v[0].enabled=romLoaded&&!isNsf();v.back().text+=" ("+std::to_string(rewindMemory)+" MiB)";v.push_back({CMD_AUTO_RECOVERY,"Save recovery state on clean close"});break;
     case 8: case 10: v={{CMD_LIBRARY_ADD,"Add ROM folder..."},{CMD_LIBRARY_RESCAN,"Rescan folders"},{CMD_LIBRARY_CANCEL,"Cancel scan"},{CMD_LIBRARY_RECURSIVE,"Include subfolders"},{CMD_LIBRARY_SCAN_STARTUP,"Scan changed files at startup"},{CMD_LIBRARY_HISTORY,"Remember recently played"},{CMD_TRACK_PLAYTIME,"Track playtime"},{CMD_LIBRARY_CLEAR_HISTORY,confirmClearHistory?"Confirm clear recent history":"Clear recent history..."},{CMD_ARTWORK_ROTATION,(rotationSeconds?"Screenshot rotation: "+std::to_string(rotationSeconds)+" sec":std::string("Screenshot rotation: off")).c_str()}};v[0].enabled=v[1].enabled=v[3].enabled=!library.scanning();v[2].enabled=library.scanning();if(preferencesTab==10){v[0].text="Add NSF folder...";v.pop_back();}else{const char* names[]={"Game Box","Cartridge","Title Screen","Screenshots"};v.push_back({CMD_LIBRARY_IMAGE,(std::string("Library Image: ")+names[libraryImage]).c_str()});}break;
     case 11: v={{CMD_ART_PACK,"Import image ZIP (must contain Map.xml)"}};v[0].enabled=!artPackBusy&&!artPackReady;if(artPackBusy){if(artPackConflicts>0&&artPackChoice==0){v.push_back({CMD_ART_PACK_SKIP,"Skip existing artwork"});v.push_back({CMD_ART_PACK_REPLACE,"Replace existing artwork"});}v.push_back({CMD_ART_PACK_CANCEL,"Cancel artwork import"});}break;
+    case 13: v={{CMD_CUSTOM_PALETTE_TOGGLE,"Use custom RGB palette"},{CMD_CUSTOM_PALETTE_IMPORT,"Import palette (.pal)..."}};v[0].enabled=!customPaletteBytes.empty()&&!requestedCompositeVideo;break;
     case 12: break; // Read-only embedded About card.
     case 9: v={{CMD_FDS_BIOS,"Import FDS BIOS..."},{CMD_IMPORT_GG,"Import Game Genie ROM..."},{CMD_BOOT_GG,"Launch ROM through Game Genie"},{CMD_FIRMWARE_VERIFY,"Refresh firmware status"}};v[0].enabled=!isNsf();v[2].enabled=ggRomAvailable;break;
     }return v;
@@ -102,20 +103,39 @@ void App::drawDesktopScreen(int w,int h){
         const char* actions[]={"Open ROM","Open sidebar / suspend to Home","Pause / resume","Soft / hard reset","Display mode / fullscreen","Save / load state","Next save slot","Screenshot","Start / stop recording","Hold to rewind / fast-forward"};
         for(size_t i=0;i<sizeof(keys)/sizeof(keys[0]);++i){SDL_Rect r{a.x+18,a.y+60+int(i)*38,a.w-36,34};if(i%2==0)fillUi(sdl,renderer,r,t.field);drawText(sdl,renderer,r.x+12,r.y+9,keys[i],2,232,239,245);drawText(sdl,renderer,r.x+205,r.y+9,actions[i],2,184,210,232);}
     }else{
-        const char* tabs[]={"General","Video","Audio","Input","Emulation","Recording","Compatibility","Save Data","Game Library","Firmware","NSF Library","Artwork","About"};
+        const char* tabs[]={"General","Video","Audio","Input","Emulation","Recording","Compatibility","Save Data","Game Library","Firmware","NSF Library","Artwork","About","Palette"};
         const char* descriptions[]={"Appearance and application chrome. Changes save automatically.","Display modes are immediate; video decoder changes require no loaded ROM.","Game audio controls. Music player has its own settings.","Choose a port and peripheral, or configure the bindings.","Region and IRQ profile are session-only, selected before loading a ROM.","AVI capture settings. Audio exports are in the music player.","Optional exact-image workarounds.","Manage save data and output paths.","Manage local ROM folders and history.","Installed firmware and import controls.","Manage local music folders and history.","Import local artwork packs.",""};
         drawText(sdl,renderer,a.x+16,a.y+16,"Preferences",3,232,239,245);
         SDL_Rect rail{a.x+8,a.y+50,160,a.h-64};fillUi(sdl,renderer,rail,t.surface);
-        for(int i=0;i<13;++i){auto r=preferencesNav(w,h,i);if(i==preferencesTab||pointInRect(mouseX,mouseY,r))fillUi(sdl,renderer,r,i==preferencesTab?t.selected:t.hover);drawText(sdl,renderer,r.x+12,r.y+10,tabs[i],2,232,239,245);}
+        for(int i=0;i<14;++i){auto r=preferencesNav(w,h,i);if(i==preferencesTab||pointInRect(mouseX,mouseY,r))fillUi(sdl,renderer,r,i==preferencesTab?t.selected:t.hover);drawText(sdl,renderer,r.x+12,r.y+10,tabs[i],2,232,239,245);}
         drawText(sdl,renderer,a.x+186,a.y+16,tabs[preferencesTab],3,232,239,245);
-        if(preferencesTab!=12)drawText(sdl,renderer,a.x+186,a.y+49,(profileActive&&(preferencesTab==1||preferencesTab==2))?"Presentation profile active for this exact image.":descriptions[preferencesTab],2,184,210,232);
+        if(preferencesTab!=12)drawText(sdl,renderer,a.x+186,a.y+49,(profileActive&&(preferencesTab==1||preferencesTab==2))?"Presentation profile active for this exact image.":(preferencesTab==13?"Customize RGB colors without changing emulation.":descriptions[preferencesTab]),2,184,210,232);
         auto items=preferenceItems();for(size_t i=0;i<items.size();++i){auto r=preferencesRow(w,h,int(i));const auto& item=items[i];if(item.enabled&&(pointInRect(mouseX,mouseY,r)||preferenceFocus==int(i)))fillUi(sdl,renderer,r,preferenceFocus==int(i)?t.selected:t.hover);else if(i%2==0)fillUi(sdl,renderer,r,t.field);
             const bool checked=itemChecked(item);drawText(sdl,renderer,r.x+10,r.y+8,item.text,2,item.enabled?232:118,item.enabled?239:128,item.enabled?245:138);
-            const bool action=item.command==CMD_CONFIG_CONTROLLER_INPUT||item.command==CMD_FDS_BIOS||item.command==CMD_IMPORT_GG||item.command==CMD_CUSTOM_AVI||item.command==CMD_VOLUME_UP||item.command==CMD_VOLUME_DOWN||item.command==CMD_AUDIO_DEVICE||item.command==CMD_AUDIO_LATENCY||item.command==CMD_LIBRARY_FOLDERS||item.command==CMD_SAVE_MANAGER||item.command==CMD_NSF_WAV_FOLDER||item.command==CMD_INPUT_DIAGNOSTICS||item.command==CMD_REWIND_MEMORY||item.command==CMD_WINDOW_SCALE||item.command==CMD_INPUT_DEADZONE||item.command==CMD_UI_SCALE||item.command==CMD_EXTENDED_INPUTS||item.command==CMD_LIBRARY_ADD||item.command==CMD_LIBRARY_RESCAN||item.command==CMD_LIBRARY_CANCEL||item.command==CMD_LIBRARY_CLEAR_HISTORY||item.command==CMD_FIRMWARE_VERIFY||item.command==CMD_ARTWORK_ROTATION||item.command==CMD_LIBRARY_IMAGE||item.command==CMD_ART_PACK_SKIP||item.command==CMD_ART_PACK||item.command==CMD_ART_PACK_REPLACE||item.command==CMD_ART_PACK_CANCEL||item.command==CMD_SHORTCUTS||item.command==CMD_NSF_VOLUME_DOWN||item.command==CMD_NSF_VOLUME_UP||item.command==CMD_AUDIO_ALL_ON||item.command==CMD_AUDIO_ALL_OFF;
+            const bool action=item.command==CMD_CUSTOM_PALETTE_IMPORT||item.command==CMD_CONFIG_CONTROLLER_INPUT||item.command==CMD_FDS_BIOS||item.command==CMD_IMPORT_GG||item.command==CMD_CUSTOM_AVI||item.command==CMD_VOLUME_UP||item.command==CMD_VOLUME_DOWN||item.command==CMD_AUDIO_DEVICE||item.command==CMD_AUDIO_LATENCY||item.command==CMD_LIBRARY_FOLDERS||item.command==CMD_SAVE_MANAGER||item.command==CMD_NSF_WAV_FOLDER||item.command==CMD_INPUT_DIAGNOSTICS||item.command==CMD_REWIND_MEMORY||item.command==CMD_WINDOW_SCALE||item.command==CMD_INPUT_DEADZONE||item.command==CMD_UI_SCALE||item.command==CMD_EXTENDED_INPUTS||item.command==CMD_LIBRARY_ADD||item.command==CMD_LIBRARY_RESCAN||item.command==CMD_LIBRARY_CANCEL||item.command==CMD_LIBRARY_CLEAR_HISTORY||item.command==CMD_FIRMWARE_VERIFY||item.command==CMD_ARTWORK_ROTATION||item.command==CMD_LIBRARY_IMAGE||item.command==CMD_ART_PACK_SKIP||item.command==CMD_ART_PACK||item.command==CMD_ART_PACK_REPLACE||item.command==CMD_ART_PACK_CANCEL||item.command==CMD_SHORTCUTS||item.command==CMD_NSF_VOLUME_DOWN||item.command==CMD_NSF_VOLUME_UP||item.command==CMD_AUDIO_ALL_ON||item.command==CMD_AUDIO_ALL_OFF;
             const bool radio=(item.command>=CMD_UI_SYSTEM&&item.command<=CMD_UI_MMC3_SHARP)||item.command==CMD_UI_PORT1||item.command==CMD_UI_PORT2||preferencesTab==3||preferencesTab==4||item.command==CMD_WINDOWED||item.command==CMD_FULLSCREEN||item.command==CMD_FULLSCREEN_STRETCHED||item.command==CMD_PIXEL_INTEGER||item.command==CMD_ASPECT_CORRECT||item.command==CMD_FILTER_NEAREST||item.command==CMD_FILTER_LINEAR;
             if(action){drawText(sdl,renderer,r.x+r.w-25,r.y+8,">",2,item.enabled?232:118,item.enabled?239:128,item.enabled?245:138);}
             else if(radio){const int cx=r.x+r.w-21,cy=r.y+16;auto c=item.enabled?t.secondary:t.disabled;sdl.SetRenderDrawColor(renderer,c.r,c.g,c.b,255);for(int y=-8;y<=8;++y){int x=int(std::sqrt(64-y*y));sdl.RenderDrawLine(renderer,cx-x,cy+y,cx-x,cy+y);sdl.RenderDrawLine(renderer,cx+x,cy+y,cx+x,cy+y);}if(checked){c=t.accent;sdl.SetRenderDrawColor(renderer,c.r,c.g,c.b,255);for(int y=-4;y<=4;++y){int x=int(std::sqrt(16-y*y));sdl.RenderDrawLine(renderer,cx-x,cy+y,cx+x,cy+y);}}}
             else {SDL_Rect tick{r.x+r.w-30,r.y+7,18,18};borderUi(sdl,renderer,tick,item.enabled?t.border:t.disabled);if(checked){fillUi(sdl,renderer,tick,item.enabled?t.accent:t.disabled);sdl.SetRenderDrawColor(renderer,255,255,255,255);sdl.RenderDrawLine(renderer,tick.x+4,tick.y+9,tick.x+8,tick.y+13);sdl.RenderDrawLine(renderer,tick.x+8,tick.y+13,tick.x+14,tick.y+4);}}
+        }
+        if(preferencesTab==13){
+            auto r=preferencesRow(w,h,2);
+            const std::string status=customPaletteBytes.empty()?"No palette imported (built-in colors)":
+                requestedCompositeVideo?"Custom RGB suspended in composite mode":
+                useCustomPalette?"Custom RGB selected":"Built-in RGB selected";
+            drawText(sdl,renderer,r.x+10,r.y+8,status,2,t.secondary.r,t.secondary.g,t.secondary.b);
+            r=preferencesRow(w,h,3);
+            if(!customPaletteBytes.empty()){
+                drawText(sdl,renderer,r.x+10,r.y+4,customPaletteBytes.size()==192?"64 colors - base bank":"512 colors - base bank preview",2,t.secondary.r,t.secondary.g,t.secondary.b);
+                const int cell=std::min(28,(r.w-20)/16);
+                for(unsigned i=0;i<64;++i){
+                    SDL_Rect tile{r.x+10+int(i%16)*cell,r.y+28+int(i/16)*cell,cell-1,cell-1};
+                    sdl.SetRenderDrawColor(renderer,customPaletteBytes[i*3],customPaletteBytes[i*3+1],customPaletteBytes[i*3+2],255);
+                    sdl.RenderFillRect(renderer,&tile);
+                }
+            } else drawText(sdl,renderer,r.x+10,r.y+4,"192-byte or 1536-byte raw RGB palette.",2,t.secondary.r,t.secondary.g,t.secondary.b);
+            auto note=preferencesRow(w,h,8);
+            drawText(sdl,renderer,note.x+10,note.y+4,"Home-console RGB only; next complete frame.",1,t.secondary.r,t.secondary.g,t.secondary.b);
         }
         if(preferencesTab==8||preferencesTab==10){
             auto r=preferencesRow(w,h,int(preferenceItems().size()));int y=r.y+4;const int bottom=desktopReturn(w,h).y-34;
@@ -180,6 +200,6 @@ void App::desktopScreenClick(int x,int y,int w,int h){
         const int n=ciphernes_compatibility_entry_count(),per=compatibilityPageSize(w,h,n),pages=(n+per-1)/per;
         if(pages>1)for(int direction:{-1,1})if(pointInRect(x,y,compatibilityPager(w,h,direction==1))){compatibilityPage=(compatibilityPage+direction+pages)%pages;return;}
     }
-    for(int i=0;i<13;++i)if(pointInRect(x,y,preferencesNav(w,h,i))){preferencesTab=i;preferenceFocus=-1;confirmClearHistory=false;if(i==9)refreshGameGenie();return;}
+    for(int i=0;i<14;++i)if(pointInRect(x,y,preferencesNav(w,h,i))){preferencesTab=i;preferenceFocus=-1;confirmClearHistory=false;if(i==9)refreshGameGenie();return;}
     auto items=preferenceItems();for(size_t i=0;i<items.size();++i)if(pointInRect(x,y,preferencesRow(w,h,int(i)))){if(items[i].enabled){preferenceFocus=int(i);dispatchCommand(items[i].command);}return;}
 }

@@ -574,6 +574,13 @@ CIPHERNES_API uint32_t ciphernes_copy_accessory_lcd(CIPHERNES_Handle* h,uint16_t
     if(width)*width=0;if(height)*height=0;if(lit_led_mask)*lit_led_mask=0;return 0;
 }
 
+CIPHERNES_API int ciphernes_set_custom_palette(CIPHERNES_Handle* h, const uint8_t* rgb, uint32_t size) {
+    return h && h->bus.ppu.setCustomPalette(rgb,size);
+}
+CIPHERNES_API const uint32_t* ciphernes_get_rgb_presentation_framebuffer(CIPHERNES_Handle* h) {
+    if (!h) return nullptr;
+    return h->nsf ? ciphernes_get_framebuffer(h) : h->bus.ppu.getPresentationFrame();
+}
 CIPHERNES_API void ciphernes_enable_composite_video(CIPHERNES_Handle* h, int enabled) {
     if (h) {
         h->bus.ppu.setCompositeCapture(enabled != 0);

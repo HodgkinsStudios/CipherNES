@@ -30,7 +30,7 @@ CipherNES is an NES and Famicom emulator for Linux written in C++17 with an SDL2
 | :---: | :---: | :---: |
 | **147 / 147** | **181 / 181** in scope | **94.01%** of evaluated images |
 
-Source on main: **v0.4.1**, including the CP007 qualification updates and FM2/BK2 TAS playback. Latest downloadable pre-release: **v0.4.0**. No v0.4.1 release package has been published.
+Source on main: **v0.4.1**, including the CP007 qualification updates, FM2/BK2 TAS playback and custom RGB palettes. Latest downloadable pre-release: **v0.4.0**. No v0.4.1 release package has been published.
 
 The v0.4 series introduces the redesigned desktop workspace and accuracy-preserving performance improvements. The optional profile-guided build reduced median CPU time by 10.9–26.8% on twelve measured workloads relative to the ordinary v0.4 development build. Native-speed forward and rewind diagnostics presented all 7,680 measured frames at approximately the original console cadence. See [performance and qualification](docs/PERFORMANCE_PERF005.md) for the test scope, exact results and hardware limitations.
 
@@ -54,6 +54,7 @@ The v0.4.1 source adds ordinary cartridge mapper and board support, FDS disk-lay
 - **Session tools:** thumbnail save manager, optional clean-close recovery, configurable rewind, frame stepping, raw/displayed screenshots, input diagnostics and host performance monitoring.
 - **Unified input and appearance:** select **Input Configuration → Controllers** or **Expansion** for device-specific mapping. Dark, light, system and high-contrast appearances follow the shared [Cipher design system](docs/CIPHER_DESIGN_SYSTEM.md).
 
+- **Custom RGB palettes:** Import 64-color or 512-color raw RGB .pal files in Preferences → Palette (next to Video). Toggle custom colors without changing hardware emulation. [Palette guide](docs/VIDEO_ENHANCEMENTS.md).
 - **TAS movie playback:** Import native CI, FCEUX FM2 and BizHawk BK2 standard-controller movies from the TAS page or by drag and drop. See [TAS playback and limitations](docs/TAS_PLAYBACK.md).
 
 Explore the [UI guide](docs/UI_GUIDE.md), [desktop qualification](docs/UI_OVERHAUL_PROGRESS.md) and [extended input guide](docs/EXTENDED_INPUT.md).

@@ -191,6 +191,9 @@ CIPHERNES_API const uint32_t* ciphernes_get_framebuffer(CIPHERNES_Handle* h);
 CIPHERNES_API uint32_t ciphernes_copy_accessory_lcd(CIPHERNES_Handle* h,uint16_t* pixels,uint32_t capacity,
                                                    uint16_t* width,uint16_t* height,uint8_t* lit_led_mask);
 // Optional NTSC presentation; returns native RGB when unsupported or unavailable.
+// Host-only RGB presentation; 192/1536 raw RGB bytes, or size 0 to disable.
+CIPHERNES_API int ciphernes_set_custom_palette(CIPHERNES_Handle* h, const uint8_t* rgb, uint32_t size);
+CIPHERNES_API const uint32_t* ciphernes_get_rgb_presentation_framebuffer(CIPHERNES_Handle* h);
 CIPHERNES_API void ciphernes_enable_composite_video(CIPHERNES_Handle* h, int enabled);
 CIPHERNES_API const uint32_t* ciphernes_get_composite_framebuffer(CIPHERNES_Handle* h);
 

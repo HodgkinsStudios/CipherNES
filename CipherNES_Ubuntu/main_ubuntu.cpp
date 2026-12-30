@@ -4,6 +4,7 @@
 #include "../CipherNES_Core/vs_dual_autodetect.h"
 #include "nsf_export.h"
 #include "NativeChooser.hpp"
+#include "../CipherNES_Core/custom_palette.h"
 #include "family_basic_keys.h"
 #include "family_basic_wav.h"
 #include "zapper_viewport.h"
@@ -63,7 +64,7 @@ bool requestedCompositeVideo = false;
 // Session-only override, applied before the first frame of every mapper-4 load.
 int requestedMmc3IrqProfile = -1;
 const uint32_t* presentationFrame(CIPHERNES_Handle* core) {
-    return requestedCompositeVideo ? ciphernes_get_composite_framebuffer(core) : ciphernes_get_framebuffer(core);
+    return requestedCompositeVideo ? ciphernes_get_composite_framebuffer(core) : ciphernes_get_rgb_presentation_framebuffer(core);
 }
 const Uint32 AUDIO_PREROLL_SAMPLES = 1536u; // ~34.8 ms at 44.1 kHz
 const uint8_t PAD_A = 0x80;
@@ -88,6 +89,7 @@ constexpr char ABOUT_VERSION[] = "Version 0.4.1";
 const char* PLATFORM_SDL_MAPPING_TAG = "Linux";
 
 enum CommandId {
+    CMD_CUSTOM_PALETTE_TOGGLE = 1600, CMD_CUSTOM_PALETTE_IMPORT,
     CMD_PREFERENCES = 1100, CMD_UI_STATUS, CMD_SHORTCUTS, CMD_UI_SYSTEM, CMD_UI_LIGHT, CMD_UI_DARK, CMD_UI_RGB, CMD_UI_COMPOSITE, CMD_UI_NTSC, CMD_UI_PAL, CMD_UI_DENDY, CMD_UI_MMC3_AUTO, CMD_UI_MMC3_NEC, CMD_UI_MMC3_SHARP, CMD_UI_PORT1, CMD_UI_PORT2, CMD_UI_COMPATIBILITY,
     CMD_HOME=1400, CMD_LIBRARY, CMD_CLOSE_ROM, CMD_UNUSED_LIBRARY_START, CMD_SAVE_MANAGER, CMD_ROM_DETAILS, CMD_PERFORMANCE, CMD_UI_PERF_OVERLAY, CMD_FRAME_STEP, CMD_VOLUME_UP, CMD_VOLUME_DOWN, CMD_ASPECT_CORRECT, CMD_PIXEL_INTEGER, CMD_FILTER_NEAREST, CMD_FILTER_LINEAR, CMD_AUDIO_DEVICE, CMD_AUDIO_LATENCY, CMD_PAUSE_FOCUS, CMD_TRACK_PLAYTIME, CMD_LIBRARY_FOLDERS, CMD_SAVE_BACKUP, CMD_SAVE_IMPORT, CMD_SAVE_EXPORT, CMD_INPUT_DIAGNOSTICS, CMD_SCREENSHOT_RAW, CMD_REWIND_MEMORY, CMD_WINDOW_SCALE, CMD_UI_VSYNC, CMD_INPUT_DEADZONE, CMD_PROFILE_SAVE, CMD_PROFILE_CLEAR, CMD_AUTO_RECOVERY, CMD_LOAD_RECOVERY, CMD_SCREENSHOT_DISPLAY, CMD_HIGH_CONTRAST, CMD_UI_SCALE, CMD_LIBRARY_RECURSIVE, CMD_LIBRARY_SCAN_STARTUP, CMD_LIBRARY_HISTORY, CMD_LIBRARY_CLEAR_HISTORY, CMD_LIBRARY_RESCAN, CMD_LIBRARY_ADD, CMD_LIBRARY_CANCEL, CMD_FIRMWARE_VERIFY, CMD_ARTWORK_ROTATION, CMD_NSF_LIBRARY, CMD_NSF_PLAYER, CMD_NSF_FOLDERS, CMD_SPEED_CUSTOM, CMD_SPEED_RESET, CMD_AUDIO_ALL_ON=CMD_SPEED_RESET+6, CMD_AUDIO_ALL_OFF, CMD_ART_PACK, CMD_ART_PACK_REPLACE, CMD_ART_PACK_CANCEL, CMD_BASIC_CONFIG, CMD_LIBRARY_IMAGE, CMD_ART_PACK_SKIP,
     CMD_EXTENDED_INPUTS=1300, CMD_ARCADE_COIN1=1200,CMD_ARCADE_COIN2,CMD_ARCADE_SERVICE,CMD_ARCADE_SETTINGS,CMD_OPEN_DUAL,
@@ -411,6 +413,18 @@ bool writeBinary(const std::string& path, const std::vector<unsigned char>& data
     return out.good();
 }
 
+// Read at most one supported palette, without allocating based on arbitrary file size.
+std::vector<uint8_t> readPaletteFile(const std::string& path) {
+    std::ifstream in(path,std::ios::binary|std::ios::ate);
+    if (!in) return {};
+    const auto n=in.tellg();
+    if (n < 0 || !ciphernes_palette::validSize(size_t(n))) return {};
+    std::vector<uint8_t> bytes(static_cast<size_t>(n));
+    in.seekg(0);
+    if (!in.read(reinterpret_cast<char*>(bytes.data()),n)) return {};
+    if (in.peek()!=std::char_traits<char>::eof()) return {};
+    return bytes;
+}
 struct PreparedRomPath {
     std::string corePath;
     std::string temporaryDirectory;
@@ -981,6 +995,13 @@ private:
     bool ggSessionActive() const { return ciphernes_game_genie_boot_stage(core)!=0; }
     void refreshGameGenie();
     bool importGameGenie(const std::string& path);
+    std::vector<uint8_t> customPaletteBytes;
+    bool useCustomPalette = false;
+    void applyCustomPalette(CIPHERNES_Handle* target) const {
+        ciphernes_set_custom_palette(target,customPaletteBytes.data(),
+            useCustomPalette && !requestedCompositeVideo ? uint32_t(customPaletteBytes.size()) : 0);
+    }
+    bool importCustomPalette(const std::string& path);
     void startGameGenieForLoad(bool previouslyEnabled);
 
     std::string arcadeHash;
@@ -1665,6 +1686,9 @@ bool App::loadInputBindings() {
     if (bytes.empty()) return saveInputBindings();
     std::string xml(bytes.begin(), bytes.end());
     for(int i=0;i<3;++i){auto k=xmlTag(xml,"ArcadeKey"+std::to_string(i));if(!k.empty()){try{int v=std::stoi(k);arcadeKeys[i]=(v>=0&&v<512)?v:SDL_SCANCODE_UNKNOWN;}catch(...){arcadeKeys[i]=SDL_SCANCODE_UNKNOWN;}}auto b=xmlTag(xml,"ArcadePad"+std::to_string(i));if(!b.empty())arcadePads[i]=parsePadBinding(b);}
+    customPaletteBytes=readPaletteFile("CustomPalette.pal");
+    useCustomPalette=!customPaletteBytes.empty() && xmlTag(xml,"CustomPaletteEnabled")=="1";
+    applyCustomPalette(core);
     ciphernes_set_compatibility_mode(core,xmlTag(xml,"CompatibilityMode")=="1");
     auto dz=xmlTag(xml,"InputDeadzone");if(!dz.empty())inputDeadzone=std::clamp(std::atoi(dz.c_str()),4000,24000);
     auto rm=xmlTag(xml,"RewindMemory");if(!rm.empty()){int n=std::atoi(rm.c_str());if(n==32||n==64||n==128||n==256)rewindMemory=n;}rewindHistory.configure(rewindMemory,ciphernes_rewind::kRewindMaxFrames);
@@ -1732,6 +1756,7 @@ bool App::saveInputBindings() {
     std::ostringstream xml; xml << "<CipherNES>\r\n"; xml<<"<UiAppearance>"<<desktop::appearance<<"</UiAppearance>\n<UiStatusBar>"<<desktop::statusBar<<"</UiStatusBar>\n";
     xml<<"<UiScale>"<<uiScalePercent<<"</UiScale>\n";
     xml<<"<HighContrast>"<<desktop::highContrast<<"</HighContrast>\n<ZapperOffsetX>"<<zapperOffsetX<<"</ZapperOffsetX>\n<ZapperOffsetY>"<<zapperOffsetY<<"</ZapperOffsetY>\n";
+    xml<<"<CustomPaletteEnabled>"<<useCustomPalette<<"</CustomPaletteEnabled>\n";
     xml<<"<AutoRecovery>"<<autoRecovery<<"</AutoRecovery>\n";
     xml<<"<InputDeadzone>"<<inputDeadzone<<"</InputDeadzone>\n";
     xml<<"<VsyncRequested>"<<vsyncRequested<<"</VsyncRequested>\n<AudioLatency>"<<latencySamples<<"</AudioLatency>\n<AudioDevice>"<<xmlEscape(preferredAudio)<<"</AudioDevice>\n<RewindMemory>"<<rewindMemory<<"</RewindMemory>\n";
@@ -1868,6 +1893,7 @@ bool App::freshRomForExternalTas() {
     ciphernes_set_timing_region(fresh.get(), ciphernes_get_timing_region(core));
     ciphernes_set_compatibility_mode(fresh.get(), ciphernes_get_compatibility_mode(core));
     ciphernes_enable_composite_video(fresh.get(), requestedCompositeVideo);
+    applyCustomPalette(fresh.get());
     ciphernes_set_audio_sample_rate(fresh.get(), audioSampleRate);
     const bool loaded = ciphernes_load_rom(fresh.get(), prepared.corePath.c_str()) != 0;
     cleanupPreparedRom(prepared);
@@ -2961,6 +2987,7 @@ bool App::menuChecked(int command) const {
     if(command==CMD_LIBRARY_HISTORY)return rememberHistory;
     if(command==CMD_UI_PERF_OVERLAY)return perfOverlay;
     if(command>=CMD_UI_SYSTEM&&command<=CMD_UI_DARK)return desktop::appearance==command-CMD_UI_SYSTEM;
+    if(command==CMD_CUSTOM_PALETTE_TOGGLE)return useCustomPalette;
     if(command==CMD_UI_RGB||command==CMD_UI_COMPOSITE)return requestedCompositeVideo==(command==CMD_UI_COMPOSITE);
     if(command>=CMD_UI_NTSC&&command<=CMD_UI_DENDY)return requestedTimingRegion==command-CMD_UI_NTSC;
     if(command>=CMD_UI_MMC3_AUTO&&command<=CMD_UI_MMC3_SHARP)return requestedMmc3IrqProfile==(command==CMD_UI_MMC3_AUTO?-1:command==CMD_UI_MMC3_NEC?1:0);
@@ -2990,6 +3017,21 @@ bool App::itemChecked(const MenuItemDef& item) const {
     return menuChecked(item.command);
 }
 
+bool App::importCustomPalette(const std::string& path) {
+    auto bytes=readPaletteFile(path);
+    if (bytes.empty()) { toast("INVALID PALETTE - EXPECTED 192 OR 1536 RGB BYTES"); return false; }
+    if (!writeBinary("CustomPalette.pal.tmp",bytes) ||
+        std::rename("CustomPalette.pal.tmp","CustomPalette.pal")!=0) {
+        std::remove("CustomPalette.pal.tmp"); toast("PALETTE IMPORT FAILED"); return false;
+    }
+    customPaletteBytes=std::move(bytes);
+    useCustomPalette=true;
+    applyCustomPalette(core);
+    restoredDisplayVisible=false; frameTextureDirty=true;
+    if (!saveInputBindings()) toast("PALETTE IMPORTED - COULD NOT SAVE PREFERENCE");
+    else toast("CUSTOM PALETTE IMPORTED");
+    return true;
+}
 void App::dispatchCommand(int command) {
 
     if(command!=CMD_SPEED_CUSTOM)speedEdit=false;
@@ -3075,7 +3117,19 @@ void App::dispatchCommand(int command) {
         }
         case CMD_UI_STATUS: desktop::statusBar=!desktop::statusBar;saveInputBindings();break;
         case CMD_UI_SYSTEM: case CMD_UI_LIGHT: case CMD_UI_DARK: desktop::appearance=command-CMD_UI_SYSTEM;saveInputBindings();break;
-        case CMD_UI_RGB: case CMD_UI_COMPOSITE: if(!romLoaded){requestedCompositeVideo=command==CMD_UI_COMPOSITE;ciphernes_enable_composite_video(core,requestedCompositeVideo);}break;
+        case CMD_CUSTOM_PALETTE_TOGGLE:
+            if (!customPaletteBytes.empty() && !requestedCompositeVideo) {
+                useCustomPalette=!useCustomPalette; applyCustomPalette(core); restoredDisplayVisible=false; frameTextureDirty=true;
+                if (!saveInputBindings()) toast("COULD NOT SAVE PALETTE PREFERENCE");
+            } break;
+        case CMD_CUSTOM_PALETTE_IMPORT: {
+            resetAudioQueue(false);
+            auto c=nesui::NativeChooser().choose("Import NES RGB palette",{},false,{"*.pal","*.PAL"});
+            if (c.result==nesui::NativeChoice::Selected) importCustomPalette(c.path.string());
+            else if (c.result==nesui::NativeChoice::Unavailable) toast("FILE CHOOSER UNAVAILABLE");
+            resetAudioQueue(!paused); break;
+        }
+        case CMD_UI_RGB: case CMD_UI_COMPOSITE: if(!romLoaded){requestedCompositeVideo=command==CMD_UI_COMPOSITE;ciphernes_enable_composite_video(core,requestedCompositeVideo);applyCustomPalette(core);}break;
         case CMD_UI_NTSC: case CMD_UI_PAL: case CMD_UI_DENDY: if(!romLoaded&&ciphernes_set_timing_region(core,command-CMD_UI_NTSC)){requestedTimingRegion=command-CMD_UI_NTSC;updateTitle();}break;
         case CMD_UI_MMC3_AUTO: case CMD_UI_MMC3_NEC: case CMD_UI_MMC3_SHARP: if(!romLoaded)requestedMmc3IrqProfile=command==CMD_UI_MMC3_AUTO?-1:command==CMD_UI_MMC3_NEC?1:0;break;
         case CMD_UI_PORT1: case CMD_UI_PORT2: preferencesPort=command-CMD_UI_PORT1;break;
@@ -3343,7 +3397,7 @@ void App::handleKey(const SDL_KeyboardEvent& event) {
             const int n=ciphernes_compatibility_entry_count(),per=compatibilityPageSize(outW,outH,n),pages=(n+per-1)/per;
             compatibilityPage=(compatibilityPage+(key==SDL_SCANCODE_N?1:-1)+pages)%pages;return;
         }
-        if(key==SDL_SCANCODE_LEFT||key==SDL_SCANCODE_RIGHT){const int order[]={0,8,10,1,2,3,4,7,5,9,6,11,12};auto pos=std::find(std::begin(order),std::end(order),preferencesTab)-std::begin(order);preferencesTab=order[(pos+(key==SDL_SCANCODE_RIGHT?1:12))%13];preferenceFocus=-1;confirmClearHistory=false;if(preferencesTab==9)refreshGameGenie();}
+        if(key==SDL_SCANCODE_LEFT||key==SDL_SCANCODE_RIGHT){const int order[]={0,8,10,1,13,2,3,4,7,5,9,6,11,12};auto pos=std::find(std::begin(order),std::end(order),preferencesTab)-std::begin(order);preferencesTab=order[(pos+(key==SDL_SCANCODE_RIGHT?1:13))%14];preferenceFocus=-1;confirmClearHistory=false;if(preferencesTab==9)refreshGameGenie();}
         else if(key==SDL_SCANCODE_DOWN||key==SDL_SCANCODE_UP||key==SDL_SCANCODE_TAB){auto items=preferenceItems();const int n=int(items.size())+((preferencesTab==8||preferencesTab==10)&&!viewLibrary().scanning()?int(viewLibrary().roots.size()):0);if(n){int direction=(key==SDL_SCANCODE_UP||(key==SDL_SCANCODE_TAB&&(event.keysym.mod&(KMOD_LSHIFT|KMOD_RSHIFT))))?-1:1;if(preferenceFocus<0&&direction<0)preferenceFocus=0;for(int i=0;i<n;++i){preferenceFocus=(preferenceFocus+direction+n)%n;if(preferenceFocus>=int(items.size())||items[preferenceFocus].enabled)break;}}}
         else if(key==SDL_SCANCODE_RETURN){auto items=preferenceItems();if(preferenceFocus>=0&&preferenceFocus<int(items.size())&&items[preferenceFocus].enabled)dispatchCommand(items[preferenceFocus].command);}return;
     }
@@ -4767,6 +4821,15 @@ int App::runDesktopUiSelfTest(){
     click(preferencesRow(w,h,0));ciphernes_set_compatibility_mode(core,1);loadInputBindings();check(!menuChecked(CMD_UI_COMPATIBILITY),"compatibility disabled persists");
     click(preferencesNav(w,h,4));click(preferencesRow(w,h,1));check(requestedTimingRegion==1,"PAL selected before load");click(preferencesRow(w,h,0));check(requestedTimingRegion==0,"NTSC restored");
     click(preferencesNav(w,h,1));click(preferencesRow(w,h,4));check(requestedCompositeVideo,"composite selected before load");click(preferencesRow(w,h,3));check(!requestedCompositeVideo,"RGB restored");
+    click(preferencesNav(w,h,13));
+    check(preferencesTab==13&&preferenceItems().size()==2&&!preferenceItems()[0].enabled,"palette tab starts with built-in colors and disabled custom toggle");
+    std::vector<uint8_t> paletteFixture(192,0x57);
+    check(writeBinary("test-palette.pal",paletteFixture)&&importCustomPalette("test-palette.pal")&&menuChecked(CMD_CUSTOM_PALETTE_TOGGLE)&&readBinary("CustomPalette.pal")==paletteFixture,"valid palette copied and enabled");
+    check(writeBinary("invalid-palette.pal",{1,2,3})&&!importCustomPalette("invalid-palette.pal")&&readBinary("CustomPalette.pal")==paletteFixture,"invalid palette preserves installed copy");
+    click(preferencesRow(w,h,0));check(!useCustomPalette&&!menuChecked(CMD_CUSTOM_PALETTE_TOGGLE),"palette toggle restores built-in RGB");
+    click(preferencesRow(w,h,0));check(useCustomPalette&&loadInputBindings()&&useCustomPalette&&customPaletteBytes==paletteFixture,"palette setting and bytes reload");
+    click(preferencesNav(w,h,1));click(preferencesRow(w,h,4));click(preferencesNav(w,h,13));check(!preferenceItems()[0].enabled&&useCustomPalette,"composite suspends custom palette without forgetting selection");
+    click(preferencesNav(w,h,1));click(preferencesRow(w,h,3));click(preferencesNav(w,h,13));click(preferencesRow(w,h,0));check(!useCustomPalette,"RGB restores custom toggle access");
     click(preferencesNav(w,h,3));click(preferencesRow(w,h,0));check(screenMode==SCREEN_CONTROLLER,"controller configuration opens");
     const auto old=controllerKeys[0][0];click(inputControlRect(w,h,21));click(inputControlRect(w,h,100));press(SDL_SCANCODE_B);check(controllerKeys[1][0]==SDL_SCANCODE_B&&controllerKeys[0][0]==old,"port 2 remap isolated from port 1");
     click(inputControlRect(w,h,72));click(inputControlRect(w,h,100));press(SDL_SCANCODE_C);click(inputControlRect(w,h,73));check(controllerKeys[1][0]==SDL_SCANCODE_B&&screenMode==SCREEN_PREFERENCES,"Save persists; Return discards unsaved change");

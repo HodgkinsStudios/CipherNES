@@ -8,6 +8,7 @@
 
 void PPU2C02::connectCartridge(const std::shared_ptr<Cartridge>& cart) {
     legacyWriterEnabled=false; legacyWriter={}; legacyPreRenderOam=false; legacyRightEdgeSpriteHit=false; legacyIgnoreMonochrome=false; legacyCpuOamWriter=false; legacyCpuOamAddress=0;
+    customFrameValid = false; customPixelsWritten = 0;
     cartridge = cart;
     cartridgeRaw = cart.get();
     vt03Enabled=cart&&cart->vt03Enabled();
@@ -159,8 +160,18 @@ uint8_t PPU2C02::cpuReadOAMData() const {
 // Reset
 // ------------------------------------------------------------
 
+bool PPU2C02::setCustomPalette(const uint8_t* bytes, std::size_t size) {
+    if (size && !ciphernes_palette::decode(bytes, size, customPalette)) return false;
+    customPaletteEnabled = size != 0;
+    if (customPaletteEnabled) customFrame.resize(256*240);
+    customFrameValid = false;
+    customPixelsWritten = 0;
+    return true;
+}
+
 void PPU2C02::reset() {
     legacyWriterEnabled=false; legacyWriter={}; legacyPreRenderOam=false; legacyRightEdgeSpriteHit=false; legacyIgnoreMonochrome=false; legacyCpuOamWriter=false; legacyCpuOamAddress=0;
+    customFrameValid = false; customPixelsWritten = 0;
     compositeFrameValid = false;
     compositePhase = 0;
     compositePixelsWritten = 0;
@@ -1564,6 +1575,13 @@ void PPU2C02::clock() {
                 frame[size_t(sl)*256+size_t(x)]=(v&0x1000u)?vt03_video::color(v):decodeOutputColor(v&63u,mask.reg,vsPpuModel,(palTiming||dendyTiming));
             }else frame[size_t(sl) * 256 + size_t(x)] = palBorder ? 0xFF000000u :
                 (sampled ? decodeOutputColor(tag & 63, mask.reg, vsPpuModel, (palTiming || dendyTiming)) : palette_color_cache[tag]);
+            if (customPaletteEnabled && customPaletteSupported()) {
+                if (customPixelsWritten == 0) customFrameValid = false;
+                ++customPixelsWritten;
+                const uint8_t index = sampled ? tag & 63 : tbl_palette[tag] & 63;
+                customFrame[size_t(sl)*256+size_t(x)] = palBorder ? 0xff000000u :
+                    ciphernes_palette::color(customPalette,index,mask.reg,palTiming||dendyTiming);
+            }
             if (compositeCapture&&!vt03Enabled) {
                 if (compositePixelsWritten == 0) compositeFrameValid = false;
                 ++compositePixelsWritten;
@@ -1835,6 +1853,8 @@ void PPU2C02::clock() {
             scanline = 0;
             odd_frame = !odd_frame;
             frame_complete = true;
+            customFrameValid = customPaletteEnabled && customPaletteSupported() && customPixelsWritten == 256*240;
+            customPixelsWritten = 0;
             compositeFrameValid = compositeCapture && !vt03Enabled && compositePixelsWritten == 256*240;
             compositePixelsWritten = 0;
 #ifdef CIPHERNES_DIAGNOSTIC_TRACE
@@ -1954,6 +1974,7 @@ void PPU2C02::saveState(std::vector<uint8_t>& out) const {
 }
 
 bool PPU2C02::loadState(const uint8_t*& p, const uint8_t* end) {
+    customFrameValid = false; customPixelsWritten = 0;
     compositeFrameValid = false;
     compositePixelsWritten = 0;
     using namespace ciphernes_state;

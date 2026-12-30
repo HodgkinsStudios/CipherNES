@@ -2,6 +2,10 @@
 
 ## v0.4.1 — December 29, 2026 (source only)
 
+### Custom palette source update
+
+- Add persistent .pal import, base-bank preview and built-in/custom selection under Preferences → Palette. RGB presentation only; original core frame, Zapper behavior and state format remain unchanged. See [video enhancements](VIDEO_ENHANCEMENTS.md).
+
 ### TAS playback source update
 
 - Import FCEUX FM2 (text and binary) and BizHawk BK2 (ZIP) standard-controller input recordings, including two controller ports, recorded reset/power events, frame-cursor rewind, region checks and playback completion. Native CI recording and its file format are retained. See [TAS movie playback](TAS_PLAYBACK.md) for scope and cross-emulator synchronization limitations.
