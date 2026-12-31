@@ -1,0 +1,21 @@
+id,filename,identity_sha256,measured_position,actual_guest_result,qualification
+B005,INC2007Alignment.nes,a5ec5702ddff4cf011db5fb237b07fd5bf3ec8c14876635ebae4e958baf15566,0,PASS,current-model PASS_SCOPED
+B005,INC2007Alignment.nes,a5ec5702ddff4cf011db5fb237b07fd5bf3ec8c14876635ebae4e958baf15566,1,PASS,current-model PASS_SCOPED
+B005,INC2007Alignment.nes,a5ec5702ddff4cf011db5fb237b07fd5bf3ec8c14876635ebae4e958baf15566,2,PASS,current-model PASS_SCOPED
+B005,INC2007Alignment.nes,a5ec5702ddff4cf011db5fb237b07fd5bf3ec8c14876635ebae4e958baf15566,3,PASS,current-model PASS_SCOPED
+B006,INC2007Alignment_A.nes,cfeb30214d2c213bedc9ab40bc8e065f8aa33eadba3388bb97bd1db004dae3eb,0,FAILED TEST 1,"DEFERRED alternate physical board variant, actual failure retained"
+B006,INC2007Alignment_A.nes,cfeb30214d2c213bedc9ab40bc8e065f8aa33eadba3388bb97bd1db004dae3eb,1,FAILED TEST 1,"DEFERRED alternate physical board variant, actual failure retained"
+B006,INC2007Alignment_A.nes,cfeb30214d2c213bedc9ab40bc8e065f8aa33eadba3388bb97bd1db004dae3eb,2,FAILED TEST 1,"DEFERRED alternate physical board variant, actual failure retained"
+B006,INC2007Alignment_A.nes,cfeb30214d2c213bedc9ab40bc8e065f8aa33eadba3388bb97bd1db004dae3eb,3,FAILED TEST 1,"DEFERRED alternate physical board variant, actual failure retained"
+B007,INC2007Alignment_A10.nes,412800af9196a3bc92c6921ab33ce9da48dc60b5b3e7eb02bbe5f20570116b3a,0,FAILED TEST 1,"DEFERRED alternate physical board variant, actual failure retained"
+B007,INC2007Alignment_A10.nes,412800af9196a3bc92c6921ab33ce9da48dc60b5b3e7eb02bbe5f20570116b3a,1,FAILED TEST 1,"DEFERRED alternate physical board variant, actual failure retained"
+B007,INC2007Alignment_A10.nes,412800af9196a3bc92c6921ab33ce9da48dc60b5b3e7eb02bbe5f20570116b3a,2,FAILED TEST 1,"DEFERRED alternate physical board variant, actual failure retained"
+B007,INC2007Alignment_A10.nes,412800af9196a3bc92c6921ab33ce9da48dc60b5b3e7eb02bbe5f20570116b3a,3,FAILED TEST 1,"DEFERRED alternate physical board variant, actual failure retained"
+B008,INC2007Alignment_B.nes,029a763da9c1a5ed09643eee7643cab2d609d38c8db7821e35197dec696bfb5d,0,FAILED TEST 1,"DEFERRED alternate physical board variant, actual failure retained"
+B008,INC2007Alignment_B.nes,029a763da9c1a5ed09643eee7643cab2d609d38c8db7821e35197dec696bfb5d,1,FAILED TEST 1,"DEFERRED alternate physical board variant, actual failure retained"
+B008,INC2007Alignment_B.nes,029a763da9c1a5ed09643eee7643cab2d609d38c8db7821e35197dec696bfb5d,2,FAILED TEST 1,"DEFERRED alternate physical board variant, actual failure retained"
+B008,INC2007Alignment_B.nes,029a763da9c1a5ed09643eee7643cab2d609d38c8db7821e35197dec696bfb5d,3,FAILED TEST 1,"DEFERRED alternate physical board variant, actual failure retained"
+B009,RMW2007Test.nes,6f32aeefd29d77f1967715eadbb7b81eaf1f434c38514c4b73b9ad76ecef49a7,0,PASS,current-model PASS_SCOPED
+B009,RMW2007Test.nes,6f32aeefd29d77f1967715eadbb7b81eaf1f434c38514c4b73b9ad76ecef49a7,1,PASS,current-model PASS_SCOPED
+B009,RMW2007Test.nes,6f32aeefd29d77f1967715eadbb7b81eaf1f434c38514c4b73b9ad76ecef49a7,2,PASS,current-model PASS_SCOPED
+B009,RMW2007Test.nes,6f32aeefd29d77f1967715eadbb7b81eaf1f434c38514c4b73b9ad76ecef49a7,3,PASS,current-model PASS_SCOPED

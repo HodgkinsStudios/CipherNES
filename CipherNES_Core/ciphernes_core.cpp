@@ -37,6 +37,9 @@ struct CIPHERNES_Handle {
     bool romLoaded = false;
     bool virtualSwapSession = false;
     bool compatibilityMode = false;
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    int selectedClockMode = CIPHERNES_CLOCK_LEGACY;
+#endif
     uint8_t activeProfile() const {
         if (!compatibilityMode || !romLoaded || !cart || nsf || bus.genieMenu) return ciphernes_compat::None;
         const auto id=cart->compatibilityImageId();
@@ -87,6 +90,23 @@ struct CIPHERNES_Handle {
         else if (ciphernes_compat::usesLegacyWriter(id)) bus.ppu.enableLegacyVideoWriter();
         if (id == ciphernes_compat::StarsSE || ciphernes_compat::isFighters97(id) || ciphernes_compat::usesLegacyInitialFrameIrqInhibit(id)) bus.cpuWrite(0x4017,0x40);
         if (cart) cart->selectLegacyDemoRendering(ciphernes_compat::usesFolly(id));
+    }
+    bool measuredClockSelected() const {
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+        return bus.laboratoryColdPhase.enabled;
+#else
+        return false;
+#endif
+    }
+    bool measuredClockHardwareAllowed() const {
+        if(compatibilityMode||bus.timingRegion()!=0||bus.genieSession||
+           bus.controllerHardware.model!=ciphernes_controller::Nes001||bus.controllerHardware.fourScore||
+           bus.familyKeyboard.connected||bus.familyTrainer.connected||bus.extendedInputs.active()||
+           bus.extendedInputs.chainMode||!bus.patches.empty())return false;
+        for(const auto& x:bus.zappers)if(x.connected)return false;
+        for(const auto& x:bus.vaus)if(x.connected)return false;
+        for(const auto& x:bus.powerPads)if(x.connected)return false;
+        return true;
     }
     CIPHERNES_RomLoadDiagnostic lastLoadDiagnostic{};
     std::unique_ptr<NsfPlayer> nsf;
@@ -156,10 +176,66 @@ CIPHERNES_API const char* ciphernes_get_core_version_string() {
     return "CipherNES Core 0.4.1 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)";
 }
 
+CIPHERNES_API const char* ciphernes_ntsc_clock_alignment_name(int mode){
+    switch(mode){case 0:return "Legacy deterministic (default)";case 1:return "Measured position 0";
+    case 2:return "Measured position 1";case 3:return "Measured position 2";case 4:return "Measured position 3";case 5:return "Cold reference configuration";default:return "Invalid clock alignment";}
+}
+CIPHERNES_API int ciphernes_get_ntsc_clock_alignment(const CIPHERNES_Handle* h){
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    if(h&&h->bus.laboratoryColdPhase.enabled)return h->selectedClockMode;
+#endif
+    return CIPHERNES_CLOCK_LEGACY;
+}
+CIPHERNES_API int ciphernes_get_ntsc_clock_config(const CIPHERNES_Handle*h,CIPHERNES_NtscClockConfig*out){
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    if(h&&out&&h->bus.laboratoryColdPhase.enabled){const auto& p=h->bus.laboratoryColdPhase;
+        *out={p.alignment,p.dotOffset,uint8_t(p.getFirst),uint8_t(p.oamRowCopies)};return 1;}
+#endif
+    return 0;
+}
+CIPHERNES_API int ciphernes_set_ntsc_clock_reference(CIPHERNES_Handle*h,const CIPHERNES_NtscClockConfig* cfg){
+    if(!h||!cfg||h->romLoaded||h->nsf||!h->measuredClockHardwareAllowed()||cfg->subdot>3||cfg->extra_lead_dots>2||cfg->first_get>1||cfg->oam_row_copies>1)return 0;
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    h->bus.laboratoryColdPhase={true,cfg->subdot,cfg->extra_lead_dots,bool(cfg->first_get),bool(cfg->oam_row_copies)};
+    h->selectedClockMode=CIPHERNES_CLOCK_REFERENCE;h->bus.laboratoryClockFault=false;return 1;
+#else
+    return 0;
+#endif
+}
+CIPHERNES_API int ciphernes_set_ntsc_clock_alignment(CIPHERNES_Handle* h,int mode){
+    if(!h||h->romLoaded||h->nsf||mode<0||mode>4)return 0;
+    if(mode&&!h->measuredClockHardwareAllowed())return 0;
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    constexpr ciphernes_clock::ColdPhase phases[5]={{false,0,0,true,false},
+        {true,0,0,false,true},{true,3,0,false,true},{true,2,2,true,true},{true,1,1,true,true}};
+    h->bus.laboratoryColdPhase=phases[mode];h->selectedClockMode=mode;h->bus.laboratoryClockFault=false;
+    return 1;
+#else
+    return mode==0;
+#endif
+}
+CIPHERNES_API int ciphernes_active_ntsc_clock_alignment(const CIPHERNES_Handle* h){
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    if(h&&h->romLoaded&&h->bus.laboratoryClockActive)return ciphernes_get_ntsc_clock_alignment(h);
+#endif
+    return 0;
+}
+CIPHERNES_API int ciphernes_ntsc_clock_fault(const CIPHERNES_Handle* h){
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    return h&&h->bus.laboratoryClockActive&&h->bus.laboratoryClockFault;
+#else
+    return 0;
+#endif
+}
 static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_ptr<Cartridge>& c) {
     if (!h || !c) return 0;
     h->lastLoadDiagnostic = c->loadDiagnostic();
     if (!c->imageValid()) return 0;
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    if(h->measuredClockSelected()&&(!h->measuredClockHardwareAllowed()||!c->ntscClockProfileEligible())){
+        h->lastLoadDiagnostic.code=CIPHERNES_ROM_LOAD_CLOCK_PROFILE_UNSUPPORTED;return 0;
+    }
+#endif
     const auto& hw=h->bus.controllerHardware;
     if (hw.active() && (c->isVsUniSystem()||c->usesVsZapper()||c->vt03Enabled()||
         ((hw.fourScore||hw.model==ciphernes_controller::Nes101)&&c->defaultsToFamilyKeyboard()))) {
@@ -189,6 +265,7 @@ static void ciphernes_flush_replaced_cartridge(CIPHERNES_Handle* h) {
 }
 
 static int load_nsf_image(CIPHERNES_Handle* h,const uint8_t* p,size_t n){
+    if(h->measuredClockSelected()){h->lastLoadDiagnostic={CIPHERNES_ROM_LOAD_CLOCK_PROFILE_UNSUPPORTED};return 0;}
     auto player=std::make_unique<NsfPlayer>();
     player->sampleRate(h->audioSampleRate);
     if(!player->load(p,n)){h->lastLoadDiagnostic={CIPHERNES_ROM_LOAD_INVALID_MUSIC,0xffffffffu,n,0};return 0;}
@@ -259,6 +336,7 @@ CIPHERNES_API const char* ciphernes_rom_load_code_text(uint32_t code) {
     case CIPHERNES_ROM_LOAD_UNSUPPORTED_CONTAINER: return "USE DEDICATED ROM LOADER";
     case CIPHERNES_ROM_LOAD_INVALID_MUSIC: return "INVALID MUSIC IMAGE";
     case CIPHERNES_ROM_LOAD_INVALID_ARGUMENT: return "INVALID ROM ARGUMENT";
+    case CIPHERNES_ROM_LOAD_CLOCK_PROFILE_UNSUPPORTED: return "CLOCK ALIGNMENT REQUIRES STRICT NTSC NROM/CNROM - SELECT LEGACY";
     default: return "ROM LOAD FAILED";
     }
 }
@@ -271,6 +349,9 @@ static bool virtual_swap_home_cartridge(const Cartridge& c,bool allowFds){
 }
 CIPHERNES_API int ciphernes_virtual_swap_active(const CIPHERNES_Handle* h){return h&&h->virtualSwapSession;}
 CIPHERNES_API int ciphernes_virtual_swap_status(const CIPHERNES_Handle* h){
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    if(h&&h->bus.laboratoryClockActive)return CIPHERNES_SWAP_UNSUPPORTED;
+#endif
     if(!h||!h->romLoaded||h->nsf||!h->cart||h->virtualSwapSession||
        h->compatibilityMode||h->bus.genieSession||h->bus.nsfMemory||
        !virtual_swap_home_cartridge(*h->cart,false))return CIPHERNES_SWAP_UNSUPPORTED;
@@ -354,6 +435,9 @@ CIPHERNES_API void ciphernes_unload_rom(CIPHERNES_Handle* h) {
 }
 
 CIPHERNES_API void ciphernes_reset_soft(CIPHERNES_Handle* h) {
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    if(h&&h->bus.laboratoryClockActive)return;
+#endif
     if (!h || h->virtualSwapSession) return;
     if(h->nsf){h->nsf->select(h->nsf->track);return;}
     // Preserve battery saves before resetting.
@@ -370,7 +454,7 @@ CIPHERNES_API void ciphernes_reset_soft(CIPHERNES_Handle* h) {
 }
 
 CIPHERNES_API void ciphernes_reset_hard(CIPHERNES_Handle* h) {
-    if (!h || h->virtualSwapSession) return;
+    if (!h || h->virtualSwapSession || ciphernes_active_ntsc_clock_alignment(h)) return;
     if(h->nsf){h->nsf->select(h->nsf->track);return;}
     // Preserve battery saves before resetting.
     if (h->cart) h->cart->flushSave();
@@ -394,7 +478,7 @@ CIPHERNES_API void ciphernes_reset_hard(CIPHERNES_Handle* h) {
 CIPHERNES_API int ciphernes_get_compatibility_mode(const CIPHERNES_Handle* h) { return h && h->compatibilityMode; }
 CIPHERNES_API int ciphernes_active_compatibility_profile(const CIPHERNES_Handle* h) { return h ? h->activeProfile() : 0; }
 CIPHERNES_API int ciphernes_set_compatibility_mode(CIPHERNES_Handle* h, int on) {
-    if (!h || (on != 0 && on != 1) || (h->virtualSwapSession&&on)) return 0;
+    if (!h || (on != 0 && on != 1) || (h->virtualSwapSession&&on) || (on&&h->measuredClockSelected())) return 0;
     const auto old=h->activeProfile();
     if (h->romLoaded && h->cart && !h->nsf && !h->cart->originalMetadataImage().empty()
             && (on!=0)!=h->cart->metadataAssisted()) {
@@ -431,6 +515,7 @@ CIPHERNES_API int ciphernes_set_power_on_ram_profile(CIPHERNES_Handle* h, int pr
 }
 
 CIPHERNES_API int ciphernes_set_console_model(CIPHERNES_Handle* h,int model){
+    if(h&&h->measuredClockSelected()&&model!=ciphernes_controller::Nes001)return 0;
     using namespace ciphernes_controller;
     if(!h||h->romLoaded||h->nsf||model<Nes001||model>Hvc001)return 0;
     auto next=h->bus.controllerHardware;next.model=Model(model);next.microphone=false;
@@ -439,6 +524,7 @@ CIPHERNES_API int ciphernes_set_console_model(CIPHERNES_Handle* h,int model){
 }
 CIPHERNES_API int ciphernes_get_console_model(const CIPHERNES_Handle* h){return h?h->bus.controllerHardware.model:0;}
 CIPHERNES_API int ciphernes_set_four_score(CIPHERNES_Handle* h,int connected){
+    if(h&&h->measuredClockSelected()&&connected)return 0;
     if(!h||h->nsf||(connected!=0&&connected!=1))return 0;
     auto& b=h->bus;auto next=b.controllerHardware;next.fourScore=connected!=0;
     if(!b.controllerHardwareAllowed(next))return 0;
@@ -451,6 +537,7 @@ CIPHERNES_API int ciphernes_set_standard_pad_connected(CIPHERNES_Handle*h,int po
     auto next=h->bus.controllerHardware;
     if(connected)next.connected|=uint8_t(1u<<port);else next.connected&=uint8_t(~(1u<<port));
     if(!h->bus.controllerHardwareAllowed(next))return 0;
+    if(h->measuredClockSelected()&&h->romLoaded&&next.connected!=h->bus.controllerHardware.connected)return 0;
     if(next.connected!=h->bus.controllerHardware.connected){h->bus.controllerState[port]=0;h->bus.controllerShiftDelay[port]=0;h->bus.controllerStrobed=false;}
     h->bus.controllerHardware=next;return 1;
 }
@@ -461,6 +548,7 @@ CIPHERNES_API int ciphernes_set_famicom_microphone(CIPHERNES_Handle*h,int presse
 }
 CIPHERNES_API int ciphernes_has_nondefault_controller_hardware(const CIPHERNES_Handle*h){return h&&h->bus.controllerHardware.active();}
 CIPHERNES_API int ciphernes_set_extended_input_device(CIPHERNES_Handle*h,int slot,int kind){
+    if(h&&h->measuredClockSelected()&&kind!=ciphernes_peripheral::None)return 0;
     using namespace ciphernes_peripheral;if(!h||slot<0||slot>3||kind<0||kind>Ps2Invert)return 0;
     if(!h->bus.extendedDeviceAllowed(unsigned(slot),Kind(kind)))return 0;
     h->bus.extendedInputs.attach(unsigned(slot),Kind(kind),h->bus.controllerStrobe);return 1;
@@ -480,7 +568,8 @@ CIPHERNES_API int ciphernes_piano_note(CIPHERNES_Handle*h,int note,int velocity)
 CIPHERNES_API int ciphernes_piano_panel_button(CIPHERNES_Handle*h,int button,int pressed){if(!h||button<0||button>7||(pressed!=0&&pressed!=1)||h->bus.extendedInputs.device[0].kind!=ciphernes_peripheral::MiraclePiano)return 0;return h->bus.extendedInputs.miracle.panel(unsigned(button),pressed);}
 CIPHERNES_API int ciphernes_piano_control(CIPHERNES_Handle*h,int c,int value){if(!h||c<0||c>127||value<0||value>127||h->bus.extendedInputs.device[0].kind!=ciphernes_peripheral::MiraclePiano)return 0;auto&m=h->bus.extendedInputs.miracle;const uint8_t b[]={uint8_t(0xb0|m.channel),uint8_t(c),uint8_t(value)};return m.push(b,3);}
 CIPHERNES_API int ciphernes_default_input_device(CIPHERNES_Handle*h){return h&&h->bus.cartridge?h->bus.cartridge->defaultInputDevice():0;}
-CIPHERNES_API int ciphernes_set_vaus_chain_mode(CIPHERNES_Handle*h,int mode){if(!h||mode<0||mode>2)return 0;auto&b=h->bus;
+CIPHERNES_API int ciphernes_set_vaus_chain_mode(CIPHERNES_Handle*h,int mode){
+    if(h&&h->measuredClockSelected()&&mode)return 0;if(!h||mode<0||mode>2)return 0;auto&b=h->bus;
     if(mode&&(b.controllerHardware.fourScore||b.controllerHardware.model==ciphernes_controller::Nes101))return 0;
     if(mode&&b.cartridge&&(b.cartridge->isVsUniSystem()||b.cartridge->usesVsZapper()))return 0;
     if(mode&&(b.extendedExpansionConnected()||b.familyKeyboard.connected||b.familyTrainer.connected||b.powerPads[1].connected||b.zappers[1].connected||b.vaus[1].connected))return 0;
@@ -491,6 +580,7 @@ CIPHERNES_API int ciphernes_set_vaus_chain_mode(CIPHERNES_Handle*h,int mode){if(
 CIPHERNES_API int ciphernes_get_vaus_chain_mode(CIPHERNES_Handle*h){return h?h->bus.extendedInputs.chainMode:0;}
 CIPHERNES_API int ciphernes_get_vaus_connected(CIPHERNES_Handle*h,int p){if(!h||p<0||p>3)return 0;return p==3?h->bus.extendedInputs.chainSecond.connected:h->bus.vaus[p].connected;}
 CIPHERNES_API int ciphernes_set_vaus_connected(CIPHERNES_Handle* h, int port, int connected) {
+    if(h&&h->measuredClockSelected()&&connected)return 0;
     if (!h || port<0 || port>2 || (connected!=0 && connected!=1)) return 0;
     if(connected&&(h->bus.controllerHardware.fourScore||(port<2&&h->bus.controllerHardware.model==ciphernes_controller::Hvc001)||(port==2&&h->bus.controllerHardware.model==ciphernes_controller::Nes101)))return 0;
     if (connected && (port<2 ? (h->bus.extendedFrontConnected(port)||h->bus.zappers[port].connected || h->bus.powerPads[port].connected || (port==1 && (h->bus.familyTrainer.connected||h->bus.familyKeyboard.connected||h->bus.extendedInputs.chainMode||h->bus.extendedInputs.device[3].kind==ciphernes_peripheral::PartyTap))) : (h->bus.familyKeyboard.connected || h->bus.familyTrainer.connected||h->bus.extendedExpansionConnected()))) return 0;
@@ -504,6 +594,7 @@ CIPHERNES_API int ciphernes_set_vaus_input(CIPHERNES_Handle* h,int port,int posi
 }
 
 CIPHERNES_API int ciphernes_set_power_pad_connected(CIPHERNES_Handle* h,int port,int connected) {
+    if(h&&h->measuredClockSelected()&&connected)return 0;
     if(!h || port<0 || port>2 || (connected!=0 && connected!=1)) return 0;
     auto& b=h->bus;
     if(connected&&(b.controllerHardware.fourScore||(port<2&&b.controllerHardware.model==ciphernes_controller::Hvc001)||(port==2&&b.controllerHardware.model==ciphernes_controller::Nes101)))return 0;
@@ -548,6 +639,7 @@ CIPHERNES_API int ciphernes_get_vs_coin_line(CIPHERNES_Handle* h) {
 }
 
 CIPHERNES_API int ciphernes_set_zapper_connected(CIPHERNES_Handle* h, int port, int connected) {
+    if(h&&h->measuredClockSelected()&&connected)return 0;
     if (!h || port < 0 || port > 1 || (connected != 0 && connected != 1)) return 0;
     if(connected&&(h->bus.controllerHardware.fourScore||h->bus.controllerHardware.model==ciphernes_controller::Hvc001))return 0;
     if (connected && (h->bus.vaus[port].connected || h->bus.powerPads[port].connected || h->bus.extendedFrontConnected(port) || (port==1 && (h->bus.familyTrainer.connected||h->bus.familyKeyboard.connected||h->bus.extendedInputs.chainMode||h->bus.extendedInputs.device[3].kind==ciphernes_peripheral::PartyTap)))) return 0;
@@ -561,6 +653,7 @@ CIPHERNES_API int ciphernes_set_zapper_input(CIPHERNES_Handle* h, int port, int 
 }
 
 CIPHERNES_API int ciphernes_set_family_keyboard_connected(CIPHERNES_Handle* h, int connected) {
+    if(h&&h->measuredClockSelected()&&connected)return 0;
     if (!h || (connected != 0 && connected != 1)) return 0;
     if(connected&&(h->bus.controllerHardware.fourScore||h->bus.controllerHardware.model==ciphernes_controller::Nes101))return 0;
     if (connected && (h->bus.vaus[2].connected || h->bus.extendedExpansionConnected() || h->bus.familyTrainer.connected || h->bus.powerPads[1].connected || h->bus.zappers[1].connected || h->bus.vaus[1].connected)) return 0;
@@ -631,6 +724,7 @@ CIPHERNES_API int ciphernes_set_pal_timing(CIPHERNES_Handle* h, int pal) {
 }
 
 CIPHERNES_API int ciphernes_set_timing_region(CIPHERNES_Handle* h, int region) {
+    if(h&&h->measuredClockSelected()&&region!=0)return 0;
     if (!h || h->romLoaded || h->nsf || region < 0 || region > 2) return 0;
     if(region!=0&&h->bus.controllerHardware.model!=ciphernes_controller::Nes001)return 0;
     h->bus.setTimingRegion(uint8_t(region));
@@ -650,6 +744,18 @@ CIPHERNES_API uint64_t ciphernes_run_frame(CIPHERNES_Handle* h) {
     if (!h) return 0;
 
     if(h->nsf)return h->nsf->frame();
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    // Only measured sessions enter this guarded loop. Legacy retains its
+    // original hot-path cadence and no per-dot optional-profile checks.
+    if(h->bus.laboratoryClockActive){
+        if(h->bus.laboratoryClockFault)return 0;
+        h->bus.ppu.frame_complete=false;uint64_t measured=0;
+        do{h->bus.clock();++measured;if(h->bus.laboratoryClockFault)return 0;
+           if(measured>1000000u){h->bus.laboratoryClockFault=true;return 0;}
+        }while(!h->bus.ppu.frame_complete);
+        return measured;
+    }
+#endif
     uint64_t ticks = 0;
     // Clear any stale completion flag so callers can run exactly one frame.
     h->bus.ppu.frame_complete = false;
@@ -681,6 +787,7 @@ CIPHERNES_API uint64_t ciphernes_run_frame_with_input(CIPHERNES_Handle* h, uint8
 }
 
 CIPHERNES_API uint64_t ciphernes_run_vblank_frame_with_input(CIPHERNES_Handle* h, uint8_t port1_buttons, uint8_t port2_buttons) {
+    if(h&&h->measuredClockSelected())return 0;
     if (!h || !h->romLoaded || !h->cart || h->nsf) return 0;
     safe_set_controller(h->bus, 0, port1_buttons);
     safe_set_controller(h->bus, 1, port2_buttons);
@@ -843,19 +950,25 @@ static inline std::vector<uint8_t>& build_state_blob(CIPHERNES_Handle* h, bool f
 }
 
 ciphernes_rewind_state::View ciphernes_rewind_state::borrow(CIPHERNES_Handle* h) {
-    if (!h || !h->romLoaded || h->bus.genieMenu || h->virtualSwapSession) return {};
+    if (!h || !h->romLoaded || h->bus.genieMenu || h->virtualSwapSession || h->measuredClockSelected()) return {};
     const auto& scratch=build_state_blob(h,false);
     if (scratch.empty() || scratch.size()>UINT32_MAX) return {};
     return {scratch.data(),static_cast<uint32_t>(scratch.size())};
 }
 
 CIPHERNES_API uint32_t ciphernes_get_state_size(CIPHERNES_Handle* h) {
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    if(h&&h->bus.laboratoryClockActive)return 0;
+#endif
     if (!h || !h->romLoaded || h->bus.genieMenu || h->virtualSwapSession) return 0;
     std::vector<uint8_t>& tmp = build_state_blob(h, false);
     return (uint32_t)tmp.size();
 }
 
 CIPHERNES_API uint32_t ciphernes_save_state(CIPHERNES_Handle* h, uint8_t* out_state, uint32_t out_capacity) {
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    if(h&&h->bus.laboratoryClockActive)return 0;
+#endif
     if (!h || !h->romLoaded || h->bus.genieMenu || h->virtualSwapSession || !out_state || out_capacity == 0) return 0;
     std::vector<uint8_t>& tmp = build_state_blob(h, true);
     if (tmp.size() > out_capacity) return 0;
@@ -865,6 +978,9 @@ CIPHERNES_API uint32_t ciphernes_save_state(CIPHERNES_Handle* h, uint8_t* out_st
 
 // Used for per-frame rewind snapshots; do not repeatedly persist battery RAM.
 CIPHERNES_API uint32_t ciphernes_save_state_transient(CIPHERNES_Handle* h, uint8_t* out_state, uint32_t out_capacity) {
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    if(h&&h->bus.laboratoryClockActive)return 0;
+#endif
     if (!h || !h->romLoaded || h->bus.genieMenu || h->virtualSwapSession || !out_state || !out_capacity) return 0;
     std::vector<uint8_t>& tmp = build_state_blob(h, false);
     if (tmp.size() > out_capacity) return 0;
@@ -873,6 +989,9 @@ CIPHERNES_API uint32_t ciphernes_save_state_transient(CIPHERNES_Handle* h, uint8
 }
 
 CIPHERNES_API int ciphernes_load_state(CIPHERNES_Handle* h, const uint8_t* state, uint32_t state_size) {
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    if(h&&h->bus.laboratoryClockActive)return 0;
+#endif
     if (!h || !h->romLoaded || h->bus.genieMenu || h->virtualSwapSession || !state || state_size < 8) return 0;
     const uint8_t* p = state;
     const uint8_t* end = state + state_size;
@@ -952,6 +1071,7 @@ CIPHERNES_API int ciphernes_set_mmc3_alternate_irq_revision(CIPHERNES_Handle* h,
 }
 
 CIPHERNES_API int ciphernes_set_game_genie_codes(CIPHERNES_Handle* h, const char** codes_utf8, int count) {
+    if(h&&h->measuredClockSelected())return 0;
     if(h&&h->virtualSwapSession)return 0;
     if (!h || !codes_utf8 || count <= 0) return 0;
     int ok = 0;
@@ -981,6 +1101,7 @@ CIPHERNES_API int ciphernes_validate_game_genie_boot_rom(const uint8_t* image,ui
     return validate_game_genie_boot_rom(image,size);
 }
 CIPHERNES_API int ciphernes_begin_game_genie_boot(CIPHERNES_Handle* h,const uint8_t* image,uint32_t size){
+    if(h&&h->measuredClockSelected())return 0;
     if(!h||!h->romLoaded||h->nsf||h->bus.controllerHardware.active()||h->virtualSwapSession||!h->cart||h->cart->isDiskSystem()||h->cart->metadataAssisted()||h->cart->trainerBootAddress()||!validate_game_genie_boot_rom(image,size))return 0;
     const auto previousProfile=h->activeProfile();
     if(!h->bus.beginGenieBoot(image+16))return 0;

@@ -60,6 +60,7 @@ namespace {
 const int NES_W = 256;
 const int NES_H = 240;
 int requestedTimingRegion = 0;
+int requestedClockAlignment = -1; // saved desktop preference; validate defaults to Legacy
 bool requestedCompositeVideo = false;
 // Session-only override, applied before the first frame of every mapper-4 load.
 int requestedMmc3IrqProfile = -1;
@@ -93,6 +94,7 @@ enum CommandId {
     CMD_PREFERENCES = 1100, CMD_UI_STATUS, CMD_SHORTCUTS, CMD_UI_SYSTEM, CMD_UI_LIGHT, CMD_UI_DARK, CMD_UI_RGB, CMD_UI_COMPOSITE, CMD_UI_NTSC, CMD_UI_PAL, CMD_UI_DENDY, CMD_UI_MMC3_AUTO, CMD_UI_MMC3_NEC, CMD_UI_MMC3_SHARP, CMD_UI_PORT1, CMD_UI_PORT2, CMD_UI_COMPATIBILITY,
     CMD_HOME=1400, CMD_LIBRARY, CMD_CLOSE_ROM, CMD_UNUSED_LIBRARY_START, CMD_SAVE_MANAGER, CMD_ROM_DETAILS, CMD_PERFORMANCE, CMD_UI_PERF_OVERLAY, CMD_FRAME_STEP, CMD_VOLUME_UP, CMD_VOLUME_DOWN, CMD_ASPECT_CORRECT, CMD_PIXEL_INTEGER, CMD_FILTER_NEAREST, CMD_FILTER_LINEAR, CMD_AUDIO_DEVICE, CMD_AUDIO_LATENCY, CMD_PAUSE_FOCUS, CMD_TRACK_PLAYTIME, CMD_LIBRARY_FOLDERS, CMD_SAVE_BACKUP, CMD_SAVE_IMPORT, CMD_SAVE_EXPORT, CMD_INPUT_DIAGNOSTICS, CMD_SCREENSHOT_RAW, CMD_REWIND_MEMORY, CMD_WINDOW_SCALE, CMD_UI_VSYNC, CMD_INPUT_DEADZONE, CMD_PROFILE_SAVE, CMD_PROFILE_CLEAR, CMD_AUTO_RECOVERY, CMD_LOAD_RECOVERY, CMD_SCREENSHOT_DISPLAY, CMD_HIGH_CONTRAST, CMD_UI_SCALE, CMD_LIBRARY_RECURSIVE, CMD_LIBRARY_SCAN_STARTUP, CMD_LIBRARY_HISTORY, CMD_LIBRARY_CLEAR_HISTORY, CMD_LIBRARY_RESCAN, CMD_LIBRARY_ADD, CMD_LIBRARY_CANCEL, CMD_FIRMWARE_VERIFY, CMD_ARTWORK_ROTATION, CMD_NSF_LIBRARY, CMD_NSF_PLAYER, CMD_NSF_FOLDERS, CMD_SPEED_CUSTOM, CMD_SPEED_RESET, CMD_AUDIO_ALL_ON=CMD_SPEED_RESET+6, CMD_AUDIO_ALL_OFF, CMD_ART_PACK, CMD_ART_PACK_REPLACE, CMD_ART_PACK_CANCEL, CMD_BASIC_CONFIG, CMD_LIBRARY_IMAGE, CMD_ART_PACK_SKIP,
     CMD_CONSOLE_NES001=1700,CMD_CONSOLE_NES101,CMD_CONSOLE_HVC001,CMD_VIRTUAL_SWAP,
+    CMD_CLOCK_ALIGN_PAGE=1720,CMD_CLOCK_LEGACY,CMD_CLOCK_P0,CMD_CLOCK_P1,CMD_CLOCK_P2,CMD_CLOCK_P3,
     CMD_EXTENDED_INPUTS=1300, CMD_ARCADE_COIN1=1200,CMD_ARCADE_COIN2,CMD_ARCADE_SERVICE,CMD_ARCADE_SETTINGS,CMD_OPEN_DUAL,
     CMD_NONE = 0, CMD_LOAD_ROM = 100, CMD_SOFT_RESET = 101, CMD_HARD_RESET = 102, CMD_QUIT = 103,
     CMD_PAUSE = 106, CMD_FDS_BIOS = 107, CMD_IMPORT_GG = 108, CMD_BOOT_GG = 109, CMD_DEFAULT_AVI = 703, CMD_PORT1_NONE = 422, CMD_PORT2_NONE = 423, CMD_FDS_EJECT = 104, CMD_FDS_NEXT_SIDE = 105,
@@ -126,7 +128,7 @@ enum TasMode {
 };
 
 
-enum ScreenMode { SCREEN_GAME, SCREEN_CONTROLLER, SCREEN_CHEATS, SCREEN_GAME_GENIE, SCREEN_INFO, SCREEN_PREFERENCES, SCREEN_SHORTCUTS, SCREEN_ARCADE, SCREEN_UNUSED_EXTENDED, SCREEN_HOME, SCREEN_LIBRARY, SCREEN_SAVE_MANAGER, SCREEN_ROM_DETAILS, SCREEN_PERFORMANCE, SCREEN_LIBRARY_DETAIL, SCREEN_INPUT_DIAGNOSTICS, SCREEN_NSF_LIBRARY, SCREEN_SYSTEM, SCREEN_SPEED, SCREEN_CAPTURE, SCREEN_AUDIO, SCREEN_TAPE, SCREEN_TAS, SCREEN_INPUT_SETUP, SCREEN_CHEAT_SETUP };
+enum ScreenMode { SCREEN_GAME, SCREEN_CONTROLLER, SCREEN_CHEATS, SCREEN_GAME_GENIE, SCREEN_INFO, SCREEN_PREFERENCES, SCREEN_SHORTCUTS, SCREEN_ARCADE, SCREEN_UNUSED_EXTENDED, SCREEN_HOME, SCREEN_LIBRARY, SCREEN_SAVE_MANAGER, SCREEN_ROM_DETAILS, SCREEN_PERFORMANCE, SCREEN_LIBRARY_DETAIL, SCREEN_INPUT_DIAGNOSTICS, SCREEN_NSF_LIBRARY, SCREEN_SYSTEM, SCREEN_SPEED, SCREEN_CAPTURE, SCREEN_AUDIO, SCREEN_TAPE, SCREEN_TAS, SCREEN_INPUT_SETUP, SCREEN_CHEAT_SETUP, SCREEN_CLOCK_ALIGNMENT };
 
 
 struct MenuItemDef {
@@ -969,6 +971,7 @@ public:
     int runDesktopUiSelfTest();
     int runWorkspaceSelfTest(const std::string& path);
     int runControllerHardwareSelfTest(const std::string& path);
+    int runClockAlignmentSelfTest(const std::string& path);
     int runVirtualSwapSelfTest(const std::string& source,const std::string& target);
     int runArcadeUiSelfTest();
     int runDualDesktop(const std::string& first,const std::string& second,int testFrames=0);
@@ -1002,7 +1005,7 @@ private:
     bool useCustomPalette = false;
     bool removeSpriteLimit = false;
     bool spriteLimitOptionAvailable() const {
-        return !requestedCompositeVideo && (!romLoaded || ciphernes_sprite_limit_removal_supported(core));
+        return !clockSelected()&&!requestedCompositeVideo && (!romLoaded || ciphernes_sprite_limit_removal_supported(core));
     }
     void applySpriteLimit(CIPHERNES_Handle* target) const {
         ciphernes_enable_sprite_limit_removal(target,removeSpriteLimit && !requestedCompositeVideo);
@@ -1172,6 +1175,12 @@ private:
     bool microphoneCapture=false;
     bool fourScore()const{return ciphernes_get_four_score(core)!=0;}
     int consoleModel()const{return ciphernes_get_console_model(core);}
+    int clockAlignment()const{return ciphernes_get_ntsc_clock_alignment(core);}
+    bool clockSelected()const{return clockAlignment()!=0;}
+    bool clockActive()const{return ciphernes_active_ntsc_clock_alignment(core)!=0;}
+    bool clockAlignmentAllowed(int mode)const;
+    void selectClockAlignment(int mode);
+    bool clockCommandUnavailable(int command)const;
     void selectConsoleModel(int);
     void toggleFourScore();
     bool hardwareSelectionAllowed(int model,bool four)const;
@@ -1508,7 +1517,7 @@ bool App::initialize() {
     }
     if (!std::getenv("CIPHERNES_SKIP_INITIAL_CONTROLLER_SCAN")) openControllers();
     // Directories were created under the per-user data root before startup.
-    resetExtendedBindings();loadInputBindings(); applyVideoFilter(); if(sdl.StopTextInput)sdl.StopTextInput(); library.load();musicLibrary.load();migrateMusicLibrary();refreshLibraryFilter(); applyExtended(); refreshGameGenie(); buildMenus();screenMode=SCREEN_HOME;
+    resetExtendedBindings();loadInputBindings(); if(requestedClockAlignment>=0&&clockAlignment()!=requestedClockAlignment){std::cerr<<"Requested clock alignment could not be selected with current hardware\n";return false;} applyVideoFilter(); if(sdl.StopTextInput)sdl.StopTextInput(); library.load();musicLibrary.load();migrateMusicLibrary();refreshLibraryFilter(); applyExtended(); refreshGameGenie(); buildMenus();screenMode=SCREEN_HOME;
     updateTitle();
     return true;
 }
@@ -1710,7 +1719,11 @@ void App::resetInputBindings() {
 
 bool App::loadInputBindings() {
     std::vector<unsigned char> bytes = readBinary("CipherNES.cfg");
-    if (bytes.empty()) return saveInputBindings();
+    if (bytes.empty()) {
+        if(requestedClockAlignment>0&&(!clockAlignmentAllowed(requestedClockAlignment)||!ciphernes_set_ntsc_clock_alignment(core,requestedClockAlignment)))
+            toast("Requested clock alignment conflicts with current hardware; select Legacy or change hardware");
+        return saveInputBindings();
+    }
     std::string xml(bytes.begin(), bytes.end());
     for(int i=0;i<3;++i){auto k=xmlTag(xml,"ArcadeKey"+std::to_string(i));if(!k.empty()){try{int v=std::stoi(k);arcadeKeys[i]=(v>=0&&v<512)?v:SDL_SCANCODE_UNKNOWN;}catch(...){arcadeKeys[i]=SDL_SCANCODE_UNKNOWN;}}auto b=xmlTag(xml,"ArcadePad"+std::to_string(i));if(!b.empty())arcadePads[i]=parsePadBinding(b);}
     customPaletteBytes=readPaletteFile("CustomPalette.pal");
@@ -1718,6 +1731,7 @@ bool App::loadInputBindings() {
     applyCustomPalette(core);
     removeSpriteLimit=xmlTag(xml,"RemoveSpriteLimit")=="1";
     applySpriteLimit(core);
+    if(!romLoaded&&!isNsf())ciphernes_set_ntsc_clock_alignment(core,0);
     ciphernes_set_compatibility_mode(core,xmlTag(xml,"CompatibilityMode")=="1");
     auto dz=xmlTag(xml,"InputDeadzone");if(!dz.empty())inputDeadzone=std::clamp(std::atoi(dz.c_str()),4000,24000);
     auto rm=xmlTag(xml,"RewindMemory");if(!rm.empty()){int n=std::atoi(rm.c_str());if(n==32||n==64||n==128||n==256)rewindMemory=n;}rewindHistory.configure(rewindMemory,ciphernes_rewind::kRewindMaxFrames);
@@ -1790,6 +1804,10 @@ bool App::loadInputBindings() {
         ok=bool(ciphernes_set_console_model(core,model))&&ok;
         ok=bool(ciphernes_set_four_score(core,four))&&ok;
         if(!ok)toast("Saved controller hardware could not be restored");
+        const auto savedClock=xmlTag(xml,"NtscClockAlignment");
+        int mode=requestedClockAlignment>=0?requestedClockAlignment:(savedClock.empty()?0:(savedClock.size()==1&&savedClock[0]>='0'&&savedClock[0]<='4'?savedClock[0]-'0':-1));
+        if(mode<0||mode>4||!clockAlignmentAllowed(mode)||!ciphernes_set_ntsc_clock_alignment(core,mode))
+            toast("Saved clock alignment was not applied: select compatible hardware or Legacy");
     }
     // Escape is reserved for the display-mode cycle, including imported config files.
     for (int port = 0; port < 2; ++port) {
@@ -1831,6 +1849,7 @@ bool App::saveInputBindings() {
         for(int i=0;i<12;++i){const auto tag="Mat"+std::to_string(i+1);xml<<"\t\t<"<<tag<<">"<<scancodeName(matKeys[port][i])<<"</"<<tag<<">\r\n";xml<<"\t\t<"<<tag<<"Pad>"<<padBindingToken(matPadBindings[port][i])<<"</"<<tag<<"Pad>\r\n";}
         xml << "\t  </Controller>\r\n\t</Port" << port + 1 << ">\r\n";
     }
+    xml<<"<NtscClockAlignment>"<<clockAlignment()<<"</NtscClockAlignment>\n";
     xml<<"<ConsoleIoModel>"<<consoleModel()<<"</ConsoleIoModel>\n<FourScoreConnected>"<<fourScore()<<"</FourScoreConnected>\n<FamicomMicrophoneKey>"<<scancodeName(microphoneKey)<<"</FamicomMicrophoneKey>\n";
     for(int p=2;p<4;++p){xml<<"<ExtraPad"<<p+1<<">\n<Device>"<<xmlEscape(portDeviceChoice[p])<<"</Device>\n";for(int i=0;i<8;++i)xml<<"<"<<controllerTags[i]<<">"<<scancodeName(controllerKeys[p][i])<<"</"<<controllerTags[i]<<">\n<"<<controllerTags[i]<<"Pad>"<<padBindingToken(controllerPadBindings[p][i])<<"</"<<controllerTags[i]<<"Pad>\n";xml<<"</ExtraPad"<<p+1<<">\n";}
     xml << "<NsfCustomTiming>"<<nsfCustomTiming<<"</NsfCustomTiming>\n<NsfLinkedTiming>"<<nsfLinkedTiming<<"</NsfLinkedTiming>\n<NsfClockHz>"<<nsfClockHz<<"</NsfClockHz>\n<NsfPlayCentiHz>"<<nsfPlayCentiHz<<"</NsfPlayCentiHz>\n<NsfSampleRequest>"<<nsfSampleRequest<<"</NsfSampleRequest>\n";
@@ -1889,10 +1908,11 @@ void App::updateTitle() {
 }
 
 void App::updateTasMenuState() {
-    const bool idleWithRom = romLoaded && !isNsf() && tasMode == TAS_IDLE && !ggSessionActive() && !hasArcade() && !hasZapper() && !hasMat() && !hasBasic() && !hasExtended() && !ciphernes_has_karaoke_input(core) && !ciphernes_has_nondefault_controller_hardware(core) && !virtualSwapActive();
+    const bool idleWithRom = !clockSelected() && romLoaded && !isNsf() && tasMode == TAS_IDLE && !ggSessionActive() && !hasArcade() && !hasZapper() && !hasMat() && !hasBasic() && !hasExtended() && !ciphernes_has_karaoke_input(core) && !ciphernes_has_nondefault_controller_hardware(core) && !virtualSwapActive();
     for (size_t r = 0; r < menus.size(); ++r) {
         for (size_t i = 0; i < menus[r].items.size(); ++i) {
             MenuItemDef& item = menus[r].items[i];
+            if(clockCommandUnavailable(item.command)){item.enabled=false;continue;}
             if(item.command==CMD_BOOT_GG){item.enabled=ggRomAvailable;continue;}
             if(item.command==CMD_EXTENDED_INPUTS){item.enabled=!isNsf()&&!hasArcade()&&!ggMenuActive()&&tasMode==TAS_IDLE;continue;}
             if(item.command==CMD_FRAME_STEP){item.enabled=romLoaded&&!isNsf()&&!ggMenuActive()&&tasMode==TAS_IDLE&&!avi.isOpen();continue;}
@@ -1997,6 +2017,7 @@ void App::updateTasTimers() {
 }
 
 void App::startTasRecording() {
+    if(clockSelected()){toast("Select Legacy to record TAS");return;}
     if(virtualSwapActive()){toast("Cold reload ROM before recording TAS");return;}
     if(hasArcade()){toast("ARCADE INPUTS NOT SUPPORTED BY TAS");return;}
     if (ggSessionActive()) { toast("TAS UNAVAILABLE DURING GAME GENIE BOOT SESSION"); return; }
@@ -2104,6 +2125,7 @@ void App::stopTasRecording() {
 }
 
 void App::startTasPlayback(const std::string& path) {
+    if(clockSelected()){toast("Select Legacy to play TAS");return;}
     if(virtualSwapActive()){toast("Cold reload ROM before playing TAS");return;}
     if (!romLoaded || isNsf()) { toast("LOAD THE MATCHING NES GAME FIRST"); return; }
     if (tasMode != TAS_IDLE) { toast("STOP THE ACTIVE TAS FIRST"); return; }
@@ -2183,6 +2205,7 @@ bool App::loadRom(const std::string& path,bool nsfOnly,bool gameOnly) {
     if(!nsfOnly){
         auto match=vs_dual_autodetect::find(path);
         if(match.pair){
+            if(clockSelected()){toast("Select Legacy for Vs. DualSystem");return false;}
             if(tasMode!=TAS_IDLE||avi.isOpen()||nsfWav.active()||nsfExport.active()||nsfSeekActive){toast("STOP RECORDING / SEEK BEFORE OPENING DUALSYSTEM");return false;}
             if(match.partner.empty()){
                 nesui::NativeChooser chooser;resetAudioQueue(false);
@@ -2406,7 +2429,7 @@ void App::drainAudio(bool queuePlayback, bool collectForAvi) {
 }
 
 bool App::actionHeld(int index) const {
-    if (isNsf() || !romLoaded || screenMode != SCREEN_GAME || activeMenu >= 0 || extChoice[0]==10 || (hasBasic()&&basicCapture) || (index==REWIND_SPECIAL&&(hasArcade()||virtualSwapActive()))) return false;
+    if (isNsf() || !romLoaded || screenMode != SCREEN_GAME || activeMenu >= 0 || extChoice[0]==10 || (hasBasic()&&basicCapture) || (index==REWIND_SPECIAL&&(hasArcade()||virtualSwapActive()||clockSelected()))) return false;
     return specialDown(0, index) || specialDown(1, index);
 }
 
@@ -2420,6 +2443,7 @@ void App::clearRewindHistory() {
 }
 
 void App::captureRewindFrame() {
+    if(clockSelected())return;
     if (isNsf() || !romLoaded || ggMenuActive() || hasArcade() || virtualSwapActive()) return;
     // History encodes and owns its bytes before append returns. Borrow the
     // existing core scratch only for this synchronous call; a second complete
@@ -2509,7 +2533,34 @@ void App::mouseToOutput(int& x,int& y) const {
     sdl.GetWindowSize(window,&ww,&wh); sdl.GetRendererOutputSize(renderer,&ow,&oh);
     if(ww>0 && wh>0) {const double factor=uiScaleFor(ow,oh);x=int(double(x)*ow/ww/factor);y=int(double(y)*oh/wh/factor);}
 }
+bool App::clockAlignmentAllowed(int mode)const{
+    if(mode==0)return true;
+    if(mode<1||mode>4||requestedTimingRegion!=0||consoleModel()!=0||fourScore()||
+        ciphernes_get_compatibility_mode(core)||ggBootEnabled||cheatsEnabled||basicSelection==1||
+        removeSpriteLimit||portZapper[0]||portZapper[1]||portMat[0]||portMat[1]||hasExtended()||hasBasic()||
+        std::any_of(std::begin(extChoice),std::end(extChoice),[](int x){return x!=0;}))return false;
+    return true;
+}
+void App::selectClockAlignment(int mode){
+    if(romLoaded||isNsf()){toast("Close the ROM before changing clock alignment");return;}
+    if(!clockAlignmentAllowed(mode)||!ciphernes_set_ntsc_clock_alignment(core,mode)){
+        toast("Clock alignment requires strict NTSC and NES-001 standard/absent pads; disable conflicting options");return;
+    }
+    clearRewindHistory();saveInputBindings();updateTasMenuState();
+    toast(std::string(ciphernes_ntsc_clock_alignment_name(mode))+" set for next cold boot");
+}
+bool App::clockCommandUnavailable(int command)const{
+    if(!clockSelected())return false;
+    switch(command){
+    case CMD_SOFT_RESET:case CMD_HARD_RESET:case CMD_SAVE_STATE:case CMD_LOAD_STATE:case CMD_SAVE_MANAGER:
+    case CMD_LOAD_RECOVERY:case CMD_TAS_RECORD_INPUTS:case CMD_TAS_VIEW_RECORDED_INPUTS:case CMD_TAS_RESET_BEFORE_INPUT_RECORDING:
+    case CMD_RECORD:case CMD_CONFIG_CHEATS:case CMD_ENABLE_CHEATS:case CMD_BOOT_GG:case CMD_OPEN_DUAL:case CMD_VIRTUAL_SWAP:
+    case CMD_LOAD_NSF:case CMD_UI_COMPATIBILITY: return true;
+    default:return false;
+    }
+}
 bool App::hardwareSelectionAllowed(int model,bool four)const{
+    if(clockSelected()&&(model!=0||four))return false;
     if(model!=0&&requestedTimingRegion!=0)return false;
     if(four&&(model==2||!portConnected[0]||!portConnected[1]||hasZapper()||hasMat()||hasExtended()||hasBasic()||basicSelection==1||
         std::any_of(std::begin(extChoice),std::end(extChoice),[](int x){return x!=0;})))return false;
@@ -2537,6 +2588,7 @@ bool App::microphoneDown()const{
     return microphoneKey!=SDL_SCANCODE_UNKNOWN&&microphoneKey>=0&&microphoneKey<count&&keys&&keys[microphoneKey];
 }
 void App::selectPortDevice(int port,bool zapper) {
+    if(clockSelected()&&(zapper||(clockActive()&&!portConnected[port]))){toast("Clock alignment requires fixed standard/absent pads; close ROM or select Legacy");return;}
     if(fourScore()||(zapper&&consoleModel()==2)){toast("Access unavailable with selected controller hardware");return;}
     if(port==1&&zapper&&hasBasic()){toast("DISCONNECT BASIC KEYBOARD FIRST");return;}
     if (tasMode != TAS_IDLE) { toast("STOP TAS BEFORE CHANGING INPUT"); return; }
@@ -2571,6 +2623,7 @@ uint16_t App::readMat(int port) const {
     return mask;
 }
 void App::selectMat(int port,int mode) {
+    if(clockSelected()&&mode){toast("Select Legacy for mat accessories");return;}
     if(fourScore()||(consoleModel()==2&&mode<3)||(consoleModel()==1&&mode>=3)){toast("Mat conflicts with console hardware");return;}
     if(port==1&&hasBasic()){toast("DISCONNECT BASIC KEYBOARD FIRST");return;}
     if(tasMode!=TAS_IDLE) {toast("STOP TAS BEFORE CHANGING INPUT");return;}
@@ -2732,8 +2785,13 @@ void App::runOneFrame(bool unpaced) {
             stopTasPlayback(false); paused = true; resetAudioQueue(false);
             toast("FM2 FRAME TIMING FAILED"); return;
         }
-    } else
-        ciphernes_run_frame_with_input(core, p1, p2);
+    } else {
+        const auto ticks=ciphernes_run_frame_with_input(core,p1,p2);
+        if(clockActive()&&(!ticks||ciphernes_ntsc_clock_fault(core))){
+            paused=true;resetAudioQueue(false);audioScratch.clear();
+            toast("Clock alignment bus forecast stopped; cold reload or select Legacy",5000);updateTitle();return;
+        }
+    }
     if(wasGenieMenu&&!ggMenuActive()){ syncArcade(); clearRewindHistory(); updateTasMenuState(); toast("GAME GENIE: "+std::to_string(ciphernes_game_genie_boot_code_count(core))+" TEMPORARY CODES"); }
     restoredDisplayVisible = false; restoredDisplay.clear();
     frameTextureDirty = true;
@@ -2795,17 +2853,19 @@ bool App::restoreState(const std::vector<unsigned char>& state) {
 }
 
 std::string App::recoveryPath()const{
-    if(virtualSwapActive())return {};
+    if(virtualSwapActive()||clockSelected())return {};
     if(currentGame.hash.size()!=64||currentGame.hash.find_first_not_of("0123456789abcdef")!=std::string::npos)return {};
     return "SaveState/Recovery/"+currentGame.hash+".nss";
 }
 void App::saveRecovery(){
+    if(clockSelected())return;
     if(!autoRecovery||!romLoaded||isNsf()||tasMode!=TAS_IDLE||avi.isOpen()||ggSessionActive())return;
     const auto path=recoveryPath();if(path.empty())return;
     std::error_code ec;std::filesystem::create_directories("SaveState/Recovery",ec);
     if(!ec)saveState(path);
 }
 void App::saveState(const std::string& destination) {
+    if(clockSelected()){toast("Select Legacy to save states");return;}
     if(virtualSwapActive()){toast("Cold reload ROM before saving state");return;}
     if(ggMenuActive()){toast("FINISH GAME GENIE ENTRY FIRST");return;}
     if (!romLoaded) { toast("NO ROM LOADED"); return; }
@@ -2844,6 +2904,7 @@ void App::saveState(const std::string& destination) {
 }
 
 void App::loadState(const std::string& source) {
+    if(clockSelected()){toast("Select Legacy to load states");return;}
     if(virtualSwapActive()){toast("Cold reload ROM before loading state");return;}
     if(ggMenuActive()){toast("FINISH GAME GENIE ENTRY FIRST");return;}
     if(!saveTape(false,true))return;
@@ -2928,6 +2989,7 @@ void App::takeScreenshot() {
 }
 
 void App::toggleRecording() {
+    if(clockSelected()){toast("Select Legacy for video recording");return;}
     if(isNsf()){nsfStartWav();return;}
     if (avi.isOpen()) { stopRecording(); return; }
     if (!romLoaded) { toast("NO ROM LOADED"); return; }
@@ -2944,6 +3006,7 @@ void App::stopRecording() {
 }
 
 void App::toggleCheats() {
+    if(clockSelected()){toast("Select Legacy to use cheats");return;}
     if(virtualSwapActive()){toast("Cheats unavailable in virtual replacement session");return;}
     if (externalTasPlayback) { toast("STOP EXTERNAL TAS FIRST"); return; }
     if (!romLoaded) { toast("NO ROM LOADED"); return; }
@@ -3040,6 +3103,7 @@ bool App::importGameGenie(const std::string& path){
     refreshGameGenie();toast("GAME GENIE ROM IMPORTED");return true;
 }
 void App::startGameGenieForLoad(bool previouslyEnabled){
+    if(clockSelected()){ggLoadNotice.clear();cheatsEnabled=false;cheats.clear();ciphernes_clear_game_genie(core);return;}
     ggLoadNotice.clear();
     const bool requested=ggBootEnabled&&!isNsf()&&!ciphernes_is_fds(core)&&!ciphernes_has_nondefault_controller_hardware(core);
     cheatsEnabled=requested&&previouslyEnabled;
@@ -3054,6 +3118,7 @@ void App::startGameGenieForLoad(bool previouslyEnabled){
 #include "vs_dual_desktop.inl"
 
 bool App::virtualSwapCanOpen()const{
+    if(clockSelected())return false;
     if(!romLoaded||isNsf()||(screenMode==SCREEN_GAME&&!paused)||tasMode!=TAS_IDLE||avi.isOpen()||ggSessionActive()||hasArcade())return false;
     int status=ciphernes_virtual_swap_status(core);
     return status==CIPHERNES_SWAP_READY||status==CIPHERNES_SWAP_FINISH_INSTRUCTION;
@@ -3135,6 +3200,7 @@ bool App::menuChecked(int command) const {
     if(command==CMD_CUSTOM_PALETTE_TOGGLE)return useCustomPalette;
     if(command==CMD_UI_RGB||command==CMD_UI_COMPOSITE)return requestedCompositeVideo==(command==CMD_UI_COMPOSITE);
     if(command>=CMD_CONSOLE_NES001&&command<=CMD_CONSOLE_HVC001)return consoleModel()==command-CMD_CONSOLE_NES001;
+    if(command>=CMD_CLOCK_LEGACY&&command<=CMD_CLOCK_P3)return clockAlignment()==command-CMD_CLOCK_LEGACY;
     if(command>=CMD_UI_NTSC&&command<=CMD_UI_DENDY)return requestedTimingRegion==command-CMD_UI_NTSC;
     if(command>=CMD_UI_MMC3_AUTO&&command<=CMD_UI_MMC3_SHARP)return requestedMmc3IrqProfile==(command==CMD_UI_MMC3_AUTO?-1:command==CMD_UI_MMC3_NEC?1:0);
     if(command==CMD_UI_PORT1||command==CMD_UI_PORT2)return preferencesPort==command-CMD_UI_PORT1;
@@ -3185,6 +3251,8 @@ void App::dispatchCommand(int command) {
     if(librarySearchActive||collectionEditing){beginText(false);collectionEditing=false;}
     uiDirty=true;if(command!=CMD_LIBRARY_CLEAR_HISTORY)confirmClearHistory=false;
     activeMenu=-1;sidebarGroup=-1;
+    if(clockCommandUnavailable(command)){toast(romLoaded?"Close ROM and select Legacy for this action":"Select Legacy in System for this action");return;}
+    if(clockSelected()&&(command==CMD_BASIC_ON||command==CMD_BASIC_AUTO)){toast("Select Legacy for Family BASIC accessory");return;}
     if((command>=CMD_BASIC_AUTO&&command<=CMD_BASIC_DEFAULTS)||(command>=CMD_TAPE_NEW&&command<=CMD_TAPE_PANEL)){basicCommand(command);return;}
 
     switch (command) {
@@ -3285,6 +3353,8 @@ void App::dispatchCommand(int command) {
         case CMD_UI_RGB: case CMD_UI_COMPOSITE: if(!romLoaded){requestedCompositeVideo=command==CMD_UI_COMPOSITE;ciphernes_enable_composite_video(core,requestedCompositeVideo);applyCustomPalette(core);applySpriteLimit(core);}break;
         case CMD_VIRTUAL_SWAP: if(virtualSwapCanOpen())openBrowser(10);else toast("Suspend a RAM-resident session before virtual replacement");break;
         case CMD_CONSOLE_NES001: case CMD_CONSOLE_NES101: case CMD_CONSOLE_HVC001: selectConsoleModel(command-CMD_CONSOLE_NES001);break;
+        case CMD_CLOCK_ALIGN_PAGE:openPage(SCREEN_CLOCK_ALIGNMENT);break;
+        case CMD_CLOCK_LEGACY:case CMD_CLOCK_P0:case CMD_CLOCK_P1:case CMD_CLOCK_P2:case CMD_CLOCK_P3:selectClockAlignment(command-CMD_CLOCK_LEGACY);break;
         case CMD_UI_NTSC: case CMD_UI_PAL: case CMD_UI_DENDY: if(!romLoaded&&ciphernes_set_timing_region(core,command-CMD_UI_NTSC)){requestedTimingRegion=command-CMD_UI_NTSC;updateTitle();}else toast("Region unavailable for current console or session");break;
         case CMD_UI_MMC3_AUTO: case CMD_UI_MMC3_NEC: case CMD_UI_MMC3_SHARP: if(!romLoaded)requestedMmc3IrqProfile=command==CMD_UI_MMC3_AUTO?-1:command==CMD_UI_MMC3_NEC?1:0;break;
         case CMD_UI_PORT1: case CMD_UI_PORT2: preferencesPort=command-CMD_UI_PORT1;break;
@@ -3328,7 +3398,7 @@ void App::dispatchCommand(int command) {
             } else toast("FDS SIDE INSERT FAILED");
             break;
         case CMD_QUIT: if(saveTape(false,true))running = false; break;
-        case CMD_PORT1_NONE: case CMD_PORT2_NONE: { if(tasMode!=TAS_IDLE){toast("STOP TAS FIRST");break;} int p=command-CMD_PORT1_NONE; if(fourScore()||consoleModel()==2||!ciphernes_set_standard_pad_connected(core,p,0)){toast("Hardwired or adapter controller cannot be disconnected");break;}detachExtended(p);extChoice[p]=0;portConnected[p]=portZapper[p]=false; portMat[p]=0;ciphernes_set_power_pad_connected(core,p,0);if(p==1)ciphernes_set_power_pad_connected(core,2,0); zapperHeld=zapperClick=false; ciphernes_set_zapper_connected(core,p,0); clearRewindHistory(); saveInputBindings(); updateTasMenuState(); break; }
+        case CMD_PORT1_NONE: case CMD_PORT2_NONE: { if(clockActive()){toast("Close ROM before changing measured controller topology");break;} if(tasMode!=TAS_IDLE){toast("STOP TAS FIRST");break;} int p=command-CMD_PORT1_NONE; if(fourScore()||consoleModel()==2||!ciphernes_set_standard_pad_connected(core,p,0)){toast("Hardwired or adapter controller cannot be disconnected");break;}detachExtended(p);extChoice[p]=0;portConnected[p]=portZapper[p]=false; portMat[p]=0;ciphernes_set_power_pad_connected(core,p,0);if(p==1)ciphernes_set_power_pad_connected(core,2,0); zapperHeld=zapperClick=false; ciphernes_set_zapper_connected(core,p,0); clearRewindHistory(); saveInputBindings(); updateTasMenuState(); break; }
         case CMD_PORT1_MAT_A: case CMD_PORT1_MAT_B: case CMD_PORT2_MAT_A: case CMD_PORT2_MAT_B: selectMat((command-CMD_PORT1_MAT_A)/2,1+(command-CMD_PORT1_MAT_A)%2);break;
         case CMD_TRAINER_A: case CMD_TRAINER_B: selectMat(1,3+command-CMD_TRAINER_A);break;
         case CMD_PORT1_CONTROLLER: selectPortDevice(0,false); break;
@@ -4296,7 +4366,7 @@ bool App::savePreview(const std::string& path, const std::string& initialRom) {
     if(const char* sz=std::getenv("CIPHERNES_UI_PREVIEW_SIZE")){int w=0,h=0;auto resize=reinterpret_cast<void(*)(SDL_Window*,int,int)>(dlsym(sdl.library,"SDL_SetWindowSize"));if(resize&&std::sscanf(sz,"%dx%d",&w,&h)==2&&w>=900&&h>=650&&w<=3840&&h<=2160){resize(window,w,h);sdl.GetRendererOutputSize(renderer,&rendererOutputW,&rendererOutputH);}}
 
     if(!initialRom.empty()){if(!loadRom(initialRom))return false;int frames=3;if(const char* count=std::getenv("CIPHERNES_UI_PREVIEW_FRAMES"))frames=std::clamp(std::atoi(count),0,6000);for(int i=0;i<frames;++i)runOneFrame(false);}if(std::getenv("CIPHERNES_UI_PREVIEW_NO_TOAST"))toastUntil=0;const char* requested=std::getenv("CIPHERNES_UI_PREVIEW_SCREEN");std::string which=requested?lowerText(requested):"menu";
-    if(which=="system")openPage(SCREEN_SYSTEM);else if(which=="speed")openPage(SCREEN_SPEED);else if(which=="capture")openPage(SCREEN_CAPTURE);else if(which=="audio")openPage(SCREEN_AUDIO);else if(which=="data-recorder")openPage(SCREEN_TAPE);else if(which=="tas")openPage(SCREEN_TAS);else if(which=="input-configuration")dispatchCommand(CMD_CONFIG_CONTROLLER_INPUT);else if(which=="cheat-setup")openPage(SCREEN_CHEAT_SETUP);else if(which=="nsf-library")navigateWorkspace(SCREEN_NSF_LIBRARY);else if(which=="extended"||which=="expansion"){dispatchCommand(CMD_EXTENDED_INPUTS);}else if(which=="device-picker"){dispatchCommand(CMD_CONFIG_CONTROLLER_INPUT);inputPicker=true;}else if(which=="library-list"){navigateWorkspace(SCREEN_LIBRARY);libraryGrid=false;}else if((which=="input-diagnostics"||which=="input-test"))navigateWorkspace(SCREEN_INPUT_DIAGNOSTICS);else if(which=="folders")dispatchCommand(CMD_LIBRARY_FOLDERS);else if(which=="home")navigateWorkspace(SCREEN_HOME);else if(which=="library"||which=="library-art"||which=="game-details"){navigateWorkspace(SCREEN_LIBRARY);if(!libraryFiltered.empty()&&which!="library"){libraryFocus=0;for(size_t i=0;i<libraryFiltered.size();++i)if(library.entries[libraryFiltered[i]].hash==currentGame.hash){libraryFocus=int(i);break;}selectedLibrary=int(libraryFiltered[libraryFocus]);if(which=="game-details")navigateWorkspace(SCREEN_LIBRARY_DETAIL);}}else if(which=="save-manager")navigateWorkspace(SCREEN_SAVE_MANAGER);else if(which=="rom-details")navigateWorkspace(SCREEN_ROM_DETAILS);else if(which=="performance")navigateWorkspace(SCREEN_PERFORMANCE);else if(which=="nsf-player"){activeMenu=-1;}else if(which=="nsf-tracks"){activeMenu=-1;nsfTab=1;nsfTrackOffset=std::max(0,ciphernes_nsf_get_track(core)-5);}else if(which=="nsf-recording"){activeMenu=-1;nsfTab=2;}else if(which=="nsf-settings"){activeMenu=-1;nsfTab=3;}else if(which=="nsf-timing"){activeMenu=-1;nsfTab=4;}else if(which=="nsf-mixer"){activeMenu=-1;nsfTab=5;}else if(which.rfind("preferences",0)==0){screenMode=SCREEN_PREFERENCES;preferencesTab=which=="preferences-video"?1:which=="preferences-audio"?2:which=="preferences-input"?3:which=="preferences-emulation"?4:which=="preferences-recording"?5:which=="preferences-advanced"?6:which=="preferences-library"?8:which=="preferences-firmware"?9:which=="preferences-nsf"?10:which=="preferences-artwork"?11:which=="preferences-about"?12:0;}else if(which=="arcade-settings"&&hasArcade())screenMode=SCREEN_ARCADE;else if(which=="shortcuts")screenMode=SCREEN_SHORTCUTS;else if(which=="idle")navigateWorkspace(SCREEN_HOME);else if(which=="controller")screenMode=SCREEN_CONTROLLER;else if(which=="cheats")screenMode=SCREEN_CHEATS;else if(which=="genie")screenMode=SCREEN_GAME_GENIE;else if(which=="info")screenMode=SCREEN_INFO;else if(which=="tools")openPage(SCREEN_CAPTURE);else openSidebar();
+    if(which=="clock-alignment")openPage(SCREEN_CLOCK_ALIGNMENT);else if(which=="system")openPage(SCREEN_SYSTEM);else if(which=="speed")openPage(SCREEN_SPEED);else if(which=="capture")openPage(SCREEN_CAPTURE);else if(which=="audio")openPage(SCREEN_AUDIO);else if(which=="data-recorder")openPage(SCREEN_TAPE);else if(which=="tas")openPage(SCREEN_TAS);else if(which=="input-configuration")dispatchCommand(CMD_CONFIG_CONTROLLER_INPUT);else if(which=="cheat-setup")openPage(SCREEN_CHEAT_SETUP);else if(which=="nsf-library")navigateWorkspace(SCREEN_NSF_LIBRARY);else if(which=="extended"||which=="expansion"){dispatchCommand(CMD_EXTENDED_INPUTS);}else if(which=="device-picker"){dispatchCommand(CMD_CONFIG_CONTROLLER_INPUT);inputPicker=true;}else if(which=="library-list"){navigateWorkspace(SCREEN_LIBRARY);libraryGrid=false;}else if((which=="input-diagnostics"||which=="input-test"))navigateWorkspace(SCREEN_INPUT_DIAGNOSTICS);else if(which=="folders")dispatchCommand(CMD_LIBRARY_FOLDERS);else if(which=="home")navigateWorkspace(SCREEN_HOME);else if(which=="library"||which=="library-art"||which=="game-details"){navigateWorkspace(SCREEN_LIBRARY);if(!libraryFiltered.empty()&&which!="library"){libraryFocus=0;for(size_t i=0;i<libraryFiltered.size();++i)if(library.entries[libraryFiltered[i]].hash==currentGame.hash){libraryFocus=int(i);break;}selectedLibrary=int(libraryFiltered[libraryFocus]);if(which=="game-details")navigateWorkspace(SCREEN_LIBRARY_DETAIL);}}else if(which=="save-manager")navigateWorkspace(SCREEN_SAVE_MANAGER);else if(which=="rom-details")navigateWorkspace(SCREEN_ROM_DETAILS);else if(which=="performance")navigateWorkspace(SCREEN_PERFORMANCE);else if(which=="nsf-player"){activeMenu=-1;}else if(which=="nsf-tracks"){activeMenu=-1;nsfTab=1;nsfTrackOffset=std::max(0,ciphernes_nsf_get_track(core)-5);}else if(which=="nsf-recording"){activeMenu=-1;nsfTab=2;}else if(which=="nsf-settings"){activeMenu=-1;nsfTab=3;}else if(which=="nsf-timing"){activeMenu=-1;nsfTab=4;}else if(which=="nsf-mixer"){activeMenu=-1;nsfTab=5;}else if(which.rfind("preferences",0)==0){screenMode=SCREEN_PREFERENCES;preferencesTab=which=="preferences-video"?1:which=="preferences-audio"?2:which=="preferences-input"?3:which=="preferences-emulation"?4:which=="preferences-recording"?5:which=="preferences-advanced"?6:which=="preferences-library"?8:which=="preferences-firmware"?9:which=="preferences-nsf"?10:which=="preferences-artwork"?11:which=="preferences-about"?12:0;}else if(which=="arcade-settings"&&hasArcade())screenMode=SCREEN_ARCADE;else if(which=="shortcuts")screenMode=SCREEN_SHORTCUTS;else if(which=="idle")navigateWorkspace(SCREEN_HOME);else if(which=="controller")screenMode=SCREEN_CONTROLLER;else if(which=="cheats")screenMode=SCREEN_CHEATS;else if(which=="genie")screenMode=SCREEN_GAME_GENIE;else if(which=="info")screenMode=SCREEN_INFO;else if(which=="tools")openPage(SCREEN_CAPTURE);else openSidebar();
     // Optional static framebuffer preview of fullscreen behavior for packaging audits.
     const char* previewFullscreen = std::getenv("CIPHERNES_UI_PREVIEW_FULLSCREEN");
     if (previewFullscreen) {
@@ -4667,7 +4737,7 @@ int App::runVirtualSwapSelfTest(const std::string& source,const std::string& tar
         runOneFrame(true);++frames;
     }
     auto nav=sidebar_ui::nav(4);handleMouseDown(nav.x+3,nav.y+3);
-    if(!check(screenMode==SCREEN_SYSTEM&&pageActions().size()==8&&pageActions()[7].enabled&&virtualSwapCanOpen(),"actual System sidebar exposes operation only during suspended RAM execution"))return 1;
+    if(!check(screenMode==SCREEN_SYSTEM&&pageActions().size()==9&&pageActions()[7].enabled&&virtualSwapCanOpen(),"actual System sidebar exposes operation only during suspended RAM execution"))return 1;
     const auto before=captureState();const auto oldHash=currentGame.hash;
     auto dlg=[&](int button){int w=0,h=0;uiDimensions(w,h);auto r=media_ui::modalButton(media_ui::dialog(w,h),button,2);handleMouseDown(r.x+r.w/2,r.y+r.h/2);};
     // Native file dialogs are not programmatically populated by this test;
@@ -4693,6 +4763,42 @@ int App::runVirtualSwapSelfTest(const std::string& source,const std::string& tar
     unloadRom();
     std::cout<<"VIRTUAL REPLACEMENT UI "<<pass<<"/"<<total<<" "<<(pass==total?"PASS":"FAIL")<<"\n";return pass==total?0:1;
 }
+int App::runClockAlignmentSelfTest(const std::string& path){
+    int pass=0,total=0;
+    auto check=[&](bool value,const char* name){++total;if(value)++pass;std::cout<<(value?"PASS ":"FAIL ")<<name<<"\n";return value;};
+    auto click=[&](int i){int w=0,h=0;uiDimensions(w,h);auto r=workspace_ui::pageAction(w,h,i);handleMouseDown(r.x+2,r.y+2);};
+    auto open=[&](){auto nav=sidebar_ui::nav(4);handleMouseDown(nav.x+3,nav.y+3);if(screenMode!=SCREEN_SYSTEM||pageActions().size()!=9||!pageActions()[8].enabled)return false;click(8);return screenMode==SCREEN_CLOCK_ALIGNMENT&&pageActions().size()==5;};
+    Uint8 keys[512]{};keyboardState=keys;keyboardStateCount=512;muted=true;ciphernes_set_audio_enabled(core,0);
+    check(!romLoaded&&clockAlignment()==0&&open(),"actual unloaded sidebar System clock-alignment page");
+    for(int mode=1;mode<=4;++mode){
+        if(screenMode!=SCREEN_CLOCK_ALIGNMENT)check(open(),"reopen clock chooser");
+        check(pageActions()[mode].enabled,"measured cold choice enabled");click(mode);
+        check(clockAlignment()==mode&&menuChecked(CMD_CLOCK_LEGACY+mode)&&!clockActive(),"actual clicked cold selection and checked status");
+        check(loadInputBindings()&&clockAlignment()==mode,"actual saved config reload restores exact selection");
+        check(loadRom(path)&&clockActive()&&ciphernes_active_ntsc_clock_alignment(core)==mode,"actual desktop cartridge cold load activates requested alignment");
+        ciphernes_set_audio_enabled(core,0);for(int i=0;i<6;++i)runOneFrame(true);
+        check(!ciphernes_ntsc_clock_fault(core)&&clockActive()&&!paused,"normal frontend frame execution without guard fault");
+        check(open(),"clock status page accessible when loaded");
+        for(int i:{6,10}){auto n=sidebar_ui::nav(i);handleMouseDown(n.x+3,n.y+3);}
+        check(screenMode==SCREEN_CLOCK_ALIGNMENT&&clockCommandUnavailable(CMD_SAVE_MANAGER)&&clockCommandUnavailable(CMD_CONFIG_CHEATS),"actual measured sidebar rejects disabled state and cheat pages");
+        dispatchCommand(CMD_UI_COMPATIBILITY);check(!ciphernes_get_compatibility_mode(core)&&clockActive(),"compatibility preference cannot conflict with measured session");
+        bool disabled=true;for(const auto& item:pageActions())disabled&=!item.enabled;
+        check(disabled,"loaded machine disables all five cold choices");click(0);check(clockAlignment()==mode,"disabled choice did not switch or fall back");
+        dispatchCommand(CMD_CLOCK_LEGACY);check(clockAlignment()==mode,"direct handler rejects loaded switch");
+        dispatchCommand(CMD_HARD_RESET);dispatchCommand(CMD_SOFT_RESET);dispatchCommand(CMD_PORT1_NONE);
+        check(clockActive()&&portConnected[0]&&ciphernes_get_standard_pad_connected(core,0),"reset and live controller topology guarded");
+        check(captureState().empty()&&clockCommandUnavailable(CMD_SAVE_STATE)&&clockCommandUnavailable(CMD_LOAD_STATE)&&clockCommandUnavailable(CMD_LOAD_RECOVERY),"no measured save/load/recovery state");
+        startTasRecording();check(tasMode==TAS_IDLE&&clockCommandUnavailable(CMD_TAS_VIEW_RECORDED_INPUTS)&&clockCommandUnavailable(CMD_RECORD)&&!virtualSwapCanOpen(),"TAS, recording and virtual replacement disabled");
+        dispatchCommand(CMD_CLOSE_ROM);check(!romLoaded&&clockAlignment()==mode&&!clockActive(),"close retains selected profile but no running profile");
+    }
+    check(open(),"return to clock alignment after last close");click(0);
+    check(!clockSelected()&&loadInputBindings()&&!clockSelected(),"Legacy selection persisted");
+    check(loadRom(path)&&!clockActive(),"ordinary desktop cold load restores Legacy");ciphernes_set_audio_enabled(core,0);runOneFrame(true);
+    auto legacy=captureState();check(!legacy.empty()&&restoreState(legacy)&&captureState()==legacy,"ordinary state roundtrip restored");
+    unloadRom();keyboardState=nullptr;keyboardStateCount=0;
+    std::cout<<"CLOCK ALIGNMENT DESKTOP "<<pass<<"/"<<total<<"\n";return pass==total?0:1;
+}
+
 int App::runControllerHardwareSelfTest(const std::string& path){
     // This private entrypoint regression uses the authored allpads ROM.
     // The standard public snapshot format exposes the guest's 2 KiB RAM.
@@ -4871,7 +4977,7 @@ int App::runWorkspaceSelfTest(const std::string& path){
     auto railClick=[&](int i){sidebarScroll=0;auto r=sidebar_ui::nav(i);handleMouseDown(r.x+5,r.y+5);};
     auto actionClick=[&](int i){auto r=workspace_ui::pageAction(dw,dh,i);handleMouseDown(r.x+5,r.y+5);};
     railClick(4);check(screenMode==SCREEN_SYSTEM&&activeMenu<0,"System is a direct destination");
-    check(pageActions().size()==8&&pageActions()[0].command==CMD_SOFT_RESET&&pageActions()[1].command==CMD_HARD_RESET&&pageActions()[2].command==CMD_FRAME_STEP,"System commands are explicit and omit pause");
+    check(pageActions().size()==9&&pageActions()[0].command==CMD_SOFT_RESET&&pageActions()[1].command==CMD_HARD_RESET&&pageActions()[2].command==CMD_FRAME_STEP&&pageActions()[8].command==CMD_CLOCK_ALIGN_PAGE,"System commands are explicit, include cold clock settings and omit pause");
     railClick(5);check(screenMode==SCREEN_SPEED&&activeMenu<0,"Speed is a direct destination");
     auto native=ciphernes_get_nominal_frame_rate(core);
     const auto speedActions=pageActions();const int speedCommands[]={CMD_SPEED_100,CMD_SPEED_50,CMD_SPEED_25,CMD_SPEED_RESET,CMD_SPEED_CUSTOM};
@@ -5392,7 +5498,7 @@ int validateCore(const std::string& rom, int frames, bool benchmark,
     if(const char* mode=std::getenv("CIPHERNES_ACCURACYCOIN_GATE")){
         const std::string selection(mode);
         const auto image=readBinary(rom);
-        if(!std::getenv("CIPHERNES_RUNTIME_DIR")||frames!=6000||requestedTimingRegion!=0||
+        if(!std::getenv("CIPHERNES_RUNTIME_DIR")||frames!=6000||requestedTimingRegion!=0||requestedClockAlignment>0||
             requestedCompositeVideo||mmc3Profile>=0||std::getenv("CIPHERNES_FRAME_IDENTITY")||
             (selection!="strict"&&selection!="enabled-unlisted")||
             ciphernes_image::sha256(image.data(),image.size())!="76081aeafa8e0df857eb7cace90a826cb562282aabed3b42123d5b8bd9a9d622"){
@@ -5403,7 +5509,11 @@ int validateCore(const std::string& rom, int frames, bool benchmark,
             ciphernes_destroy(core);return 2;
         }
     }
-    ciphernes_set_timing_region(core, requestedTimingRegion);
+    if(!ciphernes_set_timing_region(core,requestedTimingRegion)||
+       !ciphernes_set_ntsc_clock_alignment(core,std::max(0,requestedClockAlignment))){
+        std::cerr<<"Unsupported clock alignment or timing configuration\n";ciphernes_destroy(core);return 2;
+    }
+    if(requestedClockAlignment>0)std::cout<<"Clock alignment: "<<ciphernes_ntsc_clock_alignment_name(requestedClockAlignment)<<"\n";
     ciphernes_enable_composite_video(core, requestedCompositeVideo);
 
     PreparedRomPath prepared; std::string prepareError;
@@ -5446,6 +5556,7 @@ int validateCore(const std::string& rom, int frames, bool benchmark,
         const auto frameClocks=coinGate?
             ciphernes_run_frame_with_input(core,(i>=300&&i<=304)?CIPHERNES_BTN_START:0,0):
             ciphernes_run_frame(core);
+        if(requestedClockAlignment>0&&(!frameClocks||ciphernes_ntsc_clock_fault(core))){std::cerr<<"Measured clock scheduler fault at frame "<<i<<"\n";ciphernes_destroy(core);return 4;}
         clocks += frameClocks;
         const int n = ciphernes_take_audio_samples_i16(core, &audio[0], audio.size());
         if (n > 0) {
@@ -5528,10 +5639,10 @@ int validateCore(const std::string& rom, int frames, bool benchmark,
     std::cout << "Audio emitted samples: " << emittedAudioSamples
               << ", nonzero: " << nonzeroAudioSamples << ", peak magnitude: " << maxAbsAudio << "\n";
     if (!captureOutput.empty()) std::cout << "Screenshot: " << (captureOk ? "SAVED " : "FAILED ") << captureOutput << "\n";
-    std::cout << "State bytes: " << written << "\nState round-trip: " << (reload ? "PASS" : "FAIL") << "\n";
+    std::cout << "State bytes: " << written << "\nState round-trip: " << (requestedClockAlignment>0 ? "UNAVAILABLE IN MEASURED ALIGNMENT" : reload ? "PASS" : "FAIL") << "\n";
     std::cout << "Elapsed: " << seconds << " s, emulated FPS: " << (seconds > 0 ? frames / seconds : 0) << "\n";
     ciphernes_destroy(core);
-    if (!reload || frameCrc == 0 || !captureOk) return 5;
+    if ((requestedClockAlignment<=0&&!reload) || (requestedClockAlignment>0&&written!=0) || frameCrc == 0 || !captureOk) return 5;
     if (benchmark) std::cout << "Real-time multiple: " << (seconds > 0 ? (frames / seconds) / nominalFps : 0) << "x\n";
     return 0;
 }
@@ -5565,7 +5676,7 @@ bool enterRuntimeDirectory() {
 void printUsage() {
     std::cout << "CipherNES " << PLATFORM_DISPLAY_NAME << "\n"
               << "Usage: CipherNES [game.nes|game.unf|disk.fds|disk.qd|music.nsf|archive.zip]\n"
-              << "       CipherNES --validate [game.nes|game.unf|disk.fds|disk.qd|music.nsf|archive.zip] [frames] [--mmc3-irq=auto|nec|sharp]\n"
+              << "       CipherNES --validate [game.nes|game.unf|disk.fds|disk.qd|music.nsf|archive.zip] [frames] [--mmc3-irq=auto|nec|sharp] [--clock-alignment=legacy|0|1|2|3]\n"
               << "       CipherNES --capture-image game.nes screenshot.png [frames]  (headless)\n"
               << "       CipherNES --capture-cartridge-display game.nes lcd.png [frames]  (separate accessory output)\n"
               << "       CipherNES --benchmark [game.nes|game.unf|disk.fds|disk.qd|music.nsf|archive.zip] [frames] [--mmc3-irq=auto|nec|sharp]\n"
@@ -5608,14 +5719,20 @@ int main(int argc, char** argv) {
         else if (arg == "--region=pal") requestedTimingRegion = 1;
         else if (arg == "--region=dendy") requestedTimingRegion = 2;
         else if (arg == "--region=ntsc") requestedTimingRegion = 0;
+        else if(arg.rfind("--clock-alignment=",0)==0){
+            const auto value=arg.substr(std::string("--clock-alignment=").size());if(value=="legacy")requestedClockAlignment=0;
+            else if(value.size()==1&&value[0]>='0'&&value[0]<='3')requestedClockAlignment=1+value[0]-'0';
+            else{std::cerr<<"Clock alignment must be legacy or measured position 0..3\n";return 2;}
+        }
         else if (arg.compare(0, 9, "--region=") == 0) { std::cerr << "Unsupported region: " << arg << "\n"; return 2; }
         else argv[kept++] = argv[i];
     }
     argc = kept; argv[argc] = nullptr;
+    if(requestedClockAlignment>0&&requestedTimingRegion!=0){std::cerr<<"Measured alignment requires NTSC\n";return 2;}
     std::string command = argc > 1 ? argv[1] : "";
     std::string suppliedPath, previewOutput, previewRom, virtualSwapTarget;
     if (!command.empty() && command[0] != '-') suppliedPath = absoluteBeforeChdir(command);
-    else if ((command == "--validate" || command == "--benchmark" || command == "--tas-branch-test" || command == "--tas-external-test" || command == "--game-genie-test" || command == "--power-pad-test" || command == "--extended-input-test" || command == "--workspace-ui-test" || command == "--controller-hardware-ui-test" || command == "--family-basic-test" || command == "--nsf-ui-test" || command == "--capture-image" || command == "--capture-cartridge-display") && argc > 2) suppliedPath = absoluteBeforeChdir(argv[2]);
+    else if ((command == "--validate" || command == "--benchmark" || command == "--tas-branch-test" || command == "--tas-external-test" || command == "--game-genie-test" || command == "--power-pad-test" || command == "--extended-input-test" || command == "--workspace-ui-test" || command == "--controller-hardware-ui-test" || command == "--clock-alignment-ui-test" || command == "--family-basic-test" || command == "--nsf-ui-test" || command == "--capture-image" || command == "--capture-cartridge-display") && argc > 2) suppliedPath = absoluteBeforeChdir(argv[2]);
     if ((command == "--capture-image" || command == "--capture-cartridge-display") && argc > 3) previewOutput = absoluteBeforeChdir(argv[3]);
     else if (command == "--barcode" && argc > 3) suppliedPath = absoluteBeforeChdir(argv[3]);
     else if(command=="--ui-preview"&&argc>2){previewOutput=absoluteBeforeChdir(argv[2]);if(argc>3)previewRom=absoluteBeforeChdir(argv[3]);}
@@ -5690,6 +5807,7 @@ int main(int argc, char** argv) {
     if(command=="--game-genie-test"){if(suppliedPath.empty()||!std::getenv("CIPHERNES_RUNTIME_DIR"))return 2;{App app;if(!app.initialize())return 1;int rc=app.runGameGenieSelfTest(suppliedPath);if(rc)return rc;}App fresh;if(!fresh.initialize())return 1;return fresh.runGameGenieStartupSelfTest();}
     if(command=="--family-basic-test"){if(suppliedPath.empty())return 2;App app;if(!app.initialize())return 1;return app.runFamilyBasicSelfTest(suppliedPath);}
     if(command=="--virtual-swap-ui-test"){if(suppliedPath.empty()||virtualSwapTarget.empty()||!std::getenv("CIPHERNES_RUNTIME_DIR"))return 2;App app;if(!app.initialize())return 1;return app.runVirtualSwapSelfTest(suppliedPath,virtualSwapTarget);}
+    if(command=="--clock-alignment-ui-test"){if(suppliedPath.empty()||!std::getenv("CIPHERNES_RUNTIME_DIR"))return 2;App app;if(!app.initialize())return 1;return app.runClockAlignmentSelfTest(suppliedPath);}
     if(command=="--controller-hardware-ui-test"){if(suppliedPath.empty()||!std::getenv("CIPHERNES_RUNTIME_DIR"))return 2;App app;if(!app.initialize())return 1;return app.runControllerHardwareSelfTest(suppliedPath);}
     if(command=="--workspace-ui-test"){if(suppliedPath.empty()||!std::getenv("CIPHERNES_RUNTIME_DIR"))return 2;App app;if(!app.initialize())return 1;return app.runWorkspaceSelfTest(suppliedPath);}
     if(command=="--extended-input-test"){if(suppliedPath.empty()||!std::getenv("CIPHERNES_RUNTIME_DIR"))return 2;App app;if(!app.initialize())return 1;return app.runExtendedInputSelfTest(suppliedPath);}

@@ -5,5 +5,5 @@ cd "$(dirname "$0")/.."
 CIPHERNES_LTO=0 ./build_ubuntu.sh
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-"${CXX:-g++}" -std=gnu++11 -O2 -UNDEBUG -I CipherNES_Core tests/zapper_test.cpp build/ubuntu/obj/core/*.o -o "$work/zapper_test"
+"${CXX:-g++}" -std=gnu++17 -DCIPHERNES_LAB_NTSC_CLOCK -O2 -UNDEBUG -I CipherNES_Core tests/zapper_test.cpp build/ubuntu/obj/core/*.o -o "$work/zapper_test"
 (cd "$work"; ./zapper_test)

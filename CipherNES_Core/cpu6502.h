@@ -56,6 +56,11 @@ struct CPU6502 {
     // needs both the address and read/write direction; computing them together
     // avoids decoding the same microcycle twice on every CPU clock.
     bool upcomingBusAccess(uint16_t& addr, bool& isWrite) const;
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    // Pure data-bus projection for known stable documented/plain store
+    // operations; actual CPU bus write later independently confirms it.
+    bool laboratoryUpcomingStoreByte(uint8_t& value) const;
+#endif
     void notifyDmaCycle();
 
     // True when the CPU is ready to start a new instruction (i.e. no remaining
@@ -111,6 +116,10 @@ private:
     }
     // Remaining cycles for the current instruction/interrupt sequence
     uint8_t  cycles   = 0x00;
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    bool laboratoryResetSequence = false;
+    uint8_t laboratoryResetVectorLo = 0;
+#endif
     uint8_t  microCycle = 0x00;
     uint8_t  microLo = 0x00;
     uint8_t  microHi = 0x00;

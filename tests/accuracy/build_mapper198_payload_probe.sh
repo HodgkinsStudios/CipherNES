@@ -15,6 +15,6 @@ assert s.count(needle)==1
 s=s.replace(needle,needle+'\n#ifdef CIPHERNES_DIAGNOSTIC_TRACE\n            if (mapper == 198 && !readOnly && (mapped / 8192 == 64 || mapped / 8192 == 79))\n                CN_TRACE("M198_PRG_READ", addr, mapped, data);\n#endif')
 Path(sys.argv[1]).write_text(s)
 PY
-"${CXX:-g++}" -std=gnu++17 -O2 -DCIPHERNES_DIAGNOSTIC_TRACE -I CipherNES_Core -c "$work/cartridge.cpp" -o "$work/cartridge.o"
+"${CXX:-g++}" -std=gnu++17 -DCIPHERNES_LAB_NTSC_CLOCK -O2 -DCIPHERNES_DIAGNOSTIC_TRACE -I CipherNES_Core -c "$work/cartridge.cpp" -o "$work/cartridge.o"
 objs=(); for o in build/ubuntu/obj/core/*.o; do [[ "$o" == */cartridge.o ]] || objs+=("$o"); done
-"${CXX:-g++}" -std=gnu++17 -O2 -DCIPHERNES_DIAGNOSTIC_TRACE -I CipherNES_Core tests/accuracy/mapper198_payload_probe.cpp "$work/cartridge.o" "${objs[@]}" -o "$output"
+"${CXX:-g++}" -std=gnu++17 -DCIPHERNES_LAB_NTSC_CLOCK -O2 -DCIPHERNES_DIAGNOSTIC_TRACE -I CipherNES_Core tests/accuracy/mapper198_payload_probe.cpp "$work/cartridge.o" "${objs[@]}" -o "$output"

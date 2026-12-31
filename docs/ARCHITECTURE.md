@@ -23,7 +23,7 @@ Linux (SDL2) ───► CipherNES_Core (native C++) ───► frame/audio/s
                       └─ CPU · PPU · APU · bus · DMA · cartridge · FDS
 ```
 
-`CipherNES_Core/ciphernes_core.h` declares the C-compatible public interface; `ciphernes_get_api_version()` should match the header's `CIPHERNES_API_VERSION` (currently **25**). The ABI exposes create/destroy, cartridge and disk loading, frame and clock stepping with controller bytes and per-port Zapper, Vaus and Power Pad/Family Trainer input and mapper 188 microphone input, framebuffer/PCM access, audio settings, resets and state serialization. The core is compiled into the Linux executable. A dynamic shared-library distribution is not implied by this structure.
+`CipherNES_Core/ciphernes_core.h` declares the C-compatible public interface; `ciphernes_get_api_version()` should match the header's `CIPHERNES_API_VERSION` (currently **26**). The ABI exposes create/destroy, cartridge and disk loading, frame and clock stepping with controller bytes and per-port Zapper, Vaus and Power Pad/Family Trainer input and mapper 188 microphone input, framebuffer/PCM access, audio settings, resets and state serialization. The core is compiled into the Linux executable. A dynamic shared-library distribution is not implied by this structure. API26 adds explicit cold NTSC measured alignment and separate independent reference variables; neither changes the default Legacy scheduler or serializes the new sub-dot internals. See [clock alignment](NTSC_CLOCK_ALIGNMENT.md).
 
 The frontend owns SDL2 display/audio devices, frame pacing, file dialogs, user controllers, configuration, screenshots, rewind/fast-forward, TAS management, capture and save-file UI. It must not duplicate hardware timing rules.
 

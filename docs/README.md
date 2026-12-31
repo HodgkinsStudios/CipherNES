@@ -22,6 +22,10 @@
 | [Architecture](ARCHITECTURE.md) | Core and cartridge implementation |
 | [Accuracy](ACCURACY.md) | Hardware diagnostics and reproduction |
 | [Extended diagnostic baseline](NEW_TEST_BASELINE.md) | Immutable initial file, subtest and configuration observations |
+| [NTSC clock alignment](NTSC_CLOCK_ALIGNMENT.md) | Optional cold measured positions, strict fallback guards and reference API |
+| [Measured phase register](NEW_TEST_PHASE_RESULTS.csv) | 1,106 exact authored phase cases |
+| [Original hardware variants](NEW_TEST_REVISION_RESULTS.csv) | Actual 20 revision-specific runs and deferred cases |
+| [Deferred physical scope](NEW_TEST_DEFERRED_SCOPE.csv) | Exact acoustic, alternate-revision and geometry criteria |
 | [Current extended diagnostic results](NEW_TEST_PROGRESS.md) | Targeted v0.4.1 fixes, actual results and remaining hardware/measurement scope |
 | [Current filename/hash register](NEW_TEST_CURRENT_FILES.csv) | Exact 145 baseline configurations plus six separately qualified hardware configurations |
 | [Compatibility](COMPATIBILITY.md) | All 15,903 unique identities, including 7 currently unverified, and methodology |

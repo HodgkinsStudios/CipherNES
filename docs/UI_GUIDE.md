@@ -165,6 +165,8 @@ Use playback controls to restart, pause, stop and switch tracks. Host volume is 
 
 ## System and Speed
 
+**NTSC CPU/PPU clock alignment** opens the optional cold-profile page. Close the cartridge before changing the selected position; Legacy is default. Four measured positions are explicitly experimental with strict NROM/CNROM/standard-pad support; incompatible states, media and timeline actions are rejected. See [clock alignment](NTSC_CLOCK_ALIGNMENT.md).
+
 **System** requires a loaded game. It offers:
 
 - **Soft Reset:** reset using the existing console reset path.

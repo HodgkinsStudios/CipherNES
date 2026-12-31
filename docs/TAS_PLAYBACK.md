@@ -74,7 +74,7 @@ To reproduce the RAM trace using a user-supplied ROM and FM2, build the ordinary
 
 ```sh
 ./build_ubuntu.sh
-g++ -std=gnu++17 -O2 -UNDEBUG -I CipherNES_Core -I CipherNES_Ubuntu \
+g++ -std=gnu++17 -DCIPHERNES_LAB_NTSC_CLOCK -O2 -UNDEBUG -I CipherNES_Core -I CipherNES_Ubuntu \
  tests/tas_fm2_trace.cpp CipherNES_Ubuntu/tas_movie.cpp \
  CipherNES_Ubuntu/zip_rom_loader.cpp build/ubuntu/obj/core/*.o -lz -o /tmp/tas_fm2_trace
 /tmp/tas_fm2_trace /path/to/game.nes /path/to/movie.fm2 /tmp/ciphernes-ram.bin zero

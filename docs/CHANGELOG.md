@@ -1,5 +1,11 @@
 # CipherNES release notes
 
+## v0.4.1 — December 31, 2026 (source update)
+
+- Add explicitly cold-selected experimental NTSC measured clock alignment and independent reference variables, preserving default Legacy timing and state behavior. Qualify 1,106/1,106 authored phase configurations, four separate measured 147/147 AccuracyCoin runs, and narrowly scoped original raster/clock diagnostics.
+- Resolve optional measured transient NMI rise and sprite X-load forced-blank race through exact physical event ordering; maintain Legacy dual 147/147 canonical hashes, full configured 192/192 native and real desktop regressions.
+- Preserve 50 authored unqualified physical/manual measurements, distinct scoped audio aspects, three alternate hardware variants and deliberate unsupported NROM geometry. Source update only; no new release, tag, or compatibility sweep.
+
 ## v0.4.1 — December 29, 2026 (source only)
 
 ### Extended diagnostic and hardware source update

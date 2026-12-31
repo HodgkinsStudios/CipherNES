@@ -236,6 +236,25 @@ void Bus::reset(bool hardReset) {
     cpuInternalBus = 0x00;
     cpuAddressBus = 0x0000;
     cpuBusGetCycle = true;
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    // Initial engineering scope: ordinary strict home NTSC NROM only.
+    // All ordinary production state, foreign regions and boards stay legacy.
+    laboratoryClockActive = hardReset && laboratoryColdPhase.enabled && laboratoryColdPhase.valid()
+        && !palTiming && !dendyTiming && !nsfMemory && !genieSession && cartridge
+        // CNROM has a discrete CHR latch physically clocked at cartridge M2
+        // falling, not the delayed PPU-side M2 edge; existing CPU sample
+        // write occurs after the just-processed dot and before the next.
+        // Keep laboratory-only scope and validate the real board fixture.
+        && (cartridge->mapperId() == 0 || cartridge->mapperId() == 3)
+        && !cartridge->isVsUniSystem() && !cartridge->usesVsZapper()
+        && !cartridge->vt03Enabled() && !cartridge->isDiskSystem();
+    laboratoryPpuStatusReadPending=false;
+    laboratoryPpuOamReadPending=false;
+    laboratoryPpuDataSelectPending=false;
+    laboratoryCtrlWritePending=false;
+    laboratoryClockFault=false;
+    if (laboratoryClockActive) cpuBusGetCycle = laboratoryColdPhase.getFirst;
+#endif
     dmcDmaTransfer = false;
     dmcDmaHalt = false;
     dmcDmaAbort = false;
@@ -253,6 +272,23 @@ void Bus::reset(bool hardReset) {
 
     if (hardReset) apu.reset();
     else apu.softReset();
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    ppu.laboratoryConfigureTiming(laboratoryColdPhase,laboratoryClockActive);
+    if (laboratoryClockActive) {
+        // Real PPU dots during release lead, before the first CPU M2 cycle.
+        // Beam position follows PPU hardware, not a forced coordinate.
+        for (unsigned i=0;i<laboratoryColdPhase.releaseLeadDots();++i) ppu.clock();
+        // Keep CPU/APU half-cycle relationship: a first PUT means the full
+        // APU has traversed the preceding GET phase relative to our ordinary
+        // initial GET path, not merely flipping DMA's bus-parity flag.
+        if (!laboratoryColdPhase.getFirst) {
+            apu.clock();
+            apu.clockFrameIrqPulse();
+            apu.clockDmcOutput();
+            apu.clockDmcLoadDma(false);
+        }
+    }
+#endif
 
     // Ensure the CPU is reset as part of a whole-machine reset so the
     // reset vector ($FFFC/$FFFD) is fetched from the cartridge.
@@ -401,6 +437,50 @@ void Bus::clockDmaCycle(uint16_t haltedAddress) {
     }
 }
 
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+void Bus::laboratoryStageCtrlWrite(uint64_t upcomingCycle){
+    if(!laboratoryClockActive||!cpu||dmaTransfer||dmaHalt||dmcDmaTransfer||dmcDmaHalt||
+        apu.hasDmcDmaRequest()||apu.isDmcDmaBusActive()||(apu.cpuRead(0x4015,true)&0x10u))return;
+    uint16_t address=0;bool write=false;uint8_t value=0;
+    if(cpu->upcomingBusAccess(address,write)&&write&&((address&0xe007u)==0x2000u||(address&0xe007u)==0x2001u||(address&0xe007u)==0x2003u||((address&0xe007u)==0x2006u&&ppu.laboratoryAddrHighNext()))&&
+        cpu->laboratoryUpcomingStoreByte(value)){
+        if(laboratoryCtrlWritePending)laboratoryClockFault=true;
+        laboratoryCtrlWritePending=true;laboratoryCtrlWriteAddress=address;laboratoryCtrlWriteValue=value;
+        if((address&7u)==3u)ppu.laboratoryStageOamRowWrite(upcomingCycle,cpuOpenBus,value);
+        else if((address&7u)==1u)ppu.laboratoryStageMaskWrite(upcomingCycle,value);
+        else if((address&7u)==6u)ppu.laboratoryStageAddrHighWrite(upcomingCycle,cpuOpenBus,value);
+        else ppu.laboratoryStageCtrlWrite(upcomingCycle,cpuOpenBus,value);
+    }
+}
+void Bus::laboratoryStageOamRead(){
+    if(!laboratoryClockActive||!cpu||dmaTransfer||dmaHalt||dmcDmaTransfer||dmcDmaHalt||
+       apu.hasDmcDmaRequest()||apu.isDmcDmaBusActive()||(apu.cpuRead(0x4015,true)&0x10u))return;
+    uint16_t address=0;bool write=false;
+    if(cpu->upcomingBusAccess(address,write)&&!write&&(address&0xe007u)==0x2004u){
+        if(laboratoryPpuOamReadPending)laboratoryClockFault=true;
+        laboratoryPpuOamReadPending=true;laboratoryPpuOamAddress=address;
+        laboratoryPpuOamByte=ppu.cpuRead(0x2004,false);
+    }
+}
+void Bus::laboratoryStageDataSelect(){
+    if(!laboratoryClockActive||!cpu||dmaTransfer||dmaHalt||dmcDmaTransfer||dmcDmaHalt||
+       apu.hasDmcDmaRequest()||apu.isDmcDmaBusActive()||(apu.cpuRead(0x4015,true)&0x10u))return;
+    uint16_t address=0;bool write=false;
+    if(cpu->upcomingBusAccess(address,write)&&(address&0xE007u)==0x2007u){
+        if(laboratoryPpuDataSelectPending)laboratoryClockFault=true;
+        laboratoryPpuDataSelectPending=true;laboratoryPpuDataAddress=address;laboratoryPpuDataWrite=write;
+        ppu.laboratorySelectData(systemClockCounter/3,write);
+    }
+}
+void Bus::laboratoryConfirmDataSelect(uint16_t address,bool write){
+    if(!laboratoryClockActive)return;
+    const uint64_t c=systemClockCounter/3;
+    if(laboratoryPpuDataSelectPending){
+        if(address!=laboratoryPpuDataAddress||write!=laboratoryPpuDataWrite||!ppu.laboratoryDataSelectionMatches(c,write))laboratoryClockFault=true;
+        laboratoryPpuDataSelectPending=false;
+    }else ppu.laboratorySelectData(c,write); // real DMA/dummy access, late if not pre-qualified
+}
+#endif
 void Bus::clock() {
 #ifdef CIPHERNES_DIAGNOSTIC_TRACE
     if (ciphernes_trace::active) {
@@ -408,6 +488,28 @@ void Bus::clock() {
         ciphernes_trace::scanline = ppu.currentScanline();
         ciphernes_trace::dot = ppu.currentCycle();
     }
+#endif
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    if(laboratoryClockActive){
+        ppu.laboratorySetCpuDotIndex(systemClockCounter/3,cpuClockDivider);
+        if(cpuClockDivider==0&&!laboratoryCtrlWritePending)laboratoryStageCtrlWrite(systemClockCounter/3);
+    }
+    if(laboratoryClockActive&&cpuClockDivider==0&&laboratoryColdPhase.moment().selectBeforeFirstDot())
+        laboratoryStageDataSelect();
+    // With the physical cold countdown, the CPU-visible OAMDATA byte
+    // comes from the actual completed dot at CPU sampling, not an early
+    // generic PPUSTATUS latch. The PPU's independent delayed-release
+    // follow remains active through the actual OAMDATA register read.
+#endif
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    // A noncoincident divider starts with the first PPU completion beyond
+    // the first nominal slot of the CPU's cold-start period. Preserve the
+    // measured initial release lead and all M2/APU events. Only this first
+    // physical PPU event differs; steady divider cadence remains 3:1.
+    const bool laboratoryInitialPpuSlotEmpty = laboratoryClockActive &&
+        systemClockCounter == 0 && cpuClockDivider == 0 &&
+        laboratoryColdPhase.alignment != 0;
+    if (!laboratoryInitialPpuSlotEmpty) {
 #endif
     // PPU always ticks
     if (zappers[0].connected || zappers[1].connected) {
@@ -418,6 +520,11 @@ void Bus::clock() {
             for (auto& gun : zappers) gun.observe(x, y, pixel, systemClockCounter);
         }
     } else ppu.clock();
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    }
+    if(laboratoryClockActive&&cpuClockDivider==0&&!laboratoryColdPhase.moment().selectBeforeFirstDot())
+        laboratoryStageDataSelect();
+#endif
     // Nominal home NTSC M2 is active 15 half-master clocks, starting one
     // half-master after the sampled PPU dot. At the next dot the old bank
     // still supplies PPU data; the M2-falling strobe precedes the following
@@ -432,10 +539,34 @@ void Bus::clock() {
     const bool ramboM2 = cartridgeUsesCpuClock && (cartridge->mapperId()==64 || cartridge->mapperId()==158);
     if (ramboM2 && (!palTiming ? cpuClockDivider==1 : cpuClockDivider>=5 && cpuClockDivider<10))
         cartridge->cpuClockEx(systemClockCounter,cpuAddressBus,false,dmaTransfer||dmcDmaTransfer);
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    if (!laboratoryInitialPpuSlotEmpty)
+#endif
     if (cartridgeUsesPpuClock) {
         cartridge->ppuClock(ppu.currentScanline(), ppu.currentCycle(), systemClockCounter);
     }
 
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    // PPUSTATUS is selected and its read latch captures before the CPU samples
+    // the byte at its later M2 edge. Keep CPU/APU/DMA on the normal CPU event;
+    // stage only the PPU-side latch and its actual read side effects. This
+    // first laboratory path deliberately refuses any speculative DMA read.
+    if (laboratoryClockActive && cpu &&
+        cpuClockDivider==laboratoryColdPhase.moment().ppuReadLatchDotIndex() &&
+        cpuClockDivider!=laboratoryColdPhase.moment().cpuSampleDotIndex() &&
+        !dmaTransfer && !dmaHalt && !dmcDmaTransfer && !dmcDmaHalt &&
+        !apu.hasDmcDmaRequest() && !apu.isDmcDmaBusActive() && !(apu.cpuRead(0x4015,true)&0x10u)) {
+        uint16_t address=0;bool write=false;
+        if (cpu->upcomingBusAccess(address,write) && !write && (address&0xE007u)==0x2002u) {
+            if(laboratoryPpuStatusReadPending)laboratoryClockFault=true;
+            laboratoryPpuStatusReadPending=true;laboratoryPpuStatusAddress=address;
+            laboratoryPpuStatusByte=ppu.cpuRead(0x2002,false);
+            if (ppu.currentScanline()==ppu.vblankStartLine() && ppu.currentCycle()>=2 && ppu.currentCycle()<=4) {
+                nmiPending=false;ppuCtrlNmiDelay=0;cpu->cancelPendingNmi();
+            }
+        }
+    }
+#endif
     // Edge-latch NMI requests from PPU (raised at vblank start when enabled)
     bool nmiLatchedThisMasterClock = false;
     if (ppu.nmi) {
@@ -450,7 +581,14 @@ void Bus::clock() {
 
     // CPU ticks every 3 PPU cycles.  Use an explicit divider instead of
     // systemClockCounter % 3 because this runs millions of times per second.
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    const bool cpuClockNow = laboratoryClockActive
+        ? cpuClockDivider == laboratoryColdPhase.moment().cpuSampleDotIndex()
+        : (palTiming ? cpuClockDivider < 5 : cpuClockDivider == 0);
+    if (cpuClockNow) {
+#else
     if (palTiming ? cpuClockDivider < 5 : cpuClockDivider == 0) {
+#endif
         // Preserve this cycle's M2 phase for controller strobe processing,
         // which must observe writes made by the bus operation below.
         const bool cycleWasGet = cpuBusGetCycle;
@@ -567,6 +705,22 @@ void Bus::clock() {
             }
         }
 
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+        if(laboratoryClockActive && (laboratoryPpuDataSelectPending||ppu.laboratoryAccessFaulted())){
+            laboratoryClockFault=true;laboratoryPpuDataSelectPending=false;
+        }
+        if(laboratoryClockActive&&laboratoryCtrlWritePending){
+            laboratoryClockFault=true;laboratoryCtrlWritePending=false;
+        }
+        if(laboratoryClockActive && laboratoryPpuOamReadPending){
+            laboratoryClockFault=true;laboratoryPpuOamReadPending=false;
+        }
+        if(laboratoryClockActive && laboratoryPpuStatusReadPending){
+            // A later DMA or bus-address discrepancy invalidates this trial;
+            // never silently consume a speculative PPU side effect.
+            laboratoryClockFault=true;laboratoryPpuStatusReadPending=false;
+        }
+#endif
         if (apu.finishDmcImplicitAbortCycle(dmcDmaCycleRan)) {
             dmcDmaTransfer = false;
             dmcDmaHalt = false;
@@ -608,7 +762,13 @@ void Bus::clock() {
         for (auto& paddle : vaus) if (paddle.busy) paddle.clock(palTiming);
         if(extendedInputs.active()&&!genieMenu)extendedInputs.tick(palTiming);
         if(familyKeyboard.connected && familyTape.mode) familyTape.tick(timingRegion());
-
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+        // CPU microstate has just advanced at the real sample; the next
+        // cycle's decoded stable plain store is already known before its
+        // M2 select, which can precede the next PPU leading boundary.
+        if(laboratoryClockActive&&!laboratoryClockFault)
+            laboratoryStageCtrlWrite(systemClockCounter/3+1);
+#endif
 
     }
 
@@ -695,6 +855,17 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
     // PPU registers $2000-$2007 mirrored up to $3FFF
     if (addr >= 0x2000 && addr <= 0x3FFF) {
         const uint16_t ppuRegister = addr & 0x2007;
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+        if(laboratoryClockActive&&!readOnly&&ppuRegister==0x2007u)laboratoryConfirmDataSelect(addr,false);
+        const bool stagedStatus = laboratoryClockActive && !readOnly && laboratoryPpuStatusReadPending
+            && addr == laboratoryPpuStatusAddress;
+        if (stagedStatus) {
+            data=laboratoryPpuStatusByte;laboratoryPpuStatusReadPending=false;
+        } else if(laboratoryClockActive&&!readOnly&&laboratoryPpuOamReadPending
+            &&addr==laboratoryPpuOamAddress){
+            data=laboratoryPpuOamByte;laboratoryPpuOamReadPending=false;
+        } else
+#endif
         data = ppu.cpuRead(ppuRegister, readOnly);
         if (!readOnly) {
             if (addr == 0x2002 && cartridge) cartridge->observeInternalCpuRead(addr, data);
@@ -703,6 +874,9 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
             // window. Dot 4 can cancel an edge already sampled for the CPU's
             // next instruction, but not one whose interrupt entry has begun.
             if (ppuRegister == 0x2002
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+                && !stagedStatus
+#endif
                 && ppu.currentScanline() == ppu.vblankStartLine()
                 && ppu.currentCycle() >= 2 && ppu.currentCycle() <= 4) {
                 nmiPending = false;
@@ -859,6 +1033,13 @@ void Bus::cpuWrite(uint16_t addr, uint8_t data) {
         if (ppuCtrlWrite) {
             ppuCtrlNmiWritesThisCpuClock++;
         }
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+        if(laboratoryClockActive&&laboratoryCtrlWritePending){
+            if(addr!=laboratoryCtrlWriteAddress||data!=laboratoryCtrlWriteValue)laboratoryClockFault=true;
+            laboratoryCtrlWritePending=false;
+        }
+        if(laboratoryClockActive&&(addr&0x2007u)==0x2007u)laboratoryConfirmDataSelect(addr,true);
+#endif
         ppu.cpuWrite(addr & 0x2007, data);
         if (ppuCtrlWrite && (data & 0x80) == 0
             && ppu.currentScanline() == ppu.vblankStartLine()

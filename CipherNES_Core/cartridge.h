@@ -46,6 +46,14 @@ public:
     }
     bool defaultsToZeroPowerOnRam() const { return zeroPowerOnRamDefault; }
     uint16_t mapperId() const { return mapper; }
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    bool ntscClockProfileEligible() const {
+        return valid && clockProfileOriginalMapper==mapper && (mapper==0||mapper==3)
+            && !metadataApplied && !vsUniSystem && !vsZapper && !vt03Enabled() && !isDiskSystem()
+            && !familyKeyboardDefault && expansionDeviceId<=1u && mirror!=Mirror::FOUR_SCREEN
+            && !trainerAddress && !bungInit && (prgMemory.size()==16384u||prgMemory.size()==32768u);
+    }
+#endif
     uint16_t prgBanks() const { return prgBankCount; }
     uint16_t chrBanks() const { return chrBankCount; }
     bool isVsUniSystem() const { return vsUniSystem; }
@@ -166,6 +174,9 @@ private:
     Cartridge(const std::string& nesFilePath, const std::string& saveIdentityPath, bool pairedMode,
               const std::vector<uint8_t>* suppliedImage = nullptr, uint8_t absentPrgMask = 0, bool absentChr = false, bool raidPrimary = false, MetadataMode mode = MetadataMode::Strict);
     bool valid = false;
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    uint16_t clockProfileOriginalMapper = 0xffffu; // unsupported or unknown original format/region
+#endif
     bool mapperDecoded = false;
     bool archivalChrLayout = false; // exact normalized archival CHR layout, not serialized
     CIPHERNES_RomLoadDiagnostic diagnostic{CIPHERNES_ROM_LOAD_IO};

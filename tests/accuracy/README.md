@@ -2,7 +2,7 @@
 
 The [current extended diagnostic results](../../docs/NEW_TEST_PROGRESS.md) retain the original 145 configuration denominator and exact filename/hash records, with scoped qualifications and explicit physical/analog/timing limitations. The qualified development source includes separate ROM-free controller model, virtual-replacement, NSF2 metadata, RAMBO-1, geometry and VRC7 control regressions. No ROMs, firmware or private diagnostic captures are bundled.
 
-Run `CIPHERNES_LTO=0 ./build_ubuntu.sh` from repository root. Each probe includes the core translation unit for read-only diagnostic access. Build e.g. `g++ -std=gnu++17 -O2 -I CipherNES_Core tests/accuracy/probe.cpp $(find build/ubuntu/obj/core -name '*.o' ! -name ciphernes_core.o) -o /tmp/probe`. Run in a fresh working directory, use absolute ROM paths. `probe ROM FRAMES MODE OUTPUT.raw`, modes 0 default, 1 AccuracyCoin Start, 2 protocol, 3 Start, 4 controller sweep, 5 alternate revision. `probe4 ROM FRAMES MODE PREFIX` mode 6 NEStress scripted Start. `nmi_sequence ROM` prints frame and three x positions. `scanline_compare NES UNIF` emits six identical-frame comparisons and raw captures. `trace28 ROM` is diagnostic for the original test28 execution. `regression.py MANIFEST.csv ROM_ROOT /tmp/probe NEW_OUTPUT_DIR` replays compatible archived manifests; visual verdicts require screen review. Extract nested TV archive as `tvpassfail/nested_archive/tv.nes` if needed. No ROMs included.
+Run `CIPHERNES_LTO=0 ./build_ubuntu.sh` from repository root. Each probe includes the core translation unit for read-only diagnostic access. Build e.g. `g++ -std=gnu++17 -DCIPHERNES_LAB_NTSC_CLOCK -O2 -I CipherNES_Core tests/accuracy/probe.cpp $(find build/ubuntu/obj/core -name '*.o' ! -name ciphernes_core.o) -o /tmp/probe`. Run in a fresh working directory, use absolute ROM paths. `probe ROM FRAMES MODE OUTPUT.raw`, modes 0 default, 1 AccuracyCoin Start, 2 protocol, 3 Start, 4 controller sweep, 5 alternate revision. `probe4 ROM FRAMES MODE PREFIX` mode 6 NEStress scripted Start. `nmi_sequence ROM` prints frame and three x positions. `scanline_compare NES UNIF` emits six identical-frame comparisons and raw captures. `trace28 ROM` is diagnostic for the original test28 execution. `regression.py MANIFEST.csv ROM_ROOT /tmp/probe NEW_OUTPUT_DIR` replays compatible archived manifests; visual verdicts require screen review. Extract nested TV archive as `tvpassfail/nested_archive/tv.nes` if needed. No ROMs included.
 
 ## Current diagnostic tools
 
@@ -59,7 +59,7 @@ With the exact locally supplied AccuracyCoin ROM listed in [accuracy](../../docs
 
 ```sh
 CIPHERNES_LTO=0 ./build_ubuntu.sh
-g++ -std=gnu++17 -O2 -UNDEBUG -I CipherNES_Core tests/accuracy/video_options_accuracy_probe.cpp build/ubuntu/obj/core/*.o -lz -o /tmp/ciphernes-video-options
+g++ -std=gnu++17 -DCIPHERNES_LAB_NTSC_CLOCK -O2 -UNDEBUG -I CipherNES_Core tests/accuracy/video_options_accuracy_probe.cpp build/ubuntu/obj/core/*.o -lz -o /tmp/ciphernes-video-options
 work="$(mktemp -d)"
 CIPHERNES_RUNTIME_DIR="$work" /tmp/ciphernes-video-options /absolute/path/AccuracyCoin.nes strict
 CIPHERNES_RUNTIME_DIR="$work" /tmp/ciphernes-video-options /absolute/path/AccuracyCoin.nes enabled-unlisted

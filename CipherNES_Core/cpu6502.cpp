@@ -52,9 +52,21 @@ void CPU6502::reset(bool hardReset) {
     }
 
     // Fetch the reset vector after applying the register-side RESET effects.
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    laboratoryResetSequence = hardReset && bus->laboratoryClockActive;
+    laboratoryResetVectorLo = 0;
+    if (laboratoryResetSequence) {
+        // Cold RESET starts with S=$00; the three genuine stack reads below
+        // decrement it to $FD. PC is not known until both vector bus cycles.
+        SP=0;PC=0;
+    } else {
+#endif
     const uint8_t lo = read(0xFFFC);
     const uint8_t hi = read(0xFFFD);
     PC = (uint16_t(hi) << 8) | uint16_t(lo);
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    }
+#endif
 
     // Reset sequence consumes cycles before the first opcode fetch. Cancel any
     // partially executed instruction and any previously sampled interrupt.
@@ -64,6 +76,9 @@ void CPU6502::reset(bool hardReset) {
     fetched = 0x00;
     opcode = 0x00;
     cycles = 8;
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    if (laboratoryResetSequence) cycles=7;
+#endif
     irqPending = false;
     nmiPending = false;
     interruptArmed = false;
@@ -139,6 +154,18 @@ void CPU6502::clock() {
         lookupInitialized = true;
     }
 
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    if (laboratoryResetSequence) {
+        // Actual NMOS RESET read sequence: two discarded reads, three stack
+        // reads without writes, then vector low/high, each on its own M2.
+        if (cycles>=6) read(PC);
+        else if (cycles>=3) {read(uint16_t(0x100u|SP));--SP;}
+        else if (cycles==2) laboratoryResetVectorLo=read(0xFFFC);
+        else {const uint8_t hi=read(0xFFFD);PC=uint16_t(laboratoryResetVectorLo|(uint16_t(hi)<<8));}
+        if (--cycles==0) laboratoryResetSequence=false;
+        return;
+    }
+#endif
     if (cycles == JammedCycles) {
         read(jamBusAddress());
         if (microCycle < 5) ++microCycle;
@@ -279,6 +306,14 @@ void CPU6502::finishMicroInstruction() {
 bool CPU6502::upcomingBusAccess(uint16_t& addr, bool& isWrite) const {
     addr = PC;
     isWrite = false;
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    if (laboratoryResetSequence) {
+        if(cycles>=6)addr=PC;
+        else if(cycles>=3)addr=uint16_t(0x100u|SP);
+        else addr=cycles==2?0xFFFC:0xFFFD;
+        return true;
+    }
+#endif
     if (cycles == JammedCycles) {
         addr = jamBusAddress();
         return true;
@@ -301,6 +336,63 @@ bool CPU6502::upcomingBusAccess(uint16_t& addr, bool& isWrite) const {
     const bool finalCycle = (cycles == 1);
     const bool rmw = (lookup[opcode].traits & TRAIT_RMW) != 0;
     const bool store = (lookup[opcode].traits & TRAIT_STORE) != 0;
+
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    // The early M2 select must use the address driven on this cycle, not an
+    // effective address retained from a preceding instruction.
+    if (bus && bus->laboratoryClockActive) {
+        if (op == SpecialOp::JSR) {
+            if (microCycle >= 2 && microCycle <= 4) {
+                addr = uint16_t(0x100 | SP);
+                isWrite = microCycle >= 3;
+            }
+            return true;
+        }
+        if (op == SpecialOp::RTS || op == SpecialOp::RTI
+            || op == SpecialOp::PLA || op == SpecialOp::PLP) {
+            if (microCycle == 2) addr = uint16_t(0x100 | SP);
+            else if (microCycle >= 3 && !(op == SpecialOp::RTS && microCycle == 5))
+                addr = uint16_t(0x100 | uint8_t(SP + 1));
+            return true;
+        }
+        if (op == SpecialOp::BRK) {
+            if (microCycle >= 2 && microCycle <= 4) {
+                addr = uint16_t(0x100 | SP); isWrite = true;
+            } else if (microCycle >= 5) addr = uint16_t(microVector + microCycle - 5);
+            return true;
+        }
+        if (mode == AddressMode::ABS || mode == AddressMode::ABX
+            || mode == AddressMode::ABY || mode == AddressMode::JSR_ABS) {
+            if (microCycle <= 2) return true;
+        }
+        if (mode == AddressMode::IND) {
+            if (microCycle == 3) addr = microBase;
+            else if (microCycle == 4) addr = uint16_t((microBase & 0xff00) | uint8_t(microBase + 1));
+            return true;
+        }
+        if (mode == AddressMode::ZP0 && microCycle == 1) return true;
+        if (mode == AddressMode::ZPX || mode == AddressMode::ZPY) {
+            if (microCycle <= 2) {
+                if (microCycle == 2) addr = microLo;
+                return true;
+            }
+        }
+        if (mode == AddressMode::IZX && microCycle <= 4) {
+            if (microCycle == 2 || microCycle == 3) addr = microLo;
+            else if (microCycle == 4) addr = uint8_t(microLo + 1);
+            return true;
+        }
+        if (mode == AddressMode::IZY && microCycle <= 3) {
+            if (microCycle == 2) addr = microLo;
+            else if (microCycle == 3) addr = uint8_t(microLo + 1);
+            return true;
+        }
+        if (mode == AddressMode::REL) {
+            if (microCycle == 3) addr = uint16_t((PC & 0xff00) | (microBase & 0xff));
+            return true;
+        }
+    }
+#endif
 
     if (op == SpecialOp::JSR) {
         isWrite = microCycle == 3 || microCycle == 4;
@@ -373,6 +465,18 @@ bool CPU6502::upcomingBusAccess(uint16_t& addr, bool& isWrite) const {
     return false;
 }
 
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+bool CPU6502::laboratoryUpcomingStoreByte(uint8_t& value) const {
+    if(!lookupInitialized||cycles!=1||!isStoreOp())return false;
+    const auto op=lookup[opcode].operate;
+    if(op==&CPU6502::STA)value=A;
+    else if(op==&CPU6502::STX)value=X;
+    else if(op==&CPU6502::STY)value=Y;
+    else if(op==&CPU6502::SAX)value=uint8_t(A&X);
+    else return false; // unstable stores and RMW are not speculated
+    return true;
+}
+#endif
 bool CPU6502::upcomingBusAccessIsWrite() const {
     uint16_t ignoredAddress = 0;
     bool isWrite = false;

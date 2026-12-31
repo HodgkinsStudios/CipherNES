@@ -16,7 +16,7 @@ for src in tests/*_test.cpp; do
     if [[ "$object" == */ciphernes_core.o ]] && grep -q '#include "ciphernes_core.cpp"' "$src"; then continue; fi
     objects+=("$object")
   done
-  "${CXX:-g++}" -std=gnu++17 -O2 -UNDEBUG -I CipherNES_Core "$src" "${objects[@]}" -lz -o "$work/$name/run"
+  "${CXX:-g++}" -std=gnu++17 -DCIPHERNES_LAB_NTSC_CLOCK -O2 -UNDEBUG -I CipherNES_Core "$src" "${objects[@]}" -lz -o "$work/$name/run"
   (cd "$work/$name"; ./run)
 done
 # Additional ROM-free hardware probes qualified at CP185.
@@ -28,6 +28,6 @@ for src in tests/accuracy/{cp165_apu_pulse_sweep_mute_probe,cp165_mapper078_boar
     if [[ "$object" == */ciphernes_core.o ]] && grep -q '#include "ciphernes_core.cpp"' "$src"; then continue; fi
     objects+=("$object")
   done
-  "${CXX:-g++}" -std=gnu++17 -O2 -UNDEBUG -I CipherNES_Core "$src" "${objects[@]}" -lz -o "$work/$name/run"
+  "${CXX:-g++}" -std=gnu++17 -DCIPHERNES_LAB_NTSC_CLOCK -O2 -UNDEBUG -I CipherNES_Core "$src" "${objects[@]}" -lz -o "$work/$name/run"
   (cd "$work/$name"; ./run)
 done

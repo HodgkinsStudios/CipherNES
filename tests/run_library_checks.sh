@@ -18,7 +18,7 @@ with zipfile.ZipFile(p/'music/mixed.zip','w') as z:
 PY
 mapfile -t objects < <(find "$ROOT/build/ubuntu/obj/core" -name '*.o' ! -name ciphernes_core.o)
 for test in game_library_frontend nsf_library_frontend; do
-  "${CXX:-g++}" -std=gnu++17 -O2 -flto=4 -ffunction-sections -fdata-sections -pthread "$ROOT/tests/$test.cpp" "$ROOT/CipherNES_Ubuntu/zip_rom_loader.cpp" "${objects[@]}" -Wl,--gc-sections -ldl -o "$BASE/$test"
+  "${CXX:-g++}" -std=gnu++17 -DCIPHERNES_LAB_NTSC_CLOCK -O2 -flto=4 -ffunction-sections -fdata-sections -pthread "$ROOT/tests/$test.cpp" "$ROOT/CipherNES_Ubuntu/zip_rom_loader.cpp" "${objects[@]}" -Wl,--gc-sections -ldl -o "$BASE/$test"
 done
 (cd "$BASE/game-runtime"; "$BASE/game_library_frontend" "$BASE/games/neutral.nes" "$BASE/games/neutral.zip")
 (cd "$BASE/music-runtime"; "$BASE/nsf_library_frontend" "$BASE/music/many.nsf" "$BASE/music/mixed.zip")

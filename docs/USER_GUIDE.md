@@ -59,6 +59,8 @@ The option also works without a ROM path; then open a game from the Home screen.
 
 Close the ROM before selecting NES-001 (default), NES-101 or HVC-001 I/O in System. Supported NES models can connect a Four Score adapter in Input Configuration → Controllers, with four independently mapped logical players. HVC-001 has hardwired controllers and a digital microphone contact; it does not record host microphone audio. [Controller model and movie/state limitations](CONTROLLER_HARDWARE.md).
 
+While unloaded, **System → NTSC CPU/PPU clock alignment** offers four optional measured cold profiles (strict ordinary NTSC NROM/CNROM and standard/absent NES-001 pads). Legacy remains default; measured state, movies, rewind, reset, recording and accessory restrictions are explicit. [Clock alignment guide](NTSC_CLOCK_ALIGNMENT.md).
+
 System also exposes [virtual cartridge replacement](VIRTUAL_CARTRIDGE.md) for authored RAM-resident diagnostics at a validated safe virtual boundary. This is not physical hot-swap support. Ordinary cold loads retain their normal behavior; a confirmed replacement disables incompatible timeline features until the next cold load.
 
 ## MMC3 IRQ hardware profiles
@@ -76,7 +78,7 @@ The session-wide launch option applies to normal desktop loads (including ZIP) a
 | Home | Open ROM, Vs. DualSystem, NSF, return/close session, Game Genie boot, FDS eject/next side, quit |
 | Game Library | Browse cartridges/disks; favourites, search, details and local artwork |
 | NSF Library / NSF Player | Separate local music index, history and favourites; return to the loaded player |
-| System | Soft Reset, Hard Reset, Advance one frame, ROM information |
+| System | Soft/Hard Reset, frame advance, ROM information, cold console I/O, virtual replacement and NTSC CPU/PPU clock alignment |
 | Speed | 100%, 50%, 25%, reset; experimental custom percentage |
 | Save States | Five slots, save/load, import/export, backup and optional recovery |
 | Screenshot / Record | Standard, raw and displayed screenshots; AVI recording and output options |

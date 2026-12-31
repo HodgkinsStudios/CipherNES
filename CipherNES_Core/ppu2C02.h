@@ -2,6 +2,9 @@
 
 #include <array>
 #include <cstdint>
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+#include "ntsc_crystal_clock.h"
+#endif
 #include <memory>
 #include <vector>
 #include "Vt03Video.h"
@@ -19,6 +22,55 @@ public:
     uint8_t cpuRead(uint16_t addr, bool readOnly = false);
     void cpuWrite(uint16_t addr, uint8_t data);
     void dmaWriteOam(uint8_t data);
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    void laboratoryConfigureTiming(const ciphernes_clock::ColdPhase& phase,bool active){
+        laboratoryTimingActive=active;laboratoryTiming=phase;
+        laboratorySuppressNextVblank=false;
+        laboratoryLastEvalValid=false;laboratoryLastEvenValid=false;
+        laboratoryOamLatchFollowPending=false;
+        laboratoryCtrlWriteSelected=false;laboratoryCtrlHorizontalOnly=false;laboratoryOamRowWritePending=false;laboratoryOamBusSelected=false;laboratoryOamLossPending=false;laboratoryOamSuppressWrite=false;laboratoryOamAcceptedPending=false;laboratoryOamAcceptedSuppress=false;laboratoryOamNextEvalReadPending=false;laboratoryCpuDotIndex=0;laboratoryCtrlCurrentCycle=0;laboratoryCtrlWriteCycle=0;
+        laboratoryMaskWriteSelected=false;laboratoryRawMaskReg=mask.reg;laboratoryPixelPending=false;laboratoryMaskWriteCycle=0;
+        laboratoryTileCopyConflictMask=0;
+        laboratoryDotSequence=0;laboratoryReadEvents={};laboratoryLastAccessValid=false;
+        laboratoryReadUnderAleDot=~uint64_t(0);
+        laboratoryPreviousOamDotValid=false;
+        laboratoryDataSelected=false;laboratorySelectedPalette=false;laboratoryLastReadValid=false;laboratoryDataFault=false;
+        laboratoryWriteEvents={};laboratoryWriteIncrementPending=false;laboratoryAwaitingOverlapData=false;
+    }
+    void laboratorySelectData(uint64_t cpuCycle,bool write);
+    void laboratorySetCpuDotIndex(uint64_t cycle,uint8_t dot){
+        laboratoryCtrlCurrentCycle=cycle;laboratoryCpuDotIndex=dot;
+        if(laboratoryCtrlWriteSelected&&cycle>laboratoryCtrlWriteCycle)laboratoryCtrlWriteSelected=false;
+        if(laboratoryMaskWriteSelected&&cycle>laboratoryMaskWriteCycle)laboratoryMaskWriteSelected=false;
+        if(laboratoryOamBusSelected&&cycle>laboratoryOamRowWriteCycle)laboratoryOamBusSelected=false;
+    }
+    void laboratoryStageMaskWrite(uint64_t cycle,uint8_t value){
+        laboratoryMaskWriteSelected=true;laboratoryMaskWriteCycle=cycle;
+        laboratoryMaskOldRaw=laboratoryRawMaskReg;laboratoryMaskValue=value;
+    }
+    void laboratoryStageCtrlWrite(uint64_t cycle,uint8_t priorBus,uint8_t value){
+        laboratoryCtrlWriteSelected=true;laboratoryCtrlHorizontalOnly=false;laboratoryCtrlWriteCycle=cycle;
+        laboratoryCtrlOldNt=uint8_t((tram_addr.reg>>10)&3);
+        laboratoryCtrlOldBus=priorBus;laboratoryCtrlValue=value;
+    }
+    bool laboratoryAddrHighNext() const {return address_latch==0;}
+    void laboratoryStageAddrHighWrite(uint64_t cycle,uint8_t priorBus,uint8_t value){
+        if(address_latch!=0)return;
+        // First PPUADDR byte directly drives t[10] from data bit 2.
+        // Reuse the real guarded NT aperture timing, not an early write.
+        // Restrict this trial to the actual horizontal NTX reload only.
+        laboratoryStageCtrlWrite(cycle,uint8_t(priorBus>>2),uint8_t(value>>2));
+        laboratoryCtrlHorizontalOnly=true;
+    }
+    void laboratoryStageOamRowWrite(uint64_t cycle,uint8_t priorBus,uint8_t value){
+        laboratoryOamRowWritePending=true;laboratoryOamBusSelected=true;laboratoryOamRowWriteCycle=cycle;
+        laboratoryOamRowPriorBus=priorBus;laboratoryOamRowValue=value;
+    }
+    bool laboratoryDataSelectionMatches(uint64_t cpuCycle,bool write) const {
+        return laboratoryDataSelected&&laboratorySelectedCycle==cpuCycle&&laboratorySelectedWrite==write;
+    }
+    bool laboratoryAccessFaulted() const {return laboratoryDataFault;}
+#endif
 
     // PPU bus access ($0000-$3FFF)
     uint8_t ppuRead(uint16_t addr, bool readOnly = false);
@@ -330,6 +382,94 @@ private:
     bool oam_corruption_pending = false;
     uint8_t oam_corruption_row = 0;
     bool scanline0_sprite_eval_enable = false;
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    bool laboratoryTimingActive=false;
+    bool laboratorySuppressNextVblank=false;
+    bool laboratoryOamLatchFollowPending=false;
+    bool laboratoryCtrlWriteSelected=false,laboratoryCtrlHorizontalOnly=false;
+    bool laboratoryMaskWriteSelected=false,laboratoryPixelPending=false;
+    uint8_t laboratoryRawMaskReg=0,laboratoryMaskOldRaw=0,laboratoryMaskValue=0;
+    uint8_t laboratoryPixelBgOn=0,laboratoryPixelBgOff=0;
+    uint64_t laboratoryMaskWriteCycle=0;
+    uint8_t laboratoryOutputMaskAt(int dotRelativeTime)const{
+        if(!laboratoryMaskWriteSelected)return laboratoryRawMaskReg;
+        const auto moment=laboratoryTiming.moment();
+        const int cycleDelta=laboratoryCtrlCurrentCycle<laboratoryMaskWriteCycle?-1:0;
+        const int at=cycleDelta*moment.CpuTicks+moment.boundary()+laboratoryCpuDotIndex*moment.DotTicks+dotRelativeTime;
+        // Distinct output latch held until actual delayed PPU-side M2
+        // release; never alter the shared rendering/evaluator mask.
+        return at<moment.M2Release?laboratoryMaskOldRaw:laboratoryMaskValue;
+    }
+    bool laboratoryOamRowWritePending=false,laboratoryOamBusSelected=false;
+    bool laboratoryOamEvalReadOverride=false;
+    bool laboratoryOamNextEvalReadPending=false;
+    uint8_t laboratoryOamNextEvalReadAddress=0;
+    bool laboratoryOamLossPending=false,laboratoryOamSuppressWrite=false;
+    bool laboratoryOamAcceptedPending=false,laboratoryOamAcceptedSuppress=false;
+    uint8_t laboratoryOamAcceptedValue=0;
+    bool laboratoryOamLossLate=false;
+    uint8_t laboratoryOamLossOldAddress=0,laboratoryOamLossValue=0;
+    uint8_t laboratoryOamEvalReadAddress=0;
+    uint64_t laboratoryOamRowWriteCycle=0;
+    uint8_t laboratoryOamRowPriorBus=0,laboratoryOamRowValue=0;
+    void laboratoryOamRowChange(int16_t sl,uint8_t addressBeforeDot);
+    uint8_t laboratoryOamAddressAtTurn() const {
+        if(!laboratoryOamBusSelected)return oam_addr;
+        const auto moment=laboratoryTiming.moment();
+        const int delta=laboratoryCtrlCurrentCycle<laboratoryOamRowWriteCycle?-1:0;
+        const int opens=delta*moment.CpuTicks+moment.boundary()+laboratoryCpuDotIndex*moment.DotTicks+moment.DotTicks/2;
+        if(opens<=moment.M2Select||opens>=moment.M2Release)return oam_addr;
+        // Actual address pins follow the guarded CPU write while M2 is
+        // selected. The row beginning to open sees the settled byte only
+        // once the physical data signal arrived, not the delayed callback.
+        return opens<moment.DataSettled?laboratoryOamRowPriorBus:laboratoryOamRowValue;
+    }
+    uint8_t laboratoryCpuDotIndex=0,laboratoryCtrlOldNt=0,laboratoryCtrlOldBus=0,laboratoryCtrlValue=0;
+    uint64_t laboratoryCtrlCurrentCycle=0,laboratoryCtrlWriteCycle=0;
+    uint8_t laboratoryNametableAtReload()const {
+        if(!laboratoryCtrlWriteSelected)return uint8_t((tram_addr.reg>>10)&3);
+        const auto moment=laboratoryTiming.moment();
+        // The monolithic C++ call begins a physical dot but its reload data
+        // latch can close at the trailing boundary. In the measured v304
+        // race the following CPU write is already selected before this
+        // boundary; its new byte is not yet settled. At an exact select tie
+        // the completed dot's transfer wins before the new CPU select.
+        const int cycleDelta=laboratoryCtrlCurrentCycle<laboratoryCtrlWriteCycle?-1:0;
+        const int at=cycleDelta*moment.CpuTicks+moment.boundary()+laboratoryCpuDotIndex*moment.DotTicks+moment.DotTicks;
+        if(at<=moment.M2Select)return laboratoryCtrlOldNt;
+        return uint8_t((at<moment.DataSettled?laboratoryCtrlOldBus:laboratoryCtrlValue)&3);
+    }
+    ciphernes_clock::ColdPhase laboratoryTiming;
+    bool laboratoryLastEvalValid=false,laboratoryLastEvenValid=false;
+    int16_t laboratoryLastEvalLine=0,laboratoryLastEvalDot=0;
+    uint8_t laboratoryLastEvalAddrBefore=0,laboratoryLastEvenEvalAddrBefore=0;
+    bool laboratoryPreviousOamDotValid=false;
+    int16_t laboratoryPreviousOamLine=0,laboratoryPreviousOamDot=0;
+    uint8_t laboratoryPreviousOamPrimary=0,laboratoryPreviousOamSecondary=0;
+    struct LaboratoryReadEvent {uint64_t due=0,cpuCycle=0;bool active=false,shortened=false;};
+    std::array<LaboratoryReadEvent,3> laboratoryReadEvents{};
+    struct LaboratoryWriteEvent {uint64_t due=0,cpuCycle=0;uint8_t value=0,overlapData=0;bool active=false,overlap=false,secondAvailable=false,overlapLostSecond=false;};
+    std::array<LaboratoryWriteEvent,3> laboratoryWriteEvents{};
+    bool laboratoryWriteIncrementPending=false,laboratoryAwaitingOverlapData=false,laboratorySelectedAdjacentWrite=false;
+    uint64_t laboratoryWriteIncrementDot=0,laboratoryOverlapCpuCycle=0;
+    uint16_t laboratoryOverlapBase=0;
+    bool laboratoryPendingWrite() const {for(const auto& e:laboratoryWriteEvents)if(e.active)return true;return laboratoryWriteIncrementPending||laboratoryAwaitingOverlapData;}
+    void laboratoryWriteData(uint8_t data);
+    void laboratoryWriteOverlapSecond(uint16_t base,uint8_t value);
+    uint16_t laboratoryTileCopyConflictMask=0;
+    uint64_t laboratoryDotSequence=0,laboratoryLastAccessCycle=0,laboratorySelectedCycle=0,laboratoryLastReadDot=0;
+    uint64_t laboratoryReadUnderAleDot=~uint64_t(0);
+    bool laboratoryLastAccessValid=false,laboratoryLastAccessWrite=false;
+    bool laboratorySelectedPalette=false;
+    uint8_t laboratorySelectedPaletteColor=0;
+    bool laboratoryDataSelected=false,laboratorySelectedWrite=false,laboratorySelectedAccepted=true;
+    bool laboratorySelectedAdjacentRead=false,laboratoryLastReadValid=false,laboratoryLastReadRendering=false,laboratoryLastReadOdd=false;
+    bool laboratoryDataFault=false;
+    uint8_t laboratoryLastReadAddress=0,laboratoryLastReadBus=0,laboratoryLastReadValue=0;
+    bool laboratoryPendingRead() const {for(const auto& e:laboratoryReadEvents)if(e.active)return true;return false;}
+    bool laboratoryConsumeDataSelection(bool write);
+    uint8_t laboratoryReadData(uint16_t vram,bool& palette);
+#endif
     bool vblank_nmi_suppressed = false;
     bool vblank_nmi_start_suppressed = false;
 

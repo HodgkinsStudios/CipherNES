@@ -60,7 +60,7 @@ For FDS, place an owner-supplied, legally obtained **8192-byte** `disksys.rom` i
 
 Run `python3 tests/runtime_storage_check.py build/ubuntu/bin/CipherNES` to check the fixed default data root, existing data preservation, battery saves, ZIP extraction cleanup, and relative CLI output/override paths in a disposable home directory.
 
-Run `CIPHERNES_JOBS=4 bash tests/build_all_regressions.sh` for the configured ROM-free hardware/runtime suite (141 passing cases in PERF004; four exact-original fixture cases and three out-of-scope cases are separately excluded by the script). Each executable runs in a fresh working directory. Run `bash tests/build_zapper_test.sh` for the focused Zapper regression. These use a non-LTO build. See [accuracy](ACCURACY.md) for exact-hash external test-ROM evidence and [diagnostic harnesses](../tests/accuracy/README.md) for reproduction.
+Run `CIPHERNES_JOBS=4 bash tests/build_all_regressions.sh` for the configured ROM-free hardware/runtime suite (192 configured passing cases in the current v0.4.1 source; four exact-original fixture cases and three out-of-scope cases are separately excluded by the script). Each executable runs in a fresh working directory. Run `bash tests/build_zapper_test.sh` for the focused Zapper regression. These use a non-LTO build. External probes linking production core objects must compile with the same `-DCIPHERNES_LAB_NTSC_CLOCK` definition to preserve C++ object layouts. See [accuracy](ACCURACY.md) for exact-hash external test-ROM evidence and [diagnostic harnesses](../tests/accuracy/README.md) for reproduction.
 
 ## Release automation
 
@@ -80,7 +80,7 @@ Use a new isolated runtime directory: `CIPHERNES_RUNTIME_DIR=/tmp/ciphernes-desk
 
 ### Arcade frontend verification
 
-No SDL2 or GTK development headers are required by the runtime-loaded frontend. Run `CIPHERNES_RUNTIME_DIR=/tmp/ciphernes-arcade-test SDL_AUDIODRIVER=dummy xvfb-run -a build/ubuntu/bin/CipherNES --arcade-ui-test` with a fresh isolated runtime. This creates synthetic fixtures internally. Optionally set `CIPHERNES_ARCADE_TEST_ROM=/absolute/path/to/owned-vs.nes` for an additional 600-frame original-ROM trial, with private raw captures in the runtime directory. `CIPHERNES_UI_PREVIEW_SCREEN=arcade-settings` renders the panel when a recognized cabinet ROM is loaded.
+The runtime-loaded frontend ordinarily requires no GTK development headers. If a compiler reports missing SDL2 declarations, install the matching SDL2 development package (libsdl2-dev). Run `CIPHERNES_RUNTIME_DIR=/tmp/ciphernes-arcade-test SDL_AUDIODRIVER=dummy xvfb-run -a build/ubuntu/bin/CipherNES --arcade-ui-test` with a fresh isolated runtime. This creates synthetic fixtures internally. Optionally set `CIPHERNES_ARCADE_TEST_ROM=/absolute/path/to/owned-vs.nes` for an additional 600-frame original-ROM trial, with private raw captures in the runtime directory. `CIPHERNES_UI_PREVIEW_SCREEN=arcade-settings` renders the panel when a recognized cabinet ROM is loaded.
 
 
 ## Workspace and library qualification

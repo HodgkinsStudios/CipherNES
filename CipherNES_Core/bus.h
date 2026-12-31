@@ -15,6 +15,9 @@
 #include "ControllerHardware.h"
 #include "PowerPad.h"
 #include "vs_dual_link.h"
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+#include "ntsc_crystal_clock.h"
+#endif
 
 class Cartridge;
 struct NsfMemory;
@@ -90,6 +93,29 @@ public:
     // Faster CPU/PPU divider than systemClockCounter % 3 on every master tick.
     // Kept derived from systemClockCounter for save-state compatibility.
     uint8_t cpuClockDivider = 0;
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+    // Engineering-only cold timing experiment. Not exposed by the desktop or
+    // public C API until phase behavior and matching state formats qualify.
+    ciphernes_clock::ColdPhase laboratoryColdPhase;
+    bool laboratoryClockActive = false;
+    bool laboratoryPpuStatusReadPending = false;
+    bool laboratoryPpuOamReadPending = false;
+    uint16_t laboratoryPpuOamAddress=0;
+    uint8_t laboratoryPpuOamByte=0;
+    void laboratoryStageOamRead();
+    bool laboratoryPpuDataSelectPending = false;
+    bool laboratoryCtrlWritePending=false;
+    uint16_t laboratoryCtrlWriteAddress=0;
+    uint8_t laboratoryCtrlWriteValue=0;
+    void laboratoryStageCtrlWrite(uint64_t upcomingCycle);
+    uint16_t laboratoryPpuDataAddress=0;
+    bool laboratoryPpuDataWrite=false;
+    void laboratoryStageDataSelect();
+    void laboratoryConfirmDataSelect(uint16_t address,bool write);
+    bool laboratoryClockFault = false;
+    uint16_t laboratoryPpuStatusAddress = 0;
+    uint8_t laboratoryPpuStatusByte = 0;
+#endif
     bool palTiming = false;
     bool dendyTiming = false;
     uint8_t timingRegion() const { return dendyTiming ? 2 : palTiming ? 1 : 0; }

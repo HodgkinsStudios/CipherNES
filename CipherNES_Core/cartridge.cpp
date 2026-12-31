@@ -543,6 +543,20 @@ Cartridge::Cartridge(const std::string& nesFilePath, const std::string& saveIden
     std::string pairedIdentity;
     if (suppliedImage) wholeImage = *suppliedImage;
     if (suppliedImage || readWholeFile(nesFilePath, wholeImage)) {
+#ifdef CIPHERNES_LAB_NTSC_CLOCK
+        // Qualify only original ordinary iNES/NES 2.0 home NTSC headers, never
+        // a synthetic/assisted metadata view, alternate console or unknown region.
+        if(!pairedMode && wholeImage.size()>=16 && std::memcmp(wholeImage.data(),"NES\x1a",4)==0){
+            const auto* a=wholeImage.data();const bool nes2=(a[7]&0x0cu)==8u;
+            const unsigned m=(a[6]>>4)|(a[7]&0xf0u)|(nes2?(unsigned(a[8]&15u)<<8):0u);
+            const unsigned sm=nes2?a[8]>>4:0u;
+            const bool cleanLegacy=nes2 || ((a[7]&0x0cu)==0u && a[12]==0 && a[13]==0 && a[14]==0 && a[15]==0);
+            const bool ntsc=nes2?((a[12]&3u)==0u):(!(a[9]&1u)&&!(a[10]&3u));
+            if(cleanLegacy&&ntsc&&!(a[7]&3u)&&!(a[6]&0x0cu)&&
+               ((m==0&&sm==0)||(m==3&&sm<=2))&&(!nes2||(a[15]&63u)<=1u))
+                clockProfileOriginalMapper=uint16_t(m);
+        }
+#endif
         compatibilityId = ciphernes_compat::identify(wholeImage.data(),wholeImage.size());
         if (!pairedMode && wholeImage.size()>=16) {
             if (const auto* selected=ciphernes_compat::alternateHeader(compatibilityId)) {

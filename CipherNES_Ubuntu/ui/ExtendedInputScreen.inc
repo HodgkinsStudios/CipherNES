@@ -54,6 +54,7 @@ bool App::attachExtended(int slot,int choice){
     return choice==11?ciphernes_set_vaus_connected(core,2,1):ciphernes_set_vaus_chain_mode(core,choice-11);
 }
 void App::chooseExtended(int slot,int choice){
+    if(clockSelected()&&choice){toast("Select Legacy for extended input devices");return;}
     if(tasMode!=TAS_IDLE||hasArcade()||isNsf()||ggMenuActive()){toast("PERIPHERAL SELECTION UNAVAILABLE");return;}
     if(choice&&(fourScore()||(slot<2&&consoleModel()==2)||(slot>=2&&consoleModel()==1))){toast("Device incompatible with selected controller hardware");return;}
     auto options=extChoices(slot);if(std::find(options.begin(),options.end(),choice)==options.end())return;

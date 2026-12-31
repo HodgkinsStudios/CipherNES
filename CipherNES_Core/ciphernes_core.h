@@ -10,7 +10,7 @@ typedef struct CIPHERNES_Handle CIPHERNES_Handle;
 // API versioning
 // Increment CIPHERNES_API_VERSION whenever you change any exported function signature
 // or exported struct layout.
-#define CIPHERNES_API_VERSION 25
+#define CIPHERNES_API_VERSION 26
 #define CIPHERNES_STATE_VERSION 34
 
 // Buttons bitmask (per controller port)
@@ -89,6 +89,32 @@ enum CIPHERNES_RamPowerProfile : int {
     CIPHERNES_RAM_POWER_FAMICOM_PATTERN = 1
 };
 CIPHERNES_API int ciphernes_set_power_on_ram_profile(CIPHERNES_Handle* h, int profile);
+
+// Cold CPU/PPU crystal-phase profiles. Legacy is the deterministic historical
+// default. Four measured NTSC home-console alignments are experimental and
+// require a strict ordinary NROM/CNROM iNES or NES2 cartridge and standard/absent
+// NES-001 pads. Select only while unloaded. No save-state/movie/rewind/reset
+// serialization exists for the subdot profile: cold reload or select Legacy.
+enum CIPHERNES_NtscClockAlignment : int {
+    CIPHERNES_CLOCK_LEGACY=0, CIPHERNES_CLOCK_POSITION_0=1,
+    CIPHERNES_CLOCK_POSITION_1=2, CIPHERNES_CLOCK_POSITION_2=3,
+    CIPHERNES_CLOCK_POSITION_3=4, CIPHERNES_CLOCK_REFERENCE=5
+};
+CIPHERNES_API int ciphernes_set_ntsc_clock_alignment(CIPHERNES_Handle* h,int mode);
+// Independent cold reference fixture variables. This is NOT a named hardware
+// revision or a claim of physical behavior for arbitrary combinations.
+// subdot 0..3, release lead extra 0..2 dots (base six), first GET and row-copy
+// trait 0/1. Same cold/media/peripheral/fault guards as measured presets.
+struct CIPHERNES_NtscClockConfig { uint8_t subdot,extra_lead_dots,first_get,oam_row_copies; };
+CIPHERNES_API int ciphernes_set_ntsc_clock_reference(CIPHERNES_Handle*,const CIPHERNES_NtscClockConfig*);
+// Returns 1 for a selected measured/reference configuration, 0 for Legacy.
+CIPHERNES_API int ciphernes_get_ntsc_clock_config(const CIPHERNES_Handle*,CIPHERNES_NtscClockConfig*);
+CIPHERNES_API int ciphernes_get_ntsc_clock_alignment(const CIPHERNES_Handle* h);
+CIPHERNES_API int ciphernes_active_ntsc_clock_alignment(const CIPHERNES_Handle* h);
+// A guarded forecast mismatch stops the measured session. run_frame returns 0
+// and no more emulation is performed until cold reload; never falls back silently.
+CIPHERNES_API int ciphernes_ntsc_clock_fault(const CIPHERNES_Handle* h);
+CIPHERNES_API const char* ciphernes_ntsc_clock_alignment_name(int mode);
 
 
 // Expansion keyboard: select after ROM load. Rows 0-8, bits 0-3 column 0,
