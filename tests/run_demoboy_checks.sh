@@ -8,7 +8,7 @@ objects="$root/build/ubuntu/obj"
 exe="$root/build/ubuntu/bin/CipherNES"
 [[ -x "$exe" && -d "$objects/milogb" ]] || { echo 'Build the embedded Linux x86-64 backend first.' >&2;exit 2; }
 work="$(mktemp -d)";trap 'rm -rf "$work"' EXIT
-for test in demoboy_session_probe demoboy_battery_timer_probe;do
+for test in demoboy_session_probe demoboy_battery_timer_probe demoboy_bridge_probe;do
   "${CXX:-g++}" -std=gnu++17 -O2 -DCIPHERNES_LAB_NTSC_CLOCK -DCIPHERNES_EMBED_MILOGB \
     "$root/tests/$test.cpp" "$objects"/core/*.o "$objects"/milogb/*.o \
     -Wl,-z,noexecstack -ldl -pthread -o "$work/$test"
@@ -18,6 +18,7 @@ done
 mkdir "$work/battery" "$work/gb" "$work/gb-zip" "$work/ui-a" "$work/ui-b" "$work/index" "$work/imports"
 "$work/demoboy_battery_timer_probe" "$a" "$work/battery"
 "$work/demoboy_session_probe" --fixture "$work/gb/capture.gb"
+"$work/demoboy_bridge_probe" "$work/gb/capture.gb"
 python3 "$root/tests/gb_zip_fixtures.py" "$work/gb-zip" "$work/gb/capture.gb"
 python3 "$root/tests/desktop_ui_fixtures.py" "$work/nes-nsf"
 cp "$work/nes-nsf/many.nsf" "$work/gb-zip/"

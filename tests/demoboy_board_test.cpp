@@ -28,5 +28,13 @@ int main(){
  for(int i=0;i<10000;i++){assert(a.advance(7,5,3,clocks));sum+=clocks;}
  assert(c.advance(70000,5,3,clocks)&&sum==clocks&&a.remainder()==c.remainder());
  assert(!c.advance(1,1,0,clocks));
+ ClockRatio generic,fast;uint64_t ntscSum=0,fastSum=0;
+ for(unsigned i=0;i<10000000;++i){
+   assert(generic.advance(1,184549376,236250000,clocks));
+   auto one=fast.advanceNtscGbDot();assert(one==clocks&&fast.remainder()==generic.remainder());
+   ntscSum+=clocks;fastSum+=one;
+ }
+ assert(ntscSum==fastSum);
+
  std::cout<<"Demo Boy board primitives and exclusive boot selection passed\n";
 }

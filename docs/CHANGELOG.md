@@ -3,6 +3,7 @@
 ## v0.4.2 — Development
 
 - Experimental Demo Boy II integration with embedded MiloGB, explicit firmware validation, captured Game Boy video through the 2C02 PPU, dedicated firmware-gated sidebar workspace and independent GB library. No global kiosk boot toggle; explicit GB launches automatically mount the paired machine. GB folder management is centralized in Preferences → GB Library; opened games persist outside scanned roots, bounded multi-member ZIP selection and per-payload artwork remain supported, and manually loading either firmware as an NES ROM stays an ordinary Mapper 0 session. Paired save states remain disabled until a pointer-free transactional format is qualified. See [Demo Boy II scope](DEMO_BOY_II.md) for limitations.
+- Optimize the experimental Demo Boy II paired scheduler and windowed desktop: exact one-dot clock carry, a consolidated instruction observation ABI, suppression of unconsumed NES-side presentation PCM, and exact cached static chrome. Preserve original MiloGB 0.1.0 assembly, native NES PPU capture, digital IRQ/APU timing, and every guest frame. See [performance qualification](DEMO_BOY_II_PERFORMANCE.md).
 - Previous v0.4.1 pre-release remains unchanged.
 
 ## v0.4.1 — January 1, 2027 (pre-release)

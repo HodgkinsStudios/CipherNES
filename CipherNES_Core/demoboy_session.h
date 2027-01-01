@@ -78,6 +78,7 @@ public:
         cart_=std::make_shared<Cartridge>(image,"demoboy-kiosk",true);
         if(!cart_->attachDemoBoyBoard(&board_))return;
         cpu_.connect(&bus_);bus_.cpu=&cpu_;bus_.insertCartridge(cart_);bus_.reset(true);
+        bus_.apu.setAudioEnabled(false); // unused NES-side PCM; preserve digital APU/DMA/IRQ
         valid_=true;
     }
     ~KioskSession(){flushBattery();}
@@ -134,17 +135,18 @@ public:
                 prevHeld_=held;
             }
             if(!held){
-                uint64_t d=0;
-                // NTSC master crystal 236.25/11 MHz; one PPU dot is four
-                // crystal cycles. 4194304 / (236250000/44).
-                if(!ratio_.advance(1,184549376,236250000,d))return false;
-                dueClocks_+=d;
+                // Exact same instruction and event boundary as the generic
+                // rational step. No batching GB past any NES master dot.
+                dueClocks_+=ratio_.advanceNtscGbDot();
                 while(executedClocks_<dueClocks_){
-                    const auto old=handheld_.cycles();auto n=handheld_.step();const auto now=handheld_.cycles();if(!n||now<=old||now-old>256)return false;executedClocks_+=now-old;
-                    auto cur=handheld_.lcdLine();
+                    const auto observed=handheld_.stepObserved();
+                    const auto delta=observed&0xffffu;
+                    if(!delta)return false;
+                    executedClocks_+=delta;
+                    const auto cur=(observed>>16)&0xffu;
                     if(cur!=line_&&cur==unsigned(line_+1)&&line_<144)captureLine(line_);
                     line_=uint8_t(cur);
-                    if(handheld_.takeVblank()){++gbFrames_;board_.beginIrq(irqLength_);}
+                    if(observed&0x01000000u){++gbFrames_;board_.beginIrq(irqLength_);}
                 }
             }
             if(bus_.ppu.frame_complete){++tvFrames_;collectAudio();batteryDirty_=batteryBytes_!=0;return true;}

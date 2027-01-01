@@ -1199,6 +1199,11 @@ private:
     SDL_Texture* studioChrome=nullptr;int studioChromeW=0,studioChromeH=0;double studioChromeAt=0;
     bool studioChromeDirty=true,studioDrawingChrome=false,studioTargetUnavailable=false;
     bool studioRenderPlaying(int,int);void studioRenderViewport(const SDL_Rect&);
+    // Kiosk-only windowed chrome target. Never caches a guest pixel.
+    SDL_Texture* kioskChrome=nullptr;int kioskChromeW=0,kioskChromeH=0;
+    bool kioskChromeValid=false,kioskTargetUnavailable=false;
+    unsigned kioskChromeBuilds=0,kioskChromeHits=0;
+    bool kioskRenderPlaying(int,int);
     double studioNext=0,studioAutosaveAt=0;
     bool studioEditorKey(int) const;
     bool studioOpen(const std::string&,bool quick=false,int origin=0);
@@ -1426,6 +1431,7 @@ App::~App() {
     if (audioDevice) sdl.CloseAudioDevice(audioDevice);
     clearSlots();clearArtwork();
     if(studioChrome)sdl.DestroyTexture(studioChrome);
+    if(kioskChrome)sdl.DestroyTexture(kioskChrome);
     if (texture) sdl.DestroyTexture(texture);
     if (logoTexture) sdl.DestroyTexture(logoTexture);
     if (renderer) { desktop::textCache.clear(sdl); sdl.DestroyRenderer(renderer); }
@@ -2390,6 +2396,7 @@ void App::drainAudio(bool queuePlayback, bool collectForAvi) {
 }
 
 bool App::actionHeld(int index) const {
+    if(index==REWIND_SPECIAL&&kioskActive())return false;
     if (isNsf() || !romLoaded || screenMode != SCREEN_GAME || activeMenu >= 0 || extChoice[0]==10 || (hasBasic()&&basicCapture) || (index==REWIND_SPECIAL&&(hasArcade()||virtualSwapActive()||clockSelected()))) return false;
     return specialDown(0, index) || specialDown(1, index);
 }
@@ -4143,6 +4150,43 @@ void App::drawOverlay(int outW, int outH) {
     if(!captureDisplay){drawSidebar(outW,outH);if(mediaMode)drawMediaDialog(outW,outH);}
 }
 
+bool App::kioskRenderPlaying(int w,int h) {
+    // The game viewport is disjoint from the sidebar and status bar.
+    // Only cache stable windowed gameplay; overlays, transitions, pause,
+    // fullscreen/controls and screenshots always use the ordinary renderer.
+    if(kioskTargetUnavailable||!kioskActive()||screenMode!=SCREEN_GAME||fullscreen||paused||
+       activeMenu>=0||mediaMode||captureDisplay||perfOverlay||avi.isOpen()||rewindHeld||
+       fastForwardMultiplier>1.01||(toastUntil&&Sint32(toastUntil-sdl.GetTicks())>0)){
+        kioskChromeValid=false;return false;
+    }
+    using SetTarget=int(*)(SDL_Renderer*,SDL_Texture*);
+    auto target=reinterpret_cast<SetTarget>(dlsym(sdl.library,"SDL_SetRenderTarget"));
+    if(!target){kioskTargetUnavailable=true;return false;}
+    if(!kioskChrome||kioskChromeW!=rendererOutputW||kioskChromeH!=rendererOutputH){
+        if(kioskChrome)sdl.DestroyTexture(kioskChrome);
+        kioskChrome=sdl.CreateTexture(renderer,SDL_PIXELFORMAT_ARGB8888,2,rendererOutputW,rendererOutputH);
+        kioskChromeValid=false;
+        if(!kioskChrome){kioskTargetUnavailable=true;return false;}
+        sdl.SetTextureBlendMode(kioskChrome,0);kioskChromeW=rendererOutputW;kioskChromeH=rendererOutputH;
+    }
+    if(!kioskChromeValid||uiDirty){
+        if(target(renderer,kioskChrome)!=0){kioskTargetUnavailable=true;return false;}
+        if(sdl.RenderSetScale)sdl.RenderSetScale(renderer,1,1);
+        sdl.SetRenderDrawColor(renderer,16,16,16,255);sdl.RenderClear(renderer);
+        drawOverlay(w,h);
+        if(target(renderer,nullptr)!=0){kioskTargetUnavailable=true;return false;}
+        if(sdl.RenderSetScale)sdl.RenderSetScale(renderer,1,1);
+        kioskChromeValid=true;++kioskChromeBuilds;
+    }else ++kioskChromeHits;
+    if(sdl.RenderCopy(renderer,kioskChrome,nullptr,nullptr)!=0){kioskChromeValid=false;return false;}
+    if(frameTextureDirty){
+        if(sdl.UpdateTexture(texture,nullptr,presentationFrame(core),NES_W*4)!=0){kioskChromeValid=false;return false;}
+        frameTextureDirty=false;studioTextureValid=false;
+    }
+    const auto viewport=gameViewport(w,h);SDL_Rect dst{viewport.x,viewport.y,viewport.w,viewport.h};
+    return sdl.RenderCopy(renderer,texture,nullptr,&dst)==0;
+}
+
 void App::render(bool present) {
     if(extMouseGrabbed&&(screenMode!=SCREEN_GAME||activeMenu>=0||paused||!matFocus))mouseCapture(false);
     if (rendererOutputW <= 0 || rendererOutputH <= 0)
@@ -4154,6 +4198,10 @@ void App::render(bool present) {
     desktop::uiRasterScale=renderUiScale;
     const int outW = int(rendererOutputW/renderUiScale);
     const int outH = int(rendererOutputH/renderUiScale);
+    if(present&&kioskActive()&&kioskRenderPlaying(outW,outH)){
+        studioChromeDirty=true;sdl.RenderPresent(renderer);++presentCount;return;
+    }
+    kioskChromeValid=false;
     if(present&&screenMode==SCREEN_STUDIO&&(studioPlay||studioRecord)&&studioRenderPlaying(outW,outH)){
         sdl.RenderPresent(renderer);++presentCount;return;
     }
@@ -5026,6 +5074,29 @@ int App::runDemoBoySelfTest(const std::string& firmware,const std::string& gb,co
     frame=ciphernes_get_framebuffer(core);check(!std::equal(before.begin(),before.end(),frame),"Mapped A input changes actual TV pixels");keys.fill(0);
     check(writePng(output+"-raw.png",frame,NES_W,NES_H),"Actual native PPU screenshot");
     check(snap("-desktop"),"Actual paired TV desktop screenshot");
+    // Compare the full cached SDL target, not merely the guest rectangle.
+    // Keep the target's last valid contents across the deliberately uncached
+    // reference draw; real event/fallback paths still invalidate as usual.
+    toastUntil=0;uiDirty=true;int sw=0,sh=0;sdl.GetRendererOutputSize(renderer,&sw,&sh);
+    std::vector<uint32_t> fastPixels(size_t(sw)*sh),referencePixels(fastPixels.size());
+    bool cacheExact=true;unsigned cachedHits=kioskChromeHits,cachedBuilds=kioskChromeBuilds;
+    auto readPixels=[&](std::vector<uint32_t>& pixels){return sdl.RenderReadPixels(renderer,nullptr,SDL_PIXELFORMAT_ARGB8888,pixels.data(),sw*4)==0;};
+    for(int i=0;i<12;++i){
+        if(i==4){handleMouseMotion(45,100);uiDirty=true;}
+        if(i==8){muted=!muted;uiDirty=true;}
+        runOneFrame(true);const bool good=kioskRenderPlaying(sw,sh);const bool saved=kioskChromeValid;
+        cacheExact&=good&&readPixels(fastPixels);
+        render(false);cacheExact&=readPixels(referencePixels)&&fastPixels==referencePixels;
+        kioskChromeValid=saved;uiDirty=false;
+    }
+    muted=!muted;uiDirty=true;
+    check(cacheExact&&kioskChromeBuilds-cachedBuilds==3&&kioskChromeHits-cachedHits==9,"12 exact full SDL kiosk chrome images; hover/mute rebuild and nine cache hits");
+    paused=true;check(!kioskRenderPlaying(sw,sh)&&!kioskChromeValid,"Paused kiosk bypasses cached renderer");paused=false;
+    perfOverlay=true;check(!kioskRenderPlaying(sw,sh),"Live performance overlay bypasses cache");perfOverlay=false;
+    toast("test",1000);check(!kioskRenderPlaying(sw,sh),"Transient toast bypasses cache");toastUntil=0;
+    kioskTargetUnavailable=true;check(!kioskRenderPlaying(sw,sh),"Unavailable target uses ordinary renderer");kioskTargetUnavailable=false;
+    check(!actionHeld(REWIND_SPECIAL),"Kiosk cannot enter NES rewind transport");
+
     keyboardState=nullptr;keyboardStateCount=0;
     rail(0);check(screenMode==SCREEN_HOME&&kioskActive(),"Home does not replace or resume kiosk");
     click(workspace_ui::action(w,h,1));check(screenMode==SCREEN_HOME&&kioskActive(),"NES Home Return cannot resume GB guest");

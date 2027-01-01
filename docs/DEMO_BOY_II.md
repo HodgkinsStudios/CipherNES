@@ -82,7 +82,7 @@ core, definitions and public ABI header are embedded; no original MiloGB
 frontend or shared runtime library is used. The separate integration bridge
 exports a consumable LCD vblank event and bounded external RAM copies.
 See [source manifest](../vendor/MiloGB/PROVENANCE.json). Upstream sources
-are unmodified. The copyright holder authorized inclusion in the public development source. The upstream project does not specify a project-wide license; the CipherNES MIT grant does not separately license MiloGB. See [the component notice](../vendor/MiloGB/NOTICE.md).
+are unmodified. A reduced-overhead CipherNES-only assembly bridge observes the exact elapsed T cycles, LY and consumable VBlank at the original instruction boundary; the upstream core and ABI remain byte-identical. The copyright holder authorized inclusion in the public development source. The upstream project does not specify a project-wide license; the CipherNES MIT grant does not separately license MiloGB. See [the component notice](../vendor/MiloGB/NOTICE.md).
 
 The recorded upstream diagnostic study, not a fresh general accuracy claim,
 reported 128 pass, 11 fail and 3 excluded. It includes a documented
@@ -149,6 +149,18 @@ changed-identity cases. The native kiosk PPU screenshot was byte-identical to th
 The dedicated workspace retains this underlying paired core and adds
 explicit navigation and session-routing qualification. See the current
 [qualification](DEMO_BOY_II_QUALIFICATION.md) and [workspace guide](DEMO_BOY_II_WORKSPACE.md).
+
+## Performance
+
+The current development build retains each NES dot and each GB instruction,
+with a fixed-integer carry for the NTSC-to-DMG ratio and a consolidated
+observed-step bridge. Only unused NES-side presentation PCM synthesis is
+disabled; the digital firmware APU, mapper clocking, DMA and IRQ logic continue
+to execute. The actual audible GB output and native TV pixels remain unchanged.
+The steady windowed kiosk reuses static sidebar/status chrome, not a cached
+Game Boy capture or guest image. Menus, overlays, paused and fullscreen
+views, screenshots and unsupported render targets use the normal renderer.
+See [performance and reproducibility](DEMO_BOY_II_PERFORMANCE.md).
 
 ## Paired state safety boundary
 

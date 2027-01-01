@@ -7,6 +7,7 @@
 #if defined(CIPHERNES_EMBED_MILOGB)
 #include "../vendor/MiloGB/include/milogb.h"
 extern "C" unsigned ciphernes_milogb_take_vblank(MiloGB*);
+extern "C" uint32_t ciphernes_milogb_step_observed(MiloGB*);
 extern "C" int ciphernes_milogb_export_eram(MiloGB*,uint8_t*,uint32_t);
 extern "C" int ciphernes_milogb_import_eram(MiloGB*,const uint8_t*,uint32_t);
 namespace ciphernes_demoboy {
@@ -44,6 +45,7 @@ public:
         milogb_reset(core_.get());return importBattery(b);
     }
     uint32_t step(){return core_?milogb_step(core_.get()):0;}
+    uint32_t stepObserved(){return core_?ciphernes_milogb_step_observed(core_.get()):0;}
     uint64_t cycles()const{return core_?milogb_get_total_cycles(core_.get()):0;}
     unsigned lcdLine()const{MiloGBCpuState s{};if(core_)milogb_get_cpu_state(core_.get(),&s);return s.ly;}
     bool takeVblank(){return core_&&ciphernes_milogb_take_vblank(core_.get())!=0;}

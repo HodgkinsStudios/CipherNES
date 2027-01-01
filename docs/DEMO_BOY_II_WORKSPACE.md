@@ -34,10 +34,11 @@ kiosk import/launch, never to infer a machine type inside ordinary NES loading.
 Normal NES tool eligibility is therefore independent of whether the same bytes
 are installed as kiosk firmware.
 
-The original physical kiosk model, rational clock scheduling, native MMC5/PPU
-capture path, firmware identities, embedded MiloGB assembly and qualified
-limitations remain unchanged from the initial qualified integration. The paired save-state safety gate
-remains closed. See [device details](DEMO_BOY_II.md).
+The physical kiosk model, rational clock ratio, native MMC5/PPU capture path,
+firmware identities and embedded MiloGB assembly remain unchanged. The
+optimized integration reduces host-side instruction-observation and desktop
+chrome work without skipping guest events. The paired save-state safety gate
+remains closed. See [device details](DEMO_BOY_II.md) and [performance](DEMO_BOY_II_PERFORMANCE.md).
 
 ## Local data and compatibility
 

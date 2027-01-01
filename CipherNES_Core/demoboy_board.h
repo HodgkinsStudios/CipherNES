@@ -73,6 +73,15 @@ class ClockRatio {
     uint64_t remainder_=0;
 public:
     uint64_t remainder() const { return remainder_; }
+    // Kiosk one-dot NTSC handoff. Numerator < denominator, so each dot
+    // contributes exactly zero or one GB T cycle. The generic ratio remains
+    // available for arbitrary bounded sources and validation.
+    unsigned advanceNtscGbDot() {
+        constexpr uint32_t numerator=184549376,denominator=236250000;
+        remainder_+=numerator;
+        if(remainder_<denominator)return 0;
+        remainder_-=denominator;return 1;
+    }
     bool advance(uint32_t source,uint32_t numerator,uint32_t denominator,uint64_t& target) {
         if(!denominator||remainder_>=denominator||
            uint64_t(source)>(std::numeric_limits<uint64_t>::max()-remainder_)/(numerator?numerator:1))return false;
