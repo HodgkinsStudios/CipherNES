@@ -30,7 +30,7 @@ CipherNES is an NES and Famicom emulator for Linux written in C++17 with an SDL2
 | :---: | :---: | :---: |
 | **147 / 147** | **192 / 192** in scope | **94.01%** of evaluated images |
 
-Source on main: **v0.4.1**, including the CP007 qualification updates, FM2/BK2 TAS playback with corrected FM2 frame synchronization, custom RGB palettes, optional sprite-limit removal, the qualified controller, virtual-cartridge, NSF2 and mapper diagnostics, and optional experimental NTSC CPU/PPU clock alignment. Latest downloadable pre-release: **v0.4.0**. No v0.4.1 release package has been published.
+Development base: **v0.4.1**, including the CP007 qualification updates, TAS Studio with corrected FM2 synchronization, BK2 imports and region-paced timeline transport, custom RGB palettes, optional sprite-limit removal, the qualified controller, virtual-cartridge, NSF2 and mapper diagnostics, and optional experimental NTSC CPU/PPU clock alignment. Latest downloadable pre-release: **v0.4.0**. No v0.4.1 release package has been published.
 
 The v0.4 series introduces the redesigned desktop workspace and accuracy-preserving performance improvements. The optional profile-guided build reduced median CPU time by 10.9–26.8% on twelve measured workloads relative to the ordinary v0.4 development build. Native-speed forward and rewind diagnostics presented all 7,680 measured frames at approximately the original console cadence. See [performance and qualification](docs/PERFORMANCE_PERF005.md) for the test scope, exact results and hardware limitations.
 
@@ -41,7 +41,7 @@ The v0.4.1 source adds ordinary cartridge mapper and board support, FDS disk-lay
 | Emulation | Desktop and peripherals |
 |---|---|
 | NTSC NES/Famicom; experimental PAL and Dendy | Keyboard/gamepad remapping and fullscreen modes |
-| Broad mapper support; iNES, NES 2.0 and supported UNIF | ZIP loading, battery saves, save states, rewind and TAS playback (.ci, .fm2, .bk2) |
+| Broad mapper support; iNES, NES 2.0 and supported UNIF | ZIP loading, battery saves, save states, rewind and TAS Studio (.cntas, .cnmovie, .ci, .fm2, .bk2) |
 | Famicom Disk System (user-supplied BIOS) | Zapper, Power Pad, Family Trainer, Family BASIC, Data Recorder, Vaus, Miracle Piano, Party Tap, SNES controllers and supported mice |
 | Vs. arcade boards and paired DualSystem | Cabinet coins, service/DIP settings and four-port input |
 | NTSC NSF, NSF2, NSFe and legacy expansion audio | Audio visualization, mixing, WAV/stem export, screenshots and AVI recording |
@@ -58,7 +58,7 @@ The v0.4.1 source adds ordinary cartridge mapper and board support, FDS disk-lay
 
 - **Sprite-limit removal:** Preferences → Video → Remove sprite limit (RGB) reduces hardware-limit flicker on supported ordinary NES/Famicom cartridges without changing PPU state or bus timing. Off by default. [Video enhancements](docs/VIDEO_ENHANCEMENTS.md).
 - **Custom RGB palettes:** Import 64-color or 512-color raw RGB .pal files in Preferences → Palette (next to Video). Toggle custom colors without changing hardware emulation. [Palette guide](docs/VIDEO_ENHANCEMENTS.md).
-- **TAS movie playback:** Import native CI, FCEUX FM2 and BizHawk BK2 standard-controller movies from the TAS page or by drag and drop. FM2 power-on lead-frame and vblank synchronization are handled separately from native CI and BK2. See [TAS playback and limitations](docs/TAS_PLAYBACK.md).
+- **TAS Studio:** Record or edit both controllers’ inputs on one timeline beside the game. Play at the cartridge’s nominal cadence, step either direction, seek, undo edits, and save or export without touching the normal game’s battery. Continuous transport caches editor chrome separately from live game frames; no guest row is skipped. CI, FM2, BK2 and older native projects remain readable; protected takes are edited as separate copies. [Studio handbook](docs/TAS_STUDIO.md) · [56.839-second TAS replay](docs/TAS_VICTORY.md) · [native format](docs/TAS_FORMAT.md) · [validation](docs/TAS_STUDIO_VALIDATION.md).
 
 Explore the [UI guide](docs/UI_GUIDE.md), [desktop qualification](docs/UI_OVERHAUL_PROGRESS.md) and [extended input guide](docs/EXTENDED_INPUT.md).
 
@@ -73,7 +73,7 @@ Explore the [UI guide](docs/UI_GUIDE.md), [desktop qualification](docs/UI_OVERHA
 | FDS | 2 | 0 | 0 | 2 |
 | **Total** | **257** | **6** | **47** | **310** |
 
-All 147 scored AccuracyCoin tests passed in strict mode and enabled-but-unlisted Compatibility Mode, with matching reference RAM and framebuffer hashes. The CP007 core qualification passed 181 configured ROM-free native regressions and reproduced both AccuracyCoin results; see [CP007 qualification](docs/CP007_QUALIFICATION.md). The TAS update passed 37/37 external-movie checks, the legacy CI replay regression and the workspace/library suites, and freshly reproduced 147/147 AccuracyCoin in both modes on the production build. See [TAS validation and scope](docs/TAS_PLAYBACK.md). The table above is a historical external test-ROM register, not a fresh complete sweep. The screenshot is from an earlier verified build. See [accuracy and diagnostics](docs/ACCURACY.md) for the precise scope.
+All 147 scored AccuracyCoin tests passed in strict mode and enabled-but-unlisted Compatibility Mode, with matching reference RAM and framebuffer hashes. The CP007 core qualification passed 181 configured ROM-free native regressions and reproduced both AccuracyCoin results; see [CP007 qualification](docs/CP007_QUALIFICATION.md). The current TAS Studio development build passed 192 configured native regressions, 38 actual desktop Studio checks, 48 exact active-render comparisons, 385 session assertions and 212 neighbor-cache comparisons, along with the workspace/library suites. It reproduced 147/147 AccuracyCoin in both modes and the exact 6,056-interval reference FM2 RAM streams. See [TAS Studio qualification](docs/TAS_STUDIO_VALIDATION.md) for the measured scope. The table above is a historical external test-ROM register, not a fresh complete sweep. The screenshot is from an earlier verified build. See [accuracy and diagnostics](docs/ACCURACY.md) for the precise scope.
 
 The subsequent video presentation development checks passed **183/183** configured native regressions and retained the 147/147 AccuracyCoin result and both canonical hashes. [Video-enhancement validation](docs/ACCURACY.md#v041-development--video-presentation-options).
 

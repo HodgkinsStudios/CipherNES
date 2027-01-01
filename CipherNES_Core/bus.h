@@ -239,4 +239,6 @@ public:
     // readOnly is useful later for disassembly/debug
     uint8_t cpuRead(uint16_t addr, bool readOnly = false);
     void cpuWrite(uint16_t addr, uint8_t data);
+    // Out-of-band diagnostics. Never serialized; normal game execution leaves this disabled.
+    uint64_t moviePollCount=0; bool movieObserve=false;
 };

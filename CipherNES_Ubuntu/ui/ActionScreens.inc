@@ -30,7 +30,10 @@ std::vector<MenuItemDef> App::pageActions()const{
         v={{CMD_MUTE,"Mute"},{CMD_AUDIO_ALL_ON,"Enable all APU channels"},{CMD_AUDIO_ALL_OFF,"Disable all APU channels"}};
         append(submenuItems(5));v.push_back({isNsf()?CMD_NSF_VOLUME_DOWN:CMD_VOLUME_DOWN,"Volume -5%"});v.push_back({isNsf()?CMD_NSF_VOLUME_UP:CMD_VOLUME_UP,"Volume +5%"});break;
     case SCREEN_TAPE: append(submenuItemsFor(10));break;
-    case SCREEN_TAS: append(submenuItemsFor(12));break;
+    case SCREEN_TAS:
+        v={{CMD_STUDIO_NEW,"New timeline"},{CMD_STUDIO_OPEN,"Open project or movie"},{CMD_STUDIO_RESUME,"Resume Studio"},{CMD_STUDIO_RECOVER,"Recover autosave"}};
+        v[0].enabled=v[1].enabled=studioBlocked().empty();v[2].enabled=studio.mode!=tas::Mode::Closed;
+        v[3].enabled=v[0].enabled&&!studioLatestRecovery().empty();break;
     case SCREEN_INPUT_SETUP:
         v={{CMD_CONFIG_CONTROLLER_INPUT,"Input Configuration"},{CMD_SHORTCUTS,"Keyboard shortcuts"},{CMD_INPUT_DIAGNOSTICS,"Input Test"}};
         v[0].enabled=!isNsf();append(submenuItemsFor(9));break;
@@ -45,6 +48,7 @@ inline SDL_Rect pageAction(int w,int h,int i){auto b=body(w,h);int cw=(b.w-16)/2
 inline SDL_Rect actionReturn(int w,int h){auto b=body(w,h);return {b.x+b.w-140,b.y+b.h-38,140,34};}
 }
 void App::drawActionPage(int w,int h){
+    if(screenMode==SCREEN_STUDIO){studioDraw(w,h);return;}
     using namespace workspace_ui;auto b=body(w,h);auto& t=desktop::theme();
     fillUi(sdl,renderer,{0,0,w,h-STATUS_BAR_H},t.surface);
     const char* title=screenMode==SCREEN_CLOCK_ALIGNMENT?"Clock alignment":screenMode==SCREEN_SYSTEM?"System":screenMode==SCREEN_SPEED?"Speed":screenMode==SCREEN_CAPTURE?"Screenshot / Record":screenMode==SCREEN_AUDIO?"Audio":screenMode==SCREEN_TAPE?"Data Recorder":screenMode==SCREEN_TAS?"TAS":screenMode==SCREEN_INPUT_SETUP?"Input Configuration":"Cheats";
@@ -77,8 +81,9 @@ void App::drawActionPage(int w,int h){
     drawButton(sdl,renderer,actionReturn(w,h),"Return",false);
 }
 bool App::actionPageClick(int x,int y,int w,int h){
+    if(screenMode==SCREEN_STUDIO){studioClick(x,y,w,h);return true;}
     using namespace workspace_ui;auto a=pageActions();if(pointInRect(x,y,actionReturn(w,h))){speedEdit=false;returnPage();return true;}
-    for(int i=0;i<int(a.size());++i)if(pointInRect(x,y,pageAction(w,h,i))){speedEdit=false;pageActionFocus=i;if(a[i].enabled){dispatchCommand(a[i].command);if(a[i].command==CMD_BASIC_KEYS||a[i].command==CMD_BASIC_REMAP||a[i].command==CMD_TAPE_PANEL||a[i].command==CMD_TAPE_PLAY||a[i].command==CMD_TAPE_RECORD||a[i].command==CMD_TAS_RECORD_INPUTS||a[i].command==CMD_RECORD||(a[i].command==CMD_TAS_VIEW_RECORDED_INPUTS&&tasMode==TAS_PLAYBACK))returnToGame();}return true;}return true;
+    for(int i=0;i<int(a.size());++i)if(pointInRect(x,y,pageAction(w,h,i))){speedEdit=false;pageActionFocus=i;if(a[i].enabled){dispatchCommand(a[i].command);if(a[i].command==CMD_BASIC_KEYS||a[i].command==CMD_BASIC_REMAP||a[i].command==CMD_TAPE_PANEL||a[i].command==CMD_TAPE_PLAY||a[i].command==CMD_TAPE_RECORD||a[i].command==CMD_RECORD||(a[i].command==CMD_TAS_VIEW_RECORDED_INPUTS&&tasMode==TAS_PLAYBACK))returnToGame();}return true;}return true;
 }
 bool App::actionPageKey(const SDL_KeyboardEvent& ev){
     auto k=ev.keysym.scancode;

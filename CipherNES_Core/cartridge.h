@@ -27,6 +27,10 @@ public:
     bool metadataAssisted() const { return metadataApplied; }
     const std::vector<uint8_t>& originalMetadataImage() const { return metadataOriginal; }
     const std::string& originalMetadataIdentity() const { return metadataIdentity; }
+    // A session-only cartridge never opens a persistent save path.
+    Cartridge(const std::vector<uint8_t>& image, const std::string& identity, bool isolated);
+    size_t sessionBatterySize() const;
+    bool sessionBattery(uint8_t* bytes, size_t size, bool restore);
     ~Cartridge();
 
     uint8_t compatibilityImageId() const { return compatibilityId; }
@@ -172,7 +176,7 @@ private:
     Cartridge(const Cartridge&) = default;
     bool loadStateInternal(const uint8_t*& p, const uint8_t* end, uint32_t stateVersion);
     Cartridge(const std::string& nesFilePath, const std::string& saveIdentityPath, bool pairedMode,
-              const std::vector<uint8_t>* suppliedImage = nullptr, uint8_t absentPrgMask = 0, bool absentChr = false, bool raidPrimary = false, MetadataMode mode = MetadataMode::Strict);
+              const std::vector<uint8_t>* suppliedImage = nullptr, uint8_t absentPrgMask = 0, bool absentChr = false, bool raidPrimary = false, MetadataMode mode = MetadataMode::Strict, bool isolated = false);
     bool valid = false;
 #ifdef CIPHERNES_LAB_NTSC_CLOCK
     uint16_t clockProfileOriginalMapper = 0xffffu; // unsupported or unknown original format/region

@@ -14,8 +14,10 @@ namespace tas_movie {
 enum class FrameBoundary { Render, Vblank };
 struct Movie {
     std::vector<TasInputFrame> frames;
-    std::string romName;
+    std::string romName, foreignChecksum, sourceCore;
     FrameBoundary boundary = FrameBoundary::Render;
+    uint8_t connected = 3;
+    bool unknownSync = false;
     int region = -1; // -1: not specified; 0: NTSC, 1: PAL, 2: Dendy
 };
 

@@ -1,5 +1,12 @@
 # CipherNES release notes
 
+## v0.4.1 development — January 1, 2027 (source update)
+
+- Add TAS Studio with an editable controller timeline alongside the game, native project recovery, independent playback and recording, undo/redo, seeking, and compatible CI, FM2 and BK2 imports.
+- Preserve ordinary cartridge battery files through isolated authoring sessions; keep unqualified files and hardware configurations separate from verified replay routes.
+- Use absolute nominal-clock transport and independently cached desktop chrome with adaptive refresh; every guest interval executes and is presented. See the [TAS Studio handbook](TAS_STUDIO.md) and [qualification](TAS_STUDIO_VALIDATION.md).
+- Source-development update only. Application version remains 0.4.1; no release or tag.
+
 ## v0.4.1 — December 31, 2026 (source update)
 
 - Add explicitly cold-selected experimental NTSC measured clock alignment and independent reference variables, preserving default Legacy timing and state behavior. Qualify 1,106/1,106 authored phase configurations, four separate measured 147/147 AccuracyCoin runs, and narrowly scoped original raster/clock diagnostics.

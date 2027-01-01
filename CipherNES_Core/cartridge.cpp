@@ -480,7 +480,9 @@ Cartridge::Cartridge(const std::string& path, const std::string& identity, Metad
     : Cartridge(path, identity, false, nullptr, 0, false, false, mode) {}
 Cartridge::Cartridge(const std::vector<uint8_t>& original, const std::string& identity, MetadataMode mode)
     : Cartridge(identity, identity, false, &original, 0, false, false, mode) {}
-Cartridge::Cartridge(const std::string& nesFilePath, const std::string& saveIdentityPath, bool pairedMode, const std::vector<uint8_t>* suppliedImage, uint8_t absentPrgMask, bool absentChr, bool raidPrimary, MetadataMode mode) {
+Cartridge::Cartridge(const std::vector<uint8_t>& bytes, const std::string& identity, bool isolated)
+    : Cartridge(identity,identity,false,&bytes,0,false,false,MetadataMode::Strict,isolated) {}
+Cartridge::Cartridge(const std::string& nesFilePath, const std::string& saveIdentityPath, bool pairedMode, const std::vector<uint8_t>* suppliedImage, uint8_t absentPrgMask, bool absentChr, bool raidPrimary, MetadataMode mode, bool isolated) {
     vsD3High = suppliedImage && raidPrimary;
     std::ifstream inputFile;
     if (!suppliedImage) inputFile.open(nesFilePath, std::ios::binary);
@@ -492,6 +494,7 @@ Cartridge::Cartridge(const std::string& nesFilePath, const std::string& saveIden
 
     const std::string identityPath = saveIdentityPath.empty() ? nesFilePath : saveIdentityPath;
     auto initializeFds = [&](const std::vector<uint8_t>& rawDiskImage, bool qdFormat) -> bool {
+        if (isolated) return false; // Disk-side persistence is outside the movie contract.
         std::string biosPath;
         if (!loadFdsBios(prgMemory, biosPath)) {
             diagnostic.code = CIPHERNES_ROM_LOAD_MISSING_PREREQUISITE;
@@ -663,7 +666,7 @@ Cartridge::Cartridge(const std::string& nesFilePath, const std::string& saveIden
     }
     // Exact wrapped-image profiles select intact cartridge bytes, without
     // modifying the source file or changing any program/graphics bytes.
-    if (!fromUnif && !pairedMode && !suppliedImage) {
+    if (!fromUnif && !pairedMode && (!suppliedImage || isolated)) {
         std::vector<uint8_t> view;
         if (legacy_bank_rotation::normalize(wholeImage.data(),wholeImage.size(),view) ||
             bung561_archives::normalize(wholeImage.data(),wholeImage.size(),view) ||
@@ -710,7 +713,7 @@ Cartridge::Cartridge(const std::string& nesFilePath, const std::string& saveIden
         }
     }
 
-    if (!fromUnif && !pairedMode && !suppliedImage)
+    if (!fromUnif && !pairedMode && (!suppliedImage || isolated))
         legacy_payload_profiles::apply(wholeImage.data(),wholeImage.size(),reinterpret_cast<uint8_t*>(&header));
 
     // Correct only verified full-image FFE metadata; original bytes and trainer remain intact.
@@ -2896,12 +2899,12 @@ uint8_t submapperNumber = isNes2 ? uint8_t((header.prgRamSize >> 4) & 0x0F) : 0;
     mapperImpl->reset(true);
 
     // Setup and load/create SRAM save file if cartridge has battery-backed PRG-RAM.
-    if (batteryBacked && (batteryPrgRamBytes || mapperImpl->persistentRamSize())) {
+    if (!isolated && batteryBacked && (batteryPrgRamBytes || mapperImpl->persistentRamSize())) {
         initSaveFilePath(metadataApplied ? identityPath+".metadata-"+std::to_string(compatibilityId)+".nes" : identityPath);
         loadOrCreateSave();
     }
 
-    if (mapper == 157) {
+    if (!isolated && mapper == 157) {
         // The Datach reader/adapter EEPROM is a shared accessory, not a
         // subcartridge. Keep its data distinct from optional game EEPROM.
         ensureDirExists("Saves");
@@ -3075,6 +3078,21 @@ void Cartridge::loadOrCreateSave() {
     if (mapperImpl) mapperImpl->clearPersistentRamDirty();
 }
 
+size_t Cartridge::sessionBatterySize() const {
+    return batteryBacked && mapperImpl ? std::min(batteryPrgRamBytes,prgRam.size())+mapperImpl->persistentRamSize() : 0;
+}
+bool Cartridge::sessionBattery(uint8_t* bytes,size_t size,bool restore) {
+    if(!mapperImpl || !bytes || size!=sessionBatterySize() || !size) return false;
+    size_t ram=std::min(batteryPrgRamBytes,prgRam.size()), extra=size-ram;
+    if(restore) {
+        if(ram) std::copy_n(bytes,ram,prgRam.data());
+        if(extra) mapperImpl->restorePersistentRam(bytes+ram,extra);
+    } else {
+        if(ram) std::copy_n(prgRam.data(),ram,bytes);
+        if(extra) mapperImpl->copyPersistentRam(bytes+ram,extra);
+    }
+    return true;
+}
 void Cartridge::flushSave() {
     if (mapperImpl) mapperImpl->flushPersistentData();
     flushSharedSave();

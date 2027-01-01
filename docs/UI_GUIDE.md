@@ -306,7 +306,9 @@ With a compatible cartridge, use **Input Configuration → Device tools** to sel
 
 ## TAS
 
-The TAS page provides Record inputs, Reset before recording, Stop recording inputs, Replay CI / FM2 / BK2..., and Stop replay. Recording begins with a countdown. Replay supports native CI, FCEUX FM2 and BizHawk BK2 files. Open the same ROM and region first; external movies start from a fresh machine and pause at completion. FM2 accounts for the neutral power-on lead row and uses vblank-aligned input stepping; CI and BK2 keep their prior timing. Drag and drop is also supported. See [TAS playback](TAS_PLAYBACK.md) for format limits and cross-emulator synchronization caveats. Rewind/recording restrictions depend on the active session. The ordinary TAS format does not encode extended peripherals, Family BASIC, recognized arcade contacts, karaoke input or Game Genie sessions; paired Vs. has its own movie timeline.
+The TAS page provides **New timeline**, **Open project or movie**, **Resume Studio**, and **Recover autosave**. With a supported cartridge loaded, open Studio to see the game on the left and both controllers' input timeline on the right. Play, record, step, seek, edit rows, undo changes, save, or export the selected timeline. The normal game is suspended, not replaced; Escape returns to it. Continuous play and recording use the cartridge's nominal clock and independently refreshed editor chrome. No executed input row is skipped.
+
+Studio accepts native projects and supported CI, FM2 and BK2 movies, including drag and drop. FM2 consumes its neutral power-on lead row and uses CPU-aligned vblank stepping; BK2 retains render-frame stepping. Read-only or protected takes are opened as separate editable copies. Ordinary cartridges with standard or absent NES-001 pads are supported; unsupported peripherals, arcade contacts, Family BASIC, Game Genie, disk or replacement sessions are excluded from the editor. See [TAS Studio](TAS_STUDIO.md) for current controls and [TAS playback](TAS_PLAYBACK.md) for format and synchronization limits.
 
 ## Arcade and Vs. DualSystem
 

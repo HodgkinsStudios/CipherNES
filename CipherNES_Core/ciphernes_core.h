@@ -65,6 +65,12 @@ CIPHERNES_API int ciphernes_get_last_rom_load_diagnostic(const CIPHERNES_Handle*
 CIPHERNES_API const char* ciphernes_rom_load_code_text(uint32_t code);
 CIPHERNES_API void ciphernes_unload_rom(CIPHERNES_Handle* h);
 
+// Isolated ordinary-cartridge session. Requires a fresh strict Legacy-clock handle.
+CIPHERNES_API int ciphernes_movie_load_private(CIPHERNES_Handle*,const uint8_t*,uint32_t);
+CIPHERNES_API int ciphernes_movie_load_private_seeded(CIPHERNES_Handle*,const uint8_t*,uint32_t,const uint8_t*,uint32_t);
+CIPHERNES_API uint32_t ciphernes_movie_battery_size(CIPHERNES_Handle*);
+CIPHERNES_API int ciphernes_movie_battery(CIPHERNES_Handle*,uint8_t*,uint32_t,int restore);
+CIPHERNES_API uint64_t ciphernes_movie_poll_count(CIPHERNES_Handle*);
 // Soft reset = like pressing reset button; Hard reset = power-cycle-ish
 CIPHERNES_API void ciphernes_reset_soft(CIPHERNES_Handle* h);
 CIPHERNES_API void ciphernes_reset_hard(CIPHERNES_Handle* h);

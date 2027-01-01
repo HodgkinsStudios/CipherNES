@@ -99,7 +99,7 @@ wait
     -ffunction-sections -fdata-sections -Wall -Wextra -Wno-unused-parameter -Wno-unused-function \
     -Wno-misleading-indentation -Wno-missing-field-initializers \
     "${PROFILE_FLAGS[@]}" -I"$CORE_DIR" -I"$FRONTEND_DIR" \
-    "$FRONTEND_DIR/main_ubuntu.cpp" "$FRONTEND_DIR/zip_rom_loader.cpp" "$FRONTEND_DIR/tas_movie.cpp" \
+    "$FRONTEND_DIR/main_ubuntu.cpp" "$FRONTEND_DIR/zip_rom_loader.cpp" "$FRONTEND_DIR/tas_movie.cpp" "$FRONTEND_DIR/tas_session.cpp" "$FRONTEND_DIR/tas_io.cpp" "$FRONTEND_DIR/tas_cli.cpp" "$FRONTEND_DIR/tas_cache.cpp" \
     "${CORE_OBJECTS[@]}" "${LINK_FLAGS[@]}" -ldl -pthread -o "$BIN_DIR/CipherNES"
 
 cp "$ROOT/LICENSE" "$ROOT/THIRD_PARTY_NOTICES.md" "$ROOT/VERSION" "$BIN_DIR/"

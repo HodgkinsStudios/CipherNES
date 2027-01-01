@@ -38,6 +38,11 @@
     <Unit filename="CipherNES_Ubuntu/zip_rom_loader.cpp" />
     <Unit filename="CipherNES_Ubuntu/tas_movie.cpp" />
     <Unit filename="CipherNES_Ubuntu/tas_movie.h" />
+    <Unit filename="CipherNES_Ubuntu/tas_studio.h" />
+    <Unit filename="CipherNES_Ubuntu/tas_session.cpp" />
+    <Unit filename="CipherNES_Ubuntu/tas_io.cpp" />
+    <Unit filename="CipherNES_Ubuntu/tas_cli.cpp" />
+    <Unit filename="CipherNES_Ubuntu/tas_cache.cpp" />
     <Unit filename="CipherNES_Core/apu2A03.cpp" />
     <Unit filename="CipherNES_Core/bus.cpp" />
     <Unit filename="CipherNES_Core/PowerPad.h" />

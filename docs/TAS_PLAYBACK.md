@@ -1,35 +1,12 @@
-# TAS movie playback
+# TAS movie playback and synchronization
 
-CipherNES can replay its native `.ci` recordings, FCEUX `.fm2` movies, and BizHawk `.bk2` movies.
+**Current development workspace:** see the [TAS Studio handbook](TAS_STUDIO.md) for playback, native project editing, isolated battery handling, exact execution boundaries, shortcuts and headless commands. See the [container specification](TAS_FORMAT.md) and [regression results](TAS_STUDIO_VALIDATION.md).
 
-## Play a movie
+Native projects and flattened replays use the same engine as FM2, BK2 and CI Quick Replay. Open the matching cartridge and choose **TAS → Open project or movie**. At EOF the final image and movie remain available. Escape returns to the suspended ordinary game.
 
-1. Open the exact NES cartridge image used to create the movie, including its revision and region. A ROM inside a ZIP is supported.
-2. Select ordinary controllers in Input Configuration. Disable cheats, Game Genie boot and unsupported accessories. Back up battery saves before playing a movie that writes SRAM.
-3. Open **TAS → Replay CI / FM2 / BK2...**, or drop the movie file onto the CipherNES window.
-4. Playback starts automatically. FM2/BK2 start on a freshly loaded machine, regardless of the native recording reset toggle. FM2 uses the FCEUX power-on lead-row convention: the neutral first row is consumed as metadata, and subsequent rows supply both controller masks from one vblank boundary to the next (the initial hardware frame is partial). BK2 and native CI retain the existing rendering-frame boundary. Reset and power commands in executed rows are applied before that frame.
-5. Pause with Space or use the usual speed/rewind controls. Rewind restores the movie cursor together with machine state while playback is active. Stop replay returns control to the user. External movies pause when the last input frame has executed; press Space to resume normal play.
+Cross-emulator synchronization is fixture-specific. A working BK2 importer is not an independently verified BizHawk timing model. FM2 v3 consumes a neutral lead row once and steps to CPU-aligned vblank. Sources: [FCEUX FM2](https://fceux.com/web/help/fm2.html), [BizHawk BK2](https://tasvideos.org/Bizhawk/BK2Format).
 
-## Supported formats
-
-| Format | Supported playback |
-|---|---|
-| CI | Existing native two-pad recording and playback; no file-format change |
-| FM2 | Version 3 text and binary records; one or two ordinary pads, unplugged ports, NTSC/PAL metadata, declared frame length (including the power-on lead row), soft reset and power, vblank-aligned playback |
-| BK2 | ZIP with `Header.txt` and `Input Log.txt`, explicit NES digital `LogKey:`, NesHawk/QuickNES or unspecified core, one or two standard pads, reset/power and supported region metadata; stored and DEFLATE ZIP entries with CRC validation |
-
-FM2 requires a neutral first row: its reset/power flags are part of the power-on lead convention and are not executed on the fresh machine. A movie with controller input on that lead row or no executable rows is rejected rather than silently discarding input. Both text and binary FM2 use this rule. BK2 columns are mapped by name, including reordered controller groups. A missing pad is neutral. A region mismatch is rejected before resetting or changing the active timeline; reopen the cartridge using the movie's region. The external movie's ROM name is displayed when it differs; foreign ROM checksums are not validated by this importer. The user must select the correct exact revision manually.
-
-## Compatibility limits
-
-- These are frame-input importers, not the originating emulators. FM2 has a dedicated vblank-aligned scheduler, but cross-emulator reset timing, power-on RAM, PPU timing, core-specific sync settings, ROM revisions and SRAM can still produce desynchronization. BK2 timing has not been independently calibrated to BizHawk. Successful import does not certify every TAS completion.
-- Foreign starts from savestates or SaveRAM, FDS disk events, Vs. inputs, Four Score, Zapper, analog/expansion devices and subframe input logs are unsupported. Explicit named standard-pad BK2 columns are required; an empty LogKey is rejected. Other emulator-specific sync settings are not imported.
-- Movie power commands use the existing core's hard-reset semantics; soft reset uses its regular reset-line model. Battery saves are handled normally and are not isolated from the selected game.
-- Files are capped at 64 MiB and 3,000,000 input frames. Invalid inputs and malformed/unsupported ZIP content report errors rather than partially executing a movie. Input logs are never extracted to disk.
-- Import is playback-only. Recording still produces .ci; no FM2/BK2 exporter or TAS editor is included. Foreign state files are not loaded.
-- Existing state-loading restrictions during playback still apply. After a movie has ended/stopped, ordinary rewind no longer reactivates that movie.
-
-References: [FCEUX FM2 format](https://fceux.com/web/help/fm2.html), [BizHawk BK2 format](https://tasvideos.org/Bizhawk/BK2Format).
+The following historical results describe the earlier implementation and remain available for comparison.
 
 ## Regression validation
 

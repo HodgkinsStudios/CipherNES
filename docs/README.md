@@ -12,6 +12,9 @@
 | [Video enhancements](VIDEO_ENHANCEMENTS.md) | Custom RGB palettes, optional sprite-limit removal and native-output boundaries |
 | [Virtual cartridge replacement](VIRTUAL_CARTRIDGE.md) | Advanced RAM-resident diagnostic sessions and state/movie restrictions |
 | [Home-console controller I/O](CONTROLLER_HARDWARE.md) | NES-001, NES-101, HVC-001, Four Score, Famicom microphone and state/movie boundaries |
+| [TAS Studio](TAS_STUDIO.md) | Timeline editing, recording, playback, seeking, isolated saves and keyboard shortcuts |
+| [Native movie format](TAS_FORMAT.md) | CNTAS/CNMOV version 1, execution metadata and migration |
+| [Studio validation](TAS_STUDIO_VALIDATION.md) | Acceptance results, synchronization and limits |
 | [TAS movie playback](TAS_PLAYBACK.md) | CI, FM2 and BK2 input replay, FM2 synchronization, controls and restrictions |
 | [Extended input](EXTENDED_INPUT.md) | Controller and mouse types, host settings, and device limitations |
 | [Karaoke Studio](KARAOKE_STUDIO.md) | Mapper 188 input and CHR RAM verification |

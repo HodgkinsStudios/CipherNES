@@ -911,6 +911,7 @@ uint8_t Bus::cpuRead(uint16_t addr, bool readOnly) {
     }
 
     if (addr == 0x4016 || addr == 0x4017) {
+        if (movieObserve && !readOnly) ++moviePollCount;
         if (vsDualLink && !readOnly) vsDualLink->controllerRead(vsDualSide,addr&1u);
         // NES controller reads:
         //  - While strobe is high, reads return the current state of the A button (no shifting)

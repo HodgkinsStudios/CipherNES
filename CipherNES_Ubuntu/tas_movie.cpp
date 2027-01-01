@@ -105,7 +105,7 @@ bool fm2(std::string bytes, Movie& m, std::string& error) {
         return fail(error,"FM2 requires ordinary NES controllers; FDS and accessories are unsupported.");
     if(h.count("savestate")||h.count("saveram"))
         return fail(error,"FM2 movies starting from a foreign state or SaveRAM are unsupported.");
-    m.romName=value(h,"romfilename"); m.region=pal?1:0;
+    m.foreignChecksum=value(h,"romchecksum");m.sourceCore=value(h,"emuversion");m.connected=uint8_t(port0|(port1<<1)); m.romName=value(h,"romfilename"); m.region=pal?1:0;
     if(at>=bytes.size() || bytes[at]!='|') return fail(error,"FM2 has no input log.");
     if(binary) {
         ++at;
@@ -171,11 +171,14 @@ bool bk2(const std::string& path,Movie& m,std::string& error) {
     if(!getBool(h,"startsfromsavestate",state)||!getBool(h,"startsfromsaveram",save)||
        !getBool(h,"pal",pal)||state||save)
         return fail(error,"BK2 foreign savestate/SaveRAM start or invalid metadata.");
+    m.sourceCore=core;m.foreignChecksum=value(h,"sha1");if(m.foreignChecksum.empty())m.foreignChecksum=value(h,"md5");
     m.romName=value(h,"gamename");
     m.region=h.count("pal") ? (pal?1:0) : -1;
     // BizHawk stores region overrides inside its optional sync settings.
     // Decode only this scalar, not foreign emulator states or settings.
+    m.connected=0;
     if(!zip.sync.empty()) {
+        m.unknownSync=true;
         std::regex regionRx(R"REGEX("(RegionOverride|Region)"\s*:\s*(?:"([^"]{1,32})"|([0-9]{1,3})))REGEX");
         for(std::sregex_iterator i(zip.sync.begin(),zip.sync.end(),regionRx),end;i!=end;++i) {
             const int r=regionSetting((*i)[2].matched?(*i)[2].str():(*i)[3].str());
@@ -211,7 +214,7 @@ bool bk2(const std::string& path,Movie& m,std::string& error) {
                 else if(key.size()>3 && (key.compare(0,3,"p1 ")==0||key.compare(0,3,"p2 ")==0)) {
                     auto button=buttons.find(key.substr(3));
                     if(button==buttons.end())return fail(error,"Unsupported BK2 input: "+key);
-                    groups.back().push_back({key[1]-'0',button->second});
+                    m.connected|=uint8_t(1u<<(key[1]-'1')); groups.back().push_back({key[1]-'0',button->second});
                 } else return fail(error,"Unsupported BK2 input: "+key);
             }
             if(groups.empty()||std::any_of(groups.begin(),groups.end(),[](const auto& g){return g.empty();}))
