@@ -2,7 +2,7 @@
 
 [User Interface Guide](UI_GUIDE.md) · [UI documentation maintenance](UI_DOCUMENTATION_MAINTENANCE.md)
 
-**Version 0.4.1 (source)** · [Project home](../README.md) · [Downloads](https://github.com/HodgkinsStudios/CipherNES/releases)
+**Version 0.4.1 (pre-release)** · [Project home](../README.md) · [Pre-release packages](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.1)
 
 | Guide | Contents |
 |---|---|
@@ -295,7 +295,7 @@ Historical v0.4.0 baseline hardware-incompatible originals: 18; earlier v0.4.1 r
 
 [Remaining startup cases and evidence needed](REMAINING_STARTUP.md) · [Exact per-image worklist](REMAINING_STARTUP.csv)
 
-Current development verification: [Extended input qualification](EXTENDED_INPUT_QUALIFICATION.md), [normal reset routes](PROBLEM_SWEEP_STARTUP105.md), [deferred devices](PROBLEM_SWEEP_STARTUP106.md), [F003 board correction](PROBLEM_SWEEP_STARTUP107.md).
+Current version verification: [Extended input qualification](EXTENDED_INPUT_QUALIFICATION.md), [normal reset routes](PROBLEM_SWEEP_STARTUP105.md), [deferred devices](PROBLEM_SWEEP_STARTUP106.md), [F003 board correction](PROBLEM_SWEEP_STARTUP107.md).
 
 - [Native pacing, lossless rewind and compiler optimization](PERFORMANCE_PERF004.md)
 - [Remaining performance review and copyless state capture](PERFORMANCE_PERF005.md)

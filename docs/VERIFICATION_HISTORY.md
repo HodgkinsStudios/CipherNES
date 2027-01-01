@@ -1,8 +1,18 @@
-# Verification history — v0.3.6
+# CipherNES verification history
+
+## v0.4.1 pre-release qualification — January 1, 2027
+
+A fresh optimized, portable Linux x86-64 build and independent assertion-enabled core qualification reproduced the established production behavior. The v0.4.1 source version is unchanged.
+
+- **192/192** configured ROM-free native regressions; four original-cartridge-dependent and three separately scoped tests remain excluded.
+- Actual AccuracyCoin: **147/147**, zero skipped, independently in strict and enabled-but-unlisted modes. Exact final native framebuffer SHA-256 `ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f`; exact result RAM SHA-256 `41a199cf8d412de309abaef875f64ea00f1c65a551b235c64673d600f23fd50e`.
+- Actual supplied FM2 replay: 6,056 intervals each in ordinary and zero-filled startup RAM modes; exact original reference RAM trace in zero-filled mode, including first victory at boundary 3,456. See [FM2 synchronization](TAS_PLAYBACK.md).
+- TAS Studio desktop 38/38; active SDL renderer 48 exact frame/state/per-row PCM/input comparisons; measured clock desktop 68/68, controller hardware 72/72 and virtual cartridge replacement 13/13.
+- The current canonical compatibility register contains 15,903 unique ROM hashes; these release regressions do not constitute a new all-ROM sweep or full-game, physical display/audio or peripheral certification.
 
 ## v0.4.1 — expanded compatibility and mapper qualification
 
-See [current source qualification](V041_QUALIFICATION.md), the [528 follow-up results](COMPATIBILITY_FOLLOWUP_RESULTS.csv), and the [complete cumulative compatibility register](COMPATIBILITY.md). Current source only; no new package or tagged release.
+See [initial source qualification](V041_QUALIFICATION.md), the [expanded follow-up results](COMPATIBILITY_FOLLOWUP_RESULTS.csv), and the [complete cumulative compatibility register](COMPATIBILITY.md). The earlier source-only qualification is retained as historical evidence; the current source incorporates the later expanded startup verification.
 
 ## v0.4.0 — desktop and performance qualification
 

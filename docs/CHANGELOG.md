@@ -1,11 +1,15 @@
 # CipherNES release notes
 
-## v0.4.1 development — January 1, 2027 (source update)
+## v0.4.1 — January 1, 2027 (pre-release)
 
 - Add TAS Studio with an editable controller timeline alongside the game, native project recovery, independent playback and recording, undo/redo, seeking, and compatible CI, FM2 and BK2 imports.
 - Preserve ordinary cartridge battery files through isolated authoring sessions; keep unqualified files and hardware configurations separate from verified replay routes.
 - Use absolute nominal-clock transport and independently cached desktop chrome with adaptive refresh; every guest interval executes and is presented. See the [TAS Studio handbook](TAS_STUDIO.md) and [qualification](TAS_STUDIO_VALIDATION.md).
-- Source-development update only. Application version remains 0.4.1; no release or tag.
+- Add FM2 and BK2 movie import and synchronization, custom RGB palettes and optional eight-sprite-limit removal without changing the default hardware presentation.
+- Expand cartridge, FDS, controller and peripheral support; preserve exact-hash optional startup profiles and cold-selectable measured NTSC clock alignment. See [architecture](ARCHITECTURE.md), [controller hardware](CONTROLLER_HARDWARE.md) and [diagnostic results](NEW_TEST_PROGRESS.md).
+- Current compatibility inventory: 15,903 unique ROM hashes, 14,944 startup passes, 15,896 evaluated, 149 unresolved and seven unverified. Startup qualification is not a full-playthrough claim. The combined diagnostic register records 639 passes across 712 unique images with separately documented failures and unqualified cases. See [compatibility](COMPATIBILITY.md) and [accuracy](ACCURACY.md).
+- Fresh qualification: 192/192 scoped native regressions, dual 147/147 AccuracyCoin, exact 6,056-frame FM2 replays, 38/38 Studio desktop and 48 exact active-renderer comparisons. See [verification history](VERIFICATION_HISTORY.md).
+- Linux x86-64 and source ZIPs with SHA-256 checksums, version 0.4.1. Pre-release classification; no ROMs or firmware are bundled. Earlier source-only updates below document the development history.
 
 ## v0.4.1 — December 31, 2026 (source update)
 

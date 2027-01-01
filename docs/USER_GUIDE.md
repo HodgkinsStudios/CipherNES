@@ -2,13 +2,13 @@
 
 For the complete screen-by-screen reference, see the [User Interface Guide](UI_GUIDE.md).
 
-CipherNES v0.4.1 source provides a native SDL2 desktop frontend for Linux. The desktop includes a local game library, a separate music library and dedicated sidebar workspaces.
+CipherNES v0.4.1 provides a native SDL2 desktop frontend for Linux. The desktop includes a local game library, a separate music library and dedicated sidebar workspaces.
 
 For release verification and the scope of startup compatibility, see [release notes](CHANGELOG.md) and [compatibility](COMPATIBILITY.md). A bad-dump filename label alone is not a reason to reject an image.
 
 ## Quick start
 
-1. Download and extract the [Linux release](https://github.com/HodgkinsStudios/CipherNES/releases/latest), or follow the [build guide](BUILDING.md).
+1. Download and extract the [Linux release](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.1), or follow the [build guide](BUILDING.md).
 2. Run `./run_ciphernes.sh` from the extracted or built directory.
 3. Choose **Home → Open ROM** for games, or **Home → Open NSF** for NSF music. Configure your controls under **Input Configuration**.
 4. To browse a collection, open **Preferences → Game Library → Add ROM folder**. The local index scans supported game formats in the background. For music, use Preferences → NSF Library → Add NSF folder. Select a card and press Enter or double-click it to launch.
@@ -286,4 +286,4 @@ See the [UI guide](UI_GUIDE.md#input-configuration) for navigation and the [tech
 
 ### v0.4.1 compatibility and special hardware
 
-Preferences → Compatibility is off by default. Its 139 exact full-file SHA-256/size profiles select optional interpretations only for listed originals. Standard strict verdicts and original bytes remain unchanged; some specialized modes require closing and reloading the ROM. Back up states and battery saves before upgrading. Read the [compatibility profile list](COMPATIBILITY_PROFILES.csv) and [hardware boundaries](SPECIALIZED_HARDWARE_ROADMAP.md). The existing downloadable binary is v0.4.0.
+Preferences → Compatibility is off by default. Its 147 exact full-file SHA-256/size profiles select optional interpretations only for listed originals. Standard strict verdicts and original bytes remain unchanged; some specialized modes require closing and reloading the ROM. Back up states and battery saves before upgrading. Read the [compatibility profile list](COMPATIBILITY_PROFILES.csv) and [hardware boundaries](SPECIALIZED_HARDWARE_ROADMAP.md).

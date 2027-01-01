@@ -1,0 +1,76 @@
+name: Publish CipherNES v0.4.1 pre-release
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v0.4.1.yml']
+  workflow_dispatch:
+    inputs:
+      confirm_release:
+        description: Confirm publication of CipherNES v0.4.1 pre-release
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ciphernes-v0.4.1-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.confirm_release == true))
+    runs-on: ubuntu-24.04
+    env:
+      CIPHERNES_JOBS: '2'
+    steps:
+      - name: Checkout selected main commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y build-essential zlib1g-dev zip unzip python3 libsdl2-2.0-0 libcairo2 libgtk-3-0t64 libgdk-pixbuf-2.0-0 libwebp7 libarchive13t64 libxml2
+      - name: Validate source and run ROM-free regressions
+        run: |
+          set -euo pipefail
+          test "$(cat VERSION)" = "0.4.1"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 scripts/verify_release_docs.py
+          python3 scripts/verify_startup_register.py
+          bash tests/build_all_regressions.sh
+          bash tests/run_tas_studio_checks.sh build/ubuntu/bin/CipherNES
+          python3 tests/test_startup_probe_resume.py
+          python3 tests/test_passive_sweep_resume.py
+      - name: Build and verify optimized Linux release
+        run: |
+          set -euo pipefail
+          ./build_ubuntu.sh
+          python3 tests/runtime_storage_check.py build/ubuntu/bin/CipherNES
+          python3 tests/verify_cipher_palette.py
+          bash tests/run_workspace_ui_checks.sh build/ubuntu/bin/CipherNES
+          bash tests/run_library_checks.sh
+          bash scripts/package_linux_release.sh build/ubuntu/bin/CipherNES dist
+          git archive --format=zip --prefix=CipherNES/ HEAD -o dist/CipherNES-v0.4.1-source.zip
+          unzip -tq dist/CipherNES-v0.4.1-source.zip
+          (cd dist && sha256sum CipherNES-v0.4.1-linux-x86_64.zip CipherNES-v0.4.1-source.zip > SHA256SUMS.txt)
+          awk '/^## v0\.4\.1 — /{f=1;next} /^## /&&f{exit} f' docs/CHANGELOG.md > dist/release-notes.md
+          # Resolve local documentation links against the exact release source commit.
+          sed -i -E "s@\]\(([A-Za-z0-9_]+\.md)\)@](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/docs/\1)@g" dist/release-notes.md
+          test -s dist/release-notes.md
+      - name: Publish pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v0.4.1 >/dev/null 2>&1; then
+            echo 'Release already exists; leaving it unchanged.'
+            exit 0
+          fi
+          if git ls-remote --exit-code --tags origin refs/tags/v0.4.1 >/dev/null 2>&1; then
+            echo 'Tag exists without a visible release; verify manually.'
+            exit 1
+          fi
+          gh release create v0.4.1 --target "$GITHUB_SHA" --title 'CipherNES v0.4.1' --prerelease --latest=false --notes-file dist/release-notes.md dist/CipherNES-v0.4.1-linux-x86_64.zip dist/CipherNES-v0.4.1-source.zip dist/SHA256SUMS.txt

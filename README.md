@@ -4,14 +4,14 @@
 <h1 align="center">CipherNES</h1>
 <p align="center"><strong>NES and Famicom emulation for Linux</strong><br />C++17 / SDL2</p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Source version v0.4.1" src="https://img.shields.io/badge/version-v0.4.1-2563eb?style=flat-square" /></a>
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Version v0.4.1 pre-release" src="https://img.shields.io/badge/pre--release-v0.4.1-2563eb?style=flat-square" /></a>
   <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-475569?style=flat-square" />
   <img alt="C++17" src="https://img.shields.io/badge/language-C%2B%2B17-00599C?style=flat-square" />
   <a href="docs/ACCURACY.md"><img alt="AccuracyCoin 147 of 147" src="https://img.shields.io/badge/AccuracyCoin-147%2F147-16803c?style=flat-square" /></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-64748b?style=flat-square" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.0"><strong>Download v0.4.0 pre-release</strong></a> ·
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.1"><strong>v0.4.1 pre-release packages</strong></a> ·
   <a href="docs/USER_GUIDE.md">User guide</a> ·
   <a href="docs/UI_GUIDE.md">UI guide</a> ·
   <a href="docs/BUILDING.md">Build from source</a> ·
@@ -28,9 +28,9 @@ CipherNES is an NES and Famicom emulator for Linux written in C++17 with an SDL2
 | :---: | :---: | :---: |
 | **147 / 147** | **192 / 192** in scope | **94.01%** of evaluated images |
 
-**Current source:** v0.4.1 (in development). **Latest downloadable pre-release:** v0.4.0. A v0.4.1 release package has not been published.
+**Version:** v0.4.1 pre-release. See the [v0.4.1 release page](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.1) for Linux x86-64 and source packages and checksums.
 
-The current development version includes TAS Studio with corrected FM2 synchronization, BK2 imports and region-paced transport, custom RGB palettes, optional sprite-limit removal, expanded hardware diagnostics and experimental NTSC CPU/PPU clock alignment.
+Version 0.4.1 includes TAS Studio with corrected FM2 synchronization, BK2 imports and region-paced transport, custom RGB palettes, optional sprite-limit removal, expanded hardware diagnostics and experimental NTSC CPU/PPU clock alignment.
 
 The v0.4 series introduces the redesigned desktop workspace and accuracy-preserving performance improvements. The optional profile-guided build reduced median CPU time by 10.9–26.8% on twelve measured workloads relative to the ordinary v0.4 development build. Native-speed forward and rewind diagnostics presented all 7,680 measured frames at approximately the original console cadence. See [performance and qualification](docs/PERFORMANCE_PERF005.md) for the test scope, exact results and hardware limitations.
 
@@ -123,7 +123,7 @@ Compatibility Mode is disabled by default. Optional startup interpretations for 
 
 ### Download
 
-Download the existing v0.4.0 Linux x86-64 archive and checksum from [GitHub Releases](https://github.com/HodgkinsStudios/CipherNES/releases). Extract the archive, install the runtime dependencies and run the launcher.
+Visit the [v0.4.1 pre-release page](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.1) for the Linux x86-64 archive and its checksum. Extract the archive, install the runtime dependencies and run the launcher.
 
 ```bash
 sudo apt install libsdl2-2.0-0 zlib1g libcairo2 libgtk-3-0t64 libgdk-pixbuf-2.0-0 libwebp7 libarchive13t64 libxml2

@@ -1,6 +1,6 @@
-# Extended diagnostics — v0.4.1 development results
+# Extended diagnostics — v0.4.1 results
 
-The [original baseline](NEW_TEST_BASELINE.md) was measured on the unchanged v0.4.1 source before the corrective changes. It remains a historical record. This report records targeted, independently verified follow-ups on the current development source; it does not constitute a new sweep of the full ROM library or a new universal accuracy percentage.
+The [original baseline](NEW_TEST_BASELINE.md) was measured on the unchanged v0.4.1 source before the corrective changes. It remains a historical record. This report records targeted, independently verified follow-ups during development of v0.4.1; it does not constitute a new sweep of the full ROM library or a new universal accuracy percentage.
 
 - [Current filename and SHA-256 register](NEW_TEST_CURRENT_FILES.csv) retains all 145 initial configuration runs plus six separately tested hardware configurations. It includes historical and current status, exact source archive identity, scenario and measured scope.
 - [RAMBO-1 subtest follow-up](NEW_TEST_CURRENT_RAMBO_SUBTESTS.csv) retains all 65 individual authored checks alongside their baseline verdicts.
