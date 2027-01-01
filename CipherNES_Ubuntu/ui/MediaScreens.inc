@@ -2,11 +2,11 @@ std::string App::libraryCover(const desktop::GameEntry& e,uint32_t ticks){
     if(e.format=="NSF")return {};
     using namespace desktop;
     static const MediaKind order[4][4]={{Box,desktop::Cartridge,Title,Screenshot},{desktop::Cartridge,Box,Title,Screenshot},{Title,Box,desktop::Cartridge,Screenshot},{Screenshot,Title,Box,desktop::Cartridge}};
-    auto it=libraryImagePaths.find(e.hash);
+    auto key=mediaKey(e);auto it=libraryImagePaths.find(key);
     if(it==libraryImagePaths.end()){
-        std::vector<std::string> paths;for(auto k:order[libraryImage]){paths=mediaFiles(e.hash,k);if(!paths.empty())break;}
+        std::vector<std::string> paths;for(auto k:order[libraryImage]){paths=mediaFiles(key,k);if(!paths.empty())break;}
         if(libraryImagePaths.size()>=2048)libraryImagePaths.clear();
-        it=libraryImagePaths.emplace(e.hash,std::move(paths)).first;
+        it=libraryImagePaths.emplace(key,std::move(paths)).first;
     }
     auto& paths=it->second;if(paths.empty())return {};
     return paths[rotationSeconds>0&&libraryImage==3?ticks/(1000u*rotationSeconds)%paths.size():0];
@@ -56,7 +56,7 @@ bool App::mediaStripClick(const std::string& hash,SDL_Rect rect,int x,int y,bool
 }
 bool App::importMediaPath(const std::string& hash,desktop::MediaKind k,const std::string& path,bool overwrite){
     if(artPackBusy){toast("Wait for artwork pack import to finish");return false;}
-    if(!desktop::validArtworkHash(hash))return false;
+    if(!desktop::validMediaKey(hash))return false;
     auto check=desktop::decodeArt(sdl,renderer,path);if(!check.texture){toast("Unsupported, damaged or oversized image");return false;}sdl.DestroyTexture(check.texture);
     std::error_code ec;auto size=std::filesystem::file_size(path,ec);if(ec||size>32ull*1024*1024)return false;
     if(!desktop::putMedia(hash,k,readBinary(path),overwrite)){toast("Artwork import failed");return false;}
@@ -64,7 +64,7 @@ bool App::importMediaPath(const std::string& hash,desktop::MediaKind k,const std
 }
 void App::importMedia(const std::string& hash,desktop::MediaKind k){
     if(artPackBusy){toast("Wait for artwork pack import to finish");return;}
-    if(!desktop::validArtworkHash(hash))return;mediaMode=0;
+    if(!desktop::validMediaKey(hash))return;mediaMode=0;
     nesui::NativeChooser chooser;std::string label=std::string("Import ")+desktop::mediaName(k);
     auto selection=chooser.choose(label.c_str(),{},false,{"*.png","*.PNG","*.jpg","*.JPG","*.jpeg","*.JPEG","*.webp","*.WEBP"},k==desktop::Screenshot);
     if(selection.result==nesui::NativeChoice::Unavailable){toast("Install GTK3 to select local artwork");return;}
@@ -77,16 +77,28 @@ void App::importMedia(const std::string& hash,desktop::MediaKind k){
     if(paths.size()>1)toast(std::to_string(done)+" / "+std::to_string(paths.size())+" images imported");
 }
 void App::libraryContext(int x,int y,int w,int h){
-    if(mediaMode){mediaMode=0;return;}using namespace workspace_ui;
-    int per=pageSize(w,h,libraryGrid);
-    for(int i=0;i<per&&libraryPage*per+i<int(libraryFiltered.size());++i)if(pointInRect(x,y,entry(w,h,libraryGrid,i))){
-        libraryFocus=libraryPage*per+i;selectedLibrary=int(libraryFiltered[libraryFocus]);mediaHash=library.entries[selectedLibrary].hash;mediaMode=1;mediaFocus=0;mediaCtxX=x;mediaCtxY=y;lastLibraryPath.clear();beginText(false);uiDirty=true;return;}
+    if(mediaMode){mediaMode=0;return;}using namespace workspace_ui;const bool grid=demoWorkspaceView()?gbGrid:libraryGrid;
+    int per=pageSize(w,h,grid);
+    for(int i=0;i<per&&libraryPage*per+i<int(libraryFiltered.size());++i)if(pointInRect(x,y,entry(w,h,grid,i))){
+        libraryFocus=libraryPage*per+i;selectedLibrary=int(libraryFiltered[libraryFocus]);mediaHash=desktop::mediaKey(viewLibrary().entries[selectedLibrary]);mediaMode=1;mediaFocus=0;mediaCtxX=x;mediaCtxY=y;lastLibraryPath.clear();beginText(false);uiDirty=true;return;}
 }
 void App::drawMediaDialog(int w,int h){
     const auto& t=desktop::theme();auto label=[&](int x,int y,const std::string& v,int scale=2){drawText(sdl,renderer,x,y,v,scale,t.text.r,t.text.g,t.text.b);};
     auto button=[&](SDL_Rect r,const std::string& v,bool danger=false,bool enabled=true){fillUi(sdl,renderer,r,danger?t.selected:pointInRect(mouseX,mouseY,r)?t.hover:t.field);borderUi(sdl,renderer,r,danger?t.accent:t.border);auto color=enabled?t.text:t.disabled;drawCenteredText(sdl,renderer,r.x+r.w/2,r.y+9,v,1,color.r,color.g,color.b);};
     if(mediaMode==1){auto p=media_ui::popup(mediaCtxX,mediaCtxY,w,h);fillUi(sdl,renderer,p,t.panel);borderUi(sdl,renderer,p,t.border);const char* labels[]={"Import game box image","Import cartridge image","Import title screen image","Import screenshots","Game details","Manage artwork","Toggle favourite"};for(int i=0;i<7;++i){SDL_Rect r{p.x+6,p.y+6+i*35,p.w-12,32};if(pointInRect(mouseX,mouseY,r)||mediaFocus==i)fillUi(sdl,renderer,r,t.hover);label(r.x+9,r.y+9,labels[i],1);}return;}
     sdl.SetRenderDrawColor(renderer,0,0,0,160);SDL_Rect shade{0,0,w,h};sdl.RenderFillRect(renderer,&shade);auto d=media_ui::dialog(w,h);fillUi(sdl,renderer,d,t.panel);borderUi(sdl,renderer,d,t.border);
+    if(mediaMode==6){
+        label(d.x+20,d.y+18,"Select Game Boy cartridge",3);
+        label(d.x+20,d.y+53,"ZIP contains "+std::to_string(gbArchiveMembers.size())+" eligible distinct games",1);
+        int rows=std::max(1,(d.h-126)/40),start=(mediaFocus/rows)*rows;
+        for(int i=0;i<rows&&start+i<int(gbArchiveMembers.size());++i){
+            const auto& m=gbArchiveMembers[start+i];SDL_Rect r{d.x+14,d.y+76+i*40,d.w-28,36};
+            fillUi(sdl,renderer,r,start+i==mediaFocus?t.selected:t.field);borderUi(sdl,renderer,r,start+i==mediaFocus?t.accent:t.border);
+            label(r.x+7,r.y+3,input_ui::clip(m.name,r.w-20),1);
+            label(r.x+7,r.y+18,m.hash.substr(0,16)+" / "+std::to_string(m.bytes/1024)+" KiB",1);
+        }
+        button(media_ui::modalButton(d,0,4),"Previous");button(media_ui::modalButton(d,1,4),"Next");button(media_ui::modalButton(d,2,4),"Cancel");button(media_ui::modalButton(d,3,4),"Open selected",true);return;
+    }
     if(mediaMode==5){
         label(d.x+20,d.y+22,"Confirm virtual cartridge replacement",3);
         label(d.x+20,d.y+65,"Target: "+input_ui::clip(mediaSwapName,d.w-40),2);
@@ -110,11 +122,20 @@ bool App::mediaDialogClick(int x,int y,int w,int h){
     if(!mediaMode)return false;uiDirty=true;
     if(mediaMode==1){auto r=media_ui::popup(mediaCtxX,mediaCtxY,w,h);int item=pointInRect(x,y,r)?(y-r.y-6)/35:-1;mediaMode=0;
         if(item>=0&&item<4)importMedia(mediaHash,desktop::MediaKind(item));
-        else if(item==4&&selectedLibrary>=0)navigateWorkspace(SCREEN_LIBRARY_DETAIL);
+        else if(item==4&&selectedLibrary>=0)navigateWorkspace(demoWorkspaceView()?SCREEN_DEMOBOY_DETAIL:SCREEN_LIBRARY_DETAIL);
         else if(item==5){mediaMode=3;mediaKind=0;mediaIndex=0;}
-        else if(item==6){if(!library.favourites.erase(mediaHash))library.favourites.insert(mediaHash);library.save();if(libraryFavourites)refreshLibraryFilter(true);}
+        else if(item==6){auto& index=viewLibrary();if(selectedLibrary>=0&&selectedLibrary<int(index.entries.size())){auto hash=index.entries[selectedLibrary].hash;if(!index.favourites.erase(hash))index.favourites.insert(hash);index.save();if(demoWorkspaceView()?gbFavourites:libraryFavourites)refreshLibraryFilter(true);}}
         return true;}
     auto d=media_ui::dialog(w,h);
+    if(mediaMode==6){
+        int rows=std::max(1,(d.h-126)/40),start=(mediaFocus/rows)*rows;
+        for(int i=0;i<rows&&start+i<int(gbArchiveMembers.size());++i)if(pointInRect(x,y,{d.x+14,d.y+76+i*40,d.w-28,36})){mediaFocus=start+i;return true;}
+        if(pointInRect(x,y,media_ui::modalButton(d,0,4)))mediaFocus=std::max(0,mediaFocus-rows);
+        else if(pointInRect(x,y,media_ui::modalButton(d,1,4)))mediaFocus=std::min(int(gbArchiveMembers.size())-1,mediaFocus+rows);
+        else if(pointInRect(x,y,media_ui::modalButton(d,2,4)))finishGbArchive(false);
+        else if(pointInRect(x,y,media_ui::modalButton(d,3,4)))finishGbArchive(true);
+        return true;
+    }
     if(mediaMode==5){
         if(pointInRect(x,y,media_ui::modalButton(d,0,2))){mediaMode=0;mediaPendingPath.clear();mediaSwapName.clear();mediaSwapHash.clear();}
         else if(pointInRect(x,y,media_ui::modalButton(d,1,2)))confirmVirtualSwap();
@@ -133,6 +154,12 @@ bool App::mediaDialogClick(int x,int y,int w,int h){
 }
 bool App::mediaDialogKey(const SDL_KeyboardEvent& e){
     if(!mediaMode)return false;auto k=e.keysym.scancode;uiDirty=true;
+    if(mediaMode==6){
+        if(k==SDL_SCANCODE_ESCAPE)finishGbArchive(false);
+        else if(k==SDL_SCANCODE_RETURN)finishGbArchive(true);
+        else if(k==SDL_SCANCODE_UP||k==SDL_SCANCODE_DOWN||k==SDL_SCANCODE_TAB)mediaFocus=std::clamp(mediaFocus+(k==SDL_SCANCODE_UP?-1:1),0,int(gbArchiveMembers.size())-1);
+        return true;
+    }
     if(k==SDL_SCANCODE_ESCAPE){mediaMode=mediaMode==4?3:0;mediaPendingPath.clear();mediaSwapName.clear();mediaSwapHash.clear();return true;}
     if(mediaMode==1){if(k==SDL_SCANCODE_DOWN||k==SDL_SCANCODE_UP||k==SDL_SCANCODE_TAB)mediaFocus=(mediaFocus+(k==SDL_SCANCODE_UP?6:1))%7;
         else if(k==SDL_SCANCODE_RETURN){int w=0,h=0;uiDimensions(w,h);auto r=media_ui::popup(mediaCtxX,mediaCtxY,w,h);mediaDialogClick(r.x+12,r.y+15+mediaFocus*35,w,h);}return true;}

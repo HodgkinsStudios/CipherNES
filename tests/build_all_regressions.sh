@@ -12,6 +12,7 @@ for src in tests/*_test.cpp; do
   esac
   mkdir "$work/$name"
   objects=()
+  if [[ -d build/ubuntu/obj/milogb ]]; then objects+=(build/ubuntu/obj/milogb/*.o); fi
   for object in build/ubuntu/obj/core/*.o; do
     if [[ "$object" == */ciphernes_core.o ]] && grep -q '#include "ciphernes_core.cpp"' "$src"; then continue; fi
     objects+=("$object")
@@ -24,6 +25,7 @@ for src in tests/accuracy/{cp165_apu_pulse_sweep_mute_probe,cp165_mapper078_boar
   name="$(basename "$src" .cpp)"
   mkdir "$work/$name"
   objects=()
+  if [[ -d build/ubuntu/obj/milogb ]]; then objects+=(build/ubuntu/obj/milogb/*.o); fi
   for object in build/ubuntu/obj/core/*.o; do
     if [[ "$object" == */ciphernes_core.o ]] && grep -q '#include "ciphernes_core.cpp"' "$src"; then continue; fi
     objects+=("$object")

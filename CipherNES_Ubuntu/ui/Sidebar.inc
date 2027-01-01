@@ -1,6 +1,11 @@
 // Direct destinations: no command drawer or separate legacy menu.
 namespace sidebar_ui {
-inline SDL_Rect nav(int i){return {12,76+i*28,SIDEBAR_W-24,27};}
+// Existing destination IDs remain stable, with the new workspace visually
+// grouped beside the libraries. Scroll positions and keyboard focus are visual.
+inline int destAt(int v){return v==3?18:v>3?v-1:v;}
+inline int visualOf(int d){return d==18?3:d>=3?d+1:d;}
+inline SDL_Rect visualNav(int v){return {12,76+v*28,SIDEBAR_W-24,27};}
+inline SDL_Rect nav(int d){return visualNav(visualOf(d));}
 inline SDL_Rect menuButton(int w){return {w-182,8,82,32};}
 inline SDL_Rect homeButton(int w){return {w-92,8,84,32};}
 inline int visibleRows(int h){return std::max(1,(h-108)/28);}
@@ -12,7 +17,7 @@ inline constexpr Destination destinations[]={
     {"Save States",SCREEN_SAVE_MANAGER,CMD_SAVE_MANAGER},{"Screenshot / Record",SCREEN_CAPTURE,0},{"Audio",SCREEN_AUDIO,0},
     {"Input Configuration",SCREEN_CONTROLLER,CMD_CONFIG_CONTROLLER_INPUT},{"Cheats",SCREEN_CHEATS,CMD_CONFIG_CHEATS},{"Data Recorder",SCREEN_TAPE,0},{"TAS",SCREEN_TAS,0},
     {"Arcade",SCREEN_ARCADE,CMD_ARCADE_SETTINGS},{"Performance",SCREEN_PERFORMANCE,CMD_PERFORMANCE},{"Input Test",SCREEN_INPUT_DIAGNOSTICS,CMD_INPUT_DIAGNOSTICS},
-    {"Preferences",SCREEN_PREFERENCES,CMD_PREFERENCES},{"About",SCREEN_INFO,CMD_INFO}
+    {"Preferences",SCREEN_PREFERENCES,CMD_PREFERENCES},{"About",SCREEN_INFO,CMD_INFO},{"Demo Boy II",SCREEN_DEMOBOY,CMD_DEMOBOY_WORKSPACE}
 };
 inline constexpr int count=sizeof(destinations)/sizeof(destinations[0]);
 }
@@ -35,7 +40,9 @@ void App::closeSidebar(){
 void App::sidebarSelect(int i){
     using namespace sidebar_ui;if(i<0||i>=count)return;
     const auto& d=destinations[i];
+    if(i==18){refreshDemoFirmware();if(!demoFirmwareInstalled()&&!kioskActive()){toast(demoBoyUnavailableReason());return;}}
     if((i==3&&!isNsf())||(i==4&&isNsf())||((i==5||i==6)&&(!romLoaded||isNsf()))||(i==6&&(ggMenuActive()||virtualSwapActive()))||(i==13&&!hasArcade()))return;
+    if(kioskActive()&&(i==6||i==10||i==11||i==12)){toast("Unavailable in a paired Demo Boy II session");return;}
     if(clockCommandUnavailable(d.command)){toast(romLoaded?"Close ROM and select Legacy for this action":"Select Legacy in System for this action");return;}
     closeSidebar();pageActionFocus=-1;speedEdit=false;
     if(d.command)dispatchCommand(d.command);else openPage(d.view);
@@ -48,7 +55,7 @@ bool App::sidebarClick(int x,int y,int w,int h){
     }
     if(sidebarVisible()&&x>=0&&x<SIDEBAR_W){
         int per=visibleRows(h);sidebarScroll=std::clamp(sidebarScroll,0,std::max(0,count-per));
-        for(int i=0;i<per&&i+sidebarScroll<count;++i)if(pointInRect(x,y,nav(i))){sidebarSelect(i+sidebarScroll);return true;}
+        for(int i=0;i<per&&i+sidebarScroll<count;++i)if(pointInRect(x,y,visualNav(i))){sidebarSelect(destAt(i+sidebarScroll));return true;}
         if(y>=h-32&&count>per){sidebarScroll=std::clamp(sidebarScroll+(x<SIDEBAR_W/2?-per:per),0,std::max(0,count-per));uiDirty=true;}
         return true;
     }
@@ -62,7 +69,7 @@ bool App::sidebarKey(const SDL_KeyboardEvent& ev){
     if(k==SDL_SCANCODE_ESCAPE){closeSidebar();return true;}
     if(k==SDL_SCANCODE_UP||k==SDL_SCANCODE_DOWN||k==SDL_SCANCODE_TAB||k==SDL_SCANCODE_LEFT||k==SDL_SCANCODE_RIGHT){
         navFocus=(navFocus+(k==SDL_SCANCODE_UP||k==SDL_SCANCODE_LEFT?-1:1)+count)%count;int w=0,h=0;uiDimensions(w,h);sidebarScroll=std::clamp(sidebarScroll,std::max(0,navFocus-visibleRows(h)+1),navFocus);
-    }else if(k==SDL_SCANCODE_RETURN)sidebarSelect(navFocus);
+    }else if(k==SDL_SCANCODE_RETURN)sidebarSelect(destAt(navFocus));
     uiDirty=true;return true;
 }
 void App::drawSidebar(int w,int h,bool controls){
@@ -71,17 +78,18 @@ void App::drawSidebar(int w,int h,bool controls){
     if(sidebarVisible()){
         fillUi(sdl,renderer,{0,0,SIDEBAR_W,h},t.panel);fillUi(sdl,renderer,{SIDEBAR_W-1,0,1,h},t.border);
         if(logoTexture){SDL_Rect r{14,13,46,46};sdl.RenderCopy(renderer,logoTexture,nullptr,&r);}
-        label(69,19,"CipherNES",t.text);label(69,41,"NES / Famicom",t.secondary,1);
+        label(69,19,"CipherNES",t.text);label(69,41,kioskActive()?"Demo Boy II / DMG":"NES / Famicom",t.secondary,1);
         int per=visibleRows(h);sidebarScroll=std::clamp(sidebarScroll,0,std::max(0,count-per));
         for(int n=0;n<per&&n+sidebarScroll<count;++n){
-            int i=n+sidebarScroll;auto r=nav(n);auto& d=destinations[i];
+            int visual=n+sidebarScroll,i=destAt(visual);auto r=visualNav(n);auto& d=destinations[i];
             bool enabled=!((i==3&&!isNsf())||(i==4&&isNsf())||((i==5||i==6)&&(!romLoaded||isNsf()))||(i==6&&(ggMenuActive()||virtualSwapActive()))||(i==13&&!hasArcade()));
-            enabled=enabled&&!clockCommandUnavailable(d.command);
-            bool selected=screenMode==d.view&&(i!=3||isNsf());selected|=i==4&&screenMode==SCREEN_CLOCK_ALIGNMENT;selected|=i==1&&screenMode==SCREEN_LIBRARY_DETAIL;selected|=i==9&&(screenMode==SCREEN_INPUT_SETUP);selected|=i==10&&(screenMode==SCREEN_CHEATS||screenMode==SCREEN_GAME_GENIE);
+            enabled=enabled&&(i!=18||demoFirmwareInstalled()||kioskActive())&&!clockCommandUnavailable(d.command)&&!(kioskActive()&&(i==6||i==10||i==11||i==12));
+            bool selected=screenMode==d.view&&(i!=3||isNsf());selected|=i==4&&screenMode==SCREEN_CLOCK_ALIGNMENT;selected|=i==1&&screenMode==SCREEN_LIBRARY_DETAIL;selected|=i==18&&(demoWorkspaceView()||(screenMode==SCREEN_GAME&&kioskActive()));selected|=i==9&&(screenMode==SCREEN_INPUT_SETUP);selected|=i==10&&(screenMode==SCREEN_CHEATS||screenMode==SCREEN_GAME_GENIE);
             if(selected||pointInRect(mouseX,mouseY,r))fillUi(sdl,renderer,r,selected?t.selected:t.hover);
             if(selected)fillUi(sdl,renderer,{r.x,r.y,3,r.h},t.accent);
-            if(navFocus==i&&activeMenu>=0)borderUi(sdl,renderer,r,t.accent);
+            if(navFocus==visual&&activeMenu>=0)borderUi(sdl,renderer,r,t.accent);
             label(r.x+10,r.y+6,d.label,enabled?t.text:t.disabled,2);
+            if(i==18&&!enabled)label(r.x+r.w-47,r.y+8,"Import",t.disabled,1);
         }
         if(count>per){label(19,h-25,"< Previous",t.secondary,1);label(125,h-25,"Next >",t.secondary,1);}
         else label(19,h-25,romLoaded?(paused||screenMode!=SCREEN_GAME||activeMenu>=0?"Session suspended":"Session running"):"No ROM loaded",t.secondary,1);

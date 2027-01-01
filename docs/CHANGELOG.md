@@ -1,5 +1,10 @@
 # CipherNES release notes
 
+## v0.4.2 — Development
+
+- Experimental Demo Boy II integration with embedded MiloGB, explicit firmware validation, captured Game Boy video through the 2C02 PPU, dedicated firmware-gated sidebar workspace and independent GB library. No global kiosk boot toggle; explicit GB launches automatically mount the paired machine. GB folder management is centralized in Preferences → GB Library; opened games persist outside scanned roots, bounded multi-member ZIP selection and per-payload artwork remain supported, and manually loading either firmware as an NES ROM stays an ordinary Mapper 0 session. Paired save states remain disabled until a pointer-free transactional format is qualified. See [Demo Boy II scope](DEMO_BOY_II.md) for limitations.
+- Previous v0.4.1 pre-release remains unchanged.
+
 ## v0.4.1 — January 1, 2027 (pre-release)
 
 - Add TAS Studio with an editable controller timeline alongside the game, native project recovery, independent playback and recording, undo/redo, seeking, and compatible CI, FM2 and BK2 imports.

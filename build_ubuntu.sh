@@ -71,12 +71,16 @@ rm -rf "$OUT_DIR"
 mkdir -p "$BIN_DIR" "$OBJ_DIR/core"
 
 CORE_OBJECTS=()
+MILOGB_FLAGS=()
+if [[ "${CIPHERNES_MILOGB:-auto}" != "0" && "$(uname -s)" == Linux && "$(uname -m)" == x86_64 ]]; then
+    MILOGB_FLAGS=(-DCIPHERNES_EMBED_MILOGB)
+fi
 BUILD_JOBS="${CIPHERNES_JOBS:-$(nproc)}"
 if [[ "$BUILD_JOBS" -lt 1 ]]; then BUILD_JOBS=1; fi
 
 compile_core_source() {
     local source="$1" object="$2"
-    "$CXX" "${COMMON_FLAGS[@]}" -fvisibility=hidden -fvisibility-inlines-hidden \
+    "$CXX" "${COMMON_FLAGS[@]}" "${MILOGB_FLAGS[@]}" -fvisibility=hidden -fvisibility-inlines-hidden \
         -I"$CORE_DIR" -c "$CORE_DIR/$source" -o "$object"
 }
 
@@ -94,13 +98,28 @@ for source in "${CORE_SOURCES[@]}"; do
 done
 wait
 
+# Statically link the original user-supplied MiloGB assembly objects. No
+# separate runtime library. Other targets retain the ordinary NES build.
+MILOGB_OBJECTS=()
+MILOGB_FLAGS=()
+if [[ "${CIPHERNES_MILOGB:-auto}" != "0" && "$(uname -s)" == Linux && "$(uname -m)" == x86_64 ]]; then
+    MILOGB_FLAGS=(-DCIPHERNES_EMBED_MILOGB)
+    mkdir -p "$OBJ_DIR/milogb"
+    for source in core cpu mmu ppu apu timer joypad; do
+        obj="$OBJ_DIR/milogb/$source.o"
+        (cd "$ROOT/vendor/MiloGB"; "${AS:-as}" --64 -o "$obj" "core/$source.s")
+        MILOGB_OBJECTS+=("$obj")
+    done
+    (cd "$ROOT/vendor/MiloGB"; "${AS:-as}" --64 -o "$OBJ_DIR/milogb/bridge.o" "$CORE_DIR/milogb_bridge.s")
+    MILOGB_OBJECTS+=("$OBJ_DIR/milogb/bridge.o")
+fi
 # Link the emulator core directly into the executable.  No separate core .so.
 "$CXX" -std=gnu++17 -O3 -DNDEBUG -DCIPHERNES_LAB_NTSC_CLOCK -fomit-frame-pointer -fno-semantic-interposition -fno-plt \
     -ffunction-sections -fdata-sections -Wall -Wextra -Wno-unused-parameter -Wno-unused-function \
     -Wno-misleading-indentation -Wno-missing-field-initializers \
-    "${PROFILE_FLAGS[@]}" -I"$CORE_DIR" -I"$FRONTEND_DIR" \
+    "${PROFILE_FLAGS[@]}" "${MILOGB_FLAGS[@]}" -I"$CORE_DIR" -I"$FRONTEND_DIR" \
     "$FRONTEND_DIR/main_ubuntu.cpp" "$FRONTEND_DIR/zip_rom_loader.cpp" "$FRONTEND_DIR/tas_movie.cpp" "$FRONTEND_DIR/tas_session.cpp" "$FRONTEND_DIR/tas_io.cpp" "$FRONTEND_DIR/tas_cli.cpp" "$FRONTEND_DIR/tas_cache.cpp" \
-    "${CORE_OBJECTS[@]}" "${LINK_FLAGS[@]}" -ldl -pthread -o "$BIN_DIR/CipherNES"
+    "${CORE_OBJECTS[@]}" "${MILOGB_OBJECTS[@]}" "${LINK_FLAGS[@]}" -Wl,-z,noexecstack -ldl -pthread -o "$BIN_DIR/CipherNES"
 
 cp "$ROOT/LICENSE" "$ROOT/THIRD_PARTY_NOTICES.md" "$ROOT/VERSION" "$BIN_DIR/"
 

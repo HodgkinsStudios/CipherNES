@@ -91,7 +91,7 @@ Strict hardware prerequisite; exact opt-in actual empty-intermediary utility tit
 
 ## Demo Boy II / Demo Vision
 
-Documented linked Game Boy video/audio capture hardware, authentic matching device/ROM needed. No complete kiosk behavior, generated image, or ordinary NROM claim.
+Experimental v0.4.2 development provides a separate linked Game Boy capture machine. Both exact archival firmware wrappers executed with the embedded MiloGB core, firmware-controlled bank swaps and real PPU-rendered capture. See [Demo Boy II evidence and limitations](DEMO_BOY_II.md). Physical timing remains unqualified; the ordinary NROM strict verdicts below are not changed by the specialized configuration.
 
 | Original identity | Complete SHA-256 | Strict verdict |
 |---|---|---|

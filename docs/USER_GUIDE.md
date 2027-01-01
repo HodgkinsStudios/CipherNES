@@ -2,7 +2,7 @@
 
 For the complete screen-by-screen reference, see the [User Interface Guide](UI_GUIDE.md).
 
-CipherNES v0.4.1 provides a native SDL2 desktop frontend for Linux. The desktop includes a local game library, a separate music library and dedicated sidebar workspaces.
+CipherNES v0.4.2 development provides a native SDL2 desktop frontend for Linux. The desktop includes a local game library, a separate music library, an experimental Demo Boy II workspace and dedicated sidebar tools.
 
 For release verification and the scope of startup compatibility, see [release notes](CHANGELOG.md) and [compatibility](COMPATIBILITY.md). A bad-dump filename label alone is not a reason to reject an image.
 
@@ -10,15 +10,16 @@ For release verification and the scope of startup compatibility, see [release no
 
 1. Download and extract the [Linux release](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.1), or follow the [build guide](BUILDING.md).
 2. Run `./run_ciphernes.sh` from the extracted or built directory.
-3. Choose **Home → Open ROM** for games, or **Home → Open NSF** for NSF music. Configure your controls under **Input Configuration**.
-4. To browse a collection, open **Preferences → Game Library → Add ROM folder**. The local index scans supported game formats in the background. For music, use Preferences → NSF Library → Add NSF folder. Select a card and press Enter or double-click it to launch.
+3. Choose **Home → Load NES ROM** for games, or **Home → Open NSF** for NSF music. Configure your controls under **Input Configuration**.
+4. To browse a collection, open **Preferences → NES Library → Add ROM folder**. The local index scans supported game formats in the background. For music, use Preferences → NSF Library → Add NSF folder. Select a card and press Enter or double-click it to launch.
 
 ## Desktop workspace
 
 - **Home:** open a game, use **Return to ROM** to return to the loaded session (preserving manual pause), use **Close ROM** to unload, or reopen a recent file. **Launch ROM through Game Genie** is disabled until an accepted firmware image is imported; it is unchecked at application startup. Home is the first sidebar destination.
 - **Game Library:** independent **All Games / Favourites** and **Grid view / List view** selectors, search by title or content SHA-256, collection labels and local play history. Both selectors are remembered. Mapper classification uses the format e.g. iNES / Mapper118. Recent entries are unique by loaded payload SHA-256 (normalised path fallback for unidentified records); replay moves the entry to the front. Folder management is in Preferences, not the library.
-  Right-click a game to import a game box, cartridge, title screen or multiple screenshots. Select a tile once to reveal the artwork strip; double-click or Enter to launch. Game Details includes import buttons, a favourite toggle and Manage artwork. Artwork is copied into the runtime `Artwork/<SHA-256>/` directory; aliases, including raw and ZIP payloads, share media. One box, cartridge and title image are allowed per hash, with confirmation before replacement. Screenshots may be added repeatedly, reordered and removed through the viewer; identical bytes are deduplicated. The four preview slots rotate when more images exist (Preferences → Game Library → Screenshot rotation: off, 5, 10 or 15 seconds). Missing slots remain blank. PNG, JPEG and WebP are supported where runtime decoders are installed; imports are limited to 32 MiB and bounded dimensions. Existing `Artwork/<hash>.png` covers remain readable. Bulk ZIP packs can be imported under Preferences → Artwork; see the [Map.xml format and headless commands](ARTWORK_PACK_FORMAT.md). Metadata comes from file headers and the exact-hash historical startup report, not an online service.
-- **Preferences:** General, Game Library, NSF Library, Video, Palette, Audio, Input, Emulation, Save Data, Recording, Firmware, Compatibility, Artwork and About. Game Library contains folder add/remove/rescan, include-subfolders, scan-on-start, history and playtime controls. Removing folders never deletes files. Duplicate and overlapping roots are rejected; remove an overlapping root first if necessary. Unavailable roots retain cached entries, and cancelling a scan preserves its prior index. Clear recent history requires confirmation and does not erase favourites or play duration. Firmware shows existing FDS BIOS size/readability and accepted Game Genie hash status, with import controls. Dark, light, system and high-contrast
+  Right-click a game to import a game box, cartridge, title screen or multiple screenshots. Select a tile once to reveal the artwork strip; double-click or Enter to launch. Game Details includes import buttons, a favourite toggle and Manage artwork. Artwork is copied into the runtime `Artwork/<SHA-256>/` directory; aliases, including raw and ZIP payloads, share media. One box, cartridge and title image are allowed per hash, with confirmation before replacement. Screenshots may be added repeatedly, reordered and removed through the viewer; identical bytes are deduplicated. The four preview slots rotate when more images exist (Preferences → NES Library → Screenshot rotation: off, 5, 10 or 15 seconds). Missing slots remain blank. PNG, JPEG and WebP are supported where runtime decoders are installed; imports are limited to 32 MiB and bounded dimensions. Existing `Artwork/<hash>.png` covers remain readable. Bulk ZIP packs can be imported under Preferences → Artwork; see the [Map.xml format and headless commands](ARTWORK_PACK_FORMAT.md). Metadata comes from file headers and the exact-hash historical startup report, not an online service.
+- **Demo Boy II:** import verified original firmware in Preferences → Firmware, then launch supported GB cartridges or ZIP members from the dedicated sidebar workspace. Configure scan folders only in Preferences → GB Library. The ordinary NES library and loader remain independent. See [Demo Boy II workspace](DEMO_BOY_II_WORKSPACE.md).
+- **Preferences:** General, NES Library, NSF Library, GB Library, Video, Palette, Audio, Input, Emulation, Save Data, Recording, Firmware, Compatibility, Artwork and About. The NES Library category contains folder add/remove/rescan, include-subfolders, scan-on-start, history and playtime controls. Removing folders never deletes files. Duplicate and overlapping roots are rejected; remove an overlapping root first if necessary. Unavailable roots retain cached entries, and cancelling a scan preserves its prior index. Clear recent history requires confirmation and does not erase favourites or play duration. Firmware shows existing FDS BIOS size/readability, accepted Game Genie hash status and verified Demo Boy II firmware status, with import controls. Dark, light, system and high-contrast
   appearances are available. Desktop magnification offers 100%, 125%, 150% and 200%, clamped to the minimum usable layout; gameplay stays at physical-pixel resolution. Home is always the unloaded start screen; the old idle interface is no longer available. Keyboard navigation uses Ctrl+F1 for the sidebar, Ctrl+H for Home,
   arrows/Enter for sidebar or preference selection, and Ctrl+F for library search. Ctrl+1/2 select All Games/Favourites and Ctrl+G/L select Grid/List. Tab moves through Home actions; Ctrl+Tab focuses sidebar navigation. Escape from the library goes to Home; specialist pages return to their origin. Preferences folder rows support arrow navigation and Delete to remove a selected root (not its files).
 - **ROM details:** actual loaded payload identity, mapper information where
@@ -75,9 +76,10 @@ The session-wide launch option applies to normal desktop loads (including ZIP) a
 
 | Direct sidebar destination | Functions |
 | --- | --- |
-| Home | Open ROM, Vs. DualSystem, NSF, return/close session, Game Genie boot, FDS eject/next side, quit |
+| Home | Load NES ROM, Vs. DualSystem, NSF, return/close session, Game Genie boot, FDS eject/next side, quit |
 | Game Library | Browse cartridges/disks; favourites, search, details and local artwork |
 | NSF Library / NSF Player | Separate local music index, history and favourites; return to the loaded player |
+| Demo Boy II | Experimental firmware-gated GB workspace, direct cartridge launch and separate mini library |
 | System | Soft/Hard Reset, frame advance, ROM information, cold console I/O, virtual replacement and NTSC CPU/PPU clock alignment |
 | Speed | 100%, 50%, 25%, reset; experimental custom percentage |
 | Save States | Five slots, save/load, import/export, backup and optional recovery |
@@ -105,7 +107,7 @@ DIP settings and the two software counts of emitted coin pulses are stored in `A
 
 ### Vs. DualSystem paired cabinet (experimental)
 
-Open either recognized split-ROM half through Home → Open ROM; the other exact SHA-256 companion is discovered in the same directory regardless of filename or extension. Otherwise choose Home → Open Vs. DualSystem and select both originals manually, or launch `./run_ciphernes.sh --vs-dual first.nes second.nes`. Balloon Fight, two Baseball revisions, Wrecking Crew and Mahjong are verified. Combined NES 2.0 mapper 99 type 5 images are supported through Open ROM or `--vs-dual-combined path.nes`; asymmetric type 6 is synthetic-tested only. Mixed or altered legacy pairs are rejected. ZIP-member pairing and unverified legacy pairs are not supported.
+Open either recognized split-ROM half through Home → Load NES ROM; the other exact SHA-256 companion is discovered in the same directory regardless of filename or extension. Otherwise choose Home → Open Vs. DualSystem and select both originals manually, or launch `./run_ciphernes.sh --vs-dual first.nes second.nes`. Balloon Fight, two Baseball revisions, Wrecking Crew and Mahjong are verified. Combined NES 2.0 mapper 99 type 5 images are supported through Load NES ROM or `--vs-dual-combined path.nes`; asymmetric type 6 is synthetic-tested only. Mixed or altered legacy pairs are rejected. ZIP-member pairing and unverified legacy pairs are not supported.
 
 Both displays retain their original aspect ratio. Each side has two independent controller ports and three cabinet contacts; standard mapped gamepads are assigned in device order to ports 1–4. The keyboard defaults in this session are:
 
@@ -152,7 +154,7 @@ Shortcuts remain Space, Left/Right, F2, S, M, +/−, F9 screenshot, F10/F12 reco
 
 | Action | Default |
 | --- | --- |
-| Open a ROM or ZIP | Home → Open ROM, command-line path, or supported drag-and-drop |
+| Open a ROM or ZIP | Home → Load NES ROM, command-line path, or supported drag-and-drop |
 | Controller mapping | Input Configuration |
 | Zapper light gun | Input Configuration → Port 1 or Port 2 → Zapper; mouse aim, left click |
 | Display mode cycle | `Esc`: windowed → aspect-preserving fullscreen → stretched fullscreen |

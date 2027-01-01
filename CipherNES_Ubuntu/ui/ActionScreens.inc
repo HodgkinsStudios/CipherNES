@@ -41,7 +41,7 @@ std::vector<MenuItemDef> App::pageActions()const{
         v={{CMD_CONFIG_CHEATS,"Manage Game Genie cheats"},{CMD_GAME_GENIE,"Encoder / decoder"},{CMD_ENABLE_CHEATS,"Enable cheats"},{CMD_BOOT_GG,"Launch ROM through Game Genie"}};
         v[0].enabled=v[2].enabled=game&&!ggMenuActive();v[3].enabled=ggRomAvailable;break;
     default:break;
-    }for(auto& item:v)if(clockCommandUnavailable(item.command))item.enabled=false;return v;
+    }for(auto& item:v)if(clockCommandUnavailable(item.command)||kioskCommandUnavailable(item.command))item.enabled=false;return v;
 }
 namespace workspace_ui{
 inline SDL_Rect pageAction(int w,int h,int i){auto b=body(w,h);int cw=(b.w-16)/2;return {b.x+(i%2)*(cw+16),b.y+110+(i/2)*62,cw,50};}
@@ -54,7 +54,8 @@ void App::drawActionPage(int w,int h){
     const char* title=screenMode==SCREEN_CLOCK_ALIGNMENT?"Clock alignment":screenMode==SCREEN_SYSTEM?"System":screenMode==SCREEN_SPEED?"Speed":screenMode==SCREEN_CAPTURE?"Screenshot / Record":screenMode==SCREEN_AUDIO?"Audio":screenMode==SCREEN_TAPE?"Data Recorder":screenMode==SCREEN_TAS?"TAS":screenMode==SCREEN_INPUT_SETUP?"Input Configuration":"Cheats";
     drawText(sdl,renderer,b.x,b.y,title,4,t.text.r,t.text.g,t.text.b);
     std::string status=romLoaded?romBase:"No ROM loaded";
-    if(screenMode==SCREEN_SYSTEM){status+=" | "+std::string(consoleModel()==0?"NES-001":consoleModel()==1?"NES-101":"HVC-001")+" I/O";if(virtualSwapActive())status+=" | Virtual replacement: cold reload required for states / TAS";else if(!romLoaded)status+=" (cold-load selection)";}
+    if(screenMode==SCREEN_SYSTEM&&kioskActive())status+=" | Demo Boy II / DMG (experimental)";
+    else if(screenMode==SCREEN_SYSTEM){status+=" | "+std::string(consoleModel()==0?"NES-001":consoleModel()==1?"NES-101":"HVC-001")+" I/O";if(virtualSwapActive())status+=" | Virtual replacement: cold reload required for states / TAS";else if(!romLoaded)status+=" (cold-load selection)";}
     if(screenMode==SCREEN_CLOCK_ALIGNMENT)status=std::string(ciphernes_ntsc_clock_alignment_name(clockAlignment()))+(clockActive()?" | active experimental NTSC":" | next cold boot");
     if(screenMode==SCREEN_SPEED)status="Speed: "+std::to_string(speedPercent)+"%";
     if(screenMode==SCREEN_AUDIO)status="Volume: "+std::to_string(isNsf()?nsfVolume:volumeNow())+"%";

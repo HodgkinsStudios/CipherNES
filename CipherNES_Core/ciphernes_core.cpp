@@ -1,4 +1,5 @@
 #include "ciphernes_core.h"
+#include "demoboy_session.h"
 #include "rewind_state_view.h"
 
 #include <memory>
@@ -33,6 +34,9 @@
 struct CIPHERNES_Handle {
     Bus bus;
     CPU6502 cpu;
+#ifdef CIPHERNES_EMBED_MILOGB
+    std::unique_ptr<ciphernes_demoboy::KioskSession> kiosk;
+#endif
     std::shared_ptr<Cartridge> cart;
     bool romLoaded = false;
     bool privateMovie = false;
@@ -174,7 +178,7 @@ CIPHERNES_API int ciphernes_get_api_version() {
 
 CIPHERNES_API const char* ciphernes_get_core_version_string() {
     // Keep stable for UI display and debugging.
-    return "CipherNES Core 0.4.1 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)";
+    return "CipherNES Core 0.4.2 (Ubuntu, NTSC/PAL/Dendy timing, NSF/NSFe)";
 }
 
 CIPHERNES_API const char* ciphernes_ntsc_clock_alignment_name(int mode){
@@ -228,6 +232,48 @@ CIPHERNES_API int ciphernes_ntsc_clock_fault(const CIPHERNES_Handle* h){
     return 0;
 #endif
 }
+CIPHERNES_API int ciphernes_demoboy_supported(){
+#ifdef CIPHERNES_EMBED_MILOGB
+    return 1;
+#else
+    return 0;
+#endif
+}
+CIPHERNES_API int ciphernes_demoboy_active(const CIPHERNES_Handle* h){
+#ifdef CIPHERNES_EMBED_MILOGB
+    return h&&h->kiosk;
+#else
+    return 0;
+#endif
+}
+CIPHERNES_API int ciphernes_demoboy_flush(CIPHERNES_Handle* h){
+#ifdef CIPHERNES_EMBED_MILOGB
+    return !h||!h->kiosk||h->kiosk->flushBattery();
+#else
+    (void)h;return 1;
+#endif
+}
+CIPHERNES_API void ciphernes_demoboy_set_dip(CIPHERNES_Handle* h,uint8_t dip){
+#ifdef CIPHERNES_EMBED_MILOGB
+    if(h&&h->kiosk)h->kiosk->setDip(dip);
+#else
+    (void)h;(void)dip;
+#endif
+}
+CIPHERNES_API int ciphernes_load_demoboy(CIPHERNES_Handle* h,const uint8_t* firmware,uint32_t firmwareBytes,const uint8_t* gb,uint32_t gbBytes,const char* saveDirectory){
+#ifdef CIPHERNES_EMBED_MILOGB
+    if(!h||!firmware||firmwareBytes!=24592||!gb||gbBytes<32768||gbBytes>8u*1024u*1024u||h->measuredClockSelected()||h->bus.timingRegion()!=0)return 0;
+    if(h->kiosk&&!h->kiosk->flushBattery())return 0;
+    ciphernes_demoboy::Firmware f;
+    if(!f.load(std::vector<uint8_t>(firmware,firmware+firmwareBytes)))return 0;
+    auto candidate=std::make_unique<ciphernes_demoboy::KioskSession>(std::move(f),std::vector<uint8_t>(gb,gb+gbBytes),saveDirectory?saveDirectory:"");
+    if(!candidate->valid())return 0;
+    ciphernes_unload_rom(h);candidate->setSampleRate(h->audioSampleRate);
+    h->kiosk=std::move(candidate);h->romLoaded=true;return 1;
+#else
+    (void)h;(void)firmware;(void)firmwareBytes;(void)gb;(void)gbBytes;(void)saveDirectory;return 0;
+#endif
+}
 static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_ptr<Cartridge>& c) {
     if (!h || !c) return 0;
     h->lastLoadDiagnostic = c->loadDiagnostic();
@@ -242,6 +288,10 @@ static int ciphernes_install_cartridge(CIPHERNES_Handle* h, const std::shared_pt
         ((hw.fourScore||hw.model==ciphernes_controller::Nes101)&&c->defaultsToFamilyKeyboard()))) {
         h->lastLoadDiagnostic.code=CIPHERNES_ROM_LOAD_UNSUPPORTED_BOARD_OR_GEOMETRY;return 0;
     }
+#ifdef CIPHERNES_EMBED_MILOGB
+    if(h->kiosk&&!h->kiosk->flushBattery())return 0;
+    h->kiosk.reset();
+#endif
     c->setExpansionAudioSampleRate(h->audioSampleRate);
     h->nsf.reset();
     if (ciphernes_compat::usesShenLongConversion(h->activeProfile()) || ciphernes_compat::isFighters97(h->activeProfile()) || ciphernes_compat::usesBoard15(h->activeProfile()) || h->activeProfile()==ciphernes_compat::BioSenshiM34 || (h->activeProfile()==ciphernes_compat::JumpyDemo || h->activeProfile()==ciphernes_compat::LunarYearEarly || h->activeProfile()==ciphernes_compat::AudioTester13LegacyWriter) || ciphernes_compat::usesLogicalLast(h->activeProfile()) || ciphernes_compat::usesLegacyPongOam(h->activeProfile()) || ciphernes_compat::usesLegacyIgnoreMonochrome(h->activeProfile()) || ciphernes_compat::usesLegacyInitialFrameIrqInhibit(h->activeProfile())) h->bus.ppu.clearAssistedDisplayMemory();
@@ -267,6 +317,7 @@ static void ciphernes_flush_replaced_cartridge(CIPHERNES_Handle* h) {
 }
 
 static int load_nsf_image(CIPHERNES_Handle* h,const uint8_t* p,size_t n){
+    if(!ciphernes_demoboy_flush(h))return 0;
     if(h->measuredClockSelected()){h->lastLoadDiagnostic={CIPHERNES_ROM_LOAD_CLOCK_PROFILE_UNSUPPORTED};return 0;}
     auto player=std::make_unique<NsfPlayer>();
     player->sampleRate(h->audioSampleRate);
@@ -450,6 +501,10 @@ CIPHERNES_API int ciphernes_virtual_swap_cartridge(CIPHERNES_Handle* h,const cha
 
 CIPHERNES_API void ciphernes_unload_rom(CIPHERNES_Handle* h) {
     if (!h) return;
+#ifdef CIPHERNES_EMBED_MILOGB
+    if(h->kiosk&&!h->kiosk->flushBattery())return;
+    h->kiosk.reset();
+#endif
     h->privateMovie=false;h->bus.movieObserve=false;h->virtualSwapSession=false;
     h->nsf.reset();
     if (h->cart) h->cart->flushSave();
@@ -463,6 +518,9 @@ CIPHERNES_API void ciphernes_unload_rom(CIPHERNES_Handle* h) {
 }
 
 CIPHERNES_API void ciphernes_reset_soft(CIPHERNES_Handle* h) {
+#ifdef CIPHERNES_EMBED_MILOGB
+    if(h&&h->kiosk){h->kiosk->reset(false);return;}
+#endif
 #ifdef CIPHERNES_LAB_NTSC_CLOCK
     if(h&&h->bus.laboratoryClockActive)return;
 #endif
@@ -482,6 +540,9 @@ CIPHERNES_API void ciphernes_reset_soft(CIPHERNES_Handle* h) {
 }
 
 CIPHERNES_API void ciphernes_reset_hard(CIPHERNES_Handle* h) {
+#ifdef CIPHERNES_EMBED_MILOGB
+    if(h&&h->kiosk){h->kiosk->reset(true);return;}
+#endif
     if (!h || h->virtualSwapSession || ciphernes_active_ntsc_clock_alignment(h)) return;
     if(h->nsf){h->nsf->select(h->nsf->track);return;}
     // Preserve battery saves before resetting.
@@ -770,6 +831,9 @@ CIPHERNES_API double ciphernes_get_nominal_frame_rate(CIPHERNES_Handle* h) {
 
 CIPHERNES_API uint64_t ciphernes_run_frame(CIPHERNES_Handle* h) {
     if (!h) return 0;
+#ifdef CIPHERNES_EMBED_MILOGB
+    if(h->kiosk){auto before=h->kiosk->tvDots();return h->kiosk->runFrame()?h->kiosk->tvDots()-before:0;}
+#endif
 
     if(h->nsf)return h->nsf->frame();
 #ifdef CIPHERNES_LAB_NTSC_CLOCK
@@ -809,6 +873,11 @@ CIPHERNES_API uint64_t ciphernes_run_frame(CIPHERNES_Handle* h) {
 
 CIPHERNES_API uint64_t ciphernes_run_frame_with_input(CIPHERNES_Handle* h, uint8_t port1_buttons, uint8_t port2_buttons) {
     if (!h) return 0;
+#ifdef CIPHERNES_EMBED_MILOGB
+    if(h->kiosk){uint8_t m=0xff;const uint8_t bits[]={0x80,0x40,0x20,0x10,1,2,8,4};
+        for(unsigned i=0;i<8;++i)if(port1_buttons&bits[i])m=uint8_t(m&~(1u<<i));
+        h->kiosk->input(m);return ciphernes_run_frame(h);}
+#endif
     safe_set_controller(h->bus, 0, port1_buttons);
     safe_set_controller(h->bus, 1, port2_buttons);
     return ciphernes_run_frame(h);
@@ -850,6 +919,9 @@ CIPHERNES_API void ciphernes_set_controller(CIPHERNES_Handle* h, int controller_
 
 CIPHERNES_API const uint32_t* ciphernes_get_framebuffer(CIPHERNES_Handle* h) {
     if (!h) return nullptr;
+#ifdef CIPHERNES_EMBED_MILOGB
+    if(h->kiosk)return h->kiosk->framebuffer().data();
+#endif
     return h->bus.ppu.getFrame().data();
 }
 
@@ -864,7 +936,7 @@ CIPHERNES_API int ciphernes_set_custom_palette(CIPHERNES_Handle* h, const uint8_
 }
 CIPHERNES_API const uint32_t* ciphernes_get_rgb_presentation_framebuffer(CIPHERNES_Handle* h) {
     if (!h) return nullptr;
-    return h->nsf ? ciphernes_get_framebuffer(h) : h->bus.ppu.getPresentationFrame();
+    return (h->nsf||ciphernes_demoboy_active(h)) ? ciphernes_get_framebuffer(h) : h->bus.ppu.getPresentationFrame();
 }
 CIPHERNES_API void ciphernes_enable_sprite_limit_removal(CIPHERNES_Handle* h, int enabled) {
     if (h) h->bus.ppu.setSpriteLimitRemoval(enabled!=0);
@@ -900,6 +972,9 @@ CIPHERNES_API void ciphernes_set_audio_sample_rate(CIPHERNES_Handle* h, double s
     if (!h) return;
     if (sample_rate_hz <= 0.0) return;
     h->audioSampleRate = sample_rate_hz;
+#ifdef CIPHERNES_EMBED_MILOGB
+    if(h->kiosk)h->kiosk->setSampleRate(sample_rate_hz);
+#endif
     h->bus.apu.setSampleRate(sample_rate_hz);
     if(h->nsf)h->nsf->sampleRate(sample_rate_hz);
     if (h->cart) h->cart->setExpansionAudioSampleRate(sample_rate_hz);
@@ -907,6 +982,9 @@ CIPHERNES_API void ciphernes_set_audio_sample_rate(CIPHERNES_Handle* h, double s
 
 CIPHERNES_API int ciphernes_take_audio_samples_i16(CIPHERNES_Handle* h, int16_t* out_samples, int max_samples) {
     if (!h || !out_samples || max_samples <= 0) return 0;
+#ifdef CIPHERNES_EMBED_MILOGB
+    if(h->kiosk)return h->kiosk->takeAudio(out_samples,max_samples);
+#endif
     if(h->nsf)return h->nsf->bus.apu.copyAndClearSamplesI16(out_samples,max_samples);
     int n = h->bus.apu.copyAndClearSamplesI16(out_samples, max_samples);
     // Expansion audio is already combined at each APU sample tick. Mixing it
@@ -916,6 +994,9 @@ CIPHERNES_API int ciphernes_take_audio_samples_i16(CIPHERNES_Handle* h, int16_t*
 
 CIPHERNES_API void ciphernes_set_audio_enabled(CIPHERNES_Handle* h, int enabled) {
     if (!h) return;
+#ifdef CIPHERNES_EMBED_MILOGB
+    if(h->kiosk)h->kiosk->enableAudio(enabled!=0);
+#endif
     h->bus.apu.setAudioEnabled(enabled != 0);
     if(h->nsf)h->nsf->bus.apu.setAudioEnabled(enabled!=0);
 }
@@ -978,6 +1059,7 @@ static inline std::vector<uint8_t>& build_state_blob(CIPHERNES_Handle* h, bool f
 }
 
 ciphernes_rewind_state::View ciphernes_rewind_state::borrow(CIPHERNES_Handle* h) {
+    if(ciphernes_demoboy_active(h))return {};
     if (!h || !h->romLoaded || h->bus.genieMenu || h->virtualSwapSession || h->measuredClockSelected()) return {};
     const auto& scratch=build_state_blob(h,false);
     if (scratch.empty() || scratch.size()>UINT32_MAX) return {};
@@ -985,6 +1067,7 @@ ciphernes_rewind_state::View ciphernes_rewind_state::borrow(CIPHERNES_Handle* h)
 }
 
 CIPHERNES_API uint32_t ciphernes_get_state_size(CIPHERNES_Handle* h) {
+    if(ciphernes_demoboy_active(h))return 0;
 #ifdef CIPHERNES_LAB_NTSC_CLOCK
     if(h&&h->bus.laboratoryClockActive)return 0;
 #endif
@@ -994,6 +1077,7 @@ CIPHERNES_API uint32_t ciphernes_get_state_size(CIPHERNES_Handle* h) {
 }
 
 CIPHERNES_API uint32_t ciphernes_save_state(CIPHERNES_Handle* h, uint8_t* out_state, uint32_t out_capacity) {
+    if(ciphernes_demoboy_active(h))return 0;
 #ifdef CIPHERNES_LAB_NTSC_CLOCK
     if(h&&h->bus.laboratoryClockActive)return 0;
 #endif
@@ -1006,6 +1090,7 @@ CIPHERNES_API uint32_t ciphernes_save_state(CIPHERNES_Handle* h, uint8_t* out_st
 
 // Used for per-frame rewind snapshots; do not repeatedly persist battery RAM.
 CIPHERNES_API uint32_t ciphernes_save_state_transient(CIPHERNES_Handle* h, uint8_t* out_state, uint32_t out_capacity) {
+    if(ciphernes_demoboy_active(h))return 0;
 #ifdef CIPHERNES_LAB_NTSC_CLOCK
     if(h&&h->bus.laboratoryClockActive)return 0;
 #endif
@@ -1017,6 +1102,7 @@ CIPHERNES_API uint32_t ciphernes_save_state_transient(CIPHERNES_Handle* h, uint8
 }
 
 CIPHERNES_API int ciphernes_load_state(CIPHERNES_Handle* h, const uint8_t* state, uint32_t state_size) {
+    if(ciphernes_demoboy_active(h))return 0;
 #ifdef CIPHERNES_LAB_NTSC_CLOCK
     if(h&&h->bus.laboratoryClockActive)return 0;
 #endif

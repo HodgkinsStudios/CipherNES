@@ -1,5 +1,7 @@
 # CipherNES v0.4.1 — Hardware accuracy and diagnostics
 
+The optional v0.4.2 development [Demo Boy II configuration](DEMO_BOY_II.md) has a separate device evidence record. Its two original firmware wrappers and interactive captured display do not alter strict NES compatibility or imply physical device timing certification. The [development qualification](DEMO_BOY_II_QUALIFICATION.md) records the latest 193/193 configured ROM-free tests and both exact 147/147 AccuracyCoin runs.
+
 [Documentation](README.md) · [Reproduction harnesses](../tests/accuracy/README.md)
 
 ## AccuracyCoin — 147 / 147

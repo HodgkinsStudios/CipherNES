@@ -146,3 +146,7 @@ Artwork ZIP validation/import dynamically loads libarchive.so.13 and libxml2.so.
 
 
 The v0.4.1 release workflow publishes only after validation and packaging succeed. Private test images are never included.
+
+## Experimental embedded MiloGB (0.4.2 development)
+
+On Linux x86-64, GNU assembler (`as`) builds the verified MiloGB assembly source into object files that link directly into the CipherNES executable. No separate Game Boy shared library is required. Set `CIPHERNES_MILOGB=0` before `./build_ubuntu.sh` to build without this optional backend; ordinary NES operation remains available. See [Demo Boy II](DEMO_BOY_II.md) for firmware and qualification details.

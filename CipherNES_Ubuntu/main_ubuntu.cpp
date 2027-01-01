@@ -1,4 +1,7 @@
 #include "nsf_wav.h"
+#include "../CipherNES_Core/demoboy_board.h"
+#include "../CipherNES_Core/milogb_adapter.h"
+#include "../CipherNES_Core/demoboy_firmware.h"
 #include "vs_arcade.h"
 #include "../CipherNES_Core/vs_dual_machine.h"
 #include "../CipherNES_Core/vs_dual_autodetect.h"
@@ -66,7 +69,7 @@ bool requestedCompositeVideo = false;
 // Session-only override, applied before the first frame of every mapper-4 load.
 int requestedMmc3IrqProfile = -1;
 const uint32_t* presentationFrame(CIPHERNES_Handle* core) {
-    return requestedCompositeVideo ? ciphernes_get_composite_framebuffer(core) : ciphernes_get_rgb_presentation_framebuffer(core);
+    return requestedCompositeVideo&&!ciphernes_demoboy_active(core) ? ciphernes_get_composite_framebuffer(core) : ciphernes_get_rgb_presentation_framebuffer(core);
 }
 const Uint32 AUDIO_PREROLL_SAMPLES = 1536u; // ~34.8 ms at 44.1 kHz
 const uint8_t PAD_A = 0x80;
@@ -87,10 +90,11 @@ const int MENU_ITEM_H = 28;
 
 const char* PLATFORM_DISPLAY_NAME = "Ubuntu";
 const char* PLATFORM_WINDOW_TITLE = "CipherNES";
-constexpr char ABOUT_VERSION[] = "Version 0.4.1";
+constexpr char ABOUT_VERSION[] = "Version 0.4.2";
 const char* PLATFORM_SDL_MAPPING_TAG = "Linux";
 
 enum CommandId {
+    CMD_DEMOBOY_WORKSPACE=1750,CMD_DEMOBOY_IMPORT,CMD_LOAD_GB,CMD_DEMOBOY_TIMER=1756,CMD_DEMOBOY_RETURN,CMD_DEMOBOY_CLOSE,
     CMD_CUSTOM_PALETTE_TOGGLE = 1600, CMD_CUSTOM_PALETTE_IMPORT, CMD_SPRITE_LIMIT_REMOVAL,
     CMD_PREFERENCES = 1100, CMD_UI_STATUS, CMD_SHORTCUTS, CMD_UI_SYSTEM, CMD_UI_LIGHT, CMD_UI_DARK, CMD_UI_RGB, CMD_UI_COMPOSITE, CMD_UI_NTSC, CMD_UI_PAL, CMD_UI_DENDY, CMD_UI_MMC3_AUTO, CMD_UI_MMC3_NEC, CMD_UI_MMC3_SHARP, CMD_UI_PORT1, CMD_UI_PORT2, CMD_UI_COMPATIBILITY,
     CMD_HOME=1400, CMD_LIBRARY, CMD_CLOSE_ROM, CMD_UNUSED_LIBRARY_START, CMD_SAVE_MANAGER, CMD_ROM_DETAILS, CMD_PERFORMANCE, CMD_UI_PERF_OVERLAY, CMD_FRAME_STEP, CMD_VOLUME_UP, CMD_VOLUME_DOWN, CMD_ASPECT_CORRECT, CMD_PIXEL_INTEGER, CMD_FILTER_NEAREST, CMD_FILTER_LINEAR, CMD_AUDIO_DEVICE, CMD_AUDIO_LATENCY, CMD_PAUSE_FOCUS, CMD_TRACK_PLAYTIME, CMD_LIBRARY_FOLDERS, CMD_SAVE_BACKUP, CMD_SAVE_IMPORT, CMD_SAVE_EXPORT, CMD_INPUT_DIAGNOSTICS, CMD_SCREENSHOT_RAW, CMD_REWIND_MEMORY, CMD_WINDOW_SCALE, CMD_UI_VSYNC, CMD_INPUT_DEADZONE, CMD_PROFILE_SAVE, CMD_PROFILE_CLEAR, CMD_AUTO_RECOVERY, CMD_LOAD_RECOVERY, CMD_SCREENSHOT_DISPLAY, CMD_HIGH_CONTRAST, CMD_UI_SCALE, CMD_LIBRARY_RECURSIVE, CMD_LIBRARY_SCAN_STARTUP, CMD_LIBRARY_HISTORY, CMD_LIBRARY_CLEAR_HISTORY, CMD_LIBRARY_RESCAN, CMD_LIBRARY_ADD, CMD_LIBRARY_CANCEL, CMD_FIRMWARE_VERIFY, CMD_ARTWORK_ROTATION, CMD_NSF_LIBRARY, CMD_NSF_PLAYER, CMD_NSF_FOLDERS, CMD_SPEED_CUSTOM, CMD_SPEED_RESET, CMD_AUDIO_ALL_ON=CMD_SPEED_RESET+6, CMD_AUDIO_ALL_OFF, CMD_ART_PACK, CMD_ART_PACK_REPLACE, CMD_ART_PACK_CANCEL, CMD_BASIC_CONFIG, CMD_LIBRARY_IMAGE, CMD_ART_PACK_SKIP,
@@ -129,7 +133,7 @@ enum TasMode {
 };
 
 
-enum ScreenMode { SCREEN_GAME, SCREEN_CONTROLLER, SCREEN_CHEATS, SCREEN_GAME_GENIE, SCREEN_INFO, SCREEN_PREFERENCES, SCREEN_SHORTCUTS, SCREEN_ARCADE, SCREEN_UNUSED_EXTENDED, SCREEN_HOME, SCREEN_LIBRARY, SCREEN_SAVE_MANAGER, SCREEN_ROM_DETAILS, SCREEN_PERFORMANCE, SCREEN_LIBRARY_DETAIL, SCREEN_INPUT_DIAGNOSTICS, SCREEN_NSF_LIBRARY, SCREEN_SYSTEM, SCREEN_SPEED, SCREEN_CAPTURE, SCREEN_AUDIO, SCREEN_TAPE, SCREEN_TAS, SCREEN_INPUT_SETUP, SCREEN_CHEAT_SETUP, SCREEN_CLOCK_ALIGNMENT, SCREEN_STUDIO };
+enum ScreenMode { SCREEN_GAME, SCREEN_CONTROLLER, SCREEN_CHEATS, SCREEN_GAME_GENIE, SCREEN_INFO, SCREEN_PREFERENCES, SCREEN_SHORTCUTS, SCREEN_ARCADE, SCREEN_UNUSED_EXTENDED, SCREEN_HOME, SCREEN_LIBRARY, SCREEN_SAVE_MANAGER, SCREEN_ROM_DETAILS, SCREEN_PERFORMANCE, SCREEN_LIBRARY_DETAIL, SCREEN_INPUT_DIAGNOSTICS, SCREEN_NSF_LIBRARY, SCREEN_SYSTEM, SCREEN_SPEED, SCREEN_CAPTURE, SCREEN_AUDIO, SCREEN_TAPE, SCREEN_TAS, SCREEN_INPUT_SETUP, SCREEN_CHEAT_SETUP, SCREEN_CLOCK_ALIGNMENT, SCREEN_STUDIO, SCREEN_DEMOBOY, SCREEN_DEMOBOY_DETAIL };
 
 
 struct MenuItemDef {
@@ -973,6 +977,7 @@ public:
     int runNsfUiSelfTest(const std::string& path);
     int runDesktopUiSelfTest();
     int runWorkspaceSelfTest(const std::string& path);
+    int runDemoBoySelfTest(const std::string& firmware,const std::string& gb,const std::string& output);
     int runControllerHardwareSelfTest(const std::string& path);
     int runClockAlignmentSelfTest(const std::string& path);
     int runVirtualSwapSelfTest(const std::string& source,const std::string& target);
@@ -998,7 +1003,36 @@ private:
     CIPHERNES_Handle* core;
     bool running, romLoaded, paused, muted, fullscreen, stretched;
     bool cheatsEnabled, unpacedRunWasActive;
-    bool ggBootEnabled=false, ggRomAvailable=false;
+    ciphernes_demoboy::BootSelection bootSelection;
+    bool ggRomAvailable=false;
+    bool gameGenieSelected()const{return bootSelection.selected(ciphernes_demoboy::BootMode::GameGenie);}
+    ciphernes_demoboy::Firmware demoFirmware;
+    uint8_t demoDip=6;
+    bool flushKiosk(){if(ciphernes_demoboy_flush(core))return true;toast("Could not write GB battery save; session retained");return false;}
+    bool demoFirmwareInstalled()const{return ciphernes_demoboy_supported()&&!demoFirmware.original.empty();}
+    bool demoWorkspaceView()const{return screenMode==SCREEN_DEMOBOY||screenMode==SCREEN_DEMOBOY_DETAIL;}
+    bool demoBoyAvailable()const{return demoFirmwareInstalled()&&requestedTimingRegion==0&&!clockSelected()&&!ciphernes_has_nondefault_controller_hardware(core)&&!requestedCompositeVideo;}
+    bool kioskActive()const{return ciphernes_demoboy_active(core)!=0;}
+    const char* demoBoyUnavailableReason()const{
+        if(!ciphernes_demoboy_supported())return "MiloGB unavailable on this build";
+        if(demoFirmware.original.empty())return "Import Demo Boy II firmware in Preferences > Firmware";
+        if(requestedTimingRegion!=0||clockSelected()||requestedCompositeVideo)return "Demo Boy II requires NTSC Legacy RGB";
+        if(ciphernes_has_nondefault_controller_hardware(core))return "Demo Boy II requires standard input hardware";
+        return "Demo Boy II ready";
+    }
+    bool loadGb(const std::string&,const std::string& expectedHash={});
+    void refreshDemoFirmware();double lastDemoFirmwareCheck=0;
+    bool launchLibraryEntry(const desktop::GameEntry& e,bool nsfOnly=false,bool gameOnly=true){if(desktop::isGameBoy(e))return demoWorkspaceView()&&loadGb(e.path,e.hash);if(demoWorkspaceView())return false;return loadRom(e.path,nsfOnly,gameOnly);}
+    bool kioskCommandUnavailable(int)const;
+    // Private, one-shot chooser result used only by explicit desktop self-test.
+    // Production always invokes the normal GTK native chooser.
+    bool selfTestRomChoiceReady=false;nesui::NativeChoice selfTestRomChoice;
+    nesui::NativeChoice chooseRomFile(const char* title,const std::filesystem::path& initial,bool folders,const std::vector<const char*>& patterns){
+        if(selfTestRomChoiceReady){selfTestRomChoiceReady=false;return std::move(selfTestRomChoice);}
+        return nesui::NativeChooser().choose(title,initial,folders,patterns);
+    }
+    void inspectDemoBoyFirmware();
+    bool importDemoBoyFirmware(const std::string&);
     std::string ggLoadNotice;
     bool ggMenuActive() const { return ciphernes_game_genie_boot_stage(core)==1; }
     bool ggSessionActive() const { return ciphernes_game_genie_boot_stage(core)!=0; }
@@ -1070,16 +1104,17 @@ private:
     int mouseX, mouseY, activeMenu, screenMode;
     desktop::GameLibrary library;
     desktop::GameLibrary musicLibrary{true};
-    desktop::GameLibrary& viewLibrary(){return screenMode==SCREEN_NSF_LIBRARY||(screenMode==SCREEN_PREFERENCES&&preferencesTab==10)?musicLibrary:library;}
-    const desktop::GameLibrary& viewLibrary()const{return screenMode==SCREEN_NSF_LIBRARY||(screenMode==SCREEN_PREFERENCES&&preferencesTab==10)?musicLibrary:library;}
+    desktop::GameLibrary gbLibrary{desktop::LibraryMediaKind::GameBoy};
+    desktop::GameLibrary& viewLibrary(){return screenMode==SCREEN_NSF_LIBRARY||(screenMode==SCREEN_PREFERENCES&&preferencesTab==10)?musicLibrary:((screenMode==SCREEN_PREFERENCES&&preferencesTab==14)||demoWorkspaceView()?gbLibrary:library);}
+    const desktop::GameLibrary& viewLibrary()const{return screenMode==SCREEN_NSF_LIBRARY||(screenMode==SCREEN_PREFERENCES&&preferencesTab==10)?musicLibrary:((screenMode==SCREEN_PREFERENCES&&preferencesTab==14)||demoWorkspaceView()?gbLibrary:library);}
     std::thread artPackWorker;std::atomic<bool> artPackBusy{false},artPackCancel{false},artPackReady{false};std::atomic<int> artPackProgress{0};desktop::artwork_pack::Result artPackResult;std::atomic<int> artPackChoice{0},artPackConflicts{0};
     int pageActionFocus=-1; bool speedEdit=false; std::string speedEntry;
     int disconnectedChoice[2]={-1,-1},disconnectedOptions[2]={0,0};
     std::vector<MenuItemDef> pageActions()const; void drawActionPage(int,int); bool actionPageClick(int,int,int,int); bool actionPageKey(const SDL_KeyboardEvent&);
-    bool actionPage()const{return screenMode>=SCREEN_SYSTEM;}
+    bool actionPage()const{return screenMode>=SCREEN_SYSTEM&&screenMode<=SCREEN_STUDIO;}
     void togglePortDisconnect(int); int selectedPortKind(int)const; void setPortKind(int,int); void cyclePortKind(int,int);
     desktop::GameEntry currentGame;
-    bool musicGrid=true,musicFavourites=false,musicRecentView=false;
+    bool musicGrid=true,musicFavourites=false,musicRecentView=false,gbGrid=true,gbFavourites=false;
     bool libraryGrid=true,libraryFavourites=false,librarySearchActive=false,perfOverlay=false;
     bool libraryRecursive=true,libraryScanStartup=true,rememberHistory=true,confirmClearHistory=false;
     int libraryPage=0,libraryFocus=-1,masterVolume=100,homeFocus=-1;
@@ -1097,7 +1132,9 @@ private:
     bool mediaStripClick(const std::string&,SDL_Rect,int,int,bool);
     void drawMediaDialog(int,int);bool mediaDialogClick(int,int,int,int);bool mediaDialogKey(const SDL_KeyboardEvent&);
     void libraryContext(int,int,int,int);
-    std::string mediaHash,mediaPendingPath,mediaSwapHash,mediaSwapName;int mediaMode=0,mediaKind=0,mediaIndex=0,mediaFocus=0,mediaCtxX=0,mediaCtxY=0;
+    std::string mediaHash,mediaPendingPath,mediaSwapHash,mediaSwapName;
+    std::string gbArchivePending;std::vector<ZipGbMember> gbArchiveMembers;
+    void finishGbArchive(bool select);int mediaMode=0,mediaKind=0,mediaIndex=0,mediaFocus=0,mediaCtxX=0,mediaCtxY=0;
     int libraryImage=0;std::unordered_map<std::string,std::vector<std::string>> libraryImagePaths;std::string libraryCover(const desktop::GameEntry&,uint32_t);int rotationSeconds=5;uint32_t lastLibraryClick=0;std::string lastLibraryPath;
     std::unordered_map<std::string,uint64_t> artUse;uint64_t artTick=0;size_t artBytes=0;
     desktop::ArtTexture& cachedArt(const std::string&,int=256);
@@ -1537,7 +1574,7 @@ bool App::initialize() {
     }
     if (!std::getenv("CIPHERNES_SKIP_INITIAL_CONTROLLER_SCAN")) openControllers();
     // Directories were created under the per-user data root before startup.
-    resetExtendedBindings();loadInputBindings(); if(requestedClockAlignment>=0&&clockAlignment()!=requestedClockAlignment){std::cerr<<"Requested clock alignment could not be selected with current hardware\n";return false;} applyVideoFilter(); if(sdl.StopTextInput)sdl.StopTextInput(); library.load();musicLibrary.load();migrateMusicLibrary();refreshLibraryFilter(); applyExtended(); refreshGameGenie(); buildMenus();screenMode=SCREEN_HOME;
+    resetExtendedBindings();loadInputBindings(); if(requestedClockAlignment>=0&&clockAlignment()!=requestedClockAlignment){std::cerr<<"Requested clock alignment could not be selected with current hardware\n";return false;} applyVideoFilter(); if(sdl.StopTextInput)sdl.StopTextInput(); library.load();musicLibrary.load();gbLibrary.load();migrateMusicLibrary();refreshLibraryFilter(); applyExtended(); refreshGameGenie(); buildMenus();screenMode=SCREEN_HOME;
     updateTitle();
     return true;
 }
@@ -1760,7 +1797,7 @@ bool App::loadInputBindings() {
     aspectCorrect=xmlTag(xml,"AspectCorrect")=="1";linearFilter=xmlTag(xml,"LinearFilter")=="1";pauseOnFocus=xmlTag(xml,"PauseOnFocus")=="1";autoRecovery=xmlTag(xml,"AutoRecovery")=="1";trackPlaytime=xmlTag(xml,"TrackPlaytime")!="0";
     auto mute=xmlTag(xml,"GameMuted"),mask=xmlTag(xml,"GameApuMask");if(!isNsf()){muted=mute=="1";apuMask=mask.empty()?31:std::clamp(std::atoi(mask.c_str()),0,31);}else{gameMutedBeforeNsf=mute=="1";gameMaskBeforeNsf=mask.empty()?31:std::clamp(std::atoi(mask.c_str()),0,31);}
     for(int p=0;p<2;++p){auto v=xmlTag(xml,"DisconnectedChoice"+std::to_string(p));disconnectedChoice[p]=v.empty()?-1:std::clamp(std::atoi(v.c_str()),-1,116);disconnectedOptions[p]=std::clamp(std::atoi(xmlTag(xml,"DisconnectedOptions"+std::to_string(p)).c_str()),0,3);}
-    musicGrid=xmlTag(xml,"MusicGrid")!="0";musicFavourites=xmlTag(xml,"MusicFavourites")=="1";
+    musicGrid=xmlTag(xml,"MusicGrid")!="0";musicFavourites=xmlTag(xml,"MusicFavourites")=="1";gbGrid=xmlTag(xml,"GbGrid")!="0";gbFavourites=xmlTag(xml,"GbFavourites")=="1";
     libraryImage=std::clamp(std::atoi(xmlTag(xml,"LibraryImage").c_str()),0,3);auto rot=xmlTag(xml,"ArtworkRotation");if(!rot.empty())rotationSeconds=std::clamp(std::atoi(rot.c_str()),0,30);libraryGrid=xmlTag(xml,"LibraryGrid")!="0";libraryFavourites=xmlTag(xml,"LibraryFavourites")=="1";libraryRecursive=xmlTag(xml,"LibraryRecursive")!="0";libraryScanStartup=xmlTag(xml,"LibraryScanStartup")!="0";rememberHistory=xmlTag(xml,"RememberHistory")!="0";perfOverlay=xmlTag(xml,"PerformanceOverlay")=="1";auto volume=xmlTag(xml,"MasterVolume");masterVolume=volume.empty()?100:std::clamp(std::atoi(volume.c_str()),0,100);
     for(int i=0;i<4;++i){extChoice[i]=std::clamp(std::atoi(xmlTag(xml,"ExtChoice"+std::to_string(i)).c_str()),0,16);extOptions[i]=std::clamp(std::atoi(xmlTag(xml,"ExtOptions"+std::to_string(i)).c_str()),0,3);for(int j=0;j<10;++j){auto tag="Ext"+std::to_string(i)+"Key"+std::to_string(j);auto v=xmlTag(xml,tag);if(!v.empty())extKeys[i][j]=std::clamp(std::atoi(v.c_str()),0,511);v=xmlTag(xml,tag+"Pad");if(!v.empty())extPads[i][j]=parsePadBinding(v);}}
     extMouseSlot=std::clamp(std::atoi(xmlTag(xml,"ExtMouseSlot").c_str()),0,3);extMouseRelative=xmlTag(xml,"ExtRelative")=="1";auto sp=xmlTag(xml,"ExtMouseScale");if(!sp.empty())extMouseScale=std::clamp(std::atoi(sp.c_str()),1,4);auto oct=xmlTag(xml,"PianoOctave");if(!oct.empty())pianoOctave=std::clamp(std::atoi(oct.c_str()),2,7);
@@ -1852,7 +1889,7 @@ bool App::saveInputBindings() {
     xml<<"<VsyncRequested>"<<vsyncRequested<<"</VsyncRequested>\n<AudioLatency>"<<latencySamples<<"</AudioLatency>\n<AudioDevice>"<<xmlEscape(preferredAudio)<<"</AudioDevice>\n<RewindMemory>"<<rewindMemory<<"</RewindMemory>\n";
     xml<<"<AspectCorrect>"<<aspectCorrect<<"</AspectCorrect>\n<LinearFilter>"<<linearFilter<<"</LinearFilter>\n<PauseOnFocus>"<<pauseOnFocus<<"</PauseOnFocus>\n<TrackPlaytime>"<<trackPlaytime<<"</TrackPlaytime>\n";
     xml<<"<GameMuted>"<<(isNsf()?gameMutedBeforeNsf:muted)<<"</GameMuted>\n<GameApuMask>"<<int(isNsf()?gameMaskBeforeNsf:apuMask)<<"</GameApuMask>\n";for(int p=0;p<2;++p)xml<<"<DisconnectedChoice"<<p<<">"<<disconnectedChoice[p]<<"</DisconnectedChoice"<<p<<">\n<DisconnectedOptions"<<p<<">"<<disconnectedOptions[p]<<"</DisconnectedOptions"<<p<<">\n";
-    xml<<"<MusicGrid>"<<musicGrid<<"</MusicGrid>\n<MusicFavourites>"<<musicFavourites<<"</MusicFavourites>\n";
+    xml<<"<MusicGrid>"<<musicGrid<<"</MusicGrid>\n<MusicFavourites>"<<musicFavourites<<"</MusicFavourites>\n<GbGrid>"<<gbGrid<<"</GbGrid>\n<GbFavourites>"<<gbFavourites<<"</GbFavourites>\n";
     xml<<"<LibraryImage>"<<libraryImage<<"</LibraryImage>\n<ArtworkRotation>"<<rotationSeconds<<"</ArtworkRotation>\n<LibraryGrid>"<<libraryGrid<<"</LibraryGrid>\n<LibraryFavourites>"<<libraryFavourites<<"</LibraryFavourites>\n<LibraryRecursive>"<<libraryRecursive<<"</LibraryRecursive>\n<LibraryScanStartup>"<<libraryScanStartup<<"</LibraryScanStartup>\n<RememberHistory>"<<rememberHistory<<"</RememberHistory>\n<PerformanceOverlay>"<<perfOverlay<<"</PerformanceOverlay>\n<MasterVolume>"<<masterVolume<<"</MasterVolume>\n";
     for(int i=0;i<3;++i)xml<<"<ArcadeKey"<<i<<">"<<arcadeKeys[i]<<"</ArcadeKey"<<i<<">\n<ArcadePad"<<i<<">"<<padBindingToken(arcadePads[i])<<"</ArcadePad"<<i<<">\n";
     xml<<"<CompatibilityMode>"<<ciphernes_get_compatibility_mode(core)<<"</CompatibilityMode>\n";
@@ -1882,7 +1919,7 @@ bool App::saveInputBindings() {
 void App::buildMenus() {
     menus.clear(); MenuRootDef root;
     auto add=[&](const char* title,std::initializer_list<MenuItemDef> items){root.text=title;root.items=items;menus.push_back(root);};
-    add("File",{{CMD_HOME,"Home"},{CMD_LOAD_ROM,"Open ROM..."},{CMD_CLOSE_ROM,"Close ROM"},{CMD_OPEN_DUAL,"Open Vs. DualSystem..."},{CMD_LOAD_NSF,"Open NSF..."},{CMD_FDS_BIOS,"Import FDS BIOS..."},{CMD_IMPORT_GG,"Import Game Genie ROM..."},{CMD_QUIT,"Quit"}});
+    add("File",{{CMD_HOME,"Home"},{CMD_LOAD_ROM,"Load NES ROM..."},{CMD_CLOSE_ROM,"Close ROM"},{CMD_OPEN_DUAL,"Open Vs. DualSystem..."},{CMD_LOAD_NSF,"Open NSF..."},{CMD_FDS_BIOS,"Import FDS BIOS..."},{CMD_IMPORT_GG,"Import Game Genie ROM..."},{CMD_QUIT,"Quit"}});
     add("Emulation",{{CMD_PAUSE,"Pause / resume"},{0,"Reset",1},{CMD_SAVE_STATE,"Save state (F5)"},{CMD_LOAD_STATE,"Load state (F8)"},{CMD_SAVE_MANAGER,"Save state manager"},{CMD_FRAME_STEP,"Advance one frame"},{0,"State slot",6},{0,"Speed",8},{0,"FDS disk",7}});
     add("View",{{CMD_WINDOWED,"Windowed"},{CMD_FULLSCREEN,"Fullscreen"},{CMD_FULLSCREEN_STRETCHED,"Fullscreen (stretched)"},{CMD_UI_STATUS,"Show status bar"},{CMD_UI_PERF_OVERLAY,"Performance overlay"},{CMD_SCREENSHOT,"Screenshot (F9)"},{CMD_SCREENSHOT_RAW,"Raw framebuffer screenshot"},{CMD_SCREENSHOT_DISPLAY,"Displayed viewport screenshot"}});
     add("Settings",{{CMD_PREFERENCES,"Preferences..."},{CMD_CONFIG_CONTROLLER_INPUT,"Input Configuration"},{0,"Port 1",2},{0,"Port 2",3},{0,"Family BASIC keyboard",9},{CMD_MUTE,"Mute"},{0,"APU channels",5},{CMD_EXTENDED_INPUTS,"Input Configuration (Expansion)"}});
@@ -1928,11 +1965,11 @@ void App::updateTitle() {
 }
 
 void App::updateTasMenuState() {
-    const bool idleWithRom = !clockSelected() && romLoaded && !isNsf() && tasMode == TAS_IDLE && !ggSessionActive() && !hasArcade() && !hasZapper() && !hasMat() && !hasBasic() && !hasExtended() && !ciphernes_has_karaoke_input(core) && !ciphernes_has_nondefault_controller_hardware(core) && !virtualSwapActive();
+    const bool idleWithRom = !kioskActive() && !clockSelected() && romLoaded && !isNsf() && tasMode == TAS_IDLE && !ggSessionActive() && !hasArcade() && !hasZapper() && !hasMat() && !hasBasic() && !hasExtended() && !ciphernes_has_karaoke_input(core) && !ciphernes_has_nondefault_controller_hardware(core) && !virtualSwapActive();
     for (size_t r = 0; r < menus.size(); ++r) {
         for (size_t i = 0; i < menus[r].items.size(); ++i) {
             MenuItemDef& item = menus[r].items[i];
-            if(clockCommandUnavailable(item.command)){item.enabled=false;continue;}
+            if(clockCommandUnavailable(item.command)||kioskCommandUnavailable(item.command)){item.enabled=false;continue;}
             if(item.command==CMD_BOOT_GG){item.enabled=ggRomAvailable;continue;}
             if(item.command==CMD_EXTENDED_INPUTS){item.enabled=!isNsf()&&!hasArcade()&&!ggMenuActive()&&tasMode==TAS_IDLE;continue;}
             if(item.command==CMD_FRAME_STEP){item.enabled=romLoaded&&!isNsf()&&!ggMenuActive()&&tasMode==TAS_IDLE&&!avi.isOpen();continue;}
@@ -2115,6 +2152,7 @@ void App::stopTasForRomChange() {
 }
 
 bool App::loadRom(const std::string& path,bool nsfOnly,bool gameOnly) {
+    if(desktop::gameBoyPath(path)){toast("Use Demo Boy II to open a Game Boy cartridge");return false;}
     if(!studioLeave())return false;
     beginText(false);collectionEditing=false;
     // A verified split image is a cabinet component, not a standalone game.
@@ -2239,6 +2277,7 @@ bool App::loadRomImage(const uint8_t* data, uint32_t bytes, const std::string& v
 }
 
 void App::unloadRom() {
+    if(!flushKiosk())return;
     commitPlaytime();saveTape(false,true);saveRecovery();
     nsfStopWav();const bool wasNsf=isNsf();
     if (core && romLoaded) {
@@ -2286,6 +2325,7 @@ bool App::specialDown(int port, int index) const {
 }
 
 void App::pollSpecialBindings() {
+    if(kioskActive())return;
     if (isNsf() || screenMode != SCREEN_GAME || activeMenu >= 0 || (hasBasic()&&basicCapture)) return;
     for (int i = 0; i < SPECIAL_ACTION_COUNT; ++i) {
         bool down0 = specialDown(0, i), down1 = specialDown(1, i);
@@ -2364,6 +2404,7 @@ void App::clearRewindHistory() {
 }
 
 void App::captureRewindFrame() {
+    if(kioskActive())return;
     if(clockSelected())return;
     if (isNsf() || !romLoaded || ggMenuActive() || hasArcade() || virtualSwapActive()) return;
     // History encodes and owns its bytes before append returns. Borrow the
@@ -2457,7 +2498,7 @@ void App::mouseToOutput(int& x,int& y) const {
 bool App::clockAlignmentAllowed(int mode)const{
     if(mode==0)return true;
     if(mode<1||mode>4||requestedTimingRegion!=0||consoleModel()!=0||fourScore()||
-        ciphernes_get_compatibility_mode(core)||ggBootEnabled||cheatsEnabled||basicSelection==1||
+        ciphernes_get_compatibility_mode(core)||gameGenieSelected()||cheatsEnabled||basicSelection==1||
         removeSpriteLimit||portZapper[0]||portZapper[1]||portMat[0]||portMat[1]||hasExtended()||hasBasic()||
         std::any_of(std::begin(extChoice),std::end(extChoice),[](int x){return x!=0;}))return false;
     return true;
@@ -2473,7 +2514,8 @@ void App::selectClockAlignment(int mode){
 bool App::clockCommandUnavailable(int command)const{
     if(!clockSelected())return false;
     switch(command){
-    case CMD_SOFT_RESET:case CMD_HARD_RESET:case CMD_SAVE_STATE:case CMD_LOAD_STATE:case CMD_SAVE_MANAGER:
+    case CMD_SOFT_RESET:case CMD_HARD_RESET:case CMD_AUDIO_ALL_ON:case CMD_AUDIO_ALL_OFF:case CMD_APU_PULSE1:case CMD_APU_PULSE2:case CMD_APU_TRIANGLE:case CMD_APU_NOISE:case CMD_APU_DMC:
+    case CMD_SAVE_STATE:case CMD_LOAD_STATE:case CMD_SAVE_MANAGER:
     case CMD_LOAD_RECOVERY:case CMD_TAS_RECORD_INPUTS:case CMD_TAS_VIEW_RECORDED_INPUTS:case CMD_TAS_RESET_BEFORE_INPUT_RECORDING:
     case CMD_RECORD:case CMD_CONFIG_CHEATS:case CMD_ENABLE_CHEATS:case CMD_BOOT_GG:case CMD_OPEN_DUAL:case CMD_VIRTUAL_SWAP:
     case CMD_LOAD_NSF:case CMD_UI_COMPATIBILITY: return true;
@@ -2493,14 +2535,14 @@ bool App::hardwareSelectionAllowed(int model,bool four)const{
 void App::selectConsoleModel(int model){
     if(romLoaded||isNsf()){toast("Close the ROM before changing the console model");return;}
     if(!hardwareSelectionAllowed(model,fourScore())||!ciphernes_set_console_model(core,model)){toast("Console model conflicts with region or input hardware");return;}
-    if(model!=0)ggBootEnabled=false;
+    if(model!=0)bootSelection.clear(ciphernes_demoboy::BootMode::GameGenie);
     clearRewindHistory();saveInputBindings();updateTasMenuState();toast("Controller I/O model set for next cold boot");
 }
 void App::toggleFourScore(){
     const bool next=!fourScore();
     if(isNsf()||hasArcade()||ggSessionActive()||tasMode!=TAS_IDLE||avi.isOpen()||
        !hardwareSelectionAllowed(consoleModel(),next)||!ciphernes_set_four_score(core,next)){toast("Four Score requires two standard connected ports and no conflicting accessories");return;}
-    if(next)ggBootEnabled=false;fourScorePlayer=0;inputExpansion=false;inputBindingPage=0;inputPicker=false;
+    if(next)bootSelection.clear(ciphernes_demoboy::BootMode::GameGenie);fourScorePlayer=0;inputExpansion=false;inputBindingPage=0;inputPicker=false;
     capturePort=captureIndex=extCapture=-1;clearRewindHistory();saveInputBindings();updateTasMenuState();
     toast(next?"Four Score connected: four logical pads":"Four Score disconnected");
 }
@@ -2669,6 +2711,10 @@ void App::updateZappers() {
     zapperClick=false;
 }
 void App::runOneFrame(bool unpaced) {
+    if(kioskActive()){
+        if(!ciphernes_run_frame_with_input(core,readPad(0),0)){paused=true;toast("Demo Boy II stopped");resetAudioQueue(false);return;}
+        frameTextureDirty=true;restoredDisplayVisible=false;drainAudio(!muted&&!unpaced,false);return;
+    }
     if(isNsf()){
         if(!ciphernes_nsf_is_stopped(core)){ciphernes_run_frame(core);drainAudio(!muted&&!unpaced,false);if(nsfAutoNext&&ciphernes_nsf_elapsed(core)>=nsfTrackEnd())nsfAdvance(1,true);}
         return;
@@ -2723,7 +2769,7 @@ void App::runOneFrame(bool unpaced) {
 
 std::vector<unsigned char> App::captureState(bool persistBatterySave) {
     std::vector<unsigned char> state;
-    if (!romLoaded) return state;
+    if (!romLoaded||kioskActive()) return state;
     if (stateBufferCapacity < 4096u) {
         const uint32_t needed = ciphernes_get_state_size(core);
         stateBufferCapacity = needed > UINT32_MAX - 4096u ? needed : needed + 4096u;
@@ -2757,6 +2803,7 @@ std::string App::recoveryPath()const{
     return "SaveState/Recovery/"+currentGame.hash+".nss";
 }
 void App::saveRecovery(){
+    if(kioskActive())return;
     if(clockSelected())return;
     if(!autoRecovery||!romLoaded||isNsf()||tasMode!=TAS_IDLE||avi.isOpen()||ggSessionActive())return;
     const auto path=recoveryPath();if(path.empty())return;
@@ -2764,6 +2811,7 @@ void App::saveRecovery(){
     if(!ec)saveState(path);
 }
 void App::saveState(const std::string& destination) {
+    if(kioskActive()){toast("Paired Demo Boy II states are not supported");return;}
     if(clockSelected()){toast("Select Legacy to save states");return;}
     if(virtualSwapActive()){toast("Cold reload ROM before saving state");return;}
     if(ggMenuActive()){toast("FINISH GAME GENIE ENTRY FIRST");return;}
@@ -2803,6 +2851,7 @@ void App::saveState(const std::string& destination) {
 }
 
 void App::loadState(const std::string& source) {
+    if(kioskActive()){toast("Paired Demo Boy II states are not supported");return;}
     if(clockSelected()){toast("Select Legacy to load states");return;}
     if(virtualSwapActive()){toast("Cold reload ROM before loading state");return;}
     if(ggMenuActive()){toast("FINISH GAME GENIE ENTRY FIRST");return;}
@@ -2977,9 +3026,25 @@ std::vector<unsigned char> readValidatedGenie(const std::string& path){
     return data;
 }
 }
+namespace {
+constexpr const char* demoPath="DemoBoy/Firmware.nes";
+ciphernes_demoboy::Firmware readDemoFirmware(const std::string& path){
+    ciphernes_demoboy::Firmware f;std::error_code ec;
+    if(std::filesystem::file_size(path,ec)!=24592||ec)return f;
+    std::vector<uint8_t> data(24592);std::ifstream in(path,std::ios::binary);
+    if(in.read(reinterpret_cast<char*>(data.data()),data.size())&&in.peek()==EOF)f.load(std::move(data));
+    return f;
+}
+}
+void App::refreshDemoFirmware(){
+    auto fresh=readDemoFirmware(demoPath);
+    if(fresh.hash!=demoFirmware.hash){demoFirmware=std::move(fresh);uiDirty=true;}
+    lastDemoFirmwareCheck=nowSeconds();
+}
 void App::refreshGameGenie(){
+    refreshDemoFirmware();
     ggRomAvailable=!readValidatedGenie(ggInstalledPath).empty();
-    if(!ggRomAvailable)ggBootEnabled=false;
+    if(!ggRomAvailable)bootSelection.clear(ciphernes_demoboy::BootMode::GameGenie);
     updateTasMenuState();
 }
 bool App::importGameGenie(const std::string& path){
@@ -3004,7 +3069,7 @@ bool App::importGameGenie(const std::string& path){
 void App::startGameGenieForLoad(bool previouslyEnabled){
     if(clockSelected()){ggLoadNotice.clear();cheatsEnabled=false;cheats.clear();ciphernes_clear_game_genie(core);return;}
     ggLoadNotice.clear();
-    const bool requested=ggBootEnabled&&!isNsf()&&!ciphernes_is_fds(core)&&!ciphernes_has_nondefault_controller_hardware(core);
+    const bool requested=gameGenieSelected()&&!isNsf()&&!ciphernes_is_fds(core)&&!ciphernes_has_nondefault_controller_hardware(core);
     cheatsEnabled=requested&&previouslyEnabled;
     if(cheatsEnabled)loadCheats();else cheats.clear();
     applyCheats();
@@ -3049,17 +3114,100 @@ bool App::confirmVirtualSwap(){
     // Finish the old playtime record; the displayed identity is now the
     // verified target. No automatic title/play history or cheats are earned.
     commitPlaytime();pendingPlaySeconds=0;currentGame=target;currentGame.path=path;currentGame.title=displayName;
-    romPath=path;romBase=displayName;cheatsEnabled=false;cheats.clear();ggBootEnabled=false;
+    romPath=path;romBase=displayName;cheatsEnabled=false;cheats.clear();bootSelection.clear(ciphernes_demoboy::BootMode::GameGenie);
     clearRewindHistory();stateBufferCapacity=0;frameTextureDirty=true;paused=true;
     clearArtwork();updateTasMenuState();returnToGame();resetAudioQueue(false);updateTitle();
     toast("VIRTUAL REPLACEMENT ACTIVE - COLD RELOAD FOR STATES / TAS",4200);return true;
+}
+void App::inspectDemoBoyFirmware(){
+    auto choice=chooseRomFile("Import Demo Boy II firmware",{},false,{"*.nes","*.NES","*.rom","*.ROM","*.bin","*.BIN"});
+    if(choice.result!=nesui::NativeChoice::Selected)return;
+    importDemoBoyFirmware(choice.path.string());
+}
+bool App::importDemoBoyFirmware(const std::string& path){
+    auto candidate=readDemoFirmware(path);
+    if(candidate.original.empty()){toast("Unrecognized or invalid Demo Boy II firmware; installation unchanged",5000);return false;}
+    std::error_code ec;std::filesystem::create_directories("DemoBoy",ec);
+    if(ec){toast("Demo Boy II firmware directory unavailable");return false;}
+    char tmp[]="DemoBoy/.import-XXXXXX";int fd=mkstemp(tmp);
+    if(fd<0){toast("Demo Boy II firmware import failed");return false;}
+    size_t written=0;while(written<candidate.original.size()){
+        auto n=::write(fd,candidate.original.data()+written,candidate.original.size()-written);
+        if(n<0&&errno==EINTR)continue;
+        if(n<=0)break;
+        written+=size_t(n);
+    }
+    int closed=::close(fd);
+    if(written!=candidate.original.size()||closed||readDemoFirmware(tmp).hash!=candidate.hash||std::rename(tmp,demoPath)!=0){
+        std::remove(tmp);toast("Demo Boy II firmware import failed");return false;
+    }
+    refreshGameGenie();toast("Demo Boy II firmware imported: "+candidate.stableId);return true;
+}
+void App::finishGbArchive(bool select){
+    auto path=std::move(gbArchivePending);std::string hash;
+    if(select&&mediaFocus>=0&&mediaFocus<int(gbArchiveMembers.size()))hash=gbArchiveMembers[mediaFocus].hash;
+    gbArchiveMembers.clear();mediaMode=0;nextFrameAt=nowSeconds();resetAudioQueue(screenMode==SCREEN_GAME&&!paused);
+    if(!hash.empty())loadGb(path,hash);
+    uiDirty=true;
+}
+bool App::loadGb(const std::string& path,const std::string& expectedHash){
+    refreshGameGenie();
+    if(!demoWorkspaceView()){toast("Open Game Boy cartridges from Demo Boy II");return false;}
+    if(!demoBoyAvailable()){toast(demoBoyUnavailableReason());return false;}
+    desktop::GameEntry entry;std::vector<uint8_t> gb;
+    if(desktop::gameBoyArchive(path)){
+        std::string error,hash=expectedHash;std::vector<ZipGbMember> members;
+        if(hash.empty()){
+            if(!listGbRomMembers(path,members,error)){toast(error);return false;}
+            if(members.size()>1){
+                if(!studioLeave())return false;
+                gbArchivePending=std::filesystem::absolute(path).string();gbArchiveMembers=std::move(members);
+                mediaMode=6;mediaFocus=0;activeMenu=-1;sidebarGroup=-1;beginText(false);resetAudioQueue(false);uiDirty=true;return false;
+            }
+            hash=members.front().hash;
+        }
+        ZipRomLoadResult selected;
+        if(!loadGbRomMember(path,hash,selected,error)){toast(error);return false;}
+        gb=std::move(selected.romData);std::error_code ec;
+        auto stamp=std::filesystem::last_write_time(path,ec).time_since_epoch().count();
+        entry=desktop::gbArchiveEntry(path,{selected.entryName,hash,uint32_t(gb.size())},0,ec?0:stamp);
+    }else{
+        entry=desktop::inspectGameBoy(path);
+        if(entry.hash.empty()||entry.format!="GB: DMG candidate"||(!expectedHash.empty()&&entry.hash!=expectedHash)){toast("Unsupported, invalid or changed Game Boy cartridge");return false;}
+        gb.resize(size_t(entry.bytes));std::ifstream in(path,std::ios::binary);
+        if(!in.read(reinterpret_cast<char*>(gb.data()),gb.size())||in.peek()!=EOF||ciphernes_image::sha256(gb.data(),gb.size())!=entry.hash){
+            toast("Game Boy cartridge changed during open");return false;
+        }
+    }
+    if(!studioLeave()||!saveTape(false,true))return false;
+    const bool wasNsf=isNsf();
+    commitPlaytime();saveRecovery();
+    if(!ciphernes_load_demoboy(core,demoFirmware.original.data(),uint32_t(demoFirmware.original.size()),gb.data(),uint32_t(gb.size()),"GBSaves")){
+        toast("Demo Boy II launch rejected: unsupported cartridge or save data");return false;
+    }
+    ciphernes_demoboy_set_dip(core,demoDip);
+    stopTasForRomChange();stopRecording();nsfStopWav();clearRewindHistory();
+    currentGame=entry;currentGame.path=std::filesystem::absolute(path).string();const bool persisted=gbLibrary.rememberImported(currentGame);if(rememberHistory)gbLibrary.launched(currentGame);
+    pendingPlaySeconds=0;romLoaded=true;romPath=path;romBase=entry.title;paused=false;cheatsEnabled=false;cheats.clear();
+    pageOrigins.clear();captureUiInput();screenMode=SCREEN_GAME;nsfModeChanged(wasNsf);activatePresentationProfile();
+    stateBufferCapacity=0;frameTextureDirty=true;restoredDisplayVisible=false;audioScratch.clear();
+    ciphernes_set_audio_enabled(core,!muted);resetAudioQueue(true);nextFrameAt=nowSeconds();updateTasMenuState();updateTitle();
+    toast(persisted?"Demo Boy II (experimental): "+entry.title:"Game launched; GB library entry could not be saved");return true;
+}
+bool App::kioskCommandUnavailable(int cmd)const{
+    if(!kioskActive())return false;
+    if((cmd>=CMD_TAS_RECORD_INPUTS&&cmd<=CMD_STUDIO_SEED)||(cmd>=CMD_PORT1_MAT_A&&cmd<=CMD_TRAINER_B)||(cmd>=CMD_BASIC_AUTO&&cmd<=CMD_TAPE_PANEL))return true;
+    switch(cmd){
+    case CMD_AUDIO_ALL_ON:case CMD_AUDIO_ALL_OFF:case CMD_APU_PULSE1:case CMD_APU_PULSE2:case CMD_APU_TRIANGLE:case CMD_APU_NOISE:case CMD_APU_DMC:
+    case CMD_SAVE_STATE:case CMD_LOAD_STATE:case CMD_SAVE_MANAGER:case CMD_LOAD_RECOVERY:case CMD_CONFIG_CHEATS:case CMD_ENABLE_CHEATS:case CMD_GAME_GENIE:case CMD_VIRTUAL_SWAP:case CMD_OPEN_DUAL:case CMD_EXTENDED_INPUTS:case CMD_RECORD:case CMD_PORT1_ZAPPER:case CMD_PORT2_ZAPPER:case CMD_UI_COMPATIBILITY:return true;
+    default:return false;
+    }
 }
 void App::openBrowser(int kind) {
     // Release SDL UI menus before displaying the operating system's dialog.
     activeMenu=-1;sidebarGroup=-1;
     resetAudioQueue(false);
-    nesui::NativeChooser chooser;
-    auto choice=chooser.choose(kind==10?"Choose virtual replacement image":kind==9?"Import Game Genie ROM":kind==8?"Choose audio output folder":kind==7?"Open NSF":kind==4?"Choose AVI output folder":kind==5?"Open TAS movie":kind==6?"Import FDS BIOS":"Open NES ROM",kind==4?std::filesystem::absolute("Videos"):std::filesystem::path(),(kind==4||kind==8),kind==7?std::vector<const char*>{"*.nsf","*.NSF","*.nsfe","*.NSFE","*.nsf2","*.NSF2","*.zip","*.ZIP"}:kind==5?std::vector<const char*>{"*.ci","*.CI","*.fm2","*.FM2","*.bk2","*.BK2","*.cntas","*.cnmovie","*.autosave"}:(kind==6||kind==9)?std::vector<const char*>{"*.rom","*.bin","*.ROM","*.BIN","*.nes","*.NES"}:std::vector<const char*>{"*.nes","*.NES","*.unf","*.unif","*.fds","*.qd","*.zip","*.ZIP"});
+    auto choice=chooseRomFile(kind==10?"Choose virtual replacement image":kind==9?"Import Game Genie ROM":kind==8?"Choose audio output folder":kind==7?"Open NSF":kind==4?"Choose AVI output folder":kind==5?"Open TAS movie":kind==6?"Import FDS BIOS":"Open NES ROM",kind==4?std::filesystem::absolute("Videos"):std::filesystem::path(),(kind==4||kind==8),kind==7?std::vector<const char*>{"*.nsf","*.NSF","*.nsfe","*.NSFE","*.nsf2","*.NSF2","*.zip","*.ZIP"}:kind==5?std::vector<const char*>{"*.ci","*.CI","*.fm2","*.FM2","*.bk2","*.BK2","*.cntas","*.cnmovie","*.autosave"}:(kind==6||kind==9)?std::vector<const char*>{"*.rom","*.bin","*.ROM","*.BIN","*.nes","*.NES"}:std::vector<const char*>{"*.nes","*.NES","*.unf","*.unif","*.fds","*.qd","*.zip","*.ZIP"});
     std::string path;
     if(choice.result==nesui::NativeChoice::Selected) path=choice.path.string();
     else if(choice.result==nesui::NativeChoice::Unavailable){if(std::system("command -v zenity >/dev/null 2>&1")==0||std::system("command -v kdialog >/dev/null 2>&1")==0)path=nativeSelectPath(kind,window);else toast("INSTALL LIBGTK-3-0 OR ZENITY",3500);}
@@ -3118,7 +3266,7 @@ bool App::menuChecked(int command) const {
     if (command >= CMD_APU_PULSE1 && command <= CMD_APU_DMC) return (apuMask & (1u << (command - CMD_APU_PULSE1))) != 0;
     if (command == CMD_SPEED_100) return speedPercent == 100; if (command == CMD_SPEED_50) return speedPercent == 50; if (command == CMD_SPEED_25) return speedPercent == 25;
     if (command >= CMD_STATE_SLOT_1 && command <= CMD_STATE_SLOT_5) return stateSlot == command - CMD_STATE_SLOT_1 + 1;
-    if (command == CMD_BOOT_GG) return ggBootEnabled;
+    if (command == CMD_BOOT_GG) return gameGenieSelected();
     if (command == CMD_ENABLE_CHEATS) return cheatsEnabled;
     if (command == CMD_TAS_RESET_BEFORE_INPUT_RECORDING) return tasResetBeforeInputRecording;
     return false;
@@ -3150,6 +3298,7 @@ void App::dispatchCommand(int command) {
     if(librarySearchActive||collectionEditing){beginText(false);collectionEditing=false;}
     uiDirty=true;if(command!=CMD_LIBRARY_CLEAR_HISTORY)confirmClearHistory=false;
     activeMenu=-1;sidebarGroup=-1;
+    if(kioskCommandUnavailable(command)){toast("Unavailable during Demo Boy II session");return;}
     if(clockCommandUnavailable(command)){toast(romLoaded?"Close ROM and select Legacy for this action":"Select Legacy in System for this action");return;}
     if(clockSelected()&&(command==CMD_BASIC_ON||command==CMD_BASIC_AUTO)){toast("Select Legacy for Family BASIC accessory");return;}
     if((command>=CMD_BASIC_AUTO&&command<=CMD_BASIC_DEFAULTS)||(command>=CMD_TAPE_NEW&&command<=CMD_TAPE_PANEL)){basicCommand(command);return;}
@@ -3162,7 +3311,7 @@ void App::dispatchCommand(int command) {
         case CMD_NSF_LIBRARY: navigateWorkspace(SCREEN_NSF_LIBRARY);break;
         case CMD_NSF_PLAYER: if(isNsf())returnToGame();break;
         case CMD_NSF_FOLDERS: openPage(SCREEN_PREFERENCES);preferencesTab=10;preferenceFocus=-1;break;
-        case CMD_CLOSE_ROM: if(romLoaded&&studioLeave()&&saveTape(false,true)){saveRecovery();bool oldAuto=autoRecovery;autoRecovery=false;stopTasForRomChange();if(tasMode==TAS_RECORDING){autoRecovery=oldAuto;break;}stopRecording();unloadRom();autoRecovery=oldAuto;resetAudioQueue(false);navigateWorkspace(SCREEN_HOME);}break;
+        case CMD_CLOSE_ROM: if(romLoaded&&studioLeave()&&saveTape(false,true)&&flushKiosk()){saveRecovery();bool oldAuto=autoRecovery;autoRecovery=false;stopTasForRomChange();if(tasMode==TAS_RECORDING){autoRecovery=oldAuto;break;}stopRecording();unloadRom();autoRecovery=oldAuto;resetAudioQueue(false);navigateWorkspace(SCREEN_HOME);}break;
         case CMD_ART_PACK_CANCEL: if(artPackBusy){artPackCancel=true;toast("Cancelling artwork import");}break;
         case CMD_ART_PACK_SKIP: if(artPackBusy&&artPackConflicts>0){int expected=0;artPackChoice.compare_exchange_strong(expected,1);}break;
         case CMD_ART_PACK_REPLACE: if(artPackBusy&&artPackConflicts>0){int expected=0;artPackChoice.compare_exchange_strong(expected,2);}break;
@@ -3177,6 +3326,7 @@ void App::dispatchCommand(int command) {
             }break;}
         case CMD_LIBRARY_IMAGE: libraryImage=(libraryImage+1)%4;clearArtwork();saveInputBindings();break;
         case CMD_ARTWORK_ROTATION: rotationSeconds=rotationSeconds==0?5:rotationSeconds==5?10:rotationSeconds==10?15:0;saveInputBindings();break;
+
         case CMD_LIBRARY_FOLDERS: openPage(SCREEN_PREFERENCES);preferencesTab=8;preferenceFocus=-1;break;
         case CMD_LIBRARY_ADD: openLibraryFolder();break;
         case CMD_LIBRARY_RESCAN: if(!viewLibrary().start(libraryRecursive))toast("Scan already in progress");break;
@@ -3195,7 +3345,7 @@ void App::dispatchCommand(int command) {
         case CMD_AUTO_RECOVERY: autoRecovery=!autoRecovery;saveInputBindings();break;
         case CMD_LOAD_RECOVERY: if(romLoaded&&!isNsf()&&tasMode==TAS_IDLE&&!recoveryPath().empty()&&fileExists(recoveryPath()))loadState(recoveryPath());else toast("No compatible recovery state available");break;
         case CMD_SCREENSHOT_DISPLAY: if(romLoaded&&!isNsf()){int oldScreen=screenMode;screenMode=SCREEN_GAME;int w=0,h=0;sdl.GetRendererOutputSize(renderer,&w,&h);auto vp=gameViewport(w,h);SDL_Rect region{vp.x,vp.y,vp.w,vp.h};if(vp.w>0&&vp.h>0&&uint64_t(vp.w)*vp.h<=16777216){captureDisplay=true;render(false);captureDisplay=false;std::vector<uint32_t> pixels(size_t(vp.w)*vp.h);std::string prefix="Screenshots/"+romBase+"_display",p=prefix+".png";for(int i=1;fileExists(p);++i)p=prefix+"_"+std::to_string(i)+".png";toast(sdl.RenderReadPixels(renderer,&region,SDL_PIXELFORMAT_ARGB8888,pixels.data(),vp.w*4)==0&&writePng(p,pixels.data(),vp.w,vp.h)?"Displayed viewport saved":"Display screenshot failed");}screenMode=oldScreen;uiDirty=true;}else toast("Resume gameplay before capturing the displayed viewport");break;
-        case CMD_PROFILE_CLEAR: if(profileActive){library.profiles.erase(currentGame.hash);library.save();activatePresentationProfile();toast("Global presentation defaults restored");}break;
+        case CMD_PROFILE_CLEAR: if(profileActive){auto& index=desktop::isGameBoy(currentGame)?gbLibrary:library;index.profiles.erase(currentGame.hash);index.save();activatePresentationProfile();toast("Global presentation defaults restored");}break;
         case CMD_PAUSE_FOCUS: pauseOnFocus=!pauseOnFocus;saveInputBindings();break;
         case CMD_TRACK_PLAYTIME: commitPlaytime();trackPlaytime=!trackPlaytime;saveInputBindings();break;
         case CMD_AUDIO_DEVICE: pickAudioDevice();break;
@@ -3257,10 +3407,18 @@ void App::dispatchCommand(int command) {
         case CMD_UI_NTSC: case CMD_UI_PAL: case CMD_UI_DENDY: if(!romLoaded&&ciphernes_set_timing_region(core,command-CMD_UI_NTSC)){requestedTimingRegion=command-CMD_UI_NTSC;updateTitle();}else toast("Region unavailable for current console or session");break;
         case CMD_UI_MMC3_AUTO: case CMD_UI_MMC3_NEC: case CMD_UI_MMC3_SHARP: if(!romLoaded)requestedMmc3IrqProfile=command==CMD_UI_MMC3_AUTO?-1:command==CMD_UI_MMC3_NEC?1:0;break;
         case CMD_UI_PORT1: case CMD_UI_PORT2: preferencesPort=command-CMD_UI_PORT1;break;
-        case CMD_LOAD_ROM: openBrowser(0); break;
+        case CMD_LOAD_ROM: openBrowser(0);break;
+        case CMD_DEMOBOY_WORKSPACE: refreshDemoFirmware();if(demoFirmwareInstalled()||kioskActive())navigateWorkspace(SCREEN_DEMOBOY);else toast(demoBoyUnavailableReason());break;
+        case CMD_DEMOBOY_RETURN: if(kioskActive())returnToGame();break;
+        case CMD_DEMOBOY_CLOSE: if(kioskActive()){dispatchCommand(CMD_CLOSE_ROM);if(!romLoaded&&demoFirmwareInstalled())navigateWorkspace(SCREEN_DEMOBOY);}break;
+        case CMD_LOAD_GB: refreshDemoFirmware();if(!demoWorkspaceView()||!demoBoyAvailable()){toast(demoWorkspaceView()?demoBoyUnavailableReason():"Open Demo Boy II first");break;}else{
+            auto choice=chooseRomFile("Load GB ROM",{},false,{"*.gb","*.GB","*.gbc","*.GBC","*.zip","*.ZIP"});
+            if(choice.result==nesui::NativeChoice::Selected)loadGb(choice.path.string());break;}
+        case CMD_DEMOBOY_IMPORT: inspectDemoBoyFirmware();break;
+        case CMD_DEMOBOY_TIMER: demoDip=demoDip==6?0:demoDip==4?6:demoDip+1;ciphernes_demoboy_set_dip(core,demoDip);toast("Kiosk timer applies after firmware reset");break;
         case CMD_OPEN_DUAL: openDualDesktop(); break;
         case CMD_IMPORT_GG: openBrowser(9);break;
-        case CMD_BOOT_GG: if(virtualSwapActive()||ciphernes_has_nondefault_controller_hardware(core)){toast("Game Genie requires default controller hardware");break;}refreshGameGenie();if(ggRomAvailable){ggBootEnabled=!ggBootEnabled;toast(ggBootEnabled?"GAME GENIE BOOT ENABLED":"GAME GENIE BOOT DISABLED");}break;
+        case CMD_BOOT_GG: if(virtualSwapActive()||ciphernes_has_nondefault_controller_hardware(core)){toast("Game Genie requires default controller hardware");break;}refreshGameGenie();if(ggRomAvailable){bootSelection.select(ciphernes_demoboy::BootMode::GameGenie,ggRomAvailable);toast(gameGenieSelected()?"GAME GENIE BOOT ENABLED":"GAME GENIE BOOT DISABLED");}break;
         case CMD_LOAD_NSF: openBrowser(7);break;
         case CMD_NSF_PLAY: if(isNsf()){if(ciphernes_nsf_is_stopped(core))nsfSelect(ciphernes_nsf_get_track(core));else{paused=!paused;resetAudioQueue(!paused);nextFrameAt=nowSeconds();updateTitle();}}break;
         case CMD_NSF_STOP: if(isNsf()){ciphernes_nsf_stop(core);paused=true;resetAudioQueue(false);updateTitle();}break;
@@ -3296,7 +3454,7 @@ void App::dispatchCommand(int command) {
                 toast("FDS SIDE " + std::to_string(side + 1) + "/" + std::to_string(count) + " INSERTED");
             } else toast("FDS SIDE INSERT FAILED");
             break;
-        case CMD_QUIT: if(studioLeave()&&saveTape(false,true))running = false; break;
+        case CMD_QUIT: if(studioLeave()&&saveTape(false,true)&&flushKiosk())running = false; break;
         case CMD_PORT1_NONE: case CMD_PORT2_NONE: { if(clockActive()){toast("Close ROM before changing measured controller topology");break;} if(tasMode!=TAS_IDLE){toast("STOP TAS FIRST");break;} int p=command-CMD_PORT1_NONE; if(fourScore()||consoleModel()==2||!ciphernes_set_standard_pad_connected(core,p,0)){toast("Hardwired or adapter controller cannot be disconnected");break;}detachExtended(p);extChoice[p]=0;portConnected[p]=portZapper[p]=false; portMat[p]=0;ciphernes_set_power_pad_connected(core,p,0);if(p==1)ciphernes_set_power_pad_connected(core,2,0); zapperHeld=zapperClick=false; ciphernes_set_zapper_connected(core,p,0); clearRewindHistory(); saveInputBindings(); updateTasMenuState(); break; }
         case CMD_PORT1_MAT_A: case CMD_PORT1_MAT_B: case CMD_PORT2_MAT_A: case CMD_PORT2_MAT_B: selectMat((command-CMD_PORT1_MAT_A)/2,1+(command-CMD_PORT1_MAT_A)%2);break;
         case CMD_TRAINER_A: case CMD_TRAINER_B: selectMat(1,3+command-CMD_TRAINER_A);break;
@@ -3502,7 +3660,7 @@ void App::handleKey(const SDL_KeyboardEvent& event) {
     if(screenMode==SCREEN_STUDIO&&activeMenu<0){studioKey(event);return;}
     if(mediaMode&&mediaDialogKey(event))return;
     if(capturePort<0&&extCapture<0&&arcadeCapture<0&&!activeTextField&&!(screenMode==SCREEN_GAME&&hasBasic()&&basicCapture)&&sidebarKey(event))return;
-    if(ctrl&&key==SDL_SCANCODE_O&&screenMode!=SCREEN_GAME&&activeMenu<0&&capturePort<0&&extCapture<0&&arcadeCapture<0&&!activeTextField){dispatchCommand(CMD_LOAD_ROM);return;}
+    if(ctrl&&key==SDL_SCANCODE_O&&screenMode!=SCREEN_GAME&&activeMenu<0&&capturePort<0&&extCapture<0&&arcadeCapture<0&&!activeTextField){dispatchCommand(demoWorkspaceView()?CMD_LOAD_GB:CMD_LOAD_ROM);return;}
     if(screenMode==SCREEN_CONTROLLER&&microphoneCapture&&activeMenu<0){if(key==SDL_SCANCODE_ESCAPE){microphoneCapture=false;return;}if(key>=SDL_SCANCODE_F1&&key<=SDL_SCANCODE_F12){toast("Function key reserved");return;}microphoneKey=key==SDL_SCANCODE_BACKSPACE?SDL_SCANCODE_UNKNOWN:key;microphoneCapture=false;return;}
     if(screenMode==SCREEN_CONTROLLER&&extCapture>=0&&activeMenu<0){if(key==SDL_SCANCODE_ESCAPE)extCapture=-1;else if(!extCapturePad){if(key>=SDL_SCANCODE_F1&&key<=SDL_SCANCODE_F12){toast("Function key reserved");return;}extKeys[extSelected][extCapture]=key==SDL_SCANCODE_BACKSPACE?0:key;extCapture=-1;saveInputBindings();}return;}
     if(screenMode==SCREEN_ARCADE && activeMenu<0){
@@ -3522,16 +3680,16 @@ void App::handleKey(const SDL_KeyboardEvent& event) {
     if (activeTextField) { editActiveText(event); return; }
     if(workspaceScreen()&&workspaceKey(event))return;
     if(screenMode==SCREEN_PREFERENCES&&key!=SDL_SCANCODE_ESCAPE){
-        if((preferencesTab==8||preferencesTab==10)&&(key==SDL_SCANCODE_PAGEUP||key==SDL_SCANCODE_PAGEDOWN)){preferenceFocus=-1;folderPage=std::clamp(folderPage+(key==SDL_SCANCODE_PAGEUP?-1:1),0,std::max(0,int(viewLibrary().roots.size())-1));return;}
-        if((preferencesTab==8||preferencesTab==10)&&key==SDL_SCANCODE_DELETE&&preferenceFocus>=int(preferenceItems().size())){removeLibraryFolder(preferenceFocus-int(preferenceItems().size()));preferenceFocus=-1;return;}
+        if((preferencesTab==8||preferencesTab==10||preferencesTab==14)&&(key==SDL_SCANCODE_PAGEUP||key==SDL_SCANCODE_PAGEDOWN)){preferenceFocus=-1;folderPage=std::clamp(folderPage+(key==SDL_SCANCODE_PAGEUP?-1:1),0,std::max(0,int(viewLibrary().roots.size())-1));return;}
+        if((preferencesTab==8||preferencesTab==10||preferencesTab==14)&&key==SDL_SCANCODE_DELETE&&preferenceFocus>=int(preferenceItems().size())){removeLibraryFolder(preferenceFocus-int(preferenceItems().size()));preferenceFocus=-1;return;}
 
         if(preferencesTab==6&&(key==SDL_SCANCODE_N||key==SDL_SCANCODE_P)){
             int outW=0,outH=0;uiDimensions(outW,outH);
             const int n=ciphernes_compatibility_entry_count(),per=compatibilityPageSize(outW,outH,n),pages=(n+per-1)/per;
             compatibilityPage=(compatibilityPage+(key==SDL_SCANCODE_N?1:-1)+pages)%pages;return;
         }
-        if(key==SDL_SCANCODE_LEFT||key==SDL_SCANCODE_RIGHT){const int order[]={0,8,10,1,13,2,3,4,7,5,9,6,11,12};auto pos=std::find(std::begin(order),std::end(order),preferencesTab)-std::begin(order);preferencesTab=order[(pos+(key==SDL_SCANCODE_RIGHT?1:13))%14];preferenceFocus=-1;confirmClearHistory=false;if(preferencesTab==9)refreshGameGenie();}
-        else if(key==SDL_SCANCODE_DOWN||key==SDL_SCANCODE_UP||key==SDL_SCANCODE_TAB){auto items=preferenceItems();const int n=int(items.size())+((preferencesTab==8||preferencesTab==10)&&!viewLibrary().scanning()?int(viewLibrary().roots.size()):0);if(n){int direction=(key==SDL_SCANCODE_UP||(key==SDL_SCANCODE_TAB&&(event.keysym.mod&(KMOD_LSHIFT|KMOD_RSHIFT))))?-1:1;if(preferenceFocus<0&&direction<0)preferenceFocus=0;for(int i=0;i<n;++i){preferenceFocus=(preferenceFocus+direction+n)%n;if(preferenceFocus>=int(items.size())||items[preferenceFocus].enabled)break;}}}
+        if(key==SDL_SCANCODE_LEFT||key==SDL_SCANCODE_RIGHT){const int order[]={0,8,10,14,1,13,2,3,4,7,5,9,6,11,12};auto pos=std::find(std::begin(order),std::end(order),preferencesTab)-std::begin(order);preferencesTab=order[(pos+(key==SDL_SCANCODE_RIGHT?1:14))%15];preferenceFocus=-1;confirmClearHistory=false;if(preferencesTab==9)refreshGameGenie();}
+        else if(key==SDL_SCANCODE_DOWN||key==SDL_SCANCODE_UP||key==SDL_SCANCODE_TAB){auto items=preferenceItems();const int n=int(items.size())+((preferencesTab==8||preferencesTab==10||preferencesTab==14)&&!viewLibrary().scanning()?int(viewLibrary().roots.size()):0);if(n){int direction=(key==SDL_SCANCODE_UP||(key==SDL_SCANCODE_TAB&&(event.keysym.mod&(KMOD_LSHIFT|KMOD_RSHIFT))))?-1:1;if(preferenceFocus<0&&direction<0)preferenceFocus=0;for(int i=0;i<n;++i){preferenceFocus=(preferenceFocus+direction+n)%n;if(preferenceFocus>=int(items.size())||items[preferenceFocus].enabled)break;}}}
         else if(key==SDL_SCANCODE_RETURN){auto items=preferenceItems();if(preferenceFocus>=0&&preferenceFocus<int(items.size())&&items[preferenceFocus].enabled)dispatchCommand(items[preferenceFocus].command);}return;
     }
     if (screenMode != SCREEN_GAME) { if (key == SDL_SCANCODE_ESCAPE) {if(screenMode==SCREEN_PREFERENCES){returnFromPreferences();return;}returnPage();} return; }
@@ -3545,14 +3703,14 @@ void App::handleKey(const SDL_KeyboardEvent& event) {
     if(!ctrl&&hasExtended()){if(extChoice[0]==10&&(key==SDL_SCANCODE_SPACE||(key>=SDL_SCANCODE_1&&key<=SDL_SCANCODE_8)))return;if(extChoice[0]==10&&std::find(std::begin(pianoKeys),std::end(pianoKeys),key)!=std::end(pianoKeys))return;for(int i=0;i<4;++i)if(extChoice[i])for(int j=0;j<10;++j)if(extKeys[i][j]==key)return;}
     if(!ctrl && !isNsf() && hasMat()){for(int p=0;p<2;++p)if(portMat[p])for(auto k:matKeys[p])if(k==key)return;}
     if (ctrl && key == SDL_SCANCODE_F1) {openSidebar();return;}
-    if (ctrl && key == SDL_SCANCODE_O) { openBrowser(0); return; }
+    if (ctrl && key == SDL_SCANCODE_O) { dispatchCommand(CMD_LOAD_ROM); return; }
     if(isNsf()){
         if(key==SDL_SCANCODE_ESCAPE&&nsfInfoDialog){nsfInfoDialog=false;return;}
         int cmd=0;
         if(key==SDL_SCANCODE_LEFT)cmd=CMD_NSF_PREV;else if(key==SDL_SCANCODE_RIGHT)cmd=CMD_NSF_NEXT;else if(key==SDL_SCANCODE_SPACE)cmd=CMD_NSF_PLAY;else if(key==SDL_SCANCODE_F2)cmd=CMD_NSF_RESTART;else if(key==SDL_SCANCODE_S)cmd=CMD_NSF_STOP;else if(key==SDL_SCANCODE_M)cmd=CMD_MUTE;else if(key==SDL_SCANCODE_EQUALS)cmd=CMD_NSF_VOLUME_UP;else if(key==SDL_SCANCODE_MINUS)cmd=CMD_NSF_VOLUME_DOWN;else if(key==SDL_SCANCODE_F10)cmd=CMD_NSF_WAV;else if(key==SDL_SCANCODE_F12)cmd=CMD_NSF_WAV_STOP;else if(key==SDL_SCANCODE_F9)cmd=CMD_SCREENSHOT;
         if(cmd){dispatchCommand(cmd);return;}if(key!=SDL_SCANCODE_ESCAPE&&key!=SDL_SCANCODE_F11)return;
     }
-    if (ctrl && key == SDL_SCANCODE_C) { toggleCheats(); return; }
+    if (ctrl && key == SDL_SCANCODE_C) { dispatchCommand(CMD_ENABLE_CHEATS); return; }
     if (key == SDL_SCANCODE_F2) { if(virtualSwapActive()){toast("Cold reload ROM to reset virtual replacement");return;}if (romLoaded) { bool hard = (event.keysym.mod & (KMOD_LSHIFT | KMOD_RSHIFT)) != 0; if (hard) ciphernes_reset_hard(core); else ciphernes_reset_soft(core); arcadeCancel(); syncArcade(); updateTasMenuState(); clearRewindHistory(); resetAudioQueue(!paused); toast("RESET"); } return; }
     if (key == SDL_SCANCODE_F5) { saveState(); return; }
     if (key == SDL_SCANCODE_F6) { stateSlot = stateSlot % 5 + 1; saveInputBindings(); toast("STATE SLOT " + std::to_string(stateSlot)); return; }
@@ -3567,7 +3725,7 @@ void App::handleKey(const SDL_KeyboardEvent& event) {
         return;
     }
     if (key == SDL_SCANCODE_F11) { setFullscreenMode(!fullscreen, stretched); return; }
-    if (key == SDL_SCANCODE_F10) { if(!avi.isOpen())toggleRecording(); return; }
+    if (key == SDL_SCANCODE_F10) { if(!avi.isOpen())dispatchCommand(CMD_RECORD); return; }
     if (key == SDL_SCANCODE_F12) { stopRecording(); return; }
     if (key == SDL_SCANCODE_SPACE) { if (tasMode == TAS_COUNTDOWN) { toast("INPUT RECORDING COUNTDOWN ACTIVE"); return; } paused = !paused; resetAudioQueue(!paused); nextFrameAt = nowSeconds(); updateTitle(); toast(paused ? "PAUSED" : "RESUMED"); return; }
     if (key == SDL_SCANCODE_M) { muted = !muted; ciphernes_set_audio_enabled(core, isNsf() || !muted ? 1 : 0); resetAudioQueue(!muted && !paused); toast(muted ? "MUTED" : "AUDIO ON"); return; }
@@ -3581,7 +3739,7 @@ void App::handleEvents() {
     bool refreshControllers = false;
     while (sdl.PollEvent(&event)) {
         uiDirty=true;if(screenMode==SCREEN_STUDIO)studioChromeDirty=true;
-        if (event.type == SDL_QUIT) {if(studioLeave()&&saveTape(false,true))running=false;}
+        if (event.type == SDL_QUIT) {if(studioLeave()&&saveTape(false,true)&&flushKiosk())running=false;}
         else if (event.type == SDL_KEYDOWN) handleKey(event.key);
         else if(event.type==SDL_TEXTINPUT&&screenMode==SCREEN_STUDIO&&!studioField.empty()){if(studioText.size()+strlen(event.text.text)<240)studioText+=event.text.text;}
         else if(event.type==SDL_TEXTINPUT&&(librarySearchActive||collectionEditing)&&workspaceScreen()){
@@ -3591,7 +3749,7 @@ void App::handleEvents() {
         else if (event.type == SDL_MOUSEMOTION) {
             if(hasExtended()&&matFocus&&screenMode==SCREEN_GAME&&activeMenu<0&&(extMouseGrabbed||!pointerOverMenu(mouseX,mouseY))){extMotionX=std::clamp(extMotionX+event.motion.xrel,-32767,32767);extMotionY=std::clamp(extMotionY+event.motion.yrel,-32767,32767);}
             int x=event.motion.x,y=event.motion.y; mouseToOutput(x,y); zapperInside=true; handleMouseMotion(x,y); if((nsfVolumeDragging||nsfTimingDrag)&&isNsf()&&screenMode==SCREEN_GAME){int w=0,h=0;sdl.GetRendererOutputSize(renderer,&w,&h);if(nsfVolumeDragging)nsfVolumeAt(x-reservedSidebar(),w-reservedSidebar(),h);if(nsfTimingDrag)nsfTimingAt(x-reservedSidebar(),w-reservedSidebar(),h);}
-        } else if(event.type==SDL_MOUSEBUTTONDOWN&&(event.button.button==3||event.button.button==2)){if(activeMenu>=0&&screenMode==SCREEN_GAME){int x=event.button.x,y=event.button.y,w=0,h=0;mouseToOutput(x,y);uiDimensions(w,h);if(x>=SIDEBAR_W)closeSidebar();uiDirty=true;}else if(event.button.button==3&&screenMode==SCREEN_LIBRARY&&activeMenu<0){int x=event.button.x,y=event.button.y,w=0,h=0;mouseToOutput(x,y);uiDimensions(w,h);libraryContext(x,y,w,h);uiDirty=true;}else if(event.button.button==3&&screenMode==SCREEN_CONTROLLER&&activeMenu<0){int x=event.button.x,y=event.button.y,w=0,h=0;mouseToOutput(x,y);uiDimensions(w,h);inputClick(x-reservedSidebar(),y,w-reservedSidebar(),h,true);uiDirty=true;}else if(hasExtended()&&screenMode==SCREEN_GAME&&activeMenu<0){int x=event.button.x,y=event.button.y;mouseToOutput(x,y);if(!pointerOverMenu(x,y))extMousePulse|=event.button.button==3?2:4;}}
+        } else if(event.type==SDL_MOUSEBUTTONDOWN&&(event.button.button==3||event.button.button==2)){if(activeMenu>=0&&screenMode==SCREEN_GAME){int x=event.button.x,y=event.button.y,w=0,h=0;mouseToOutput(x,y);uiDimensions(w,h);if(x>=SIDEBAR_W)closeSidebar();uiDirty=true;}else if(event.button.button==3&&(screenMode==SCREEN_LIBRARY||screenMode==SCREEN_DEMOBOY)&&activeMenu<0&&mediaMode!=6){int x=event.button.x,y=event.button.y,w=0,h=0;mouseToOutput(x,y);uiDimensions(w,h);libraryContext(x,y,w,h);uiDirty=true;}else if(event.button.button==3&&screenMode==SCREEN_CONTROLLER&&activeMenu<0){int x=event.button.x,y=event.button.y,w=0,h=0;mouseToOutput(x,y);uiDimensions(w,h);inputClick(x-reservedSidebar(),y,w-reservedSidebar(),h,true);uiDirty=true;}else if(hasExtended()&&screenMode==SCREEN_GAME&&activeMenu<0){int x=event.button.x,y=event.button.y;mouseToOutput(x,y);if(!pointerOverMenu(x,y))extMousePulse|=event.button.button==3?2:4;}}
         else if (event.type == SDL_MOUSEBUTTONDOWN && event.button.button == SDL_BUTTON_LEFT) {
             int x=event.button.x,y=event.button.y; mouseToOutput(x,y); zapperInside=true;
             {int w=0,h=0;uiDimensions(w,h);if(mediaMode&&mediaDialogClick(x,y,w,h)){uiDirty=true;continue;}if(sidebarClick(x,y,w,h)){captureUiInput();uiDirty=true;continue;}}
@@ -3669,7 +3827,7 @@ void App::drawCheatsScreen(int outW, int outH) {
     drawText(sdl,renderer,24,MENU_BAR_H+18,"Game Genie cheats",3,102,196,255);
     drawText(sdl,renderer,24,MENU_BAR_H+55,"Select a checkbox to enable or disable a code",2,180,207,228);
     drawCipherCheckbox(sdl,renderer,{24,82,24,24},"Enable cheats",cheatsEnabled,romLoaded&&!isNsf()&&!ggMenuActive());
-    drawCipherCheckbox(sdl,renderer,{286,82,24,24},"Launch ROM through Game Genie",ggBootEnabled,ggRomAvailable);
+    drawCipherCheckbox(sdl,renderer,{286,82,24,24},"Launch ROM through Game Genie",gameGenieSelected(),ggRomAvailable);
     int visible=std::max(1,(outH-250)/34);cheatScroll=std::max(0,std::min(cheatScroll,int(cheats.size())-visible));
     for(int row=0;row<visible;++row){int index=cheatScroll+row;if(index>=int(cheats.size()))break;int y=130+row*34;SDL_Rect rr={22,y-7,outW-44,30};if(index==selectedCheat){fillUi(sdl,renderer,rr,desktop::theme().selected);}drawText(sdl,renderer,34,y,cheats[index].enabled?"[X]":"[ ]",2,cheats[index].enabled?255:160,cheats[index].enabled?216:180,90);drawText(sdl,renderer,90,y,cheats[index].name,2,232,239,245);drawText(sdl,renderer,std::max(400,outW-180),y,cheats[index].code,2,145,205,245);}
     if(cheats.empty())drawText(sdl,renderer,30,150,romLoaded&&!isNsf()?"No codes yet. Choose Add.":"Open a game ROM to manage its cheats.",2,180,198,216);
@@ -3955,7 +4113,7 @@ void App::drawOverlay(int outW, int outH) {
     SDL_Rect bar = { 0, outH - STATUS_BAR_H, outW, STATUS_BAR_H };
     if ((!fullscreen && desktop::statusBar) || screenMode!=SCREEN_GAME) {
         drawPanel(sdl,renderer,bar,7,13,21);
-        std::ostringstream status; status << (romLoaded ? romBase : "Ready") << (isNsf()?"  NSF track ":"  Slot ") << (isNsf()?ciphernes_nsf_get_track(core):stateSlot) << (ciphernes_get_timing_region(core)==2 ? "  DENDY  " : ciphernes_get_pal_timing(core) ? "  PAL  " : "  NTSC  ") << speedPercent << "%";
+        std::ostringstream status; status << (romLoaded ? romBase : "Ready"); if(kioskActive())status<<"  Demo Boy II / DMG";else status << (isNsf()?"  NSF track ":"  Slot ") << (isNsf()?ciphernes_nsf_get_track(core):stateSlot);status << (ciphernes_get_timing_region(core)==2 ? "  DENDY  " : ciphernes_get_pal_timing(core) ? "  PAL  " : "  NTSC  ") << speedPercent << "%";
         if(hasBasic()){status<<"  BASIC";int m=ciphernes_tape_mode(core);if(m>=0)status<<" TAPE "<<(m==1?"PLAY":m==2?"REC":"STOP");} if (muted) status << "  MUTED"; if (cheatsEnabled) status << "  CHEATS"; if(ggMenuActive()) status<<"  GAME GENIE ENTRY";else if(ggSessionActive())status<<"  GG "<<ciphernes_game_genie_boot_code_count(core); if (avi.isOpen()) status << "  REC";
         if (rewindHeld) status << "  REWIND";
         else if (fastForwardMultiplier > 1.01) status << "  FF " << int(fastForwardMultiplier * 100) << "% target / "
@@ -4018,7 +4176,7 @@ void App::render(bool present) {
 }
 
 int App::run(const std::string& initialRom) {
-    running = true; navigateWorkspace(SCREEN_HOME);if (!initialRom.empty()) loadRom(initialRom);if(libraryScanStartup&&!library.roots.empty())library.start(libraryRecursive);if(libraryScanStartup&&!musicLibrary.roots.empty())musicLibrary.start(libraryRecursive);
+    running = true; navigateWorkspace(SCREEN_HOME);if (!initialRom.empty()) loadRom(initialRom);if(libraryScanStartup&&!library.roots.empty())library.start(libraryRecursive);if(libraryScanStartup&&!musicLibrary.roots.empty())musicLibrary.start(libraryRecursive);if(libraryScanStartup&&!gbLibrary.roots.empty())gbLibrary.start(libraryRecursive);
     // Explicit test-only benchmark: no pacing sleeps, measure identical
     // frontend work with dummy SDL or a real renderer selected by the caller.
     if(const char* requested=std::getenv("CIPHERNES_FRONTEND_BENCHMARK")){
@@ -4065,12 +4223,14 @@ int App::run(const std::string& initialRom) {
     while (running) {
         handleEvents();
         if(artPackReady.exchange(false)){if(artPackWorker.joinable())artPackWorker.join();writeTextFile("ArtworkImportReport.txt",artPackResult.report);clearArtwork();toast(artPackResult.ok?"Artwork: "+std::to_string(artPackResult.imported)+" imported, "+std::to_string(artPackResult.skipped)+" skipped":"Artwork import stopped; see ArtworkImportReport.txt");uiDirty=true;}
+        if((screenMode!=SCREEN_GAME||activeMenu>=0)&&nowSeconds()-lastDemoFirmwareCheck>=1.0){refreshDemoFirmware();}
+        if(gbLibrary.hasPending()&&!(demoWorkspaceView()&&(screenMode==SCREEN_DEMOBOY_DETAIL||mediaMode))&&gbLibrary.poll()){if(screenMode==SCREEN_DEMOBOY)refreshLibraryFilter(true);uiDirty=true;toast("Game Boy library scan complete");}
         if(musicLibrary.hasPending()&&musicLibrary.poll()){if(screenMode==SCREEN_NSF_LIBRARY)refreshLibraryFilter();uiDirty=true;toast("NSF library scan complete");}
         if(!library.scanning()&&library.hasPending()){
             std::string focused,detail;
             if(libraryFocus>=0&&libraryFocus<int(libraryFiltered.size())&&libraryFiltered[libraryFocus]<library.entries.size())focused=library.entries[libraryFiltered[libraryFocus]].path;
             if(selectedLibrary>=0&&selectedLibrary<int(library.entries.size()))detail=library.entries[selectedLibrary].path;
-            if(library.poll()&&screenMode!=SCREEN_NSF_LIBRARY){int previousPage=libraryPage;refreshLibraryFilter();int w=0,h=0;uiDimensions(w,h);int per=workspace_ui::pageSize(w,h,libraryGrid);
+            if(library.poll()&&screenMode!=SCREEN_NSF_LIBRARY&&!demoWorkspaceView()){int previousPage=libraryPage;refreshLibraryFilter();int w=0,h=0;uiDimensions(w,h);int per=workspace_ui::pageSize(w,h,libraryGrid);
                 for(size_t i=0;i<libraryFiltered.size();++i)if(library.entries[libraryFiltered[i]].path==focused)libraryFocus=int(i);
                 for(size_t i=0;i<library.entries.size();++i)if(library.entries[i].path==detail)selectedLibrary=int(i);
                 libraryPage=libraryFocus>=0?libraryFocus/per:std::clamp(previousPage,0,std::max(0,(int(libraryFiltered.size())-1)/per));
@@ -4086,7 +4246,7 @@ int App::run(const std::string& initialRom) {
         updateTasTimers();
         if(screenMode!=SCREEN_STUDIO)pollSpecialBindings();
         arcadePoll();
-        const bool uiClear = screenMode == SCREEN_GAME && activeMenu < 0;
+        const bool uiClear = screenMode == SCREEN_GAME && activeMenu < 0 && mediaMode!=6;
         const bool tasFrameBlocked = tasMode == TAS_COUNTDOWN;
         const bool normalPacedGameplay = romLoaded && !paused && !nsfSeekActive && uiClear && !tasFrameBlocked;
         const bool wantsRewind = romLoaded && !ggMenuActive() && uiClear && !tasFrameBlocked && !avi.isOpen() && (rewindBenchCount || actionHeld(REWIND_SPECIAL));
@@ -4207,7 +4367,7 @@ int App::run(const std::string& initialRom) {
         // indefinitely at 100% CPU after an expensive frame.
         if (studioFrame||(screenMode==SCREEN_STUDIO&&uiDirty&&!studioPlay&&!studioRecord)||periodicUiRender || (emulatedFrame && (rewindHeld || fastForwardMultiplier <= 1.01))) {
             bool toastVisible=toastUntil&&Sint32(toastUntil-sdl.GetTicks())>0;
-            bool workspaceNeedsRender=uiDirty||toastVisible!=lastToastVisible||((library.scanning()||musicLibrary.scanning()||artPackBusy||screenMode==SCREEN_INPUT_DIAGNOSTICS)&&renderNow-lastWorkspaceRender>=0.08)||((screenMode==SCREEN_LIBRARY||screenMode==SCREEN_LIBRARY_DETAIL)&&rotationSeconds>0&&renderNow-lastWorkspaceRender>=0.5);
+            bool workspaceNeedsRender=uiDirty||toastVisible!=lastToastVisible||((library.scanning()||musicLibrary.scanning()||gbLibrary.scanning()||artPackBusy||screenMode==SCREEN_INPUT_DIAGNOSTICS)&&renderNow-lastWorkspaceRender>=0.08)||((screenMode==SCREEN_LIBRARY||screenMode==SCREEN_LIBRARY_DETAIL||demoWorkspaceView())&&rotationSeconds>0&&renderNow-lastWorkspaceRender>=0.5);
             if (studioFrame||emulatedFrame || ((!workspaceScreen()||activeMenu>=0||workspaceNeedsRender)&&!normalPacedGameplay) || rewindHeld){
                 const double start=nowSeconds(), cpuStarted=(rewindBenchCount||forwardBenchCount)?benchmarkThreadCpu():0.0;
                 render();lastRenderCost=(nowSeconds()-start)*1000.0;uiDirty=false;lastToastVisible=toastVisible;lastWorkspaceRender=renderNow;
@@ -4316,7 +4476,7 @@ int App::runGameGenieSelfTest(const std::string& rom){
     int count=0,total=0;auto check=[&](bool ok,const char* msg){++total;if(ok)++count;std::cout<<(ok?"PASS ":"FAIL ")<<msg<<"\n";return ok;};
     bool ok=true;auto enabled=[&](int cmd){for(const auto& m:menus)for(const auto& i:m.items){if(i.command==cmd)return i.enabled;for(const auto& sub:submenuItemsFor(i.submenu))if(sub.command==cmd)return sub.enabled;}return false;};
     ok&=check(!enabled(CMD_BOOT_GG)&&!menuChecked(CMD_BOOT_GG),"missing firmware: disabled and unchecked");
-    dispatchCommand(CMD_BOOT_GG);ok&=check(!ggBootEnabled,"missing firmware cannot be toggled");
+    dispatchCommand(CMD_BOOT_GG);ok&=check(!gameGenieSelected(),"missing firmware cannot be toggled");
     auto image=readValidatedGenie(rom);if(image.empty())return 2;auto damaged=image;damaged.back()^=1;
     if(!writeBinary("invalid-gg.nes",damaged))return 2;
     ok&=check(!importGameGenie("invalid-gg.nes")&&!fileExists(ggInstalledPath),"reject bad hash without installing");
@@ -4327,7 +4487,7 @@ int App::runGameGenieSelfTest(const std::string& rom){
     if(!writeBinary("gg-test-target.nes",target))return 2;
     ok&=check(loadRom("gg-test-target.nes")&&!ggSessionActive(),"default normal boot with installed firmware");
     const std::string cheatPath="Cheats/gg-test-target.ggc";cheats={{"Persistent test","AAAAAA",true}};if(!saveCheats())return 2;const auto existingCheats=readBinary(cheatPath);toggleCheats();
-    navigateWorkspace(SCREEN_HOME);int homeW=0,homeH=0;uiDimensions(homeW,homeH);auto home=workspace_ui::body(homeW,homeH);handleMouseDown(home.x+10,home.y+135);ok&=check(ggBootEnabled&&menuChecked(CMD_BOOT_GG),"Home Game Genie toggle synchronizes checked boot menu");
+    navigateWorkspace(SCREEN_HOME);int homeW=0,homeH=0;uiDimensions(homeW,homeH);auto home=workspace_ui::body(homeW,homeH);handleMouseDown(home.x+10,home.y+135);ok&=check(gameGenieSelected()&&menuChecked(CMD_BOOT_GG),"Home Game Genie toggle synchronizes checked boot menu");
     ok&=check(loadRom("gg-test-target.nes")&&ggMenuActive()&&cheatsEnabled,"actual load enters firmware with target saved cheats enabled");
     ok&=check(!enabled(CMD_SAVE_STATE)&&!enabled(CMD_LOAD_STATE)&&!enabled(CMD_TAS_RECORD_INPUTS)&&captureState().empty(),"menu state/TAS/rewind guards");
     startTasRecording();ok&=check(tasMode==TAS_IDLE,"legacy TAS command refuses Genie boot");
@@ -4341,17 +4501,17 @@ int App::runGameGenieSelfTest(const std::string& rom){
     toggleCheats();ok&=check(!cheatsEnabled&&ciphernes_game_genie_boot_code_count(core)==1,"master cheat toggle does not erase temporary layer");
     dispatchCommand(CMD_SOFT_RESET);ok&=check(!ggMenuActive()&&ciphernes_game_genie_boot_code_count(core)==1,"soft reset retains temporary codes");
     dispatchCommand(CMD_HARD_RESET);ok&=check(ggMenuActive()&&!ciphernes_game_genie_boot_code_count(core)&&!enabled(CMD_SAVE_STATE),"power cycle clears codes and reopens firmware");
-    dispatchCommand(CMD_BOOT_GG);ok&=check(!ggBootEnabled&&ggMenuActive(),"toggle off applies to next ROM load");
+    dispatchCommand(CMD_BOOT_GG);ok&=check(!gameGenieSelected()&&ggMenuActive(),"toggle off applies to next ROM load");
     ok&=check(loadRom("gg-test-target.nes")&&!ggSessionActive()&&enabled(CMD_TAS_RECORD_INPUTS),"normal reload clears temporary session and restores TAS");
     dispatchCommand(CMD_BOOT_GG);if(!writeBinary(ggInstalledPath,damaged))return 2;
     ok&=check(loadRom("gg-test-target.nes")&&!ggSessionActive()&&!enabled(CMD_BOOT_GG)&&!menuChecked(CMD_BOOT_GG),"corruption after startup detected at boot; safe normal boot");
-    ok&=check(importGameGenie(rom)&&!ggBootEnabled&&enabled(CMD_BOOT_GG),"re-import re-enables unchecked toggle");
+    ok&=check(importGameGenie(rom)&&!gameGenieSelected()&&enabled(CMD_BOOT_GG),"re-import re-enables unchecked toggle");
     keyboardState=nullptr;keyboardStateCount=0;std::cout<<"GAME GENIE UI "<<count<<"/"<<total<<" "<<(ok?"PASS":"FAIL")<<"\n";return ok?0:31;
 }
 
 int App::runGameGenieStartupSelfTest(){
     bool available=false;for(const auto& m:menus)for(const auto& i:m.items){if(i.command==CMD_BOOT_GG)available=i.enabled;for(const auto& sub:submenuItemsFor(i.submenu))if(sub.command==CMD_BOOT_GG)available=sub.enabled;}
-    const bool ok=available&&ggRomAvailable&&!ggBootEnabled&&!menuChecked(CMD_BOOT_GG);
+    const bool ok=available&&ggRomAvailable&&!gameGenieSelected()&&!menuChecked(CMD_BOOT_GG);
     std::cout<<(ok?"PASS ":"FAIL ")<<"new App startup detects installed ROM but leaves toggle unchecked\n";
     return ok?0:31;
 }
@@ -4795,6 +4955,153 @@ int App::runControllerHardwareSelfTest(const std::string& path){
     keyboardState=nullptr;keyboardStateCount=0;
     std::cout<<"CONTROLLER HARDWARE UI "<<pass<<"/"<<total<<" "<<(pass==total?"PASS":"FAIL")<<"\n";return pass==total?0:1;
 }
+int App::runDemoBoySelfTest(const std::string& firmware,const std::string& gb,const std::string& output){
+    unsigned checks=0,failed=0;
+    auto check=[&](bool ok,const char* label){++checks;if(!ok)++failed;std::cout<<(ok?"PASS ":"FAIL ")<<label<<"\n";};
+    auto click=[&](SDL_Rect r){handleMouseDown(r.x+r.w/2,r.y+r.h/2);};
+    auto rail=[&](int i){sidebarScroll=0;click(sidebar_ui::nav(i));};
+    auto choose=[&](const std::string& path){selfTestRomChoiceReady=true;selfTestRomChoice={nesui::NativeChoice::Selected,path};};
+    auto cancel=[&](){selfTestRomChoiceReady=true;selfTestRomChoice={nesui::NativeChoice::Cancelled,{}};};
+    int w=0,h=0;uiDimensions(w,h);
+    auto snap=[&](const char* suffix){
+        render(false);int pw=0,ph=0;sdl.GetRendererOutputSize(renderer,&pw,&ph);std::vector<uint32_t> pixels(size_t(pw)*ph);
+        return pw>0&&ph>0&&sdl.RenderReadPixels(renderer,nullptr,SDL_PIXELFORMAT_ARGB8888,pixels.data(),pw*4)==0&&writePng(output+suffix+".png",pixels.data(),pw,ph);
+    };
+    auto homeOpen=[&](const std::string& path){rail(0);choose(path);click(workspace_ui::action(w,h,0));};
+    auto ordinaryFirmware=[&](){
+        bool normal=romLoaded&&!kioskActive()&&currentGame.mapper==0&&currentGame.format=="iNES"&&currentGame.hash==readDemoFirmware(firmware).hash;
+        if(!normal)return false;
+        const bool tools=!kioskCommandUnavailable(CMD_SAVE_MANAGER)&&!kioskCommandUnavailable(CMD_STUDIO_NEW)&&!kioskCommandUnavailable(CMD_CONFIG_CHEATS)&&ciphernes_get_state_size(core)>0;
+        for(unsigned i=0;i<4;++i)runOneFrame(true);
+        auto state=captureState();runOneFrame(true);
+        return tools&&!state.empty()&&restoreState(state)&&captureState()==state;
+    };
+    auto openDemo=[&](const std::string& path){rail(18);choose(path);click(workspace_ui::demoAction(w,h,0));};
+    auto importThroughPrefs=[&](const std::string& path){
+        rail(16);auto tab=preferencesNav(w-SIDEBAR_W,h,9);tab.x+=SIDEBAR_W;click(tab);
+        choose(path);auto items=preferenceItems();
+        for(size_t i=0;i<items.size();++i)if(items[i].command==CMD_DEMOBOY_IMPORT){auto row=preferencesRow(w-SIDEBAR_W,h,int(i));row.x+=SIDEBAR_W;click(row);return;}
+    };
+    check(!gameGenieSelected()&&!demoFirmwareInstalled()&&!romLoaded,"Fresh ordinary NES startup, no imported firmware");
+    rail(18);check(screenMode==SCREEN_HOME&&!demoFirmwareInstalled(),"Missing firmware sidebar destination disabled");
+    check(snap("-disabled"),"Actual disabled-tab Home screenshot");
+    homeOpen(firmware);check(ordinaryFirmware(),"Manually opened original firmware before import: ordinary Mapper 0, NES states and tools");
+    check(snap("-manual-nes"),"Actual manual firmware NES screenshot");
+    rail(6);check(screenMode==SCREEN_SAVE_MANAGER,"Manual firmware opens real NES save manager");
+    homeOpen(gb);check(!kioskActive()&&currentGame.mapper==0,"Normal NES Open cannot launch GB");
+    auto gbZip=(std::filesystem::path(gb).parent_path()/"multi.zip").string();
+    if(fileExists(gbZip)){auto beforeZip=captureState();homeOpen(gbZip);check(!kioskActive()&&captureState()==beforeZip,"Ordinary NES chooser rejects a GB-only ZIP without state change");}
+    importThroughPrefs(gb);check(!demoFirmwareInstalled(),"Invalid firmware import remains disabled");
+    rail(18);check(screenMode!=SCREEN_DEMOBOY,"Invalid firmware cannot enable destination");
+    importThroughPrefs(firmware);check(demoFirmwareInstalled()&&demoBoyAvailable(),"Actual Preferences firmware import enables dedicated destination");
+    auto hash=demoFirmware.hash;importThroughPrefs(gb);check(demoFirmware.hash==hash,"Invalid replacement retains installed firmware");
+    rail(1);check(screenMode==SCREEN_LIBRARY&&&viewLibrary()==&library&&!demoWorkspaceView(),"NES library has only ordinary NES destination");
+    check(snap("-nes-library"),"Actual separate NES library screenshot");
+    {SDL_KeyboardEvent key{};key.keysym.scancode=SDL_SCANCODE_F1;key.keysym.mod=KMOD_CTRL;handleKey(key);key.keysym.mod=0;key.keysym.scancode=SDL_SCANCODE_DOWN;for(int i=0;i<sidebar_ui::visualOf(18);++i)handleKey(key);key.keysym.scancode=SDL_SCANCODE_RETURN;handleKey(key);}
+    check(screenMode==SCREEN_DEMOBOY&&&viewLibrary()==&gbLibrary&&gbLibrary.entries.empty(),"Keyboard opens dedicated Demo Boy workspace; no mode toggle");
+    click(workspace_ui::demoAction(w,h,3));
+    check(screenMode==SCREEN_DEMOBOY&&&viewLibrary()==&gbLibrary,"Former GB Folders button has no click target");
+    auto emptyBody=workspace_ui::body(w,h);click({emptyBody.x,emptyBody.y+236+workspace_ui::libraryShift(w),225,34});
+    check(screenMode==SCREEN_DEMOBOY,"No duplicate empty-library folder button in Demo Boy workspace");
+    rail(16);auto gbPref=preferencesNav(w-SIDEBAR_W,h,14);gbPref.x+=SIDEBAR_W;click(gbPref);
+    auto folderActions=preferenceItems();
+    check(screenMode==SCREEN_PREFERENCES&&preferencesTab==14&&&viewLibrary()==&gbLibrary&&std::any_of(folderActions.begin(),folderActions.end(),[](const auto& item){return item.command==CMD_LIBRARY_ADD&&item.enabled;}),"GB folder management remains available in Preferences");
+    check(snap("-gb-preferences"),"Actual GB Library preferences screenshot");
+    rail(18);
+    cancel();click(workspace_ui::demoAction(w,h,0));check(!kioskActive()&&currentGame.mapper==0&&!selfTestRomChoiceReady,"Cancel Open GB chooser preserves NES machine");
+    auto oldState=captureState();choose(firmware);click(workspace_ui::demoAction(w,h,0));check(!kioskActive()&&captureState()==oldState,"Invalid GB cartridge does not replace NES session");
+    openDemo(gb);check(kioskActive()&&currentGame.format=="GB: DMG candidate"&&screenMode==SCREEN_GAME,"Actual GB button implicitly boots paired kiosk");
+    if(!kioskActive())return 2;
+    check(gbLibrary.roots.empty()&&!gbLibrary.imported.empty()&&!gbLibrary.entries.empty(),"Manually opened GB persisted without any scan folder");
+    {desktop::GameLibrary restored(desktop::LibraryMediaKind::GameBoy);restored.load();check(!restored.imported.empty()&&!restored.entries.empty()&&restored.entries.front().hash==currentGame.hash,"Imported GB record reloads from persisted index");}
+    check(gbLibrary.addRoot(std::filesystem::path(gb).parent_path())&&gbLibrary.start(),"Separate GB folder scan starts");
+    for(unsigned i=0;i<500&&gbLibrary.scanning();++i)std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    check(gbLibrary.poll()&&!gbLibrary.entries.empty()&&!gbLibrary.imported.empty(),"Scan publication preserves explicit imported records");
+    check(ciphernes_get_state_size(core)==0&&captureState().empty()&&kioskCommandUnavailable(CMD_STUDIO_NEW)&&kioskCommandUnavailable(CMD_SAVE_MANAGER),"Unsupported paired states/TAS disabled only in kiosk");
+    for(unsigned i=0;i<90;++i)runOneFrame(true);
+    auto frame=ciphernes_get_framebuffer(core);std::vector<uint32_t> before(frame,frame+NES_W*NES_H);
+    std::array<Uint8,512> keys{};keyboardState=keys.data();keyboardStateCount=keys.size();resumeInputGuard=false;
+    auto a=controllerKeys[0][4];if(a>=0&&a<int(keys.size()))keys[a]=1;
+    for(unsigned i=0;i<90;++i)runOneFrame(true);
+    frame=ciphernes_get_framebuffer(core);check(!std::equal(before.begin(),before.end(),frame),"Mapped A input changes actual TV pixels");keys.fill(0);
+    check(writePng(output+"-raw.png",frame,NES_W,NES_H),"Actual native PPU screenshot");
+    check(snap("-desktop"),"Actual paired TV desktop screenshot");
+    keyboardState=nullptr;keyboardStateCount=0;
+    rail(0);check(screenMode==SCREEN_HOME&&kioskActive(),"Home does not replace or resume kiosk");
+    click(workspace_ui::action(w,h,1));check(screenMode==SCREEN_HOME&&kioskActive(),"NES Home Return cannot resume GB guest");
+    rail(18);check(screenMode==SCREEN_DEMOBOY&&!libraryFiltered.empty(),"Dedicated page contains only GB library");
+    check(snap("-workspace"),"Actual populated Demo Boy workspace screenshot");
+    click(workspace_ui::libraryAction(w,h,3));check(!gbGrid&&libraryGrid,"GB list view leaves NES grid preference unchanged");
+    click(workspace_ui::libraryAction(w,h,2));check(gbGrid&&libraryGrid,"GB grid preference independent");
+    click(workspace_ui::libraryAction(w,h,1));check(gbFavourites&&!libraryFavourites,"GB favourite filter does not modify NES filter");
+    click(workspace_ui::libraryAction(w,h,0));check(!gbFavourites&&!libraryFavourites,"GB All Games filter restored");
+    click(workspace_ui::demoAction(w,h,1));check(screenMode==SCREEN_GAME&&kioskActive(),"Dedicated Return resumes mounted kiosk");
+    auto current=currentGame.hash;std::filesystem::remove(demoPath);
+    rail(0);rail(18);check(screenMode==SCREEN_DEMOBOY&&kioskActive()&&!demoFirmwareInstalled(),"Removed firmware: mounted kiosk management remains reachable");
+    choose(gb);click(workspace_ui::demoAction(w,h,0));
+    check(selfTestRomChoiceReady&&currentGame.hash==current&&kioskActive(),"Removed firmware blocks actual Open GB button before native chooser");selfTestRomChoiceReady=false;
+    check(!loadGb(gb)&&currentGame.hash==current,"Removed firmware blocks any replacement; mounted identity retained");
+    click(workspace_ui::demoAction(w,h,2));check(!romLoaded&&!kioskActive()&&screenMode==SCREEN_HOME,"Close mounted kiosk with firmware absent");
+    rail(18);check(screenMode==SCREEN_HOME&&!demoFirmwareInstalled(),"Removed firmware tab disables after closing");
+    // An externally invalid installed file is not trusted, even if its bytes have the expected size.
+    auto invalid=readBinary(firmware);invalid[32]^=1;check(writeBinary(demoPath,invalid),"Synthetic invalid installed-copy fixture");
+    rail(18);check(screenMode==SCREEN_HOME&&!demoFirmwareInstalled(),"Corrupt installed firmware cannot enable destination");
+    importThroughPrefs(firmware);rail(18);check(screenMode==SCREEN_DEMOBOY&&demoBoyAvailable(),"Reimport restores dedicated launch");
+    dispatchCommand(CMD_UI_PAL);rail(0);rail(18);
+    check(screenMode==SCREEN_DEMOBOY&&demoFirmwareInstalled()&&!demoBoyAvailable(),"Verified firmware permits browsing with incompatible PAL setting but not launch");
+    choose(gb);click(workspace_ui::demoAction(w,h,0));check(selfTestRomChoiceReady&&!romLoaded,"Incompatible PAL launch refuses before native chooser");selfTestRomChoiceReady=false;
+    dispatchCommand(CMD_UI_NTSC);check(demoBoyAvailable(),"Restoring NTSC Legacy RGB re-enables launch");
+    rail(18);choose(gb);SDL_KeyboardEvent openKey{};openKey.keysym.scancode=SDL_SCANCODE_O;openKey.keysym.mod=KMOD_CTRL;handleKey(openKey);
+    check(kioskActive()&&!selfTestRomChoiceReady,"Dedicated Ctrl+O opens GB via ordinary chooser route after reimport");
+    const auto multi=(std::filesystem::path(gb).parent_path()/"multi.zip").string();
+    if(fileExists(multi)){
+        auto oldHash=currentGame.hash;rail(18);
+        choose(multi);click(workspace_ui::demoAction(w,h,0));
+        check(mediaMode==6&&gbArchiveMembers.size()==2&&currentGame.hash==oldHash,"GB ZIP button opens selection without replacing guest");
+        SDL_KeyboardEvent key{};key.keysym.scancode=SDL_SCANCODE_ESCAPE;handleKey(key);
+        check(mediaMode==0&&currentGame.hash==oldHash&&kioskActive(),"ZIP cancel preserves guest");
+        choose(multi);click(workspace_ui::demoAction(w,h,0));check(mediaMode==6,"Multiple member chooser restaged");
+        check(snap("-zip"),"Actual ZIP selection screenshot");
+        auto chosen=std::find_if(gbArchiveMembers.begin(),gbArchiveMembers.end(),[&](const auto& m){return m.hash!=oldHash;});bool different=chosen!=gbArchiveMembers.end();
+        if(different)mediaFocus=int(chosen-gbArchiveMembers.begin());auto selected=different?chosen->hash:std::string();
+        key.keysym.scancode=SDL_SCANCODE_RETURN;handleKey(key);
+        check(different&&mediaMode==0&&currentGame.hash==selected&&kioskActive()&&!currentGame.member.empty(),"Exact selected ZIP member boots automatically");
+        rail(18);check(!loadGb(multi,std::string(64,'0'))&&kioskActive()&&currentGame.hash==selected,"Stale ZIP identity retains mounted kiosk");
+        librarySearch=selected;refreshLibraryFilter();check(!libraryFiltered.empty(),"GB ZIP member individually indexed");
+        if(!libraryFiltered.empty()){
+            libraryFocus=0;selectedLibrary=int(libraryFiltered[0]);auto e=gbLibrary.entries[selectedLibrary];
+            auto card=workspace_ui::entry(w,h,gbGrid,0);libraryContext(card.x+6,card.y+6,w,h);
+            check(mediaMode==1&&mediaHash=="gb:"+selected,"Right-click GB card targets exact media namespace");
+            mediaMode=0;auto body=workspace_ui::body(w,h);click({body.x+92,body.y+body.h-38,138,34});
+            check(screenMode==SCREEN_DEMOBOY_DETAIL&&viewLibrary().entries[selectedLibrary].hash==selected,"Dedicated detail retains exact selected member");
+            auto keyHash=desktop::mediaKey(e);check(importMediaPath(keyHash,desktop::Box,output+"-raw.png",false),"Import actual local image in GB artwork");
+            auto files=desktop::mediaFiles(keyHash,desktop::Box);
+            check(files.size()==1&&files[0].rfind("GBArtwork/",0)==0&&desktop::mediaFiles(e.hash,desktop::Box).empty(),"GB artwork independent of NES namespace");
+            check(!libraryCover(e,0).empty()&&cachedArt(libraryCover(e,0)).texture,"GB card resolves and decodes imported artwork");
+            click({body.x+162,body.y+272,150,36});check(gbLibrary.favourites.count(selected)&&!library.favourites.count(selected),"GB favourites stay separated");
+            {desktop::GameLibrary saved(desktop::LibraryMediaKind::GameBoy);saved.load();check(saved.favourites.count(selected)&&!saved.imported.empty()&&!desktop::mediaFiles(keyHash,desktop::Box).empty(),"Favourite/import/artwork persists on reload");}
+            check(snap("-artwork"),"Actual dedicated GB details screenshot");
+            click({body.x,body.y+272,150,36});check(kioskActive()&&currentGame.hash==selected&&mediaMode==0,"Detail Play launches exact ZIP member");
+            check(desktop::removeMedia(keyHash,desktop::Box,0)&&desktop::mediaFiles(keyHash,desktop::Box).empty(),"GB artwork removal isolated");
+        }
+    }
+    homeOpen(firmware);check(ordinaryFirmware(),"GB-to-manual firmware transition restores ordinary NES tools and exact state roundtrip");
+    rail(1);check(screenMode==SCREEN_LIBRARY&&&viewLibrary()==&library&&std::none_of(library.entries.begin(),library.entries.end(),desktop::isGameBoy),"NES library never shows GB records");
+    const auto music=(std::filesystem::path(gb).parent_path()/"many.nsf").string();
+    if(fileExists(music)){
+        rail(0);choose(music);click({workspace_ui::body(w,h).x+206,workspace_ui::body(w,h).y+165,130,34});
+        check(isNsf()&&!kioskActive(),"NES-to-NSF route remains ordinary");
+        openDemo(gb);check(!isNsf()&&kioskActive(),"NSF-to-GB transition auto-mounts kiosk");
+        rail(0);choose(music);click({workspace_ui::body(w,h).x+206,workspace_ui::body(w,h).y+165,130,34});
+        check(isNsf()&&!kioskActive(),"GB-to-NSF route replaces paired machine");
+    }
+    openDemo(gb);check(kioskActive(),"Final dedicated GB launch");
+    rail(18);click(workspace_ui::demoAction(w,h,2));check(!romLoaded&&!kioskActive()&&screenMode==SCREEN_DEMOBOY,"Dedicated Close returns to mini library");
+    // Folder removal and empty rescan preserve explicitly opened identities.
+    if(!gbLibrary.roots.empty()){check(gbLibrary.removeRoot(0)&&gbLibrary.start(),"Remove scanned folder without deleting imported games");while(gbLibrary.scanning())std::this_thread::sleep_for(std::chrono::milliseconds(5));check(gbLibrary.poll()&&!gbLibrary.imported.empty()&&!gbLibrary.entries.empty(),"Empty rescan retains explicit opened GB entries");}
+    check(!gameGenieSelected()&&bootSelection.allowsNes(),"No persistent kiosk boot selection");
+    std::cout<<"Demo Boy II workspace UI "<<checks-failed<<"/"<<checks<<"\n";return failed?1:0;
+}
 int App::runWorkspaceSelfTest(const std::string& path){
     int passed=0,total=0;bool ok=true;
     auto check=[&](bool value,const char* label){++total;passed+=value;ok&=value;std::cout<<(value?"PASS ":"FAIL ")<<label<<"\n";};
@@ -4885,7 +5192,7 @@ int App::runWorkspaceSelfTest(const std::string& path){
     check(loadRom(alias)&&loadRom(path),"Replay same payload through different paths");
     check(std::count_if(library.recent.begin(),library.recent.end(),[&](auto& e){return e.hash==hash;})==1&&library.recent.front().hash==hash,"History deduplicates replay by content hash");
     dispatchCommand(CMD_CLOSE_ROM);click(resume);key(SDL_SCANCODE_ESCAPE);check(screenMode==SCREEN_HOME&&!romLoaded,"Disabled Return and idle Escape stay on Home");
-    click({workspace_ui::body(w,h).x,workspace_ui::body(w,h).y+129,24,24});check(!ggBootEnabled,"Missing Game Genie Home toggle disabled");
+    click({workspace_ui::body(w,h).x,workspace_ui::body(w,h).y+129,24,24});check(!gameGenieSelected(),"Missing Game Genie Home toggle disabled");
     dispatchCommand(CMD_LIBRARY_FOLDERS);dispatchCommand(CMD_LIBRARY_CLEAR_HISTORY);check(confirmClearHistory&&!library.recent.empty(),"History clear requires confirmation");
     dispatchCommand(CMD_LIBRARY_CLEAR_HISTORY);check(library.recent.empty()&&library.favourites.count(hash),"History clear retains favourites");
     // Direct screen routes and host-only speed controls.
@@ -5051,7 +5358,7 @@ int App::runDesktopUiSelfTest(){
     auto reachable=[&](int cmd){for(size_t group=0;group<menus.size();++group){sidebarGroup=int(group);for(auto& action:sidebarActions())if(action.command==cmd){sidebarGroup=-1;return true;}}sidebarGroup=-1;return false;};
     bool coverage=true;for(int cmd:{CMD_APU_DMC,CMD_APU_NOISE,CMD_APU_PULSE1,CMD_APU_PULSE2,CMD_APU_TRIANGLE,CMD_BASIC_AUTO,CMD_BASIC_CAPTURE,CMD_BASIC_DEFAULTS,CMD_BASIC_KEYS,CMD_BASIC_OFF,CMD_BASIC_ON,CMD_BASIC_REMAP,CMD_BOOT_GG,CMD_CONFIG_CHEATS,CMD_CONFIG_CONTROLLER_INPUT,CMD_CUSTOM_AVI,CMD_DEFAULT_AVI,CMD_ENABLE_CHEATS,CMD_FDS_BIOS,CMD_FDS_EJECT,CMD_FDS_NEXT_SIDE,CMD_FULLSCREEN,CMD_FULLSCREEN_STRETCHED,CMD_GAME_GENIE,CMD_HARD_RESET,CMD_IMPORT_GG,CMD_INFO,CMD_LOAD_NSF,CMD_LOAD_ROM,CMD_LOAD_STATE,CMD_MUTE,CMD_PAUSE,CMD_PORT1_CONTROLLER,CMD_PORT1_MAT_A,CMD_PORT1_MAT_B,CMD_PORT1_NONE,CMD_PORT1_ZAPPER,CMD_PORT2_CONTROLLER,CMD_PORT2_MAT_A,CMD_PORT2_MAT_B,CMD_PORT2_NONE,CMD_PORT2_ZAPPER,CMD_QUIT,CMD_RECORD,CMD_RECORD_WITH_TIMER,CMD_RECORD_WITH_TOAST,CMD_SAVE_STATE,CMD_SCREENSHOT,CMD_SOFT_RESET,CMD_SPEED_100,CMD_SPEED_25,CMD_SPEED_50,CMD_STATE_SLOT_1,CMD_STATE_SLOT_2,CMD_STATE_SLOT_3,CMD_STATE_SLOT_4,CMD_STATE_SLOT_5,CMD_STOP_RECORDING,CMD_TAPE_EJECT,CMD_TAPE_END,CMD_TAPE_NEW,CMD_TAPE_OPEN,CMD_TAPE_PANEL,CMD_TAPE_PLAY,CMD_TAPE_RECORD,CMD_TAPE_REWIND,CMD_TAPE_SAVE,CMD_TAPE_STOP,CMD_TAPE_WAV,CMD_TAS_RECORD_INPUTS,CMD_TAS_RESET_BEFORE_INPUT_RECORDING,CMD_TAS_STOP_RECORDING_INPUTS,CMD_TAS_STOP_VIEWING_INPUTS,CMD_TAS_VIEW_RECORDED_INPUTS,CMD_TRAINER_A,CMD_TRAINER_B,CMD_WINDOWED})if(!reachable(cmd)){coverage=false;std::cout<<"Missing menu command "<<cmd<<"\n";}
     check(coverage,"all prior commands retained in command inventory");check(menus.size()==6&&menus[0].text=="File"&&menus[5].text=="Help","six internal command groups (not UI menus)");
-    press(SDL_SCANCODE_F1,true);for(int i=0;i<16;++i)press(SDL_SCANCODE_DOWN);press(SDL_SCANCODE_RETURN);
+    press(SDL_SCANCODE_F1,true);for(int i=0;i<sidebar_ui::visualOf(16);++i)press(SDL_SCANCODE_DOWN);press(SDL_SCANCODE_RETURN);
     check(screenMode==SCREEN_PREFERENCES,"keyboard opens preferences");press(SDL_SCANCODE_DOWN);press(SDL_SCANCODE_DOWN);press(SDL_SCANCODE_RETURN);check(desktop::appearance==1,"keyboard preference activation");press(SDL_SCANCODE_RIGHT);check(preferencesTab==8&&preferenceFocus==-1,"keyboard category navigation");
     click(preferencesNav(w,h,0));click(preferencesRow(w,h,2));check(desktop::appearance==2&&menuChecked(CMD_UI_DARK),"dark theme selected");
     click(preferencesRow(w,h,3));check(!desktop::statusBar,"status bar disabled");desktop::appearance=0;desktop::statusBar=true;loadInputBindings();check(desktop::appearance==2&&!desktop::statusBar,"theme and status bar persisted");
@@ -5621,6 +5928,11 @@ void printUsage() {
 } // namespace
 
 int main(int argc, char** argv) {
+    if(argc==2&&std::string(argv[1])=="--milogb-version"){std::cout<<ciphernes_demoboy::embeddedCoreVersion()<<"\n";return 0;}
+    if(argc==5&&std::string(argv[1])=="--demoboy-ui-test"&&std::getenv("CIPHERNES_RUNTIME_DIR")){
+        auto fw=absoluteBeforeChdir(argv[2]),gb=absoluteBeforeChdir(argv[3]),out=absoluteBeforeChdir(argv[4]);
+        if(!enterRuntimeDirectory())return 2;App app;if(!app.initialize())return 1;return app.runDemoBoySelfTest(fw,gb,out);
+    }
     if(int rc=tas::commandLine(argc,argv);rc>=0)return rc;
     if(argc>1 && std::string(argv[1])=="--native-chooser-helper")return nesui::runNativeChooserHelper(argc,argv);
     // A session-wide region option can appear before or after the command/path.

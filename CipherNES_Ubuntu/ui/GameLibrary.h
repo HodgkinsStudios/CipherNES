@@ -13,6 +13,7 @@
 #include <ctime>
 #include <sstream>
 #include "../zip_rom_loader.h"
+#include "../../CipherNES_Core/gb_image.h"
 #include "../../CipherNES_Core/nsf_memory.h"
 #include "../../CipherNES_Core/image_identity.h"
 
@@ -27,7 +28,7 @@ struct GameEntry {
     int mapper=-1, submapper=-1;
     uint64_t bytes=0;
     int64_t stamp=0;
-    std::string artist;int tracks=0;
+    std::string artist;int tracks=0;std::string member;
 };
 inline bool supportedPath(const fs::path& path) {
     auto e=folded(path.extension().string());
@@ -63,6 +64,44 @@ inline GameEntry inspectGame(const fs::path& path, bool nsfOnly=false,bool gameO
     e.hash=ciphernes_image::sha256(data.data(),data.size());
     return e;
 }
+enum class LibraryMediaKind { Nes, Music, GameBoy };
+inline bool gameBoyPath(const fs::path& path){
+    auto ext=folded(path.extension().string());return ext==".gb"||ext==".gbc";
+}
+inline bool gameBoyArchive(const fs::path& path){return folded(path.extension().string())==".zip";}
+inline bool isGameBoy(const GameEntry& e){return e.format.rfind("GB:",0)==0;}
+inline std::string mediaKey(const GameEntry& e){return isGameBoy(e)?"gb:"+e.hash:e.hash;}
+inline std::string libraryEntryKey(const GameEntry& e){return isGameBoy(e)?e.hash:e.path;}
+inline GameEntry inspectGameBoy(const fs::path& path){
+    GameEntry e; e.path=path.string(); e.title=path.stem().string();
+    std::error_code ec; e.bytes=fs::file_size(path,ec);
+    if(ec||e.bytes<0x150||e.bytes>8ull*1024*1024)return e;
+    e.stamp=fs::last_write_time(path,ec).time_since_epoch().count();if(ec)return e;
+    std::vector<uint8_t> data(size_t(e.bytes),0);
+    std::ifstream in(path,std::ios::binary);
+    if(!in.read(reinterpret_cast<char*>(data.data()),data.size())||in.peek()!=EOF)return e;
+    uint8_t checksum=0;for(unsigned i=0x134;i<=0x14c;++i)checksum=uint8_t(checksum-data[i]-1);
+    if(checksum!=data[0x14d])return e;
+    const unsigned code=data[0x148];
+    const uint64_t expected=code<=8?(32768ull<<code):code==0x52?72ull*16384:code==0x53?80ull*16384:code==0x54?96ull*16384:0;
+    if(!expected||expected!=data.size())return e;
+    e.format=data[0x143]==0xc0?"GB: color only (unsupported)":ciphernes_demoboy::gbEligible(data.data(),data.size())?"GB: DMG candidate":"GB: cartridge unsupported";
+    e.mapper=-1;
+    e.hash=ciphernes_image::sha256(data.data(),data.size());
+    return e;
+}
+inline GameEntry gbArchiveEntry(const fs::path& path,const ZipGbMember& m,uint64_t size,int64_t stamp){
+    GameEntry e;e.path=path.string();e.title=fs::path(m.name).stem().string();e.hash=m.hash;
+    e.format="GB: DMG candidate";e.bytes=m.bytes;e.stamp=stamp;e.member=m.name;return e;
+}
+inline std::vector<GameEntry> inspectGameBoyArchive(const fs::path& path){
+    std::error_code ec;auto size=fs::file_size(path,ec);if(ec||size>64ull*1024*1024)return {};
+    auto stamp=fs::last_write_time(path,ec).time_since_epoch().count();if(ec)return {};
+    std::vector<ZipGbMember> members;std::string error;
+    if(!listGbRomMembers(path.string(),members,error))return {};
+    std::vector<GameEntry> result;for(auto& m:members)result.push_back(gbArchiveEntry(path,m,size,stamp));
+    return result;
+}
 // Cumulative startup register only, not a full-game compatibility claim.
 // Fixed-length sorted records avoid allocation and name-based matching.
 inline const char* compatibilityStatus(const std::string& hash){
@@ -83,8 +122,8 @@ inline const char* compatibilityStatus(const std::string& hash){
 }
 struct PresentationProfile {int volume=100;bool aspect=false,linear=false;};
 class GameLibrary {
-    bool music=false;
-    std::string store()const{return music?"NsfLibrary.v1":"GameLibrary.v1";}
+    bool music=false,gameBoy=false;
+    std::string store()const{return gameBoy?"GbLibrary.v1":music?"NsfLibrary.v1":"GameLibrary.v1";}
     std::thread worker;
     std::atomic<bool> cancel{false},busy{false},ready{false};
     std::mutex mutex;
@@ -109,8 +148,9 @@ class GameLibrary {
     }
 public:
     explicit GameLibrary(bool nsf=false):music(nsf){}
+    explicit GameLibrary(LibraryMediaKind kind):music(kind==LibraryMediaKind::Music),gameBoy(kind==LibraryMediaKind::GameBoy){}
     std::vector<std::string> roots;
-    std::vector<GameEntry> entries,recent;
+    std::vector<GameEntry> entries,recent,imported;
     std::unordered_set<std::string> favourites;
     std::unordered_map<std::string,uint64_t> playSeconds;
     std::unordered_map<std::string,std::string> collections;
@@ -121,7 +161,7 @@ public:
     void cancelScan(){cancel=true;if(!busy&&ready){std::lock_guard<std::mutex> lock(mutex);pending.clear();ready=false;}}
     ~GameLibrary(){cancel=true;if(worker.joinable())worker.join();}
     void load(){
-        entries.clear();roots.clear();recent.clear();favourites.clear();playSeconds.clear();collections.clear();profiles.clear();
+        entries.clear();roots.clear();recent.clear();imported.clear();favourites.clear();playSeconds.clear();collections.clear();profiles.clear();
         std::ifstream f(store());std::string magic;std::getline(f,magic);if(magic!="CIPHERNES_LIBRARY_1")return;
         char type;size_t count=0;bool complete=true;while(count++<limit*2&&f>>type){
             if(type=='D'){std::string d;if(!(f>>std::quoted(d))){complete=false;break;}roots.push_back(d);}
@@ -129,10 +169,12 @@ public:
             else if(type=='C'){std::string hash,name;if(!(f>>std::quoted(hash)>>std::quoted(name))){complete=false;break;}collections[hash]=name;}
             else if(type=='P'){std::string hash;int vol,a,l;if(!(f>>std::quoted(hash)>>vol>>a>>l)){complete=false;break;}if(vol>=0&&vol<=100&&(a==0||a==1)&&(l==0||l==1))profiles[hash]={vol,bool(a),bool(l)};}
             else if(type=='T'){std::string hash;uint64_t seconds;if(!(f>>std::quoted(hash)>>seconds)){complete=false;break;}playSeconds[hash]=seconds;}
-            else if(type=='E'||type=='R'){GameEntry e;if(!(f>>std::quoted(e.path)>>std::quoted(e.title)>>std::quoted(e.hash)>>std::quoted(e.format)>>e.mapper>>e.submapper>>e.bytes>>e.stamp)){complete=false;break;}if(music){std::string rest;std::getline(f,rest);std::istringstream line(rest);line>>std::quoted(e.artist)>>e.tracks;}(type=='E'?entries:recent).push_back(std::move(e));}
+            else if(type=='E'||type=='R'||(gameBoy&&type=='I')){GameEntry e;if(!(f>>std::quoted(e.path)>>std::quoted(e.title)>>std::quoted(e.hash)>>std::quoted(e.format)>>e.mapper>>e.submapper>>e.bytes>>e.stamp)){complete=false;break;}if(music||gameBoy){std::string rest;std::getline(f,rest);std::istringstream line(rest);if(music)line>>std::quoted(e.artist)>>e.tracks;else line>>std::quoted(e.member);}(type=='E'?entries:type=='I'?imported:recent).push_back(std::move(e));}
             else {complete=false;break;}
         }
-        if(repairHistory()&&complete&&f.eof()&&!f.bad())save();
+        bool migrated=false;
+        if(gameBoy&&imported.empty())for(const auto& e:recent)if(validHash(e.hash)&&isGameBoy(e)&&std::none_of(imported.begin(),imported.end(),[&](const auto& v){return sameGame(v,e);})){imported.push_back(e);migrated=true;}
+        mergeImported();if((repairHistory()||migrated)&&complete&&f.eof()&&!f.bad())save();
     }
     bool save()const{
         std::ofstream f(store()+".tmp",std::ios::trunc);if(!f)return false;
@@ -142,9 +184,30 @@ public:
         for(const auto& c:collections)f<<"C "<<std::quoted(c.first)<<' '<<std::quoted(c.second)<<'\n';
         for(const auto& p:profiles)f<<"P "<<std::quoted(p.first)<<' '<<p.second.volume<<' '<<p.second.aspect<<' '<<p.second.linear<<'\n';
         for(const auto& t:playSeconds)f<<"T "<<std::quoted(t.first)<<' '<<t.second<<'\n';
-        auto write=[&](char kind,const GameEntry& e){f<<kind<<' '<<std::quoted(e.path)<<' '<<std::quoted(e.title)<<' '<<std::quoted(e.hash)<<' '<<std::quoted(e.format)<<' '<<e.mapper<<' '<<e.submapper<<' '<<e.bytes<<' '<<e.stamp;if(music)f<<' '<<std::quoted(e.artist)<<' '<<e.tracks;f<<'\n';};
-        for(const auto& e:entries)write('E',e);for(const auto& e:recent)write('R',e);
+        auto write=[&](char kind,const GameEntry& e){f<<kind<<' '<<std::quoted(e.path)<<' '<<std::quoted(e.title)<<' '<<std::quoted(e.hash)<<' '<<std::quoted(e.format)<<' '<<e.mapper<<' '<<e.submapper<<' '<<e.bytes<<' '<<e.stamp;if(music)f<<' '<<std::quoted(e.artist)<<' '<<e.tracks;else if(gameBoy)f<<' '<<std::quoted(e.member);f<<'\n';};
+        for(const auto& e:entries)write('E',e);for(const auto& e:recent)write('R',e);if(gameBoy)for(const auto& e:imported)write('I',e);
         f.close();return bool(f)&&std::rename((store()+".tmp").c_str(),store().c_str())==0;
+    }
+    void mergeImported(){
+        if(!gameBoy)return;
+        std::unordered_map<std::string,size_t> byHash;byHash.reserve(entries.size()+imported.size());
+        for(size_t i=0;i<entries.size();++i)if(validHash(entries[i].hash))byHash.emplace(folded(entries[i].hash),i);
+        for(const auto& e:imported){
+            if(!validHash(e.hash))continue;
+            auto key=folded(e.hash);auto it=byHash.find(key);
+            if(it==byHash.end()){if(entries.size()>=limit)continue;byHash.emplace(std::move(key),entries.size());entries.push_back(e);}
+            else if(!usable(entries[it->second].path)&&usable(e.path))entries[it->second]=e;
+        }
+        std::stable_sort(entries.begin(),entries.end(),[](const auto& a,const auto& b){return folded(a.title)<folded(b.title);});
+    }
+    bool rememberImported(GameEntry e){
+        if(!gameBoy||!validHash(e.hash)||!isGameBoy(e)||e.path.empty())return false;
+        auto previous=imported,oldEntries=entries;
+        auto it=std::find_if(imported.begin(),imported.end(),[&](const auto& prior){return sameGame(prior,e);});
+        if(it==imported.end()){if(imported.size()>=limit)return false;imported.push_back(e);}else *it=e;
+        mergeImported();
+        if(save())return true;
+        imported.swap(previous);entries.swap(oldEntries);return false;
     }
     void launched(GameEntry e){
         if(e.path.empty()&&!validHash(e.hash))return;
@@ -161,26 +224,27 @@ public:
     }
     bool removeRoot(size_t i){if(scanning()||i>=roots.size())return false;auto removed=roots[i];auto old=entries;roots.erase(roots.begin()+i);
         entries.erase(std::remove_if(entries.begin(),entries.end(),[&](const auto& e){if(!within(fs::path(e.path),fs::path(removed)))return false;return std::none_of(roots.begin(),roots.end(),[&](const auto& r){return within(fs::path(e.path),fs::path(r));});}),entries.end());
-        if(save())return true;roots.insert(roots.begin()+i,removed);entries.swap(old);return false;}
+        mergeImported();if(save())return true;roots.insert(roots.begin()+i,removed);entries.swap(old);return false;}
     bool start(bool recursive=true){
         if(busy||ready)return false;
         if(worker.joinable())worker.join();
         cancel=false;examined=0;busy=true;
         try{worker=std::thread([this,dirs=roots,old=entries,recursive]{
-            std::unordered_map<std::string,GameEntry> cache;for(auto& e:old)cache.emplace(e.path,std::move(e));
+            std::unordered_map<std::string,GameEntry> cache;for(const auto& e:old)cache.emplace(e.path,e);
             std::vector<GameEntry> result;std::unordered_set<std::string> seen;
             try{
                 for(auto& dir:dirs){
                     std::error_code ec;fs::recursive_directory_iterator it(dir,fs::directory_options::skip_permission_denied,ec),end;
-                    if(ec||!fs::is_directory(dir,ec)){for(auto& item:cache)if(result.size()<limit&&within(fs::path(item.first),fs::path(dir))&&seen.insert(item.first).second)result.push_back(item.second);continue;}
+                    if(ec||!fs::is_directory(dir,ec)){for(auto& item:old)if(result.size()<limit&&within(fs::path(item.path),fs::path(dir))&&(gameBoy&&gameBoyArchive(item.path)?seen.insert(item.path+"#"+item.hash).second:seen.insert(item.path).second))result.push_back(item);continue;}
                     while(!cancel&&it!=end&&result.size()<limit){
                         if(!recursive||it.depth()>32)it.disable_recursion_pending();
                         auto p=it->path();
-                        if(it->is_regular_file(ec)&&!it->is_symlink(ec)&&supportedPath(p)&&seen.insert(p.string()).second){
+                        if(it->is_regular_file(ec)&&!it->is_symlink(ec)&&(gameBoy?(gameBoyPath(p)||gameBoyArchive(p)):supportedPath(p))&&seen.insert(p.string()).second){
                             ++examined;auto existing=cache.find(p.string());auto sz=fs::file_size(p,ec);
-                            if(!ec){auto stamp=fs::last_write_time(p,ec).time_since_epoch().count();
-                                if(!ec&&existing!=cache.end()&&existing->second.bytes==sz&&existing->second.stamp==stamp&&(existing->second.format=="NSF")==music&&(!music||existing->second.tracks>0))result.push_back(existing->second);
-                                else {auto e=inspectGame(p,music,!music);if(!e.hash.empty()&&(e.format=="NSF")==music)result.push_back(std::move(e));}}
+                            if(gameBoy&&gameBoyArchive(p)){for(auto& e:inspectGameBoyArchive(p)){if(result.size()>=limit)break;result.push_back(std::move(e));}}
+                            else if(!ec){auto stamp=fs::last_write_time(p,ec).time_since_epoch().count();
+                                if(!ec&&existing!=cache.end()&&existing->second.bytes==sz&&existing->second.stamp==stamp&&(existing->second.format.rfind("GB:",0)==0)==gameBoy&&(existing->second.format=="NSF")==music&&(!music||existing->second.tracks>0))result.push_back(existing->second);
+                                else {auto e=gameBoy?inspectGameBoy(p):inspectGame(p,music,!music);if(!e.hash.empty()&&(e.format=="NSF")==music&&(e.format.rfind("GB:",0)==0)==gameBoy)result.push_back(std::move(e));}}
                         }
                         ec.clear();it.increment(ec);if(ec)break;
                     }
@@ -197,7 +261,7 @@ public:
         if(!ready)return false;
         if(cancel){std::lock_guard<std::mutex> lock(mutex);pending.clear();ready=false;return false;}
         {std::lock_guard<std::mutex> lock(mutex);entries.swap(pending);pending.clear();ready=false;}
-        if(worker.joinable())worker.join();save();return true;
+        if(worker.joinable())worker.join();mergeImported();save();return true;
     }
 };
 }

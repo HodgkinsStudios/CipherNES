@@ -4,11 +4,11 @@
 <h1 align="center">CipherNES</h1>
 <p align="center"><strong>NES and Famicom emulation for Linux</strong><br />C++17 / SDL2</p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Version v0.4.1 pre-release" src="https://img.shields.io/badge/pre--release-v0.4.1-2563eb?style=flat-square" /></a>
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Version v0.4.2 development" src="https://img.shields.io/badge/development-v0.4.2-2563eb?style=flat-square" /></a>
   <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-475569?style=flat-square" />
   <img alt="C++17" src="https://img.shields.io/badge/language-C%2B%2B17-00599C?style=flat-square" />
   <a href="docs/ACCURACY.md"><img alt="AccuracyCoin 147 of 147" src="https://img.shields.io/badge/AccuracyCoin-147%2F147-16803c?style=flat-square" /></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-64748b?style=flat-square" /></a>
+  <a href="LICENSE"><img alt="CipherNES source MIT license; separate MiloGB notice" src="https://img.shields.io/badge/CipherNES%20license-MIT-64748b?style=flat-square" /></a>
 </p>
 <p align="center">
   <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.1"><strong>v0.4.1 pre-release packages</strong></a> ·
@@ -26,9 +26,9 @@ CipherNES is an NES and Famicom emulator for Linux written in C++17 with an SDL2
 
 | AccuracyCoin (NTSC) | ROM-free regressions | Startup compatibility |
 | :---: | :---: | :---: |
-| **147 / 147** | **192 / 192** in scope | **94.01%** of evaluated images |
+| **147 / 147** | **193 / 193** in scope | **94.01%** of evaluated images |
 
-**Version:** v0.4.1 pre-release. See the [v0.4.1 release page](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.1) for Linux x86-64 and source packages and checksums.
+**Current source:** v0.4.2 development. The previous published version is v0.4.1 pre-release. Experimental [Demo Boy II support](docs/DEMO_BOY_II.md), including its own firmware-gated sidebar workspace, independently imported GB library, GB ZIP selection and per-game GB artwork, is developed separately from the qualified NES feature set. See the [v0.4.1 release page](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.1) for Linux x86-64 and source packages and checksums.
 
 Version 0.4.1 includes TAS Studio with corrected FM2 synchronization, BK2 imports and region-paced transport, custom RGB palettes, optional sprite-limit removal, expanded hardware diagnostics and experimental NTSC CPU/PPU clock alignment.
 
@@ -49,8 +49,9 @@ Version 0.4.1 also expands cartridge mapper and board support, improves FDS disk
 
 ### Desktop workspace
 
-- **Direct sidebar navigation:** Home, Game Library, NSF Library, System, Speed, Save States, capture, Audio, input, Cheats, Data Recorder, TAS, Arcade, Performance and Preferences. Fullscreen controls suspend and resume the current game without unloading it.
+- **Direct sidebar navigation:** Home, Game Library, NSF Library, Demo Boy II, System, Speed, Save States, capture, Audio, input, Cheats, Data Recorder, TAS, Arcade, Performance and Preferences. Fullscreen controls suspend and resume the current game without unloading it.
 - **Local libraries:** exact-image indexing, covers/cartridge/title/screenshot artwork, favourites, persistent grid/list filters, recent history and presentation profiles. [Artwork ZIP packs](docs/ARTWORK_PACK_FORMAT.md) support batch import and validation.
+- **Demo Boy II (experimental):** on Linux x86-64 with the separately attributed MiloGB 0.1.0 DMG assembly core, import your verified original firmware in **Preferences → Firmware**, then open GB files through the dedicated Demo Boy II tab. Manage GB folders only in **Preferences → GB Library**. Normal NES loading and tools remain independent. [Workspace guide](docs/DEMO_BOY_II_WORKSPACE.md) · [qualification and limits](docs/DEMO_BOY_II_QUALIFICATION.md).
 - **Session tools:** thumbnail save manager, optional clean-close recovery, configurable rewind, frame stepping, raw/displayed screenshots, input diagnostics and host performance monitoring.
 - **Unified input and appearance:** select **Input Configuration → Controllers** or **Expansion** for device-specific mapping. Dark, light, system and high-contrast appearances follow the shared [Cipher design system](docs/CIPHER_DESIGN_SYSTEM.md).
 - **Home-console controller hardware:** explicit NES-101 and HVC-001 controller I/O models, a four-logical-pad Four Score adapter and digital Famicom microphone contact. See [controller hardware and limitations](docs/CONTROLLER_HARDWARE.md).
@@ -201,6 +202,6 @@ For full attribution and licensing information, see [Third-Party Notices](THIRD_
 
 ## License
 
-CipherNES is distributed under the [MIT License](LICENSE). Copyright © 2026 Jacob Hodgkins (HodgkinsStudios). See [third-party notices](THIRD_PARTY_NOTICES.md). No commercial game ROMs, external test-ROM binaries, Game Genie firmware, BIOS images or compiled executables are included in the source distribution.
+CipherNES-authored source and documentation are distributed under the [MIT License](LICENSE). Copyright © 2026 Jacob Hodgkins (HodgkinsStudios). The separately authored, embedded [MiloGB component](vendor/MiloGB/NOTICE.md) has its own copyright notice and is not separately licensed by the CipherNES MIT grant. See [third-party notices](THIRD_PARTY_NOTICES.md). No commercial game ROMs, external test-ROM binaries, Game Genie or Demo Boy II firmware, BIOS images or compiled executables are included in the source distribution.
 
 Nintendo, NES and Famicom are trademarks of their respective owners. CipherNES is an independent project and is not affiliated with or endorsed by Nintendo.

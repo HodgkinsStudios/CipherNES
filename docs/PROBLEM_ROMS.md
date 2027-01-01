@@ -1098,7 +1098,7 @@ Use known-good sibling comparisons, header/payload checks and hardware evidence.
 
 ### Device-deferred specialized devices
 
-Demo Boy II [p1] is verified original kiosk firmware, not a defective ROM. See the [device deferral register](COMMERCIAL_DEVICE_DEFERRALS.csv): the external Game Boy display link is not a regular NES cartridge component and is outside the active sweep. Revisit as a separate project after CipherGB_GBC accuracy improves.
+Demo Boy II [p1] is verified original kiosk firmware, not a defective ROM. See the [device deferral register](COMMERCIAL_DEVICE_DEFERRALS.csv): the external Game Boy display link is not a regular NES cartridge component and is outside the active sweep. The separate experimental [Demo Boy II configuration](DEMO_BOY_II.md) now executes both firmware wrappers with the embedded handheld core. This does not change their ordinary NES startup verdicts or certify the physical device.
 
 [Titanic authentic title and playable opening recovered; two omitted-trainer archives proved defective](PROBLEM_SWEEP_STARTUP065.md)
 

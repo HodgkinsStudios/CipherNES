@@ -43,7 +43,7 @@ assert all(r['result'] == 'PASS' and r['exit_code']=='0' for r in regressions)
 available = {p.stem for p in (root/'tests').glob('*_test.cpp')}
 assert {'ppu_sprite_range_test', 'ppu_ctrl_sprite_size_release_test', 'cpu_jam_bus_test'} <= available
 version=(root/'VERSION').read_text().strip()
-assert version=='0.4.1'
+assert version=='0.4.2'
 assert f'CipherNES Core {version}' in (root/'CipherNES_Core/ciphernes_core.cpp').read_text()
 assert f'Version {version}' in (root/'CipherNES_Ubuntu/main_ubuntu.cpp').read_text()
 assert re.search(r'^## v0\.4\.1 — .* \(source only\)$', (docs/'CHANGELOG.md').read_text(),re.M)
@@ -53,7 +53,7 @@ for p in [root/'README.md',*docs.glob('*.md'),root/'tests/accuracy/README.md']:
         assert (p.parent/target.split('#',1)[0]).exists(), (p,target)
 for p in root.rglob('*'):
     if not p.is_file() or set(p.relative_to(root).parts)&{'.git','build','dist','__pycache__'}:continue
-    assert p.suffix.lower() not in {'.nes','.unf','.unif','.fds','.qd','.rom','.nsf','.nsfe','.nsf2','.sav','.raw','.zip','.7z','.o','.so','.a','.log','.pyc','.avi','.wav','.pcm','.cnt','.nss','.ci','.fm2','.bk2'},p
+    assert p.suffix.lower() not in {'.gb','.gbc','.nes','.unf','.unif','.fds','.qd','.rom','.nsf','.nsfe','.nsf2','.sav','.raw','.zip','.7z','.o','.so','.a','.log','.pyc','.avi','.wav','.pcm','.cnt','.nss','.ci','.fm2','.bk2'},p
     with p.open('rb') as f: assert f.read(4)!=b'\x7fELF',p
     if p.suffix in {'.md','.csv','.tsv'}:
         body=p.read_text()

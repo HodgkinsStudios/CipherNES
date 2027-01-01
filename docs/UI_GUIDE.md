@@ -9,6 +9,7 @@ CipherNES provides a native Linux desktop interface for NES/Famicom games, Famic
 - [Home](#home)
 - [Game Library](#game-library)
 - [Artwork and artwork packs](#artwork-and-artwork-packs)
+- [Demo Boy II](#demo-boy-ii)
 - [NSF Library and NSF Player](#nsf-library-and-nsf-player)
 - [System and Speed](#system-and-speed)
 - [Save States](#save-states)
@@ -30,15 +31,15 @@ CipherNES provides a native Linux desktop interface for NES/Famicom games, Famic
 
 1. Extract the Linux package or build the source according to [BUILDING.md](BUILDING.md).
 2. Launch `./run_ciphernes.sh`.
-3. Choose **Home → Open ROM** and select a supported cartridge, disk or archive from your own collection. For music, select **Open NSF**.
+3. Choose **Home → Load NES ROM** and select a supported cartridge, disk or archive from your own collection. For music, select **Open NSF**.
 4. Open **Input Configuration** to assign your preferred keyboard and gamepad controls.
-5. For a permanent library, choose **Preferences → Game Library → Add ROM folder** or **Preferences → NSF Library → Add NSF folder**.
+5. For a permanent library, choose **Preferences → NES Library → Add ROM folder** or **Preferences → NSF Library → Add NSF folder**.
 
-The emulator does not include commercial games, music files, Game Genie firmware or the FDS BIOS. Existing file-format, mapper and hardware restrictions are documented in [Compatibility](COMPATIBILITY.md) and the [User guide](USER_GUIDE.md).
+The emulator does not include commercial games, music files, Game Genie firmware, Demo Boy II firmware or the FDS BIOS. Existing file-format, mapper and hardware restrictions are documented in [Compatibility](COMPATIBILITY.md) and the [User guide](USER_GUIDE.md).
 
 ## Navigation and display
 
-The sidebar provides direct access to Home, Game Library, NSF Library, NSF Player, System, Speed, Save States, Screenshot / Record, Audio, Input Configuration, Cheats, Data Recorder, TAS, Arcade, Performance, Input Test, Preferences and About. Session-dependent destinations are disabled when they cannot be used.
+The sidebar provides direct access to Home, Game Library, NSF Library, Demo Boy II, NSF Player, System, Speed, Save States, Screenshot / Record, Audio, Input Configuration, Cheats, Data Recorder, TAS, Arcade, Performance, Input Test, Preferences and About. Session-dependent destinations are disabled when they cannot be used.
 
 - **Windowed:** the navigation rail sits alongside the gameplay viewport.
 - **Fullscreen:** preserves the game's aspect ratio.
@@ -54,7 +55,7 @@ The sidebar provides direct access to Home, Game Library, NSF Library, NSF Playe
 
 | Control | Purpose |
 | --- | --- |
-| Open ROM | Select a cartridge, FDS disk or supported archive. |
+| Load NES ROM | Select a cartridge, FDS disk or supported archive. |
 | Return to ROM / NSF | Return to the loaded game or music player. Available only with a session loaded. |
 | Close ROM / NSF | Unload the current session, returning to Home. |
 | Launch ROM through Game Genie | Boot eligible cartridge ROMs via an accepted imported firmware image. Disabled until firmware is installed. Off at application startup. |
@@ -72,7 +73,7 @@ ROM information for the current session is in **System → ROM information**.
 
 ### Adding and browsing games
 
-Open **Preferences → Game Library**:
+Open **Preferences → NES Library**:
 
 - **Add ROM folder:** choose a local directory; a background scan indexes supported files.
 - **Rescan folders:** refresh the index. **Cancel scan** stops scanning while preserving the prior index.
@@ -120,7 +121,7 @@ PNG, JPEG and WebP are supported through the local image decoders. Imports are b
 
 ### Library image preference
 
-Go to **Preferences → Game Library → Library Image**. Activate the row to cycle:
+Go to **Preferences → NES Library → Library Image**. Activate the row to cycle:
 
 | Setting | Library image |
 | --- | --- |
@@ -145,6 +146,23 @@ When the chosen type is absent, the library tries the other available image type
 Cancellation during validation leaves existing artwork untouched. Cancellation during writes stops before the next image, retaining the already reported writes. Unknown ROM identities can be imported before the matching ROM is added.
 
 The [artwork pack specification](ARTWORK_PACK_FORMAT.md) documents the complete `Map.xml` format, supported extensions, limits and command-line import and validation options.
+
+## Demo Boy II
+
+On supported Linux x86-64 builds, import your original verified firmware in
+**Preferences → Firmware → Import Demo Boy II firmware**. This enables the
+separate **Demo Boy II** sidebar workspace. Choose **Open GB ROM** for a
+supported DMG cartridge or eligible ZIP member. Opened cartridges remain in
+the independent GB library; artwork, favourites and search are local.
+Manage GB scan folders in **Preferences → GB Library**. The workspace has
+no folder-management button or global boot selector.
+
+**Return to GB** resumes the mounted kiosk. **Close GB ROM** closes it
+after battery persistence. The ordinary Home and NES Game Library remain
+NES-only; loading the original kiosk firmware as an ordinary NES ROM does
+not activate MiloGB. Paired save states, legacy NES rewind, TAS and cheats
+are unavailable while the kiosk is mounted. See the [workspace guide](DEMO_BOY_II_WORKSPACE.md)
+and [device capabilities and limits](DEMO_BOY_II.md).
 
 ## NSF Library and NSF Player
 
@@ -347,8 +365,9 @@ Preferences are divided by purpose. Use the category rail or Left/Right arrows, 
 | Category | Available controls and behaviour |
 | --- | --- |
 | General | System/Light/Dark appearance, Show status bar, Performance overlay, Pause on focus loss, High contrast, Desktop scale 100/125/150/200% (clamped for usable geometry). |
-| Game Library | Add/remove folders, rescan/cancel, recursive scan, scan at startup, remember recently played, track playtime, clear recent history with confirmation, screenshot rotation, Library Image. |
+| NES Library | Add/remove folders, rescan/cancel, recursive scan, scan at startup, remember recently played, track playtime, clear recent history with confirmation, screenshot rotation, Library Image. |
 | NSF Library | Local music folders, rescan/cancel, recursive scan, scan at startup, history and playtime controls. |
+| GB Library | Add/remove local GB folders, rescan/cancel, recursive scan, scan at startup, history and playtime controls. Opened GB cartridges remain available independently of scanned folders. |
 | Video | Windowed, Fullscreen, Fullscreen stretched, RGB (default), experimental Composite, Remove sprite limit (RGB; off by default), Integer scaling, 4:3 correction, nearest/linear filters, VSync (restart required), window size. |
 | Palette | Import 64/512-color raw RGB .pal, preview base colors and switch built-in/custom. Composite suspends the selection. |
 | Audio | Mute, individual APU channels, All on/off, Volume +/-5%, output device (default system), requested latency. NSF playback supplies music-specific controls. |
@@ -356,7 +375,7 @@ Preferences are divided by purpose. Use the category rail or Left/Right arrows, 
 | Emulation | NTSC (default), experimental PAL/Dendy, MMC3 IRQ automatic/NEC/Sharp, playback speed choices. |
 | Save Data | Save state manager, AVI folder, music export folder, rewind memory preset, optional clean-close recovery. |
 | Recording | Include recording notification and timer; choose or restore AVI folder. |
-| Firmware | Import FDS BIOS, import Game Genie ROM, launch via Game Genie, refresh status. |
+| Firmware | Import FDS BIOS, import Game Genie ROM, launch via Game Genie, import Demo Boy II firmware, kiosk timer and refresh status. |
 | Compatibility | Opt-in exact-hash workarounds for the listed supported images. Strict mode remains default. |
 | Artwork | Import image ZIP containing Map.xml; progress, cancellation and overwrite choices appear during imports. |
 | About | Embedded compact version of the sidebar About page: logo, studio, supported platform, version and license. No separate launch button. |
@@ -375,7 +394,7 @@ Shortcuts operate in the appropriate session, except when an input capture or ac
 
 | Shortcut | Action |
 | --- | --- |
-| Ctrl+O | Open ROM chooser |
+| Ctrl+O | Open the ordinary NES chooser, or the GB chooser in the dedicated Demo Boy II workspace |
 | Ctrl+F1 | Sidebar |
 | Ctrl+H | Home |
 | Ctrl+Tab | Sidebar navigation focus |

@@ -1,3 +1,4 @@
+#include "demoboy_board.h"
 #include "diagnostic_trace.h"
 #include "cartridge.h"
 #include "compatibility_profiles.h"
@@ -3214,6 +3215,50 @@ Cartridge::Mirror Cartridge::mirroring() const {
         }
     }
     return mirror;
+}
+
+namespace {
+// The kiosk piggybacks MMC5 and its existing cartridge capability dispatch.
+// Standard NES cartridge read/write/pattern paths do not inspect kiosk state.
+class MapperDemoBoy final : public Mapper005 {
+    ciphernes_demoboy::CaptureBoard& board;
+public:
+    MapperDemoBoy(uint8_t p,uint8_t c,uint32_t ram,ciphernes_demoboy::CaptureBoard& b)
+        :Mapper005(p,c,ram,0,true),board(b){}
+    uint32_t capabilities()const override {
+        return Mapper005::capabilities()|MAPPER_CAP_PPU_DIRECT|MAPPER_CAP_CPU_PARTIAL_BUS;
+    }
+    bool cpuReadDirect(uint16_t addr,uint8_t& data) override {
+        if(addr<=0x1fff){data=board.cpuRamRead(addr);return true;}
+        if(addr==0x4016){data=board.read4016(data);return true;}
+        return Mapper005::cpuReadDirect(addr,data);
+    }
+    bool cpuPeekDirect(uint16_t addr,uint8_t& data) const override {
+        if(addr<=0x1fff){data=board.cpuRamRead(addr);return true;}
+        if(addr==0x4016){data=board.read4016(data);return true;}
+        return Mapper005::cpuPeekDirect(addr,data);
+    }
+    bool cpuWriteDirect(uint16_t addr,uint8_t data) override {
+        if(addr<=0x1fff){board.cpuRamWrite(addr,data);return true;}
+        if(addr==0x4016){board.write4016(data);return true;}
+        return Mapper005::cpuWriteDirect(addr,data);
+    }
+    bool ppuReadDirect(uint16_t addr,uint8_t& data) override {
+        uint32_t mapped=0;
+        if(addr>0x1fff||!Mapper005::ppuMapRead(addr,mapped))return false;
+        if(!board.chrRead(mapped,data))data=uint8_t(addr);
+        return true;
+    }
+    bool irqState() const override {return board.irq()||Mapper005::irqState();}
+    void cpuClock()override{board.clockIrq();Mapper005::cpuClock();}
+};
+}
+bool Cartridge::attachDemoBoyBoard(ciphernes_demoboy::CaptureBoard* board) {
+    if(mapper!=5||!valid||!board||chrMemory.size()!=32768||prgMemory.size()!=16384)return false;
+    mapperImpl=std::make_shared<MapperDemoBoy>(prgBankCount,chrBankCount,uint32_t(prgRam.size()),*board);
+    mapperCapabilities=mapperImpl->capabilities();
+    mapperImpl->reset(true);
+    return true;
 }
 
 bool Cartridge::irqState() const {

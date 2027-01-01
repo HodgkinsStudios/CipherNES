@@ -2,7 +2,7 @@
 
 [User Interface Guide](UI_GUIDE.md) · [UI documentation maintenance](UI_DOCUMENTATION_MAINTENANCE.md)
 
-**Version 0.4.1 (pre-release)** · [Project home](../README.md) · [Pre-release packages](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.1)
+**Current source: v0.4.2 development; published version: v0.4.1 pre-release** · [Project home](../README.md) · [Pre-release packages](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.1)
 
 | Guide | Contents |
 |---|---|
@@ -22,6 +22,7 @@
 | [Build guide](BUILDING.md) | Linux builds, dependencies and release automation |
 | [Release notes](CHANGELOG.md) | Changes by version |
 | [Game Genie](GAME_GENIE.md) | Firmware import and cheats |
+| [Demo Boy II](DEMO_BOY_II.md) · [Workspace](DEMO_BOY_II_WORKSPACE.md) · [Qualification](DEMO_BOY_II_QUALIFICATION.md) | Experimental paired GB capture, firmware, independent library, and validation boundaries |
 | [Architecture](ARCHITECTURE.md) | Core and cartridge implementation |
 | [Accuracy](ACCURACY.md) | Hardware diagnostics and reproduction |
 | [Extended diagnostic baseline](NEW_TEST_BASELINE.md) | Immutable initial file, subtest and configuration observations |
@@ -219,7 +220,7 @@ Diagnostic test results are separate from commercial startup compatibility total
 
 ### Specialized hardware dependencies
 
-Demo Boy II [p1] is verified original kiosk firmware, not a defective ROM. See the [device deferral register](COMMERCIAL_DEVICE_DEFERRALS.csv): the external Game Boy display link is not a regular NES cartridge component and is outside the active sweep. The matching external device and media remain unavailable for verification.
+Demo Boy II [p1] is verified original kiosk firmware, not a defective ROM. See the [device deferral register](COMMERCIAL_DEVICE_DEFERRALS.csv): the external Game Boy display link is not a regular NES cartridge component and is outside the active sweep. The experimental [Demo Boy II configuration](DEMO_BOY_II.md) now runs both identified firmware wrappers through the paired capture model. The ordinary NES startup verdict is unchanged; physical kiosk timing remains unqualified.
 
 [Titanic authentic title and playable opening recovered; two omitted-trainer archives proved defective](PROBLEM_SWEEP_STARTUP065.md)
 

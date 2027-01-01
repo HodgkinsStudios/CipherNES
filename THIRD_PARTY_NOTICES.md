@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-CipherNES is distributed under the MIT License in `LICENSE`.
+CipherNES-authored source and documentation are distributed under the MIT License in `LICENSE`. Separately attributed components are subject to their own notices; this license does not grant rights to the separately authored MiloGB component.
 
 CipherNES was developed and validated using public NES hardware documentation plus independent test and reference projects. The public source repository deliberately includes no `TEST_ROMS/` directory, independent test-ROM binaries, third-party test runners or third-party diagnostic development tools; those remain outside release sources. The included ROM-free regression programs are project source, not bundled third-party ROMs. External ROM and diagnostic-tool licenses and redistribution rights have not been confirmed; they are not covered by the CipherNES MIT license. Review permissions before redistributing any external fixtures.
 
@@ -56,3 +56,7 @@ The desktop frontend dynamically loads the host Cairo library for font rasteriza
 ## v0.4.1 verification references
 
 Independent comparison frames and behavior were obtained from [FCEUmm](https://github.com/libretro/libretro-fceumm) and publicly documented hardware references. No reference emulator binaries, source files, original ROMs, external firmware, recordings or captures are bundled. Historical RAINBOW cartridge documentation and source by [sgadrat](https://github.com/sgadrat/fceux) informed the independently implemented physical board and disconnected protocol. The VT02/VT03 address and palette model follows V.R. Technology data sheets and NESdev documentation; the fitted YUV phase/scale relation is credited to NewRisingSun and the [MAME VT PPU implementation](https://github.com/mamedev/mame/blob/master/src/devices/video/ppu2c0x_vt.cpp) (BSD-3-Clause source reference). Analog color is approximate; no MAME source file is distributed.
+
+## Experimental MiloGB component (v0.4.2 development)
+
+MiloGB 0.1.0 (DMG) by HodgkinsStudios, commit dc06867fc61a93c44d5c72746ca617fee6b82955, is embedded from the verified user-provided source. See [MiloGB](https://github.com/HodgkinsStudios/MiloGB) and [provenance](vendor/MiloGB/PROVENANCE.json). Copyright © HodgkinsStudios (Jacob Hodgkins). The copyright holder authorizes its inclusion in this public development repository. No project-wide upstream MiloGB license was supplied; the CipherNES MIT license does not separately license the vendored core. See the [component notice](vendor/MiloGB/NOTICE.md) for scope and additional redistribution terms.

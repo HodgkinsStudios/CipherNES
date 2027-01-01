@@ -1,5 +1,8 @@
 #include "../CipherNES_Core/nsf_memory.h"
 #include "zip_rom_loader.h"
+#include "../CipherNES_Core/gb_image.h"
+#include "../CipherNES_Core/image_identity.h"
+#include <unordered_set>
 
 #include <algorithm>
 #include <array>
@@ -78,7 +81,7 @@ bool isSupportedRomImage(const std::string& name, const std::vector<unsigned cha
     return false;
 }
 
-std::vector<unsigned char> readFile(const std::string& path, std::string& errorText) {
+std::vector<unsigned char> readFile(const std::string& path, std::string& errorText,size_t limit=std::numeric_limits<size_t>::max()) {
     std::ifstream in(path.c_str(), std::ios::binary);
     if (!in) {
         errorText = "Could not open ZIP archive.";
@@ -87,7 +90,7 @@ std::vector<unsigned char> readFile(const std::string& path, std::string& errorT
     in.seekg(0, std::ios::end);
     const std::streamoff length = in.tellg();
     in.seekg(0, std::ios::beg);
-    if (length < 22 || uint64_t(length) > uint64_t(std::numeric_limits<size_t>::max())) {
+    if (length < 22 || uint64_t(length) > uint64_t(limit)) {
         errorText = "ZIP archive is empty or too large.";
         return std::vector<unsigned char>();
     }
@@ -426,5 +429,45 @@ bool loadBk2Zip(const std::string& path, Bk2ZipContents& result, std::string& er
     }
     if (!header || !input) { error = "BK2 is missing Header.txt or Input Log.txt."; return false; }
     result = std::move(parsed);
+    return true;
+}
+
+namespace {
+bool gbArchive(const std::string& path,const std::string& wanted,std::vector<ZipGbMember>& members,ZipRomLoadResult* selected,std::string& error){
+    members.clear();error.clear();
+    const auto archive=readFile(path,error,64u*1024u*1024u);
+    std::vector<Entry> entries;
+    if(archive.empty()||!parseEntries(archive,entries,error,true))return false;
+    std::unordered_set<std::string> seen;
+    ZlibApi zlib;uint64_t expanded=0;unsigned candidates=0;
+    for(const auto& e:entries){
+        if(!hasSuffix(e.name,".gb")&&!hasSuffix(e.name,".gbc"))continue;
+        if(++candidates>256){error="Too many Game Boy ZIP members (limit 256).";members.clear();return false;}
+        if(e.uncompressedSize<32768||e.uncompressedSize>8u*1024u*1024u||e.uncompressedSize%16384)continue;
+        if(e.name.size()>1024||std::any_of(e.name.begin(),e.name.end(),[](unsigned char c){return c<32||c==127;}))continue;
+        expanded+=e.uncompressedSize;
+        if(expanded>128u*1024u*1024u){error="Game Boy ZIP expanded candidate limit is 128 MiB.";members.clear();return false;}
+        // A forged central filename cannot name a different local member.
+        const uint64_t off=e.localOffset;
+        if(off+30>archive.size())continue;
+        auto len=read16(archive.data()+off+26);
+        if(len!=e.name.size()||off+30+len>archive.size()||std::memcmp(archive.data()+off+30,e.name.data(),len))continue;
+        std::vector<unsigned char> rom;std::string failure;
+        if(!extractEntry(archive,e,zlib,rom,failure)||!ciphernes_demoboy::gbEligible(rom.data(),rom.size()))continue;
+        auto hash=ciphernes_image::sha256(rom.data(),rom.size());
+        if(!seen.insert(hash).second)continue;
+        members.push_back({e.name,hash,e.uncompressedSize});
+        if(selected&&hash==wanted){selected->romData=std::move(rom);selected->entryName=e.name;}
+    }
+    std::sort(members.begin(),members.end(),[](const auto& a,const auto& b){return a.name==b.name?a.hash<b.hash:a.name<b.name;});
+    if(members.empty()){error="No eligible DMG Game Boy members found.";return false;}
+    if(selected&&selected->romData.empty()){error="Selected Game Boy member no longer matches the archive.";return false;}
+    return true;
+}
+}
+bool listGbRomMembers(const std::string& path,std::vector<ZipGbMember>& members,std::string& error){return gbArchive(path,{},members,nullptr,error);}
+bool loadGbRomMember(const std::string& path,const std::string& hash,ZipRomLoadResult& result,std::string& error){
+    result={};std::vector<ZipGbMember> members;
+    if(!gbArchive(path,hash,members,&result,error)){result={};return false;}
     return true;
 }

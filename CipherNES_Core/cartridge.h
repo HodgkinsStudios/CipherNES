@@ -9,6 +9,7 @@
 class Mapper;
 class VsDualMachine;
 
+namespace ciphernes_demoboy { class CaptureBoard; }
 class Cartridge {
 public:
     enum class Mirror : uint8_t {
@@ -33,6 +34,7 @@ public:
     bool sessionBattery(uint8_t* bytes, size_t size, bool restore);
     ~Cartridge();
 
+    bool attachDemoBoyBoard(ciphernes_demoboy::CaptureBoard* board);
     uint8_t compatibilityImageId() const { return compatibilityId; }
     void selectLegacyDemoRendering(bool on);
     void selectLogicalLastBank(bool on);

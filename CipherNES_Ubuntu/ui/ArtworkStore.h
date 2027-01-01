@@ -3,7 +3,12 @@
 namespace desktop {
 enum MediaKind { Box, Cartridge, Title, Screenshot };
 inline const char* mediaName(MediaKind k){static const char* names[]={"Game box","Cartridge","Title screen","Screenshot"};return names[k];}
-inline std::filesystem::path mediaDir(const std::string& hash){return validArtworkHash(hash)?std::filesystem::path("Artwork")/hash:std::filesystem::path();}
+inline bool validMediaKey(const std::string& key){return validArtworkHash(key)||(key.rfind("gb:",0)==0&&validArtworkHash(key.substr(3)));}
+inline std::filesystem::path mediaDir(const std::string& hash){
+    if(validArtworkHash(hash))return std::filesystem::path("Artwork")/hash;
+    if(validMediaKey(hash))return std::filesystem::path("GBArtwork")/hash.substr(3);
+    return {};
+}
 inline std::filesystem::path singleMedia(const std::string& hash,MediaKind k){
     auto d=mediaDir(hash);if(d.empty()||k==Screenshot)return {};
     static const char* names[]={"box.img","cartridge.img","title.img"};
@@ -16,7 +21,7 @@ inline bool regularMedia(const std::filesystem::path& p){
     std::error_code ec;return !p.empty()&&safeMediaPath(p)&&std::filesystem::is_regular_file(p,ec);
 }
 inline std::vector<std::string> mediaFiles(const std::string& hash,MediaKind k){
-    if(!validArtworkHash(hash))return {};
+    if(!validMediaKey(hash))return {};
     if(k!=Screenshot){auto p=singleMedia(hash,k);if(regularMedia(p))return {p.string()};
         if(k==Box&&regularMedia(artworkPath(hash)))return {artworkPath(hash)};return {};}
     auto d=mediaDir(hash)/"screenshots";std::error_code ec;std::vector<std::string> list;
@@ -36,12 +41,12 @@ inline bool atomicMediaWrite(const std::filesystem::path& p,const std::vector<un
     if(::close(fd))ok=false;if(ok)ok=std::rename(name.data(),p.c_str())==0;if(!ok)std::remove(name.data());return ok;
 }
 inline bool saveMediaOrder(const std::string& hash,const std::vector<std::string>& files){
-    if(!validArtworkHash(hash))return false;std::string order;
+    if(!validMediaKey(hash))return false;std::string order;
     for(auto& f:files){auto stem=std::filesystem::path(f).stem().string();if(validArtworkHash(stem))order+=stem+"\n";}
     return atomicMediaWrite(mediaDir(hash)/"screenshots"/"order.txt",std::vector<unsigned char>(order.begin(),order.end()));
 }
 inline bool putMedia(const std::string& hash,MediaKind k,const std::vector<unsigned char>& bytes,bool overwrite){
-    if(!validArtworkHash(hash)||bytes.empty()||bytes.size()>32ull*1024*1024)return false;
+    if(!validMediaKey(hash)||bytes.empty()||bytes.size()>32ull*1024*1024)return false;
     auto previous=mediaFiles(hash,k);
     if(k!=Screenshot){if(!previous.empty()&&!overwrite)return false;auto ok=atomicMediaWrite(singleMedia(hash,k),bytes);if(ok&&k==Box&&regularMedia(artworkPath(hash)))std::remove(artworkPath(hash).c_str());return ok;}
     const auto digest=ciphernes_image::sha256(bytes.data(),bytes.size());auto p=mediaDir(hash)/"screenshots"/(digest+".img");

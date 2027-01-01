@@ -1,0 +1,36 @@
+{
+  "upstream": "https://github.com/HodgkinsStudios/MiloGB",
+  "version": "0.1.0 (DMG)",
+  "commit": "dc06867fc61a93c44d5c72746ca617fee6b82955",
+  "archive_sha256": "937e1dee9db33857c85d37fd491000e9c7b1b0728db1b091afb1f99dd9ceb14e",
+  "integrated_files_sha256": {
+    "core/apu.s": "771211a038b4e1306e3453cad55e55b9e7b4f9cc9ee0bf9ed919dc980b3eabef",
+    "core/core.s": "439fc5732a27e9063ecdc5681830a41fabdbc4f100e99f08d55933f3e5a441a1",
+    "core/cpu.s": "98e2c23b2ba3a0928b462b07c12b0c1614d83a14f53a455bcd28557abbead09b",
+    "core/defs.inc": "cc6e3cb9368f5bfa695343391449f8134d437a769a8daba4c11eb3619695c362",
+    "core/joypad.s": "36dea19b36c71188836d571979a7ea2b76652de9a8c882f55386e7a10b30680f",
+    "core/mmu.s": "77655e0cc0d206e1b7a225ab4a6e321e208523fccec32e41bb03471b454c3b4d",
+    "core/ppu.s": "2e595644d5a734c2ccffaf962ca424f0e8e656192bbc9000bd6a110c2fde8b40",
+    "core/timer.s": "96b8bd56800368d08327c6fcb1c7045773b2ba430b63ebc1b8a088b2ef5de1f8",
+    "include/milogb.h": "c9fd97000b50af938fcebfef599646f8ed3f2c0dd753050aa1abbac3f8c3319a"
+  },
+  "upstream_modifications": [],
+  "integration_extension": "CipherNES_Core/milogb_bridge.s",
+  "redistribution": "Included in the CipherNES public development source with the copyright holder’s authorization. No upstream project-wide license or separate general-purpose third-party license is supplied; see NOTICE.md.",
+  "integration_revision": "CipherNES v0.4.2 Demo Boy II development",
+  "integration_code_sha256": {
+    "CipherNES_Core/milogb_bridge.s": "74224d44c73669d0f8b1f8b1935d132901d17cd88a18fe79554bea22e8aaa09b",
+    "CipherNES_Core/milogb_adapter.h": "0e08594ec461147797a6bea5f2792d62e89700c9356f95fa675ad66e84c917b5",
+    "CipherNES_Core/demoboy_board.h": "bf377b32f2fce5f8200af70a861c7ec74cd04a835abdb7ea12cbada12e4a475f",
+    "CipherNES_Core/demoboy_firmware.h": "a540f4f8c8f0f2e57103c4f70a82c40fccede6179081991b10f3b661ad729890",
+    "CipherNES_Core/demoboy_session.h": "4b4b46cbcad1ac87fc1d559b549d7deb1b0e1669566f4e4b62360ad797733f3c",
+    "CipherNES_Core/cartridge.cpp": "6b7ab2571a9a3013228d34c78e333b2e0660262718df4eb869a06f37e56ee63a",
+    "CipherNES_Core/cartridge.h": "f39da14c122cc51dec7f2c05128ff9efa6d96e501887c400d94dffae78a5ac7a",
+    "CipherNES_Core/Mappers/Mapper005.h": "978ecdfce1a73c3e97f3779169217ff68ad59961118d119b67b8ca98ca2f7f7b",
+    "CipherNES_Core/ciphernes_core.cpp": "308ef2ecda7b5ceadcc2b05aa032fa23af5dfe4769ba50c9451ff1cd5616e426",
+    "CipherNES_Core/ciphernes_core.h": "730be9a5e2cba5906677cbecbb03d80cbb9d1a29a94f1f42d0a15d1a6508b50f",
+    "build_ubuntu.sh": "46867d63df2c625f3393aeaa66836a83cfce9a98f8805eed8ab79f543b13e8e8"
+  },
+  "copyright_holder": "HodgkinsStudios (Jacob Hodgkins)",
+  "component_notice": "NOTICE.md"
+}

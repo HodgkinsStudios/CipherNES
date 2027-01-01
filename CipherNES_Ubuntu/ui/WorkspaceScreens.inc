@@ -5,9 +5,10 @@ constexpr int rail=SIDEBAR_W;
 inline SDL_Rect nav(int i){return {12,78+i*33,rail-24,30};}
 inline SDL_Rect body(int w,int h){return {rail+28,MENU_BAR_H+24,w-rail-56,h-MENU_BAR_H-STATUS_BAR_H-48};}
 inline SDL_Rect action(int w,int h,int i){auto b=body(w,h);return {b.x+i*138,b.y+82,130,36};}
-inline int libraryShift(int w){return w<1320?60:0;}
+inline int libraryShift(int){return 80;}
 inline SDL_Rect libraryAction(int w,int h,int i){auto r=action(w,h,i);r.y+=libraryShift(w);return r;}
 inline SDL_Rect preview(int w,int h){auto b=body(w,h);int width=std::min(570,b.w-260);return {b.x+b.w-width,b.y,width,116};}
+inline SDL_Rect demoAction(int w,int h,int i){auto b=body(w,h);return {b.x+i*138,b.y+82,130,36};}
 inline SDL_Rect search(int w,int h){auto b=body(w,h);return {b.x,b.y+132+libraryShift(w),b.w,38};}
 inline SDL_Rect closeRom(int w,int h){auto r=action(w,h,1);return {r.x+186,r.y,130,36};}
 inline SDL_Rect detailImport(int w,int h,int i){auto b=body(w,h);int cw=(b.w-24)/4;return {b.x+i*(cw+8),b.y+318,cw,36};}
@@ -45,10 +46,10 @@ void App::migrateMusicLibrary(){
     if(changed){if(!musicLibrary.save()){library.entries=std::move(oldEntries);library.recent=std::move(oldRecent);return;}library.save();}
 }
 void App::refreshLibraryFilter(bool preserve){
-    auto& library=viewLibrary();auto& entries=screenMode==SCREEN_NSF_LIBRARY&&musicRecentView?musicLibrary.recent:library.entries; auto& libraryGrid=screenMode==SCREEN_NSF_LIBRARY?musicGrid:this->libraryGrid;auto& libraryFavourites=screenMode==SCREEN_NSF_LIBRARY?musicFavourites:this->libraryFavourites;
+    auto& library=viewLibrary();auto& entries=screenMode==SCREEN_NSF_LIBRARY&&musicRecentView?musicLibrary.recent:library.entries; auto& libraryGrid=screenMode==SCREEN_NSF_LIBRARY?musicGrid:demoWorkspaceView()?gbGrid:this->libraryGrid;auto& libraryFavourites=screenMode==SCREEN_NSF_LIBRARY?musicFavourites:demoWorkspaceView()?gbFavourites:this->libraryFavourites;
     lastLibraryPath.clear();std::string focusPath,detailPath;int oldPage=libraryPage;
-    if(preserve&&libraryFocus>=0&&libraryFocus<int(libraryFiltered.size())&&libraryFiltered[libraryFocus]<entries.size())focusPath=entries[libraryFiltered[libraryFocus]].path;
-    if(preserve&&selectedLibrary>=0&&selectedLibrary<int(entries.size()))detailPath=entries[selectedLibrary].path;
+    if(preserve&&libraryFocus>=0&&libraryFocus<int(libraryFiltered.size())&&libraryFiltered[libraryFocus]<entries.size())focusPath=desktop::libraryEntryKey(entries[libraryFiltered[libraryFocus]]);
+    if(preserve&&selectedLibrary>=0&&selectedLibrary<int(entries.size()))detailPath=desktop::libraryEntryKey(entries[selectedLibrary]);
     libraryFiltered.clear();auto needle=desktop::folded(librarySearch);
     for(size_t i=0;i<entries.size();++i){
         const auto& e=entries[i];
@@ -57,7 +58,7 @@ void App::refreshLibraryFilter(bool preserve){
         if(needle.empty()||desktop::folded(e.title).find(needle)!=std::string::npos||desktop::folded(e.artist).find(needle)!=std::string::npos||e.hash.find(needle)!=std::string::npos)libraryFiltered.push_back(i);
     }
     libraryPage=preserve?oldPage:0;libraryFocus=-1;selectedLibrary=-1;
-    if(preserve){for(size_t i=0;i<libraryFiltered.size();++i)if(entries[libraryFiltered[i]].path==focusPath)libraryFocus=int(i);for(size_t i=0;i<entries.size();++i)if(entries[i].path==detailPath)selectedLibrary=int(i);int w=0,h=0;uiDimensions(w,h);int per=workspace_ui::pageSize(w,h,libraryGrid);libraryPage=libraryFocus>=0?libraryFocus/per:std::clamp(libraryPage,0,std::max(0,(int(libraryFiltered.size())-1)/per));}
+    if(preserve){for(size_t i=0;i<libraryFiltered.size();++i)if(desktop::libraryEntryKey(entries[libraryFiltered[i]])==focusPath)libraryFocus=int(i);for(size_t i=0;i<entries.size();++i)if(desktop::libraryEntryKey(entries[i])==detailPath)selectedLibrary=int(i);int w=0,h=0;uiDimensions(w,h);int per=workspace_ui::pageSize(w,h,libraryGrid);libraryPage=libraryFocus>=0?libraryFocus/per:std::clamp(libraryPage,0,std::max(0,(int(libraryFiltered.size())-1)/per));}
     clearArtwork();
 }
 void App::leavePage(){
@@ -65,7 +66,7 @@ void App::leavePage(){
     if(screenMode==SCREEN_CONTROLLER){resetInputBindings();loadInputBindings();}
     microphoneCapture=false;capturePort=captureIndex=extCapture=arcadeCapture=-1;activeTextField=cheatEditMode=0;
     mouseCapture(false);releaseExtendedPiano();zapperHeld=zapperClick=false;extMotionX=extMotionY=extMousePulse=0;
-    commitPlaytime();uiDirty=true;navFocus=homeFocus=-1;activeMenu=-1;sidebarGroup=-1;mediaMode=0;mediaPendingPath.clear();lastLibraryPath.clear();beginText(false);collectionEditing=false;confirmOverwrite=confirmClearHistory=false;
+    commitPlaytime();uiDirty=true;navFocus=homeFocus=-1;activeMenu=-1;sidebarGroup=-1;mediaMode=0;gbArchiveMembers.clear();gbArchivePending.clear();mediaPendingPath.clear();lastLibraryPath.clear();beginText(false);collectionEditing=false;confirmOverwrite=confirmClearHistory=false;
 }
 void App::openPage(int view){
     if(screenMode==view)return;
@@ -91,19 +92,19 @@ void App::returnToGame(){
     leavePage();pageOrigins.clear();captureUiInput();screenMode=SCREEN_GAME;resetAudioQueue(!paused);nextFrameAt=nowSeconds();
 }
 void App::returnPage(){
-    if(pageOrigins.empty()){if(screenMode==SCREEN_HOME&&romLoaded)returnToGame();else navigateWorkspace(SCREEN_HOME);return;}
+    if(pageOrigins.empty()){if(screenMode==SCREEN_HOME&&romLoaded&&!kioskActive())returnToGame();else navigateWorkspace(SCREEN_HOME);return;}
     auto origin=pageOrigins.back();pageOrigins.pop_back();leavePage();
     screenMode=origin.screen==SCREEN_GAME&&!romLoaded?SCREEN_HOME:origin.screen;
     preferencesTab=origin.tab;preferenceFocus=origin.focus;if(screenMode==SCREEN_GAME)captureUiInput();
     resetAudioQueue(screenMode==SCREEN_GAME&&!paused);nextFrameAt=nowSeconds();
     if(screenMode==SCREEN_HOME)refreshGameGenie();
-    if(screenMode==SCREEN_LIBRARY||screenMode==SCREEN_NSF_LIBRARY)refreshLibraryFilter(true);
+    if(screenMode==SCREEN_LIBRARY||screenMode==SCREEN_NSF_LIBRARY||screenMode==SCREEN_DEMOBOY)refreshLibraryFilter(true);
 }
 void App::navigateWorkspace(int view){
-    if(view==SCREEN_LIBRARY_DETAIL){openPage(view);return;}
-    if(view!=SCREEN_HOME&&view!=SCREEN_LIBRARY&&view!=SCREEN_NSF_LIBRARY){openPage(view);return;}
+    if(view==SCREEN_LIBRARY_DETAIL||view==SCREEN_DEMOBOY_DETAIL){openPage(view);return;}
+    if(view!=SCREEN_HOME&&view!=SCREEN_LIBRARY&&view!=SCREEN_NSF_LIBRARY&&view!=SCREEN_DEMOBOY){openPage(view);return;}
     if(view!=screenMode){librarySearch.clear();collectionFilter.clear();libraryFocus=selectedLibrary=-1;libraryPage=0;}leavePage();pageOrigins.clear();screenMode=view;clearArtwork();
-    if(view==SCREEN_LIBRARY||view==SCREEN_NSF_LIBRARY)refreshLibraryFilter();else refreshGameGenie();
+    if(view==SCREEN_LIBRARY||view==SCREEN_NSF_LIBRARY||view==SCREEN_DEMOBOY)refreshLibraryFilter();else refreshGameGenie();
     resetAudioQueue(false);nextFrameAt=nowSeconds();
 }
 void App::openLibraryFolder(){
@@ -129,7 +130,7 @@ void App::removeLibraryFolder(int index){
 }
 void App::drawWorkspace(int w,int h){
     if(actionPage()){drawActionPage(w,h);return;}
-    auto& library=viewLibrary();auto& entries=screenMode==SCREEN_NSF_LIBRARY&&musicRecentView?musicLibrary.recent:library.entries; auto& libraryGrid=screenMode==SCREEN_NSF_LIBRARY?musicGrid:this->libraryGrid;auto& libraryFavourites=screenMode==SCREEN_NSF_LIBRARY?musicFavourites:this->libraryFavourites;
+    auto& library=viewLibrary();auto& entries=screenMode==SCREEN_NSF_LIBRARY&&musicRecentView?musicLibrary.recent:library.entries; auto& libraryGrid=screenMode==SCREEN_NSF_LIBRARY?musicGrid:demoWorkspaceView()?gbGrid:this->libraryGrid;auto& libraryFavourites=screenMode==SCREEN_NSF_LIBRARY?musicFavourites:demoWorkspaceView()?gbFavourites:this->libraryFavourites;
     using namespace workspace_ui;
     auto b=body(w,h);const auto& t=desktop::theme();
     fillUi(sdl,renderer,{0,MENU_BAR_H,w,h-MENU_BAR_H-STATUS_BAR_H},t.surface);
@@ -155,9 +156,9 @@ void App::drawWorkspace(int w,int h){
     if(screenMode==SCREEN_HOME){
         text(b.x,b.y,"Home",4);
         text(b.x,b.y+48,"Open a cartridge, disk or music file.",2,true);
-        button(action(w,h,0),"Open ROM",true);
-        auto resume=action(w,h,1);resume.w=174;button(resume,isNsf()?"Return to NSF":"Return to ROM",false,romLoaded);button(closeRom(w,h),isNsf()?"Close NSF":"Close ROM",false,romLoaded);
-        auto genie=SDL_Rect{b.x,b.y+129,24,24};drawCipherCheckbox(sdl,renderer,genie,"Launch ROM through Game Genie",ggBootEnabled,ggRomAvailable);
+        button(action(w,h,0),"Load NES ROM",true);
+        auto resume=action(w,h,1);resume.w=174;button(resume,isNsf()?"Return to NSF":"Return to ROM",false,romLoaded&&!kioskActive());button(closeRom(w,h),isNsf()?"Close NSF":"Close ROM",false,romLoaded&&!kioskActive());
+        auto genie=SDL_Rect{b.x,b.y+129,24,24};drawCipherCheckbox(sdl,renderer,genie,"Launch ROM through Game Genie",gameGenieSelected(),ggRomAvailable);
         if(!ggRomAvailable)text(b.x+360,genie.y+7,"Import in Preferences > Firmware",1,true);
         if(homeFocus>=0&&homeFocus<4){auto focus=homeFocus==0?action(w,h,0):homeFocus==1?resume:homeFocus==2?closeRom(w,h):genie;borderUi(sdl,renderer,focus,t.accent);}
         button({b.x,b.y+165,194,34},"Open Vs. DualSystem");button({b.x+206,b.y+165,130,34},"Open NSF");button({b.x+348,b.y+165,100,34},"Quit");
@@ -165,28 +166,34 @@ void App::drawWorkspace(int w,int h){
         if(homeFocus>=4&&homeFocus<=8){SDL_Rect focus[]={ {b.x,b.y+165,194,34},{b.x+206,b.y+165,130,34},{b.x+348,b.y+165,100,34},{b.x+460,b.y+165,112,34},{b.x+580,b.y+165,112,34}};borderUi(sdl,renderer,focus[homeFocus-4],t.accent);}
         text(b.x,b.y+235,"Recently played",3);
         for(int i=0;i<3&&i<int(library.recent.size());++i)card(homeCard(w,h,i),library.recent[i],true,homeFocus==i+9);
-        if(library.recent.empty())text(b.x,b.y+250,rememberHistory?"Games you open will appear here.":"Recent history disabled in Preferences.",2,true);
-    }else if(screenMode==SCREEN_LIBRARY||screenMode==SCREEN_NSF_LIBRARY){
-        text(b.x,b.y,screenMode==SCREEN_NSF_LIBRARY?"NSF Library":"Game Library",4);
-        text(b.x,b.y+46,std::to_string(libraryFiltered.size())+(screenMode==SCREEN_NSF_LIBRARY?" music files":libraryFiltered.size()==1?" game":" games")+(library.scanning()?"  / Scanning...":""),2,true);
+        if(library.recent.empty())text(b.x,b.y+265,rememberHistory?"Games you open will appear here.":"Recent history disabled in Preferences.",2,true);
+    }else if(screenMode==SCREEN_LIBRARY||screenMode==SCREEN_NSF_LIBRARY||screenMode==SCREEN_DEMOBOY){
+        text(b.x,b.y,screenMode==SCREEN_NSF_LIBRARY?"NSF Library":screenMode==SCREEN_DEMOBOY?"Demo Boy II":"Game Library",4);
+        if(screenMode==SCREEN_DEMOBOY){
+            text(b.x,b.y+46,demoFirmwareInstalled()?"Experimental DMG / firmware "+demoFirmware.stableId:demoBoyUnavailableReason(),2,true);
+            button(demoAction(w,h,0),"Open GB ROM",true,demoBoyAvailable());
+            button(demoAction(w,h,1),"Return to GB",false,kioskActive());
+            button(demoAction(w,h,2),"Close GB ROM",false,kioskActive());
+            text(b.x,b.y+124,std::to_string(libraryFiltered.size())+(libraryFiltered.size()==1?" Game Boy game":" Game Boy games")+(library.scanning()?" / Scanning...":"")+(demoBoyAvailable()?"":" / "+std::string(demoBoyUnavailableReason())),1,true);
+        }else text(b.x,b.y+46,std::to_string(libraryFiltered.size())+(screenMode==SCREEN_NSF_LIBRARY?" music files":libraryFiltered.size()==1?" game":" games")+(library.scanning()?"  / Scanning...":""),2,true);
         button(libraryAction(w,h,0),screenMode==SCREEN_NSF_LIBRARY?"All Music":"All Games",!libraryFavourites&&!(screenMode==SCREEN_NSF_LIBRARY&&musicRecentView));button(libraryAction(w,h,1),"Favourites",libraryFavourites&&!(screenMode==SCREEN_NSF_LIBRARY&&musicRecentView));button(libraryAction(w,h,2),"Grid view",libraryGrid);button(libraryAction(w,h,3),"List view",!libraryGrid);if(screenMode==SCREEN_NSF_LIBRARY)button(libraryAction(w,h,4),"Recent",musicRecentView);
-        if(screenMode==SCREEN_LIBRARY&&libraryFocus>=0&&libraryFocus<int(libraryFiltered.size()))drawMediaStrip(entries[libraryFiltered[libraryFocus]].hash,preview(w,h),false);
-        auto q=search(w,h);if(screenMode==SCREEN_LIBRARY&&!library.collections.empty()){q.w-=190;button({q.x+q.w+8,q.y,182,q.h},collectionFilter.empty()?"Collections: all":clipped(collectionFilter,160));}fillUi(sdl,renderer,q,t.field);borderUi(sdl,renderer,q,librarySearchActive?t.accent:t.border);
+        if(screenMode==SCREEN_LIBRARY&&libraryFocus>=0&&libraryFocus<int(libraryFiltered.size()))drawMediaStrip(desktop::mediaKey(entries[libraryFiltered[libraryFocus]]),preview(w,h),false);
+        auto q=search(w,h);if((screenMode==SCREEN_LIBRARY||screenMode==SCREEN_DEMOBOY)&&!library.collections.empty()){q.w-=190;button({q.x+q.w+8,q.y,182,q.h},collectionFilter.empty()?"Collections: all":clipped(collectionFilter,160));}fillUi(sdl,renderer,q,t.field);borderUi(sdl,renderer,q,librarySearchActive?t.accent:t.border);
         text(q.x+12,q.y+11,librarySearch.empty()?(screenMode==SCREEN_NSF_LIBRARY?"Search title, artist or hash":"Search title or hash"):clipped(librarySearch,q.w-24),2,librarySearch.empty());
         int per=pageSize(w,h,libraryGrid),pages=std::max(1,(int(libraryFiltered.size())+per-1)/per);
         libraryPage=std::clamp(libraryPage,0,pages-1);
         for(int i=0;i<per&&libraryPage*per+i<int(libraryFiltered.size());++i){int index=libraryPage*per+i;card(entry(w,h,libraryGrid,i),entries[libraryFiltered[index]],libraryGrid,index==libraryFocus);}
         if(libraryFiltered.empty()){
-            text(b.x,b.y+204+libraryShift(w),library.scanning()?"Indexing local files...":library.roots.empty()?"No library folders configured.":libraryFavourites&&librarySearch.empty()?"No favourites yet.":"No matching files.",2,true);
-            if(library.roots.empty()&&!library.scanning())button({b.x,b.y+236+libraryShift(w),225,34},"Library preferences");
+            text(b.x,b.y+204+libraryShift(w),library.scanning()?"Indexing local files...":library.roots.empty()&&library.entries.empty()?(demoWorkspaceView()?"Open a GB ROM or add folders in Preferences > GB Library.":"No library folders configured."):libraryFavourites&&librarySearch.empty()?"No favourites yet.":"No matching files.",2,true);
+            if(screenMode!=SCREEN_DEMOBOY&&library.roots.empty()&&!library.scanning())button({b.x,b.y+236+libraryShift(w),225,34},"Library preferences");
         }
         button(pager(w,h,false),"Previous",false,libraryPage>0);button(pager(w,h,true),"Next",false,libraryPage+1<pages);
         text(b.x,b.y+b.h-30,"Page "+std::to_string(libraryPage+1)+" / "+std::to_string(pages),1,true);
-        if(screenMode==SCREEN_LIBRARY){
+        if(screenMode==SCREEN_LIBRARY||screenMode==SCREEN_DEMOBOY){
         SDL_Rect manage{b.x+92,b.y+b.h-38,138,34};button(manage,"Game details",false,libraryFocus>=0&&libraryFocus<int(libraryFiltered.size()));
         if(libraryFocus>=0&&libraryFocus<int(libraryFiltered.size()))text(b.x+246,b.y+b.h-27,"Enter to play",1,true);}
-    }else if(screenMode==SCREEN_LIBRARY_DETAIL){
-        text(b.x,b.y,"Game details",4);
+    }else if(screenMode==SCREEN_LIBRARY_DETAIL||screenMode==SCREEN_DEMOBOY_DETAIL){
+        text(b.x,b.y,screenMode==SCREEN_DEMOBOY_DETAIL?"Demo Boy II — game details":"Game details",4);
         if(selectedLibrary<0||selectedLibrary>=int(entries.size())){text(b.x,b.y+64,"Select a game in the library first.",2,true);return;}
         auto& e=entries[selectedLibrary];auto c=library.collections.find(e.hash);
         text(b.x,b.y+55,clipped(e.title,b.w),3);text(b.x,b.y+92,e.format+(e.mapper>=0?" / Mapper"+std::to_string(e.mapper):""));
@@ -194,10 +201,10 @@ void App::drawWorkspace(int w,int h){
         text(b.x,b.y+180,"Emulated play time: "+std::to_string(library.playSeconds.count(e.hash)?library.playSeconds.at(e.hash)/60:0)+" min",2,true);
         auto r=SDL_Rect{b.x,b.y+218,b.w,38};fillUi(sdl,renderer,r,t.field);borderUi(sdl,renderer,r,collectionEditing?t.accent:t.border);
         text(r.x+10,r.y+10,collectionEditing?collectionEdit:(c==library.collections.end()?"Collection: none (click to edit)":"Collection: "+c->second));
-        button({b.x,b.y+272,150,36},"Play",true);button({b.x+162,b.y+272,150,36},"Favourite",library.favourites.count(e.hash));button({b.x+324,b.y+272,170,36},"Manage artwork");
+        button({b.x,b.y+272,150,36},"Play",true,!demoWorkspaceView()||demoBoyAvailable());button({b.x+162,b.y+272,150,36},"Favourite",library.favourites.count(e.hash));button({b.x+324,b.y+272,170,36},"Manage artwork");
         const char* imports[]={"Import game box","Import cartridge","Import title screen","Import screenshots"};for(int i=0;i<4;++i)button(detailImport(w,h,i),imports[i]);
-        drawMediaStrip(e.hash,detailMedia(w,h),true);
-        text(b.x,b.y+b.h-25,std::string("Startup evidence: ")+desktop::compatibilityStatus(e.hash)+" (historical, exact hash).",1,true);
+        drawMediaStrip(desktop::mediaKey(e),detailMedia(w,h),true);
+        text(b.x,b.y+b.h-25,e.format.rfind("GB:",0)==0?"Game Boy cartridge: not qualified for kiosk execution":std::string("Startup evidence: ")+desktop::compatibilityStatus(e.hash)+" (historical, exact hash).",1,true);
     }else if(screenMode==SCREEN_SAVE_MANAGER){
         text(b.x,b.y,"Save states",4);text(b.x,b.y+46,romLoaded?clipped(romBase,b.w-370):"No session",2,true);
         button({b.x+b.w-354,b.y+42,110,32},"Import");button({b.x+b.w-236,b.y+42,110,32},"Export");button({b.x+b.w-118,b.y+42,118,32},"Backup saves");
@@ -292,18 +299,18 @@ void App::drawPerformance(int w,int h){
 }
 void App::workspaceClick(int x,int y,int w,int h){
     if(actionPage()&&actionPageClick(x,y,w,h))return;
-    auto& library=viewLibrary();auto& entries=screenMode==SCREEN_NSF_LIBRARY&&musicRecentView?musicLibrary.recent:library.entries; auto& libraryGrid=screenMode==SCREEN_NSF_LIBRARY?musicGrid:this->libraryGrid;auto& libraryFavourites=screenMode==SCREEN_NSF_LIBRARY?musicFavourites:this->libraryFavourites;
+    auto& library=viewLibrary();auto& entries=screenMode==SCREEN_NSF_LIBRARY&&musicRecentView?musicLibrary.recent:library.entries; auto& libraryGrid=screenMode==SCREEN_NSF_LIBRARY?musicGrid:demoWorkspaceView()?gbGrid:this->libraryGrid;auto& libraryFavourites=screenMode==SCREEN_NSF_LIBRARY?musicFavourites:demoWorkspaceView()?gbFavourites:this->libraryFavourites;
     using namespace workspace_ui;
     if(sidebarClick(x,y,w,h)){lastLibraryPath.clear();return;}
     auto launch=[&](const desktop::GameEntry& e,SDL_Rect r){
         if(x>=r.x+r.w-34&&y>=r.y+r.h-30){
             lastLibraryPath.clear();if(!library.favourites.erase(e.hash))library.favourites.insert(e.hash);library.save();if(libraryFavourites)refreshLibraryFilter();
-        }else{auto path=e.path;std::error_code ec;if(!std::filesystem::is_regular_file(path,ec)&&!e.hash.empty())for(const auto& candidate:entries)if(candidate.hash==e.hash&&std::filesystem::is_regular_file(candidate.path,ec)){path=candidate.path;break;}loadRom(path,screenMode==SCREEN_NSF_LIBRARY,screenMode!=SCREEN_NSF_LIBRARY);}
+        }else{if(desktop::isGameBoy(e)){launchLibraryEntry(e);return;}auto path=e.path;std::error_code ec;if(!std::filesystem::is_regular_file(path,ec)&&!e.hash.empty())for(const auto& candidate:entries)if(candidate.hash==e.hash&&std::filesystem::is_regular_file(candidate.path,ec)){path=candidate.path;break;}loadRom(path,screenMode==SCREEN_NSF_LIBRARY,screenMode!=SCREEN_NSF_LIBRARY);}
     };
     if(screenMode==SCREEN_HOME){
         if(pointInRect(x,y,action(w,h,0)))dispatchCommand(CMD_LOAD_ROM);
-        else if(pointInRect(x,y,{action(w,h,1).x,action(w,h,1).y,174,36})){if(romLoaded)returnToGame();}
-        else if(pointInRect(x,y,closeRom(w,h))){if(romLoaded)dispatchCommand(CMD_CLOSE_ROM);}
+        else if(pointInRect(x,y,{action(w,h,1).x,action(w,h,1).y,174,36})){if(romLoaded&&!kioskActive())returnToGame();}
+        else if(pointInRect(x,y,closeRom(w,h))){if(romLoaded&&!kioskActive())dispatchCommand(CMD_CLOSE_ROM);}
         else if(pointInRect(x,y,{body(w,h).x,body(w,h).y+129,350,24})){if(ggRomAvailable)dispatchCommand(CMD_BOOT_GG);}
         else if(pointInRect(x,y,{body(w,h).x,body(w,h).y+165,194,34}))dispatchCommand(CMD_OPEN_DUAL);
         else if(pointInRect(x,y,{body(w,h).x+206,body(w,h).y+165,130,34}))dispatchCommand(CMD_LOAD_NSF);
@@ -311,13 +318,17 @@ void App::workspaceClick(int x,int y,int w,int h){
         else if(romLoaded&&ciphernes_is_fds(core)&&pointInRect(x,y,{body(w,h).x+460,body(w,h).y+165,112,34}))dispatchCommand(CMD_FDS_EJECT);
         else if(romLoaded&&ciphernes_is_fds(core)&&pointInRect(x,y,{body(w,h).x+580,body(w,h).y+165,112,34}))dispatchCommand(CMD_FDS_NEXT_SIDE);
         else for(int i=0;i<3&&i<int(library.recent.size());++i){auto r=homeCard(w,h,i);if(pointInRect(x,y,r)){launch(library.recent[i],r);return;}}
-    }else if(screenMode==SCREEN_LIBRARY||screenMode==SCREEN_NSF_LIBRARY){
-        if(screenMode==SCREEN_LIBRARY&&libraryFocus>=0&&libraryFocus<int(libraryFiltered.size())&&mediaStripClick(entries[libraryFiltered[libraryFocus]].hash,preview(w,h),x,y,false))return;
+    }else if(screenMode==SCREEN_LIBRARY||screenMode==SCREEN_NSF_LIBRARY||screenMode==SCREEN_DEMOBOY){
+        if(screenMode==SCREEN_DEMOBOY){
+            const int commands[]={CMD_LOAD_GB,CMD_DEMOBOY_RETURN,CMD_DEMOBOY_CLOSE};
+            for(int i=0;i<3;++i)if(pointInRect(x,y,demoAction(w,h,i))){dispatchCommand(commands[i]);return;}
+        }
+        if(screenMode==SCREEN_LIBRARY&&libraryFocus>=0&&libraryFocus<int(libraryFiltered.size())&&mediaStripClick(desktop::mediaKey(entries[libraryFiltered[libraryFocus]]),preview(w,h),x,y,false))return;
         if(screenMode==SCREEN_NSF_LIBRARY&&pointInRect(x,y,libraryAction(w,h,4))){musicRecentView=true;musicFavourites=false;refreshLibraryFilter();}
         else if(pointInRect(x,y,libraryAction(w,h,0))||pointInRect(x,y,libraryAction(w,h,1))){bool wasRecent=screenMode==SCREEN_NSF_LIBRARY&&musicRecentView;if(wasRecent)musicRecentView=false;bool fav=pointInRect(x,y,libraryAction(w,h,1));if(wasRecent||fav!=libraryFavourites){libraryFavourites=fav;refreshLibraryFilter(!wasRecent);saveInputBindings();}}
         else if(pointInRect(x,y,libraryAction(w,h,2))||pointInRect(x,y,libraryAction(w,h,3))){bool grid=pointInRect(x,y,libraryAction(w,h,2));if(grid!=libraryGrid){libraryGrid=grid;refreshLibraryFilter(true);saveInputBindings();}}
-        else if(library.roots.empty()&&!library.scanning()&&pointInRect(x,y,{body(w,h).x,body(w,h).y+236+libraryShift(w),225,34}))dispatchCommand(screenMode==SCREEN_NSF_LIBRARY?CMD_NSF_FOLDERS:CMD_LIBRARY_FOLDERS);
-        else if(screenMode==SCREEN_LIBRARY&&!library.collections.empty()&&pointInRect(x,y,{search(w,h).x+search(w,h).w-182,search(w,h).y,182,38})){
+        else if(screenMode!=SCREEN_DEMOBOY&&library.roots.empty()&&!library.scanning()&&pointInRect(x,y,{body(w,h).x,body(w,h).y+236+libraryShift(w),225,34}))dispatchCommand(screenMode==SCREEN_NSF_LIBRARY?CMD_NSF_FOLDERS:CMD_LIBRARY_FOLDERS);
+        else if((screenMode==SCREEN_LIBRARY||screenMode==SCREEN_DEMOBOY)&&!library.collections.empty()&&pointInRect(x,y,{search(w,h).x+search(w,h).w-182,search(w,h).y,182,38})){
                 std::vector<std::string> names{""};for(auto& c:library.collections)if(!c.second.empty())names.push_back(c.second);
                 std::sort(names.begin(),names.end());names.erase(std::unique(names.begin(),names.end()),names.end());
                 auto at=std::find(names.begin(),names.end(),collectionFilter);collectionFilter=at==names.end()||++at==names.end()?"":*at;refreshLibraryFilter();
@@ -326,21 +337,21 @@ void App::workspaceClick(int x,int y,int w,int h){
         else{
             beginText(false);int per=pageSize(w,h,libraryGrid);
             auto b=body(w,h);
-            if(screenMode==SCREEN_LIBRARY&&pointInRect(x,y,{b.x+92,b.y+b.h-38,138,34})){
-                if(libraryFocus>=0&&libraryFocus<int(libraryFiltered.size())){selectedLibrary=int(libraryFiltered[libraryFocus]);navigateWorkspace(SCREEN_LIBRARY_DETAIL);}else toast("Select a game first");
+            if((screenMode==SCREEN_LIBRARY||screenMode==SCREEN_DEMOBOY)&&pointInRect(x,y,{b.x+92,b.y+b.h-38,138,34})){
+                if(libraryFocus>=0&&libraryFocus<int(libraryFiltered.size())){selectedLibrary=int(libraryFiltered[libraryFocus]);navigateWorkspace(screenMode==SCREEN_DEMOBOY?SCREEN_DEMOBOY_DETAIL:SCREEN_LIBRARY_DETAIL);}else toast("Select a game first");
             }else if(pointInRect(x,y,pager(w,h,false))){libraryPage=std::max(0,libraryPage-1);clearArtwork();}
             else if(pointInRect(x,y,pager(w,h,true))){libraryPage=std::min(std::max(0,(int(libraryFiltered.size())-1)/per),libraryPage+1);clearArtwork();}
             else for(int i=0;i<per&&libraryPage*per+i<int(libraryFiltered.size());++i){auto r=entry(w,h,libraryGrid,i);if(pointInRect(x,y,r)){int index=libraryPage*per+i;auto& e=entries[libraryFiltered[index]];
                     if(x>=r.x+r.w-34&&y>=r.y+r.h-30)launch(e,r);
-                    else if(screenMode==SCREEN_NSF_LIBRARY){launch(e,r);}else {auto now=sdl.GetTicks();if(libraryFocus==index&&lastLibraryPath==e.path&&Uint32(now-lastLibraryClick)<=450){lastLibraryPath.clear();auto p=e.path;loadRom(p,false,true);}else{libraryFocus=index;selectedLibrary=int(libraryFiltered[index]);lastLibraryPath=e.path;lastLibraryClick=now;}}return;}}
+                    else if(screenMode==SCREEN_NSF_LIBRARY){launch(e,r);}else {auto now=sdl.GetTicks();if(libraryFocus==index&&lastLibraryPath==desktop::libraryEntryKey(e)&&Uint32(now-lastLibraryClick)<=450){lastLibraryPath.clear();launchLibraryEntry(e);}else{libraryFocus=index;selectedLibrary=int(libraryFiltered[index]);lastLibraryPath=desktop::libraryEntryKey(e);lastLibraryClick=now;}}return;}}
         }
-    }else if(screenMode==SCREEN_LIBRARY_DETAIL&&selectedLibrary>=0&&selectedLibrary<int(entries.size())){
+    }else if((screenMode==SCREEN_LIBRARY_DETAIL||screenMode==SCREEN_DEMOBOY_DETAIL)&&selectedLibrary>=0&&selectedLibrary<int(entries.size())){
         auto b=body(w,h);auto& e=entries[selectedLibrary];
         if(pointInRect(x,y,{b.x,b.y+218,b.w,38})){collectionEdit=library.collections.count(e.hash)?library.collections.at(e.hash):"";collectionEditing=true;if(sdl.StartTextInput)sdl.StartTextInput();}
-        else if(pointInRect(x,y,{b.x,b.y+272,150,36})){auto p=e.path;loadRom(p,false,true);}
+        else if(pointInRect(x,y,{b.x,b.y+272,150,36})){launchLibraryEntry(e);}
         else if(pointInRect(x,y,{b.x+162,b.y+272,150,36})){if(!library.favourites.erase(e.hash))library.favourites.insert(e.hash);library.save();}
-        else if(pointInRect(x,y,{b.x+324,b.y+272,170,36})){mediaHash=e.hash;mediaMode=3;mediaKind=0;mediaIndex=0;}
-        else {for(int i=0;i<4;++i)if(pointInRect(x,y,detailImport(w,h,i))){importMedia(e.hash,desktop::MediaKind(i));return;}mediaStripClick(e.hash,detailMedia(w,h),x,y,true);}
+        else if(pointInRect(x,y,{b.x+324,b.y+272,170,36})){mediaHash=desktop::mediaKey(e);mediaMode=3;mediaKind=0;mediaIndex=0;}
+        else {for(int i=0;i<4;++i)if(pointInRect(x,y,detailImport(w,h,i))){importMedia(desktop::mediaKey(e),desktop::MediaKind(i));return;}mediaStripClick(desktop::mediaKey(e),detailMedia(w,h),x,y,true);}
     }else if(screenMode==SCREEN_SAVE_MANAGER&&romLoaded){
         auto b=body(w,h);
         if(pointInRect(x,y,{b.x+b.w-354,b.y+42,110,32})){saveDataAction(CMD_SAVE_IMPORT);return;}
@@ -361,9 +372,9 @@ void App::workspaceClick(int x,int y,int w,int h){
 }
 bool App::workspaceKey(const SDL_KeyboardEvent& ev){
     if(actionPage()&&actionPageKey(ev))return true;
-    auto& library=viewLibrary();auto& entries=screenMode==SCREEN_NSF_LIBRARY&&musicRecentView?musicLibrary.recent:library.entries; auto& libraryGrid=screenMode==SCREEN_NSF_LIBRARY?musicGrid:this->libraryGrid;auto& libraryFavourites=screenMode==SCREEN_NSF_LIBRARY?musicFavourites:this->libraryFavourites;
+    auto& library=viewLibrary();auto& entries=screenMode==SCREEN_NSF_LIBRARY&&musicRecentView?musicLibrary.recent:library.entries; auto& libraryGrid=screenMode==SCREEN_NSF_LIBRARY?musicGrid:demoWorkspaceView()?gbGrid:this->libraryGrid;auto& libraryFavourites=screenMode==SCREEN_NSF_LIBRARY?musicFavourites:demoWorkspaceView()?gbFavourites:this->libraryFavourites;
     using namespace workspace_ui;auto key=ev.keysym.scancode;bool ctrl=ev.keysym.mod&KMOD_CTRL;
-    if(ctrl&&key==SDL_SCANCODE_O){dispatchCommand(CMD_LOAD_ROM);return true;}
+    if(ctrl&&key==SDL_SCANCODE_O){dispatchCommand(demoWorkspaceView()?CMD_LOAD_GB:CMD_LOAD_ROM);return true;}
     if(ctrl&&key==SDL_SCANCODE_F1){openSidebar();return true;}
     if(collectionEditing){
         if(key==SDL_SCANCODE_ESCAPE){collectionEditing=false;if(sdl.StopTextInput)sdl.StopTextInput();}
@@ -371,12 +382,12 @@ bool App::workspaceKey(const SDL_KeyboardEvent& ev){
         else if(key==SDL_SCANCODE_BACKSPACE&&!collectionEdit.empty()){size_t cut=collectionEdit.size()-1;while(cut&&((unsigned char)collectionEdit[cut]&0xc0)==0x80)--cut;collectionEdit.resize(cut);}
         return true;
     }
-    if(key==SDL_SCANCODE_ESCAPE){if(librarySearchActive){beginText(false);return true;}if(screenMode==SCREEN_HOME){if(romLoaded)returnToGame();}else if(screenMode==SCREEN_LIBRARY||screenMode==SCREEN_NSF_LIBRARY)navigateWorkspace(SCREEN_HOME);else returnPage();return true;}
+    if(key==SDL_SCANCODE_ESCAPE){if(librarySearchActive){beginText(false);return true;}if(screenMode==SCREEN_HOME){if(romLoaded&&!kioskActive())returnToGame();}else if(screenMode==SCREEN_LIBRARY||screenMode==SCREEN_NSF_LIBRARY||screenMode==SCREEN_DEMOBOY)navigateWorkspace(SCREEN_HOME);else returnPage();return true;}
     if(screenMode==SCREEN_INPUT_DIAGNOSTICS&&key==SDL_SCANCODE_TAB){int n=fourScore()?4:hasBasic()?5:4;inputTestSlot=(inputTestSlot+n+((ev.keysym.mod&(KMOD_LSHIFT|KMOD_RSHIFT))?-1:1))%n;uiDirty=true;return true;}
-    if(screenMode==SCREEN_LIBRARY||screenMode==SCREEN_NSF_LIBRARY){
+    if(screenMode==SCREEN_LIBRARY||screenMode==SCREEN_NSF_LIBRARY||screenMode==SCREEN_DEMOBOY){
         if(ctrl&&(key==SDL_SCANCODE_1||key==SDL_SCANCODE_2||key==SDL_SCANCODE_G||key==SDL_SCANCODE_L)){if(key==SDL_SCANCODE_1||key==SDL_SCANCODE_2){if(screenMode==SCREEN_NSF_LIBRARY)musicRecentView=false;libraryFavourites=key==SDL_SCANCODE_2;}else libraryGrid=key==SDL_SCANCODE_G;refreshLibraryFilter(true);saveInputBindings();return true;}
         if(ctrl&&key==SDL_SCANCODE_F){beginText(true);return true;}
-        if(screenMode==SCREEN_LIBRARY&&key==SDL_SCANCODE_F10&&(ev.keysym.mod&(KMOD_LSHIFT|KMOD_RSHIFT))&&libraryFocus>=0&&libraryFocus<int(libraryFiltered.size())){int w=0,h=0;uiDimensions(w,h);auto r=entry(w,h,libraryGrid,libraryFocus%pageSize(w,h,libraryGrid));libraryContext(r.x+12,r.y+12,w,h);return true;}
+        if((screenMode==SCREEN_LIBRARY||screenMode==SCREEN_DEMOBOY)&&key==SDL_SCANCODE_F10&&(ev.keysym.mod&(KMOD_LSHIFT|KMOD_RSHIFT))&&libraryFocus>=0&&libraryFocus<int(libraryFiltered.size())){int w=0,h=0;uiDimensions(w,h);auto r=entry(w,h,libraryGrid,libraryFocus%pageSize(w,h,libraryGrid));libraryContext(r.x+12,r.y+12,w,h);return true;}
         if(librarySearchActive){
             if(key==SDL_SCANCODE_BACKSPACE&&!librarySearch.empty()){size_t cut=librarySearch.size()-1;while(cut&&((unsigned char)librarySearch[cut]&0xc0)==0x80)--cut;librarySearch.resize(cut);}
             else if(key==SDL_SCANCODE_RETURN)beginText(false);
@@ -391,12 +402,12 @@ bool App::workspaceKey(const SDL_KeyboardEvent& ev){
         if(!libraryFiltered.empty()&&(key==SDL_SCANCODE_UP||key==SDL_SCANCODE_DOWN||key==SDL_SCANCODE_TAB||key==SDL_SCANCODE_LEFT||key==SDL_SCANCODE_RIGHT)){
             int delta=key==SDL_SCANCODE_UP?-(libraryGrid?columns(w):1):key==SDL_SCANCODE_DOWN?(libraryGrid?columns(w):1):key==SDL_SCANCODE_LEFT?-1:1;
             libraryFocus=libraryFocus<0?libraryPage*per:std::clamp(libraryFocus+delta,0,int(libraryFiltered.size())-1);if(libraryPage!=libraryFocus/per)clearArtwork();libraryPage=libraryFocus/per;
-        }else if(key==SDL_SCANCODE_RETURN&&libraryFocus>=0&&libraryFocus<int(libraryFiltered.size())){auto p=entries[libraryFiltered[libraryFocus]].path;loadRom(p,screenMode==SCREEN_NSF_LIBRARY,screenMode!=SCREEN_NSF_LIBRARY);}
+        }else if(key==SDL_SCANCODE_RETURN&&libraryFocus>=0&&libraryFocus<int(libraryFiltered.size())){launchLibraryEntry(entries[libraryFiltered[libraryFocus]],screenMode==SCREEN_NSF_LIBRARY,screenMode!=SCREEN_NSF_LIBRARY);}
     }else if(screenMode==SCREEN_HOME){
         int count=9+std::min(3,int(library.recent.size()));
-        auto enabled=[&](int i){return ((i!=1&&i!=2)||romLoaded)&&(i!=3||ggRomAvailable)&&((i!=7&&i!=8)||(romLoaded&&ciphernes_is_fds(core)));};
+        auto enabled=[&](int i){return ((i!=1&&i!=2)||(romLoaded&&!kioskActive()))&&(i!=3||ggRomAvailable)&&((i!=7&&i!=8)||(romLoaded&&ciphernes_is_fds(core)));};
         if(key==SDL_SCANCODE_TAB||key==SDL_SCANCODE_LEFT||key==SDL_SCANCODE_RIGHT||key==SDL_SCANCODE_UP||key==SDL_SCANCODE_DOWN){int delta=key==SDL_SCANCODE_LEFT||key==SDL_SCANCODE_UP||(ev.keysym.mod&(KMOD_LSHIFT|KMOD_RSHIFT))?-1:1;if(homeFocus<0&&delta<0)homeFocus=0;for(int i=0;i<count;++i){homeFocus=(homeFocus+delta+count)%count;if(enabled(homeFocus))break;}}
-        else if(key==SDL_SCANCODE_RETURN){if(homeFocus==0||(homeFocus<0&&!romLoaded))dispatchCommand(CMD_LOAD_ROM);else if(homeFocus==1||homeFocus<0)returnToGame();else if(homeFocus>=2&&homeFocus<=8&&enabled(homeFocus)){const int commands[]={CMD_CLOSE_ROM,CMD_BOOT_GG,CMD_OPEN_DUAL,CMD_LOAD_NSF,CMD_QUIT,CMD_FDS_EJECT,CMD_FDS_NEXT_SIDE};dispatchCommand(commands[homeFocus-2]);}else if(homeFocus>=9&&homeFocus-9<int(library.recent.size())){auto path=library.recent[homeFocus-9].path;loadRom(path,false,true);}}
+        else if(key==SDL_SCANCODE_RETURN){if(homeFocus==0||(homeFocus<0&&!romLoaded))dispatchCommand(CMD_LOAD_ROM);else if((homeFocus==1||homeFocus<0)&&!kioskActive())returnToGame();else if(homeFocus>=2&&homeFocus<=8&&enabled(homeFocus)){const int commands[]={CMD_CLOSE_ROM,CMD_BOOT_GG,CMD_OPEN_DUAL,CMD_LOAD_NSF,CMD_QUIT,CMD_FDS_EJECT,CMD_FDS_NEXT_SIDE};dispatchCommand(commands[homeFocus-2]);}else if(homeFocus>=9&&homeFocus-9<int(library.recent.size())){auto path=library.recent[homeFocus-9].path;loadRom(path,false,true);}}
 
     }
     else if(screenMode==SCREEN_SAVE_MANAGER&&romLoaded){if(key>=SDL_SCANCODE_1&&key<=SDL_SCANCODE_5){dispatchCommand(CMD_STATE_SLOT_1+key-SDL_SCANCODE_1);confirmOverwrite=false;}else if(key==SDL_SCANCODE_F8)loadState();else if(key==SDL_SCANCODE_F5){int w=0,h=0;uiDimensions(w,h);auto r=slotSave(w,h);workspaceClick(r.x+4,r.y+4,w,h);}}
@@ -431,18 +442,18 @@ void App::beginText(bool on){librarySearchActive=on;if(on){if(sdl.StartTextInput
 void App::clearArtwork(){libraryImagePaths.clear();for(auto& a:artwork)if(a.second.texture)sdl.DestroyTexture(a.second.texture);artwork.clear();artUse.clear();artBytes=0;}
 void App::commitPlaytime(){
     if(pendingPlaySeconds>=1&&!currentGame.hash.empty()){
-        auto& index=currentGame.format=="NSF"?musicLibrary:library;index.playSeconds[currentGame.hash]+=uint64_t(pendingPlaySeconds);index.save();
+        auto& index=currentGame.format=="NSF"?musicLibrary:currentGame.format.rfind("GB:",0)==0?gbLibrary:library;index.playSeconds[currentGame.hash]+=uint64_t(pendingPlaySeconds);index.save();
     }
     pendingPlaySeconds-=std::floor(pendingPlaySeconds);
 }
-void App::importArtwork(){if(selectedLibrary>=0&&selectedLibrary<int(library.entries.size()))importMedia(library.entries[selectedLibrary].hash,desktop::Box);}
+void App::importArtwork(){auto& index=viewLibrary();if(selectedLibrary>=0&&selectedLibrary<int(index.entries.size()))importMedia(desktop::mediaKey(index.entries[selectedLibrary]),desktop::Box);}
 #include "MediaScreens.inc"
 void App::activatePresentationProfile(){
-    auto p=library.profiles.find(currentGame.hash);profileActive=romLoaded&&!isNsf()&&p!=library.profiles.end();
+    auto& index=desktop::isGameBoy(currentGame)?gbLibrary:library;auto p=index.profiles.find(currentGame.hash);profileActive=romLoaded&&!isNsf()&&p!=index.profiles.end();
     if(profileActive)activeProfile=p->second;applyVideoFilter();
 }
 void App::persistPresentation(){
-    if(profileActive){library.profiles[currentGame.hash]=activeProfile;if(!library.save())toast("Could not save presentation profile");}
+    if(profileActive){auto& index=desktop::isGameBoy(currentGame)?gbLibrary:library;index.profiles[currentGame.hash]=activeProfile;if(!index.save())toast("Could not save presentation profile");}
     else if(!saveInputBindings())toast("Could not save presentation settings");
 }
 void App::applyVideoFilter(){

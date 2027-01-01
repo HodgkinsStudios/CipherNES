@@ -164,6 +164,12 @@ CIPHERNES_API int ciphernes_get_pal_timing(CIPHERNES_Handle* h);
 CIPHERNES_API double ciphernes_get_nominal_frame_rate(CIPHERNES_Handle* h);
 // Run until a full frame is produced (PPU frame_complete). Returns number of master ticks executed.
 CIPHERNES_API uint64_t ciphernes_run_frame(CIPHERNES_Handle* h);
+// Experimental kiosk path; never interpreted as an ordinary NES cartridge.
+CIPHERNES_API int ciphernes_demoboy_supported();
+CIPHERNES_API int ciphernes_demoboy_active(const CIPHERNES_Handle* h);
+CIPHERNES_API int ciphernes_demoboy_flush(CIPHERNES_Handle* h);
+CIPHERNES_API void ciphernes_demoboy_set_dip(CIPHERNES_Handle* h,uint8_t dip);
+CIPHERNES_API int ciphernes_load_demoboy(CIPHERNES_Handle* h,const uint8_t* firmware,uint32_t firmwareBytes,const uint8_t* gb,uint32_t gbBytes,const char* saveDirectory);
 
 // Atomically applies both controller states and executes exactly one frame.
 // This is the preferred deterministic stepping primitive for automation and headless hosts.

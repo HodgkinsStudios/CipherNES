@@ -52,6 +52,7 @@ bool App::studioSave(bool recovery){
 }
 bool App::studioLeave(){if(!studio.dirty)return true;return studioSave(true);}
 bool App::studioOpen(const std::string& path,bool quick,int originKind){
+    if(kioskActive()){toast("NES TAS Studio unavailable during Demo Boy II sessions");return false;}
  auto e=studioBlocked();if(!e.empty()){toast(e,3500);return false;}tas::MovieDocument d;tas::Bytes rom;
  if(!tas::loadImage(romPath,rom,e)||tas::hash(rom)!=currentGame.hash){toast("Cartridge changed: reopen the game first.",3500);return false;}
  if(!path.empty()&&!tas::loadMovie(path,d,e)){toast(e,3500);return false;}

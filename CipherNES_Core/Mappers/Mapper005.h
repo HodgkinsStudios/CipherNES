@@ -12,7 +12,7 @@
 // quadrant nametable and fill mapping, scanline status/IRQ, and multiplication.
 // PCM DAC/IRQ and pulse expansion audio are implemented; raster and analog
 // timing are still subject to hardware validation.
-class Mapper005 final : public Mapper {
+class Mapper005 : public Mapper {
 public:
     // Physical motherboard CIRAM transfer only at the explicitly approved
     // virtual cartridge boundary. Existing cold-load/state paths unchanged.
