@@ -92,8 +92,6 @@ The separate [extended diagnostic baseline](docs/NEW_TEST_BASELINE.md) covers 13
 
 ## Compatibility
 
-The expanded core qualification incorporated into v0.4.1 source covers 549 of 665 tested follow-up cases (397 additional strict startup passes, 8 proven defective originals, 144 documented hardware-dependent programs). 116 remain open; seven untested originals remain UNVERIFIED. The TAS update carries these verdicts forward without a new compatibility sweep.
-
 The compatibility register contains **15,903 unique ROM images**, of which 15,896 have a startup/classification verdict and 7 remain UNVERIFIED. The collection is not exhaustive; additional games, revisions, regional releases, translations and homebrew may remain untested.
 
 | Status | ROMs | Share of inventory |
@@ -107,14 +105,12 @@ The compatibility register contains **15,903 unique ROM images**, of which 15,89
 | UNVERIFIED | 7 | 0.04% |
 | **Total** | **15,903** | **100.00%** |
 
-- **93.66%** across the previously evaluated collection (10,099 / 10,783).
-- **99.50%** excluding the 633 confirmed bad ROMs from that evaluated collection (10,099 / 10,150).
-- **93.97%** of the full inventory has a recorded startup pass (14,944 / 15,903).
-- **94.01%** of evaluated identities pass (14,944 / 15,896), or **97.96%** excluding proven defective originals (14,944 / 15,255).
-- **149 unresolved evaluated identities** (33 historical, 116 newly tested).
+- **94.01%** of evaluated identities pass (14,944 / 15,896).
+- **97.96%** of evaluated identities pass when proven defective originals are excluded (14,944 / 15,255).
+- **149 unresolved evaluated identities** and **7 unverified originals** remain.
 - 1,520 alternate filenames match existing hashes and do not increase the unique-image count.
 
-A pass indicates a title screen, menu or independently corroborated startup equivalent, including intentional audio-only and diagnostic programs. These results do not establish full-game playability. ROMs are counted by unique SHA-256 hash; non-ROM files are excluded. The December 29, 2026 sweep tested 5,113 of the 5,120 newly cataloged originals on the unchanged v0.4.0 release. It recorded 4,448 startup passes (86.99% of those tested): 3,855 through passive release execution, 561 through independently matched controller routes, 29 through corroborated normal FDS side changes, and three through keyboard routes. Of the 665 remaining tested cases, 371 are inconclusive, 262 were rejected by the loader, and 32 show material graphics failures. Seven oversized UNIF originals could not be transferred for testing and remain UNVERIFIED. The initial sweep preserved earlier verdicts; an earlier v0.4.1 development qualification resolved 528 of the 665 new problems; the current source incorporates results for 549. Controller and device routes establish a headless core milestone, not desktop or physical hardware validation. [Per-image observations](docs/INVENTORY_SWEEP_PROGRESS.csv) · [test method](docs/INVENTORY_SWEEP_METHOD.md).
+A pass indicates a title screen, menu or independently corroborated startup equivalent, including intentional audio-only and diagnostic programs. These results do not establish full-game playability. ROMs are counted by unique SHA-256 hash; non-ROM files are excluded. Controller and device routes establish headless startup compatibility, not desktop or physical-hardware validation. Historical sweep methods, per-image observations and previous results are documented in the [startup evidence archive](docs/STARTUP_EVIDENCE_INDEX.md).
 
 [Unverified ROM queue](docs/ROM_UNVERIFIED.csv) · [Filename aliases](docs/ROM_FILENAME_ALIASES.csv)
 
