@@ -1,4 +1,5 @@
-# CipherNES STARTUP053 | Three cartridge defects proved with native reset/JAM and independent startup references
+<a id="ciphernes-startup053--three-cartridge-defects-proved-with-native-resetjam-and-independent-startup-references"></a>
+# Three cartridge defects proved with native reset/JAM and independent startup references
 
 **10,079 verified startup titles/equivalents, 600 proven defective, 104 unresolved** (101 inconclusive, 3 graphics, 0 loader).
 

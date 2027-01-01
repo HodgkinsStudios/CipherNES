@@ -1,4 +1,5 @@
-# CipherNES STARTUP058 | Archived Dezaemon startup failure isolated to lost APU IRQ initialization in two independent cores
+<a id="ciphernes-startup058--archived-dezaemon-startup-failure-isolated-to-lost-apu-irq-initialization-in-two-independent-cores"></a>
+# Archived Dezaemon startup failure isolated to lost APU IRQ initialization in two independent cores
 
 **10,079 verified startup titles/equivalents, 617 proven defective, 87 unresolved** (84 inconclusive, 3 graphics, 0 loader).
 

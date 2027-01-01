@@ -1,4 +1,5 @@
-# CipherNES STARTUP059 | Exact Pikachu v0.2 startup defect isolated behind two unrelated fault paths; warm-reset and graphics evidence preserved
+<a id="ciphernes-startup059--exact-pikachu-v02-startup-defect-isolated-behind-two-unrelated-fault-paths-warm-reset-and-graphics-evidence-preserved"></a>
+# Exact Pikachu v0.2 startup defect isolated behind two unrelated fault paths; warm-reset and graphics evidence preserved
 
 **10,079 verified startup titles/equivalents, 618 proven defective, 86 unresolved** (83 inconclusive, 3 graphics, 0 loader).
 

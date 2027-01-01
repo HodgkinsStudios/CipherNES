@@ -1,4 +1,5 @@
-# CipherNES STARTUP014: Mapper 193 startup and nine verified cold CPU locks
+<a id="ciphernes-startup014-mapper-193-startup-and-nine-verified-cold-cpu-locks"></a>
+# Mapper 193 startup and nine verified cold CPU locks
 
 **10,054 PASS, 447 BAD_ROM, 282 unresolved** (10 graphics, 1 load, 271 inconclusive), of 10,783 exact originals.
 

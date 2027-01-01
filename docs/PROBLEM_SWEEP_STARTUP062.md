@@ -1,4 +1,5 @@
-# CipherNES STARTUP062 | Verified Simpsons title graphics/program defect; confirmed Demo Boy II is external kiosk firmware
+<a id="ciphernes-startup062--verified-simpsons-title-graphicsprogram-defect-confirmed-demo-boy-ii-is-external-kiosk-firmware"></a>
+# Verified Simpsons title graphics/program defect; confirmed Demo Boy II is external kiosk firmware
 
 **10,079 verified startup titles/equivalents, 619 proven defective, 85 unresolved** (83 inconclusive, 2 graphics, 0 loader).
 

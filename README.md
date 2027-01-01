@@ -92,7 +92,7 @@ The separate [extended diagnostic baseline](docs/NEW_TEST_BASELINE.md) covers 13
 
 ## Compatibility
 
-The CP007 qualification incorporated into v0.4.1 source covers 549 of 665 tested follow-up cases (397 additional strict startup passes, 8 proven defective originals, 144 documented hardware-dependent programs). 116 remain open; seven untested originals remain UNVERIFIED. The TAS update carries these verdicts forward without a new compatibility sweep.
+The expanded core qualification incorporated into v0.4.1 source covers 549 of 665 tested follow-up cases (397 additional strict startup passes, 8 proven defective originals, 144 documented hardware-dependent programs). 116 remain open; seven untested originals remain UNVERIFIED. The TAS update carries these verdicts forward without a new compatibility sweep.
 
 The compatibility register contains **15,903 unique ROM images**, of which 15,896 have a startup/classification verdict and 7 remain UNVERIFIED. The collection is not exhaustive; additional games, revisions, regional releases, translations and homebrew may remain untested.
 
@@ -179,9 +179,9 @@ See the [user guide](docs/USER_GUIDE.md) for configuration, save file locations,
 | [Game Genie](docs/GAME_GENIE.md) | [Compatibility](docs/COMPATIBILITY.md) |
 | [Release notes](docs/CHANGELOG.md) | [Verification history](docs/VERIFICATION_HISTORY.md) |
 
-[Full documentation index](docs/README.md) · [Historical qualification records](docs/VERIFICATION_HISTORY.md)
+[Full documentation index](docs/README.md)
 
-Earlier development qualification reports: [CP002](docs/CP002_QUALIFICATION.md), [CP003](docs/CP003_QUALIFICATION.md), [CP004](docs/CP004_QUALIFICATION.md), [CP005](docs/CP005_QUALIFICATION.md), [CP006](docs/CP006_QUALIFICATION.md) and [CP007](docs/CP007_QUALIFICATION.md).
+[Core and expanded compatibility qualification](docs/CP007_QUALIFICATION.md). The [historical verification index](docs/README.md#expanded-compatibility-qualification) provides the earlier reports.
 
 ## Reporting issues
 

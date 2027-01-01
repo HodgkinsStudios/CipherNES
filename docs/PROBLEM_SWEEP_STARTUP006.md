@@ -1,4 +1,5 @@
-# CipherNES STARTUP006: exact reset damage and an author-release startup diagnosis
+<a id="ciphernes-startup006-exact-reset-damage-and-an-author-release-startup-diagnosis"></a>
+# Exact reset damage and an author-release startup diagnosis
 
 The independently verified STARTUP003 engine remains unchanged. The exact 147/147 AccuracyCoin and 118/118 ROM-free baseline are carried forward, not rerun.
 

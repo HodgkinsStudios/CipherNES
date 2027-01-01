@@ -1,4 +1,5 @@
-# CipherNES STARTUP047 | Fire Hawk and Nobunaga II recovered; two other exact defective builds proven
+<a id="ciphernes-startup047--fire-hawk-and-nobunaga-ii-recovered-two-other-exact-defective-builds-proven"></a>
+# Fire Hawk and Nobunaga II recovered; two other exact defective builds proven
 
 **10,079 verified startup titles/equivalents, 569 proven defective, 135 unresolved** (132 inconclusive, 3 graphics, 0 loader).
 

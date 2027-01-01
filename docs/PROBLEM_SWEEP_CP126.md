@@ -1,4 +1,5 @@
-# CP126 — Legacy mapper 227 collection and Namco conversions
+<a id="cp126--legacy-mapper-227-collection-and-namco-conversions"></a>
+# Legacy mapper 227 collection and Namco conversions
 
 The original M0227-000002 32-game image is a 512 KiB PRG / 256 KiB CHR concatenated collection. The 16 KiB PRG slot is mirrored across both CPU windows, and the 8 KiB CHR slot is eight positions earlier modulo 32. Twenty-nine slots have exact PRG/CHR matches to available passing NROM references; the other three have exact CHR and near-match PRG references. [Layout, reference hashes and 64 captured framebuffer digests](MULTICART227_LAYOUT_CP126.csv). Mirroring follows same-title ordinary cartridges, not necessarily inconsistent old pirate dump headers. Physical selection circuitry remains unknown. The exact-image mode cycles on soft reset and returns to the first slot on hard reset; slot state is serialized. Standard [mapper 227](https://www.nesdev.org/wiki/INES_Mapper_227) behavior is unchanged. All 32 original-image slots completed 180 frames and displayed recognizable titles. This is one original compatibility identity, not 32 new ROM passes.
 

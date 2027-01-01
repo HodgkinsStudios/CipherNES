@@ -1,4 +1,5 @@
-# CP135 — Focused graphics investigation and proven truncation triage
+<a id="cp135--focused-graphics-investigation-and-proven-truncation-triage"></a>
+# Focused graphics investigation and proven truncation triage
 
 Continued from CP134, whose archive SHA-256 `02b373c8a48af2f58c7a8fbd14d9536435c326c411c2d85fa289904c7b5b0395` matched its recorded source checksum. Native non-LTO build passed. No core emulation changes, release changes, or GitHub modifications. No collection-wide acquisition or hashing. Selectively extracted 15 registered graphics failures without bad/overdump labels from cached mapper 0, 1 and 4 archives; checked filename and registered sizes. Original ROM identities reused from the register rather than independently rehashed. No new PASS verdicts.
 
@@ -6,7 +7,8 @@ Continued from CP134, whose archive SHA-256 `02b373c8a48af2f58c7a8fbd14d9536435c
 
 15/15 600-frame default startup replays completed with repeated Start pulses and samples every 60 frames. Ten completed zero-filled RAM replays before the execution limit interrupted the remaining batch; uncompleted runs are excluded. See [replay results](CP135_REPLAY_RESULTS.csv), [frame evidence](CP135_REPLAY_EVIDENCE.csv) and [structural observations](CP135_GRAPHICS_OBSERVATIONS.csv). No recognizable clean milestone sufficient to promote an image. Crystalis prototype has bit 0 set in every one of its 131,072 declared CHR bytes, consistent with a possible stuck bit; no known-good matching prototype data or proof of recoverability. Four NROM-labelled FDS hacks (Othello, Soccer, Super Mario Bros., Volleyball) share an identical 8 KiB embedded patched BIOS suffix, 26 bytes different from the supplied disk BIOS, containing writes to $40FF. This is evidence of a common unusual conversion environment, not proof of a specific hardware board or justification for an emulator trap. All five retain GRAPHICS_FAIL. No arbitrary CHR bit repair, BIOS patches, or speculative hardware profiles. No raw ROM/BIOS bytes or game captures included.
 
-## Existing CP133 truncation evidence reconciled
+<a id="existing-cp133-truncation-evidence-reconciled"></a>
+## Existing truncation evidence reconciled
 
 All 64 entries in CP133 with exact full stored-file prefix matches (including the identical header) to a complete passing original were cross-checked against current registered sizes and statuses and CP133 loader replay records. All 64 are shorter than the declared payload, reject with code 3 or 4, and have at least one passing longer counterpart with enough bytes. The earlier CP133 byte comparisons and hashes are the primary evidence; they were not repeated here. These 64 are now BAD_ROM, not PASS. 59 bad-dump-labelled, four unlabelled and one overdump-labelled; no verdict based solely on labels. Even the 29 trainer/payload discrepancies among them match the full beginning of a complete same-header file. No missing data substituted. [Reclassification ledger](CP135_DAMAGE_VERDICTS.csv). The other 123 loader failures stay unresolved. Original denominator, hashes and historical ledgers preserved.
 

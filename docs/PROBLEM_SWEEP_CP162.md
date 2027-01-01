@@ -1,4 +1,5 @@
-# CP162 — Interrupted graphics pass recovered and verified
+<a id="cp162--interrupted-graphics-pass-recovered-and-verified"></a>
+# Interrupted graphics pass recovered and verified
 Parent CP161 archive SHA-256 `d86894caa97fb3857179d8d22c65ad1dc00237b97e7e7c394c4a6f6b5154f0cc`. The execution interruption was recovered without changing the original source ROMs. This checkpoint closes the previous graphics-only pass before starting interactive inconclusive triage.
 
 ## Result

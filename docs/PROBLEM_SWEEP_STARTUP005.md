@@ -1,4 +1,5 @@
-# CipherNES STARTUP005: startup evidence and exact cartridge reset defects
+<a id="ciphernes-startup005-startup-evidence-and-exact-cartridge-reset-defects"></a>
+# Startup evidence and exact cartridge reset defects
 
 The production core, native front end, and all existing regression sources are byte-identical to STARTUP004 and STARTUP003. The exact 147/147 AccuracyCoin and 118/118 ROM-free verification applies to the unchanged engine; neither full suite was rerun in this checkpoint.
 

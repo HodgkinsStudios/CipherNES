@@ -1,4 +1,5 @@
-# CipherNES STARTUP052 | Four exact archive defects proved against real startup controls
+<a id="ciphernes-startup052--four-exact-archive-defects-proved-against-real-startup-controls"></a>
+# Four exact archive defects proved against real startup controls
 
 **10,079 verified startup titles/equivalents, 597 proven defective, 107 unresolved** (104 inconclusive, 3 graphics, 0 loader).
 

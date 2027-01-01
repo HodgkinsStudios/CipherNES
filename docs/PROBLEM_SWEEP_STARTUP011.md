@@ -1,4 +1,5 @@
-# CipherNES STARTUP011: Boing’s original curved-sprite intro
+<a id="ciphernes-startup011-boings-original-curved-sprite-intro"></a>
+# Boing’s original curved-sprite intro
 
 The emulator sources are unchanged. The independently verified AccuracyCoin 147/147 and native 118/118 results are carried forward because the tested engine is identical.
 

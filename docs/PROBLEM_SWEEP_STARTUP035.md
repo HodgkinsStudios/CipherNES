@@ -1,4 +1,5 @@
-# CipherNES STARTUP035 | verified physical UxROM mapping and exact translated archive fault
+<a id="ciphernes-startup035--verified-physical-uxrom-mapping-and-exact-translated-archive-fault"></a>
+# Verified physical UxROM mapping and exact translated archive fault
 
 **10,074 verified title/equivalent, 535 proven defects, 174 open** (171 inconclusive, three graphics, zero loader). A fresh native AccuracyCoin run passed 147/147 with zero skips; all 124 assertion-enabled regression suites and 18 actual SDL frontend checks passed.
 

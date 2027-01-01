@@ -1,4 +1,5 @@
-# CipherNES STARTUP048 | nine exact archive defects with native reset or reciprocal proof
+<a id="ciphernes-startup048--nine-exact-archive-defects-with-native-reset-or-reciprocal-proof"></a>
+# Nine exact archive defects with native reset or reciprocal proof
 
 **10,079 verified startup titles/equivalents, 578 proven defective, 126 unresolved** (123 inconclusive, 3 graphics, 0 loader).
 

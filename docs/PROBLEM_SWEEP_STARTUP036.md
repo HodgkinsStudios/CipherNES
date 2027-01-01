@@ -1,4 +1,5 @@
-# CipherNES STARTUP036 | three exact program-dump failures
+<a id="ciphernes-startup036--three-exact-program-dump-failures"></a>
+# Three exact program-dump failures
 
 **10,074 verified titles or equivalents, 538 proven defective, 171 unresolved** (168 inconclusive, three graphics, zero loaders). Compatibility/evidence only. The last qualified production code remains STARTUP035: AccuracyCoin 147/147 with zero skips, 124 native assertion groups, 18 SDL frontend checks.
 

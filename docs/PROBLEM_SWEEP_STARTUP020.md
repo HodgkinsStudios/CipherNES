@@ -1,4 +1,5 @@
-# CipherNES STARTUP020 — commercial workline restored
+<a id="ciphernes-startup020--commercial-workline-restored"></a>
+# Commercial compatibility baseline verification
 
 The commercial register remains **10,055 PASS, 482 proven defective, and 246 open** out of 10,783 exact originals. The 246 open comprise 236 inconclusive, nine graphics failures, and one load failure. This checkpoint does not claim any new test or ROM verdicts. The complete paused diagnostic work remains in DIAG042; its 17 unresolved conditions are not promoted.
 

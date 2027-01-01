@@ -1,4 +1,5 @@
-# CipherNES STARTUP028 | physical mapper-57 reset and archive layout
+<a id="ciphernes-startup028--physical-mapper-57-reset-and-archive-layout"></a>
+# Physical mapper-57 reset and archive layout
 
 **10,071 verified starts, 497 proven defective exact images, 215 open** (205 inconclusive, 9 graphics, 1 loader).
 

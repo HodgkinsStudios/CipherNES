@@ -1,4 +1,5 @@
-# CP125 — Legacy multicart and GxROM compatibility
+<a id="cp125--legacy-multicart-and-gxrom-compatibility"></a>
+# Legacy multicart and GxROM compatibility
 
 The exact `M0233-000002` image is a 512 KiB PRG / 256 KiB CHR concatenated collection of 32 individual NROM-128 games, not the 42-in-1 write-latch board. For each slot, the same 16 KiB program appears at $8000 and $C000 and the associated 8 KiB CHR is stored eight positions earlier (modulo 32). Each bank pair has a strong match to an available standalone passing NROM reference: at least 16,300 of 16,384 PRG bytes and 8,031 of 8,192 CHR bytes. Mirroring follows the corresponding reference; some patched variants differ, so the selected values are an inferred compatibility table, not a PCB measurement. [Layout and 64 frame digests](MULTICART233_LAYOUT_CP125.csv). The [mapper 233 documentation](https://www.nesdev.org/wiki/INES_Mapper_233) specifically notes the unusual dump and uncertainty about the physical game-selection mechanism.
 

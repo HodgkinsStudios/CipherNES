@@ -1,4 +1,5 @@
-# CipherNES STARTUP044 | qualified PPU closed-latch VRAM writes and three individually proven archive defects
+<a id="ciphernes-startup044--qualified-ppu-closed-latch-vram-writes-and-three-individually-proven-archive-defects"></a>
+# Qualified PPU closed-latch VRAM writes and three individually proven archive defects
 
 **10,077 verified startup titles/equivalents, 561 proven defective, 145 unresolved** (142 inconclusive, 3 graphics, 0 loader).
 

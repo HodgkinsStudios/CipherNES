@@ -1,4 +1,5 @@
-# STARTUP085: two verified titles and two damaged archives
+<a id="startup085-two-verified-titles-and-two-damaged-archives"></a>
+# Two verified titles and two damaged archives
 
 * **China Forever (Unl).nes**: Default preferences: the archived China Forever image reaches WORLD HERO, allows fighter selection and starts a fight with a normal HUD. Ordinary File and anonymous memory routes match the independently catalogued mapper-23 board through 3,000 frames (video + PCM); regular desktop also matches. The original cartridge bytes remain unmodified; the legacy mapper-166 label is wrong for this payload.
 * **Dragon Quest (Unl).nes**: Regional startup PASS: select the existing authentic Dendy timing before opening this cartridge (default NTSC stays blank). The user-supplied original, without any software or cartridge edits or compatibility-mode overrides, advances from its Waixing splash into the Dragon Quest IV title and interactive Chinese name entry. The independent Mesen cartridge database classifies its exact payload CRC32 D78638EC as Dendy. Ordinary disk, anonymous memory and desktop cold loads reproduce the startup.

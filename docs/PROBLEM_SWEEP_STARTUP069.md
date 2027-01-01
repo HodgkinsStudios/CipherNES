@@ -1,4 +1,5 @@
-# CipherNES STARTUP069 | Qualified exact cataloged Pac-Mania and Crazy Climber archive startups
+<a id="ciphernes-startup069--qualified-exact-cataloged-pac-mania-and-crazy-climber-archive-startups"></a>
+# Qualified exact cataloged Pac-Mania and Crazy Climber archive startups
 
 **10,083 verified startup titles/equivalents, 625 proven defective, 75 unresolved** (73 inconclusive, 2 graphics, 0 loader). 74 actionable and 1 explicitly user-deferred.
 

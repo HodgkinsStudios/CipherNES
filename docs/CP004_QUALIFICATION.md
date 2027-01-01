@@ -1,6 +1,7 @@
-# CP004 private working qualification
+<a id="cp004-private-working-qualification"></a>
+# Interactive and audio-demo startup qualification
 
-Published v0.4.1 remains unchanged. CP004 qualifies 538/665 expanded-sweep follow-ups (390 additional strict startup PASS, 8 proven BAD, 140 strict HWI); 127 open (120 ordinary, seven specialized). Seven oversized originals remain UNVERIFIED. Full register 15,903: 14,937 PASS, 641 BAD, 158 HWI, 141 INCONCLUSIVE, 12 GRAPHICS_FAIL, 7 LOAD_FAIL, 7 UNVERIFIED. 143 exact default-off profiles and 243 mapper factory paths unchanged.
+The v0.4.1 development qualification covers 538/665 expanded-sweep follow-ups (390 additional strict startup PASS, 8 proven BAD, 140 strict HWI); 127 open (120 ordinary, seven specialized). Seven oversized originals remain UNVERIFIED. Full register 15,903: 14,937 PASS, 641 BAD, 158 HWI, 141 INCONCLUSIVE, 12 GRAPHICS_FAIL, 7 LOAD_FAIL, 7 UNVERIFIED. 143 exact default-off profiles and 243 mapper factory paths unchanged.
 
 - Mustard (Jason Reed, March 2004): instructor's authored class archive identifies demo. Normal matched independent controller route changes three silhouette figures' pose; all ten palette-remapped samples have zero geometry residual, neutral route remains earlier pose. Strict PASS for interactive demo startup.
 - Wavetable5 (Blargg): embedded identity and historical documentation; actual dual aggregate-only finite operating state (62,720 direct DAC writes, then intentional terminal loop); independent finite active-then-silent result. Last significant activity frame251 versus reference270 (19-frame residual), blank visuals intentionally. Strict PASS for nonvisual program startup/termination only, no sound content, track or fidelity claim.

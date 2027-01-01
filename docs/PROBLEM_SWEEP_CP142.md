@@ -1,4 +1,5 @@
-# CP142 — Resumable targeted triage
+<a id="cp142--resumable-targeted-triage"></a>
+# Resumable targeted triage
 
 Baseline CP141 source integrity verified against its SHA-256 manifest. Reused cached mapper 0, 2, 7, 16 and 64 archives; extracted only 16 active problem ROMs. One intended mapper-99 candidate (Super Skater) was not available in the local cache and was not tested. After widespread unexpected stalled captures, checked only the 16 selected identities against the existing register; all matched. No collection-wide hashing or new ROM archive downloads.
 

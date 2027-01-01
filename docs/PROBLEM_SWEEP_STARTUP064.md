@@ -1,4 +1,5 @@
-# CipherNES STARTUP064 | Documented user-deferred Demo Boy II and proved the broken Mahjong compilation archive receipt
+<a id="ciphernes-startup064--documented-user-deferred-demo-boy-ii-and-proved-the-broken-mahjong-compilation-archive-receipt"></a>
+# Documented deferred Demo Boy II and proved the broken Mahjong compilation archive receipt
 
 **10,079 verified startup titles/equivalents, 621 proven defective, 83 unresolved** (81 inconclusive, 2 graphics, 0 loader). 82 actionable and 1 explicitly user-deferred.
 

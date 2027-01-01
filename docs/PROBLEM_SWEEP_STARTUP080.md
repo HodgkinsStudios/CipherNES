@@ -1,4 +1,5 @@
-# STARTUP080: B00daw’s Folly, phases 1 and 2
+<a id="startup080-b00daws-folly-phases-1-and-2"></a>
+# B00daw’s Folly, phases 1 and 2
 
 Both original demos have been moved to **hardware-incompatible**, not BAD and not strict PASS. Standard MMC5 does not generate the line-zero IRQ or use CHR set B exclusively for the background in 8×8 sprite mode as these demos expect. [NESWorld’s compatibility survey](https://www.nesworld.com/article.php?data=neshomebrew&system=nes) identifies both releases by name as not playing on real NES; it supplies neither file hashes nor a physical-test recording. The exact-image traces and independent emulator checks in STARTUP061 corroborate that diagnosis. No new physical-console test was performed.
 

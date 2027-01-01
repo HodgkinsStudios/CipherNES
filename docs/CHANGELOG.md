@@ -38,7 +38,7 @@
 ### TAS playback source update
 
 - Import FCEUX FM2 (text and binary) and BizHawk BK2 (ZIP) standard-controller input recordings, including two controller ports, recorded reset/power events, frame-cursor rewind, region checks and playback completion. Native CI recording and its file format are retained. See [TAS movie playback](TAS_PLAYBACK.md) for scope and cross-emulator synchronization limitations.
-- Incorporate the CP007 qualification: 549/665 follow-up cases qualified, including 397 additional strict startup passes, eight confirmed defective originals and 144 hardware-dependent cases. The register contains 14,944 startup passes, 641 defective, 162 hardware-incompatible, 149 unresolved and seven unverified identities (15,903 total). CP007 recorded 147/147 AccuracyCoin in both modes and 181/181 configured native regressions. See [CP007 qualification](CP007_QUALIFICATION.md). No compatibility verdicts changed in the TAS feature itself.
+- Incorporate the expanded core qualification: 549/665 follow-up cases qualified, including 397 additional strict startup passes, eight confirmed defective originals and 144 hardware-dependent cases. The register contains 14,944 startup passes, 641 defective, 162 hardware-incompatible, 149 unresolved and seven unverified identities (15,903 total). That qualification recorded 147/147 AccuracyCoin in both modes and 181/181 configured native regressions. See [Core and expanded startup qualification](CP007_QUALIFICATION.md). No compatibility verdicts changed in the TAS feature itself.
 - Source update only; no new downloadable release or version change.
 
 ### Initial source publication
@@ -68,10 +68,10 @@
 
 ## v0.3.8 — December 27, 2026 (pre-release)
 
-- STARTUP104 consolidates qualifying cartridge metadata, mapper, CPU and PPU improvements.
+- The qualified cartridge update consolidates qualifying cartridge metadata, mapper, CPU and PPU improvements.
 - Default-off per-image Compatibility Mode matches the exact full-file SHA-256 and byte length. Optional workarounds are not strict startup passes.
 - Cumulative title/equivalent startup: 10,099 of 10,783, 633 proven damaged, 18 hardware-incompatible, 33 unresolved (29 active, four deferred). [Outstanding evidence](REMAINING_STARTUP.md). No claim of complete gameplay.
-- AccuracyCoin 147/147 in strict and unlisted opt-in modes; STARTUP104 native and desktop validation is documented in [accuracy](ACCURACY.md).
+- AccuracyCoin 147/147 in strict and unlisted opt-in modes; The corresponding native and desktop validation is documented in [accuracy](ACCURACY.md).
 - Correct the exact L146 Super Chinese 2 archival mapper identification; title remains unresolved. Correct F003 mapper-245 wiring and preserve comparison routes.
 - Add SNES controller and distinct mouse protocols, Party Tap, expanded Arkanoid Vaus, Miracle Piano input, persistent UI remaps and v32 extended-device states. [Device guide](EXTENDED_INPUT.md).
 - Model the NES-001 triangle DAC hold and analog-output mixing path for the documented diagnostic scope; five isolated APU PCM checks matched qualified baseline.
@@ -80,24 +80,24 @@
 ## v0.3.7 — December 19, 2026 (pre-release)
 
 - Improve PPU sprite evaluation, pattern fetching, rendering transitions and output tint timing, and MMC5 raster behavior; add targeted ROM-free regression tests. [Accuracy details](ACCURACY.md).
-- The DIAG019 checkpoint recorded 147/147 AccuracyCoin and 116/116 ROM-free checks; DIAG020 retains the same production core. The historical screenshot is not a capture from this release.
-- Carry forward the CP185 startup register: 10,039 of 10,783 identities passed startup. It has not been reswept against this release; startup is not full-playthrough certification. [Compatibility](COMPATIBILITY.md).
+- The diagnostic qualification recorded 147/147 AccuracyCoin and 116/116 ROM-free checks; the subsequent verification retains the same production core. The historical screenshot is not a capture from this release.
+- Carry forward the verified historical startup register: 10,039 of 10,783 identities passed startup. It has not been reswept against this release; startup is not full-playthrough certification. [Compatibility](COMPATIBILITY.md).
 - Linux x86-64 prerelease. No game ROMs or firmware are included.
 
 ## v0.3.6 — December 18, 2026 (pre-release)
 
 - Restored startup on 143 additional original ROM identities since v0.3.5. The frozen register now has 10,039 of 10,783 verified starts (93.10%), 350 proven damaged images and 394 active unresolved cases (371 inconclusive, 14 graphics and 9 loader). This is not a full-playthrough certification.
-- Added independently verified archival cartridge and copier-board profiles, expanded Super Magic Card and Bung handling, and corrected right-edge PPU pixel timing. [CP185 notes](PROBLEM_SWEEP_CP185.md).
-- CP185 verified all 147 AccuracyCoin results and 109 configured headless regression checks. The corrected framebuffer differs from the historical reference screenshot. [Verification details](ACCURACY.md).
+- Added independently verified archival cartridge and copier-board profiles, expanded Super Magic Card and Bung handling, and corrected right-edge PPU pixel timing. [Startup recovery and source integrity](PROBLEM_SWEEP_CP185.md).
+- The pre-release qualification verified all 147 AccuracyCoin results and 109 configured headless regression checks. The corrected framebuffer differs from the historical reference screenshot. [Verification details](ACCURACY.md).
 - Linux x86-64 prerelease. No game ROMs or firmware are included.
 
 ## v0.3.5 — December 17, 2026 (pre-release)
 
 **Startup compatibility:** 9,896 of 10,783 original ROM identities pass (91.77%), up 91 from v0.3.4. Graphics failures fell from 77 to 30 and inconclusive entries from 628 to 527. Load failures remain at 115; 215 independently verified bad dumps stay in the denominator. These figures describe startup, not full-game compatibility.
 
-**Cartridge support:** Exact whole-image board and bank-layout profiles recover archival and copier formats without patching game execution. See [CP160](PROBLEM_SWEEP_CP160.md), [CP161](PROBLEM_SWEEP_CP161.md), [CP162](PROBLEM_SWEEP_CP162.md), [CP163](PROBLEM_SWEEP_CP163.md), and [CP164](PROBLEM_SWEEP_CP164.md) for the reproduction evidence.
+**Cartridge support:** Exact whole-image board and bank-layout profiles recover archival and copier formats without patching game execution. See [Whole-cartridge graphics recovery and verified missing data](PROBLEM_SWEEP_CP160.md), [Copier metadata, long-intro verification and CHR damage isolation](PROBLEM_SWEEP_CP161.md), [Interrupted graphics pass recovered and verified](PROBLEM_SWEEP_CP162.md), [Inconclusive startup recovery](PROBLEM_SWEEP_CP163.md), and [Extended startups and exact board/archival profiles](PROBLEM_SWEEP_CP164.md) for the reproduction evidence.
 
-**Verification:** The CP164 checkpoint recorded AccuracyCoin 147/147, 103/103 ROM-free regressions, 192 unchanged comparison controls, and four save-state round trips. Core API 24 and state format 28 are unchanged. Physical desktop acceptance was not repeated for this release.
+**Verification:** The final qualification recorded AccuracyCoin 147/147, 103/103 ROM-free regressions, 192 unchanged comparison controls, and four save-state round trips. Core API 24 and state format 28 are unchanged. Physical desktop acceptance was not repeated for this release.
 
 **Packaging:** Ubuntu 24.04 x86-64 pre-release with Linux and source ZIPs and SHA-256 checksums. No ROMs or firmware are distributed.
 
@@ -105,123 +105,140 @@
 
 **Compatibility:** 9,805/10,783 original ROM identities pass startup (90.93%), up 23 from v0.3.3 (9,782). Graphics failures declined from 87 to 77, load failures from 116 to 115, and inconclusive entries from 644 to 628. 158 originals are independently confirmed damaged; excluding them gives 92.28% (9,805/10,625). 820 active unresolved entries remain. These are cumulative startup milestones, not full-game certification.
 
-**Cartridge support:** Recover seven previously failing archival CHR layouts across mappers 1, 4, 10 and 184 using byte-exact existing banks, scoped to whole-image hashes. No game execution patches or general timing changes. Reject incompatible pre-normalization cartridge states. Four damaged originals are now independently supported (CP151 and CP159).
+**Cartridge support:** Recover seven previously failing archival CHR layouts across mappers 1, 4, 10 and 184 using byte-exact existing banks, scoped to whole-image hashes. No game execution patches or general timing changes. Reject incompatible pre-normalization cartridge states. Four damaged originals are now independently supported (verification record 151 and verification record 159).
 
-**Verification:** All 644 originally inconclusive ROMs completed a 30-second passive startup sweep, with 16 newly verified passes. All 85 CP158 graphics failures received fresh targeted replays in CP159. AccuracyCoin 147/147 and 103/103 ROM-free regressions verified at CP159; [accuracy](ACCURACY.md), [compatibility](COMPATIBILITY.md), [verification history](VERIFICATION_HISTORY.md). Core API 24 and state format 28 are unchanged.
+**Verification:** All 644 originally inconclusive ROMs completed a 30-second passive startup sweep, with 16 newly verified passes. All 85 verification record 158 graphics failures received fresh targeted replays in verification record 159. AccuracyCoin 147/147 and 103/103 ROM-free regressions verified at verification record 159; [accuracy](ACCURACY.md), [compatibility](COMPATIBILITY.md), [verification history](VERIFICATION_HISTORY.md). Core API 24 and state format 28 are unchanged.
 
 **Packaging:** Ubuntu 24.04 x86-64 pre-release, built and published by the main-branch GitHub Actions workflow with Linux and source ZIP archives and SHA-256 checksums. Earlier releases remain unchanged. The release is not marked latest.
 
-- CP159: five exact archival CHR bank-layout corrections and three proven damaged originals; all 85 prior graphics failures replayed. [Evidence](PROBLEM_SWEEP_CP159.md).
+- Graphics failure recovery and confirmed original corruption: five exact archival CHR bank-layout corrections and three proven damaged originals; all 85 prior graphics failures replayed. [Evidence](PROBLEM_SWEEP_CP159.md).
 
-- CP158: 235 additional original inconclusive ROMs completed the 30-second passive startup sweep; 6 new PASS. Cumulative 644/644 tested; 0 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP158.md).
+- Completed extended passive startup sweep: 235 additional original inconclusive ROMs completed the 30-second passive startup sweep; 6 new PASS. Cumulative 644/644 tested; 0 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP158.md).
 
-- CP157: 146 additional original inconclusive ROMs completed the 30-second passive startup sweep; nine new PASS (two each of Ultima - Exodus, Batman 3, Batman Returns and Bram Stoker’s Dracula, plus Hissatsu Shigoto Nin; all 17/17 exact reference frames). Cumulative 409/644 tested; 235 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP157.md).
+- Extended passive startup sweep, second continuation: 146 additional original inconclusive ROMs completed the 30-second passive startup sweep; nine new PASS (two each of Ultima - Exodus, Batman 3, Batman Returns and Bram Stoker’s Dracula, plus Hissatsu Shigoto Nin; all 17/17 exact reference frames). Cumulative 409/644 tested; 235 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP157.md).
 
-- CP156: 121 additional original inconclusive ROMs completed the 30-second passive startup sweep; one new PASS (Flying Warriors (U) [b1], matching known-good reference). Cumulative 263/644 tested; 381 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP156.md).
+- Extended passive startup sweep, first continuation: 121 additional original inconclusive ROMs completed the 30-second passive startup sweep; one new PASS (Flying Warriors (U) [b1], matching known-good reference). Cumulative 263/644 tested; 381 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP156.md).
 
-- CP155: 12 additional original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. All 514 pending identities were retrieved and hash-matched, but local execution throughput prevented completing the requested full batch. Cumulative 142/644 tested; 502 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP155.md).
+- Partial full-list passive startup sweep: 12 additional original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. All 514 pending identities were retrieved and hash-matched, but local execution throughput prevented completing the full batch. Cumulative 142/644 tested; 502 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP155.md).
 
-- CP154: 100 additional original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. Cumulative 130/644 tested; 514 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP154.md).
+- Passive startup sweep, batch 2: 100 additional original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. Cumulative 130/644 tested; 514 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP154.md).
 
-- CP153: 30 original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. 614 of the original 644 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP153.md).
+- Passive startup sweep, batch 1: 30 original inconclusive ROMs completed the 30-second passive startup sweep; no verdict changes. 614 of the original 644 remain untested under this protocol. [Evidence](INCONCLUSIVE_SWEEP_CP153.md).
 
-- CP152: two exact-hash mapper-184 CHR bank-layout fixes; preserve original data and reject incompatible old cartridge states. [Evidence](PROBLEM_SWEEP_CP152.md).
+- Mapper 184 archival CHR layout recovery: two exact-hash mapper-184 CHR bank-layout fixes; preserve original data and reject incompatible old cartridge states. [Evidence](PROBLEM_SWEEP_CP152.md).
 
-- CP151: verified one additional 512-byte truncation against a complete same-header passing reference; 16 targeted original loader replays. No new startup passes or core changes. See [CP151 findings](PROBLEM_SWEEP_CP151.md).
+- 512-byte loader discrepancy investigation: verified one additional 512-byte truncation against a complete same-header passing reference; 16 targeted original loader replays. No new startup passes or core changes. See [512-byte loader discrepancy investigation](PROBLEM_SWEEP_CP151.md).
 
 ## v0.3.3 — December 14, 2026 (release candidate)
 
 **Versioning:** The next planned version, v1.3.3, is now v0.3.3: only the major release number changes from 1 to 0. This supersedes the unpublished v0.1 proposal. No feature rollback, repository-history rewrite or historical release deletion is intended. All earlier changelog entries remain verbatim. Core API 24 and save-state format 28 are unchanged.
 
-**Compatibility:** 9,782/10,783 original identities pass startup (90.72%), **35 more than v1.3.2**. Excluding 154 confirmed damaged images: 92.03%. Active unresolved: 847 (87 graphics failures, 116 load failures, 644 inconclusive), down from 952. Seventy additional damaged images were classified only on direct byte-comparison evidence (64 in CP135 and 6 in CP147). Startup verification is cumulative; it is not full-game certification or a complete new collection sweep.
+**Compatibility:** 9,782/10,783 original identities pass startup (90.72%), **35 more than v1.3.2**. Excluding 154 confirmed damaged images: 92.03%. Active unresolved: 847 (87 graphics failures, 116 load failures, 644 inconclusive), down from 952. Seventy additional damaged images were classified only on direct byte-comparison evidence (64 in verification record 135 and 6 in verification record 147). Startup verification is cumulative; it is not full-game certification or a complete new collection sweep.
 
 ### Hardware accuracy and cartridge support
 
-- Correct Bandai serial EEPROM open-drain/resolved-SDA acknowledgement handling and add a ROM-free regression (CP138).
-- Add explicit mapper 163 FC-001 board support and a synthetic regression; commercial mapper-163 validation remains outstanding (CP139).
-- Verify mapper-159 identity, Magic Card 4M mapper-12.1 geometry, and exact-image FFE trainer destination (17.1), Magic Card 2M PRG layout (6.1), and inverted UNROM latch mode (6.3) (CP139–CP140, CP145–CP146).
-- Restore four exact Vs. VRC1 arcade configurations and three legacy mapper-99 Vs. console/RGB PPU configurations, including verified interactive gameplay (CP141, CP143).
-- Correct duplicate PRG misdeclared as CHR ROM on one mapper-245 conversion (actual Dragon Quest V contents), and correct Super Spike V'Ball's overstated PRG count (CP144, CP147).
-- Add verified exact-image legacy mapper-100 conversions, zero-RAM startup profile, cartridge mirroring/mapper configuration corrections, and original-image homebrew/intro verification (CP131–CP137). Unknown images retain strict loader validation; no arbitrary ROM padding or game-specific execution patches.
+- Correct Bandai serial EEPROM open-drain/resolved-SDA acknowledgement handling and add a ROM-free regression (verification record 138).
+- Add explicit mapper 163 FC-001 board support and a synthetic regression; commercial mapper-163 validation remains outstanding (verification record 139).
+- Verify mapper-159 identity, Magic Card 4M mapper-12.1 geometry, and exact-image FFE trainer destination (17.1), Magic Card 2M PRG layout (6.1), and inverted UNROM latch mode (6.3) (verification record 139–verification record 140, verification record 145–verification record 146).
+- Restore four exact Vs. VRC1 arcade configurations and three legacy mapper-99 Vs. console/RGB PPU configurations, including verified interactive gameplay (verification record 141, verification record 143).
+- Correct duplicate PRG misdeclared as CHR ROM on one mapper-245 conversion (actual Dragon Quest V contents), and correct Super Spike V'Ball's overstated PRG count (verification record 144, verification record 147).
+- Add verified exact-image legacy mapper-100 conversions, zero-RAM startup profile, cartridge mirroring/mapper configuration corrections, and original-image homebrew/intro verification (verification record 131–verification record 137). Unknown images retain strict loader validation; no arbitrary ROM padding or game-specific execution patches.
 
 ### Diagnostics and testing
 
-- Add structured cartridge-loader rejection diagnostics and reason-specific desktop errors; investigate all 187 original LOAD_FAIL identities (CP133).
-- Add reusable targeted replay registers, deterministic homebrew input probing, resumable startup batches with isolated per-ROM retries, and bank-aligned payload comparison evidence (CP135, CP137, CP142, CP147).
+- Add structured cartridge-loader rejection diagnostics and reason-specific desktop errors; investigate all 187 original LOAD_FAIL identities (verification record 133).
+- Add reusable targeted replay registers, deterministic homebrew input probing, resumable startup batches with isolated per-ROM retries, and bank-aligned payload comparison evidence (verification record 135, verification record 137, verification record 142, verification record 147).
 - Preserve the frozen historical INCONCLUSIVE_ROMS.csv and startup resweep; maintain ROM_PROBLEMS.csv and ROM_STATUS.csv as the current registers.
-- Preserve the exact 147/147 AccuracyCoin reference and 103/103 ROM-free regression baseline; CP148 verified both non-LTO and optimized LTO Linux builds, virtual desktop 18/18, arcade 25/25, runtime storage and documentation consistency. See [verification history](VERIFICATION_HISTORY.md) and [accuracy](ACCURACY.md) for the scope of each run.
+- Preserve the exact 147/147 AccuracyCoin reference and 103/103 ROM-free regression baseline; The release preparation verified both non-LTO and optimized LTO Linux builds, virtual desktop 18/18, arcade 25/25, runtime storage and documentation consistency. See [verification history](VERIFICATION_HISTORY.md) and [accuracy](ACCURACY.md) for the scope of each run.
 
 ### Release preparation
 
 - Clean the Linux source/package layout; update README, About screen, version identifiers, compatibility and accuracy documentation. Keep historical validation evidence and local validation archives separate from distributed source.
 - Publish v0.3.3 as a pre-release through GitHub Actions after the authorized main-branch version/workflow push passes CI. Preserve the previous stable latest release and never overwrite existing tags. Manual confirmed retries remain available.
-- No additional ROM verdicts or emulation behavior changes during release preparation. Physical desktop and hosted Ubuntu CI verification remain outstanding. See [compatibility](COMPATIBILITY.md) and the individual checkpoint records below.
+- No additional ROM verdicts or emulation behavior changes during release preparation. Physical desktop and hosted Ubuntu CI verification remain outstanding. See [compatibility](COMPATIBILITY.md) and the individual verification records below.
 
-## Post-v1.3.2 local development (CP147)
+<a id="post-v132-local-development-cp147"></a>
+## Post-v1.3.2 — Bank-aligned LOAD_FAIL investigation
 
 - Correct Super Spike V'Ball exact-image PRG count; six independently proven missing-data originals classified BAD_ROM. [Evidence](PROBLEM_SWEEP_CP147.md).
 
-## Post-v1.3.2 local development (CP146)
+<a id="post-v132-local-development-cp146"></a>
+## Post-v1.3.2 — FFE inverted UNROM initial latch configuration
 
 - Exact original mapper 6.3 inverted UNROM latch profile; one new startup pass. [Evidence](PROBLEM_SWEEP_CP146.md).
 
-## Post-v1.3.2 local development (CP145)
+<a id="post-v132-local-development-cp145"></a>
+## Post-v1.3.2 — FFE trainer and 2M PRG geometry corrections
 
 - Correct two exact FFE images: Super Magic Card trainer destination (17.1) and Magic Card 2M PRG layout (6.1). Two verified startup passes. [Evidence](PROBLEM_SWEEP_CP145.md).
 
-## Post-v1.3.2 local development (CP144)
+<a id="post-v132-local-development-cp144"></a>
+## Post-v1.3.2 — Exact duplicated mapper-245 PRG geometry correction
 
 - Correct one exact mapper-245 image with duplicate PRG misdeclared as CHR ROM; actual stored Dragon Quest V title and menu verified. Extend single-original profile testing. [Evidence](PROBLEM_SWEEP_CP144.md).
 
-## Post-v1.3.2 local development (CP143)
+<a id="post-v132-local-development-cp143"></a>
+## Post-v1.3.2 — Legacy Vs. console metadata corrections
 
 - Restore the missing Vs. console/RGB board metadata for three exact legacy mapper-99 identities; verified original startup and gameplay, 103/103 ROM-free regressions and exact AccuracyCoin reference. [Evidence](PROBLEM_SWEEP_CP143.md).
 
-## Post-v1.3.2 local development (CP142)
+<a id="post-v132-local-development-cp142"></a>
+## Post-v1.3.2 — Resumable targeted triage
 
 - Add durable per-ROM startup probe resume and isolated retries; 16 targeted problem originals investigated without new verdict changes. [Evidence](PROBLEM_SWEEP_CP142.md).
 
-## Post-v1.3.2 local development (CP141)
+<a id="post-v132-local-development-cp141"></a>
+## Post-v1.3.2 — Legacy Vs. VRC1 arcade configuration
 
 - Four exact-image Vs. VRC1 arcade configurations verified at startup; three Goonies variants enter gameplay. [Evidence](PROBLEM_SWEEP_CP141.md).
 
-## Post-v1.3.2 local development (CP140)
+<a id="post-v132-local-development-cp140"></a>
+## Post-v1.3.2 — Targeted copier and Namco board investigations
 
 - One exact-image Magic Card 4M mapper-12.1 metadata correction verified at title/menu/game scene. [Evidence](PROBLEM_SWEEP_CP140.md).
 
-## Post-v1.3.2 local development (CP139)
+<a id="post-v132-local-development-cp139"></a>
+## Post-v1.3.2 — Bandai board metadata, long-intro verification and mapper 163
 
 - Two startup passes including verified mapper-159 identity correction and Bio Hazard extended intro; added explicit mapper-163 FC-001 board and ROM-free test. [Evidence](PROBLEM_SWEEP_CP139.md).
 
-## Post-v1.3.2 local development (CP138)
+<a id="post-v132-local-development-cp138"></a>
+## Post-v1.3.2 — Bandai EEPROM open-drain acknowledgment
 
 - Fix Bandai serial EEPROM resolved-SDA acknowledgment handling; three new startup passes and a ROM-free regression. [Evidence](PROBLEM_SWEEP_CP138.md).
 
-## Post-v1.3.2 local development (CP137)
+<a id="post-v132-local-development-cp137"></a>
+## Post-v1.3.2 — Targeted homebrew startup and CNROM investigation
 
 - Two original images verified at recognizable actual startup/gameplay despite archival filename mismatches; added deterministic homebrew control probe. [Evidence](PROBLEM_SWEEP_CP137.md).
 
-## Post-v1.3.2 local development (CP136)
+<a id="post-v132-local-development-cp136"></a>
+## Post-v1.3.2 — Targeted UxROM/CNROM conversions
 
 - Three exact-image cartridge metadata profiles and one verified homebrew startup; four new passes. [Evidence](PROBLEM_SWEEP_CP136.md).
 
-## Post-v1.3.2 local development (CP135)
+<a id="post-v132-local-development-cp135"></a>
+## Post-v1.3.2 — Focused graphics investigation and proven truncation triage
 
-- Reclassified 64 exact-prefix truncations based on CP133 verified evidence; 877 active unresolved. Added explicit register reuse for targeted startup replays. No new startup passes or core changes. [CP135 evidence](PROBLEM_SWEEP_CP135.md).
+- Reclassified 64 exact-prefix truncations based on verification record 133 verified evidence; 877 active unresolved. Added explicit register reuse for targeted startup replays. No new startup passes or core changes. [Focused graphics investigation and proven truncation triage](PROBLEM_SWEEP_CP135.md).
 
-## Post-v1.3.2 local development (CP134)
+<a id="post-v132-local-development-cp134"></a>
+## Post-v1.3.2 — Targeted historical MMC3 conversion recovery
 
-- Eight exact-image historical mapper-100 conversions pass startup, including six trainerless variants. Strict explicit mapper-100 validation is retained for unknown images. [CP134 evidence](PROBLEM_SWEEP_CP134.md).
+- Eight exact-image historical mapper-100 conversions pass startup, including six trainerless variants. Strict explicit mapper-100 validation is retained for unknown images. [Targeted historical MMC3 conversion recovery](PROBLEM_SWEEP_CP134.md).
 
-## Post-v1.3.2 local development (CP133)
+<a id="post-v132-local-development-cp133"></a>
+## Post-v1.3.2 — Structured cartridge load diagnostics and complete failure audit
 
-- Added structured per-attempt cartridge loader diagnostics and desktop reason-specific error messages; all 187 LOAD_FAIL originals hash-verified and replayed. No startup verdict or release version change. See [CP133 audit](LOAD_DIAGNOSTICS_CP133.md).
+- Added structured per-attempt cartridge loader diagnostics and desktop reason-specific error messages; all 187 LOAD_FAIL originals hash-verified and replayed. No startup verdict or release version change. See [Structured cartridge load diagnostics and complete failure audit](LOAD_DIAGNOSTICS_CP133.md).
 
-## Post-v1.3.2 local development (CP132)
+<a id="post-v132-local-development-cp132"></a>
+## Post-v1.3.2 — MMC1/MMC3 archival conversion development
 
 - Two exact-image legacy mapper-100 conversion profiles for Ai Sensei and Minelvaton Saga; 9,750/10,783 startup PASS (90.42%). No release change.
 
-## Post-v1.3.2 local development (CP131)
+<a id="post-v132-local-development-cp131"></a>
+## Post-v1.3.2 — Exact-image cold-start profile investigation
 
 - Exact-image zero-RAM startup profile for YY-SMB2 B1 [a1]; interactive World 1-1 verified, residual title-logo corruption documented. 9,748/10,783 startup PASS (90.40%). No release version change.
 
@@ -235,17 +252,17 @@
 
 - Fixed mapper 188 CHR RAM and digital microphone/button bus, with 4 original Karaoke Studio startup passes. API 24; state v28 accepts older v27 states. Virtual microphone input only; no audio capture.
 
-- CP124: corrected GTROM and CHR RAM fallback paths; added 14 exact legacy mapper 34 conversion profiles. See [CP124 findings](PROBLEM_SWEEP_CP124.md).
+- CHR RAM and legacy mapper 34 conversions: corrected GTROM and CHR RAM fallback paths; added 14 exact legacy mapper 34 conversion profiles. See [CHR RAM and legacy mapper 34 conversions](PROBLEM_SWEEP_CP124.md).
 
-- CP125: added exact legacy reset-selected 32-game multicart layout, two additional GxROM compatibility profiles and a 32-slot synthetic regression. Three additional original startup passes; see [CP125 findings](PROBLEM_SWEEP_CP125.md).
+- Legacy multicart and GxROM compatibility: added exact legacy reset-selected 32-game multicart layout, two additional GxROM compatibility profiles and a 32-slot synthetic regression. Three additional original startup passes; see [Legacy multicart and GxROM compatibility](PROBLEM_SWEEP_CP125.md).
 
-- CP126: exact legacy mapper 227 collection and fixed vertical Namco 19 profiles restore three further original startups. See [CP126 findings](PROBLEM_SWEEP_CP126.md).
+- Legacy mapper 227 collection and Namco conversions: exact legacy mapper 227 collection and fixed vertical Namco 19 profiles restore three further original startups. See [Legacy mapper 227 collection and Namco conversions](PROBLEM_SWEEP_CP126.md).
 
-- CP127: exact Gyrodine mirroring metadata correction and extended Gundam startup verification; added a read-only declared-payload sibling audit. Two additional original startup passes. See [CP127 findings](PROBLEM_SWEEP_CP127.md).
+- Exact payload audit and extended startup verification: exact Gyrodine mirroring metadata correction and extended Gundam startup verification; added a read-only declared-payload sibling audit. Two additional original startup passes. See [Exact payload audit and extended startup verification](PROBLEM_SWEEP_CP127.md).
 
-- CP128: exact-image vertical mirroring corrections for two independent [p2] conversions; one additional startup PASS (Pooyan) and one existing PASS repaired (Gyrodine). See [CP128 findings](PROBLEM_SWEEP_CP128.md).
+- Independent [p2] NROM archival mirroring corrections: exact-image vertical mirroring corrections for two independent [p2] conversions; one additional startup PASS (Pooyan) and one existing PASS repaired (Gyrodine). See [Independent [p2] NROM archival mirroring corrections](PROBLEM_SWEEP_CP128.md).
 
-- CP129: five exact-image partially redirected JF conversions (mapper 66 archival profile) match canonical mapper 140 startup at 20/20 sampled frames each. Standard GNROM unchanged; new synthetic latch/reset/save-state regression; 101/101 ROM-free executables and exact 6,000-frame AccuracyCoin reference preserved. API 24/state 28 unchanged. See [CP129 findings](PROBLEM_SWEEP_CP129.md).
+- Legacy JF/GxROM conversion latch: five exact-image partially redirected JF conversions (mapper 66 archival profile) match canonical mapper 140 startup at 20/20 sampled frames each. Standard GNROM unchanged; new synthetic latch/reset/save-state regression; 101/101 ROM-free executables and exact 6,000-frame AccuracyCoin reference preserved. API 24/state 28 unchanged. See [Legacy JF/GxROM conversion latch](PROBLEM_SWEEP_CP129.md).
 
 - Final local release preparation: fresh non-LTO and optimized LTO builds reproduce the exact AccuracyCoin reference; 101/101 ROM-free regressions and 18/18 desktop and 25/25 arcade UI checks pass. Official Ubuntu release packaging is reserved for the confirmed manual workflow.
 

@@ -1,4 +1,5 @@
-# STARTUP089: Two expanded Top Secret Chinese translations: optional final program bank
+<a id="startup089-two-expanded-top-secret-chinese-translations-optional-final-program-bank"></a>
+# Two expanded Top Secret Chinese translations: optional final program bank
 
 These original 18-bank translations require a fixed bank at logical 17 while selecting bank 15 in the lower window. In the observed standard MMC1 mode and low outer address line, the two windows would both select bank 15. Data read from equal offsets demonstrably differs between banks 15 and 17. The fixed window cannot supply the required bytes on the declared conventional SxROM wiring. Both opt-in displays reach the authored Chinese opening and TOP SECRET title with PRESS START. No physical test, assertion about hypothetical custom translation hardware or full-game claim.
 

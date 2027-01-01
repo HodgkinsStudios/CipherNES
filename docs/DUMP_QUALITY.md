@@ -2,35 +2,35 @@
 
 Original filename labels are preserved independently of compatibility status. The complete denominator includes all 10,783 ROMs; a bad-dump label is not proof of corruption. See [compatibility](COMPATIBILITY.md) for current totals and methodology.
 
-STARTUP003: two translated images with malformed reset code and one confirmed truncated program dump. [Evidence](PROBLEM_SWEEP_STARTUP003.md).
+German Popeye reset-path damage: two translated images with malformed reset code and one confirmed truncated program dump. [Evidence](PROBLEM_SWEEP_STARTUP003.md).
 
-STARTUP002: one truncated program ROM confirmed from its shifted vector and graphics boundaries. [Evidence](PROBLEM_SWEEP_STARTUP002.md).
+Wagyan Land 3 program-ROM deficit: one truncated program ROM confirmed from its shifted vector and graphics boundaries. [Evidence](PROBLEM_SWEEP_STARTUP002.md).
 
-STARTUP001: M0000-000962 is confirmed missing rendered CHR data despite having no filename label. The label is unchanged. [Evidence](PROBLEM_SWEEP_STARTUP001.md).
+Exact Mario 2001 truncation: M0000-000962 is confirmed missing rendered CHR data despite having no filename label. The label is unchanged. [Evidence](PROBLEM_SWEEP_STARTUP001.md).
 
-CP144: M0245-000006 has no bad/overdump filename label, but its data is an exact doubled copy of the passing M0245-000017 PRG. The filename misidentifies Dragon Quest V as Dragon Quest II; preserved as an original label and corrected only at load time. [Evidence](PROBLEM_SWEEP_CP144.md).
+Exact duplicated mapper-245 PRG geometry correction: M0245-000006 has no bad/overdump filename label, but its data is an exact doubled copy of the passing M0245-000017 PRG. The filename misidentifies Dragon Quest V as Dragon Quest II; preserved as an original label and corrected only at load time. [Evidence](PROBLEM_SWEEP_CP144.md).
 
-CP146: exact FFE mode-3 metadata restores one unflagged original; no dump-quality reclassification. [Evidence](PROBLEM_SWEEP_CP146.md).
+FFE inverted UNROM initial latch configuration: exact FFE mode-3 metadata restores one unflagged original; no dump-quality reclassification. [Evidence](PROBLEM_SWEEP_CP146.md).
 
-CP145: two FFE conversions without bad/overdump filename labels have verified incorrect board/trainer metadata; original identities and labels are unchanged. [Evidence](PROBLEM_SWEEP_CP145.md).
+FFE trainer and 2M PRG geometry corrections: two FFE conversions without bad/overdump filename labels have verified incorrect board/trainer metadata; original identities and labels are unchanged. [Evidence](PROBLEM_SWEEP_CP145.md).
 
-CP147: six same-header complete-reference single-deletion proofs; Super Spike V'Ball [b1] restored by metadata, not payload changes. [Evidence](PROBLEM_SWEEP_CP147.md).
+Bank-aligned LOAD_FAIL investigation: six same-header complete-reference single-deletion proofs; Super Spike V'Ball [b1] restored by metadata, not payload changes. [Evidence](PROBLEM_SWEEP_CP147.md).
 
-CP151: one same-header 512-byte truncation confirmed; filename labels unchanged. [Evidence](PROBLEM_SWEEP_CP151.md).
+512-byte loader discrepancy investigation: one same-header 512-byte truncation confirmed; filename labels unchanged. [Evidence](PROBLEM_SWEEP_CP151.md).
 
-CP152: two bad-dump-labelled mapper-184 originals have complete CHR data in a different layout; original labels preserved. [Evidence](PROBLEM_SWEEP_CP152.md).
+Mapper 184 archival CHR layout recovery: two bad-dump-labelled mapper-184 originals have complete CHR data in a different layout; original labels preserved. [Evidence](PROBLEM_SWEEP_CP152.md).
 
-CP159: five bad-dump-labelled originals restored using complete, existing CHR banks. Two bad-labelled truncated originals and one unlabelled stuck-bit prototype are confirmed damaged; filename labels unchanged. [Evidence](PROBLEM_SWEEP_CP159.md).
+Graphics failure recovery and confirmed original corruption: five bad-dump-labelled originals restored using complete, existing CHR banks. Two bad-labelled truncated originals and one unlabelled stuck-bit prototype are confirmed damaged; filename labels unchanged. [Evidence](PROBLEM_SWEEP_CP159.md).
 
-CP160: all 77 prior graphics failures freshly replayed; six exact-image bank/socket-order recoveries and 16 independently proven damaged originals. [Evidence](PROBLEM_SWEEP_CP160.md). Original filename labels unchanged.
+Whole-cartridge graphics recovery and verified missing data: all 77 prior graphics failures freshly replayed; six exact-image bank/socket-order recoveries and 16 independently proven damaged originals. [Evidence](PROBLEM_SWEEP_CP160.md). Original filename labels unchanged.
 
-CP161: one FFE copier-board startup recovery, one long-intro false positive resolved, 17 proven defective originals (including one faulty software conversion); two partially improved copier cases remain open. [Evidence](PROBLEM_SWEEP_CP161.md). Original filename labels unchanged.
+Copier metadata, long-intro verification and CHR damage isolation: one FFE copier-board startup recovery, one long-intro false positive resolved, 17 proven defective originals (including one faulty software conversion); two partially improved copier cases remain open. [Evidence](PROBLEM_SWEEP_CP161.md). Original filename labels unchanged.
 
-CP162: recovered one archival CHR layout and classified six independently proven damaged originals; graphics failures 36 → 29. [Evidence](PROBLEM_SWEEP_CP162.md). Original filename labels unchanged.
+Interrupted graphics pass recovered and verified: recovered one archival CHR layout and classified six independently proven damaged originals; graphics failures 36 → 29. [Evidence](PROBLEM_SWEEP_CP162.md). Original filename labels unchanged.
 
-CP163: 56 startup recoveries (33 exact archival bank views and 23 input-driven startups) and 18 independently supported damaged originals; inconclusive 628 → 554. [Evidence](PROBLEM_SWEEP_CP163.md). Original filename labels unchanged.
+Inconclusive startup recovery: 56 startup recoveries (33 exact archival bank views and 23 input-driven startups) and 18 independently supported damaged originals; inconclusive 628 → 554. [Evidence](PROBLEM_SWEEP_CP163.md). Original filename labels unchanged.
 
-CP164: 26 startup recoveries (15 exact metadata/archival profiles and 11 extended interactive starts), one demonstrated graphics failure; inconclusive 554 → 527. [Evidence](PROBLEM_SWEEP_CP164.md). Original filename labels unchanged.
+Extended startups and exact board/archival profiles: 26 startup recoveries (15 exact metadata/archival profiles and 11 extended interactive starts), one demonstrated graphics failure; inconclusive 554 → 527. [Evidence](PROBLEM_SWEEP_CP164.md). Original filename labels unchanged.
 
 ## Bad dump (2,579)
 
@@ -4977,42 +4977,42 @@ CP164: 26 startup recoveries (15 exact metadata/archival profiles and 11 extende
 | M0075-000008 | Ganbare Goemon! - Karakuri Douchuu (J) [b1][o1][T-Eng1.01_NeoDemiforce].nes | `965f8ad7788387a2832e8eca12dfe23429caec309da1785b2b8a0ffd5ada7a43` | INCONCLUSIVE |
 | M0082-000002 | Kyuukyoku Harikiri Koushien (J) [b1][o1].nes | `1de059d61cfa3c531cc5cdceae19a9c90adf029bf1576f8673b77e5723fed4f8` | PASS |
 
-CP165: 6 new verified startup passes and 2 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 165: 6 new verified startup passes and 2 independently supported damaged originals. ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP166: 7 new verified startup passes and 11 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 166: 7 new verified startup passes and 11 independently supported damaged originals. ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP167: 14 new verified startup passes and 5 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 167: 14 new verified startup passes and 5 independently supported damaged originals. ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP168: 5 new verified startup passes and 5 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 175: 5 new verified startup passes and 5 independently supported damaged originals. ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP169: 6 new verified startup passes and 10 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 169: 6 new verified startup passes and 10 independently supported damaged originals. ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP170: 12 new verified startup passes and 13 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 170: 12 new verified startup passes and 13 independently supported damaged originals. ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP171: 13 new verified startup passes and 10 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 171: 13 new verified startup passes and 10 independently supported damaged originals. ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP172: 8 new verified startup passes and 7 independently supported damaged originals, and 1 other scoped verdict change(s). ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 172: 8 new verified startup passes and 7 independently supported damaged originals, and 1 other scoped verdict change(s). ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP173: 4 new verified startup passes and 1 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 173: 4 new verified startup passes and 1 independently supported damaged originals. ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP174: 2 new verified startup passes and 6 independently supported damaged originals, and 1 other scoped verdict change(s). ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 174: 2 new verified startup passes and 6 independently supported damaged originals, and 1 other scoped verdict change(s). ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP175: 5 new verified startup passes and 5 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 175: 5 new verified startup passes and 5 independently supported damaged originals. ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP176: 7 new verified startup passes and 8 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 176: 7 new verified startup passes and 8 independently supported damaged originals. ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP177: 9 new verified startup passes and 1 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 177: 9 new verified startup passes and 1 independently supported damaged originals. ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP178: 5 new verified startup passes and 19 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 178: 5 new verified startup passes and 19 independently supported damaged originals. ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP179: 3 new verified startup passes and 4 independently supported damaged originals, and 1 other scoped verdict change(s). ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 179: 3 new verified startup passes and 4 independently supported damaged originals, and 1 other scoped verdict change(s). ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP180: 4 new verified startup passes and 6 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 180: 4 new verified startup passes and 6 independently supported damaged originals. ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP181: 2 new verified startup passes and 6 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 181: 2 new verified startup passes and 6 independently supported damaged originals. ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP183: 18 new verified startup passes and 6 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 183: 18 new verified startup passes and 6 independently supported damaged originals. ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP184: 11 new verified startup passes and 5 independently supported damaged originals. ([checkpoint summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
+Historical cartridge verification, record 184: 11 new verified startup passes and 5 independently supported damaged originals. ([verification summary](PROBLEM_SWEEP_CP185.md)). Filename labels unchanged.
 
-CP185: 2 new verified startup passes and 6 independently supported damaged originals. [Evidence](PROBLEM_SWEEP_CP185.md). Filename labels unchanged.
+Startup recovery and source integrity: 2 new verified startup passes and 6 independently supported damaged originals. [Evidence](PROBLEM_SWEEP_CP185.md). Filename labels unchanged.

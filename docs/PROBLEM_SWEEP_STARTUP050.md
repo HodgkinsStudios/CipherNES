@@ -1,4 +1,5 @@
-# CipherNES STARTUP050 | Four exact cartridge defects isolated from the emulator through same-board or physical controls
+<a id="ciphernes-startup050--four-exact-cartridge-defects-isolated-from-the-emulator-through-same-board-or-physical-controls"></a>
+# Four exact cartridge defects isolated from the emulator through same-board or physical controls
 
 **10,079 verified startup titles/equivalents, 585 proven defective, 119 unresolved** (116 inconclusive, 3 graphics, 0 loader).
 

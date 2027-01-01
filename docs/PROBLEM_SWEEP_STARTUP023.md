@@ -1,4 +1,5 @@
-# CipherNES STARTUP023 — verified commercial checkpoint
+<a id="ciphernes-startup023--verified-commercial-checkpoint"></a>
+# Commercial startup verification
 
 Recognizes short, zero-filled prefixes of the documented archaic DiskDude! header stamp only when the declared iNES payload is complete. Ordinary high mapper metadata and NES 2.0 remain unchanged. No original bytes, CPU behavior, or per-game behavior were patched.
 

@@ -1,4 +1,5 @@
-# CipherNES STARTUP063 | Physically authenticated Vs. Castlevania archive has a stuck data line
+<a id="ciphernes-startup063--physically-authenticated-vs-castlevania-archive-has-a-stuck-data-line"></a>
+# Physically authenticated Vs. Castlevania archive has a stuck data line
 
 **10,079 verified startup titles/equivalents, 620 proven defective, 84 unresolved** (82 inconclusive, 2 graphics, 0 loader).
 

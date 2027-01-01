@@ -1,4 +1,5 @@
-# CP137 — Targeted homebrew startup and CNROM investigation
+<a id="cp137--targeted-homebrew-startup-and-cnrom-investigation"></a>
+# Targeted homebrew startup and CNROM investigation
 
 Restored CP136 SHA-256 `2774dc46580316e57cbf4ab8db5d21a290ee58cb4534b12bed3cf29ecc052002`. Extracted only 16 NROM and six CNROM problem originals from cached mapper archives. No new ROM downloads or collection-wide hashing. Reused registered filename and size; independently checked two hashes only because their apparent contents disagree with their filenames. Both matched the register. Original bytes unchanged. No runtime hardware or profile changes.
 

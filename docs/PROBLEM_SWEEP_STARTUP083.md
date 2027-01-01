@@ -1,4 +1,5 @@
-# STARTUP083: Time Conquest graphics failure and three controlled leads
+<a id="startup083-time-conquest-graphics-failure-and-three-controlled-leads"></a>
+# Time Conquest graphics failure and three controlled leads
 
 **No new default startup passes.** Time Conquest changed from inconclusive to graphics failure. In three strict runs, across automatic/zeroed cold RAM, both loaders and a neutral versus repeated Start/A comparison, no readable opening or menu was produced by frame 3,000. The program itself contains its opening story and quest-menu text, and an isolated nonstandard video-port experiment reproduced the opening words. That distinguishes wrong rendering from an intentionally sparse scene; it does not identify a damaged cartridge or prove what a physical NES displays.
 

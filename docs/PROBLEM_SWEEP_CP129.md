@@ -1,4 +1,5 @@
-# CP129 — legacy JF/GxROM conversion latch
+<a id="cp129--legacy-jfgxrom-conversion-latch"></a>
+# Legacy JF/GxROM conversion latch
 
 Five original Bio Senshi Dan (J) mapper-66 archival variants M0066-000004 through M0066-000008 move from INCONCLUSIVE to PASS. Original bytes, hashes and dump labels are retained. Canonical mapper-140 original M0140-000001 is the reference, not a replacement image.
 

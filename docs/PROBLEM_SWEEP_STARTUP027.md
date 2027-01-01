@@ -1,4 +1,5 @@
-# CipherNES STARTUP027 | physical program chip verification
+<a id="ciphernes-startup027--physical-program-chip-verification"></a>
+# Physical program chip verification
 
 **10,070 genuine starts; 495 proven defective exact images; 218 open** (208 inconclusive, nine graphics failures, one loader). No executable source changed. The exact 147/147 AccuracyCoin run and full native qualification from STARTUP024 remain attached.
 

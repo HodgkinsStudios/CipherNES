@@ -1,4 +1,5 @@
-# CipherNES STARTUP012: two proven mapper-193 container defects
+<a id="ciphernes-startup012-two-proven-mapper-193-container-defects"></a>
+# Two proven mapper-193 container defects
 
 The emulator and tests are unchanged. AccuracyCoin 147/147 and 118/118 ROM-free regressions remain carried from the independently verified identical engine, not newly measured in this source/doc-only pass.
 

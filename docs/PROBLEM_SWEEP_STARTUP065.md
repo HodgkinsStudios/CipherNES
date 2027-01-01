@@ -1,4 +1,5 @@
-# CipherNES STARTUP065 | Titanic authentic title and playable opening recovered; two omitted-trainer archives proved defective
+<a id="ciphernes-startup065--titanic-authentic-title-and-playable-opening-recovered-two-omitted-trainer-archives-proved-defective"></a>
+# Titanic authentic title and playable opening recovered; two omitted-trainer archives proved defective
 
 **10,080 verified startup titles/equivalents, 623 proven defective, 80 unresolved** (78 inconclusive, 2 graphics, 0 loader). 79 actionable and 1 explicitly user-deferred.
 

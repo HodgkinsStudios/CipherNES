@@ -1,4 +1,5 @@
-# CipherNES STARTUP070 | Verified the compact Crazy Climber variant by exact repeated-bank reconstruction
+<a id="ciphernes-startup070--verified-the-compact-crazy-climber-variant-by-exact-repeated-bank-reconstruction"></a>
+# Verified the compact Crazy Climber variant by exact repeated-bank reconstruction
 
 **10,084 verified startup titles/equivalents, 625 proven defective, 74 unresolved** (72 inconclusive, 2 graphics, 0 loader). 73 actionable and 1 explicitly user-deferred.
 

@@ -61,7 +61,8 @@ Clean Linux x86-64 build; 34/34 ROM-free executables, Family BASIC SDL 29/29 in 
 - [ ] Verify installation package checksum and launcher on supported Linux
   distributions. Do not retag or publish until approved.
 
-## UI032 follow-up hardware acceptance
+<a id="ui032-follow-up-hardware-acceptance"></a>
+## Follow-up hardware acceptance
 
 - [ ] Home with no image: Return to game and missing Game Genie are disabled; Escape stays on Home.
 - [ ] Open two owned images, then reopen the first (including ZIP alias); recent history shows each payload once, newest first.

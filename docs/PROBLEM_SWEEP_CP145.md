@@ -1,4 +1,5 @@
-# CP145 — FFE trainer and 2M PRG geometry corrections
+<a id="cp145--ffe-trainer-and-2m-prg-geometry-corrections"></a>
+# FFE trainer and 2M PRG geometry corrections
 
 Verified parent CP144 full source SHA-256 `9b0cd00c2bbff1397097150b8900aa8fd599523236b584e78425795f39181df7` and accompanying documentation archive SHA-256 `9987e39da9cc5f310fdcebf505d0915c71644a074ec636db78cff8ebf69c10ce` after archive retrieval; both ZIP integrity checks passed. Restored only CP144. Downloaded two bounded mapper archives (17: 5,103,637 bytes; 6: 5,882,893 bytes). Selected 17 unresolved mapper-17 images and three passing mapper-17 controls, plus one mapper-6 reference; six LOAD_FAIL and four BAD_ROM records in the mapper-17 group were not extracted or retested. Original registered identities reused; fresh full SHA checks only for two changed originals. No collection-wide hashing.
 

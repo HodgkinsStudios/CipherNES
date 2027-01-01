@@ -1,4 +1,5 @@
-# CipherNES STARTUP067 | Proved the complete Jovial Race archive has an incompatible declared startup envelope
+<a id="ciphernes-startup067--proved-the-complete-jovial-race-archive-has-an-incompatible-declared-startup-envelope"></a>
+# Proved the complete Jovial Race archive has an incompatible declared startup envelope
 
 **10,080 verified startup titles/equivalents, 625 proven defective, 78 unresolved** (76 inconclusive, 2 graphics, 0 loader). 77 actionable and 1 explicitly user-deferred.
 

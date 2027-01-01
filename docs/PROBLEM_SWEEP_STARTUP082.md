@@ -1,4 +1,5 @@
-# STARTUP082: optional legacy rendering for Matrixz Chess 0.0
+<a id="startup082-optional-legacy-rendering-for-matrixz-chess-00"></a>
+# Optional legacy rendering for Matrixz Chess 0.0
 
 The strict NES result remains **hardware-incompatible**, as explained in [STARTUP081](PROBLEM_SWEEP_STARTUP081.md). For the exact original, Preferences → Advanced → Compatibility Mode now restores the readable title and, after Start, the stone chessboard with recognizable pieces. It is **off by default**. No game data or forced screen bitmap is substituted. The one-image exception separates CPU video writes from scrolling, and sets the initial Bandai CHR register mapping to contiguous banks. On entry or reset the profile also supplies fresh sprite RAM, preventing old sprites from another game appearing over the title. State restores preserve saved sprites. The guest continues to program its mapper normally.
 

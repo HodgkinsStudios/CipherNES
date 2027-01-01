@@ -1,4 +1,5 @@
-# CP124 — CHR RAM and legacy mapper 34 conversions
+<a id="cp124--chr-ram-and-legacy-mapper-34-conversions"></a>
+# CHR RAM and legacy mapper 34 conversions
 
 GTROM (mapper 111) uses two ordinary 8 KiB CHR RAM banks, with both register windows and open-bus read-triggered latching; debugger peeks do not mutate the latch. Mapper 160 and the JY 90/209/211 family now address ordinary CHR RAM for the no-CHR-ROM fallback. Mixed memory paths are unchanged. Synthetic tests exercise cartridge routing, register windows, banking, save states and CHR-ROM controls. GTROM flash programming and physical hardware checks remain outside this pass.
 

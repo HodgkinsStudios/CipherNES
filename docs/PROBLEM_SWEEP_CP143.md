@@ -1,4 +1,5 @@
-# CP143 — Legacy Vs. console metadata corrections
+<a id="cp143--legacy-vs-console-metadata-corrections"></a>
+# Legacy Vs. console metadata corrections
 
 CP142 source (`d50a64a15fd13424851670def4e21ca58f9ca8dccc4e16ddbf2bc52d8bfd8278`) independently verified from downloaded bytes and both ZIP CRC checks passed. Restored only that source. Downloaded only the 455,518-byte mapper-99 archive; extracted 13 unresolved originals and three exact same-title passing controls. Targeted original hashes agree with the existing register; no collection-wide hash/download. No ROM bytes or raw captures included in this checkpoint.
 

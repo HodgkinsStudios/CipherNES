@@ -1,4 +1,5 @@
-# CP146 — FFE inverted UNROM initial latch configuration
+<a id="cp146--ffe-inverted-unrom-initial-latch-configuration"></a>
+# FFE inverted UNROM initial latch configuration
 
 Restored only CP145 after archive retrieval, independent source SHA-256 `7266bf78aafd4e0599fb49f1052dd245e9aa4205ecfb4eef797d6e01d13496ae`, accompanying documentation archive SHA-256 `4b791b573e1196f962332c8e01542dee4d89a720288c7c1177fb2e516a4bb75a` and ZIP CRC verification. Reused cached mapper 6 archive; selected 12 graphics-fail/inconclusive originals, with two same-title passing controls extracted from the small mapper 23 and 97 archives (1,750,328 and 108,266 bytes respectively). No collection-wide download or hashing; original SHA rechecked only for newly profiled identity.
 

@@ -1,4 +1,5 @@
-# CipherNES STARTUP057 | Two exact defects: malformed Sky Shark archive envelope and erased MMC3 startup vectors
+<a id="ciphernes-startup057--two-exact-defects-malformed-sky-shark-archive-envelope-and-erased-mmc3-startup-vectors"></a>
+# Two exact defects: malformed Sky Shark archive envelope and erased MMC3 startup vectors
 
 **10,079 verified startup titles/equivalents, 616 proven defective, 88 unresolved** (85 inconclusive, 3 graphics, 0 loader).
 

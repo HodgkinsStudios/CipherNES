@@ -1,4 +1,5 @@
-# STARTUP094: Capcom music player on PAL timing
+<a id="startup094-capcom-music-player-on-pal-timing"></a>
+# Capcom music player on PAL timing
 
 Strict regional startup PASS using the existing PAL region selected before opening. The exact unedited image displays the interactive 1943: The Battle of Midway music player and animated visualization. Its label pixels match the other supplied Capcom OST build at 15 checkpoints; controller input changes the emitted music. Normal file and anonymously named memory loads produce identical video and audio through 3,000 PAL frames. The desktop playfield agrees under two filenames. Default NTSC and Dendy remain visually blank in the tested route. This is a music program, not 30 playable games; similar-looking partial-height lettering is present in the comparison program too. No emulator change or compatibility-mode profile.
 

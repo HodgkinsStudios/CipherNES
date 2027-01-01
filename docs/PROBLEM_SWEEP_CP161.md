@@ -1,4 +1,5 @@
-# CP161 — Copier metadata, long-intro verification and CHR damage isolation
+<a id="cp161--copier-metadata-long-intro-verification-and-chr-damage-isolation"></a>
+# Copier metadata, long-intro verification and CHR damage isolation
 
 Base: CP160 full source SHA-256 `f22f3a7bfd5da706df1ef06d3796f70907e3df7b7334df0657b455998c71c88d`. Local development only; published v0.3.4 and GitHub main unchanged. 55 graphics failures at entry; 19 resolved, 36 remain. The 115 load failures and 628 inconclusive identities were not reclassified.
 

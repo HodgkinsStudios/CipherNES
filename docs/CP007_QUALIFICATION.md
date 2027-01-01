@@ -1,6 +1,7 @@
-# CP007 private working qualification
+<a id="cp007-private-working-qualification"></a>
+# Core and expanded startup qualification
 
-Published v0.4.1 remains unchanged. CP007 qualifies 549/665 expanded follow-ups (397 additional strict startup PASS, eight proven BAD, 144 strict HWI). 116 remain open (109 ordinary, seven specialized). Seven oversized original identities remain UNVERIFIED. Full register 15,903: 14,944 PASS, 641 BAD, 162 HWI, 130 INCONCLUSIVE, 12 GRAPHICS_FAIL, seven LOAD_FAIL, seven UNVERIFIED; 147 exact default-off profiles and 243 mapper paths.
+The v0.4.1 development qualification covers 549/665 expanded follow-ups (397 additional strict startup PASS, eight proven BAD, 144 strict HWI). 116 remain open (109 ordinary, seven specialized). Seven oversized original identities remain UNVERIFIED. Full register 15,903: 14,944 PASS, 641 BAD, 162 HWI, 130 INCONCLUSIVE, 12 GRAPHICS_FAIL, seven LOAD_FAIL, seven UNVERIFIED; 147 exact default-off profiles and 243 mapper paths.
 
 - Kap3Del4: actual 540-frame repeat and independent aligned 530/530 guest trajectory states, two-sprite motion; small raster and phase residual. Strict startup-equivalent only.
 - Joystick Demo: actual dense neutral and all eight button paths, 549/549 paired samples and independently readable original labels. Contrast/palette difference; strict startup-equivalent only.

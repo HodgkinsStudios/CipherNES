@@ -1,4 +1,5 @@
-# STARTUP103: The homebrew shooter’s missing player is now a verified graphics failure
+<a id="startup103-the-homebrew-shooters-missing-player-is-now-a-verified-graphics-failure"></a>
+# The homebrew shooter’s missing player is now a verified graphics failure
 
 **One change in the compatibility ledger, no new passes.** Crap Demo Shooter by Jandar used to be inconclusive because its control input changed sprite memory without identifying anything the player could actually see. On the default emulator it still produces a flat gray screen with or without input. Normal file and anonymous memory loading matched across 14 captures; the SDL desktop game viewport was also uniformly gray at frame 290.
 

@@ -1,4 +1,5 @@
-# CP154 — 30-second passive inconclusive sweep, batch 2
+<a id="cp154--30-second-passive-inconclusive-sweep-batch-2"></a>
+# 30-second passive inconclusive sweep, batch 2
 
 Parent CP153 source SHA-256 `9ae1c90baa1fb55fcb4c45f178d878ad6a4f3fd7b77dca876b26b48ba5bd16c1`, verified against the recorded checksum and ZIP CRC. The batch size increased to 100; no emulator-core modifications. Fresh native headless probe compiled with g++ GNU C++17 -O3 -DNDEBUG for core objects. Actual runner: `tests/run_passive_startup_sweep.py` with --count 100 --jobs 4 --timeout 180. Extracted originals from mapper 0 and 2 archives (2,954 files combined); 189 eligible original SHA-256 identities not in CP153. Selected 100, prioritizing filenames without obvious special-configuration markers (arcade, demos, FFE/FDS conversions, multicarts, cheat firmware), then unflagged dump labels and stable ID. 78 mapper 0, 22 mapper 2; 35 unflagged, 58 bad-only, 5 overdump-only, 2 both. Selection was not random and filename heuristics do not certify hardware type. Each original hash checked before and after execution; CP153 hashes excluded.
 

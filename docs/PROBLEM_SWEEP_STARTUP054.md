@@ -1,4 +1,5 @@
-# CipherNES STARTUP054 | Five ordinary archive defects proved through independent program and board controls
+<a id="ciphernes-startup054--five-ordinary-archive-defects-proved-through-independent-program-and-board-controls"></a>
+# Five ordinary archive defects proved through independent program and board controls
 
 **10,079 verified startup titles/equivalents, 605 proven defective, 99 unresolved** (96 inconclusive, 3 graphics, 0 loader).
 

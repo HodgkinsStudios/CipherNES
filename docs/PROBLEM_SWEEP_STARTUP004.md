@@ -1,4 +1,5 @@
-# CipherNES STARTUP004 — Mechanized Attack startup verification
+<a id="ciphernes-startup004--mechanized-attack-startup-verification"></a>
+# Mechanized Attack startup verification
 
 The exact Mechanized Attack [b5] image presents the complete readable Mechanized Attack logo, Start/trigger prompt and credits from cold boot. Across nine no-input frame samples, the original differs from the verified retail control by only 21 of 61,440 native pixels each frame. A regular Start press at frames 301–305 advances both copies to the real “Advance to the next stage!” screen by frame 360. No-input remains on the title, and all matched later samples differ by only 12 pixels. This validates a startup PASS despite the small remaining CHR art differences and does not claim light-gun playthrough, complete art fidelity, or repair of the stored graphics. [Exact inputs and frame hashes](STARTUP004_MECHANIZED_EVIDENCE.json).
 

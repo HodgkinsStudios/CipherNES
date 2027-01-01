@@ -1,4 +1,5 @@
-# STARTUP090: Three Bung Game Doctor disks recovered losslessly
+<a id="startup090-three-bung-game-doctor-disks-recovered-losslessly"></a>
+# Three Bung Game Doctor disks recovered losslessly
 
 The old mapper-0 containers placed a 640-byte RAM program ahead of the 384 KiB disk data. All original program/data and RAM program bytes were retained and the catalogued layout, board, and load/entry addresses restored at load time. An exact original header, length and complete-file SHA-256 is required. No guest byte, instruction or timing was changed. This is ordinary documented hardware, not opt-in Compatibility Mode.
 

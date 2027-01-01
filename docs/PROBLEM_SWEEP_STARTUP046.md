@@ -1,4 +1,5 @@
-# CipherNES STARTUP046 | two exact zero-geometry cartridge archives proven defective
+<a id="ciphernes-startup046--two-exact-zero-geometry-cartridge-archives-proven-defective"></a>
+# Two exact zero-geometry cartridge archives proven defective
 
 **10,077 verified startup titles/equivalents, 567 proven defective, 139 unresolved** (136 inconclusive, 3 graphics, 0 loader).
 

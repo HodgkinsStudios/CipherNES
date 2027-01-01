@@ -1,4 +1,5 @@
-# CipherNES STARTUP056 | Seven exact archive defects isolated in fixed program windows, missing startup setup and lost graphics data
+<a id="ciphernes-startup056--seven-exact-archive-defects-isolated-in-fixed-program-windows-missing-startup-setup-and-lost-graphics-data"></a>
+# Seven exact archive defects isolated in fixed program windows, missing startup setup and lost graphics data
 
 **10,079 verified startup titles/equivalents, 614 proven defective, 90 unresolved** (87 inconclusive, 3 graphics, 0 loader).
 

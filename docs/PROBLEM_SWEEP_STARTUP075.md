@@ -1,4 +1,5 @@
-# CipherNES STARTUP075 | Qualified two real startup outcomes and identified two reproducible graphics failures
+<a id="ciphernes-startup075--qualified-two-real-startup-outcomes-and-identified-two-reproducible-graphics-failures"></a>
+# Qualified two real startup outcomes and identified two reproducible graphics failures
 
 **10,089 verified startup titles/equivalents, 625 proven defective, 69 unresolved** (64 inconclusive, 5 graphics, 0 loader). 68 actionable and 1 explicitly user-deferred.
 

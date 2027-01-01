@@ -1,4 +1,5 @@
-# CP155 — Partial full-list 30-second passive sweep
+<a id="cp155--partial-full-list-30-second-passive-sweep"></a>
+# Partial full-list 30-second passive sweep
 
 Baseline CP154 archive SHA-256 `20e214968cfb7464d24586e52b6eb40ec1604733f785edc76ee867e5dee0f9cb` matched the downloaded source and recorded checksum. Fresh unchanged native core/probe compiled using GNU C++17 -O3 -DNDEBUG, no LTO. Probe SHA-256 `8d8117829b15cd1efe8d235eb3172d6b82c5c61ca10cc0333cbda959081bd8c0`. The target scope comprised all 514 remaining originals; **partial completion only**.
 

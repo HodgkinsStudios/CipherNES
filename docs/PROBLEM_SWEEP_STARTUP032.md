@@ -1,4 +1,5 @@
-# CipherNES STARTUP032 | serial MMC1 archival profile and exact program defects
+<a id="ciphernes-startup032--serial-mmc1-archival-profile-and-exact-program-defects"></a>
+# Serial MMC1 archival profile and exact program defects
 
 **10,073 verified titles or equivalents, 525 proven defective, 185 unresolved** (175 inconclusive, nine graphics, one loader). AccuracyCoin **147/147, zero skipped**, the full 124 assertion suites, and all 18 native frontend checks passed for this source. The only runtime-facing change is one exact-image descriptor in the existing archival metadata catalog.
 

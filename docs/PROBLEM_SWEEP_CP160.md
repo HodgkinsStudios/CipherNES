@@ -1,4 +1,5 @@
-# CP160 — Whole-cartridge graphics recovery and verified missing data
+<a id="cp160--whole-cartridge-graphics-recovery-and-verified-missing-data"></a>
+# Whole-cartridge graphics recovery and verified missing data
 
 Base: verified CP159 source SHA-256 `bf004b45c74b34a6922a04d11a1612cede4048cbac8e0d2900c57324af40d1b4` plus the verified production v0.3.4 source commit `53d6b9eace31bdca95c66eda672540e2c2d09d27`. All 655 published Git blob identities were reconstructed from the archive and release changes; prior release was not modified. This is a local development checkpoint with version 0.3.4, core API 24 and state format 28. No public repository update.
 

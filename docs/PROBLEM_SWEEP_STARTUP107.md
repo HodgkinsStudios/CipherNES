@@ -1,4 +1,5 @@
-# STARTUP107 — independently documented ordinary mapper-245 F003 wiring and remaining ROM research
+<a id="startup107--independently-documented-ordinary-mapper-245-f003-wiring-and-remaining-rom-research"></a>
+# Independently documented ordinary mapper-245 F003 wiring and remaining ROM research
 
 Continuation of the hardware investigation from STARTUP106. The full 29-active work queue was reviewed against new documentary sources. This pass makes a verified ordinary cartridge accuracy correction; it does not claim a new booting ROM, a gameplay pass, bad-dump classification or an opt-in exception. No device emulation, held case, or deferred item was reopened.
 

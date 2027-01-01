@@ -35,7 +35,7 @@ The ordinary portable O3 build and default portable O3/LTO build both compiled. 
 | AccuracyCoin (NTSC), strict / enabled-but-unlisted | 147/147 / 147/147 |
 | Source and compatibility register consistency | PASS |
 
-Both production AccuracyCoin runs, and both non-LTO runs, produced the CP007 canonical framebuffer SHA-256 `ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f` and matching RAM SHA-256 `41a199cf8d412de309abaef875f64ea00f1c65a551b235c64673d600f23fd50e`. The underlying CP007 core sources were unchanged by the initial TAS import. Its 181 native regression results are carried forward rather than a new native-suite run. The firmware-dependent Game Genie frontend test was skipped (no accepted firmware supplied); physical desktop and cross-emulator commercial movie synchronization were not verified in this pass.
+Both production AccuracyCoin runs, and both non-LTO runs, produced the canonical framebuffer SHA-256 `ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f` and matching RAM SHA-256 `41a199cf8d412de309abaef875f64ea00f1c65a551b235c64673d600f23fd50e`. The underlying qualified core sources were unchanged by the initial TAS import. Its 181 native regression results are carried forward rather than a new native-suite run. The firmware-dependent Game Genie frontend test was skipped (no accepted firmware supplied); physical desktop and cross-emulator commercial movie synchronization were not verified in this pass.
 
 ### FM2 synchronization regression (v0.4.1 development)
 

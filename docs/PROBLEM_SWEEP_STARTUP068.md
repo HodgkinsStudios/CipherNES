@@ -1,4 +1,5 @@
-# CipherNES STARTUP068 | Recovered the authentic Pyramid startup from a verified complete archival wrapper
+<a id="ciphernes-startup068--recovered-the-authentic-pyramid-startup-from-a-verified-complete-archival-wrapper"></a>
+# Recovered the authentic Pyramid startup from a verified complete archival wrapper
 
 **10,081 verified startup titles/equivalents, 625 proven defective, 77 unresolved** (75 inconclusive, 2 graphics, 0 loader). 76 actionable and 1 explicitly user-deferred.
 

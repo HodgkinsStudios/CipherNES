@@ -1,4 +1,5 @@
-# CP153 — 30-second passive inconclusive sweep, batch 1
+<a id="cp153--30-second-passive-inconclusive-sweep-batch-1"></a>
+# 30-second passive inconclusive sweep, batch 1
 
 Parent CP152 source SHA-256 `94b78a2ef5f71ee4fdcd42e46888ed6cae5c046cac4398bf8df1ff83f9146880`; extracted core identical to prior verified CP152 build source. Native headless probe linked against CP152 core objects (no emulator core edits). The protocol selected 30 inconclusive originals per batch, with 30 emulated seconds per image and documented compatibility outcomes. Selection: 69 eligible originals available in previously extracted mapper archives; prioritize no bad/overdump label, then stable ID. 27 unflagged, 3 bad-dump-labelled; not a representative random sample. Each selected original was independently SHA-256 matched and checked again after execution.
 

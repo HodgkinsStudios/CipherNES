@@ -1,4 +1,5 @@
-# CipherNES STARTUP055 | Archived NESmas and Swedish Rush’n Attack defects isolated against genuine releases
+<a id="ciphernes-startup055--archived-nesmas-and-swedish-rushn-attack-defects-isolated-against-genuine-releases"></a>
+# Archived NESmas and Swedish Rush’n Attack defects isolated against genuine releases
 
 **10,079 verified startup titles/equivalents, 607 proven defective, 97 unresolved** (94 inconclusive, 3 graphics, 0 loader).
 

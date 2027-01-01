@@ -1,4 +1,5 @@
-# CipherNES STARTUP003 — German Popeye reset-path damage
+<a id="ciphernes-startup003--german-popeye-reset-path-damage"></a>
+# German Popeye reset-path damage
 
 The two exact German Popeye variants listed in [the evidence](STARTUP003_POPEYE_DAMAGE.json) remain blank with ordinary input. Their complete 16 KiB program and 8 KiB graphics payloads are identical to each other; the second has different archival header/tail bytes. Graphics match the verified English control byte-for-byte.
 

@@ -1,4 +1,5 @@
-# CipherNES STARTUP079 | Identify a complete mislabeled Dragon Buster II dump without changing emulation
+<a id="ciphernes-startup079--identify-a-complete-mislabeled-dragon-buster-ii-dump-without-changing-emulation"></a>
+# Identify a complete mislabeled Dragon Buster II dump without changing emulation
 
 **10,089 verified startup titles/equivalents, 629 proven defective, 2 hardware-incompatible, 63 unresolved** (56 inconclusive, 7 graphics, 0 loader). 62 actionable and 1 explicitly user-deferred.
 

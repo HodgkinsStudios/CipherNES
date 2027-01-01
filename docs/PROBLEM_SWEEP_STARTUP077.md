@@ -1,4 +1,5 @@
-# CipherNES STARTUP077 | Distinguish two original-hardware-incompatible demos without changing strict emulation
+<a id="ciphernes-startup077--distinguish-two-original-hardware-incompatible-demos-without-changing-strict-emulation"></a>
+# Distinguish two original-hardware-incompatible demos without changing strict emulation
 
 **10,089 verified startup titles/equivalents, 628 proven defective, 2 hardware-incompatible, 64 unresolved** (57 inconclusive, 7 graphics, 0 loader). 63 actionable and 1 explicitly user-deferred.
 

@@ -1,4 +1,5 @@
-# CP128 — Independent [p2] NROM archival mirroring corrections
+<a id="cp128--independent-p2-nrom-archival-mirroring-corrections"></a>
+# Independent [p2] NROM archival mirroring corrections
 
 Two exact SHA-256 header profiles change only iNES flag 6 bit 0 in memory (horizontal to vertical mirroring). No original PRG/CHR data, file names, or hashes are modified. The profiles are archival metadata corrections supported by independent A/B replay, not new physical mapper implementations or game-specific PPU behavior.
 

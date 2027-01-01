@@ -59,7 +59,7 @@ Historical optimized Linux executable SHA-256 `35ff56e931a7b660e6fec1babea2cddd8
 
 Portable O2 frontend test harnesses with identical core object bytes, same host/CPU affinity and SDL dummy video/audio. Each sample measured 360 genuine intervals after 30 warmup intervals. Normal/Play/Record used the same generated neutral/polling cartridge and render-frame boundary. The separately supplied FM2 used its original input route and CPU-aligned vblank timing. Every trial executed and presented all 360 measured rows. Audio generation and host audio queue were enabled; output was not recorded. “Late” means an interval over 110% of one nominal frame, not a skipped guest frame. Raw receipts retain full CPU occupancy and p50/p95/p99 measurements; these tables show medians of runs.
 
-**Stage 1 — original simplified CP003 versus fixed 15 Hz cached editor.** Some native compilation was running concurrently, so these timings show a variable-load host.
+**Stage 1 — original simplified Studio versus fixed 15 Hz cached editor.** Some native compilation was running concurrently, so these timings show a variable-load host.
 
 | Mode | Pairs | Median FPS before → after | Final interval p50/p95/p99 (ms) | Final emulation work p50/p95/p99 (ms) | Render p95 before, after (ms) | Late intervals before, after |
 |---|---:|---:|---:|---:|---:|---:|
@@ -77,7 +77,7 @@ Portable O2 frontend test harnesses with identical core object bytes, same host/
 | fm2 | 3 | 56.21 → 59.99 | 16.57/22.66/48.74 | 10.58/17.79/30.03 | 25.16, 5.02 | 95, 48 |
 
 
-**Stage 3 — direct CP003 versus final promoted build.** Same harness, pinning and fixtures, after independent qualification. This includes repeated actual record and normal-mode comparison, and direct paired play/FM2 confirmation. A single confirming pair is reported where shown, not a three-pair median.
+**Stage 3 — direct simplified Studio versus final promoted build.** Same harness, pinning and fixtures, after independent qualification. This includes repeated actual record and normal-mode comparison, and direct paired play/FM2 confirmation. A single confirming pair is reported where shown, not a three-pair median.
 
 | Mode | Pairs | Median FPS before → after | Final interval p50/p95/p99 (ms) | Final emulation work p50/p95/p99 (ms) | Render p95 before, after (ms) | Late intervals before, after |
 |---|---:|---:|---:|---:|---:|---:|
@@ -95,7 +95,8 @@ The final executable passed 38/38 real SDL Studio checks. The active-render test
 
 Reproduce the timing benchmark with `python3 tests/benchmark_tas_transport.py /path/to/CP003 /path/to/matching/non-LTO/core-objects --output pairs.json`; optionally provide matching cartridge and movie inputs via `--rom` and `--movie`. The harness instruments a temporary copy of the actual production event loop. It never rewrites the original source tree or adds performance shortcuts to the shipping binary.
 
-## Historical CP003 simplified Studio qualification
+<a id="historical-cp003-simplified-studio-qualification"></a>
+## Historical simplified Studio qualification
 
 The Linux x86-64 portable O3/LTO binary is SHA-256 `d2e9c0ddcf99aba1bf5ec55f5c7227e413ac7cc6e942172364b140c189720d97` (0.4.1 development). No version bump or public release.
 

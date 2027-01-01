@@ -1,4 +1,5 @@
-# STARTUP095: Mixed Booby Kids archive
+<a id="startup095-mixed-booby-kids-archive"></a>
+# Mixed Booby Kids archive
 
 Confirmed misassembled wrong-title dump, not a judgment based on its [b4] label. The declared 128 KiB program is one unrelated 32 KiB program repeated three times plus the exact 32 KiB graphics chip of Tui Dao Hu Mahjong (JY043). The graphics area repeats that chip then contains 32 KiB byte-identical to the supplied Japanese Gun Nac cartridge. Both independently catalogued Booby Kids programs (Japanese retail and FFE F2020) show the same title in CipherNES; the unchanged archive is one color in normal file and memory runs through frame 3,000. A diagnostic using only its own trainer, repeated program and Mahjong graphics displays a mahjong scene with tiles, a table and the scoring interface. This image cannot represent either known Booby Kids dump. No replacement ROM, emulator change or new gameplay PASS; whether a complete alternate mahjong program could be restored is outside this finding.
 

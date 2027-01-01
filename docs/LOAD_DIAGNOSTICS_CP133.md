@@ -1,4 +1,5 @@
-# CP133 — Structured cartridge load diagnostics and complete failure audit
+<a id="cp133--structured-cartridge-load-diagnostics-and-complete-failure-audit"></a>
+# Structured cartridge load diagnostics and complete failure audit
 
 Parent CP132 SHA-256 `a6f052a191b0a6f1ff62b678702289e303c9a564f5cbf7aa28b40bb1bf08a2f1` verified against the recorded checksum. The audit was repeated from the verified CP132 baseline with reimplemented diagnostics and the available ROM archives. Version 1.3.2, API 24 (additive functions only), and save-state format 28 retained.
 

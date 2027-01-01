@@ -1,4 +1,5 @@
-# CipherNES STARTUP037 | exact Magic Card profile and text-mode archive defect
+<a id="ciphernes-startup037--exact-magic-card-profile-and-text-mode-archive-defect"></a>
+# Exact Magic Card profile and text-mode archive defect
 
 **10,075 verified starts or equivalents, 539 proven defective, 169 unresolved** (166 inconclusive, three graphics, zero loaders). Fresh AccuracyCoin 147/147, zero skipped; 124 assertion-enabled native suites and 18 SDL checks passed.
 

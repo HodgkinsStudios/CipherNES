@@ -1,4 +1,5 @@
-# CipherNES STARTUP060 | Stronger ordinary-hardware comparison for Magic Jewelry, Gryzor and Top Secret; remaining verdicts unchanged
+<a id="ciphernes-startup060--stronger-ordinary-hardware-comparison-for-magic-jewelry-gryzor-and-top-secret-remaining-verdicts-unchanged"></a>
+# Stronger ordinary-hardware comparison for Magic Jewelry, Gryzor and Top Secret; remaining verdicts unchanged
 
 **10,079 verified startup titles/equivalents, 618 proven defective, 86 unresolved** (83 inconclusive, 3 graphics, 0 loader).
 

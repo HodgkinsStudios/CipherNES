@@ -1,4 +1,5 @@
-# CP147 — Bank-aligned LOAD_FAIL investigation
+<a id="cp147--bank-aligned-load_fail-investigation"></a>
+# Bank-aligned LOAD_FAIL investigation
 
 Restored CP146 only. Local archive SHA-256 `45788e9e2227b2ebb32c553e8a6008992918b8e6afe1a309d24e1d26c9be83b4`, accompanying documentation archive SHA-256 `9a3c6a3bdd7c1e08d4dfa945a4b1cabaff76016c94912a85a178ec7997074b6d`; both match the previous independently verified checkpoint and pass ZIP CRC. No CP147 unfinished graphics adapter carried forward. Prior read-only LOAD_FAIL audit integrated with provenance in CP147_LOAD_FAIL_AUDIT.csv. Reused cached archives, retrieved mapper 1/2/4/11/19/70/90/91 only for required comparisons; verified mapper 1 and 4 split archive parts against recorded SHA-256. Selected 115 exact original identities (39 LOAD_FAIL, 73 PASS, 3 INCONCLUSIVE) and verified SHA-256; no full collection retrieval or rehash. Fresh baseline and post loader results for all 115; 114 unchanged; one restored. 29 of the 30 bank-aligned deficits freshly investigated, the remaining Atlantis no Nazo result carried from the preceding read-only audit. 87 selected paired byte comparisons.
 

@@ -1,4 +1,5 @@
-# CP144 — Exact duplicated mapper-245 PRG geometry correction
+<a id="cp144--exact-duplicated-mapper-245-prg-geometry-correction"></a>
+# Exact duplicated mapper-245 PRG geometry correction
 
 Baseline CP143 source SHA-256 `9f5f736cfce054e782b0ce6221de732227d789f2493951b94af4890b56e9c8d8` independently verified after redownload; both ZIP integrity checks passed. Restored only CP143. Retrieved only the 2,947,858-byte mapper-245 archive; extracted seven problem originals and four nearby passing controls, each verified against the existing register.
 

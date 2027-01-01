@@ -1,4 +1,5 @@
-# CipherNES STARTUP026 | exact TV utility startup
+<a id="ciphernes-startup026--exact-tv-utility-startup"></a>
+# Exact TV utility startup
 
 **10,070 valid starts; 489 proven defects; 224 open** (214 inconclusive, nine graphics, one loader). Engine and Ubuntu frontend source remain byte-for-byte unchanged from qualified STARTUP024/025; exact 147/147 AccuracyCoin retained.
 

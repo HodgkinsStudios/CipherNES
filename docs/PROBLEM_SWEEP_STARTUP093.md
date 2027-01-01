@@ -1,4 +1,5 @@
-# STARTUP093: Small NROM cartridges
+<a id="startup093-small-nrom-cartridges"></a>
+# Small NROM cartridges
 
 Native NES 2.0 NROM file loading now accepts a physical 8 KiB PRG chip (exponent 13, multiplier 1) on standard mapper 0/submapper 0. CPU A13 and A14 are not decoded on those boards: the physical chip repeats four times over $8000–$FFFF. The loader reads the actual 8,192 program bytes and their following CHR data; its second 8 KiB internal view is a mirror, not data read from the file. Geometry is validated before mirroring. No title identification, firmware or cartridge bytes are patched.
 

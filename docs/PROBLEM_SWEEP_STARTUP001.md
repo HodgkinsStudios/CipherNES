@@ -1,4 +1,5 @@
-# CipherNES STARTUP001 — exact Mario 2001 truncation
+<a id="ciphernes-startup001--exact-mario-2001-truncation"></a>
+# Exact Mario 2001 truncation
 
 Baseline is the verified DIAG020 source archive with SHA-256 `435c8300f0480de2947dac96cbf6b44c6fa48bd38d019fbe4c8f27760b468acd`. Commercial and archival title-screen eligibility is separate from the diagnostic test-ROM register. Production emulator source is unchanged.
 

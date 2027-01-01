@@ -1,4 +1,5 @@
-# CP138 — Bandai EEPROM open-drain acknowledgment
+<a id="cp138--bandai-eeprom-open-drain-acknowledgment"></a>
+# Bandai EEPROM open-drain acknowledgment
 
 Parent CP137 SHA-256 `d8694ac2df30f4ffde9239f9d53afb3a0921c7731b9784b33f5516d78d4d8f1b` verified. Work locally; version 1.3.2/API 24/state 28 unchanged. Targeted 19 unresolved originals from cached mapper 15/16/34 archives, using registered filenames and sizes without collection-wide hashing. Baseline six 600-frame samples per image, isolated working directories. Diagnostic CPU write/PC summaries found a shared EEPROM acknowledgment loop in Rokudenashi Blues and SD Gundam Gaiden 2/3. The host drives SDA low on the ninth SCL clock then releases SDA via bit 7 of $800D while SCL remains high; the physical slave keeps SDA low during ACK. The previous code interpreted the host output change as STOP, abandoned the ACK and the game polled $7F00 D4 forever. The corrected code detects START/STOP only when the resolved open-drain SDA actually changes. Applies to both EEPROM types and Datach's shared chip implementation; no title-specific workaround or ROM modifications.
 

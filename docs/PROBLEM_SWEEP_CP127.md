@@ -1,4 +1,5 @@
-# CP127 — Exact payload audit and extended startup verification
+<a id="cp127--exact-payload-audit-and-extended-startup-verification"></a>
+# Exact payload audit and extended startup verification
 
 The read-only payload-sibling audit verifies original full SHA-256 identities and compares declared ordinary iNES PRG/CHR geometry, including trainer bytes. It found three candidate pairs among 3,016 available originals; see [audit CSV](PAYLOAD_SIBLING_AUDIT_CP127.csv). A declared-payload match is not itself proof of a working cartridge. The AV Poker candidate was not promoted: its passing sibling uses a different embedded full-cartridge payload, not merely its declared prefix.
 

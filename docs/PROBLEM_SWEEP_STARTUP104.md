@@ -1,4 +1,5 @@
-# STARTUP104: recognize the exact Super Chinese 2 L146 archival board
+<a id="startup104-recognize-the-exact-super-chinese-2-l146-archival-board"></a>
+# Recognize the exact Super Chinese 2 L146 archival board
 
 **The cartridge type is fixed; the game is not marked as working.** CipherNES previously treated the supplied wrapper as ordinary mapper 1. On normal file or in-memory loading it now selects the existing Bung Game Doctor board (mapper 561, submapper 1). The reported game remains INCONCLUSIVE. No ROM bytes, waveform data, machine code, RAM, IRQ state, or timing behavior are injected or changed, and there is no new Compatibility Mode profile.
 

@@ -1,4 +1,5 @@
-# CipherNES STARTUP025 — archived-image faults distinguished from emulator behavior
+<a id="ciphernes-startup025--archived-image-faults-distinguished-from-emulator-behavior"></a>
+# Archived-image faults distinguished from emulator behavior
 
 **10,069 genuine starts, 489 proven exact defects, 225 open** (215 inconclusive, 9 graphic failures, 1 loader failures). SHA-256 identities and status ledgers agree. No global mapper or rendering changes, no original file edits, no artificial compatibility hacks. The entire executable source is unchanged from qualified STARTUP024, including the exact 147/147 AccuracyCoin result.
 

@@ -1,4 +1,5 @@
-# CipherNES STARTUP029 | independent archived program/graphics layout
+<a id="ciphernes-startup029--independent-archived-programgraphics-layout"></a>
+# Independent archived program/graphics layout
 
 **10,071 verified starts, 499 proven defects, 213 open** (203 inconclusive, nine graphics, one loader). This evidence checkpoint does not change the production core. STARTUP028 remains the last full native qualification, with exact 147/147 AccuracyCoin and no skips.
 

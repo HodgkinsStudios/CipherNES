@@ -1,4 +1,5 @@
-# CipherNES STARTUP030 | exact board population and immutable sprite-zero defects
+<a id="ciphernes-startup030--exact-board-population-and-immutable-sprite-zero-defects"></a>
+# Exact board population and immutable sprite-zero defects
 
 **10,072 genuine starts; 513 proven defective exact images; 198 open** (188 inconclusive, nine graphics, one loader).
 

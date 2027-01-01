@@ -1,4 +1,5 @@
-# STARTUP105 — normal soft-reset startup: three Doraemon originals
+<a id="startup105--normal-soft-reset-startup-three-doraemon-originals"></a>
+# Normal soft-reset startup: three Doraemon originals
 
 **Scope:** The compatibility status and runtime machine code were unchanged in this investigation. These three original images remain INCONCLUSIVE in the cold-start register; this evidence records a distinct usable standard-reset route. This is not an optional compatibility workaround, a hardware-incompatible or BAD verdict, an automatic reset, or a proven complete playthrough.
 

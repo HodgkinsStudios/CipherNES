@@ -1,4 +1,5 @@
-# CipherNES STARTUP022 — two verified Super Magic Card starts
+<a id="ciphernes-startup022--two-verified-super-magic-card-starts"></a>
+# Two verified Super Magic Card starts
 
 **Parodius da! [hFFE][p1][b2]** and **Wing of Madoola [hFFE][t1]** now boot as exact unmodified originals through the ordinary loader. The only core-source change is two exact archive-metadata entries, each requiring full original-file SHA-256, a matching 16-byte legacy header and a matching complete file size. Both select existing documented FFE configurations. No filename recognition or special game behavior was added.
 

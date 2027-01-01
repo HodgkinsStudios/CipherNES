@@ -1,4 +1,5 @@
-# CipherNES STARTUP015: demonstrated graphics/board-geometry defects
+<a id="ciphernes-startup015-demonstrated-graphicsboard-geometry-defects"></a>
+# Demonstrated graphics/board-geometry defects
 
 The exact production and test sources remain byte-identical to STARTUP014. AccuracyCoin 147/147 and 119/119 native regressions are carried from that independently verified build and should not be described as freshly rerun for a ledger-only pass.
 

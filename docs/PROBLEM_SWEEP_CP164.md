@@ -1,4 +1,5 @@
-# CP164 — Extended startups and exact board/archival profiles
+<a id="cp164--extended-startups-and-exact-boardarchival-profiles"></a>
+# Extended startups and exact board/archival profiles
 
 Completed December 17, 2026. Local development after published v0.3.4; 554 inconclusive originals reduced to 527 (26 scoped startup passes plus one demonstrated graphics failure). No additional BAD_ROM determinations. Overall 9,896 / 10,783 (91.77%); excluding 215 independently proven defective originals, 9,896 / 10,568 (93.64%).
 

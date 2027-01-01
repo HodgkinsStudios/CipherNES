@@ -1,4 +1,5 @@
-# STARTUP084: Darkseed reaches its opening scene
+<a id="startup084-darkseed-reaches-its-opening-scene"></a>
+# Darkseed reaches its opening scene
 
 Darkseed (Unl), M0034-000004, now reaches the opening illustration, the avatar's bedroom and an interactive Chinese dialogue menu under normal emulation. Its legacy header says mapper 34, but [FCEUmm's independent cartridge table](https://github.com/libretro/libretro-fceumm/blob/master/src/ines-correct.h) identifies this exact complete program payload as mapper 241 (CRC32 `11611E89`). We identify the original file by full SHA-256 and use the existing board implementation. We do not patch the game, apply a title-specific timing exception, or assume this board applies to other Dark Seed editions.
 

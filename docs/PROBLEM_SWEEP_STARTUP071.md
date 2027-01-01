@@ -1,4 +1,5 @@
-# CipherNES STARTUP071 | Verified the authored one-shot audio-only demo startup
+<a id="ciphernes-startup071--verified-the-authored-one-shot-audio-only-demo-startup"></a>
+# Verified the authored one-shot audio-only demo startup
 
 **10,085 verified startup titles/equivalents, 625 proven defective, 73 unresolved** (71 inconclusive, 2 graphics, 0 loader). 72 actionable and 1 explicitly user-deferred.
 

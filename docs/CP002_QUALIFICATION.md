@@ -1,4 +1,5 @@
-# CP002 private working qualification
+<a id="cp002-private-working-qualification"></a>
+# PAL and monochrome startup qualification
 
 Published source baseline: v0.4.1 commit `640e648f95d6a174cdfb4b6eca548f7ed014b49a`. No public source/tag/release change.
 

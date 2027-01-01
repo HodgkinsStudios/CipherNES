@@ -1,4 +1,5 @@
-# CipherNES STARTUP007: four original demo presentations and six fixed-vector defects
+<a id="ciphernes-startup007-four-original-demo-presentations-and-six-fixed-vector-defects"></a>
+# Four original demo presentations and six fixed-vector defects
 
 Production core, frontend, and existing suite sources are unchanged from independently verified STARTUP003. The 147/147 AccuracyCoin and 118/118 ROM-free baseline carry forward; the complete suites were not re-executed here.
 

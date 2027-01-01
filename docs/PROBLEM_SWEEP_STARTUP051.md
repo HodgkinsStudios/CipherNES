@@ -1,4 +1,5 @@
-# CipherNES STARTUP051 | 8 ordinary cartridge or archive defects proved with independent hardware-layout evidence
+<a id="ciphernes-startup051--8-ordinary-cartridge-or-archive-defects-proved-with-independent-hardware-layout-evidence"></a>
+# 8 ordinary cartridge or archive defects proved with independent hardware-layout evidence
 
 **10,079 verified startup titles/equivalents, 593 proven defective, 111 unresolved** (108 inconclusive, 3 graphics, 0 loader).
 

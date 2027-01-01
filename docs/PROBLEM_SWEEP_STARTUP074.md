@@ -1,4 +1,5 @@
-# CipherNES STARTUP074 | Pinned two exact startup graphics failures and reconciled the compatibility summaries
+<a id="ciphernes-startup074--pinned-two-exact-startup-graphics-failures-and-reconciled-the-compatibility-summaries"></a>
+# Pinned two exact startup graphics failures and reconciled the compatibility summaries
 
 **10,087 verified startup titles/equivalents, 625 proven defective, 71 unresolved** (67 inconclusive, 4 graphics, 0 loader). 70 actionable and 1 explicitly user-deferred.
 

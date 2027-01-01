@@ -1,4 +1,5 @@
-# CipherNES STARTUP072 | Verified the Mouser alternate’s intentional musical startup
+<a id="ciphernes-startup072--verified-the-mouser-alternates-intentional-musical-startup"></a>
+# Verified the Mouser alternate’s intentional musical startup
 
 **10,086 verified startup titles/equivalents, 625 proven defective, 72 unresolved** (70 inconclusive, 2 graphics, 0 loader). 71 actionable and 1 explicitly user-deferred.
 

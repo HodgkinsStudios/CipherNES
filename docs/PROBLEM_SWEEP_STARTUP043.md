@@ -1,4 +1,5 @@
-# CipherNES STARTUP043 | Fire Emblem Gaiden’s exact original opening scene verified by matched controller replay
+<a id="ciphernes-startup043--fire-emblem-gaidens-exact-original-opening-scene-verified-by-matched-controller-replay"></a>
+# Fire Emblem Gaiden’s exact original opening scene verified by matched controller replay
 
 **10,077 verified startup titles/equivalents, 558 proven defective, 148 unresolved** (145 inconclusive, 3 graphics, 0 loader).
 

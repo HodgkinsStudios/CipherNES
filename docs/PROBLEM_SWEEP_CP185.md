@@ -1,4 +1,5 @@
-# CipherNES CP185 — two verified startup routes and six source-integrity dispositions
+<a id="ciphernes-cp185--two-verified-startup-routes-and-six-source-integrity-dispositions"></a>
+# Two verified startup routes and six source-integrity dispositions
 
 All 10,783 original identities remain fixed. 10,039 verified starts, 350 proven damaged, 394 open (371 inconclusive, 9 failed to load, and 14 graphics failures). Only eight exact hashes move.
 

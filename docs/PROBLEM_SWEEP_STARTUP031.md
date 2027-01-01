@@ -1,4 +1,5 @@
-# CipherNES STARTUP031 | exact original failure proofs
+<a id="ciphernes-startup031--exact-original-failure-proofs"></a>
+# Exact original failure proofs
 
 **10,072 verified title/equivalent, 521 proven defects, 190 open** (180 inconclusive, nine graphics, one loader). This is a compatibility/evidence checkpoint. Production code and the latest native AccuracyCoin score remain STARTUP030, 147/147 and zero skipped.
 

@@ -1,4 +1,5 @@
-# CipherNES STARTUP049 | Three physically attested archive defects; exact commercial replay complete for the earlier cohort
+<a id="ciphernes-startup049--three-physically-attested-archive-defects-exact-commercial-replay-complete-for-the-earlier-cohort"></a>
+# Three physically attested archive defects; exact commercial replay complete for the earlier cohort
 
 **10,079 verified startup titles/equivalents, 581 proven defective, 123 unresolved** (120 inconclusive, 3 graphics, 0 loader).
 

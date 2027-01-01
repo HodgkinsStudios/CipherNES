@@ -1,4 +1,5 @@
-# STARTUP081: The Duel and Matrixz Chess 0.0
+<a id="startup081-the-duel-and-matrixz-chess-00"></a>
+# The Duel and Matrixz Chess 0.0
 
 These two exact originals are now **hardware-incompatible**, not damaged dumps or strict passes. The [NESWorld survey](https://www.nesworld.com/article.php?data=neshomebrew&system=nes) marks both named releases as not playing on a real NES. It does not publish hashes of its test copies; the conclusions additionally depend on exact-image program behavior, not the labels alone. We did not run these ROMs on a physical NES ourselves.
 

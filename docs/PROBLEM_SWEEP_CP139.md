@@ -1,4 +1,5 @@
-# CP139 — Bandai board metadata, long-intro verification and mapper 163
+<a id="cp139--bandai-board-metadata-long-intro-verification-and-mapper-163"></a>
+# Bandai board metadata, long-intro verification and mapper 163
 
 Parent CP138 SHA-256 `503619514ee60345457aaf250279f1d1367265e05234a9919792fce984615cc8` verified. Version 1.3.2/API 24/state 28 unchanged. Reused six problem originals from the previous cached mapper-15/16 selection and original register SHA-256/filename/size; no collection-wide downloads or hashing.
 

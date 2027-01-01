@@ -1,4 +1,5 @@
-# CP151 — 512-byte loader discrepancy investigation
+<a id="cp151--512-byte-loader-discrepancy-investigation"></a>
+# 512-byte loader discrepancy investigation
 
 Restored verified CP150 source SHA-256 `8405a3b77c77222cb5c8f7e185fd6ed540216ca0ba66e61b9f663afc80547a79`. Targeted archives 3, 6, 7, 17 and 64: 1,058 distinct originals matched the cumulative SHA-256 register. Fresh native loader replays of 16 exactly-512-byte-short originals all rejected with correct size diagnostics. Four exact payload deletion relations found. Only M0017-000041 is reclassified BAD_ROM: identical header and entire prefix to passing M0017-000040, final 512 bytes missing (470 nonzero), reference freshly loads. The three other matches differ in header mirroring bit; kept unresolved under the strict same-header proof rule. No bytes restored, no generic loader relaxation, no core change. Remaining 15 replays retain LOAD_FAIL; other mapper groups not yet revisited. See [evidence](CP151_TRAINER_EVIDENCE.csv) and [verdict](PROBLEM_SWEEP_CP151.csv).
 

@@ -1,4 +1,5 @@
-# CipherNES STARTUP040 | two proven program faults and one startup-only pass
+<a id="ciphernes-startup040--two-proven-program-faults-and-one-startup-only-pass"></a>
+# Two proven program faults and one startup-only pass
 
 **10,076 verified startup titles/equivalents, 548 proven defective, 159 unresolved** (156 inconclusive, 3 graphics, 0 loader).
 

@@ -1,4 +1,5 @@
-# CP136 — Targeted UxROM/CNROM conversions
+<a id="cp136--targeted-uxromcnrom-conversions"></a>
+# Targeted UxROM/CNROM conversions
 
 Restored CP135 SHA-256 `d7b2375e695d5a22eeb23dd10524df5528689faa0486097f35620b301ddcb8d1`. Selected 15 problem originals only from cached mapper 2 and 3 archives. Existing identity register reused (filename and size checked, no independent ROM rehash; exact runtime SHA gates unchanged). No new downloads. 15 default and 15 zero-RAM replays (360 frames, Start pulses); 28 temporary header experiments (14 opposite mirror, ten mapper 180, four mapper 240). Original bytes unchanged. All 15 final replays completed, 6 samples each: 18/18 matching the successful experiments for the three corrected identities, 72/72 matching baseline for other originals. No verdict changes from zero RAM or mapper 180.
 

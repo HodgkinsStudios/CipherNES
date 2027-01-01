@@ -1,4 +1,5 @@
-# CipherNES STARTUP076 | Identified two truncated unrelated games, a missing cartridge bootstrap and two startup graphics failures
+<a id="ciphernes-startup076--identified-two-truncated-unrelated-games-a-missing-cartridge-bootstrap-and-two-startup-graphics-failures"></a>
+# Identified two truncated unrelated games, a missing cartridge bootstrap and two startup graphics failures
 
 **10,089 verified startup titles/equivalents, 628 proven defective, 66 unresolved** (59 inconclusive, 7 graphics, 0 loader). 65 actionable and 1 explicitly user-deferred.
 

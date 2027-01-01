@@ -1,4 +1,5 @@
-# CipherNES STARTUP066 | Proved mismatched North & South archive; isolated the Doraemon power-on dependency
+<a id="ciphernes-startup066--proved-mismatched-north--south-archive-isolated-the-doraemon-power-on-dependency"></a>
+# Proved mismatched North & South archive; isolated the Doraemon power-on dependency
 
 **10,080 verified startup titles/equivalents, 624 proven defective, 79 unresolved** (77 inconclusive, 2 graphics, 0 loader). 78 actionable and 1 explicitly user-deferred.
 

@@ -1,4 +1,5 @@
-# CipherNES STARTUP038 | three exact startup defects
+<a id="ciphernes-startup038--three-exact-startup-defects"></a>
+# Three exact startup defects
 
 **10,075 verified titles or equivalents, 542 proven defective, 166 unresolved** (163 inconclusive, three graphics, no loaders). This was compatibility documentation and evidence only; the qualified STARTUP037 engine remains 147/147 in AccuracyCoin (zero skips) with 124 native assertions and 18 SDL checks.
 

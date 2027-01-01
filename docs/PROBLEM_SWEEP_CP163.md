@@ -1,4 +1,5 @@
-# CP163 — Inconclusive startup recovery
+<a id="cp163--inconclusive-startup-recovery"></a>
+# Inconclusive startup recovery
 
 Completed December 17, 2026; original emulator runs performed December 16–17. Local development only, after published v0.3.4.
 

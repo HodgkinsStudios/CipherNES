@@ -1,4 +1,5 @@
-# CipherNES STARTUP042 | four proved disk-firmware images lacking their required cartridge hardware
+<a id="ciphernes-startup042--four-proved-disk-firmware-images-lacking-their-required-cartridge-hardware"></a>
+# Four proved disk-firmware images lacking their required cartridge hardware
 
 **10,076 verified startup titles/equivalents, 558 proven defective, 149 unresolved** (146 inconclusive, 3 graphics, 0 loader).
 

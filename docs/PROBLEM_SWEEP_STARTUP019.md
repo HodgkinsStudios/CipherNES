@@ -1,4 +1,5 @@
-# CipherNES STARTUP019: missing trainer, wrong chip geometry, and cold interrupt locks
+<a id="ciphernes-startup019-missing-trainer-wrong-chip-geometry-and-cold-interrupt-locks"></a>
+# Missing trainer, wrong chip geometry, and cold interrupt locks
 
 The production and test sources are unchanged. AccuracyCoin 147/147 and native regression 119/119 are carried from the same verified STARTUP014 engine.
 

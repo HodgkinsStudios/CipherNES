@@ -1,4 +1,5 @@
-# CipherNES STARTUP017: authenticated Sprite 0 Test and two incomplete cartridges
+<a id="ciphernes-startup017-authenticated-sprite-0-test-and-two-incomplete-cartridges"></a>
+# Authenticated Sprite 0 Test and two incomplete cartridges
 
 Production and test sources have not changed. The 147/147 AccuracyCoin and 119/119 native results are carried from STARTUP014 and were not rerun for this ledger-only pass.
 

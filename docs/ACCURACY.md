@@ -4,7 +4,7 @@
 
 ## AccuracyCoin — 147 / 147
 
-The initial v0.4.1 source qualification reproduced 147/147 in strict and enabled-but-unlisted mode with exact final native framebuffer SHA-256 `ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f`; 176/176 configured ROM-free cases passed. See [v0.4.1 qualification](V041_QUALIFICATION.md). The incorporated [CP007 qualification](CP007_QUALIFICATION.md) subsequently recorded 181/181 native regressions and 147/147 in both modes. TAS import is a frontend-only change; see [movie playback](TAS_PLAYBACK.md). The following earlier v0.4.0 qualification and historical external diagnostics remain distinct.
+The initial v0.4.1 source qualification reproduced 147/147 in strict and enabled-but-unlisted mode with exact final native framebuffer SHA-256 `ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f`; 176/176 configured ROM-free cases passed. See [v0.4.1 qualification](V041_QUALIFICATION.md). The incorporated [Core and expanded startup qualification](CP007_QUALIFICATION.md) subsequently recorded 181/181 native regressions and 147/147 in both modes. TAS import is a frontend-only change; see [movie playback](TAS_PLAYBACK.md). The following earlier v0.4.0 qualification and historical external diagnostics remain distinct.
 
 Fresh 6,000-frame tests on ordinary portable-LTO and profile-guided v0.4 qualification builds reproduced **147/147** in strict and enabled-but-unlisted Compatibility Mode, with identical reference RAM and final framebuffer SHA-256. The full configured native suite passed **142/142**; four original-cartridge-dependent and three separately scoped checks are explicitly excluded. Independent frontend checks passed 172 workspace, 24 desktop, 25 arcade, 37 extended-input, 16 Power Pad and 29 Family BASIC cases, plus controller/TAS/NSF/runtime/storage/artwork checks. Game and music library tests passed 30/30 and 11/11, respectively. A further 3,450 per-frame clock/PCM/RGB/serialized-state rows matched the qualified baseline. See [performance validation](PERFORMANCE_PERF005.md) and [desktop qualification](UI_OVERHAUL_PROGRESS.md).
 
@@ -20,7 +20,7 @@ All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2.3 rele
 | Failed / skipped | 0 / 0 |
 | Target | NTSC |
 | Core API / game state format | 25 / 32 (extended devices; ordinary states retain 28–31) |
-| CP185 final native framebuffer SHA-256 | `ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f` |
+| Historical final native framebuffer SHA-256 | `ffb73a57058947ba7d054603c90aa92aefdd0774dc74d563b33bfc6962b07c1f` |
 
 ![Actual CipherNES AccuracyCoin reference results screen](../assets/screenshots/accuracycoin-147-of-147.png)
 
@@ -64,7 +64,7 @@ For reproduction commands, see [TAS Studio qualification](TAS_STUDIO_VALIDATION.
 
 ## v0.4.1 development — video presentation options
 
-After the custom palette and sprite-limit source changes, the configured CP007 native regression list plus two new synthetic tests passed **183/183**. Fresh 6,000-frame AccuracyCoin runs in strict and enabled-but-unlisted mode each returned **147/147**, identical native RGB and RAM hashes. The same results and hashes were obtained with **both video options enabled** using the isolated [core API probe](../tests/accuracy/video_options_accuracy_probe.cpp); its presentation hash differed, as expected. The new sprite test includes 16 NROM/MMC3 crowded-scene matrices, a 64th 8×16 sprite, hardware and extra-sprite priority, clipping, flips, a passive-mapping fallback, and byte-identical hardware PPU/mapper state with the enhancement selected. The palette test covers bank mapping, grayscale, PAL border and canonical output/state parity. These are presentation-option checks, not new commercial compatibility verdicts. See [video enhancements](VIDEO_ENHANCEMENTS.md).
+After the custom palette and sprite-limit source changes, the configured native regression list from the expanded qualification plus two new synthetic tests passed **183/183**. Fresh 6,000-frame AccuracyCoin runs in strict and enabled-but-unlisted mode each returned **147/147**, identical native RGB and RAM hashes. The same results and hashes were obtained with **both video options enabled** using the isolated [core API probe](../tests/accuracy/video_options_accuracy_probe.cpp); its presentation hash differed, as expected. The new sprite test includes 16 NROM/MMC3 crowded-scene matrices, a 64th 8×16 sprite, hardware and extra-sprite priority, clipping, flips, a passive-mapping fallback, and byte-identical hardware PPU/mapper state with the enhancement selected. The palette test covers bank mapping, grayscale, PAL border and canonical output/state parity. These are presentation-option checks, not new commercial compatibility verdicts. See [video enhancements](VIDEO_ENHANCEMENTS.md).
 
 ## Extended diagnostic baseline — December 2026
 
@@ -471,88 +471,95 @@ Both original disk images match their recorded hashes. verification record 80 fr
 
 [Machine-readable FDS register](FDS_TEST_ROM_RESULTS.csv).
 
-## CP128 development verification (v1.3.2-dev)
+<a id="cp128-development-verification-v132-dev"></a>
+## Development verification (v1.3.2-dev)
 
-Core API 24, state format 28. Final non-LTO build passed 100/100 ROM-free regression executables and the exact 6,000-frame AccuracyCoin reference framebuffer SHA-256 `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1` (147/147 historical scored reference). Two exact archival NROM mirroring corrections; no new physical mapper implementation or change to diagnostic acceptance. See [CP128 findings](PROBLEM_SWEEP_CP128.md).
+Core API 24, state format 28. Final non-LTO build passed 100/100 ROM-free regression executables and the exact 6,000-frame AccuracyCoin reference framebuffer SHA-256 `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1` (147/147 historical scored reference). Two exact archival NROM mirroring corrections; no new physical mapper implementation or change to diagnostic acceptance. See [Independent [p2] NROM archival mirroring corrections](PROBLEM_SWEEP_CP128.md).
 
-## CP129 development verification
+<a id="cp129-development-verification"></a>
+## Legacy JF/GxROM conversion latch
 
-CP129: five exact-image partially redirected JF conversions (mapper 66 archival profile) match canonical mapper 140 startup at 20/20 sampled frames each. Standard GNROM unchanged; new synthetic latch/reset/save-state regression; 101/101 ROM-free executables and exact 6,000-frame AccuracyCoin reference preserved. API 24/state 28 unchanged. See [CP129 findings](PROBLEM_SWEEP_CP129.md).
+Legacy JF/GxROM conversion latch: five exact-image partially redirected JF conversions (mapper 66 archival profile) match canonical mapper 140 startup at 20/20 sampled frames each. Standard GNROM unchanged; new synthetic latch/reset/save-state regression; 101/101 ROM-free executables and exact 6,000-frame AccuracyCoin reference preserved. API 24/state 28 unchanged. See [Legacy JF/GxROM conversion latch](PROBLEM_SWEEP_CP129.md).
 
 ## v1.3.2 final local release verification
 
 The original AccuracyCoin ROM hash was independently checked; both fresh build configurations completed 6,000 frames with the recorded Start input and reproduced SHA-256 `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1`. All 101 ROM-free regressions passed against the fresh non-LTO core. The Markdown primary/PAL/FDS register identities and verdicts reconcile exactly with their CSV records. Other diagnostic results are carried forward, not newly recertified. See [verification history](VERIFICATION_HISTORY.md#v132-release-preparation-cp130-december-13-2026).
 
-### CP131 local profile verification
+<a id="cp131-local-profile-verification"></a>
+### Exact-image cold-start profile investigation
 
-The final non-LTO core reproduced the exact 6,000-frame AccuracyCoin reference framebuffer SHA-256 `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1`. The assertions-enabled power-on RAM identity regression passed, including the exact newly profiled original and negative header/size/payload controls. Historical diagnostic and 101-ROM-free-suite results are carried forward; only the targeted regression and AccuracyCoin were freshly run. See [CP131 findings](PROBLEM_SWEEP_CP131.md).
+The final non-LTO core reproduced the exact 6,000-frame AccuracyCoin reference framebuffer SHA-256 `5f36ab672dcae517091e420b215dd3ebac51df8edf411a218a3bd593e6735ef1`. The assertions-enabled power-on RAM identity regression passed, including the exact newly profiled original and negative header/size/payload controls. Historical diagnostic and 101-ROM-free-suite results are carried forward; only the targeted regression and AccuracyCoin were freshly run. See [Exact-image cold-start profile investigation](PROBLEM_SWEEP_CP131.md).
 
-CP138: Bandai EEPROM acknowledgment correction verified by new C01/C02 register-level test with mid-ACK state restoration, actual write and busy polling. 102/102 ROM-free tests and exact AccuracyCoin 6,000-frame reference; physical EEPROM timing remains unverified. [Evidence](PROBLEM_SWEEP_CP138.md).
+Bandai EEPROM open-drain acknowledgment: Bandai EEPROM acknowledgment correction verified by new C01/C02 register-level test with mid-ACK state restoration, actual write and busy polling. 102/102 ROM-free tests and exact AccuracyCoin 6,000-frame reference; physical EEPROM timing remains unverified. [Evidence](PROBLEM_SWEEP_CP138.md).
 
-CP139: explicit mapper 163 synthetic board and loader regression, 103/103 ROM-free tests, exact 6,000-frame AccuracyCoin reference hash. [Scope](PROBLEM_SWEEP_CP139.md).
+Bandai board metadata, long-intro verification and mapper 163: explicit mapper 163 synthetic board and loader regression, 103/103 ROM-free tests, exact 6,000-frame AccuracyCoin reference hash. [Scope](PROBLEM_SWEEP_CP139.md).
 
-CP143: 103/103 ROM-free regressions freshly passed, exact 6000-frame AccuracyCoin reference (147/147), and resumable startup integration passed. Three exact legacy Vs. metadata corrections verified on original images; native desktop link and virtual Arcade UI 25/25 and Desktop UI 18/18 passed; physical testing outstanding. [Evidence](PROBLEM_SWEEP_CP143.md).
+Legacy Vs. console metadata corrections: 103/103 ROM-free regressions freshly passed, exact 6000-frame AccuracyCoin reference (147/147), and resumable startup integration passed. Three exact legacy Vs. metadata corrections verified on original images; native desktop link and virtual Arcade UI 25/25 and Desktop UI 18/18 passed; physical testing outstanding. [Evidence](PROBLEM_SWEEP_CP143.md).
 
-CP144: fresh 103/103 ROM-free regressions and exact AccuracyCoin 6000-frame reference (147/147); one verified exact duplicated PRG geometry correction and 80/80 unaffected original framebuffer samples. [Evidence](PROBLEM_SWEEP_CP144.md).
+Exact duplicated mapper-245 PRG geometry correction: fresh 103/103 ROM-free regressions and exact AccuracyCoin 6000-frame reference (147/147); one verified exact duplicated PRG geometry correction and 80/80 unaffected original framebuffer samples. [Evidence](PROBLEM_SWEEP_CP144.md).
 
-### DIAG004 adjudications
+<a id="diag004-adjudications"></a>
+### Raster and motion diagnostic verification
 
 The raw register retains the observed failures of #183 and #233; their exact test inputs have separately proven invalid acceptance cases. The #183 header selects the middle of an instruction in the exact driver payload. #233 rewards the conflict behavior that the reference Action 53 board design rejects. Neither raw failure is counted as an emulator PASS or as evidence of dump corruption.
 
-## STARTUP078: strict and compatibility-mode comparison
+<a id="startup078-strict-and-compatibility-mode-comparison"></a>
+## Strict and compatibility-mode comparison
 
 Two independent native runs of AccuracyCoin ended at 147/147 with zero skipped. With Compatibility Mode OFF and ON the complete 2 KiB result RAM and final native framebuffer were byte-identical to the frozen baseline. AccuracyCoin is unlisted and receives no workaround. 122 ordinary assertions were rebuilt and passed; two unrelated cases were not run. These tests do not certify every hardware behavior or every game. See [the qualification summary](PROBLEM_SWEEP_STARTUP078.md).
 
-### STARTUP080: optional MMC5 profiles
+<a id="startup080-optional-mmc5-profiles"></a>
+### Optional MMC5 profiles
 
 Both mode settings independently reproduced the reference NTSC AccuracyCoin 147/147 result (zero skipped), including the complete result RAM and native framebuffer. 122 ordinary native tests and 25 SDL desktop checks passed. Two nonstandard combinations used by two exact demo originals are opt-in only and never counted as strict hardware passes. [Evidence and limits](PROBLEM_SWEEP_STARTUP080.md).
 
-### STARTUP081: original-hardware compatibility classification
+<a id="startup081-original-hardware-compatibility-classification"></a>
+### Original-hardware compatibility classification
 
 Documentation only. Two additional historical releases are hardware-incompatible, not new strict passes; no option was added. Emulator code and the latest 147/147 qualification remain unchanged from STARTUP080. [Per-game evidence](PROBLEM_SWEEP_STARTUP081.md).
 
-[STARTUP082: Matrixz Chess opt-in profile and verification](PROBLEM_SWEEP_STARTUP082.md)
+[Matrixz Chess opt-in profile and verification](PROBLEM_SWEEP_STARTUP082.md)
 
-[STARTUP083: correct startup adjudication, no emulator-code change](PROBLEM_SWEEP_STARTUP083.md)
+[correct startup adjudication, no emulator-code change](PROBLEM_SWEEP_STARTUP083.md)
 
-[STARTUP084: exact archived board identification and regressions](PROBLEM_SWEEP_STARTUP084.md)
+[exact archived board identification and regressions](PROBLEM_SWEEP_STARTUP084.md)
 
-[STARTUP085: exact boards, regional tests and damage controls](PROBLEM_SWEEP_STARTUP085.md)
+[exact boards, regional tests and damage controls](PROBLEM_SWEEP_STARTUP085.md)
 
-[STARTUP086: Master Fighter II: lossless archival layout](PROBLEM_SWEEP_STARTUP086.md)
+[Master Fighter II: lossless archival layout](PROBLEM_SWEEP_STARTUP086.md)
 
-[STARTUP087: Peach's Nightmare beta: fixed-bank NROM identification](PROBLEM_SWEEP_STARTUP087.md)
+[Peach's Nightmare beta: fixed-bank NROM identification](PROBLEM_SWEEP_STARTUP087.md)
 
-[STARTUP088: Jumpy Demo: default-off display workaround](PROBLEM_SWEEP_STARTUP088.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 122 in-scope native regressions and 27 desktop checks. No new strict pass.
+[Jumpy Demo: default-off display workaround](PROBLEM_SWEEP_STARTUP088.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 122 in-scope native regressions and 27 desktop checks. No new strict pass.
 
-[STARTUP089: Two expanded Top Secret Chinese translations: optional final program bank](PROBLEM_SWEEP_STARTUP089.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 122 in-scope native regressions and 29 desktop checks. No new strict pass.
+[Two expanded Top Secret Chinese translations: optional final program bank](PROBLEM_SWEEP_STARTUP089.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 122 in-scope native regressions and 29 desktop checks. No new strict pass.
 
-[STARTUP090: Three Bung Game Doctor disks recovered losslessly](PROBLEM_SWEEP_STARTUP090.md). Three newly verified strict startup/equivalent results; full AccuracyCoin twice 147/147, 122 in-scope native regressions, and 29 desktop checks.
+[Three Bung Game Doctor disks recovered losslessly](PROBLEM_SWEEP_STARTUP090.md). Three newly verified strict startup/equivalent results; full AccuracyCoin twice 147/147, 122 in-scope native regressions, and 29 desktop checks.
 
-[STARTUP091: Documented mapper-34 mismatch: Bio Senshi Dan archival conversion](PROBLEM_SWEEP_STARTUP091.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 122 in-scope native regressions and 30 desktop checks. No new strict pass.
+[Documented mapper-34 mismatch: Bio Senshi Dan archival conversion](PROBLEM_SWEEP_STARTUP091.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 122 in-scope native regressions and 30 desktop checks. No new strict pass.
 
 STARTUP093 added one standard NROM address-mirroring test: 123 native tests now pass (two previously excluded remain out of scope), with 147/147 AccuracyCoin in strict and optional-unlisted modes. Two independent small-PRG cartridge checks agree through 3,000 frames; this is not a claim of full game compatibility. [Details](PROBLEM_SWEEP_STARTUP093.md).
 
-[STARTUP094: Regional PAL music-player startup](PROBLEM_SWEEP_STARTUP094.md). No core or regression-baseline change.
+[Regional PAL music-player startup](PROBLEM_SWEEP_STARTUP094.md). No core or regression-baseline change.
 
-[STARTUP095: mixed cartridge identification](PROBLEM_SWEEP_STARTUP095.md). No core or test-baseline change.
+[mixed cartridge identification](PROBLEM_SWEEP_STARTUP095.md). No core or test-baseline change.
 
-[STARTUP096: Subor III: historical educational cartridge conversion](PROBLEM_SWEEP_STARTUP096.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 123 in-scope native regressions and 31 desktop checks. No new strict pass.
+[Subor III: historical educational cartridge conversion](PROBLEM_SWEEP_STARTUP096.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 123 in-scope native regressions and 31 desktop checks. No new strict pass.
 
-[STARTUP097: Two MMC3 King of Fighters conversions: cold-start APU IRQ](PROBLEM_SWEEP_STARTUP097.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 123 in-scope native regressions and 33 desktop checks. No new strict pass.
+[Two MMC3 King of Fighters conversions: cold-start APU IRQ](PROBLEM_SWEEP_STARTUP097.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 123 in-scope native regressions and 33 desktop checks. No new strict pass.
 
-[STARTUP098: Nintendo Test Cart composite image](PROBLEM_SWEEP_STARTUP098.md). No core or test-baseline change.
+[Nintendo Test Cart composite image](PROBLEM_SWEEP_STARTUP098.md). No core or test-baseline change.
 
-[STARTUP099: Three legacy mapper-15 conversions: cartridge RAM wiring](PROBLEM_SWEEP_STARTUP099.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 123 in-scope native regressions and 38 desktop checks. No new strict pass.
+[Three legacy mapper-15 conversions: cartridge RAM wiring](PROBLEM_SWEEP_STARTUP099.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 123 in-scope native regressions and 38 desktop checks. No new strict pass.
 
-[STARTUP100: regional Chinese story-selection menu](PROBLEM_SWEEP_STARTUP100.md). No accuracy-baseline or core change.
+[regional Chinese story-selection menu](PROBLEM_SWEEP_STARTUP100.md). No accuracy-baseline or core change.
 
-[STARTUP101: Two Dragon Ball conversions: verified bank-latch and helper-RAM requirement](PROBLEM_SWEEP_STARTUP101.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 123 in-scope native regressions and 40 desktop checks. No new strict pass.
+[Two Dragon Ball conversions: verified bank-latch and helper-RAM requirement](PROBLEM_SWEEP_STARTUP101.md). Strict and optional-unlisted AccuracyCoin 147/147, identical result RAM and final framebuffer; 123 in-scope native regressions and 40 desktop checks. No new strict pass.
 
 
 **STARTUP103 (commercial ledger only):** no production code changed; the previous exact 147/147 AccuracyCoin qualification is carried forward and was not rerun. A homebrew title was reclassified to a graphics failure, not a diagnostic failure. [Evidence](PROBLEM_SWEEP_STARTUP103.md).
 
-[STARTUP104: exact L146 archival cartridge type corrected; title verdict unchanged](PROBLEM_SWEEP_STARTUP104.md).
+[exact L146 archival cartridge type corrected; title verdict unchanged](PROBLEM_SWEEP_STARTUP104.md).
 
 ## Extended input and later scoped audio qualification
 

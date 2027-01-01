@@ -1,4 +1,5 @@
-# CP140 — Targeted copier and Namco board investigations
+<a id="cp140--targeted-copier-and-namco-board-investigations"></a>
+# Targeted copier and Namco board investigations
 
 Verified parent CP139 SHA-256 `f37f79a64949b2c5ccd5e373b1d8cd8a963a03e9da94e0e52dd1f111f1c24b82`. Version 1.3.2, API 24, state 28 unchanged. Eighteen unresolved originals selected from cached mapper-10/17/19 archives using the existing register filenames and sizes; no new ROM downloads or collection-wide rehash. Prior registered hashes identify original images, not the temporary header experiments. Runtime SHA validation remains mandatory for all automatic profiles.
 

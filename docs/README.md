@@ -46,263 +46,267 @@
 
 ## Data registers
 
-[ROM status](ROM_STATUS.csv) · [Problem ROMs](ROM_PROBLEMS.csv) · [Complete startup resweep](STARTUP_RESWEEP.csv) · [Historical changed verdicts](STARTUP_VERDICT_CHANGES.csv) · [CP122 conversion verdicts](CONVERSION_VERDICT_CHANGES_CP122.csv) · [Historical inconclusive snapshot](INCONCLUSIVE_ROMS.csv)
+[ROM status](ROM_STATUS.csv) · [Problem ROMs](ROM_PROBLEMS.csv) · [Complete startup resweep](STARTUP_RESWEEP.csv) · [Historical changed verdicts](STARTUP_VERDICT_CHANGES.csv) · [Cartridge conversion verification — conversion verdicts](CONVERSION_VERDICT_CHANGES_CP122.csv) · [Historical inconclusive snapshot](INCONCLUSIVE_ROMS.csv)
 
 [Primary diagnostics](TEST_ROM_RESULTS.csv) · [PAL diagnostics](PAL_TEST_ROM_RESULTS.csv) · [FDS diagnostics](FDS_TEST_ROM_RESULTS.csv) · [Game Genie firmware identities](GAME_GENIE_FIRMWARE.csv)
 
-[CP125 multicart/GxROM investigation](PROBLEM_SWEEP_CP125.md) · [CP125 problem ledger](PROBLEM_SWEEP_CP125.csv)
+## Historical verification records
 
-[CP126 investigation](PROBLEM_SWEEP_CP126.md) · [CP126 problem ledger](PROBLEM_SWEEP_CP126.csv)
+<details>
+<summary>Cartridge and board verification, replay ledgers and earlier startup investigations</summary>
 
-[CP127 investigation](PROBLEM_SWEEP_CP127.md) · [CP127 replay ledger](PROBLEM_SWEEP_CP127.csv)
+[Legacy multicart and GxROM compatibility](PROBLEM_SWEEP_CP125.md) · [Problem ledger](PROBLEM_SWEEP_CP125.csv)
 
+[Legacy mapper 227 collection and Namco conversions](PROBLEM_SWEEP_CP126.md) · [Problem ledger](PROBLEM_SWEEP_CP126.csv)
 
-[CP128 investigation](PROBLEM_SWEEP_CP128.md) · [CP128 replay ledger](PROBLEM_SWEEP_CP128.csv)
+[Exact payload audit and extended startup verification](PROBLEM_SWEEP_CP127.md) · [Replay ledger](PROBLEM_SWEEP_CP127.csv)
 
-[CP129 investigation](PROBLEM_SWEEP_CP129.md) · [CP129 replay ledger](PROBLEM_SWEEP_CP129.csv) · [CP129 frame hashes](CP129_REPLAY_EVIDENCE.csv)
+[Independent [p2] NROM archival mirroring corrections](PROBLEM_SWEEP_CP128.md) · [Independent [p2] NROM archival mirroring corrections — replay ledger](PROBLEM_SWEEP_CP128.csv)
 
-[CP131 investigation](PROBLEM_SWEEP_CP131.md) · [CP131 replay evidence](CP131_REPLAY_EVIDENCE.csv) · [CP131 verdict](PROBLEM_SWEEP_CP131.csv)
+[Legacy JF/GxROM conversion latch](PROBLEM_SWEEP_CP129.md) · [Replay ledger](PROBLEM_SWEEP_CP129.csv) · [Frame hashes](CP129_REPLAY_EVIDENCE.csv)
 
-[CP132 investigation](PROBLEM_SWEEP_CP132.md) · [CP132 replay evidence](CP132_REPLAY_EVIDENCE.csv) · [CP132 verdict](PROBLEM_SWEEP_CP132.csv)
+[Exact-image cold-start profile investigation](PROBLEM_SWEEP_CP131.md) · [Replay evidence](CP131_REPLAY_EVIDENCE.csv) · [Verdict](PROBLEM_SWEEP_CP131.csv)
 
-[CP133 loader diagnostics](LOAD_DIAGNOSTICS_CP133.md) · [Original loader replay](CP133_LOADER_REPLAY.csv)
+[MMC1/MMC3 archival conversion development](PROBLEM_SWEEP_CP132.md) · [Replay evidence](CP132_REPLAY_EVIDENCE.csv) · [Verdict](PROBLEM_SWEEP_CP132.csv)
 
-[CP134 investigation](PROBLEM_SWEEP_CP134.md) · [CP134 framebuffer evidence](CP134_REPLAY_EVIDENCE.csv)
+[Structured cartridge load diagnostics](LOAD_DIAGNOSTICS_CP133.md) · [Original loader replay](CP133_LOADER_REPLAY.csv)
 
-[CP135 investigation](PROBLEM_SWEEP_CP135.md) · [CP135 framebuffer evidence](CP135_REPLAY_EVIDENCE.csv)
+[Targeted historical MMC3 conversion recovery](PROBLEM_SWEEP_CP134.md) · [Framebuffer evidence](CP134_REPLAY_EVIDENCE.csv)
 
-[CP136 investigation](PROBLEM_SWEEP_CP136.md) · [CP136 framebuffer evidence](CP136_REPLAY_EVIDENCE.csv)
+[Focused graphics investigation and proven truncation triage](PROBLEM_SWEEP_CP135.md) · [Framebuffer evidence](CP135_REPLAY_EVIDENCE.csv)
 
-[CP137 investigation](PROBLEM_SWEEP_CP137.md) · [CP137 framebuffer evidence](CP137_REPLAY_EVIDENCE.csv)
+[Targeted UxROM/CNROM conversions](PROBLEM_SWEEP_CP136.md) · [Framebuffer evidence](CP136_REPLAY_EVIDENCE.csv)
 
-[CP138 investigation](PROBLEM_SWEEP_CP138.md) · [CP138 framebuffer evidence](CP138_REPLAY_EVIDENCE.csv)
+[Targeted homebrew startup and CNROM investigation](PROBLEM_SWEEP_CP137.md) · [Framebuffer evidence](CP137_REPLAY_EVIDENCE.csv)
 
-[CP139 investigation](PROBLEM_SWEEP_CP139.md) · [CP139 framebuffer evidence](CP139_REPLAY_EVIDENCE.csv)
+[Bandai EEPROM open-drain acknowledgment](PROBLEM_SWEEP_CP138.md) · [Framebuffer evidence](CP138_REPLAY_EVIDENCE.csv)
 
-[CP140 investigation](PROBLEM_SWEEP_CP140.md) · [CP140 framebuffer evidence](CP140_REPLAY_EVIDENCE.csv)
+[Bandai board metadata, long-intro verification and mapper 163](PROBLEM_SWEEP_CP139.md) · [Framebuffer evidence](CP139_REPLAY_EVIDENCE.csv)
 
-[CP141 investigation](PROBLEM_SWEEP_CP141.md) · [CP141 framebuffer evidence](CP141_REPLAY_EVIDENCE.csv)
+[Targeted copier and Namco board investigations](PROBLEM_SWEEP_CP140.md) · [Framebuffer evidence](CP140_REPLAY_EVIDENCE.csv)
 
-[CP142 investigation](PROBLEM_SWEEP_CP142.md) · [CP142 framebuffer evidence](CP142_REPLAY_EVIDENCE.csv)
+[Legacy Vs. VRC1 arcade configuration](PROBLEM_SWEEP_CP141.md) · [Framebuffer evidence](CP141_REPLAY_EVIDENCE.csv)
 
-[CP143 investigation](PROBLEM_SWEEP_CP143.md) · [CP143 framebuffer evidence](CP143_REPLAY_EVIDENCE.csv)
+[Resumable targeted triage](PROBLEM_SWEEP_CP142.md) · [Framebuffer evidence](CP142_REPLAY_EVIDENCE.csv)
 
-[CP144 investigation](PROBLEM_SWEEP_CP144.md) · [CP144 framebuffer evidence](CP144_REPLAY_EVIDENCE.csv)
+[Legacy Vs. console metadata corrections](PROBLEM_SWEEP_CP143.md) · [Framebuffer evidence](CP143_REPLAY_EVIDENCE.csv)
 
-[CP145 investigation](PROBLEM_SWEEP_CP145.md) · [CP145 framebuffer evidence](CP145_REPLAY_EVIDENCE.csv)
+[Exact duplicated mapper-245 PRG geometry correction](PROBLEM_SWEEP_CP144.md) · [Framebuffer evidence](CP144_REPLAY_EVIDENCE.csv)
 
-[CP146 investigation](PROBLEM_SWEEP_CP146.md) · [CP146 framebuffer evidence](CP146_REPLAY_EVIDENCE.csv)
+[FFE trainer and 2M PRG geometry corrections](PROBLEM_SWEEP_CP145.md) · [Framebuffer evidence](CP145_REPLAY_EVIDENCE.csv)
 
-[CP147 investigation](PROBLEM_SWEEP_CP147.md) · [CP147 framebuffer evidence](CP147_REPLAY_EVIDENCE.csv)
+[FFE inverted UNROM initial latch configuration](PROBLEM_SWEEP_CP146.md) · [Framebuffer evidence](CP146_REPLAY_EVIDENCE.csv)
 
-[CP147 current load-failure audit](CP147_LOAD_FAIL_AUDIT.csv) · [CP147 confirmed damage evidence](CP147_DAMAGE_EVIDENCE.csv) · [CP147 verdict changes](PROBLEM_SWEEP_CP147.csv)
+[Bank-aligned LOAD_FAIL investigation](PROBLEM_SWEEP_CP147.md) · [Framebuffer evidence](CP147_REPLAY_EVIDENCE.csv)
 
-[CP149 version-only verification](VERIFICATION_HISTORY.md#cp149--v033-release-candidate) · [CP148 release verification](VERIFICATION_HISTORY.md#cp148--release-preparation) · [Fresh ROM-free regression ledger](CP148_REGRESSION_RESULTS.csv)
+[Load-failure audit](CP147_LOAD_FAIL_AUDIT.csv) · [Confirmed damage evidence](CP147_DAMAGE_EVIDENCE.csv) · [Verdict changes](PROBLEM_SWEEP_CP147.csv)
 
-[CP153 passive sweep batch 1](INCONCLUSIVE_SWEEP_CP153.md) · [CP154 passive sweep batch 2](INCONCLUSIVE_SWEEP_CP154.md) · [CP154 per-ROM ledger](INCONCLUSIVE_SWEEP_CP154.csv)
+[v0.3.3 release candidate](VERIFICATION_HISTORY.md#cp149--v033-release-candidate) · [Release preparation and regression verification](VERIFICATION_HISTORY.md#cp148--release-preparation) · [Fresh ROM-free regression ledger](CP148_REGRESSION_RESULTS.csv)
 
-[CP155 partial full-list sweep](INCONCLUSIVE_SWEEP_CP155.md) · [CP155 per-ROM ledger](INCONCLUSIVE_SWEEP_CP155.csv) · [CP155 full target manifest](CP155_PASSIVE_TARGETS.csv)
+[Passive startup sweep, batch 1](INCONCLUSIVE_SWEEP_CP153.md) · [Passive startup sweep, batch 2](INCONCLUSIVE_SWEEP_CP154.md) · [Per-rom ledger](INCONCLUSIVE_SWEEP_CP154.csv)
 
-[CP156 continued passive sweep](INCONCLUSIVE_SWEEP_CP156.md) · [Per-ROM ledger](INCONCLUSIVE_SWEEP_CP156.csv) · [Target manifest](CP156_PASSIVE_TARGETS.csv)
+[Partial full-list passive startup sweep](INCONCLUSIVE_SWEEP_CP155.md) · [Per-rom ledger](INCONCLUSIVE_SWEEP_CP155.csv) · [Full target manifest](CP155_PASSIVE_TARGETS.csv)
 
-[CP157 continued passive sweep](INCONCLUSIVE_SWEEP_CP157.md) · [Per-ROM ledger](INCONCLUSIVE_SWEEP_CP157.csv) · [Target manifest](CP157_PASSIVE_TARGETS.csv)
+[Extended passive startup sweep, first continuation](INCONCLUSIVE_SWEEP_CP156.md) · [Per-ROM ledger](INCONCLUSIVE_SWEEP_CP156.csv) · [Target manifest](CP156_PASSIVE_TARGETS.csv)
 
-[CP158 continued passive sweep](INCONCLUSIVE_SWEEP_CP158.md) · [Per-ROM ledger](INCONCLUSIVE_SWEEP_CP158.csv) · [Target manifest](CP158_PASSIVE_TARGETS.csv)
+[Extended passive startup sweep, second continuation](INCONCLUSIVE_SWEEP_CP157.md) · [Per-ROM ledger](INCONCLUSIVE_SWEEP_CP157.csv) · [Target manifest](CP157_PASSIVE_TARGETS.csv)
 
-[CP159 graphics recovery](PROBLEM_SWEEP_CP159.md) · [Original verdict changes](PROBLEM_SWEEP_CP159.csv) · [Full graphics replay](CP159_GRAPHICS_REPLAY.csv)
+[Completed extended passive startup sweep](INCONCLUSIVE_SWEEP_CP158.md) · [Per-ROM ledger](INCONCLUSIVE_SWEEP_CP158.csv) · [Target manifest](CP158_PASSIVE_TARGETS.csv)
 
-[CP160 graphics recovery](PROBLEM_SWEEP_CP160.md) · [Verdict changes](PROBLEM_SWEEP_CP160.csv)
+[Graphics failure recovery and confirmed original corruption](PROBLEM_SWEEP_CP159.md) · [Original verdict changes](PROBLEM_SWEEP_CP159.csv) · [Full graphics replay](CP159_GRAPHICS_REPLAY.csv)
 
-[CP161 graphics recovery](PROBLEM_SWEEP_CP161.md) · [Verdict changes](PROBLEM_SWEEP_CP161.csv)
+[Whole-cartridge graphics recovery and verified missing data](PROBLEM_SWEEP_CP160.md) · [Verdict changes](PROBLEM_SWEEP_CP160.csv)
 
-[CP162 graphics recovery](PROBLEM_SWEEP_CP162.md) · [Verdict changes](PROBLEM_SWEEP_CP162.csv)
+[Copier metadata, long-intro verification and CHR damage isolation](PROBLEM_SWEEP_CP161.md) · [Verdict changes](PROBLEM_SWEEP_CP161.csv)
 
-[CP163 inconclusive recovery](PROBLEM_SWEEP_CP163.md) · [Verdict changes](PROBLEM_SWEEP_CP163.csv)
+[Interrupted graphics pass recovered and verified](PROBLEM_SWEEP_CP162.md) · [Verdict changes](PROBLEM_SWEEP_CP162.csv)
 
-[CP164 inconclusive recovery](PROBLEM_SWEEP_CP164.md) · [Verdict changes](PROBLEM_SWEEP_CP164.csv)
+[Inconclusive startup recovery](PROBLEM_SWEEP_CP163.md) · [Verdict changes](PROBLEM_SWEEP_CP163.csv)
 
-[STARTUP020 commercial workline reconciliation](PROBLEM_SWEEP_STARTUP020.md)
+[Extended startups and exact board/archival profiles](PROBLEM_SWEEP_CP164.md) · [Verdict changes](PROBLEM_SWEEP_CP164.csv)
 
-[STARTUP021 exact-original evidence](PROBLEM_SWEEP_STARTUP021.md)
+[commercial workline reconciliation](PROBLEM_SWEEP_STARTUP020.md)
 
-[STARTUP022 exact-original evidence](PROBLEM_SWEEP_STARTUP022.md)
+[Proven standalone cartridge defect](PROBLEM_SWEEP_STARTUP021.md)
 
-[STARTUP023 exact-original evidence](PROBLEM_SWEEP_STARTUP023.md)
+[Two verified Super Magic Card starts](PROBLEM_SWEEP_STARTUP022.md)
 
-Separate diagnostic development records are not part of this commercial compatibility baseline; their test counts do not describe this branch.
+[Verified commercial checkpoint](PROBLEM_SWEEP_STARTUP023.md)
 
-[STARTUP024 exact-original evidence](PROBLEM_SWEEP_STARTUP024.md)
+Diagnostic test results are separate from commercial startup compatibility totals.
 
-[STARTUP025 exact-original evidence](PROBLEM_SWEEP_STARTUP025.md)
+[Exact commercial startup recovery](PROBLEM_SWEEP_STARTUP024.md)
 
-[STARTUP026 exact-original evidence](PROBLEM_SWEEP_STARTUP026.md)
+[Archived-image faults distinguished from emulator behavior](PROBLEM_SWEEP_STARTUP025.md)
 
-[STARTUP027 exact-original evidence](PROBLEM_SWEEP_STARTUP027.md)
+[Exact TV utility startup](PROBLEM_SWEEP_STARTUP026.md)
 
-[STARTUP028 exact-original evidence](PROBLEM_SWEEP_STARTUP028.md)
+[Physical program chip verification](PROBLEM_SWEEP_STARTUP027.md)
 
-[STARTUP029 exact-original evidence](PROBLEM_SWEEP_STARTUP029.md)
+[Physical mapper-57 reset and archive layout](PROBLEM_SWEEP_STARTUP028.md)
 
-[STARTUP030 exact-original evidence](PROBLEM_SWEEP_STARTUP030.md)
+[Independent archived program/graphics layout](PROBLEM_SWEEP_STARTUP029.md)
 
-[STARTUP031 exact-original evidence](PROBLEM_SWEEP_STARTUP031.md)
+[Exact board population and immutable sprite-zero defects](PROBLEM_SWEEP_STARTUP030.md)
 
-[STARTUP032 exact-original evidence](PROBLEM_SWEEP_STARTUP032.md)
+[Exact original failure proofs](PROBLEM_SWEEP_STARTUP031.md)
 
-[STARTUP033 exact-original evidence](PROBLEM_SWEEP_STARTUP033.md)
+[Serial MMC1 archival profile and exact program defects](PROBLEM_SWEEP_STARTUP032.md)
 
-[STARTUP034 exact-original evidence](PROBLEM_SWEEP_STARTUP034.md)
+[Exact original failure proofs](PROBLEM_SWEEP_STARTUP033.md)
 
-[STARTUP035 exact-original evidence](PROBLEM_SWEEP_STARTUP035.md)
+[Exact original failure proofs](PROBLEM_SWEEP_STARTUP034.md)
 
-[STARTUP036 exact-original evidence](PROBLEM_SWEEP_STARTUP036.md)
+[Verified physical UxROM mapping and exact translated archive fault](PROBLEM_SWEEP_STARTUP035.md)
 
-[STARTUP037 exact-original evidence](PROBLEM_SWEEP_STARTUP037.md)
+[Three exact program-dump failures](PROBLEM_SWEEP_STARTUP036.md)
 
-[STARTUP038 exact-original evidence](PROBLEM_SWEEP_STARTUP038.md)
+[Exact Magic Card profile and text-mode archive defect](PROBLEM_SWEEP_STARTUP037.md)
 
-[STARTUP039 exact-original evidence](PROBLEM_SWEEP_STARTUP039.md)
+[Three exact startup defects](PROBLEM_SWEEP_STARTUP038.md)
 
-[STARTUP040 exact-original evidence](PROBLEM_SWEEP_STARTUP040.md)
+[Four exact native program-data defects](PROBLEM_SWEEP_STARTUP039.md)
 
-[STARTUP041 exact-original evidence](PROBLEM_SWEEP_STARTUP041.md)
+[Two proven program faults and one startup-only pass](PROBLEM_SWEEP_STARTUP040.md)
 
-[STARTUP042 exact-original evidence](PROBLEM_SWEEP_STARTUP042.md)
+[Six direct proofs of displaced cartridge program data](PROBLEM_SWEEP_STARTUP041.md)
 
-[STARTUP043 exact-original evidence](PROBLEM_SWEEP_STARTUP043.md)
+[Four proved disk-firmware images lacking their required cartridge hardware](PROBLEM_SWEEP_STARTUP042.md)
 
-[STARTUP044 exact-original evidence](PROBLEM_SWEEP_STARTUP044.md)
+[Fire Emblem Gaiden’s exact original opening scene verified by matched controller replay](PROBLEM_SWEEP_STARTUP043.md)
 
-[STARTUP045 exact-original evidence](PROBLEM_SWEEP_STARTUP045.md)
+[Qualified PPU closed-latch VRAM writes and three individually proven archive defects](PROBLEM_SWEEP_STARTUP044.md)
 
-[STARTUP046 exact-original evidence](PROBLEM_SWEEP_STARTUP046.md)
+[Four proven cartridge archive defects; established engine unchanged](PROBLEM_SWEEP_STARTUP045.md)
 
-[STARTUP047 exact-original evidence](PROBLEM_SWEEP_STARTUP047.md)
+[Two exact zero-geometry cartridge archives proven defective](PROBLEM_SWEEP_STARTUP046.md)
 
-[STARTUP048 exact-original evidence](PROBLEM_SWEEP_STARTUP048.md)
+[Fire Hawk and Nobunaga II recovered; two other exact defective builds proven](PROBLEM_SWEEP_STARTUP047.md)
 
-[STARTUP049 exact-original evidence](PROBLEM_SWEEP_STARTUP049.md)
+[Nine exact archive defects with native reset or reciprocal proof](PROBLEM_SWEEP_STARTUP048.md)
 
-[STARTUP050 exact-original evidence](PROBLEM_SWEEP_STARTUP050.md)
+[Three physically attested archive defects; exact commercial replay complete for the earlier cohort](PROBLEM_SWEEP_STARTUP049.md)
 
-[STARTUP051 exact-original evidence](PROBLEM_SWEEP_STARTUP051.md)
+[Four exact cartridge defects isolated from the emulator through same-board or physical controls](PROBLEM_SWEEP_STARTUP050.md)
 
-[STARTUP052 exact-original evidence](PROBLEM_SWEEP_STARTUP052.md)
+[8 ordinary cartridge or archive defects proved with independent hardware-layout evidence](PROBLEM_SWEEP_STARTUP051.md)
 
-[STARTUP053 exact-original evidence](PROBLEM_SWEEP_STARTUP053.md)
+[Four exact archive defects proved against real startup controls](PROBLEM_SWEEP_STARTUP052.md)
 
-[STARTUP054 exact-original evidence](PROBLEM_SWEEP_STARTUP054.md)
+[Three cartridge defects proved with native reset/JAM and independent startup references](PROBLEM_SWEEP_STARTUP053.md)
 
-[STARTUP055 exact-original evidence](PROBLEM_SWEEP_STARTUP055.md)
+[Five ordinary archive defects proved through independent program and board controls](PROBLEM_SWEEP_STARTUP054.md)
 
-[STARTUP056 exact-original evidence](PROBLEM_SWEEP_STARTUP056.md)
+[Archived NESmas and Swedish Rush’n Attack defects isolated against genuine releases](PROBLEM_SWEEP_STARTUP055.md)
 
-[STARTUP057 exact-original evidence](PROBLEM_SWEEP_STARTUP057.md)
+[Seven exact archive defects isolated in fixed program windows, missing startup setup and lost graphics data](PROBLEM_SWEEP_STARTUP056.md)
 
-[STARTUP058 exact-original evidence](PROBLEM_SWEEP_STARTUP058.md)
+[Two exact defects: malformed Sky Shark archive envelope and erased MMC3 startup vectors](PROBLEM_SWEEP_STARTUP057.md)
 
-[STARTUP059 exact-original evidence](PROBLEM_SWEEP_STARTUP059.md)
+[Archived Dezaemon startup failure isolated to lost APU IRQ initialization in two independent cores](PROBLEM_SWEEP_STARTUP058.md)
 
-[STARTUP060 exact-original evidence](PROBLEM_SWEEP_STARTUP060.md)
+[Exact Pikachu v0.2 startup defect isolated behind two unrelated fault paths; warm-reset and graphics evidence preserved](PROBLEM_SWEEP_STARTUP059.md)
 
-[STARTUP061 exact-original evidence](PROBLEM_SWEEP_STARTUP061.md)
+[Stronger ordinary-hardware comparison for Magic Jewelry, Gryzor and Top Secret; remaining verdicts unchanged](PROBLEM_SWEEP_STARTUP060.md)
 
-[STARTUP062 exact-original evidence](PROBLEM_SWEEP_STARTUP062.md)
+[Measured display preconditions for MMC5 demos and Simpsons title; isolated Yoda tail and Nintendo test provenance](PROBLEM_SWEEP_STARTUP061.md)
 
-[STARTUP063 exact-original evidence](PROBLEM_SWEEP_STARTUP063.md)
+[Verified Simpsons title graphics/program defect; confirmed Demo Boy II is external kiosk firmware](PROBLEM_SWEEP_STARTUP062.md)
 
-[STARTUP064 exact-original evidence](PROBLEM_SWEEP_STARTUP064.md)
+[Physically authenticated Vs. Castlevania archive has a stuck data line](PROBLEM_SWEEP_STARTUP063.md)
+
+[Documented user-deferred Demo Boy II and proved the broken Mahjong compilation archive receipt](PROBLEM_SWEEP_STARTUP064.md)
 
 ### Specialized hardware dependencies
 
 Demo Boy II [p1] is verified original kiosk firmware, not a defective ROM. See the [device deferral register](COMMERCIAL_DEVICE_DEFERRALS.csv): the external Game Boy display link is not a regular NES cartridge component and is outside the active sweep. The matching external device and media remain unavailable for verification.
 
-[STARTUP065 exact-original evidence](PROBLEM_SWEEP_STARTUP065.md)
+[Titanic authentic title and playable opening recovered; two omitted-trainer archives proved defective](PROBLEM_SWEEP_STARTUP065.md)
 
-[STARTUP066 exact-original evidence](PROBLEM_SWEEP_STARTUP066.md)
+[Proved mismatched North & South archive; isolated the Doraemon power-on dependency](PROBLEM_SWEEP_STARTUP066.md)
 
-[STARTUP067 exact-original evidence](PROBLEM_SWEEP_STARTUP067.md)
+[Proved the complete Jovial Race archive has an incompatible declared startup envelope](PROBLEM_SWEEP_STARTUP067.md)
 
-[STARTUP068 exact-original evidence](PROBLEM_SWEEP_STARTUP068.md)
+[Recovered the authentic Pyramid startup from a verified complete archival wrapper](PROBLEM_SWEEP_STARTUP068.md)
 
-[STARTUP069 exact-original evidence](PROBLEM_SWEEP_STARTUP069.md)
+[Qualified exact cataloged Pac-Mania and Crazy Climber archive startups](PROBLEM_SWEEP_STARTUP069.md)
 
-[STARTUP070 exact-original evidence](PROBLEM_SWEEP_STARTUP070.md)
+[Verified the compact Crazy Climber variant by exact repeated-bank reconstruction](PROBLEM_SWEEP_STARTUP070.md)
 
-[STARTUP071 exact-original evidence](PROBLEM_SWEEP_STARTUP071.md)
+[Verified the authored one-shot audio-only demo startup](PROBLEM_SWEEP_STARTUP071.md)
 
-[STARTUP072 exact-original evidence](PROBLEM_SWEEP_STARTUP072.md)
+[Verified the Mouser alternate’s intentional musical startup](PROBLEM_SWEEP_STARTUP072.md)
 
-[STARTUP073 exact-original evidence](PROBLEM_SWEEP_STARTUP073.md)
+[Verified the exact archive’s ordinary Back to the Future title screen](PROBLEM_SWEEP_STARTUP073.md)
 
-[STARTUP074 exact-original evidence](PROBLEM_SWEEP_STARTUP074.md)
+[Pinned two exact startup graphics failures and reconciled the compatibility summaries](PROBLEM_SWEEP_STARTUP074.md)
 
-[STARTUP075 exact-original evidence](PROBLEM_SWEEP_STARTUP075.md)
+[Qualified two real startup outcomes and identified two reproducible graphics failures](PROBLEM_SWEEP_STARTUP075.md)
 
-[STARTUP076 exact-original evidence](PROBLEM_SWEEP_STARTUP076.md)
+[Identified two truncated unrelated games, a missing cartridge bootstrap and two startup graphics failures](PROBLEM_SWEEP_STARTUP076.md)
 
-[STARTUP077 exact-original evidence](PROBLEM_SWEEP_STARTUP077.md)
+[Distinguish two original-hardware-incompatible demos without changing strict emulation](PROBLEM_SWEEP_STARTUP077.md)
 
-Historical v0.4.0 baseline hardware-incompatible originals: 18; current v0.4.1 register: 154. These are neither strict startup passes nor damaged dumps. They remain in the overall denominator but are not active emulator failures. See the [per-image hardware evidence and workaround status](HARDWARE_INCOMPATIBLE.csv).
+Historical v0.4.0 baseline hardware-incompatible originals: 18; earlier v0.4.1 register snapshot: 154. These are neither strict startup passes nor damaged dumps. They remain in the overall denominator but are not active emulator failures. See the [per-image hardware evidence and workaround status](HARDWARE_INCOMPATIBLE.csv).
 
-[STARTUP079 exact-original evidence](PROBLEM_SWEEP_STARTUP079.md)
+[Identify a complete mislabeled Dragon Buster II dump without changing emulation](PROBLEM_SWEEP_STARTUP079.md)
 
-[STARTUP080 exact-original evidence](PROBLEM_SWEEP_STARTUP080.md)
+[B00daw’s Folly, phases 1 and 2](PROBLEM_SWEEP_STARTUP080.md)
 
-[STARTUP081 exact-original evidence](PROBLEM_SWEEP_STARTUP081.md)
+[The Duel and Matrixz Chess 0.0](PROBLEM_SWEEP_STARTUP081.md)
 
-[STARTUP082: Matrixz Chess opt-in profile and verification](PROBLEM_SWEEP_STARTUP082.md)
+[Matrixz Chess opt-in profile and verification](PROBLEM_SWEEP_STARTUP082.md)
 
-[STARTUP083 exact-original evidence](PROBLEM_SWEEP_STARTUP083.md)
+[Time Conquest graphics failure and three controlled leads](PROBLEM_SWEEP_STARTUP083.md)
 
-[STARTUP084 exact-original evidence](PROBLEM_SWEEP_STARTUP084.md)
+[Darkseed reaches its opening scene](PROBLEM_SWEEP_STARTUP084.md)
 
-[STARTUP085 exact-original evidence](PROBLEM_SWEEP_STARTUP085.md)
+[Two verified titles and two damaged archives](PROBLEM_SWEEP_STARTUP085.md)
 
-[STARTUP086 exact-original evidence](PROBLEM_SWEEP_STARTUP086.md)
+[Master Fighter II: lossless archival layout](PROBLEM_SWEEP_STARTUP086.md)
 
-[STARTUP087 exact-original evidence](PROBLEM_SWEEP_STARTUP087.md)
+[Peach's Nightmare beta: fixed-bank NROM identification](PROBLEM_SWEEP_STARTUP087.md)
 
-[STARTUP088 exact-original evidence](PROBLEM_SWEEP_STARTUP088.md)
+[Jumpy Demo: default-off display workaround](PROBLEM_SWEEP_STARTUP088.md)
 
-[STARTUP089 exact-original evidence](PROBLEM_SWEEP_STARTUP089.md)
+[Two expanded Top Secret Chinese translations: optional final program bank](PROBLEM_SWEEP_STARTUP089.md)
 
-[STARTUP090 exact-original evidence](PROBLEM_SWEEP_STARTUP090.md)
+[Three Bung Game Doctor disks recovered losslessly](PROBLEM_SWEEP_STARTUP090.md)
 
-[STARTUP091 exact-original evidence](PROBLEM_SWEEP_STARTUP091.md)
+[Documented mapper-34 mismatch: Bio Senshi Dan archival conversion](PROBLEM_SWEEP_STARTUP091.md)
 
-[STARTUP094 exact-original evidence](PROBLEM_SWEEP_STARTUP094.md)
+[Capcom music player on PAL timing](PROBLEM_SWEEP_STARTUP094.md)
 
-[STARTUP095 exact-original evidence](PROBLEM_SWEEP_STARTUP095.md)
+[Mixed Booby Kids archive](PROBLEM_SWEEP_STARTUP095.md)
 
-[STARTUP096 exact-original evidence](PROBLEM_SWEEP_STARTUP096.md)
+[Subor III: historical educational cartridge conversion](PROBLEM_SWEEP_STARTUP096.md)
 
-[STARTUP097 exact-original evidence](PROBLEM_SWEEP_STARTUP097.md)
+[Two MMC3 King of Fighters conversions: cold-start APU IRQ](PROBLEM_SWEEP_STARTUP097.md)
 
-[STARTUP098 exact-original evidence](PROBLEM_SWEEP_STARTUP098.md)
+[Composite Nintendo Test Cart archive](PROBLEM_SWEEP_STARTUP098.md)
 
-[STARTUP099 exact-original evidence](PROBLEM_SWEEP_STARTUP099.md)
+[Three legacy mapper-15 conversions: cartridge RAM wiring](PROBLEM_SWEEP_STARTUP099.md)
 
-[STARTUP100 exact-original evidence](PROBLEM_SWEEP_STARTUP100.md)
+[Chinese story-selection menu on Dendy timing](PROBLEM_SWEEP_STARTUP100.md)
 
-[STARTUP101 exact-original evidence](PROBLEM_SWEEP_STARTUP101.md)
+[Two Dragon Ball conversions: verified bank-latch and helper-RAM requirement](PROBLEM_SWEEP_STARTUP101.md)
+
+</details>
 
 [Remaining startup cases and evidence needed](REMAINING_STARTUP.md) · [Exact per-image worklist](REMAINING_STARTUP.csv)
 
-Current release details: [Extended input qualification](EXTENDED_INPUT_QUALIFICATION.md), [normal reset routes](PROBLEM_SWEEP_STARTUP105.md), [deferred devices](PROBLEM_SWEEP_STARTUP106.md), [F003 board correction](PROBLEM_SWEEP_STARTUP107.md).
+Current development verification: [Extended input qualification](EXTENDED_INPUT_QUALIFICATION.md), [normal reset routes](PROBLEM_SWEEP_STARTUP105.md), [deferred devices](PROBLEM_SWEEP_STARTUP106.md), [F003 board correction](PROBLEM_SWEEP_STARTUP107.md).
 
-- [PERF004: native pacing, lossless rewind and compiler optimization](PERFORMANCE_PERF004.md)
-- [PERF005: remaining performance review and copyless state capture](PERFORMANCE_PERF005.md)
+- [Native pacing, lossless rewind and compiler optimization](PERFORMANCE_PERF004.md)
+- [Remaining performance review and copyless state capture](PERFORMANCE_PERF005.md)
 
+## Expanded compatibility qualification
 
-[CP002 historical qualification](CP002_QUALIFICATION.md).
+- [PAL and monochrome startup qualification](CP002_QUALIFICATION.md)
+- [Interrupt startup and compatibility profile qualification](CP003_QUALIFICATION.md)
+- [Interactive and audio-demo startup qualification](CP004_QUALIFICATION.md)
+- [Timed grayscale and controller startup qualification](CP005_QUALIFICATION.md)
+- [Controller, VRAM and audio startup qualification](CP006_QUALIFICATION.md)
+- [Core and expanded startup qualification](CP007_QUALIFICATION.md)
 
-[CP003 historical qualification](CP003_QUALIFICATION.md).
-
-[CP004 historical qualification](CP004_QUALIFICATION.md).
-
-[CP005 historical qualification](CP005_QUALIFICATION.md).
-
-[CP006 historical qualification](CP006_QUALIFICATION.md).
-
-[CP007 qualification](CP007_QUALIFICATION.md), incorporated into the v0.4.1 TAS source update.
+The final qualification is incorporated into the v0.4.1 TAS source update.

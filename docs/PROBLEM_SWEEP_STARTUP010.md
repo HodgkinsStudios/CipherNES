@@ -1,4 +1,5 @@
-# CipherNES STARTUP010: Rampage startup and cartridge layout defects
+<a id="ciphernes-startup010-rampage-startup-and-cartridge-layout-defects"></a>
+# Rampage startup and cartridge layout defects
 
 The engine, frontend and test sources are unchanged. Independently verified AccuracyCoin 147/147 and 118/118 native results are carried from STARTUP003, not freshly rerun.
 

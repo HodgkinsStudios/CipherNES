@@ -1,4 +1,5 @@
-# CP123 — Bandai Karaoke Studio mapper 188
+<a id="cp123--bandai-karaoke-studio-mapper-188"></a>
+# Bandai Karaoke Studio mapper 188
 
 Reference: [NESdev mapper 188](https://www.nesdev.org/wiki/INES_Mapper_188). No ROM-specific profiles, patches, or original ROM changes.
 

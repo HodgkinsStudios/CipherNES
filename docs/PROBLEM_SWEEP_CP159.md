@@ -1,4 +1,5 @@
-# CP159 — Graphics failure recovery and confirmed original corruption
+<a id="cp159--graphics-failure-recovery-and-confirmed-original-corruption"></a>
+# Graphics failure recovery and confirmed original corruption
 
 Restored CP158 source SHA-256 `9fa50b371ce12668f449501c9949d8eb28c4722793712ba8d619fb6f2acfa272` and accompanying documentation archive SHA-256 `6ed17b09e26f13f697b2784cf1894b9f007122453fc4729e5fb1ac2e0b778872`; both matched. The investigation resumed with GRAPHICS_FAIL entries. Acquired private mapper archives covering all 85 outstanding graphics failures; four split mapper-1/4 parts matched their recorded SHA-256 metadata before reassembly. All 85 original identities independently matched registered SHA-256; fresh 600-frame isolated headless runs with the CP142 input sequence completed, yielding 510 sampled frame hashes. 55 additional passing same-title references also completed 600-frame replays (330 frame hashes). No raw ROMs, BIOS, screenshots, or build outputs included.
 

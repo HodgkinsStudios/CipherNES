@@ -1,4 +1,5 @@
-# STARTUP086: Master Fighter II: lossless archival layout
+<a id="startup086-master-fighter-ii-lossless-archival-layout"></a>
+# Master Fighter II: lossless archival layout
 
 The untouched original reaches the Master Fighter II title and interactive fighter selection under strict emulation. The loader recognizes an exact legacy archival bank alignment; rotating only its existing bytes reconstructs a separately verified working full image byte-for-byte. Native file, anonymous memory and renamed desktop loads match that image. A fight starts, but sampled fight graphics include visible distortion also present in the reference: startup PASS only, not full-game or graphics accuracy.
 

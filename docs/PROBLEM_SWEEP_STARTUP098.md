@@ -1,4 +1,5 @@
-# STARTUP098: Composite Nintendo Test Cart archive
+<a id="startup098-composite-nintendo-test-cart-archive"></a>
+# Composite Nintendo Test Cart archive
 
 This is a mixed, incomplete dump, not a functional Nintendo test cartridge. Its program matches 32,765 of the 32,768 bytes of the RumbleStation 15-in-1 menu bank, including the complete reset/NMI/IRQ vectors. In contrast, all 8,192 bytes of its graphics match the Nintendo Power Pad Test graphics chip. The source menu cartridge contains 1 MiB of program and 1 MiB of graphics; neither the correct menu graphics nor the 15-game bank set is present in this NROM image. Both supplied comparison cartridges independently match catalogue chip checksums. The unchanged suspect loads but displays the menu using unrelated diagnostic glyphs, in both file and anonymous-memory paths. This finding concerns this exact file, not the provenance or validity of every Nintendo diagnostic.
 
