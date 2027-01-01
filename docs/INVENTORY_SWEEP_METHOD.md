@@ -4,7 +4,7 @@ A startup pass answers one question: **does this exact original reach an identif
 
 ## Population and identity
 
-The import added 5,120 distinct identities to a prior register of 10,783: 4,522 NES cartridge files, 113 UNIF files and 485 disk files. An additional 1,520 filenames map to already registered hashes and do not represent additional unique tests. Each test uses the complete original-file SHA-256, including any header. The file's size and SHA-256 are checked against the register before testing and checked again afterward. Images are not patched, reheadered or silently replaced. A folder or filename is not evidence of the mapper, board, region support or dump quality.
+The import added 5,120 distinct identities to a prior register of 10,783: 4,522 NES cartridge files, 113 UNIF files and 485 disk files. Each test uses the complete original-file SHA-256, including any header. The file's size and SHA-256 are checked against the register before testing and checked again afterward. Images are not patched, reheadered or silently replaced. A folder or filename is not evidence of the mapper, board, region support or dump quality.
 
 ## Completed accessible sweep
 
@@ -29,7 +29,7 @@ A publisher logo, prerendered opening scene, ongoing disk load, device request o
 
 - [Full SHA-256 register](ROM_STATUS.csv) and [compatibility tables](COMPATIBILITY.md)
 - [Per-image observations](INVENTORY_SWEEP_PROGRESS.csv), including the visual milestone or remaining question
-- [Unverified queue](ROM_UNVERIFIED.csv), [filename aliases](ROM_FILENAME_ALIASES.csv) and [problem register](ROM_PROBLEMS.csv)
+- [Unverified queue](ROM_UNVERIFIED.csv) and [problem register](ROM_PROBLEMS.csv)
 
 ROMs, firmware, private storage details and downloaded artwork are not distributed with these records.
 

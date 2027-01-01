@@ -108,11 +108,10 @@ The compatibility register contains **15,903 unique ROM images**, of which 15,89
 - **94.01%** of evaluated identities pass (14,944 / 15,896).
 - **97.96%** of evaluated identities pass when proven defective originals are excluded (14,944 / 15,255).
 - **149 unresolved evaluated identities** and **7 unverified originals** remain.
-- 1,520 alternate filenames match existing hashes and do not increase the unique-image count.
 
 A pass indicates a title screen, menu or independently corroborated startup equivalent, including intentional audio-only and diagnostic programs. These results do not establish full-game playability. ROMs are counted by unique SHA-256 hash; non-ROM files are excluded. Controller and device routes establish headless startup compatibility, not desktop or physical-hardware validation. Historical sweep methods, per-image observations and previous results are documented in the [startup evidence archive](docs/STARTUP_EVIDENCE_INDEX.md).
 
-[Unverified ROM queue](docs/ROM_UNVERIFIED.csv) · [Filename aliases](docs/ROM_FILENAME_ALIASES.csv)
+[Unverified ROM queue](docs/ROM_UNVERIFIED.csv)
 
 ### Optional compatibility mode
 
