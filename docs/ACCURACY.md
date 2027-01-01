@@ -8,7 +8,7 @@ The initial v0.4.1 source qualification reproduced 147/147 in strict and enabled
 
 Fresh 6,000-frame tests on ordinary portable-LTO and profile-guided v0.4 qualification builds reproduced **147/147** in strict and enabled-but-unlisted Compatibility Mode, with identical reference RAM and final framebuffer SHA-256. The full configured native suite passed **142/142**; four original-cartridge-dependent and three separately scoped checks are explicitly excluded. Independent frontend checks passed 172 workspace, 24 desktop, 25 arcade, 37 extended-input, 16 Power Pad and 29 Family BASIC cases, plus controller/TAS/NSF/runtime/storage/artwork checks. Game and music library tests passed 30/30 and 11/11, respectively. A further 3,450 per-frame clock/PCM/RGB/serialized-state rows matched the qualified baseline. See [performance validation](PERFORMANCE_PERF005.md) and [desktop qualification](UI_OVERHAUL_PROGRESS.md).
 
-The 310-entry external diagnostic register is historical and cumulative. The release qualification does not represent a fresh complete external sweep, a new startup compatibility verdict or physical accessory/display acceptance.
+The original 310-entry external diagnostic register is historical and cumulative. The [combined diagnostic image register](#combined-diagnostic-image-register) includes the subsequent extended and generated phase fixtures by unique executable hash. The release qualification does not represent a fresh complete external sweep, a new startup compatibility verdict or physical accessory/display acceptance.
 
 All 147 scored NTSC tests in AccuracyCoin by Chris Siebert pass. The v1.2.3 release candidate (verification record 58, fresh non-LTO and LTO builds) and earlier preparation build (verification record 44) and historical v1.2.2.1 baseline (verification record 25) reproduce the original reference framebuffer, as did earlier v1.2, v1.2.1 and v1.2.2 builds; AccuracyCoin is one file in the extended register, not 147 additional files.
 
@@ -68,7 +68,27 @@ After the custom palette and sprite-limit source changes, the configured CP007 n
 
 ## Extended diagnostic baseline — December 2026
 
-A separate [filename-searchable diagnostic baseline](NEW_TEST_BASELINE.md) records tests on the unchanged v0.4.1 development source. [Current development results](NEW_TEST_PROGRESS.md) report 192/192 configured native regressions, actual dual Legacy 147/147 AccuracyCoin, all four optional measured-position 147/147 runs, 65/65 RAMBO-1 guest checks and 34/35 geometry fixtures. The [current filename/hash register](NEW_TEST_CURRENT_FILES.csv) preserves the 145 historical configurations and six additional hardware configurations; the [separate phase register](NEW_TEST_PHASE_RESULTS.csv) records 1,106/1,106 original authored cases in supported measured/reference configurations. Analog, alternative hardware-revision and unsupported geometry criteria remain separate and unqualified. None of those denominators is added to the historical register or AccuracyCoin total.
+A separate [filename-searchable diagnostic baseline](NEW_TEST_BASELINE.md) records tests on the unchanged v0.4.1 development source. [Current development results](NEW_TEST_PROGRESS.md) report 192/192 configured native regressions, actual dual Legacy 147/147 AccuracyCoin, all four optional measured-position 147/147 runs, 65/65 RAMBO-1 guest checks and 34/35 geometry fixtures. The [current filename/hash register](NEW_TEST_CURRENT_FILES.csv) preserves the 145 historical configurations and six additional hardware configurations; the [separate phase register](NEW_TEST_PHASE_RESULTS.csv) records 1,106/1,106 original authored cases in supported measured/reference configurations. Analog, alternative hardware-revision and unsupported geometry criteria remain separate and unqualified. These run and subtest denominators are not added to the historical register or AccuracyCoin total. The separate [combined image register](#combined-diagnostic-image-register) deduplicates executable hashes across the source registers.
+
+## Combined diagnostic image register
+
+| Diagnostic collection (unique SHA-256) | Recorded pass | Scoped pass | Fail | Load rejected | Manual pending | Unverified | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Historical primary (NTSC-focused) | 271 | 0 | 4 | 0 | 0 | 14 | 289 |
+| Historical PAL | 15 | 0 | 1 | 0 | 0 | 0 | 16 |
+| Historical FDS | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
+| Additional extended diagnostics | 48 | 24 | 3 | 1 | 50 | 0 | 126 |
+| Additional generated timing fixtures | 0 | 279 | 0 | 0 | 0 | 0 | 279 |
+| **Total** | **336** | **303** | **8** | **1** | **50** | **14** | **712** |
+
+The [combined SHA-256 image register](DIAGNOSTIC_IMAGE_REGISTER.csv) reconciles every executable identity in the five published source registers: [primary NTSC](TEST_ROM_RESULTS.csv), [PAL](PAL_TEST_ROM_RESULTS.csv), [FDS](FDS_TEST_ROM_RESULTS.csv), [extended file/configuration](NEW_TEST_CURRENT_FILES.csv) and [measured timing phases](NEW_TEST_PHASE_RESULTS.csv). It records one row per distinct executable image, not one row per subtest, filename alias, benchmark run, physical criterion or source generator.
+
+- The original 310 file entries contain 307 unique hashes. The current per-file verdicts in the source registers are 291 PASS, 5 FAIL and 14 UNVERIFIED; three duplicate primary hashes are PASS. The old 240-PASS primary summary is superseded by the 274-PASS row-level register below.
+- The 151 extended configuration rows cover 135 distinct images. Nine are already in the historical register, leaving 126 additional images. The two `MATCH_NATIVE` identities are among those overlaps. Multiple hardware configurations of the same image are not additional images.
+- The 1,106 phase configurations cover 284 distinct executable hashes. Five original console diagnostics are already counted in the historical and extended registers; the other 279 hashes are generated timing fixtures with `PASS_SCOPED` results (201 clock-edge, 75 evaluator-stop, two directed INC/INC,X and one CNROM bank-latch image).
+- The baseline file and supplemental revision, deferred-scope and RAMBO-1 registers add no new executable identities. Baseline Python generator hashes are not executable ROM images. All 147 AccuracyCoin test results and the 65 RAMBO-1 individual checks remain separate subtest denominators.
+
+For a repeated hash, this inventory assigns the earliest source collection and its recorded file verdict, while retaining later source-specific statuses and configuration counts in the CSV. All overlapping historical images have a recorded PASS; later scoped or native-match evidence does not replace that verdict or establish additional image passes. `PASS` reflects each register's documented criterion, which may itself be scoped. `PASS_SCOPED` is explicitly scoped in the extended/phase registers. Three alternate physical board failures are retained among the eight failures, the unsupported NROM geometry remains a load rejection, 50 physical/acoustic criteria remain pending and 14 historical images remain unverified. No status was changed merely to reconcile counts, and no new test-ROM sweep was performed.
 
 ## Verification scope
 
@@ -82,14 +102,14 @@ The v1.2 cartridge/NSF manifest contains **308 entries (305 unique SHA-256 hashe
 
 | Status | Files |
 |---|---:|
-| **PASS** | **240** |
-| FAIL | 5 |
+| **PASS** | **274** |
+| FAIL | 4 |
 | LOAD_FAIL | 0 |
-| UNVERIFIED | 47 |
+| UNVERIFIED | 14 |
 | UNSUPPORTED_FORMAT | 0 |
 | **Total** | **292** |
 
-PASS among scored entries: 240/245 (97.96%) on the intended supported hardware/display profiles, with no remaining loader failures. This is **not** a total hardware-accuracy percentage. 47 entries have no definitive verdict. verification record 70 automatic IRQ/RGB: 235/241; original verification record 69 profile counts below are historical. The pre-verification record 24 baseline was 206 PASS / 6 FAIL / 1 LOAD_FAIL / 79 UNVERIFIED. Results combine targeted runs on successive v1.2 builds and carried-forward observations, not a fresh full test-ROM resweep on the final release. Full machine-readable history: [NTSC CSV](TEST_ROM_RESULTS.csv).
+PASS among recorded scored entries: 274/278 (98.56%) on the intended supported hardware/display profiles, with no remaining loader failures. There are 14 entries with no definitive verdict. These counts match the per-file entries below and the machine-readable NTSC register; the older 240 PASS / 5 FAIL / 47 UNVERIFIED summary was superseded by later documented follow-ups. This is **not** a total hardware-accuracy percentage. verification record 70 automatic IRQ/RGB: 235/241; original verification record 69 profile counts below are historical. The pre-verification record 24 baseline was 206 PASS / 6 FAIL / 1 LOAD_FAIL / 79 UNVERIFIED. Results combine targeted runs on successive v1.2 builds and carried-forward observations, not a fresh full test-ROM resweep on the final release. Full machine-readable history: [NTSC CSV](TEST_ROM_RESULTS.csv).
 
 Verification record 70 verified three color-window raster effects and Litewall5 controller-driven pattern changes. Scope and evidence: diagnostic sweep report. All 55 previously unverified files executed successfully; 51 retained UNVERIFIED at verification record 70.
 
