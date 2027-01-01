@@ -65,14 +65,16 @@ Explore the [UI guide](docs/UI_GUIDE.md), [desktop qualification](docs/UI_OVERHA
 
 <p align="center"><img src="assets/screenshots/accuracycoin-147-of-147.png" width="480" alt="Historical AccuracyCoin reference showing 147 of 147 tests passed" /></p>
 
-| Diagnostic collection (unique SHA-256) | Recorded pass | Scoped pass | Fail | Load rejected | Manual pending | Unverified | Total |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Historical primary (NTSC-focused) | 271 | 0 | 4 | 0 | 0 | 14 | 289 |
-| Historical PAL | 15 | 0 | 1 | 0 | 0 | 0 | 16 |
-| Historical FDS | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
-| Additional extended diagnostics | 48 | 24 | 3 | 1 | 50 | 0 | 126 |
-| Additional generated timing fixtures | 0 | 279 | 0 | 0 | 0 | 0 | 279 |
-| **Total** | **336** | **303** | **8** | **1** | **50** | **14** | **712** |
+| Diagnostic collection | Pass | Fail | Load rejected | Manual pending | Unverified | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Primary (NTSC-focused) | 271 | 4 | 0 | 0 | 14 | 289 |
+| PAL | 15 | 1 | 0 | 0 | 0 | 16 |
+| FDS | 2 | 0 | 0 | 0 | 0 | 2 |
+| Extended diagnostics | 72 | 3 | 1 | 50 | 0 | 126 |
+| Generated timing fixtures | 279 | 0 | 0 | 0 | 0 | 279 |
+| **Total** | **639** | **8** | **1** | **50** | **14** | **712** |
+
+*Pass includes 336 recorded PASS and 303 scoped PASS results. Scoped results meet documented criteria for the tested profile or configuration; they do not imply complete physical hardware validation. Each diagnostic image is counted once by its SHA-256 hash.*
 
 All **147/147** scored AccuracyCoin tests passed in strict mode and enabled-but-unlisted Compatibility Mode, with matching reference RAM and framebuffer hashes. The current TAS Studio development build also passed:
 
@@ -82,7 +84,7 @@ All **147/147** scored AccuracyCoin tests passed in strict mode and enabled-but-
 
 See [TAS Studio qualification](docs/TAS_STUDIO_VALIDATION.md), [core qualification](docs/CP007_QUALIFICATION.md) and [video-enhancement validation](docs/ACCURACY.md#v041-development--video-presentation-options) for the measured scope and earlier results.
 
-The table combines the recorded results for **712 unique diagnostic ROM, NSF and FDS images**, including generated timing fixtures. It deduplicates the original 310 file entries (307 unique hashes), 135 extended diagnostic identities (126 additional hashes), and 284 measured-timing fixture identities (279 additional hashes). Counts retain the original register's recorded verdict when an identical image appears in a later register; the later configurations remain documented separately. A recorded pass can be scoped to a particular authored criterion or supported profile. These are cumulative documented results, not a fresh complete sweep or a universal hardware-accuracy percentage. The screenshot is from an earlier verified build. [Combined image register (CSV)](docs/DIAGNOSTIC_IMAGE_REGISTER.csv) · [Counting method and evidence](docs/ACCURACY.md#combined-diagnostic-image-register).
+The table combines the recorded results for **712 unique diagnostic ROM, NSF and FDS images**, including generated timing fixtures. It deduplicates the original 310 file entries (307 unique hashes), 135 extended diagnostic identities (126 additional hashes), and 284 measured-timing fixture identities (279 additional hashes). Counts retain the original register's recorded verdict when an identical image appears in a later register; the later configurations remain documented separately. These are cumulative documented results, not a fresh complete sweep or a universal hardware-accuracy percentage. The screenshot is from an earlier verified build. [Combined image register (CSV)](docs/DIAGNOSTIC_IMAGE_REGISTER.csv) · [Counting method and evidence](docs/ACCURACY.md#combined-diagnostic-image-register).
 
 The separate [extended diagnostic baseline](docs/NEW_TEST_BASELINE.md) covers 135 executable identities and 145 initial configuration runs. Including six subsequent scoped hardware configurations, the [extended diagnostic results](docs/NEW_TEST_PROGRESS.md) now account for 151 configuration runs: 52 PASS, 43 scoped PASS, 2 native matches, 3 deferred alternative-revision failures, 1 deliberate geometry rejection and 50 manual/acoustic measurements. RAMBO-1 passes 65/65 actual guest checks; Holy Mapperel passes 34/35 fixtures. All 19 previous virtual replacement dependencies have operational paths, not 19 full passes. The six additional virtual console/controller configurations use already-counted images. The optional [measured NTSC cold alignment](docs/NTSC_CLOCK_ALIGNMENT.md) matches all 1,106 formerly unavailable authored phase configurations and four separately measured 147/147 AccuracyCoin runs. Legacy remains default, with dual strict/enabled-unlisted 147/147 and 192/192 native configured regressions. [Exact file register](docs/NEW_TEST_CURRENT_FILES.csv) · [Phase register](docs/NEW_TEST_PHASE_RESULTS.csv) · [Deferred physical scope](docs/NEW_TEST_DEFERRED_SCOPE.csv). This is current-model digital/visual evidence, not acoustic fidelity or complete alternate-hardware compatibility.
 
