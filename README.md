@@ -24,17 +24,17 @@
 
 CipherNES is an NES and Famicom emulator for Linux written in C++17 with an SDL2 frontend.
 
-**Platform support:** Linux x86-64.
-
 | AccuracyCoin (NTSC) | ROM-free regressions | Startup compatibility |
 | :---: | :---: | :---: |
 | **147 / 147** | **192 / 192** in scope | **94.01%** of evaluated images |
 
-Development base: **v0.4.1**, including the CP007 qualification updates, TAS Studio with corrected FM2 synchronization, BK2 imports and region-paced timeline transport, custom RGB palettes, optional sprite-limit removal, the qualified controller, virtual-cartridge, NSF2 and mapper diagnostics, and optional experimental NTSC CPU/PPU clock alignment. Latest downloadable pre-release: **v0.4.0**. No v0.4.1 release package has been published.
+**Current source:** v0.4.1 (in development). **Latest downloadable pre-release:** v0.4.0. A v0.4.1 release package has not been published.
+
+The current development version includes TAS Studio with corrected FM2 synchronization, BK2 imports and region-paced transport, custom RGB palettes, optional sprite-limit removal, expanded hardware diagnostics and experimental NTSC CPU/PPU clock alignment.
 
 The v0.4 series introduces the redesigned desktop workspace and accuracy-preserving performance improvements. The optional profile-guided build reduced median CPU time by 10.9–26.8% on twelve measured workloads relative to the ordinary v0.4 development build. Native-speed forward and rewind diagnostics presented all 7,680 measured frames at approximately the original console cadence. See [performance and qualification](docs/PERFORMANCE_PERF005.md) for the test scope, exact results and hardware limitations.
 
-The v0.4.1 source adds ordinary cartridge mapper and board support, FDS disk-layout fixes, exact archival compatibility profiles and bounded specialized hardware startup paths. See [changes and limitations](docs/CHANGELOG.md).
+Version 0.4.1 also expands cartridge mapper and board support, improves FDS disk handling, adds exact-hash compatibility profiles and supports selected specialized hardware startup paths. See the [changelog](docs/CHANGELOG.md) for details.
 
 ## Features
 
@@ -55,7 +55,6 @@ The v0.4.1 source adds ordinary cartridge mapper and board support, FDS disk-lay
 - **Unified input and appearance:** select **Input Configuration → Controllers** or **Expansion** for device-specific mapping. Dark, light, system and high-contrast appearances follow the shared [Cipher design system](docs/CIPHER_DESIGN_SYSTEM.md).
 - **Home-console controller hardware:** explicit NES-101 and HVC-001 controller I/O models, a four-logical-pad Four Score adapter and digital Famicom microphone contact. See [controller hardware and limitations](docs/CONTROLLER_HARDWARE.md).
 - **Virtual cartridge replacement:** the source supports explicitly confirmed, stable-power replacement of supported virtual cartridges during RAM-resident diagnostic execution, with a distinct ephemeral timeline. See [operation and limits](docs/VIRTUAL_CARTRIDGE.md).
-
 - **Sprite-limit removal:** Preferences → Video → Remove sprite limit (RGB) reduces hardware-limit flicker on supported ordinary NES/Famicom cartridges without changing PPU state or bus timing. Off by default. [Video enhancements](docs/VIDEO_ENHANCEMENTS.md).
 - **Custom RGB palettes:** Import 64-color or 512-color raw RGB .pal files in Preferences → Palette (next to Video). Toggle custom colors without changing hardware emulation. [Palette guide](docs/VIDEO_ENHANCEMENTS.md).
 - **TAS Studio:** Record or edit both controllers’ inputs on one timeline beside the game. Play at the cartridge’s nominal cadence, step either direction, seek, undo edits, and save or export without touching the normal game’s battery. Continuous transport caches editor chrome separately from live game frames; no guest row is skipped. CI, FM2, BK2 and older native projects remain readable; protected takes are edited as separate copies. [Studio handbook](docs/TAS_STUDIO.md) · [56.839-second TAS replay](docs/TAS_VICTORY.md) · [native format](docs/TAS_FORMAT.md) · [validation](docs/TAS_STUDIO_VALIDATION.md).
@@ -73,11 +72,15 @@ Explore the [UI guide](docs/UI_GUIDE.md), [desktop qualification](docs/UI_OVERHA
 | FDS | 2 | 0 | 0 | 2 |
 | **Total** | **257** | **6** | **47** | **310** |
 
-All 147 scored AccuracyCoin tests passed in strict mode and enabled-but-unlisted Compatibility Mode, with matching reference RAM and framebuffer hashes. The CP007 core qualification passed 181 configured ROM-free native regressions and reproduced both AccuracyCoin results; see [CP007 qualification](docs/CP007_QUALIFICATION.md). The current TAS Studio development build passed 192 configured native regressions, 38 actual desktop Studio checks, 48 exact active-render comparisons, 385 session assertions and 212 neighbor-cache comparisons, along with the workspace/library suites. It reproduced 147/147 AccuracyCoin in both modes and the exact 6,056-interval reference FM2 RAM streams. See [TAS Studio qualification](docs/TAS_STUDIO_VALIDATION.md) for the measured scope. The table above is a historical external test-ROM register, not a fresh complete sweep. The screenshot is from an earlier verified build. See [accuracy and diagnostics](docs/ACCURACY.md) for the precise scope.
+All **147/147** scored AccuracyCoin tests passed in strict mode and enabled-but-unlisted Compatibility Mode, with matching reference RAM and framebuffer hashes. The current TAS Studio development build also passed:
 
-The subsequent video presentation development checks passed **183/183** configured native regressions and retained the 147/147 AccuracyCoin result and both canonical hashes. [Video-enhancement validation](docs/ACCURACY.md#v041-development--video-presentation-options).
+- 192/192 configured native regressions.
+- 38/38 desktop Studio checks, 48 exact active-render comparisons, 385 session assertions and 212 neighbor-cache comparisons.
+- Exact reference FM2 RAM streams across all 6,056 executed intervals in both supported startup origins.
 
-The table covers 310 diagnostic file entries (307 unique SHA-256 hashes), not individual hardware tests. The [accuracy documentation](docs/ACCURACY.md) lists the test ROMs used, their SHA-256 hashes, individual results, supporting evidence and reproduction procedures.
+See [TAS Studio qualification](docs/TAS_STUDIO_VALIDATION.md), [core qualification](docs/CP007_QUALIFICATION.md) and [video-enhancement validation](docs/ACCURACY.md#v041-development--video-presentation-options) for the measured scope and earlier results.
+
+The table above is a historical external test-ROM register covering 310 file entries (307 unique SHA-256 hashes), not individual hardware tests or a fresh complete sweep. The screenshot is from an earlier verified build. The [accuracy documentation](docs/ACCURACY.md) records individual results, hashes, evidence and reproduction procedures.
 
 The separate [extended diagnostic baseline](docs/NEW_TEST_BASELINE.md) covers 135 executable identities and 145 initial configuration runs. The current [extended diagnostic results](docs/NEW_TEST_PROGRESS.md) records 52 PASS, 37 scoped PASS, 2 native matches, 3 deferred alternative-revision failures, 1 deliberate geometry rejection and 50 manual/acoustic measurements. RAMBO-1 passes 65/65 actual guest checks; Holy Mapperel passes 34/35 fixtures. All 19 previous virtual replacement dependencies have operational paths, not 19 full passes. The six additional virtual console/controller configurations pass separately. The optional [measured NTSC cold alignment](docs/NTSC_CLOCK_ALIGNMENT.md) matches all 1,106 formerly unavailable authored phase configurations and four separately measured 147/147 AccuracyCoin runs. Legacy remains default, with dual strict/enabled-unlisted 147/147 and 192/192 native configured regressions. [Exact file register](docs/NEW_TEST_CURRENT_FILES.csv) · [Phase register](docs/NEW_TEST_PHASE_RESULTS.csv) · [Deferred physical scope](docs/NEW_TEST_DEFERRED_SCOPE.csv). This is current-model digital/visual evidence, not acoustic fidelity or complete alternate-hardware compatibility.
 
@@ -107,7 +110,7 @@ The compatibility register contains **15,903 unique ROM images**, of which 15,89
 - **149 unresolved evaluated identities** (33 historical, 116 newly tested).
 - 1,520 alternate filenames match existing hashes and do not increase the unique-image count.
 
-A pass indicates a title screen, menu or independently corroborated startup equivalent, including intentional audio-only and diagnostic programs. These results do not establish full-game playability. ROMs are counted by unique SHA-256 hash; non-ROM files are excluded. The December 29, 2026 sweep tested 5,113 of the 5,120 newly cataloged originals on the unchanged v0.4.0 release. It recorded 4,448 startup passes (86.99% of those tested): 3,855 through passive release execution, 561 through independently matched controller routes, 29 through corroborated normal FDS side changes, and three through keyboard routes. Of the 665 remaining tested cases, 371 are inconclusive, 262 were rejected by the loader, and 32 show material graphics failures. Seven oversized UNIF originals could not be transferred for testing and remain UNVERIFIED. The initial sweep preserved earlier verdicts; published v0.4.1 qualified 528 of the 665 new problems; the incorporated CP007 qualification covers 549. Controller and device routes establish a headless core milestone, not desktop or physical hardware validation. [Per-image observations](docs/INVENTORY_SWEEP_PROGRESS.csv) · [test method](docs/INVENTORY_SWEEP_METHOD.md).
+A pass indicates a title screen, menu or independently corroborated startup equivalent, including intentional audio-only and diagnostic programs. These results do not establish full-game playability. ROMs are counted by unique SHA-256 hash; non-ROM files are excluded. The December 29, 2026 sweep tested 5,113 of the 5,120 newly cataloged originals on the unchanged v0.4.0 release. It recorded 4,448 startup passes (86.99% of those tested): 3,855 through passive release execution, 561 through independently matched controller routes, 29 through corroborated normal FDS side changes, and three through keyboard routes. Of the 665 remaining tested cases, 371 are inconclusive, 262 were rejected by the loader, and 32 show material graphics failures. Seven oversized UNIF originals could not be transferred for testing and remain UNVERIFIED. The initial sweep preserved earlier verdicts; an earlier v0.4.1 development qualification resolved 528 of the 665 new problems; the current source incorporates results for 549. Controller and device routes establish a headless core milestone, not desktop or physical hardware validation. [Per-image observations](docs/INVENTORY_SWEEP_PROGRESS.csv) · [test method](docs/INVENTORY_SWEEP_METHOD.md).
 
 [Unverified ROM queue](docs/ROM_UNVERIFIED.csv) · [Filename aliases](docs/ROM_FILENAME_ALIASES.csv)
 
@@ -172,7 +175,9 @@ See the [user guide](docs/USER_GUIDE.md) for configuration, save file locations,
 | [Game Genie](docs/GAME_GENIE.md) | [Compatibility](docs/COMPATIBILITY.md) |
 | [Release notes](docs/CHANGELOG.md) | [Verification history](docs/VERIFICATION_HISTORY.md) |
 
-[Full documentation index](docs/README.md)
+[Full documentation index](docs/README.md) · [Historical qualification records](docs/VERIFICATION_HISTORY.md)
+
+Earlier development qualification reports: [CP002](docs/CP002_QUALIFICATION.md), [CP003](docs/CP003_QUALIFICATION.md), [CP004](docs/CP004_QUALIFICATION.md), [CP005](docs/CP005_QUALIFICATION.md), [CP006](docs/CP006_QUALIFICATION.md) and [CP007](docs/CP007_QUALIFICATION.md).
 
 ## Reporting issues
 
@@ -187,8 +192,11 @@ Thanks to the following projects and contributors:
 | [AccuracyCoin](https://github.com/100thCoin/AccuracyCoin) & [TriCNES](https://github.com/100thCoin/TriCNES) — Chris “100th_Coin” Siebert | Hardware tests and PPU, APU and DMA timing references. |
 | [AprNes](https://github.com/erspicu/AprNes) — erspicu | DMC and DMA behavior reference. |
 | [NESdev](https://www.nesdev.org/wiki/Nesdev_Wiki) — NESdev community | NES hardware and cartridge documentation. |
+| [RATNES](https://github.com/mikolalysenko/ratnes) — Mikola Lysenko | Additional test ROM sources and an independent reference for TAS replay verification. |
 
-Thanks also to the NES test ROM authors and preservation community.
+Special thanks to the developers and maintainers of all test ROMs and diagnostic suites used to validate CipherNES. Their work is invaluable to emulator accuracy and hardware research.
+
+Thanks also to the NES preservation community.
 
 For full attribution and licensing information, see [Third-Party Notices](THIRD_PARTY_NOTICES.md).
 
@@ -197,16 +205,3 @@ For full attribution and licensing information, see [Third-Party Notices](THIRD_
 CipherNES is distributed under the [MIT License](LICENSE). Copyright © 2026 Jacob Hodgkins (HodgkinsStudios). See [third-party notices](THIRD_PARTY_NOTICES.md). No commercial game ROMs, external test-ROM binaries, Game Genie firmware, BIOS images or compiled executables are included in the source distribution.
 
 Nintendo, NES and Famicom are trademarks of their respective owners. CipherNES is an independent project and is not affiliated with or endorsed by Nintendo.
-
-
-[CP002 working qualification](docs/CP002_QUALIFICATION.md) — 177/177 native and actual dual147/147; three new classifications, no public source update.
-
-[CP003 working qualification](docs/CP003_QUALIFICATION.md) — 178/178 native and actual dual147/147; three additional exact HWI classifications, no public source update.
-
-[CP004 working qualification](docs/CP004_QUALIFICATION.md) — four additional strict startup-equivalent passes; core unchanged from CP003, no public source update.
-
-[CP005 working qualification](docs/CP005_QUALIFICATION.md) — three additional strict startup-equivalent passes; core unchanged from CP004, no public source update.
-
-[CP006 working qualification](docs/CP006_QUALIFICATION.md) — two exact optional hardware-dependent profiles, two strict startup-equivalent passes, actual dual147/147 and native179/179; no public source update.
-
-[CP007 qualification](docs/CP007_QUALIFICATION.md) — two exact optional hardware-dependent profiles, two strict startup-equivalent passes, 147/147 in both modes and 181/181 native regressions; incorporated into the current source.
