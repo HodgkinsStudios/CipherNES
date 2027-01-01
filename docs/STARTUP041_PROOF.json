@@ -65,7 +65,7 @@
     "shifted-program-evidence/SIX_SHIFTED_PROGRAM_NATIVE_PROOF.json": "6132ede40bb956bdf8169e3057059e2b01b8c659cc21dd7f09b4f35d2ece3e92",
     "shifted-program-evidence/measure_shifted_programs.py": "d6c889dcf14b00ecef8b0103caca48e60c2a45653fa1d8eb847f1c3283e11897"
   },
-  "held_summary": "No reclassification of unrelated titles, translated material, or protected formats. Diagnostic DIAG042 remains paused. The four exact wrapped FDS cartridge cases continue through their own physical status-register controls in the next pass.",
+  "held_summary": "No reclassification of unrelated titles, translated material, or protected formats. Diagnostic DIAG042 remains paused. The four exact wrapped FDS cartridge cases continue through their own physical status-register controls in subsequent validation.",
   "checkpoint": "STARTUP041",
   "counts": {
     "PASS": 10076,

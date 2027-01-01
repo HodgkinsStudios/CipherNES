@@ -121,7 +121,7 @@ Three alternated pairs per row, same host, authored polling cartridge, portable 
 
 The median paired improvement for repeated frame-back was **6.06×**. The tested hot-state footprint at the end of the scrub was **269,143 → 2,427,735 bytes**; instant nearby steps cost memory, within the existing 32 MiB limit. Long seeks still emulate the outstanding intervals. Small changes in timings, CPU and RSS on these short runs are not claimed as general improvements.
 
-With Studio closed, eight alternating shipping-executable pairs (180 frames after warmup) measured median frame-plus-render **17.42 → 14.92 ms**; candidate lower in 6/8. The ordinary engine is unchanged, cloud jitter was substantial, and this is not an ordinary-gameplay FPS claim. Raw trial receipts accompany the private checkpoint.
+With Studio closed, eight alternating shipping-executable pairs (180 frames after warmup) measured median frame-plus-render **17.42 → 14.92 ms**; candidate lower in 6/8. The ordinary engine is unchanged, cloud jitter was substantial, and this is not an ordinary-gameplay FPS claim. Raw trial receipts are retained in the non-distributed validation records.
 
 To rerun the editor comparison, use `python3 tests/benchmark_tas_simple.py /path/to/M6 /path/to/matching/non-LTO/core-objects --output pairs.json`. The frame-back and redraw fixtures use generated software only.
 

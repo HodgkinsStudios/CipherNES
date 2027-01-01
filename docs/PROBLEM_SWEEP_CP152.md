@@ -1,6 +1,6 @@
 # CP152 — Mapper 184 archival CHR layout recovery
 
-Restored CP151 SHA-256 `405e929ef0a7cbd79ddca278880e97a3c7884462708701e8b90fe6b8d6d091f1` against its handoff. The investigation focused on GRAPHICS_FAIL cases. Reused mapper 3 and 6 archives and downloaded mapper 19, 99 and 184 archives from the private ROM collection. Selected 14 currently failing originals and five passing controls; all 19 independently matched their registered SHA-256. Used 600-frame fresh isolated headless replays with controller pulses via `tests/cp142_targeted_probe.cpp`; sampled frames 60, 119, 180, 300, 420, 600. 38 complete baseline/final runs, 228 frame SHA-256s. Superseded intermediate runs were excluded. No collection-wide resweep.
+Restored CP151 SHA-256 `405e929ef0a7cbd79ddca278880e97a3c7884462708701e8b90fe6b8d6d091f1` against the recorded checksum. The investigation focused on GRAPHICS_FAIL cases. Reused mapper 3 and 6 archives and downloaded mapper 19, 99 and 184 archives from the non-distributed test collection. Selected 14 currently failing originals and five passing controls; all 19 independently matched their registered SHA-256. Used 600-frame fresh isolated headless replays with controller pulses via `tests/cp142_targeted_probe.cpp`; sampled frames 60, 119, 180, 300, 420, 600. 38 complete baseline/final runs, 228 frame SHA-256s. Superseded intermediate runs were excluded. No collection-wide resweep.
 
 ## Corrected originals
 

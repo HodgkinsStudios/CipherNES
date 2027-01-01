@@ -14,6 +14,6 @@ Parent CP152 source SHA-256 `94b78a2ef5f71ee4fdcd42e46888ed6cae5c046cac4398bf8df
 
 Current compatibility remains 9,784 PASS, 85 GRAPHICS_FAIL, 115 LOAD_FAIL, 644 INCONCLUSIVE, 155 BAD_ROM; 10,783 originals, 844 active unresolved; 90.74% overall, 92.06% excluding confirmed damaged. 30/644 initial inconclusive identities completed passive sweep; 614 not yet tested under this protocol.
 
-## Next pass
+## Remaining validation
 
 Run 30 additional, unique currently inconclusive ROMs for 30 emulated seconds each under the recorded batch protocol. `tests/run_passive_startup_sweep.py` can select additional SHA-matched images, skipping completed prior passive sweep ledgers; it was syntax-checked but not used for CP153 itself (equivalent local harness did the actual runs). Prefer common home-console mapper groups with fewer specialized requirements to broaden coverage. Preserve historical STARTUP_RESWEEP.csv and INCONCLUSIVE_ROMS.csv. Only verified visual startup/equivalent earns PASS; never infer a verdict from process completion alone. No core modifications; prior accuracy/regression scores carried forward, not freshly rerun.

@@ -12,6 +12,6 @@ Default core hardware/timing, no inputs, fresh isolated per-ROM working director
 
 [Per-ROM results](INCONCLUSIVE_SWEEP_CP154.csv) · [Frame hashes and color counts](CP154_PASSIVE_FRAME_HASHES.csv). Raw ROMs and captures excluded from source checkpoint. Current compatibility 9,784 PASS, 85 GRAPHICS_FAIL, 115 LOAD_FAIL, 644 INCONCLUSIVE, 155 BAD_ROM, 10,783 originals; 90.74% overall, 92.06% excluding independently confirmed damaged originals, 844 unresolved. Cumulative 130/644 passive-sweep completions; 514 not yet tested under this protocol. No new accuracy or full regression rerun; prior results carried forward.
 
-## Next pass
+## Remaining validation
 
 Continue 100 more previously untested inconclusive originals under the recorded batch protocol. Prioritize remaining common mapper groups, e.g. MMC1/MMC3; retrieve their split archives and verify selected identities. Skip completed hashes from all passive ledgers. Preserve historical STARTUP_RESWEEP.csv and INCONCLUSIVE_ROMS.csv. Only verified clean title/menu/equivalent gets PASS. Specialized/interactive replays are separate protocols; do not treat a missing peripheral or ambiguous screen as a confirmed failure.
