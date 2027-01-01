@@ -31,9 +31,57 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Check for existing v0.4.1 pre-release
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v0.4.1 --json tagName,targetCommitish,isDraft,isPrerelease,assets > existing-release.json 2>/dev/null; then
+            python3 - <<'PYTHON'
+          import json
+          r = json.load(open('existing-release.json'))
+          assert r['tagName'] == 'v0.4.1' and r['isPrerelease'] and not r['isDraft']
+          assert r['targetCommitish'] == 'ac0049461a59568a5cb09cf1c8e79a1340a90c9f'
+          assert {a['name'] for a in r['assets']} == {
+              'CipherNES-v0.4.1-linux-x86_64.zip', 'CipherNES-v0.4.1-source.zip', 'SHA256SUMS.txt'}
+          PYTHON
+            echo 'present=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'present=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Refresh existing pre-release notes without replacing assets
+        if: steps.existing.outputs.present == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag_commit=ac0049461a59568a5cb09cf1c8e79a1340a90c9f
+          test "$(git ls-remote --tags origin refs/tags/v0.4.1 | cut -f1)" = "$tag_commit"
+          git fetch --depth 1 origin refs/tags/v0.4.1
+          test "$(git rev-parse FETCH_HEAD)" = "$tag_commit"
+          git show FETCH_HEAD:docs/CHANGELOG.md |
+            awk '/^## v0\.4\.1 — January 1, 2027 \(pre-release\)$/{f=1;next} /^## /&&f{exit} f' > release-notes.md
+          sed -i -E "s@\]\(([A-Za-z0-9_]+\.md)\)@](https://github.com/${GITHUB_REPOSITORY}/blob/${tag_commit}/docs/\1)@g" release-notes.md
+          sed -i 's/ Earlier source-only updates below document the development history\.//' release-notes.md
+          test -s release-notes.md
+          gh release edit v0.4.1 --notes-file release-notes.md
+          gh release view v0.4.1 --json tagName,targetCommitish,isDraft,isPrerelease,assets > updated-release.json
+          python3 - <<'PYTHON'
+          import json
+          before = json.load(open('existing-release.json'))
+          after = json.load(open('updated-release.json'))
+          for r in (before, after):
+              for asset in r['assets']:
+                  asset.pop('downloadCount', None)
+              r['assets'].sort(key=lambda a: a['name'])
+          assert before == after, 'Release target, classification or assets changed unexpectedly'
+          PYTHON
       - name: Install dependencies
+        if: steps.existing.outputs.present == 'false'
         run: sudo apt-get update && sudo apt-get install -y build-essential zlib1g-dev zip unzip python3 libsdl2-2.0-0 libcairo2 libgtk-3-0t64 libgdk-pixbuf-2.0-0 libwebp7 libarchive13t64 libxml2
       - name: Validate source and run ROM-free regressions
+        if: steps.existing.outputs.present == 'false'
         run: |
           set -euo pipefail
           test "$(cat VERSION)" = "0.4.1"
@@ -45,6 +93,7 @@ jobs:
           python3 tests/test_startup_probe_resume.py
           python3 tests/test_passive_sweep_resume.py
       - name: Build and verify optimized Linux release
+        if: steps.existing.outputs.present == 'false'
         run: |
           set -euo pipefail
           ./build_ubuntu.sh
@@ -56,11 +105,13 @@ jobs:
           git archive --format=zip --prefix=CipherNES/ HEAD -o dist/CipherNES-v0.4.1-source.zip
           unzip -tq dist/CipherNES-v0.4.1-source.zip
           (cd dist && sha256sum CipherNES-v0.4.1-linux-x86_64.zip CipherNES-v0.4.1-source.zip > SHA256SUMS.txt)
-          awk '/^## v0\.4\.1 — /{f=1;next} /^## /&&f{exit} f' docs/CHANGELOG.md > dist/release-notes.md
+          awk '/^## v0\.4\.1 — January 1, 2027 \(pre-release\)$/{f=1;next} /^## /&&f{exit} f' docs/CHANGELOG.md > dist/release-notes.md
           # Resolve local documentation links against the exact release source commit.
           sed -i -E "s@\]\(([A-Za-z0-9_]+\.md)\)@](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/docs/\1)@g" dist/release-notes.md
+          sed -i 's/ Earlier source-only updates below document the development history\.//' dist/release-notes.md
           test -s dist/release-notes.md
       - name: Publish pre-release
+        if: steps.existing.outputs.present == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
