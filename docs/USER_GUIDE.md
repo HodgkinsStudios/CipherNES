@@ -2,13 +2,13 @@
 
 For the complete screen-by-screen reference, see the [User Interface Guide](UI_GUIDE.md).
 
-CipherNES v0.4.2 development provides a native SDL2 desktop frontend for Linux. The desktop includes a local game library, a separate music library, an experimental Demo Boy II workspace and dedicated sidebar tools.
+CipherNES v0.4.2 provides a native SDL2 desktop frontend for Linux. The desktop includes a local game library, a separate music library, an experimental Demo Boy II workspace and dedicated sidebar tools.
 
 For release verification and the scope of startup compatibility, see [release notes](CHANGELOG.md) and [compatibility](COMPATIBILITY.md). A bad-dump filename label alone is not a reason to reject an image.
 
 ## Quick start
 
-1. Download and extract the [Linux release](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.1), or follow the [build guide](BUILDING.md).
+1. Download and extract the [Linux release](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.2), or follow the [build guide](BUILDING.md).
 2. Run `./run_ciphernes.sh` from the extracted or built directory.
 3. Choose **Home → Load NES ROM** for games, or **Home → Open NSF** for NSF music. Configure your controls under **Input Configuration**.
 4. To browse a collection, open **Preferences → NES Library → Add ROM folder**. The local index scans supported game formats in the background. For music, use Preferences → NSF Library → Add NSF folder. Select a card and press Enter or double-click it to launch.
@@ -87,7 +87,7 @@ The session-wide launch option applies to normal desktop loads (including ZIP) a
 | Audio | Mute, five APU channels, all on/off, volume |
 | Input Configuration | Standard and extended device bindings, port disconnect/reconnect, Family BASIC, shortcuts |
 | Cheats | Game Genie manager, enable cheats, boot through Game Genie, encoder/decoder |
-| Data Recorder / TAS | Cassette transport and TAS Studio timeline editing, respectively |
+| Data Recorder / TAS | Cassette transport and TAS recording and direct movie playback, respectively |
 | Arcade | Vs. cabinet inputs, counters, DIPs and bindings; disabled for other sessions |
 | Performance / Input Test | Live metrics, input status and calibration |
 | Preferences / About | Persistent configuration, folders, firmware, artwork packs and application information |
@@ -193,11 +193,11 @@ Side B is numbered 1–12 in row order; Side A reverses each row of physical sen
 
 Power Pad / Family Trainer state (including serial progress and selected rows) was introduced in game state v21 and is retained in format 23. Older supported game states load with mats disconnected; frontend settings are reapplied before live frames. Peripheral changes clear rewind history. The original TAS .ci format remains unchanged and only supports standard controller input: select Controller before recording/playing a movie. The Family Trainer row settling analog behavior, physical mat adapters, automatic header selection, and broad commercial gameplay remain unverified or unimplemented; see [peripheral acceptance](PERIPHERAL_ACCEPTANCE.md).
 
-**Rewind:** Stores bounded frame history, machine state, image deltas, captured PCM and recorded input cursor; reverse audio uses captured samples. TAS Studio uses a separate nondestructive input timeline; moving its cursor backward does not delete inputs. The rewind budget is bounded (tested at 600 frames / 64 MiB).
+**Rewind:** Stores bounded frame history, machine state, image deltas, captured PCM and recorded input cursor; reverse audio uses captured samples. Movie playback and its countdown disable rewind; new rewind history starts when live control returns. Recording permits rewind and branches the input prefix. The rewind budget is bounded (tested at 600 frames / 64 MiB).
 
-**Fast-forward:** Raises emulation playback to about 150% with continuous audio resampling; it is disabled during active TAS recording. Forward-only AVI capture also limits rewind/fast-forward.
+**Fast-forward:** Raises emulation playback to about 150% with continuous audio resampling; it is disabled during TAS recording, playback and countdowns. Forward-only AVI capture also limits rewind/fast-forward.
 
-**External TAS playback:** Load the exact matching NES ROM and region, then choose **TAS → Open project or movie** (or drop a supported movie onto the window). FM2 and BK2 replay standard digital pads, soft reset and power events from a fresh machine. FM2 consumes its neutral power-on lead row and steps at vblank; BK2 retains rendering-frame stepping. They pause at the final boundary with the movie and timeline retained. See [TAS movie playback](TAS_PLAYBACK.md) for limitations, including foreign emulator synchronization. New editable recordings use `.cntas`; `.cnmovie` shares a flattened replay. See [TAS Studio](TAS_STUDIO.md).
+**External TAS playback:** Load the exact matching NES ROM and region, then choose **TAS → Replay CI / FM2 / BK2...** (native CNTAS/CNMOV are accepted) or drop a movie onto the window. Playback uses the ordinary game screen. FM2 consumes its neutral lead row and executes at vblank; BK2 retains rendering-frame stepping. At EOF live input resumes immediately without pausing. Press **Y** (default) or the configured Take over TAS binding to freeze the current frame for a centered 3–2–1 countdown, then resume live control. Rebind via Input Configuration → Controllers → Take over TAS; keyboard and gamepad are supported. Record inputs starts a countdown and Stop recording saves a native .cnmovie to TAS/. See [TAS movie playback](TAS_PLAYBACK.md).
 
 **States and movies:** Save-state and host TAS formats are versioned. Current states may not load in older app builds (or vice versa); keep a backup. Do not load a state without necessary recorded-input history while a TAS recording is active.
 

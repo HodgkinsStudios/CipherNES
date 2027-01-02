@@ -4,14 +4,14 @@
 <h1 align="center">CipherNES</h1>
 <p align="center"><strong>NES and Famicom emulation for Linux</strong><br />C++17 / SDL2</p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Version v0.4.2 development" src="https://img.shields.io/badge/development-v0.4.2-2563eb?style=flat-square" /></a>
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases"><img alt="Version v0.4.2 pre-release" src="https://img.shields.io/badge/pre--release-v0.4.2-2563eb?style=flat-square" /></a>
   <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-475569?style=flat-square" />
   <img alt="C++17" src="https://img.shields.io/badge/language-C%2B%2B17-00599C?style=flat-square" />
   <a href="docs/ACCURACY.md"><img alt="AccuracyCoin 147 of 147" src="https://img.shields.io/badge/AccuracyCoin-147%2F147-16803c?style=flat-square" /></a>
   <a href="LICENSE"><img alt="CipherNES source MIT license; separate MiloGB notice" src="https://img.shields.io/badge/CipherNES%20license-MIT-64748b?style=flat-square" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.1"><strong>v0.4.1 pre-release packages</strong></a> ·
+  <a href="https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.2"><strong>v0.4.2 pre-release packages</strong></a> ·
   <a href="docs/USER_GUIDE.md">User guide</a> ·
   <a href="docs/UI_GUIDE.md">UI guide</a> ·
   <a href="docs/BUILDING.md">Build from source</a> ·
@@ -28,9 +28,9 @@ CipherNES is an NES and Famicom emulator for Linux written in C++17 with an SDL2
 | :---: | :---: | :---: |
 | **147 / 147** | **193 / 193** in scope | **94.01%** of evaluated images |
 
-**Current source:** v0.4.2 development. The previous published version is v0.4.1 pre-release. Experimental [Demo Boy II support](docs/DEMO_BOY_II.md), including its own firmware-gated sidebar workspace, independently imported GB library, GB ZIP selection and per-game GB artwork, is developed separately from the qualified NES feature set. See the [v0.4.1 release page](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.1) for Linux x86-64 and source packages and checksums.
+**Current source:** v0.4.2 pre-release. The previous v0.4.1 packages remain unchanged. Experimental [Demo Boy II support](docs/DEMO_BOY_II.md), including its own firmware-gated sidebar workspace, independently imported GB library, GB ZIP selection and per-game GB artwork, is developed separately from the qualified NES feature set. See the [v0.4.2 release page](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.2) for Linux x86-64 and source packages and checksums.
 
-Version 0.4.1 includes TAS Studio with corrected FM2 synchronization, BK2 imports and region-paced transport, custom RGB palettes, optional sprite-limit removal, expanded hardware diagnostics and experimental NTSC CPU/PPU clock alignment.
+Version 0.4.2 includes direct TAS playback with corrected FM2 synchronization, BK2 imports and seamless live takeover, custom RGB palettes, optional sprite-limit removal, expanded hardware diagnostics and experimental NTSC CPU/PPU clock alignment.
 
 The v0.4 series introduces the redesigned desktop workspace and accuracy-preserving performance improvements. The optional profile-guided build reduced median CPU time by 10.9–26.8% on twelve measured workloads relative to the ordinary v0.4 development build. Native-speed forward and rewind diagnostics presented all 7,680 measured frames at approximately the original console cadence. See [performance and qualification](docs/PERFORMANCE_PERF005.md) for the test scope, exact results and hardware limitations.
 
@@ -41,7 +41,7 @@ Version 0.4.1 also expands cartridge mapper and board support, improves FDS disk
 | Emulation | Desktop and peripherals |
 |---|---|
 | NTSC NES/Famicom; experimental PAL and Dendy | Keyboard/gamepad remapping and fullscreen modes |
-| Broad mapper support; iNES, NES 2.0 and supported UNIF | ZIP loading, battery saves, save states, rewind and TAS Studio (.cntas, .cnmovie, .ci, .fm2, .bk2) |
+| Broad mapper support; iNES, NES 2.0 and supported UNIF | ZIP loading, battery saves, save states, rewind and TAS playback (.cntas, .cnmovie, .ci, .fm2, .bk2) |
 | Famicom Disk System (user-supplied BIOS) | Zapper, Power Pad, Family Trainer, Family BASIC, Data Recorder, Vaus, Miracle Piano, Party Tap, SNES controllers and supported mice |
 | Vs. arcade boards and paired DualSystem | Cabinet coins, service/DIP settings and four-port input |
 | NTSC NSF, NSF2, NSFe and legacy expansion audio | Audio visualization, mixing, WAV/stem export, screenshots and AVI recording |
@@ -58,7 +58,7 @@ Version 0.4.1 also expands cartridge mapper and board support, improves FDS disk
 - **Virtual cartridge replacement:** the source supports explicitly confirmed, stable-power replacement of supported virtual cartridges during RAM-resident diagnostic execution, with a distinct ephemeral timeline. See [operation and limits](docs/VIRTUAL_CARTRIDGE.md).
 - **Sprite-limit removal:** Preferences → Video → Remove sprite limit (RGB) reduces hardware-limit flicker on supported ordinary NES/Famicom cartridges without changing PPU state or bus timing. Off by default. [Video enhancements](docs/VIDEO_ENHANCEMENTS.md).
 - **Custom RGB palettes:** Import 64-color or 512-color raw RGB .pal files in Preferences → Palette (next to Video). Toggle custom colors without changing hardware emulation. [Palette guide](docs/VIDEO_ENHANCEMENTS.md).
-- **TAS Studio:** Record or edit both controllers’ inputs on one timeline beside the game. Play at the cartridge’s nominal cadence, step either direction, seek, undo edits, and save or export without touching the normal game’s battery. Continuous transport caches editor chrome separately from live game frames; no guest row is skipped. CI, FM2, BK2 and older native projects remain readable; protected takes are edited as separate copies. [Studio handbook](docs/TAS_STUDIO.md) · [56.839-second TAS replay](docs/TAS_VICTORY.md) · [native format](docs/TAS_FORMAT.md) · [validation](docs/TAS_STUDIO_VALIDATION.md).
+- **TAS recording and playback:** Replay CI, FM2, BK2, CNMOV and older CNTAS projects on the normal game screen. Press the rebindable Take over TAS shortcut (Y by default) to stop playback, freeze the game for a centered 3–2–1 countdown, and resume with live controls. Natural EOF hands over control immediately without pausing. Record directly into native movie files. [Playback guide](docs/TAS_PLAYBACK.md) · [native format](docs/TAS_FORMAT.md).
 
 Explore the [UI guide](docs/UI_GUIDE.md), [desktop qualification](docs/UI_OVERHAUL_PROGRESS.md) and [extended input guide](docs/EXTENDED_INPUT.md).
 
@@ -77,13 +77,13 @@ Explore the [UI guide](docs/UI_GUIDE.md), [desktop qualification](docs/UI_OVERHA
 
 *Pass includes 336 recorded PASS and 303 scoped PASS results. Scoped results meet documented criteria for the tested profile or configuration; they do not imply complete physical hardware validation. Each diagnostic image is counted once by its SHA-256 hash.*
 
-All **147/147** scored AccuracyCoin tests passed in strict mode and enabled-but-unlisted Compatibility Mode, with matching reference RAM and framebuffer hashes. The current TAS Studio development build also passed:
+All **147/147** scored AccuracyCoin tests passed in strict mode and enabled-but-unlisted Compatibility Mode, with matching reference RAM and framebuffer hashes. The previous qualified build also passed:
 
 - 192/192 configured native regressions.
 - 38/38 desktop Studio checks, 48 exact active-render comparisons, 385 session assertions and 212 neighbor-cache comparisons.
 - Exact reference FM2 RAM streams across all 6,056 executed intervals in both supported startup origins.
 
-See [TAS Studio qualification](docs/TAS_STUDIO_VALIDATION.md), [core qualification](docs/CP007_QUALIFICATION.md) and [video-enhancement validation](docs/ACCURACY.md#v041-development--video-presentation-options) for the measured scope and earlier results.
+See [historical TAS qualification](docs/TAS_STUDIO_VALIDATION.md), [core qualification](docs/CP007_QUALIFICATION.md) and [video-enhancement validation](docs/ACCURACY.md#v041-development--video-presentation-options) for the measured scope and earlier results.
 
 The table combines the recorded results for **712 unique diagnostic ROM, NSF and FDS images**, including generated timing fixtures. It deduplicates the original 310 file entries (307 unique hashes), 135 extended diagnostic identities (126 additional hashes), and 284 measured-timing fixture identities (279 additional hashes). Counts retain the original register's recorded verdict when an identical image appears in a later register; the later configurations remain documented separately. These are cumulative documented results, not a fresh complete sweep or a universal hardware-accuracy percentage. The screenshot is from an earlier verified build. [Combined image register (CSV)](docs/DIAGNOSTIC_IMAGE_REGISTER.csv) · [Counting method and evidence](docs/ACCURACY.md#combined-diagnostic-image-register).
 
@@ -124,7 +124,7 @@ Compatibility Mode is disabled by default. Optional startup interpretations for 
 
 ### Download
 
-Visit the [v0.4.1 pre-release page](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.1) for the Linux x86-64 archive and its checksum. Extract the archive, install the runtime dependencies and run the launcher.
+Visit the [v0.4.2 pre-release page](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.2) for the Linux x86-64 archive and its checksum. Extract the archive, install the runtime dependencies and run the launcher.
 
 ```bash
 sudo apt install libsdl2-2.0-0 zlib1g libcairo2 libgtk-3-0t64 libgdk-pixbuf-2.0-0 libwebp7 libarchive13t64 libxml2

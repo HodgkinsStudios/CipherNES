@@ -103,9 +103,9 @@ void App::drawDesktopScreen(int w,int h){
     fillUi(sdl,renderer,a,t.panel);borderUi(sdl,renderer,a,t.border);
     if(screenMode==SCREEN_SHORTCUTS){
         drawText(sdl,renderer,a.x+18,a.y+18,"Keyboard shortcuts",3,232,239,245);
-        const char* keys[]={"Ctrl+O","Ctrl+F1 / Ctrl+H","Space","F2 / Shift+F2","Esc / F11","F5 / F8","F6","F9","F10 / F12","R / T"};
-        const char* actions[]={"Open ROM","Open sidebar / suspend to Home","Pause / resume","Soft / hard reset","Display mode / fullscreen","Save / load state","Next save slot","Screenshot","Start / stop recording","Hold to rewind / fast-forward"};
-        for(size_t i=0;i<sizeof(keys)/sizeof(keys[0]);++i){SDL_Rect r{a.x+18,a.y+60+int(i)*38,a.w-36,34};if(i%2==0)fillUi(sdl,renderer,r,t.field);drawText(sdl,renderer,r.x+12,r.y+9,keys[i],2,232,239,245);drawText(sdl,renderer,r.x+205,r.y+9,actions[i],2,184,210,232);}
+        const char* keys[]={"Ctrl+O","Ctrl+F1 / Ctrl+H","Space","F2 / Shift+F2","Esc / F11","F5 / F8","F6","F9","F10 / F12","R / T",nullptr};
+        const char* actions[]={"Open ROM","Open sidebar / suspend to Home","Pause / resume","Soft / hard reset","Display mode / fullscreen","Save / load state","Next save slot","Screenshot","Start / stop recording","Hold to rewind / fast-forward","Take over TAS (3-second countdown)"};
+        for(size_t i=0;i<sizeof(keys)/sizeof(keys[0]);++i){SDL_Rect r{a.x+18,a.y+60+int(i)*38,a.w-36,34};if(i%2==0)fillUi(sdl,renderer,r,t.field);drawText(sdl,renderer,r.x+12,r.y+9,keys[i]?keys[i]:scancodeName(specialKeys[0][TAS_TAKEOVER_SPECIAL]),2,232,239,245);drawText(sdl,renderer,r.x+205,r.y+9,actions[i],2,184,210,232);}
     }else{
         const char* tabs[]={"General","Video","Audio","Input","Emulation","Recording","Compatibility","Save Data","NES Library","Firmware","NSF Library","Artwork","About","Palette","GB Library"};
         const char* descriptions[]={"Appearance and application chrome. Changes save automatically.","Display modes are immediate; video decoder changes require no loaded ROM.","Game audio controls. Music player has its own settings.","Choose a port and peripheral, or configure the bindings.","Region and IRQ profile are session-only, selected before loading a ROM.","AVI capture settings. Audio exports are in the music player.","Optional exact-image workarounds.","Manage save data and output paths.","Manage local ROM folders and history.","Installed firmware and import controls.","Manage local music folders and history.","Import local artwork packs.",""};

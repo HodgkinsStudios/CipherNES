@@ -44,6 +44,9 @@
 *.nss
 *.sav
 *.ci
+*.cntas
+*.cnmovie
+*.autosave
 *.fm2
 *.FM2
 *.bk2

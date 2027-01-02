@@ -324,9 +324,9 @@ With a compatible cartridge, use **Input Configuration → Device tools** to sel
 
 ## TAS
 
-The TAS page provides **New timeline**, **Open project or movie**, **Resume Studio**, and **Recover autosave**. With a supported cartridge loaded, open Studio to see the game on the left and both controllers' input timeline on the right. Play, record, step, seek, edit rows, undo changes, save, or export the selected timeline. The normal game is suspended, not replaced; Escape returns to it. Continuous play and recording use the cartridge's nominal clock and independently refreshed editor chrome. No executed input row is skipped.
+The TAS page offers Record inputs, Stop recording inputs, Replay CI / FM2 / BK2 (also accepts CNTAS and CNMOV), Take over / stop replay, and Reset before recording. Playback and recording use the normal game viewport.
 
-Studio accepts native projects and supported CI, FM2 and BK2 movies, including drag and drop. FM2 consumes its neutral power-on lead row and uses CPU-aligned vblank stepping; BK2 retains render-frame stepping. Read-only or protected takes are opened as separate editable copies. Ordinary cartridges with standard or absent NES-001 pads are supported; unsupported peripherals, arcade contacts, Family BASIC, Game Genie, disk or replacement sessions are excluded from the editor. See [TAS Studio](TAS_STUDIO.md) for current controls and [TAS playback](TAS_PLAYBACK.md) for format and synchronization limits.
+Press **Y** by default (or your assigned keyboard/gamepad shortcut) to stop recorded inputs and see a centered 3–2–1 countdown over the frozen game. Live gameplay resumes after three seconds. At the last movie row, live control resumes immediately with no countdown. Rebind the action under Input Configuration → Controllers → Take over TAS. See [TAS playback](TAS_PLAYBACK.md).
 
 ## Arcade and Vs. DualSystem
 

@@ -1,5 +1,7 @@
 # TAS Studio qualification
 
+> Historical v0.4.1 documentation. The editor, its shortcuts, recovery/cache and editor-only tests were removed in v0.4.2. See [current movie playback](TAS_PLAYBACK.md). Results below describe the earlier implementation, not the current UI.
+
 Studio uses a separate machine for authoring and the normal emulator for cartridge execution. A deterministic replay, foreign-core agreement, and physical-console accuracy are different claims. This page distinguishes them.
 
 [Victory screen, timing and movie credits](ACCURACY.md#super-mario-bros-56839-second-tas-replay)

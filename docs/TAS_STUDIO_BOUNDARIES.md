@@ -1,5 +1,7 @@
 # TAS Studio execution contract
 
+> Historical v0.4.1 documentation. The editor, its shortcuts, recovery/cache and editor-only tests were removed in v0.4.2. See [current movie playback](TAS_PLAYBACK.md). Results below describe the earlier implementation, not the current UI.
+
 Baseline: CipherNES 0.4.1 development, main 9bc3f2a295466629139b06aca2fa62f15ecbd7d5.
 The legacy desktop tests (52 external import assertions and the slot/rewind/.ci branch scenario) passed against this exact build before changes. A title or rendered image alone is not a synchronization test.
 

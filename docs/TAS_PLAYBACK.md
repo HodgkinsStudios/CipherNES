@@ -1,8 +1,28 @@
-# TAS movie playback and synchronization
+# TAS recording, playback and takeover
 
-**Current development workspace:** see the [TAS Studio handbook](TAS_STUDIO.md) for playback, native project editing, isolated battery handling, exact execution boundaries, shortcuts and headless commands. See the [container specification](TAS_FORMAT.md) and [regression results](TAS_STUDIO_VALIDATION.md).
+## v0.4.2 workflow
 
-Native projects and flattened replays use the same engine as FM2, BK2 and CI Quick Replay. Open the matching cartridge and choose **TAS → Open project or movie**. At EOF the final image and movie remain available. Escape returns to the suspended ordinary game.
+1. Load the matching ordinary NES cartridge in the correct region, using Legacy clock and standard or disconnected NES pads.
+2. Open **TAS → Replay CI / FM2 / BK2...** or drag a supported movie onto the window. Native CNTAS, CNMOV and old autosaves are readable; only the selected take plays. Files are not edited by playback.
+3. Playback runs on the normal game screen, in the existing display mode. Recorded inputs override both physical pads. Space pauses/resumes playback; rewind and fast-forward are disabled during replay.
+4. Press **Y** (default) or select **TAS → Take over / stop replay**. Recorded input terminates at the most recently completed emulated boundary. A centered 3, 2, 1 appears on the frozen game for one second each. The next emulated frame uses live input. Navigating away restarts the visible countdown on return. Repeated takeover presses do not restart it.
+5. Natural EOF hands control to the player immediately. No countdown, pause, reset or deliberate audio queue flush occurs.
+
+Rebind Take over TAS under **Input Configuration → Controllers**, on the shortcut binding page. Choose keyboard or gamepad, Save, then Return. Older settings without this binding retain default Y; gamepad is unassigned until configured.
+
+## Recording
+
+Choose Record inputs to start a three-second countdown on the game screen. Reset before recording selects whether the cartridge resets first. Stop recording inputs writes a uniquely named native .cnmovie in the runtime TAS directory with its exact origin snapshot and two controller streams. Legacy CI can still be played; it has no recorded origin, so the reset toggle selects fresh or current-state start. Rewind branches recorded input; incompatible save states and nonstandard controllers are rejected. No timeline editor, seek cache, autosave writer or editor CLI is included.
+
+## Execution and safety
+
+The picker and drop route share the movie parser. Native movies validate SHA-256, region, controller topology, container CRC and origin policy. FM2 and BK2 do not guarantee foreign emulator checksum or sync compatibility. A private cartridge isolates replay from the original battery file. At natural EOF or takeover, validated guest state and the final displayed frame transfer to the original loaded core; subsequent normal gameplay uses ordinary battery persistence. Replacing/closing the ROM before handoff discards the private replay. The source movie is never rewritten. Keep a backup of battery saves before taking over. Native movie rows preserve recorded soft reset/power events and the original frame boundary.
+
+## Qualification
+
+Run the generated fixture tests using tests/run_workspace_ui_checks.sh. They exercise both execution boundaries, state equality, natural and manual handoff, binding persistence and countdown digits. The v0.4.2 local optimized non-LTO build passed 79/79 external TAS assertions and the complete workspace/legacy frontend suite, including 172/172 workspace, 35/35 desktop, 25/25 arcade, 37/37 extended input, 16/16 Power Pad and 29/29 Family BASIC checks. The TAS branch regression passed (state/rewind prefix and native recording export). The optional Game Genie firmware-dependent test was skipped; hosted CI builds the portable LTO release and runs its ROM-free gates. Earlier editor-era synchronization evidence below is historical, not a new commercial movie verification.
+
+## Previous synchronization evidence
 
 Cross-emulator synchronization is fixture-specific. A working BK2 importer is not an independently verified BizHawk timing model. FM2 v3 consumes a neutral lead row once and steps to CPU-aligned vblank. Sources: [FCEUX FM2](https://fceux.com/web/help/fm2.html), [BizHawk BK2](https://tasvideos.org/Bizhawk/BK2Format).
 

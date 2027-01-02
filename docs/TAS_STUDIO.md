@@ -1,5 +1,7 @@
 # TAS Studio
 
+> Historical v0.4.1 documentation. The editor, its shortcuts, recovery/cache and editor-only tests were removed in v0.4.2. See [current movie playback](TAS_PLAYBACK.md). Results below describe the earlier implementation, not the current UI.
+
 Open a supported cartridge, then choose **TAS → New timeline** or **Open project or movie**. The game picture stays on the left and the controller-input timeline on the right. There is one editor, with no separate tool pages. The normal game is suspended, not replaced. **Esc** leaves Studio; **Resume Studio** returns to the same session.
 
 ## Play, record, edit

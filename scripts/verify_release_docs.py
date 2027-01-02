@@ -53,7 +53,7 @@ for p in [root/'README.md',*docs.glob('*.md'),root/'tests/accuracy/README.md']:
         assert (p.parent/target.split('#',1)[0]).exists(), (p,target)
 for p in root.rglob('*'):
     if not p.is_file() or set(p.relative_to(root).parts)&{'.git','build','dist','__pycache__'}:continue
-    assert p.suffix.lower() not in {'.gb','.gbc','.nes','.unf','.unif','.fds','.qd','.rom','.nsf','.nsfe','.nsf2','.sav','.raw','.zip','.7z','.o','.so','.a','.log','.pyc','.avi','.wav','.pcm','.cnt','.nss','.ci','.fm2','.bk2'},p
+    assert p.suffix.lower() not in {'.gb','.gbc','.nes','.unf','.unif','.fds','.qd','.rom','.nsf','.nsfe','.nsf2','.sav','.raw','.zip','.7z','.o','.so','.a','.log','.pyc','.avi','.wav','.pcm','.cnt','.nss','.ci','.fm2','.bk2','.cntas','.cnmovie','.autosave'},p
     with p.open('rb') as f: assert f.read(4)!=b'\x7fELF',p
     if p.suffix in {'.md','.csv','.tsv'}:
         body=p.read_text()

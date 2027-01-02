@@ -62,7 +62,6 @@ void App::refreshLibraryFilter(bool preserve){
     clearArtwork();
 }
 void App::leavePage(){
-    if(screenMode==SCREEN_STUDIO){studioPause();if(studio.dirty)studioSave(true);studioLive=false;}
     if(screenMode==SCREEN_CONTROLLER){resetInputBindings();loadInputBindings();}
     microphoneCapture=false;capturePort=captureIndex=extCapture=arcadeCapture=-1;activeTextField=cheatEditMode=0;
     mouseCapture(false);releaseExtendedPiano();zapperHeld=zapperClick=false;extMotionX=extMotionY=extMousePulse=0;

@@ -4,7 +4,7 @@
 
 ## Run a published binary
 
-For a pre-built package, use the [v0.4.1 Linux x86-64 pre-release page](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.1) and its `SHA256SUMS.txt`. To verify a downloaded archive, run `sha256sum CipherNES-v0.4.1-linux-x86_64.zip` (substitute the actual downloaded version) and compare the result with the corresponding checksum. Extract the verified archive, enter its directory and run `./run_ciphernes.sh`. No compiler is required. On Ubuntu 24.04 install `libsdl2-2.0-0`, `zlib1g` and optionally `libcairo2` for antialiased interface text and `libgtk-3-0t64` for the native chooser. For older distributions with incompatible system libraries, build locally.
+For a pre-built package, use the [v0.4.2 Linux x86-64 pre-release page](https://github.com/HodgkinsStudios/CipherNES/releases/tag/v0.4.2) and its `SHA256SUMS.txt`. To verify a downloaded archive, run `sha256sum CipherNES-v0.4.2-linux-x86_64.zip` (substitute the actual downloaded version) and compare the result with the corresponding checksum. Extract the verified archive, enter its directory and run `./run_ciphernes.sh`. No compiler is required. On Ubuntu 24.04 install `libsdl2-2.0-0`, `zlib1g` and optionally `libcairo2` for antialiased interface text and `libgtk-3-0t64` for the native chooser. For older distributions with incompatible system libraries, build locally.
 
 ## Build from source
 
@@ -60,11 +60,11 @@ For FDS, place an owner-supplied, legally obtained **8192-byte** `disksys.rom` i
 
 Run `python3 tests/runtime_storage_check.py build/ubuntu/bin/CipherNES` to check the fixed default data root, existing data preservation, battery saves, ZIP extraction cleanup, and relative CLI output/override paths in a disposable home directory.
 
-Run `CIPHERNES_JOBS=4 bash tests/build_all_regressions.sh` for the configured ROM-free hardware/runtime suite (192 configured passing cases in the current v0.4.1 source; four exact-original fixture cases and three out-of-scope cases are separately excluded by the script). Each executable runs in a fresh working directory. Run `bash tests/build_zapper_test.sh` for the focused Zapper regression. These use a non-LTO build. External probes linking production core objects must compile with the same `-DCIPHERNES_LAB_NTSC_CLOCK` definition to preserve C++ object layouts. See [accuracy](ACCURACY.md) for exact-hash external test-ROM evidence and [diagnostic harnesses](../tests/accuracy/README.md) for reproduction.
+Run `CIPHERNES_JOBS=4 bash tests/build_all_regressions.sh` for the configured ROM-free hardware/runtime suite (192 configured passing cases in the previous qualified v0.4.1 source; four exact-original fixture cases and three out-of-scope cases are separately excluded by the script). Each executable runs in a fresh working directory. Run `bash tests/build_zapper_test.sh` for the focused Zapper regression. These use a non-LTO build. External probes linking production core objects must compile with the same `-DCIPHERNES_LAB_NTSC_CLOCK` definition to preserve C++ object layouts. See [accuracy](ACCURACY.md) for exact-hash external test-ROM evidence and [diagnostic harnesses](../tests/accuracy/README.md) for reproduction.
 
 ## Release automation
 
-The version-specific v0.4.1 release workflow builds the selected main commit on Ubuntu 24.04; historical workflows are retained. It validates the version and documentation, runs the ROM-free regressions, builds and packages the selected commit on Ubuntu 24.04 x86-64, and publishes Linux and source ZIPs with SHA-256 checksums. Existing releases or tags are not overwritten. On successful publication, the workflow marks v0.4.1 as a pre-release (not latest), preserving the previous stable release. If the target tag already exists, publication must be resolved manually without rewriting history. External ROM fixtures are not bundled or executed by public CI. The workflow itself reports hosted build and publication results; local preparation is not proof of CI success. See [verification history](VERIFICATION_HISTORY.md) for release checks. Local builds are not a substitute for the Ubuntu 24.04 CI package.
+The version-specific v0.4.2 release workflow builds the selected main commit on Ubuntu 24.04; historical workflows are retained. It validates the version and documentation, runs the ROM-free regressions, builds and packages the selected commit on Ubuntu 24.04 x86-64, and publishes Linux and source ZIPs with SHA-256 checksums. Existing releases or tags are not overwritten. On successful publication, the workflow marks v0.4.2 as a pre-release (not latest), preserving the previous stable release. If the target tag already exists, publication must be resolved manually without rewriting history. External ROM fixtures are not bundled or executed by public CI. The workflow itself reports hosted build and publication results; local preparation is not proof of CI success. See [verification history](VERIFICATION_HISTORY.md) for release checks. Local builds are not a substitute for the Ubuntu 24.04 CI package.
 
 ## Source hygiene
 
@@ -145,7 +145,7 @@ Its embedded records describe historical startup evidence, not new results.
 Artwork ZIP validation/import dynamically loads libarchive.so.13 and libxml2.so.2, in addition to the PNG/JPEG/WebP decoders. Install the corresponding runtime packages for your distribution (Ubuntu 24.04: libarchive13t64 and libxml2; older Ubuntu versions use libarchive13). No development headers or new link-time dependency are required. The emulator and individual artwork import remain usable without the pack-specific runtimes.
 
 
-The v0.4.1 release workflow publishes only after validation and packaging succeed. Private test images are never included.
+The v0.4.2 release workflow publishes only after validation and packaging succeed. Private test images are never included.
 
 ## Experimental embedded MiloGB (0.4.2 development)
 

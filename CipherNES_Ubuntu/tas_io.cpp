@@ -1,4 +1,4 @@
-#include "tas_studio.h"
+#include "tas_playback.h"
 #include "zip_rom_loader.h"
 #include <algorithm>
 #include <cctype>
@@ -52,7 +52,7 @@ void native(const Bytes& b,MovieDocument& d){
             for(unsigned i=0;i<count;++i){
                 Branch k;auto lock=c.num();require(lock<=1,"Invalid branch protection.");k.locked=lock;k.name=c.string(256);auto n=c.num();total+=n;require(n<=MaxRows&&total<=MaxRows&&uint64_t(n)*3<=c.n,"Invalid timeline size.");
                 Rows inputs;inputs.reserve(n);for(unsigned z=0;z<n;++z){q=c.take(3);require(q[2]<=3,"Unsupported machine event.");inputs.emplace_back(q[0],q[1],q[2]);}
-                k.track.replace(0,0,inputs);auto marks=c.num();require(marks<=100000&&(!flat||!marks),"Too many markers.");
+                k.track.rows=std::move(inputs);auto marks=c.num();require(marks<=100000&&(!flat||!marks),"Too many markers.");
                 for(unsigned z=0;z<marks;++z){auto pos=c.num();require(pos<=n,"Marker past end.");auto s=c.string(256);require(k.markers.emplace(pos,std::move(s)).second,"Duplicate marker.");}
                 d.branches.push_back(std::move(k));
             }rows=true;
@@ -100,12 +100,12 @@ bool loadMovie(const std::string& p,MovieDocument& out,std::string& e){
     try{MovieDocument d;Bytes b;if(!readFile(p,b,MaxNativeBytes,e))return false;
         auto suffix=ext(p);if(suffix==".fm2"||suffix==".bk2"){
             tas_movie::Movie m;if(!tas_movie::load(p,m,e))return false;d.origin.region=m.region;d.origin.foreignChecksum=m.foreignChecksum;d.origin.sourceCore=m.sourceCore;
-            d.origin.boundary=m.boundary;d.origin.connected=m.connected;d.origin.unknownSync=m.unknownSync;d.origin.romName=m.romName;d.origin.source=suffix==".fm2"?"FM2":"BK2";d.origin.sourceSha=hash(b);d.origin.lead=suffix==".fm2";d.readOnly=true;d.branch().locked=true;d.branch().track.replace(0,0,m.frames);
+            d.origin.boundary=m.boundary;d.origin.connected=m.connected;d.origin.unknownSync=m.unknownSync;d.origin.romName=m.romName;d.origin.source=suffix==".fm2"?"FM2":"BK2";d.origin.sourceSha=hash(b);d.origin.lead=suffix==".fm2";d.readOnly=true;d.branch().locked=true;d.branch().track.rows=std::move(m.frames);
         }else if(b.size()>=8&&!memcmp(b.data(),"PIXELCI1",8)){
             Reader r{b.data()+8,b.size()-8};require(r.num()==1,"Unsupported CI version.");auto header=r.num(),n=r.num(),hi=r.num(),len=r.num(),stride=r.num();
             require(!hi&&n<=MaxRows&&len<=4096&&header==32ull+len&&stride==2&&r.n==len+2ull*n,"Invalid CI sizes.");auto name=r.take(len);
             d.origin.romName=std::string((const char*)name,len);d.origin.source="CI";d.origin.sourceSha=hash(b);d.origin.unknownStart=true;d.origin.region=-1;Rows v;v.reserve(n);
-            for(size_t i=0;i<n;++i){auto row=r.take(2);v.emplace_back(row[0],row[1]);}d.branch().track.replace(0,0,v);d.branch().locked=true;d.readOnly=true;
+            for(size_t i=0;i<n;++i){auto row=r.take(2);v.emplace_back(row[0],row[1]);}d.branch().track.rows=std::move(v);d.branch().locked=true;d.readOnly=true;
         }else native(b,d);out=std::move(d);e.clear();return true;
     }catch(const std::exception& ex){e=ex.what();return false;}
 }
@@ -124,10 +124,4 @@ bool atomicWrite(const std::string& path,const Bytes& b,std::string& e){
     ::unlink(tmp.data());if(!ok)e="Atomic publish failed; keep the unsaved take and retry.";return ok;
 }
 bool saveMovie(const std::string& p,const MovieDocument& d,bool flat,std::string& e){try{return atomicWrite(p,encode(d,flat),e);}catch(const std::exception& ex){e=ex.what();return false;}}
-bool exportCi(const std::string& p,const MovieDocument& d,std::string& e){
-    auto& o=d.origin;auto& t=d.branch().track;if(o.boundary!=tas_movie::FrameBoundary::Render||!o.initialState.empty()||!o.initialBattery.empty()||o.connected!=3){e="CI cannot represent this origin, wiring or boundary.";return false;}
-    Bytes b{'P','I','X','E','L','C','I','1'};u32(b,1);u32(b,32+o.romName.size());u32(b,t.size());u32(b,0);u32(b,o.romName.size());u32(b,2);b.insert(b.end(),o.romName.begin(),o.romName.end());
-    for(size_t i=0;i<t.size();++i){auto r=t.at(i);if(r.commands){e="Legacy CI cannot encode reset/power events.";return false;}b.push_back(r.port1);b.push_back(r.port2);}return atomicWrite(p,b,e);
 }
-}
-

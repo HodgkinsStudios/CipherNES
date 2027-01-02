@@ -185,7 +185,7 @@ std::vector<App::InputControl> App::inputControls(int w,int h,bool paint){
  }
  auto option=[&](int id,std::string label,std::function<void()> f){btn(id,{x,oy,wide,27},label,std::move(f));oy+=31;};
  if(connected){
-  if(kind>=2&&kind<=5){for(int i=0;i<12;++i)addPad(16+i,"Sensor "+std::to_string(i+1));}
+  if(kind>=2&&kind<=5){for(int i=0;i<12;++i)addPad(MAT_BINDING_BASE+i,"Sensor "+std::to_string(i+1));}
   else if(kind==1){option(50,"Aim calibration and trigger test",[this]{dispatchCommand(CMD_INPUT_DIAGNOSTICS);});text(x,oy,"Mouse aims; left click fires.",1,true);oy+=18;}
   else if(k==10){
    option(50,"Piano octave: C"+std::to_string(pianoOctave),[this]{releaseExtendedPiano();pianoOctave=pianoOctave==7?2:pianoOctave+1;saveInputBindings();});
@@ -212,7 +212,7 @@ std::vector<App::InputControl> App::inputControls(int w,int h,bool paint){
   }
  }
  if(slot<2&&connected&&!portMat[slot]&&!portZapper[slot]){
-   const char* names[]={"Save state","Load state","Change slot","Screenshot","Start AVI","Stop AVI","Rewind","Fast-forward"};
+   const char* names[]={"Save state","Load state","Change slot","Screenshot","Start AVI","Stop AVI","Rewind","Fast-forward","Take over TAS"};
    for(int i=0;i<SPECIAL_ACTION_COUNT;++i)addPad(8+i,names[i]);
  }
  if(!rows.empty()){
@@ -220,8 +220,8 @@ std::vector<App::InputControl> App::inputControls(int w,int h,bool paint){
   int kx=x+wide*36/100,kw=wide*30/100,px=kx+kw+6,pw=w-x-px;
   text(x,oy,"Action",1,true);text(kx,oy,"Keyboard",1,true);text(px,oy,"Gamepad",1,true);oy+=16;
   for(int i=0;i<per&&inputBindingPage*per+i<int(rows.size());++i){auto r=rows[inputBindingPage*per+i];int idx=r.index;int yy=oy+i*29;
-   int key=r.ext?extKeys[slot][idx]:idx>=16?matKeys[host][idx-16]:idx<8?controllerKeys[host][idx]:specialKeys[host][idx-8];
-   PadBinding pad=r.ext?extPads[slot][idx]:idx>=16?matPadBindings[host][idx-16]:idx<8?controllerPadBindings[host][idx]:specialPadBindings[host][idx-8];
+   int key=r.ext?extKeys[slot][idx]:idx>=MAT_BINDING_BASE?matKeys[host][idx-MAT_BINDING_BASE]:idx<8?controllerKeys[host][idx]:specialKeys[host][idx-8];
+   PadBinding pad=r.ext?extPads[slot][idx]:idx>=MAT_BINDING_BASE?matPadBindings[host][idx-MAT_BINDING_BASE]:idx<8?controllerPadBindings[host][idx]:specialPadBindings[host][idx-8];
    text(x+4,yy+7,r.name,2);
    for(int b=0;b<2;++b){bool active=r.ext?extCapture==idx&&extCapturePad==bool(b):capturePort==host&&captureIndex==idx&&capturePad==bool(b);
     std::string label=active?(b?"Press gamepad":"Press key"):b?desktopPadName(pad):desktopKeyName(SDL_Scancode(key));if(!active&&!r.ext&&bindingConflict(host,idx,b))label+=" *";
@@ -234,7 +234,7 @@ std::vector<App::InputControl> App::inputControls(int w,int h,bool paint){
  }else if(!connected)text(x,oy,"Select or reconnect a device to configure it.",2,true);
  int fw=(wide-32)/5;
  btn(70,{x,foot,fw,34},"Reset mappings",[this]{if(inputResetConfirm){resetInputBindings();resetExtendedBindings();inputResetConfirm=false;saveInputBindings();}else{inputResetConfirm=true;toast("Select Reset mappings again to reset all bindings");}});
- btn(71,{x+fw+8,foot,fw,34},"Unassign",[this]{if(microphoneCapture){microphoneKey=SDL_SCANCODE_UNKNOWN;microphoneCapture=false;}else if(extCapture>=0){if(extCapturePad)extPads[extSelected][extCapture]=PadBinding();else extKeys[extSelected][extCapture]=0;extCapture=-1;}else if(capturePort>=0){int p=capturePort,i=captureIndex;if(capturePad){if(i>=16)matPadBindings[p][i-16]=PadBinding();else if(i<8)controllerPadBindings[p][i]=PadBinding();else specialPadBindings[p][i-8]=PadBinding();}else{if(i>=16)matKeys[p][i-16]=0;else if(i<8)controllerKeys[p][i]=SDL_SCANCODE_UNKNOWN;else specialKeys[p][i-8]=SDL_SCANCODE_UNKNOWN;}capturePort=captureIndex=-1;}saveInputBindings();},false,capturePort>=0||extCapture>=0||microphoneCapture);
+ btn(71,{x+fw+8,foot,fw,34},"Unassign",[this]{if(microphoneCapture){microphoneKey=SDL_SCANCODE_UNKNOWN;microphoneCapture=false;}else if(extCapture>=0){if(extCapturePad)extPads[extSelected][extCapture]=PadBinding();else extKeys[extSelected][extCapture]=0;extCapture=-1;}else if(capturePort>=0){int p=capturePort,i=captureIndex;if(capturePad){if(i>=MAT_BINDING_BASE)matPadBindings[p][i-MAT_BINDING_BASE]=PadBinding();else if(i<8)controllerPadBindings[p][i]=PadBinding();else specialPadBindings[p][i-8]=PadBinding();}else{if(i>=MAT_BINDING_BASE)matKeys[p][i-MAT_BINDING_BASE]=0;else if(i<8)controllerKeys[p][i]=SDL_SCANCODE_UNKNOWN;else specialKeys[p][i-8]=SDL_SCANCODE_UNKNOWN;}capturePort=captureIndex=-1;}saveInputBindings();},false,capturePort>=0||extCapture>=0||microphoneCapture);
  btn(72,{x+2*(fw+8),foot,fw,34},"Save",[this]{toast(saveInputBindings()?"Bindings saved":"Save failed");});
  btn(74,{x+3*(fw+8),foot,fw,34},"Save & Return",[this]{if(saveInputBindings())returnPage();else toast("Save failed");});
  btn(73,{x+4*(fw+8),foot,fw,34},"Return",[this]{returnPage();});

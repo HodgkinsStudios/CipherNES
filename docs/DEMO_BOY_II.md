@@ -65,7 +65,7 @@ CPU/PPU read, write, IRQ and cycle paths do not inspect kiosk state.
   artwork, and share the existing local image viewer, ordering, overwrite
   and removal behavior. No network retrieval or automatic image selection.
 - In this experimental configuration, save states, rewind, legacy NES movies,
-  TAS Studio, NES cheats, virtual cartridge replacement, and incompatible
+  NES TAS playback, NES cheats, virtual cartridge replacement, and incompatible
   accessories are not available. The paired format has not been qualified;
   the upstream raw snapshot entry point is not exposed by CipherNES.
   Battery saves use the GB cartridge SHA-256 under a separate GBSaves directory.

@@ -1,8 +1,8 @@
 # CipherNES native movie formats (revision 1)
 
-A `.cntas` is an editable, multi-branch project. A `.cnmovie` is a read-only single-branch replay. Neither contains a ROM. This layout is distinct from `PIXELCI1`; renaming a file does not convert its format.
+A `.cntas` is a legacy multi-branch project. A `.cnmovie` is a read-only single-branch replay. Neither contains a ROM. This layout is distinct from `PIXELCI1`; renaming a file does not convert its format.
 
-**Simple Studio editor:** New work contains one editable timeline. When an earlier native project has multiple takes, markers or protection, the selected take opens read-only. Explicit conversion creates a separate unmarked single-timeline project and leaves the source intact. The version-1 reader and its branch/marker fields remain compatible; this is an editor change, not a format bump.
+**Current playback:** CNTAS files are older multi-branch projects; the selected branch replays without editing or rewriting. New recordings are saved as CNMOV files. Container revision 1 remains compatible.
 
 All integers are unsigned little-endian 32-bit unless noted. A string is a byte length followed by that many bytes (no terminator/embedded NUL). A blob is a byte count followed by its payload. Identifier fields and explicit limits are checked before applying any machine state.
 
@@ -20,7 +20,7 @@ A project's optional state-origin display is exactly 256×240. Replays store no 
 
 Branch count and selected zero-based index precede that many branch records. Each record is: protected flag (0/1), name, row count, three bytes per row, marker count, then marker boundary/string pairs. Each row is P1, P2, machine command. In both port masks the eight bits from MSB to LSB are A, B, Select, Start, Up, Down, Left, Right. Command bits 0=soft reset and 1=power; other bits fail. Power wins if both bits are set. The first native row executes at cursor zero. Markers can be at EOF but not beyond it.
 
-The flattened export contains only the selected branch, renamed Replay, and no markers, author notes, screenshots, caches or undo journal. It retains every emulation-relevant input, event and origin seed. The project stores logical branch rows directly on disk; in memory shared chunks avoid copying unchanged prefixes during editing.
+The flattened export contains only the selected branch, renamed Replay, and no markers, author notes, screenshots, caches or undo journal. It retains every emulation-relevant input, event and origin seed. The project stores logical branch rows directly on disk.
 
 ### Optional metadata
 
